@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-isocyanato-4-(methylthio)butyrate  (C8H13NO3S, CAS 52632-06-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Isocyanato4MethylthioButyrate;
+formula     C8H13NO3S;
+CAS         52632-06-1;
+InChIKey    IWXRXGRHXXLVHJ-UHFFFAOYSA-N;
+MW          203.256;      // g/mol
+Tc          779.17;      // K
+Pc          28.233;      // bar
+omega       0.7777;      // -
+Tb          575.87;      // K
+HvapTb      56770.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 1; } { group CH3S; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group dCd; count 1; } { group COO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-isocyanato-4-methylsulfanyl-butanoate" "ethyl alpha-isocyanato gamma-thiomethyl butyrate" "ethyl 2-isocyanato-4-methylsulfanylbutanoate" "butanoic acid,2-isocyanato-4-(methylthio)-, ethyl ester" );
+// formation datum unavailable (element entropy missing): dHf_298=-494550.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

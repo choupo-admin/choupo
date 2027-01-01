@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azabicyclo[3.2.2]nonane  (C8H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Azabicyclo322Nonane;
+formula     C8H15N;
+CAS         283-24-9;
+InChIKey    LICHZOBEUWVYSY-UHFFFAOYSA-N;
+MW          125.215;      // g/mol
+Tc          685.58;      // K
+Pc          37.823;      // bar
+omega       0.3495;      // -
+Tb          458.32;      // K
+HvapTb      42415.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9865162  1502.4236  -80.8975);
+    Trange        (310.0  478.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8944776  0.00172462  0);
+    Trange        (310.0  458.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.575672;
+        B     2024.9689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  458.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7067024;
+        D     -0.00124743;
+        E     0;
+        Tmin  310.0;
+        Tmax  458.3;
+    }
+}
+surfaceTension
+{
+    A     0.053042646;
+    B     0;
+    Tc    705.10;
+    n     0.952238;
+    Tmin  310.0;
+    Tmax  458.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.31 1.0234 -0.000652 1.6e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43520.0;      // J/mol ideal-gas
+    s_298     340.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 5; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azabicyclo(3.2.2)nonane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=189390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

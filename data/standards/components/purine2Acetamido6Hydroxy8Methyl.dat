@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-acetamido-6-hydroxy-8-methyl-  (C8H9N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Acetamido6Hydroxy8Methyl;
+formula     C8H9N5O2;
+InChIKey    PDSXLOQBRIVQNP-UHFFFAOYSA-N;
+MW          207.193;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

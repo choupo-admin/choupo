@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-mesyl-3,5-dimethyl-  (C9H12O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Mesyl35Dimethyl;
+formula     C9H12O3S;
+InChIKey    GRBGKIGVRUXTSK-UHFFFAOYSA-N;
+MW          200.252;      // g/mol
+Tb          651.79;      // K
+HvapTb      66422.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3526087  2313.7276  -119.52);
+    Trange        (200.0  671.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1696.1658 -1.5690638 0.00054134646);
+    Trange        (200.0  651.8);
+}
+surfaceTension
+{
+    A     0.07408489;
+    B     0;
+    Tc    1002.76;
+    n     1.30325;
+    Tmin  200.0;
+    Tmax  651.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -459160.5;      // J/mol ideal gas
+    s_298     480.086;      // J/(mol K) absolute
+    vaporisation { dH_298 106923.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

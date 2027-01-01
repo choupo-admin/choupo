@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gamma-terpineol  (C10H18O, CAS 586-81-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gammaTerpineol;
+formula     C10H18O;
+CAS         586-81-2;
+InChIKey    NNRLDGQZIVUQTE-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          749.94;      // K
+Pc          30.796;      // bar
+omega       0.7284;      // -
+Tb          546.89;      // K
+HvapTb      54678.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-105.1 1.32426 -0.001135 4.279e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group C; count 1; } { group OH; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C=C; count 1; } { group c-CH2; count 4; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dC; count 1; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-4-propan-2-ylidene-cyclohexan-1-ol" ".gamma.-terpineol" "cyclohexanol, 1-methyl-4-(1-methylethylidene)-" "1-methyl-4-(propan-2-ylidene)cyclohexanol" "1-methyl-4-propan-2-ylidenecyclohexan-1-ol" "1-methyl-4-(1-methylethylidene)cyclohexan-1-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -266160.0;      // J/mol ideal-gas
+    s_298     603.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-47630.0"; }
+}

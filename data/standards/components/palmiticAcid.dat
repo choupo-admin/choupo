@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexadecanoic acid  (C16H32O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        palmiticAcid;
+formula     C16H32O2;
+CAS         57-10-3;
+InChIKey    IPCSVZSSVZVIGE-UHFFFAOYSA-N;
+MW          256.430;      // g/mol
+Tc          774.91;      // K
+Pc          14.080;      // bar
+omega       1.0440;      // -
+Tb          620.90;      // K
+HvapTb      73603.3;      // J/mol
+Tm          336.19;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6946668  2204.6858  -150.712);
+    Trange        (336.2  640.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1160.0672 -1.0153604 0.00032775508);
+    Trange        (336.2  620.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8211032  0.00162041  0);
+    Trange        (336.2  620.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.124151;
+        B     2808.3452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  336.2;
+        Tmax  620.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3770402;
+        D     -0.00149624;
+        E     0;
+        Tmin  336.2;
+        Tmax  620.9;
+    }
+}
+surfaceTension
+{
+    A     0.049809189;
+    B     0;
+    Tc    955.23;
+    n     1.46838;
+    Tmin  336.2;
+    Tmax  620.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.895387 1.7355968 -0.0010475088 2.4762105e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -723840.0;      // J/mol ideal-gas
+    s_298     832.37;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecanoic acid" "cetylic acid" "palmitate" "n-hexadecanoic acid" "hexadecylic acid" "hydrofol" "n-hexadecoic acid" "1-pentadecanecarboxylic acid" "c16 fatty acid" "palmitinic acid" "hexaectylic acid" "pentadecanecarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2014.01.004 doi:10.1016/j.fluid.2016.04.008 doi:10.1016/j.fluid.2017.04.007 doi:10.1016/j.fluid.2019.05.020 doi:10.1016/j.jct.2016.05.008 doi:10.1016/j.tca.2009.06.018 doi:10.1016/j.tca.2016.02.008 doi:10.1016/j.tca.2017.03.015 doi:10.1016/j.tca.2017.12.024 doi:10.1016/j.tca.2018.05.005 doi:10.1016/j.tca.2019.178309 doi:10.1021/acs.jced.5b00371 doi:10.1021/acs.jced.6b00355 doi:10.1021/acs.jced.8b01006 doi:10.1021/acs.jced.8b01044 doi:10.1021/je060146z doi:10.1021/je101092j doi:10.1021/je200033b doi:10.1021/je400260c doi:10.1021/je8005979"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2012.07.034 doi:10.1021/je300902c"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2019.178309"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-260070.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

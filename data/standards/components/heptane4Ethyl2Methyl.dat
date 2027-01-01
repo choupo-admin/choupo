@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-4-ethylheptane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptane4Ethyl2Methyl;
+formula     C10H22;
+CAS         52896-88-5;
+InChIKey    OJDKRASKNKPYDH-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          594.61;      // K
+Pc          21.394;      // bar
+omega       0.4354;      // -
+Tb          425.66;      // K
+HvapTb      38733.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8688602  1336.5458  -79.6909);
+    Trange        (200.0  445.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1040.7213 -1.1789995 0.00051051891);
+    Trange        (200.0  425.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2283422  0.00171368  0);
+    Trange        (200.0  425.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.170482;
+        B     1180.996;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  425.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5678748;
+        D     -0.00199051;
+        E     0;
+        Tmin  200.0;
+        Tmax  425.7;
+    }
+}
+surfaceTension
+{
+    A     0.059402978;
+    B     0;
+    Tc    654.87;
+    n     1.60747;
+    Tmin  200.0;
+    Tmax  425.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.693559 1.1265371 -0.00070048633 1.7764175e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -260174.5;      // J/mol ideal gas
+    s_298     522.988;      // J/(mol K) absolute
+    vaporisation { dH_298 47661.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethyl-2-methyl-heptane" "4-ethyl-2-methylheptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

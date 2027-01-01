@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1,2,2-trimethylpropyl)benzene  (C12H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        122TrimethylpropylBenzene;
+formula     C12H18;
+CAS         19262-20-5;
+InChIKey    UYOAOYYUSXVILM-UHFFFAOYSA-N;
+MW          162.276;      // g/mol
+Tc          684.20;      // K
+Pc          24.703;      // bar
+omega       0.3593;      // -
+Tb          476.14;      // K
+HvapTb      44959.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3099444  1788.5087  -60.6185);
+    Trange        (270.0  496.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1133.4869 -0.9972846 0.0003408143);
+    Trange        (270.0  476.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2418665  0.00152034  0);
+    Trange        (270.0  476.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.513685;
+        B     1543.0503;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  476.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8698912;
+        D     -0.00100234;
+        E     0;
+        Tmin  270.0;
+        Tmax  476.1;
+    }
+}
+surfaceTension
+{
+    A     0.047440865;
+    B     0;
+    Tc    732.53;
+    n     1.04879;
+    Tmin  270.0;
+    Tmax  476.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.583217 1.1635606 -0.0008130608 2.3632223e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69039.0;      // J/mol ideal gas
+    s_298     473.977;      // J/(mol K) absolute
+    vaporisation { dH_298 55782.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethylbutan-2-ylbenzene" "2-phenyl-3,3-dimethylbutane" "benzene, (1,2,2-trimethylpropyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

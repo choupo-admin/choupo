@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Ethyl-3-methylphenol  (C9H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mCresol4Ethyl;
+formula     C9H12O;
+CAS         1123-94-0;
+InChIKey    BUQNXFUMFXFRKC-UHFFFAOYSA-N;
+MW          136.194;      // g/mol
+Tc          727.81;      // K
+Pc          38.245;      // bar
+omega       0.5653;      // -
+Tb          508.41;      // K
+HvapTb      56259.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8153295  2034.6832  -85.3615);
+    Trange        (200.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1300.5869 -1.0693745 0.00034909886);
+    Trange        (200.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0603075  0.00186028  0);
+    Trange        (200.0  508.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.989923;
+        B     3251.4602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6736736;
+        D     -0.00070142;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension
+{
+    A     0.051382148;
+    B     0;
+    Tc    782.16;
+    n     0.823416;
+    Tmin  200.0;
+    Tmax  508.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.539021 0.91517017 -0.0006495575 1.9014124e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -177069.0;      // J/mol ideal gas
+    s_298     430.630;      // J/(mol K) absolute
+    vaporisation { dH_298 73774.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethyl-3-methyl-phenol" "4-ethyl-3-methylphenol" "phenol, 4-ethyl-3-methyl-" "4-ethyl-m-cresol" "phenol,4-ethyl-3-methyl-" "m-cresol,4-ethyl- (7ci,8ci); 3-methyl-4-ethylphenol; 4-ethyl-3-methylphenol;4-ethyl-m-cresol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

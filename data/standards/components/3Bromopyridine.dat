@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromopyridine  (C5H4BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromopyridine;
+formula     C5H4BrN;
+CAS         626-55-1;
+InChIKey    NYPYPOZNGOXYSU-UHFFFAOYSA-N;
+MW          157.998;      // g/mol
+Tc          693.63;      // K
+Pc          59.446;      // bar
+omega       0.3636;      // -
+Tb          447.91;      // K
+HvapTb      41237.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2673415  1691.5288  -50.9857);
+    Trange        (340.0  467.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2124.5873 -1.9830505 0.00070290917);
+    Trange        (340.0  447.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7297251  0.0010735  0);
+    Trange        (340.0  447.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.884049;
+        B     1320.0698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  447.9;
+    }
+}
+surfaceTension
+{
+    A     0.066664063;
+    B     0;
+    Tc    693.63;
+    n     0.941908;
+    Tmin  340.0;
+    Tmax  447.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   161160.5;      // J/mol ideal gas
+    s_298     320.782;      // J/(mol K) absolute
+    vaporisation { dH_298 47122.4; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.31 0.47186 -0.00036006 1.097e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group C5H4N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Br; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylpyridine" "pyridine, 3-bromo-" "3-pyridyl bromide" "3-bromo-pyridine" "5-bromo pyridine" "5-bromopyridine" "3-bromo pyridine" "3- pyridyl bromide" "agn-pc-03d0w7" "pyridine, 3-bromo-;3-pyridyl bromide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

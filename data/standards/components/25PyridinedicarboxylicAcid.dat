@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-pyridinedicarboxylic acid  (C7H5NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25PyridinedicarboxylicAcid;
+formula     C7H5NO4;
+CAS         100-26-5;
+InChIKey    LVPMIMZXDYBCDF-UHFFFAOYSA-N;
+MW          167.120;      // g/mol
+Tc          929.27;      // K
+Pc          51.387;      // bar
+omega       1.2139;      // -
+Tb          694.95;      // K
+HvapTb      81169.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6032283  2407.764  -171.243);
+    Trange        (520.0  715.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2027.9249 -2.2501157 0.00081801748);
+    Trange        (520.0  695.0);
+}
+surfaceTension
+{
+    A     0.069353926;
+    B     0;
+    Tc    1069.16;
+    n     1.48338;
+    Tmin  520.0;
+    Tmax  695.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.196578 0.63418276 -0.00043173904 1.0559309e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630500.0;      // J/mol ideal-gas
+    s_298     435.03;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C5H3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyridine-2,5-dicarboxylic acid" "isocinchomeronic acid" "2,5-pyridinedicarboxylicacid" "pyridine carboxylate, 6b" "pyridine 2,5-dicarboxylate" "pyridinedicarboxylic acid-(2,5)" "l105" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-499930.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

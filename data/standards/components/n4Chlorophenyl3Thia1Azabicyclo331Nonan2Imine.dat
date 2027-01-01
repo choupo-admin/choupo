@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-3-thia-1-azabicyclo[3.3.1]nonan-2-imine  (C13H15ClN2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl3Thia1Azabicyclo331Nonan2Imine;
+formula     C13H15ClN2S;
+InChIKey    SQLMSKHIGSHVAM-UHFFFAOYSA-N;
+MW          266.787;      // g/mol
+Tc          968.70;      // K
+Pc          25.508;      // bar
+omega       0.6635;      // -
+Tb          709.88;      // K
+HvapTb      70415.4;      // J/mol
+Tm          411.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2051553  2416.2334  -134.513);
+    Trange        (411.8  729.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.09.042"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

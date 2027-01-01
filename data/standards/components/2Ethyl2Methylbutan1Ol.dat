@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-ethyl-1-butanol  (C7H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl2Methylbutan1Ol;
+formula     C7H16O;
+CAS         18371-13-6;
+InChIKey    KMWHQWJVSALJAW-UHFFFAOYSA-N;
+MW          116.204;      // g/mol
+Tc          595.18;      // K
+Pc          31.597;      // bar
+omega       0.7036;      // -
+Tb          431.61;      // K
+HvapTb      45779.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4647392  1549.003  -84.2276);
+    Trange        (200.0  451.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1128.4017 -1.021895 0.00036881279);
+    Trange        (200.0  431.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8620072  0.00263254  0);
+    Trange        (200.0  431.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6445358;
+        D     -0.00120741;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.6;
+    }
+}
+surfaceTension
+{
+    A     0.049744409;
+    B     0;
+    Tc    664.02;
+    n     1.07609;
+    Tmin  200.0;
+    Tmax  431.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.15914 0.80497749 -0.00048313499 1.1514008e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -352733.5;      // J/mol ideal gas
+    s_298     446.658;      // J/(mol K) absolute
+    vaporisation { dH_298 59992.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethyl-2-methyl-butan-1-ol" "2-ethyl-2-methyl-1-butanol" "1-butanol,2-ethyl-2-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

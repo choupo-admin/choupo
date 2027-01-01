@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-iododecane  (C10H21I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iododecane;
+formula     C10H21I;
+CAS         2050-77-3;
+InChIKey    SKIDNYUZJPMKFC-UHFFFAOYSA-N;
+MW          268.182;      // g/mol
+Tc          735.71;      // K
+Pc          20.661;      // bar
+omega       0.5443;      // -
+Tb          538.41;      // K
+HvapTb      52928.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3370314  1967.1173  -84.2531);
+    Trange        (260.0  558.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1530.1762 -1.2290303 0.00038503496);
+    Trange        (260.0  538.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5063406  0.00118855  0);
+    Trange        (260.0  538.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.751197;
+        B     1781.5742;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  538.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9308146;
+        D     -0.00100437;
+        E     0;
+        Tmin  260.0;
+        Tmax  538.4;
+    }
+}
+surfaceTension
+{
+    A     0.054603111;
+    B     0;
+    Tc    828.33;
+    n     1.29613;
+    Tmin  260.0;
+    Tmax  538.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.365469 1.1610937 -0.00074198765 1.9454783e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -175255.0;      // J/mol ideal gas
+    s_298     609.552;      // J/(mol K) absolute
+    vaporisation { dH_298 73171.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyldecane" "decyl iodide" "decane, 1-iodo-" "n-decyl iodide" "1-iodo-decane" "1-decyliodide;decyl iodide;n-decyl iodide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl hexyl sulfide  (C9H20S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Thiadecane;
+formula     C9H20S;
+CAS         24768-43-2;
+InChIKey    ABZLKKGJOVPBBL-UHFFFAOYSA-N;
+MW          160.319;      // g/mol
+Tc          666.38;      // K
+Pc          23.451;      // bar
+omega       0.5166;      // -
+Tb          480.22;      // K
+HvapTb      45738.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2759648  1760.1879  -68.0227);
+    Trange        (200.0  500.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1140.3137 -1.1341791 0.00043513928);
+    Trange        (200.0  480.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3413785  0.00138094  0);
+    Trange        (200.0  480.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.491527;
+        B     1448.9507;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  480.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5385724;
+        D     -0.00160773;
+        E     0;
+        Tmin  200.0;
+        Tmax  480.2;
+    }
+}
+surfaceTension
+{
+    A     0.060265066;
+    B     0;
+    Tc    738.80;
+    n     1.5345;
+    Tmin  200.0;
+    Tmax  480.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.334226 1.0412239 -0.00062791142 1.4977296e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -188864.5;      // J/mol ideal gas
+    s_298     569.294;      // J/(mol K) absolute
+    vaporisation { dH_298 58619.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-propylsulfanylhexane" "hexane, 1-(propylthio)-" "propyl hexyl sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

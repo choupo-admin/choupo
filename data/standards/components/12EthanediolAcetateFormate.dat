@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-ethanediol, acetate formate  (C5H8O4, CAS 29776-97-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12EthanediolAcetateFormate;
+formula     C5H8O4;
+CAS         29776-97-4;
+InChIKey    LFGXUAPUBQKJIQ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          132.115;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3COO; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3COO; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methanoyloxyethyl ethanoate" "1,2-ethanediol, 1-acetate 2-formate" "2-formyloxyethyl acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

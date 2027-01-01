@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminonaphthalene-7-sulphonic acid  (C10H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Aminonaphthalene7SulphonicAcid;
+formula     C10H9NO3S;
+InChIKey    OKAUOXITMZTUOJ-UHFFFAOYSA-N;
+MW          223.246;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

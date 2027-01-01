@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dihydro-3-methylene-2(3H)-furanone  (C5H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tulipane;
+formula     C5H6O2;
+CAS         547-65-9;
+InChIKey    GSLDEZOOOSBFGP-UHFFFAOYSA-N;
+MW          98.101;      // g/mol
+Tc          764.00;      // K
+Pc          43.800;      // bar
+omega       0.3843;      // -
+Tb          508.55;      // K
+HvapTb      50664.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5973948  2060.3969  -59.8244);
+    Trange        (200.0  528.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1438.4991 -1.11681 0.00034785332);
+    Trange        (200.0  508.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6719797  0.00143553  0);
+    Trange        (200.0  508.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.952705;
+        B     1380.5474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3999858;
+        D     -0.00124166;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.5;
+    }
+}
+surfaceTension
+{
+    A     0.069411253;
+    B     0;
+    Tc    782.38;
+    n     1.02652;
+    Tmin  200.0;
+    Tmax  508.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.1355045 0.40366963 -0.00028317202 7.9933974e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -286430.0;      // J/mol ideal-gas
+    s_298     327.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group COO; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group CH2_ring; count 2; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylideneoxolan-2-one" "alpha-methylene-gamma-butyrolactone" "3-methylenedihydro-2(3h)-furanone" "tulipalin a" "2(3h)-furanone, dihydro-3-methylene-" "2-methylenebutyrolactone" "alpha-methylene butyrolactone" "dihydro-3-methylene-2(3h)-furanone" ".alpha.-methylene butyrolactone" "alpha-methylene gamma-butyrolactone" "3-methylenedihydrofuran-2(3h)-one" "a-methylen-r-butyrolactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-197610.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

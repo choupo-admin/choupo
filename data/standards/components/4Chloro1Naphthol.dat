@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthol, 4-chloro-  (C10H7ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro1Naphthol;
+formula     C10H7ClO;
+CAS         604-44-4;
+InChIKey    LVSPDZAGCBEQAV-UHFFFAOYSA-N;
+MW          178.615;      // g/mol
+Tc          841.11;      // K
+Pc          44.150;      // bar
+omega       0.6402;      // -
+Tb          588.88;      // K
+HvapTb      59170.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4001218  2166.6572  -95.8271);
+    Trange        (400.0  608.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.161822  0.00136817  0);
+    Trange        (400.0  588.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.911295;
+        B     2636.2195;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  588.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0378614;
+        D     0.00011277;
+        E     0;
+        Tmin  400.0;
+        Tmax  588.9;
+    }
+}
+surfaceTension
+{
+    A     0.053277461;
+    B     0;
+    Tc    905.96;
+    n     0.662477;
+    Tmin  400.0;
+    Tmax  588.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.556919 0.93927676 -0.00076722581 2.541877e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69703.0;      // J/mol ideal gas
+    s_298     405.684;      // J/(mol K) absolute
+    vaporisation { dH_298 77632.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylnaphthalen-1-ol" "4-chloronaphthalen-1-ol" "1-naphthalenol, 4-chloro-" "1-naphthol, 4-chloro-" "1-chloro-4-hydroxynaphthalene" "4-chloronaphthol" "4-chloro-alpha-naphthol" "4-chloro-1-naphthalenol" "4-chloro-naphthalen-1-ol" "4-chloro-.alpha.-naphthol" "4-chloro-1-hydroxynaphthalene" "4-chloro-1-naphthol solution" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

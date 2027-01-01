@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Kaempferol  (C15H10O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        kaempferol;
+formula     C15H10O6;
+InChIKey    IYRMWMYZSQPJKC-UHFFFAOYSA-N;
+MW          286.239;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

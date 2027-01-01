@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(chloroformyl)-N ,N -bis(trifluoromethyl)hydroxylamine  (C3ClF6NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oChloroformylNNBisTrifluoromethylHydroxylamine;
+formula     C3ClF6NO2;
+InChIKey    ADPIJPFGLVDJEK-UHFFFAOYSA-N;
+MW          231.476;      // g/mol
+Tc          470.10;      // K
+Pc          31.847;      // bar
+omega       0.5748;      // -
+Tb          333.71;      // K
+HvapTb      30295.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9797438  1111.4271  -54.0389);
+    Trange        (200.0  353.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2805.0108 -5.092733 0.0032969179);
+    Trange        (200.0  333.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1541505  0.00123872  0);
+    Trange        (200.0  333.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.103532;
+        B     1138.2152;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6778488;
+        D     -0.00299696;
+        E     0;
+        Tmin  200.0;
+        Tmax  333.7;
+    }
+}
+surfaceTension
+{
+    A     0.17326102;
+    B     0;
+    Tc    513.40;
+    n     2.76824;
+    Tmin  200.0;
+    Tmax  333.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.454709 0.52920916 -0.00053294661 1.8710791e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1454252.0;      // J/mol ideal gas
+    s_298     474.945;      // J/(mol K) absolute
+    vaporisation { dH_298 41717.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

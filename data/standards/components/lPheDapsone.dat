@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-Phe-dapsone  (C21H21N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lPheDapsone;
+formula     C21H21N3O3S;
+InChIKey    WPRBPMLVJRMZFQ-FQEVSTJZSA-N;
+MW          395.477;      // g/mol
+surfaceTension
+{
+    A     0.26491489;
+    B     0;
+    Tc    1153.85;
+    n     4.78031;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

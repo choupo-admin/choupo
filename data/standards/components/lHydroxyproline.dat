@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2S,4R)-4-hydroxypyrrolidine-2-carboxylic acid  (C5H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lHydroxyproline;
+formula     C5H9NO3;
+CAS         51-35-4;
+InChIKey    PMMYEEVYMWASQN-DMTCNVIQSA-N;
+MW          131.131;      // g/mol
+Tc          815.81;      // K
+Pc          55.278;      // bar
+omega       1.1920;      // -
+Tb          606.04;      // K
+HvapTb      69262.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6999452  2237.1001  -129.479);
+    Trange        (550.0  626.0);
+}
+surfaceTension
+{
+    A     0.057436041;
+    B     0;
+    Tc    932.37;
+    n     0.734605;
+    Tmin  550.0;
+    Tmax  606.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.39 0.6554 -0.0003626 6.45e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -571080.0;      // J/mol ideal-gas
+    s_298     355.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } { group OH; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,4r)-4-oxidanylpyrrolidine-2-carboxylic acid" "trans-4-hydroxy-l-proline" "hydroxyproline" "hydroxy-l-proline" "l-4-hydroxyproline" "hypro" "(2s,4r)-4-hydroxypyrrolidine-2-carboxylic acid" "trans-l-hydroxyproline" "4-hydroxy-l-proline" "trans-hydroxyproline" "ls-hydroxyproline" "4-l-hydroxyproline" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-372960.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

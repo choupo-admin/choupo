@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetradecanamine  (C14H31N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecylamine;
+formula     C14H31N;
+CAS         2016-42-4;
+InChIKey    PLZVEHJLHYMBBY-UHFFFAOYSA-N;
+MW          213.409;      // g/mol
+Tc          732.00;      // K
+Pc          15.936;      // bar
+omega       0.8359;      // -
+Tb          569.09;      // K
+HvapTb      55446.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0919968  1867.2112  -112.143);
+    Trange        (360.0  589.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.437 -0.98432797 0.00033226885);
+    Trange        (360.0  569.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7399732  0.0014842  0);
+    Trange        (360.0  569.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.627384;
+        B     2175.7473;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  569.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.479864;
+        D     -0.00128605;
+        E     0;
+        Tmin  360.0;
+        Tmax  569.1;
+    }
+}
+surfaceTension
+{
+    A     0.045722822;
+    B     0;
+    Tc    875.52;
+    n     1.2574;
+    Tmin  360.0;
+    Tmax  569.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.341664 1.6279417 -0.00097694892 2.3001386e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -297969.0;      // J/mol ideal gas
+    s_298     749.254;      // J/(mol K) absolute
+    vaporisation { dH_298 91844.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecan-1-amine" "myristylamine" "1-tetradecylamine" "1-tetradecanamine" "1-aminotetradecane" "tetradecanamine" "n-tetradecylamine" "armeen 14" "monotetradecylamine" "alamine 5d" "amines, c14-18-alkyl" "tetradecyl amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

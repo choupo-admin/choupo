@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hexanamine, N-methyl-  (C7H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylhexylamine;
+formula     C7H17N;
+CAS         35161-70-7;
+InChIKey    XJINZNWPEQMMBV-UHFFFAOYSA-N;
+MW          115.220;      // g/mol
+Tc          592.00;      // K
+Pc          28.384;      // bar
+omega       0.4439;      // -
+Tb          414.12;      // K
+HvapTb      39055.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0172426  1352.7855  -76.8912);
+    Trange        (260.0  434.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.7678 -1.3686007 0.00061952066);
+    Trange        (260.0  414.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0759213  0.00176389  0);
+    Trange        (260.0  414.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.491365;
+        B     1286.1948;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  414.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.485177;
+        D     -0.0016835;
+        E     0;
+        Tmin  260.0;
+        Tmax  414.1;
+    }
+}
+surfaceTension
+{
+    A     0.054449195;
+    B     0;
+    Tc    592.00;
+    n     1.13775;
+    Tmin  260.0;
+    Tmax  414.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130778.5;      // J/mol ideal gas
+    s_298     474.171;      // J/(mol K) absolute
+    vaporisation { dH_298 48877.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.685 0.74504 -0.0004056 8.26e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylhexan-1-amine" "n-hexylmethylamine" "hexylmethylamine" "hexylamine, n-methyl-" "n-n-hexylmethylamine" "hexanamine, n-methyl-" "hexyl-methyl-amine" "n-methyl hexylamine" "1-hexanamine, n-methyl-" "hexylamine,n-methyl- (6ci,7ci); hexylmethylamine; methylhexylamine; n-hexyl-n-methylamine;n-methyl-1-aminohexane; n-methyl-1-hexanamine; n-methyl-1-hexylamine;n-methyl-n-hexylamine; n-methylhexanamine; n-methylhexylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

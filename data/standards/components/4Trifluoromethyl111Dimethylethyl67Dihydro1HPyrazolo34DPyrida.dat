@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-trifluoromethyl-1-(1,1-dimethylethyl)-6,7-dihydro-1H-pyrazolo[3,4-d]pyridazin-7-one  (C10H11F3N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Trifluoromethyl111Dimethylethyl67Dihydro1HPyrazolo34DPyrida;
+formula     C10H11F3N4O;
+InChIKey    FDMLNIIACUUBSU-UHFFFAOYSA-N;
+MW          260.219;      // g/mol
+Tc          781.46;      // K
+Pc          31.704;      // bar
+omega       0.9091;      // -
+Tb          582.55;      // K
+HvapTb      63418.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6229739  2184.0487  -109.528);
+    Trange        (440.0  602.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1577.2002 -1.3977818 0.00044913133);
+    Trange        (440.0  582.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1380853  0.0015065  0);
+    Trange        (440.0  582.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2013.08.017"; confidence measured; }
+}

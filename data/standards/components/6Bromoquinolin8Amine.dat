@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-bromoquinolin-8-amine  (C9H7BrN2, CAS 57339-57-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Bromoquinolin8Amine;
+formula     C9H7BrN2;
+CAS         57339-57-8;
+InChIKey    MFCPXRHDOOYWNO-UHFFFAOYSA-N;
+MW          223.073;      // g/mol
+Tc          930.39;      // K
+Pc          50.371;      // bar
+omega       0.7177;      // -
+Tb          653.53;      // K
+HvapTb      64154.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.3 0.79106 -0.0006237 1.996e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 1; } { group ACNH2; count 1; } { group C5H3N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACNH2; count 1; } { group AC2HN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 4; } { group Br; count 1; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-bromanylquinolin-8-amine" "6-bromo-8-aminoquinoline" "8-amino-6-bromoquinoline" "8-quinolinamine, 6-bromo-" "6-bromo-8-quinolylamine" "tg2-38-2" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   268480.0;      // J/mol ideal-gas
+    s_298     394.25;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=382520.0"; }
+}

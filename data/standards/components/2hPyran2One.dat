@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Pyran-2-one  (C5H4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2hPyran2One;
+formula     C5H4O2;
+CAS         504-31-4;
+InChIKey    ZPSJGADGUYYRKE-UHFFFAOYSA-N;
+MW          96.085;      // g/mol
+Tc          649.06;      // K
+Pc          48.698;      // bar
+omega       0.3577;      // -
+Tb          425.47;      // K
+HvapTb      42652.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.621113  1730.8971  -50.4458);
+    Trange        (290.0  445.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1587.3612 -1.5577836 0.00058604763);
+    Trange        (290.0  425.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6217409  0.0013196  0);
+    Trange        (290.0  425.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.041109;
+        B     1342.7368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  425.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6759688;
+        D     -0.00062576;
+        E     0;
+        Tmin  290.0;
+        Tmax  425.5;
+    }
+}
+surfaceTension
+{
+    A     0.064112754;
+    B     0;
+    Tc    654.57;
+    n     0.86909;
+    Tmin  290.0;
+    Tmax  425.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.77229 0.35311894 -0.00027273895 8.4576424e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -261270.0;      // J/mol ideal-gas
+    s_298     299.33;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyran-2-one" "2-pyranone" "2-pyrone" "alpha-pyrone" ".alpha.-pyrone" "pyrone" "coumalin" "a-pyrone" "2-oxo-2h-pyran" "2h-pyrane-2-one" "1,2-pyrone" "t338" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-202870.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

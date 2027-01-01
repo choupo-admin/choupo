@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hexylthiophene  (C10H16S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Hexylthiophene;
+formula     C10H16S;
+CAS         1693-86-3;
+InChIKey    JEDHEMYZURJGRQ-UHFFFAOYSA-N;
+MW          168.298;      // g/mol
+Tc          708.35;      // K
+Pc          27.297;      // bar
+omega       0.4732;      // -
+Tb          499.99;      // K
+HvapTb      49761.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5442428  1981.111  -63.4796);
+    Trange        (200.0  520.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1273.1463 -1.2651493 0.00048213753);
+    Trange        (200.0  500.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2725485  0.00141687  0);
+    Trange        (200.0  500.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.684484;
+        B     1610.1942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6405602;
+        D     -0.00120644;
+        E     0;
+        Tmin  200.0;
+        Tmax  500.0;
+    }
+}
+surfaceTension
+{
+    A     0.063535812;
+    B     0;
+    Tc    769.21;
+    n     1.39667;
+    Tmin  200.0;
+    Tmax  500.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.672962 1.0415781 -0.00070077492 1.9279369e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53045.0;      // J/mol ideal gas
+    s_298     518.359;      // J/(mol K) absolute
+    vaporisation { dH_298 61222.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 1; } { group ACCH2; count 1; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-n-hexylthiophene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

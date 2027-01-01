@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Cycloheptatriene-1-carboxylic acid, 6-hydroxy-7-oxo-  (C8H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135Cycloheptatriene1CarboxylicAcid6Hydroxy7Oxo;
+formula     C8H6O4;
+InChIKey    XSQOERZXJVUACX-UHFFFAOYSA-N;
+MW          166.132;      // g/mol
+Tc          885.72;      // K
+Pc          54.305;      // bar
+omega       1.0626;      // -
+Tb          649.18;      // K
+HvapTb      75622.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6962155  2347.2542  -148.748);
+    Trange        (200.0  669.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1824.0149 -1.7478291 0.00062015049);
+    Trange        (200.0  649.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1388012  0.00155851  0);
+    Trange        (200.0  649.2);
+}
+surfaceTension
+{
+    A     0.076929902;
+    B     0;
+    Tc    998.73;
+    n     1.21171;
+    Tmin  200.0;
+    Tmax  649.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

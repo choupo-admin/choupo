@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-methylphenoxy)-1,2-propanediol  (C10H14O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mephenesin;
+formula     C10H14O3;
+CAS         59-47-2;
+InChIKey    JWDYCNIAQWPBHD-UHFFFAOYSA-N;
+MW          182.219;      // g/mol
+Tc          742.01;      // K
+Pc          35.137;      // bar
+omega       1.4484;      // -
+Tb          579.91;      // K
+HvapTb      63602.8;      // J/mol
+Tm          290.85;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6638467  2196.4367  -108.383);
+    Trange        (290.9  599.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1470.9755 -1.2648594 0.00041103503);
+    Trange        (290.9  579.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5311014  0.00138683  0);
+    Trange        (290.9  579.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6331334;
+        D     -0.00024533;
+        E     0;
+        Tmin  290.9;
+        Tmax  579.9;
+    }
+}
+surfaceTension
+{
+    A     0.061856904;
+    B     0;
+    Tc    892.17;
+    n     1.03516;
+    Tmin  290.9;
+    Tmax  579.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.92364 1.0096354 -0.00065864524 1.6937658e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466630.0;      // J/mol ideal-gas
+    s_298     536.45;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(2-methylphenoxy)propane-1,2-diol" "decontractyl" "decontractil" "myodetensine" "anatensin" "cresodiol" "cresoxydiol" "lissenphan" "lissephen" "mefenesina" "memphenesin" "mephedan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.10.035"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-244980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

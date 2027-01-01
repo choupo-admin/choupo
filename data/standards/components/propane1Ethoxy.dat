@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl propyl ether  (C5H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Ethoxy;
+formula     C5H12O;
+CAS         628-32-0;
+InChIKey    NVJUHMXYKCUMQA-UHFFFAOYSA-N;
+MW          88.150;      // g/mol
+Tc          500.17;      // K
+Pc          33.999;      // bar
+omega       0.3309;      // -
+Tb          336.01;      // K
+HvapTb      30192.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.863233  1065.2991  -59.8499);
+    Trange        (200.0  356.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1195.2132 -1.8726845 0.0010818637);
+    Trange        (200.0  336.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7439278  0.00176054  0);
+    Trange        (200.0  336.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.097814;
+        B     908.9046;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  336.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2624208;
+        D     -0.00270961;
+        E     0;
+        Tmin  200.0;
+        Tmax  336.0;
+    }
+}
+surfaceTension
+{
+    A     0.10400205;
+    B     0;
+    Tc    516.94;
+    n     1.9781;
+    Tmin  200.0;
+    Tmax  336.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.996514 0.59278406 -0.00035444365 8.4315271e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -278750.0;      // J/mol ideal-gas
+    s_298     362.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethoxypropane" "ethyl propyl ether" "ether, ethyl propyl" "ethyl n-propyl ether" "propyl ethyl ether" "3-ethoxypropane" "agn-pc-0cqjxk" "propane, 1-ethoxy- (9ci)" "nvjuhmxykcumqa-uhfffaoysa-" "ether,ethyl propyl (6ci,7ci,8ci); 1-ethoxypropane; ethyl n-propyl ether; ethyl propylether; propyl ethyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-113780.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

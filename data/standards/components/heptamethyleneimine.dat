@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptamethyleneimine  (C7H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptamethyleneimine;
+formula     C7H15N;
+CAS         1121-92-2;
+InChIKey    QXNDZONIWRINJR-UHFFFAOYSA-N;
+MW          113.204;      // g/mol
+Tc          656.86;      // K
+Pc          40.210;      // bar
+omega       0.3027;      // -
+Tb          431.70;      // K
+HvapTb      39584.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.834263  1321.1412  -86.6191);
+    Trange        (310.0  451.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1164.7111 -1.0170334 0.00034602097);
+    Trange        (310.0  431.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8568338  0.00188897  0);
+    Trange        (310.0  431.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6596808;
+        D     -0.00127681;
+        E     0;
+        Tmin  310.0;
+        Tmax  431.7;
+    }
+}
+surfaceTension
+{
+    A     0.048948746;
+    B     0;
+    Tc    664.15;
+    n     0.746687;
+    Tmin  310.0;
+    Tmax  431.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -64070.0;      // J/mol ideal gas
+    s_298     360.331;      // J/(mol K) absolute
+    vaporisation { dH_298 50248.3; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.34 0.7848 -0.00034 1.72e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "azocane" "azacyclooctane" "perhydroazocine" "azocine, octahydro-" "octahydroazocine" "azaperhydroocine" "heptamethylenimine" "azacyclooctane; octahydroazocine" "qxndzoniwrinjr-uhfffaoysa-" "heptamethylenimine(6ci,7ci); 1-azacyclooctane; azacyclooctane; azocan; azocane; octahydroazocine;perhydroazocine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2018.07.016 doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

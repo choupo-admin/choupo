@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4-dihydro-4-hydroxy-2,4,6,7-tetramethyl-  (C10H14N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine34Dihydro4Hydroxy2467Tetramethyl;
+formula     C10H14N4O;
+InChIKey    WTERMICHZWYZIK-UHFFFAOYSA-N;
+MW          206.249;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8443693  0.00086033  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

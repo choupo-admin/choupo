@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-bis(biphenyl-4-yl)thiophene  (C28H20S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25BisBiphenyl4YlThiophene;
+formula     C28H20S;
+InChIKey    WBSMVAWETYTHTA-UHFFFAOYSA-N;
+MW          388.528;      // g/mol
+surfaceTension
+{
+    A     0.063351897;
+    B     0;
+    Tc    1153.85;
+    n     2.06978;
+    Tmin  600.0;
+    Tmax  630.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2,2,2-Trichloro-1-hydroxy-ethyl)formamide  (C3H4Cl3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n222Trichloro1HydroxyEthylFormamide;
+formula     C3H4Cl3NO2;
+InChIKey    ACZVWYLTJHGUCP-UHFFFAOYSA-N;
+MW          192.420;      // g/mol
+Tc          784.58;      // K
+Pc          50.228;      // bar
+omega       1.0424;      // -
+Tb          576.50;      // K
+HvapTb      63751.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7000447  2199.376  -107.979);
+    Trange        (400.0  596.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1981162  0.00167555  0);
+    Trange        (400.0  576.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6394116;
+        D     -0.00054612;
+        E     0;
+        Tmin  400.0;
+        Tmax  576.5;
+    }
+}
+surfaceTension
+{
+    A     0.061381279;
+    B     0;
+    Tc    886.92;
+    n     0.8377;
+    Tmin  400.0;
+    Tmax  576.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -394575.0;      // J/mol ideal gas
+    s_298     417.705;      // J/(mol K) absolute
+    vaporisation { dH_298 101481.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

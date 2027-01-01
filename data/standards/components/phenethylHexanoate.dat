@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenethyl hexanoate  (C14H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenethylHexanoate;
+formula     C14H20O2;
+CAS         6290-37-5;
+InChIKey    BUYNWUMUDHPPDS-UHFFFAOYSA-N;
+MW          220.312;      // g/mol
+Tc          756.47;      // K
+Pc          20.181;      // bar
+omega       0.7305;      // -
+Tb          570.00;      // K
+HvapTb      61055.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6129908  2162.5467  -100.623);
+    Trange        (260.0  590.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1266.0433 -1.0814375 0.00035302638);
+    Trange        (260.0  570.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6087112  0.00125316  0);
+    Trange        (260.0  570.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.459019;
+        B     2100.5381;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  570.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6973674;
+        D     -0.00087543;
+        E     0;
+        Tmin  260.0;
+        Tmax  570.0;
+    }
+}
+surfaceTension
+{
+    A     0.05605452;
+    B     0;
+    Tc    876.92;
+    n     1.3577;
+    Tmin  260.0;
+    Tmax  570.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.789631 1.3414776 -0.00090291988 2.4618241e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -404399.5;      // J/mol ideal gas
+    s_298     650.309;      // J/(mol K) absolute
+    vaporisation { dH_298 94326.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylethyl hexanoate" "hexanoic acid, 2-phenylethyl ester" "hexanoic acid, phenethyl ester" "phenethyl caproate" "2-phenylethyl caproate" "benzylcarbinyl caproate" "benzylcarbinyl hexanoate" "hexanoic acid phenethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

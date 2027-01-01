@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetradecyl cyanide  (C15H29N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecylCyanide;
+formula     C15H29N;
+CAS         18300-91-9;
+InChIKey    KRKQHNVYOWTEQO-UHFFFAOYSA-N;
+MW          223.404;      // g/mol
+Tc          750.98;      // K
+Pc          13.892;      // bar
+omega       0.8476;      // -
+Tb          590.90;      // K
+HvapTb      61769.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3888392  2079.0712  -116.565);
+    Trange        (300.0  610.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1090.5312 -0.9473019 0.00030879123);
+    Trange        (300.0  590.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7514909  0.00138868  0);
+    Trange        (300.0  590.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.139891;
+        B     2069.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  590.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4772114;
+        D     -0.00131558;
+        E     0;
+        Tmin  300.0;
+        Tmax  590.9;
+    }
+}
+surfaceTension
+{
+    A     0.052211915;
+    B     0;
+    Tc    909.08;
+    n     1.47821;
+    Tmin  300.0;
+    Tmax  590.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.87162 1.681223 -0.0010563553 2.6558721e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -195237.5;      // J/mol ideal gas
+    s_298     756.067;      // J/(mol K) absolute
+    vaporisation { dH_298 107307.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadecanenitrile" "pentadecanonitrile" "pentadecannitril" "myristyl cyanide" "1-tetradecylcyanide; pentadecanonitrile; tetradecyl cyanide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 15-methylheptadecanoic acid  (C18H36O2, CAS 29709-08-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15MethylheptadecanoicAcid;
+formula     C18H36O2;
+CAS         29709-08-8;
+InChIKey    MAFSBQRWNXDTRK-UHFFFAOYSA-N;
+MW          284.484;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.556 1.77054 -0.0010312 2.305e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "15-methyl-heptadecanoic acid" "anteisostearic acid" "anteiso-c18:0" "anteisooctadecanoic acid" "heptadecanoic acid,15-methyl-" "heptadecanoic acid, 15-methyl-" "15-methylheptadecanoicacid; anteiso-c18:0; anteisooctadecanoic acid; anteisostearic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -770400.0;      // J/mol ideal-gas
+    s_298     900.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-245670.0"; }
+}

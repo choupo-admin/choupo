@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, 4-chloro-N-phenyl-  (C12H10ClNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide4ChloroNPhenyl;
+formula     C12H10ClNO2S;
+InChIKey    ISOSXVUVKUIPHF-UHFFFAOYSA-N;
+MW          267.727;      // g/mol
+Tb          731.61;      // K
+HvapTb      71255.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0684428  2373.6971  -147.349);
+    Trange        (200.0  751.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1875.4224 -1.9018993 0.00068888307);
+    Trange        (200.0  731.6);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -101461.0;      // J/mol ideal gas
+    s_298     502.694;      // J/(mol K) absolute
+    vaporisation { dH_298 88976.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

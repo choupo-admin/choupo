@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-eicosanol  (C20H42O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Eicosanol;
+formula     C20H42O;
+CAS         629-96-9;
+InChIKey    BTFJIXJJCSYFAL-UHFFFAOYSA-N;
+MW          298.555;      // g/mol
+Tc          813.77;      // K
+Pc          10.778;      // bar
+omega       1.0184;      // -
+Tb          663.69;      // K
+HvapTb      64557.9;      // J/mol
+Tm          337.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9028359  1983.8731  -154.625);
+    Trange        (337.0  683.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1092.025 -0.92138546 0.00028612529);
+    Trange        (337.0  663.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0700589  0.001575  0);
+    Trange        (337.0  663.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.385784;
+        B     3297.3865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  337.0;
+        Tmax  663.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3241022;
+        D     -0.00141624;
+        E     0;
+        Tmin  337.0;
+        Tmax  663.7;
+    }
+}
+surfaceTension
+{
+    A     0.053407671;
+    B     0;
+    Tc    1021.06;
+    n     1.78807;
+    Tmin  337.0;
+    Tmax  663.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.001 1.93782 -0.0010946 2.366e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -608360.0;      // J/mol ideal-gas
+    s_298     985.93;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 19; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosan-1-ol" "arachidyl alcohol" "n-eicosanol" "arachidic alcohol" "arachic alcohol" "eicosyl alcohol" "eicosan-1-ol" "n-1-eicosanol" "icosanol" "eicosanol" "1-icosanol" "pri-n-eicosyl alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2006.02.001 doi:10.1016/j.fluid.2014.07.021 doi:10.1016/j.fluid.2017.03.012"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0503857"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-19300.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[[(3-chlorophenyl)amino]sulfonyl]-N -phenylbenzamide  (C19H15ClN2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        43ChlorophenylAminoSulfonylNPhenylbenzamide;
+formula     C19H15ClN2O3S;
+InChIKey    XNCLATGLTUAVLT-UHFFFAOYSA-N;
+MW          386.850;      // g/mol
+surfaceTension
+{
+    A     0.14012661;
+    B     0;
+    Tc    1153.85;
+    n     3.56675;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

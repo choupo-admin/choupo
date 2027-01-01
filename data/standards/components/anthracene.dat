@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthracene  (C14H10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anthracene;
+formula     C14H10;
+CAS         120-12-7;
+InChIKey    MWPLVEDNUUSJAV-UHFFFAOYSA-N;
+MW          178.234;      // g/mol
+Tc          894.00;      // K
+Pc          31.700;      // bar
+omega       0.4030;      // -
+Tb          614.25;      // K
+HvapTb      56706.2;      // J/mol
+Tm          489.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0009895  2033.3294  -105.32);
+    Trange        (489.6  634.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1775034  0.00134093  0);
+    Trange        (489.6  614.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.428269;
+        B     1941.5034;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  489.6;
+        Tmax  614.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1448856;
+        D     0.00032823;
+        E     0;
+        Tmin  489.6;
+        Tmax  614.3;
+    }
+}
+surfaceTension
+{
+    A     0.048445539;
+    B     0;
+    Tc    894.00;
+    n     0.589616;
+    Tmin  489.6;
+    Tmax  614.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-85.365417 1.1782384 -0.00097329113 3.2817562e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   274910.0;      // J/mol ideal-gas
+    s_298     370.96;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 10; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracin" "paranaphthalene" "green oil" "tetra olive n2g" "anthracen" "anthracene, pure" "anthracen [german]" "bis-alkylamino anthracene" "anthracene solution" "anthracene oil (coal tar fraction)" "coal tar pitch volatiles: anthracene" "acene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; confidence measured; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2014.09.004"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.12.036 doi:10.1016/j.jct.2015.06.021 doi:10.1016/j.tca.2012.04.032 doi:10.1016/j.tca.2017.06.024 doi:10.1021/acs.jced.7b01034 doi:10.1021/acs.jced.9b00234 doi:10.1021/je060380p doi:10.1021/je1001945"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800091s"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=383080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

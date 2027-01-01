@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyltetracosane  (C26H54)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethyltetracosane;
+formula     C26H54;
+CAS         55282-17-2;
+InChIKey    HCYGJXYCUXDCHD-UHFFFAOYSA-N;
+MW          366.718;      // g/mol
+Tc          854.07;      // K
+Pc          7.281;      // bar
+omega       0.6787;      // -
+Tb          697.55;      // K
+HvapTb      67531.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8460154  2034.3609  -167.811);
+    Trange        (200.0  717.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1066.4578 -0.96866162 0.00032552459);
+    Trange        (200.0  697.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3182077  0.00123071  0);
+    Trange        (200.0  697.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.949512;
+        B     2555.6245;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  697.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5003846;
+        D     -0.00122847;
+        E     0;
+        Tmin  200.0;
+        Tmax  697.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-111.87321 2.8758606 -0.0017618233 4.3212554e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582421.5;      // J/mol ideal gas
+    s_298     1160.371;      // J/(mol K) absolute
+    vaporisation { dH_298 126957.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetracosane, 3-ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

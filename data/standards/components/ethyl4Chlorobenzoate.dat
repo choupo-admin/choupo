@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 4-chlorobenzoate  (C9H9ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4Chlorobenzoate;
+formula     C9H9ClO2;
+CAS         7335-27-5;
+InChIKey    RWBYCMPOFNRISR-UHFFFAOYSA-N;
+MW          184.619;      // g/mol
+Tc          731.63;      // K
+Pc          30.933;      // bar
+omega       0.5482;      // -
+Tb          518.17;      // K
+HvapTb      51979.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5557343  2047.3223  -68.2094);
+    Trange        (200.0  538.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1555.8875 -1.3146385 0.00043762423);
+    Trange        (200.0  518.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1713178  0.00133991  0);
+    Trange        (200.0  518.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.883127;
+        B     1821.6913;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7689084;
+        D     -0.00084188;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.2;
+    }
+}
+surfaceTension
+{
+    A     0.067045439;
+    B     0;
+    Tc    797.18;
+    n     1.24602;
+    Tmin  200.0;
+    Tmax  518.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.079406 0.86014462 -0.00063108748 1.8736392e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341171.0;      // J/mol ideal gas
+    s_298     446.485;      // J/(mol K) absolute
+    vaporisation { dH_298 65344.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 4-chloranylbenzoate" "ethyl p-chlorobenzoate" "benzoic acid, 4-chloro-, ethyl ester" "ethyl-4-chlorobenzoate" "p-(ethoxycarbonyl)phenyl chloride" "4-chlorobenzoic acid ethyl ester" "ethyl-p-chlorobenzoate" "p-chlorobenzoic acid ethyl ester" "benzoic acid, p-chloro-, ethyl ester (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

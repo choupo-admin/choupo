@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aminochrysene  (C18H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminochrysene;
+formula     C18H13N;
+InChIKey    OQENBJBTQPIZKA-UHFFFAOYSA-N;
+MW          243.309;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7327288  0.00083201  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.069088296;
+    B     0;
+    Tc    1153.85;
+    n     1.59983;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-109.55578 1.6119775 -0.0012984046 4.2342608e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   276286.5;      // J/mol ideal gas
+    s_298     469.152;      // J/(mol K) absolute
+    vaporisation { dH_298 120789.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

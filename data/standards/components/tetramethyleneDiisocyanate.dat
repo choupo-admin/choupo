@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diisocyanatobutane  (C6H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethyleneDiisocyanate;
+formula     C6H8N2O2;
+CAS         4538-37-8;
+InChIKey    OVBFMUAFNIIQAL-UHFFFAOYSA-N;
+MW          140.142;      // g/mol
+Tc          684.68;      // K
+Pc          36.910;      // bar
+omega       0.6701;      // -
+Tb          488.21;      // K
+HvapTb      53291.6;      // J/mol
+Tm          231.22;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8672724  2023.7669  -71.9336);
+    Trange        (231.2  508.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1516.4734 -1.5298746 0.0005870266);
+    Trange        (231.2  488.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3306796  -0.000343588  2.1127e-06);
+    Trange        (231.2  488.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.426279;
+        B     1577.342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  231.2;
+        Tmax  488.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5099422;
+        D     -0.00130859;
+        E     0;
+        Tmin  231.2;
+        Tmax  488.2;
+    }
+}
+surfaceTension
+{
+    A     0.065623264;
+    B     0;
+    Tc    751.10;
+    n     1.18443;
+    Tmin  231.2;
+    Tmax  488.2;
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH2; count 4; } { group dCd; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-diisocyanatobutane" "1,4-butanediol diisocyanate" "1,4-butylene diisocyanate" "1,4-tetramethylenediisocyanate" "butane 1,4-diisocyanate" "butane, 1,4-diisocyanato-" "butylenediisocyanate" "isocyanic acid, tetramethylene ester" "tetramethylene isocyanate" "1,4-butanediisocyanate" "NSC510650" "1,4-diisocyanato-butane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2005.06.002"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.06.002"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-tridecyne  (C13H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Tridecyne;
+formula     C13H24;
+CAS         42371-66-4;
+InChIKey    DFZSEVCTTZHGAS-UHFFFAOYSA-N;
+MW          180.335;      // g/mol
+Tb          505.33;      // K
+HvapTb      52490.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4504413  1839.9725  -91.3655);
+    Trange        (200.0  525.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1082.056 -1.1224828 0.00044183548);
+    Trange        (200.0  505.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5105722  0.00149059  0);
+    Trange        (200.0  505.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.683336;
+        B     1583.4386;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.455126;
+        D     -0.0017401;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+surfaceTension
+{
+    A     0.058502138;
+    B     0;
+    Tc    777.44;
+    n     1.64863;
+    Tmin  200.0;
+    Tmax  505.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.199342 1.4113 -0.00092071514 2.4727871e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -32892.0;      // J/mol ideal gas
+    s_298     647.258;      // J/(mol K) absolute
+    vaporisation { dH_298 65626.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridec-6-yne" "6-c13h24" "6-tridecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

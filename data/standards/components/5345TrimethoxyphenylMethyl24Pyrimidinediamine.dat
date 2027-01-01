@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-[(3,4,5-trimethoxyphenyl)methyl]-2,4-pyrimidinediamine  (C14H18N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5345TrimethoxyphenylMethyl24Pyrimidinediamine;
+formula     C14H18N4O3;
+InChIKey    IEDVJHCEMCRBQM-UHFFFAOYSA-N;
+MW          290.323;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

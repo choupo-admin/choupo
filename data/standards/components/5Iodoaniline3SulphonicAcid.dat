@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Iodoaniline-3-sulphonic acid  (C6H6INO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Iodoaniline3SulphonicAcid;
+formula     C6H6INO3S;
+InChIKey    CGCFRRXNQRHBGD-UHFFFAOYSA-N;
+MW          299.082;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

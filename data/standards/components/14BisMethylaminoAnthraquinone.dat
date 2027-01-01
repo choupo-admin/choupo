@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(methylamino)anthraquinone  (C16H14N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BisMethylaminoAnthraquinone;
+formula     C16H14N2O2;
+InChIKey    QOSTVEDABRQTSU-UHFFFAOYSA-N;
+MW          266.300;      // g/mol
+Tc          597.80;      // K
+Pc          27.183;      // bar
+omega       1.1788;      // -
+Tb          463.53;      // K
+HvapTb      25658.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7366106  1195.5883  -25.7267);
+    Trange        (410.0  483.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9940142  0.0005595  0);
+    Trange        (410.0  463.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

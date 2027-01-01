@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-methylthio-  (C6H6N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Methylthio;
+formula     C6H6N4S;
+InChIKey    UIJIQXGRFSPYQW-UHFFFAOYSA-N;
+MW          166.202;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3369788  0.00137884  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.482319;
+        B     4124.5366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.1915598 0.64247066 -0.00041610826 8.9656561e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

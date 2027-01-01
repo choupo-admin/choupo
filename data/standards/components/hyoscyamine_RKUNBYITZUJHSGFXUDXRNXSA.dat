@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hyoscyamine  (C17H23NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hyoscyamine_RKUNBYITZUJHSGFXUDXRNXSA;
+formula     C17H23NO3;
+InChIKey    RKUNBYITZUJHSG-FXUDXRNXSA-N;
+MW          289.375;      // g/mol
+Tc          902.00;      // K
+Pc          21.354;      // bar
+omega       1.2183;      // -
+Tb          713.06;      // K
+HvapTb      63408.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.818826  2232.0586  -127.692);
+    Trange        (200.0  733.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1444.9696 -1.0797965 0.00031026953);
+    Trange        (200.0  713.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0884361  0.00059255  0);
+    Trange        (200.0  713.1);
+}
+surfaceTension
+{
+    A     0.063858169;
+    B     0;
+    Tc    1097.01;
+    n     1.66323;
+    Tmin  200.0;
+    Tmax  713.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

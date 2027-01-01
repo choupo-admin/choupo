@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-bis(trifluoromethyl)-2,2-difluoro-1-bromovinylamine  (C4BrF8N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisTrifluoromethyl22Difluoro1Bromovinylamine;
+formula     C4BrF8N;
+InChIKey    XGKNGZMUVBAYOE-UHFFFAOYSA-N;
+MW          293.939;      // g/mol
+Tc          459.34;      // K
+Pc          31.036;      // bar
+omega       0.5645;      // -
+Tb          326.17;      // K
+HvapTb      27978.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7874104  1041.0624  -50.8785);
+    Trange        (200.0  346.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3416.9377 -7.1448296 0.0051615289);
+    Trange        (200.0  326.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1094554  0.00162238  0);
+    Trange        (200.0  326.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.030066;
+        B     1038.9971;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  326.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6757446;
+        D     -0.00366312;
+        E     0;
+        Tmin  200.0;
+        Tmax  326.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

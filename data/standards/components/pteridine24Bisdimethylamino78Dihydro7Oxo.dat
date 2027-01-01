@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4-bisdimethylamino-7,8-dihydro-7-oxo-  (C10H14N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine24Bisdimethylamino78Dihydro7Oxo;
+formula     C10H14N6O;
+InChIKey    GJXIRVNKIUVODA-UHFFFAOYSA-N;
+MW          234.263;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

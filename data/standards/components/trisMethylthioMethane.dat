@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(methylthio)methane  (C4H10S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisMethylthioMethane;
+formula     C4H10S3;
+CAS         5418-86-0;
+InChIKey    YFMZQCCTZUJXEB-UHFFFAOYSA-N;
+MW          154.304;      // g/mol
+Tc          761.98;      // K
+Pc          42.002;      // bar
+omega       0.3728;      // -
+Tb          507.62;      // K
+HvapTb      51357.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7179858  2132.9347  -54.9819);
+    Trange        (200.0  527.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1543.743 -1.2706754 0.00041526676);
+    Trange        (200.0  507.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1029436  0.00113399  0);
+    Trange        (200.0  507.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.044216;
+        B     1798.1714;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6132208;
+        D     -0.00110491;
+        E     0;
+        Tmin  200.0;
+        Tmax  507.6;
+    }
+}
+surfaceTension
+{
+    A     0.066298645;
+    B     0;
+    Tc    780.95;
+    n     1.12418;
+    Tmin  200.0;
+    Tmax  507.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.446164 0.5010924 -0.00024857177 3.2921269e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5560.0;      // J/mol ideal-gas
+    s_298     486.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group CH3S; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3S; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group S; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(methylsulfanyl)methane" "methane, tris(methylthio)-" "trimethyl trithioorthoformate" "orthoformic acid, trithio-, trimethyl ester" "trithiomethoxymethane" "methyl orthotrithioformate" "methane,tris(methylthio)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=79720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

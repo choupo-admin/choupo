@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chlorotricyclo[3.3.1.13,7decane-1-carboxylic acid, methyl ester  (C12H17ClO2, CAS 103549-35-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chlorotricyclo331137decane1CarboxylicAcidMethylEster;
+formula     C12H17ClO2;
+CAS         103549-35-5;
+InChIKey    RJENIKZEKAIMQS-UHFFFAOYSA-N;
+MW          228.716;      // g/mol
+Tc          823.81;      // K
+Pc          26.846;      // bar
+omega       0.5471;      // -
+Tb          590.11;      // K
+HvapTb      51398.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-219.61 2.09622 -0.0021788 9.193e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 2; } { group C; count 1; } { group COO; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CCl; count 1; } { group COO; count 1; } { group c-CH2; count 6; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 2; } { group C_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3-chloranyladamantane-1-carboxylate" "3-chlorotricyclo(3.3.1.13,7decane-1-carboxylic acid, methyl ester" "methyl 3-chloroadamantane-1-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -401650.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     553.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120680.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

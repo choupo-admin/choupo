@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-dimethyl-2,4-dioxapentane  (C5H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethoxypropane;
+formula     C5H12O2;
+CAS         77-76-9;
+InChIKey    HEWZVZIVELJPQZ-UHFFFAOYSA-N;
+MW          104.149;      // g/mol
+Tc          530.44;      // K
+Pc          34.079;      // bar
+omega       0.3084;      // -
+Tb          354.32;      // K
+HvapTb      32440.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0529363  1213.5371  -54.4706);
+    Trange        (230.0  374.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1015.3715 -0.64323002 0.00017404308);
+    Trange        (230.0  354.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8640661  0.00155776  0);
+    Trange        (230.0  354.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.177582;
+        B     1049.3097;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  354.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.358707;
+        D     -0.00249715;
+        E     0;
+        Tmin  230.0;
+        Tmax  354.3;
+    }
+}
+surfaceTension
+{
+    A     0.079783904;
+    B     0;
+    Tc    545.10;
+    n     1.61547;
+    Tmin  230.0;
+    Tmax  354.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.78509519 0.57975487 -0.00032316726 6.5901525e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -419720.0;      // J/mol ideal-gas
+    s_298     334.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "acetone dimethyl acetal" "propane, 2,2-dimethoxy-" "acetone, dimethyl acetal" "acetone dimethyl ketal" "acetone-dimethyl acetal" "acetone dimethylacetal" "propane,2-dimethoxy-" "acetone, dimethyl acetal (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050013y doi:10.1021/je060490w"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060490w"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-215940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

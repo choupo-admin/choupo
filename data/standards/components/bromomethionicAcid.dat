@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromomethionic acid  (CH3BrO6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromomethionicAcid;
+formula     CH3BrO6S2;
+InChIKey    FFUUYLZJSFQFNF-UHFFFAOYSA-N;
+MW          255.053;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

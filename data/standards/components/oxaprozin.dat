@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxaprozin  (C18H15NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxaprozin;
+formula     C18H15NO3;
+InChIKey    OFPXSFXSNFPTHF-UHFFFAOYSA-N;
+MW          293.322;      // g/mol
+Tc          952.78;      // K
+Pc          25.951;      // bar
+omega       1.1998;      // -
+Tb          742.45;      // K
+HvapTb      47397.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.936459  1912.4285  -89.9103);
+    Trange        (200.0  762.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8891365  0.00103481  0);
+    Trange        (200.0  742.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8820504;
+        D     4.27e-06;
+        E     0;
+        Tmin  200.0;
+        Tmax  742.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

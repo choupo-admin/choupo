@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethanolamine edta  (C16H31N3O11, CAS 60544-70-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethanolamineEdta;
+formula     C16H31N3O11;
+CAS         60544-70-9;
+InChIKey    YXSJRZBKSLLIOM-UHFFFAOYSA-N;
+MW          441.434;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.362 1.9945 -0.0011512 2.156e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group OH; count 3; } { group CH2N; count 3; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 3; } { group CH2N; count 3; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group OH; count 3; } { group COOH; count 4; } { group N; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanol;2-[2-[bis(2-hydroxy-2-oxoethyl)amino]ethyl-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "tea-edta" "ethylenediaminetetraacetic acid, mono(triethanolamine) salt" "tris(2-hydroxyethyl)ammonium trihydrogen ethylenediaminetetraacetate" "glycine, n,n'-1,2-ethanediylbis(n-(carboxymethyl)-, compd. with 2,2',2" "glycine, n,n'-1,2-ethanediylbis(n-(carboxymethyl)-, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" "2-[2-(bis(carboxymethyl)amino)ethyl-(carboxymethyl)amino]acetic acid; 2-(bis(2-hydroxyethyl)amino)ethanol" "2-[2-[bis(carboxymethyl)amino]ethyl-(carboxymethyl)amino]acetic acid; 2-[bis(2-hydroxyethyl)amino]ethanol" "tris(2-hydroxyethyl)ammonium trihydrogen ethylenediaminetetraacetate;tea-edta" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2140370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     1300.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1474680.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

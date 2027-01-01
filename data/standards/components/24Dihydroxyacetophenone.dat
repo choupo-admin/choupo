@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetophenone, 2,4-dihydroxy-  (C8H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihydroxyacetophenone;
+formula     C8H8O3;
+CAS         89-84-9;
+InChIKey    SULYEHHGGXARJS-UHFFFAOYSA-N;
+MW          152.149;      // g/mol
+Tc          829.49;      // K
+Pc          59.722;      // bar
+omega       0.9426;      // -
+Tb          595.28;      // K
+HvapTb      71748.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9724863  2332.5193  -125.653);
+    Trange        (420.0  615.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1680.743 -1.4549419 0.00045982291);
+    Trange        (420.0  595.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1950916  0.00143707  0);
+    Trange        (420.0  595.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5111122;
+        D     -0.00048249;
+        E     0;
+        Tmin  420.0;
+        Tmax  595.3;
+    }
+}
+surfaceTension
+{
+    A     0.059411751;
+    B     0;
+    Tc    915.81;
+    n     0.642462;
+    Tmin  420.0;
+    Tmax  595.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.77 0.96612 -0.00093662 3.6666e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439120.0;      // J/mol ideal-gas
+    s_298     440.83;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2,4-bis(oxidanyl)phenyl]ethanone" "resacetophenone" "4-acetylresorcinol" "2,4-dihydroxyacetophenone" "1-(2,4-dihydroxyphenyl)ethanone" "resoacetophenone" "1-acetyl-2,4-dihydroxybenzene" "ethanone, 1-(2,4-dihydroxyphenyl)-" "resorcinol, 4-acetyl-" "acetophenone, 2',4'-dihydroxy-" ".beta.-resacetophenone" "2-acetyl resorcinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-309270.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-acetyl-2-(L-tyrosyl)-  (C11H15N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Acetyl2LTyrosyl;
+formula     C11H15N3O3;
+InChIKey    YPJNYGZELBCPRQ-JTQLQIEISA-N;
+MW          237.259;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.6451307 1.1366138 -0.00069279465 1.4807882e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

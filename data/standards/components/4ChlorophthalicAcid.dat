@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorophthalic acid  (C8H5ClO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ChlorophthalicAcid;
+formula     C8H5ClO4;
+CAS         89-20-3;
+InChIKey    DVIPPHSQIBKWSA-UHFFFAOYSA-N;
+MW          200.574;      // g/mol
+Tc          852.40;      // K
+Pc          41.947;      // bar
+omega       1.2015;      // -
+Tb          644.53;      // K
+HvapTb      77923.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8603901  2405.4197  -149.047);
+    Trange        (540.0  664.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1932.2815 -1.8532966 0.00060974682);
+    Trange        (540.0  644.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5016232;
+        D     -0.00091684;
+        E     0;
+        Tmin  540.0;
+        Tmax  644.5;
+    }
+}
+surfaceTension
+{
+    A     0.056643574;
+    B     0;
+    Tc    991.59;
+    n     1.04577;
+    Tmin  540.0;
+    Tmax  644.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.114888 0.72506682 -0.0005366282 1.5243824e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -679073.0;      // J/mol ideal gas
+    s_298     443.206;      // J/(mol K) absolute
+    vaporisation { dH_298 111440.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 2; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 2; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylphthalic acid" "1,2-benzenedicarboxylic acid, 4-chloro-" "phthalic acid, 4-chloro-" "phthalic acid, 4-chloro- (8ci)" "p-chlorophthalic acid, 55%" "4-chlorobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylicacid, 4-chloro-" "k587" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

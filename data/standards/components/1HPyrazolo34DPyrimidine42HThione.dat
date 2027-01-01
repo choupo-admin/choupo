@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Pyrazolo[3,4-d]pyrimidine-4(2H)-thione  (C5H4N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HPyrazolo34DPyrimidine42HThione;
+formula     C5H4N4S;
+InChIKey    PYAOPMWCFSVFOT-UHFFFAOYSA-N;
+MW          152.175;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1896673  0.00142433  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.679533;
+        B     3885.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

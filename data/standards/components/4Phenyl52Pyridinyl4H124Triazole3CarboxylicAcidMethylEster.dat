@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-phenyl-5-(2-pyridinyl)-4H -1,2,4-triazole-3-carboxylic acid, methyl ester  (C15H12N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Phenyl52Pyridinyl4H124Triazole3CarboxylicAcidMethylEster;
+formula     C15H12N4O2;
+InChIKey    UGQGONWPXCLYCB-UHFFFAOYSA-N;
+MW          280.287;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1629.4632 -1.5737855 0.00054036484);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.720573;
+        B     3936.2148;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.081316885;
+    B     0;
+    Tc    1153.85;
+    n     2.42299;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

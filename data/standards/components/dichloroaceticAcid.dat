@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dichloroacetic acid  (C2H2Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dichloroaceticAcid;
+formula     C2H2Cl2O2;
+CAS         79-43-6;
+InChIKey    JXTHNDFMNIQAHM-UHFFFAOYSA-N;
+MW          128.936;      // g/mol
+Tc          689.30;      // K
+Pc          51.981;      // bar
+omega       0.5695;      // -
+Tb          470.69;      // K
+HvapTb      49580.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7835964  1952.8902  -61.9534);
+    Trange        (290.0  490.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1955.9195 -1.2240439 0.00031521646);
+    Trange        (290.0  470.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6026123  0.00144993  0);
+    Trange        (290.0  470.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.617622;
+        B     1629.3209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  470.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7249814;
+        D     -0.00098568;
+        E     0;
+        Tmin  290.0;
+        Tmax  470.7;
+    }
+}
+surfaceTension
+{
+    A     0.052755849;
+    B     0;
+    Tc    724.14;
+    n     0.566253;
+    Tmin  290.0;
+    Tmax  470.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.238803 0.16145822 -0.000105541 2.4499734e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -471640.0;      // J/mol ideal-gas
+    s_298     344.35;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(chloranyl)ethanoic acid" "dichloracetic acid" "2,2-dichloroacetic acid" "dichloroethanoic acid" "acetic acid, dichloro-" "urner's liquid" "bichloracetic acid" "dichlorethanoic acid" "bichloroacetic acid" "dca (acid)" "acetic acid, 2,2-dichloro-" "dichloro-acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2011.09.020"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-404250.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

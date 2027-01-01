@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylammonium acetate buffer  (C8H19NO2, CAS 5204-74-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylammoniumAcetateBuffer;
+formula     C8H19NO2;
+CAS         5204-74-0;
+InChIKey    AVBGNFCMKJOFIN-UHFFFAOYSA-N;
+MW          161.245;      // g/mol
+Tc          730.39;      // K
+Pc          25.328;      // bar
+omega       0.7474;      // -
+Tb          541.99;      // K
+HvapTb      52903.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.343 0.73238 -0.0001818 -6.78e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH2N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH2N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethylethanamine;ethanoic acid" "triethylammonium acetate solution" "teaa" "acetic acid, compd. with n,n-diethylethanamine (1:1)" "acetic acid - triethylamine solution 1:1" "acetic acid - triethylamine solution 2:1" "triethylamine : acetic acid 1:1 solution" "triethylamine : acetic acid 1:2 solution" "buffer solution 1 m ph 7.0 (volatile)" "acetic acid; n,n-diethylethanamine" "ethanamine, n,n-diethyl-, acetate" "n,n-diethylethanamine acetate (1:1)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -602810.0;      // J/mol ideal-gas
+    s_298     644.5;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-321410.0"; }
+}

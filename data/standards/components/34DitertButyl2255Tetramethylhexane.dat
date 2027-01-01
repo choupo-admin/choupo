@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2-tetra-tert-butylethane  (C18H38)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DitertButyl2255Tetramethylhexane;
+formula     C18H38;
+CAS         62850-21-9;
+InChIKey    RMASWOHNLWIUPT-UHFFFAOYSA-N;
+MW          254.502;      // g/mol
+Tc          720.07;      // K
+Pc          12.277;      // bar
+omega       0.4251;      // -
+Tb          541.81;      // K
+HvapTb      51412.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0926022  1825.8347  -95.0556);
+    Trange        (200.0  561.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (973.17068 -0.65100438 0.00017782886);
+    Trange        (200.0  541.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.944853  0.00126437  0);
+    Trange        (200.0  541.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.299487;
+        B     2548.0032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.133308;
+        D     -0.00040425;
+        E     0;
+        Tmin  200.0;
+        Tmax  541.8;
+    }
+}
+surfaceTension
+{
+    A     0.035978042;
+    B     0;
+    Tc    833.55;
+    n     0.945861;
+    Tmin  200.0;
+    Tmax  541.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-114.73 2.22904 -0.001649 4.896e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -460410.0;      // J/mol ideal-gas
+    s_298     682.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-ditert-butyl-2,2,5,5-tetramethyl-hexane" "hexane, 3,4-bis(1,1-dimethylethyl)-2,2,5,5-tetramethyl-" "1,1,2,2-tetra-t-butylethane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=107160.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

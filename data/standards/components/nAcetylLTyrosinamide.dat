@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-tyrosinamide  (C11H14N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLTyrosinamide;
+formula     C11H14N2O3;
+InChIKey    UECDWMGGNAYEKF-JTQLQIEISA-N;
+MW          222.244;      // g/mol
+Tc          927.04;      // K
+Pc          39.555;      // bar
+omega       1.3457;      // -
+Tb          713.19;      // K
+HvapTb      81066.4;      // J/mol
+Tm          498.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4845512  2409.6426  -175.186);
+    Trange        (498.0  733.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1991.1804 -2.37224 0.00090837222);
+    Trange        (498.0  713.2);
+}
+surfaceTension
+{
+    A     0.077224054;
+    B     0;
+    Tc    1097.22;
+    n     1.80681;
+    Tmin  498.0;
+    Tmax  713.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.10224 1.0545854 -0.00067323968 1.5941897e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.03.015"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

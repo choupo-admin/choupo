@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid, 3,3-dimethyl-7-oxo-6-(2-phenylacetamido)-, 4-oxide, stereoisomer  (C16H18N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Thia1Azabicyclo320Heptane2CarboxylicAcid33Dimethyl7Oxo62Phe;
+formula     C16H18N2O5S;
+InChIKey    FCZNNHHXCFARDY-RRJWCGLDSA-N;
+MW          350.389;      // g/mol
+Tm          437.15;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je900326e"; confidence measured; }
+}

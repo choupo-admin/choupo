@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-amino-1-isopropyl-  (C4H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Amino1Isopropyl;
+formula     C4H9N5;
+InChIKey    SYZTYGNWUNKTRN-UHFFFAOYSA-N;
+MW          127.151;      // g/mol
+Tb          749.39;      // K
+HvapTb      67199.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8103946  2316.014  -140.665);
+    Trange        (200.0  769.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1883767  0.00131002  0);
+    Trange        (200.0  749.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

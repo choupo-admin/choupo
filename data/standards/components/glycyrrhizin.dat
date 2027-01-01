@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycyrrhizin  (C42H62O16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycyrrhizin;
+formula     C42H62O16;
+InChIKey    LPLVUJXQOOQHMX-QNEPSFRFSA-N;
+MW          822.942;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

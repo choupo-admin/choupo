@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Butylpropanamide  (C7H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nButylpropanamide;
+formula     C7H15NO;
+CAS         2955-67-1;
+InChIKey    XQZDWKBCGAJXLC-UHFFFAOYSA-N;
+MW          129.203;      // g/mol
+Tc          719.67;      // K
+Pc          30.390;      // bar
+omega       0.6375;      // -
+Tb          518.14;      // K
+HvapTb      56213.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6341066  1958.6448  -94.9561);
+    Trange        (200.0  538.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1220.6854 -1.1199171 0.00039835046);
+    Trange        (200.0  518.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0278471  0.00197202  0);
+    Trange        (200.0  518.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.511901;
+        B     2597.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4033076;
+        D     -0.00140072;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.1;
+    }
+}
+surfaceTension
+{
+    A     0.056145013;
+    B     0;
+    Tc    797.13;
+    n     1.26874;
+    Tmin  200.0;
+    Tmax  518.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -330098.5;      // J/mol ideal gas
+    s_298     460.798;      // J/(mol K) absolute
+    vaporisation { dH_298 74489.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.674 0.71704 -0.0003869 7.356e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-butylpropionamide" "n-n-butylpropionamide" "propanamide, n-butyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

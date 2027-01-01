@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-2-pentylnonylamine  (C16H35N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl2Pentylnonylamine;
+formula     C16H35N;
+CAS         99916-30-0;
+InChIKey    OCKPWMNLYXGKSL-UHFFFAOYSA-N;
+MW          241.463;      // g/mol
+Tc          710.89;      // K
+Pc          13.242;      // bar
+omega       0.7638;      // -
+Tb          556.35;      // K
+HvapTb      54468.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.175797  1891.8949  -102.672);
+    Trange        (200.0  576.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1065.5074 -1.0004751 0.00035857015);
+    Trange        (200.0  556.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8517074  0.00129833  0);
+    Trange        (200.0  556.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.310717;
+        B     1970.7611;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5558714;
+        D     -0.00138713;
+        E     0;
+        Tmin  200.0;
+        Tmax  556.4;
+    }
+}
+surfaceTension
+{
+    A     0.052510113;
+    B     0;
+    Tc    855.93;
+    n     1.61458;
+    Tmin  200.0;
+    Tmax  556.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.600841 1.8430741 -0.0011074177 2.6126517e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -311320.0;      // J/mol ideal-gas
+    s_298     785.79;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 11; } { group CH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-2-pentyl-nonan-1-amine" "n,n-dimethyl-2-pentylnonan-1-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=192180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

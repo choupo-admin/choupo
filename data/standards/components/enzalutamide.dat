@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Enzalutamide  (C21H16F4N4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        enzalutamide;
+formula     C21H16F4N4O2S;
+InChIKey    WXCXUHSOUPDCQV-UHFFFAOYSA-N;
+MW          464.437;      // g/mol
+Tm          413.65;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.690729  0.00022758  0);
+    Trange        (413.6  550.0);
+}
+surfaceTension
+{
+    A     0.11920691;
+    B     0;
+    Tc    1153.85;
+    n     3.52893;
+    Tmin  413.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2018.05.020"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

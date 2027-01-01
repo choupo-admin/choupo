@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 2-amino-1-hydroxy-  (C4H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino1Butanol;
+formula     C4H11NO;
+CAS         96-20-8;
+InChIKey    JCBPETKZIGVZRE-UHFFFAOYSA-N;
+MW          89.138;      // g/mol
+Tc          630.09;      // K
+Pc          47.892;      // bar
+omega       0.8308;      // -
+Tb          451.82;      // K
+HvapTb      53338.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.993408  1822.8302  -86.3565);
+    Trange        (280.0  471.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1338.6015 -1.4135048 0.00056063412);
+    Trange        (280.0  451.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6289701  0.00272957  0);
+    Trange        (280.0  451.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2970438;
+        D     -0.00100076;
+        E     0;
+        Tmin  280.0;
+        Tmax  451.8;
+    }
+}
+surfaceTension
+{
+    A     0.061802915;
+    B     0;
+    Tc    695.11;
+    n     0.974844;
+    Tmin  280.0;
+    Tmax  451.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.5928728 0.53081864 -0.00028805671 5.3979257e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -259758.0;      // J/mol ideal gas
+    s_298     397.607;      // J/(mol K) absolute
+    vaporisation { dH_298 60765.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylbutan-1-ol" "2-aminobutan-1-ol" "1-butanol, 2-amino-" "2-aminobutyl alcohol" "1-(hydroxymethyl)propylamine" "2-aminobutanol" "1-hydroxy-2-butylamine" "butanol-2-amine" "dl-2-amino-1-butanol" "2-amino-1-hydroxybutane" "(-)-2-aminobutanol" "2-amino-n-butyl alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

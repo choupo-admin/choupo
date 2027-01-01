@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7-dihydroxycoumarin  (C9H6O4, CAS 2732-18-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        57Dihydroxycoumarin;
+formula     C9H6O4;
+CAS         2732-18-5;
+InChIKey    KIQQFVJHWNCGAU-UHFFFAOYSA-N;
+MW          178.143;      // g/mol
+Tc          909.44;      // K
+Pc          60.186;      // bar
+omega       1.0703;      // -
+Tb          662.94;      // K
+HvapTb      72343.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.61 1.1058 -0.00115736 4.672e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 4; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,7-bis(oxidanyl)chromen-2-one" "5,7-dihydroxy-2h-chromen-2-one" "5,7-dihydroxychromen-2-one" "5,7-dihydroxy-coumarin" "coumarin derivative, 1a" "5,7-dihydroxy-chromen-2-one" "5,7-dihydroxy-1-benzopyran-2-one" "2h-1-benzopyran-2-one, 5,7-dihydroxy-" "coumarin,5,7-dihydroxy- (6ci,7ci,8ci);5,7-dihydroxy-2h-chromen-2-one;2h-1-benzopyran-2-one,5,7-dihydroxy-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -518850.0;      // J/mol ideal-gas
+    s_298     393.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-381410.0"; }
+}

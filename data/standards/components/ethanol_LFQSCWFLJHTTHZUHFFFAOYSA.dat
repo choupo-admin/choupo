@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanol  (C2H6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanol_LFQSCWFLJHTTHZUHFFFAOYSA;
+formula     C2H6O;
+InChIKey    LFQSCWFLJHTTHZ-UHFFFAOYSA-N;
+MW          46.069;      // g/mol
+Tc          514.20;      // K
+Pc          61.410;      // bar
+omega       0.6421;      // -
+Tb          351.44;      // K
+HvapTb      39725.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.600137  1257.5883  -77.8426);
+    Trange        (200.0  371.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1109.0228 -1.1807706 0.00049884091);
+    Trange        (200.0  351.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  3.8248767  0.002568628  1.4893e-06);
+    Trange        (200.0  351.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.527549;
+        B     1699.6866;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  351.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.0239536;
+        D     -0.003471094;
+        E     2.8511e-06;
+        Tmin  200.0;
+        Tmax  351.4;
+    }
+}
+surfaceTension
+{
+    A     0.047642787;
+    B     0;
+    Tc    514.20;
+    n     0.878354;
+    Tmin  200.0;
+    Tmax  351.4;
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2018.04.021 doi:10.1016/j.jct.2013.03.002 doi:10.1021/je049771z"; confidence measured; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2018.04.021 doi:10.1016/j.jct.2013.03.002 doi:10.1021/je049771z"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2005.04.003 doi:10.1016/j.fluid.2005.07.010 doi:10.1016/j.fluid.2007.06.008 doi:10.1016/j.fluid.2012.11.004 doi:10.1016/j.fluid.2012.11.040 doi:10.1016/j.fluid.2012.12.022 doi:10.1016/j.fluid.2017.03.010 doi:10.1016/j.jct.2007.09.002 doi:10.1016/j.jct.2012.08.009 doi:10.1016/j.jct.2013.07.012 doi:10.1016/j.jct.2016.01.008 doi:10.1021/je0201018 doi:10.1021/je034227w"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2005.01.002 doi:10.1016/j.fluid.2005.01.007 doi:10.1016/j.fluid.2005.02.015 doi:10.1016/j.fluid.2005.03.016 doi:10.1016/j.fluid.2005.04.003 doi:10.1016/j.fluid.2005.07.008 doi:10.1016/j.fluid.2005.07.010 doi:10.1016/j.fluid.2006.03.018 doi:10.1016/j.fluid.2006.07.007 doi:10.1016/j.fluid.2006.08.018 doi:10.1016/j.fluid.2007.06.008 doi:10.1016/j.fluid.2008.06.004 doi:10.1016/j.fluid.2010.11.026 doi:10.1016/j.fluid.2011.07.002 doi:10.1016/j.fluid.2012.11.004 doi:10.1016/j.fluid.2012.11.026 doi:10.1016/j.fluid.2012.11.040 doi:10.1016/j.fluid.2012.12.022 doi:10.1016/j.fluid.2013.06.044 doi:10.1016/j.fluid.2014.05.018 doi:10.1016/j.fluid.2014.10.028 doi:10.1016/j.fluid.2015.03.009 doi:10.1016/j.fluid.2015.09.030 doi:10.1016/j.fluid.2016.08.022 doi:10.1016/j.fluid.2017.03.010 doi:10.1016/j.fluid.2017.04.014 doi:10.1016/j.fluid.2017.10.001 doi:10.1016/j.jct.2005.04.006 doi:10.1016/j.jct.2005.07.015 doi:10.1016/j.jct.2005.08.001 doi:10.1016/j.jct.2005.08.011 doi:10.1016/j.jct.2007.09.002 doi:10.1016/j.jct.2010.07.014 doi:10.1016/j.jct.2012.08.009 doi:10.1016/j.jct.2012.09.032 doi:10.1016/j.jct.2013.07.012 doi:10.1016/j.jct.2013.09.046 doi:10.1016/j.jct.2015.02.006 doi:10.1016/j.jct.2016.01.008 doi:10.1016/j.jct.2017.07.021 doi:10.1016/j.jct.2019.105884 doi:10.1016/j.tca.2008.11.005 doi:10.1016/j.tca.2014.09.011 doi:10.1021/acs.jced.5b00064 doi:10.1021/acs.jced.6b00180 doi:10.1021/acs.jced.6b00293 doi:10.1021/acs.jced.6b00384 doi:10.1021/acs.jced.7b00078 doi:10.1021/acs.jced.7b00119 doi:10.1021/acs.jced.7b00740 doi:10.1021/acs.jced.7b00827 doi:10.1021/acs.jced.7b00875 doi:10.1021/acs.jced.7b00892 doi:10.1021/acs.jced.8b00005 doi:10.1021/acs.jced.8b00033 doi:10.1021/acs.jced.8b00182 doi:10.1021/acs.jced.8b00680 doi:10.1021/acs.jced.8b01000 doi:10.1021/je0201018 doi:10.1021/je025556b doi:10.1021/je025621h doi:10.1021/je0302248 doi:10.1021/je0341256 doi:10.1021/je034136z doi:10.1021/je034197x doi:10.1021/je034227w doi:10.1021/je060002k doi:10.1021/je0601309 doi:10.1021/je060163o doi:10.1021/je0603574 doi:10.1021/je100624p doi:10.1021/je200039y doi:10.1021/je2005209 doi:10.1021/je200816z doi:10.1021/je200868y doi:10.1021/je2008704 doi:10.1021/je200921u doi:10.1021/je201140q doi:10.1021/je300347z doi:10.1021/je300696c doi:10.1021/je3007138 doi:10.1021/je300810p doi:10.1021/je300886k doi:10.1021/je400065j doi:10.1021/je400214b doi:10.1021/je400238j doi:10.1021/je400683g doi:10.1021/je400791n doi:10.1021/je4008712 doi:10.1021/je500731x doi:10.1021/je700322p doi:10.1021/je7003947 doi:10.1021/je800145h doi:10.1021/je800535c doi:10.1021/je800548t doi:10.1021/je9004068 doi:10.1021/je900470r doi:10.1021/je900719z doi:10.1021/je900998f"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2011.10.009"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2008.09.004 doi:10.1016/j.fluid.2016.06.024 doi:10.1016/j.jct.2004.12.010 doi:10.1016/j.jct.2011.06.019 doi:10.1016/j.jct.2015.09.012 doi:10.1016/j.jct.2017.03.027 doi:10.1016/j.tca.2006.10.025 doi:10.1021/je100671v doi:10.1021/je2013473"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-005-8089-2 doi:10.1016/j.fluid.2005.05.012 doi:10.1016/j.fluid.2005.07.010 doi:10.1016/j.fluid.2006.01.008 doi:10.1016/j.fluid.2006.01.030 doi:10.1016/j.fluid.2006.02.023 doi:10.1016/j.fluid.2016.08.022 doi:10.1016/j.jct.2005.04.019 doi:10.1016/j.jct.2005.06.011 doi:10.1016/j.jct.2005.07.008 doi:10.1016/j.jct.2005.10.022 doi:10.1016/j.jct.2005.12.010 doi:10.1016/j.jct.2006.03.010 doi:10.1016/j.jct.2006.03.018 doi:10.1016/j.jct.2006.10.016 doi:10.1016/j.jct.2008.03.013 doi:10.1016/j.jct.2009.06.023 doi:10.1016/j.jct.2010.03.022 doi:10.1016/j.jct.2012.02.027 doi:10.1016/j.jct.2012.08.024 doi:10.1016/j.jct.2012.10.008 doi:10.1016/j.jct.2013.09.006 doi:10.1016/j.jct.2013.09.044 doi:10.1016/j.jct.2013.11.026 doi:10.1016/j.jct.2015.04.027 doi:10.1016/j.jct.2015.08.036 doi:10.1016/j.jct.2016.12.036 doi:10.1016/j.jct.2017.07.022 doi:10.1016/j.jct.2018.02.022 doi:10.1016/j.jct.2019.02.019 doi:10.1016/j.jct.2019.04.023 doi:10.1021/acs.jced.5b00152 doi:10.1021/acs.jced.5b00162 doi:10.1021/acs.jced.5b00259 doi:10.1021/acs.jced.5b01000 doi:10.1021/acs.jced.6b00096 doi:10.1021/acs.jced.6b00563 doi:10.1021/acs.jced.7b00267 doi:10.1021/acs.jced.7b00299 doi:10.1021/acs.jced.7b00944 doi:10.1021/acs.jced.8b00086 doi:10.1021/acs.jced.8b00793 doi:10.1021/acs.jced.8b00939 doi:10.1021/acs.jced.8b00965 doi:10.1021/acs.jced.8b01012 doi:10.1021/je030226s doi:10.1021/je0341413 doi:10.1021/je034203p doi:10.1021/je0342825 doi:10.1021/je049556i doi:10.1021/je049655w doi:10.1021/je049808f doi:10.1021/je049912x doi:10.1021/je0500025 doi:10.1021/je050010l doi:10.1021/je050031f doi:10.1021/je0500633 doi:10.1021/je0501639 doi:10.1021/je0502344 doi:10.1021/je050367p doi:10.1021/je050389b doi:10.1021/je050463q doi:10.1021/je060123k doi:10.1021/je060126x doi:10.1021/je060228n doi:10.1021/je1000796 doi:10.1021/je100159m doi:10.1021/je100671v doi:10.1021/je100687x doi:10.1021/je100848r doi:10.1021/je100967k doi:10.1021/je101173w doi:10.1021/je1013476 doi:10.1021/je200600p doi:10.1021/je200707b doi:10.1021/je200922s doi:10.1021/je201009c doi:10.1021/je201116t doi:10.1021/je201152j doi:10.1021/je201222n doi:10.1021/je300557g doi:10.1021/je301095j doi:10.1021/je400630f doi:10.1021/je400968v doi:10.1021/je401124t doi:10.1021/je500380x doi:10.1021/je500594z doi:10.1021/je501133u doi:10.1021/je700430g doi:10.1021/je700618y doi:10.1021/je800150h doi:10.1021/je8003194 doi:10.1021/je800633a doi:10.1021/je8008254 doi:10.1021/je800899w doi:10.1021/je800925v doi:10.1021/je800930v doi:10.1021/je800942u doi:10.1021/je900535d doi:10.1021/je900998f"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.06.004 doi:10.1016/j.fluid.2019.112263 doi:10.1021/acs.jced.8b01147 doi:10.1021/je301171y doi:10.1021/je400268t"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.07.010 doi:10.1016/j.fluid.2013.10.060 doi:10.1016/j.jct.2010.03.022 doi:10.1016/j.jct.2011.04.005 doi:10.1016/j.jct.2011.10.013 doi:10.1016/j.jct.2012.01.023 doi:10.1016/j.jct.2012.02.017 doi:10.1016/j.jct.2012.02.027 doi:10.1016/j.jct.2013.04.015 doi:10.1016/j.jct.2014.07.001 doi:10.1016/j.jct.2016.06.004 doi:10.1016/j.jct.2018.08.004 doi:10.1016/j.jct.2019.03.014 doi:10.1016/j.tca.2019.178383 doi:10.1021/acs.jced.5b00903 doi:10.1021/acs.jced.8b00086 doi:10.1021/acs.jced.8b01000 doi:10.1021/je025639s doi:10.1021/je034053i doi:10.1021/je050519g doi:10.1021/je0601208 doi:10.1021/je060139a doi:10.1021/je200215d doi:10.1021/je200793z doi:10.1021/je201009c doi:10.1021/je400004j doi:10.1021/je400683g doi:10.1021/je500205z doi:10.1021/je700215z doi:10.1021/je700647x"; confidence measured; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

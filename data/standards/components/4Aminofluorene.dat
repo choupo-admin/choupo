@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorene, 4-amino-  (C13H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminofluorene;
+formula     C13H11N;
+CAS         7083-63-8;
+InChIKey    NNHRVRJFHLVIIV-UHFFFAOYSA-N;
+MW          181.238;      // g/mol
+Tc          891.05;      // K
+Pc          35.473;      // bar
+omega       0.6672;      // -
+Tb          636.97;      // K
+HvapTb      57723.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.031275  2180.6952  -95.2607);
+    Trange        (200.0  657.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3038286  0.00128566  0);
+    Trange        (200.0  637.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.316443;
+        B     2851.8638;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0191816;
+        D     0.00027308;
+        E     0;
+        Tmin  200.0;
+        Tmax  637.0;
+    }
+}
+surfaceTension
+{
+    A     0.062823735;
+    B     0;
+    Tc    979.96;
+    n     0.979764;
+    Tmin  200.0;
+    Tmax  637.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.29 1.161 -0.00095648 3.181e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   266250.0;      // J/mol ideal-gas
+    s_298     394.88;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group ACCH2; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACNH2; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9h-fluoren-4-amine" "fluoren-4-amine" "9h-fluoren-4-amine (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=413620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

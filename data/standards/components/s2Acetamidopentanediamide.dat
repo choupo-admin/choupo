@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-acetamidopentanediamide  (C7H13N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s2Acetamidopentanediamide;
+formula     C7H13N3O3;
+InChIKey    TWPOMVPGGXUNKI-YFKPBYRVSA-N;
+MW          187.199;      // g/mol
+Tm          465.50;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.03.015"; confidence measured; }
+}

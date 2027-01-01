@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: zr 777  (C18H28O2, CAS 37882-31-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        zr777;
+formula     C18H28O2;
+CAS         37882-31-8;
+InChIKey    FZRBKIRIBLNOAM-UHFFFAOYSA-N;
+MW          276.42;      // g/mol
+Tc          856.85;      // K
+Pc          14.048;      // bar
+omega       0.7604;      // -
+Tb          667.10;      // K
+HvapTb      62147.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.705 1.61688 -0.00103303 2.5989e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CHtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } { group dCH; count 3; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-ynyl 3,7,11-trimethyldodeca-2,4-dienoate" "2-propynyl 3,7,11-trimethyl-2,4-dodecadienoate" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, 2-propynyl ester" "2,4-dodecadienoic acid, 3,7,11-trimethyl-, 2-propynyl ester, (2e,4e)-" "2,4-dodecadienoicacid, 3,7,11-trimethyl-, 2-propynyl ester, (2e,4e)- (9ci); 2,4-dodecadienoicacid, 3,7,11-trimethyl-, 2-propynyl ester, (e,e)-; ent 70531; enstar;kinoprene; xr 777; zr 77" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226140.0;      // J/mol ideal-gas
+    s_298     841.55;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=160390.0"; }
+}

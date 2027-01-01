@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanosine  (C10H13N5O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanosine;
+formula     C10H13N5O5;
+InChIKey    NYHBQMYGNKIUIF-UUOKFMHZSA-N;
+MW          283.244;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

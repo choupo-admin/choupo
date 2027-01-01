@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(4-bromo-2,5-dichlorophenyl) O-methyl phenylphosphonothioate  (C13H10BrCl2O2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        o4Bromo25DichlorophenylOMethylPhenylphosphonothioate;
+formula     C13H10BrCl2O2PS;
+InChIKey    CVRALZAYCYJELZ-UHFFFAOYSA-N;
+MW          412.059;      // g/mol
+Tb          741.85;      // K
+HvapTb      59182.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4694947  2135.9741  -125.193);
+    Trange        (350.0  761.9);
+}
+surfaceTension
+{
+    A     0.072461237;
+    B     0;
+    Tc    1141.31;
+    n     2.31614;
+    Tmin  350.0;
+    Tmax  741.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

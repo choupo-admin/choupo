@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-cellobiose  (C12H22O11)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dCellobiose;
+formula     C12H22O11;
+InChIKey    GUBGYTABKSRVRQ-QRZGKKJRSA-N;
+MW          342.297;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

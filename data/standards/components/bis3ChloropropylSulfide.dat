@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3-chloropropyl)sulfide  (C6H12Cl2S, CAS 55882-21-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis3ChloropropylSulfide;
+formula     C6H12Cl2S;
+CAS         55882-21-8;
+InChIKey    VDTHWBLOSZIMMN-UHFFFAOYSA-N;
+MW          187.122;      // g/mol
+Tc          682.77;      // K
+Pc          29.187;      // bar
+omega       0.4875;      // -
+Tb          480.52;      // K
+HvapTb      44537.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.816 0.58179 -0.0003032 5.06e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2Cl; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group Cl; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3-(3-chloranylpropylsulfanyl)propane" "bis(3-chloropropyl) sulfide" "propane, 1,1'-thiobis[3-chloro-" "propane, 1,1'-thiobis(3-chloro-" "propane,1,1'-thiobis[3-chloro- (9ci)" "1-chloro-3-(3-chloropropylsulfanyl)propane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -156780.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     517.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8900.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-difluorobutane  (C4H8F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Difluorobutane;
+formula     C4H8F2;
+CAS         353-81-1;
+InChIKey    IIADOUMJKYSCPM-UHFFFAOYSA-N;
+MW          94.104;      // g/mol
+Tc          459.46;      // K
+Pc          35.728;      // bar
+omega       0.2312;      // -
+Tb          299.36;      // K
+HvapTb      27521.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1600407  1075.9196  -40.3771);
+    Trange        (200.0  319.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1669.5863 -3.2036966 0.0021987972);
+    Trange        (200.0  299.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4430819  0.00211237  0);
+    Trange        (200.0  299.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.061696;
+        B     895.44562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  299.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5595032;
+        D     -0.00300479;
+        E     0;
+        Tmin  200.0;
+        Tmax  299.4;
+    }
+}
+surfaceTension
+{
+    A     0.17295473;
+    B     0;
+    Tc    460.56;
+    n     2.46857;
+    Tmin  200.0;
+    Tmax  299.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.525014 0.55136344 -0.0004079725 1.2666504e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -522812.5;      // J/mol ideal gas
+    s_298     348.816;      // J/(mol K) absolute
+    vaporisation { dH_298 28749.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group F; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(fluoranyl)butane" "butane, 2,2-difluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

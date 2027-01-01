@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Piperidinedicarboxylic acid, 1-carboxymethyl-  (C9H13NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26PiperidinedicarboxylicAcid1Carboxymethyl;
+formula     C9H13NO6;
+InChIKey    CEGYEDWIMPVPSA-UHFFFAOYSA-N;
+MW          231.204;      // g/mol
+Tc          892.73;      // K
+Pc          35.856;      // bar
+omega       1.6503;      // -
+Tb          707.74;      // K
+HvapTb      87721.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.747054  2457.471  -189.43);
+    Trange        (200.0  727.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2207.4426 -2.7809318 0.0011913996);
+    Trange        (200.0  707.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.853516 0.8256222 -0.00043913989 6.5269446e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

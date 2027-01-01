@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Orotic acid cyclohexylamide  (C11H15N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oroticAcidCyclohexylamide;
+formula     C11H15N3O3;
+InChIKey    WCGRNRHZLKSKCU-UHFFFAOYSA-N;
+MW          237.259;      // g/mol
+surfaceTension
+{
+    A     0.12177175;
+    B     0;
+    Tc    1153.85;
+    n     3.11187;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

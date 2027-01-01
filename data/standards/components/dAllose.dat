@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Allose  (C6H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dAllose;
+formula     C6H12O6;
+InChIKey    GZCGUPFRVQAUEE-BGPJRJDNSA-N;
+MW          180.156;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2439.4589 -3.4979749 0.0016339469);
+    Trange        (410.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (55.209132 0.6892818 -0.00029225414 9.8465782e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

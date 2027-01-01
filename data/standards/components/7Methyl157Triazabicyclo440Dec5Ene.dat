@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-methyl-1,5,7-triazabicyclo[4.4.0]dec-5-ene  (C8H15N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Methyl157Triazabicyclo440Dec5Ene;
+formula     C8H15N3;
+InChIKey    OEBXWWBYZJNKRK-UHFFFAOYSA-N;
+MW          153.229;      // g/mol
+Tc          773.55;      // K
+Pc          39.456;      // bar
+omega       0.5358;      // -
+Tb          536.10;      // K
+HvapTb      53732.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.529687  2095.7987  -72.8356);
+    Trange        (290.0  556.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1300.4027 -0.9750726 0.00028717602);
+    Trange        (290.0  536.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

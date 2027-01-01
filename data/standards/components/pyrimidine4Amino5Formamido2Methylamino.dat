@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-formamido-2-methylamino-  (C6H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Formamido2Methylamino;
+formula     C6H9N5O;
+InChIKey    ZTPQFMAPYQPFFE-UHFFFAOYSA-N;
+MW          167.172;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.25696938 0.57274911 -0.00031973875 4.8618162e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   79932.5;      // J/mol ideal gas
+    s_298     378.641;      // J/(mol K) absolute
+    vaporisation { dH_298 80746.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine  (C7H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamine;
+formula     C7H9N;
+CAS         100-46-9;
+InChIKey    WGQKYBSKWIADBV-UHFFFAOYSA-N;
+MW          107.156;      // g/mol
+Tc          682.15;      // K
+Pc          44.326;      // bar
+omega       0.4128;      // -
+Tb          456.60;      // K
+HvapTb      45530.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5365298  1799.6052  -59.408);
+    Trange        (290.0  476.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1211.3541 -0.70466144 -0.00025318851);
+    Trange        (290.0  456.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9688968  0.00121783  0);
+    Trange        (290.0  456.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.074994;
+        B     1387.1192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  456.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6115298;
+        D     -0.00077796;
+        E     0;
+        Tmin  290.0;
+        Tmax  456.6;
+    }
+}
+surfaceTension
+{
+    A     0.052011927;
+    B     0;
+    Tc    702.46;
+    n     0.647521;
+    Tmin  290.0;
+    Tmax  456.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.537522 0.67645914 -0.00049119687 1.4576903e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   82510.0;      // J/mol ideal-gas
+    s_298     373.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenylmethanamine" "benzenemethanamine" "alpha-aminotoluene" "monobenzylamine" "1-phenylmethanamine" "(phenylmethyl)amine" "(aminomethyl)benzene" "phenylmethylamine" "moringine" "n-benzylamine" "omega-aminotoluene" "benzyl amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800603z"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.08.001 doi:10.1016/j.jct.2018.02.018 doi:10.1016/j.tca.2014.03.027 doi:10.1021/acs.jced.6b00667 doi:10.1021/je500283s"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.03.027 doi:10.1016/j.tca.2014.10.018"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.08.001 doi:10.1021/acs.jced.6b00667"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300382a"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=186920.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

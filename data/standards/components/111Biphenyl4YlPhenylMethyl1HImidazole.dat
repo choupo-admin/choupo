@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-([1,1'-biphenyl]-4-yl(phenyl)methyl)-1H-imidazole  (C22H18N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Biphenyl4YlPhenylMethyl1HImidazole;
+formula     C22H18N2;
+InChIKey    OCAPBUJLXMYKEJ-UHFFFAOYSA-N;
+MW          310.400;      // g/mol
+Tm          423.00;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9950831  0.00083327  0);
+    Trange        (423.0  550.0);
+}
+surfaceTension
+{
+    A     0.081666017;
+    B     0;
+    Tc    1153.85;
+    n     2.27033;
+    Tmin  423.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2010.07.001"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

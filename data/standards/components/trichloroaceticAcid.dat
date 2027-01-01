@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloroacetic acid  (C2HCl3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trichloroaceticAcid;
+formula     C2HCl3O2;
+CAS         76-03-9;
+InChIKey    YNJBWRMUSHSURL-UHFFFAOYSA-N;
+MW          163.378;      // g/mol
+Tc          683.94;      // K
+Pc          50.086;      // bar
+omega       0.5594;      // -
+Tb          467.43;      // K
+HvapTb      49161.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7907462  1948.1517  -60.2914);
+    Trange        (340.0  487.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2030.5045 -1.2081167 0.00029540383);
+    Trange        (340.0  467.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.097555;
+        B     1897.8035;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  467.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8217472;
+        D     -0.00114619;
+        E     0;
+        Tmin  340.0;
+        Tmax  467.4;
+    }
+}
+surfaceTension
+{
+    A     0.048973739;
+    B     0;
+    Tc    719.12;
+    n     0.696394;
+    Tmin  340.0;
+    Tmax  467.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (78.912805 0.11468118 -8.7718529e-05 2.2434783e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439904.0;      // J/mol ideal gas
+    s_298     383.429;      // J/(mol K) absolute
+    vaporisation { dH_298 61077.0; }
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group Cl; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-tris(chloranyl)ethanoic acid" "acetic acid, trichloro-" "trichloroethanoic acid" "aceto-caustin" "trichloressigsaeure" "konesta" "acide trichloracetique" "trichloracetic acid" "acido tricloroacetico" "tca" "amchem grass killer" "tecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

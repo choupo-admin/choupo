@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorophenyl acridine-9-carboxylate  (C20H12FNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2FluorophenylAcridine9Carboxylate;
+formula     C20H12FNO2;
+InChIKey    JRLCLWJLELVHKF-UHFFFAOYSA-N;
+MW          317.319;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9241053  0.0009542  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.760747;
+        B     3770.4458;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.071481565;
+    B     0;
+    Tc    1153.85;
+    n     1.98219;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

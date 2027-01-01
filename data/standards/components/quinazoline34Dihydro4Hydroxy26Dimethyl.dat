@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-2,6-dimethyl-  (C10H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy26Dimethyl;
+formula     C10H12N2O;
+InChIKey    QRVKJRSCJZTUEU-UHFFFAOYSA-N;
+MW          176.219;      // g/mol
+Tc          835.74;      // K
+Pc          39.906;      // bar
+omega       1.0549;      // -
+Tb          624.08;      // K
+HvapTb      63061.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.379653  2262.1  -106.904);
+    Trange        (200.0  644.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1473.6565 -1.2830216 0.00042526393);
+    Trange        (200.0  624.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.606944 0.9238761 -0.00063759236 1.7258251e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

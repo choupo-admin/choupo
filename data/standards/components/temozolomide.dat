@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Temozolomide  (C6H6N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        temozolomide;
+formula     C6H6N6O2;
+InChIKey    BPEGJWRSRHCHSN-UHFFFAOYSA-N;
+MW          194.154;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

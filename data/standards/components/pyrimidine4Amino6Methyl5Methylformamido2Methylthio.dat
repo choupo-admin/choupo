@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-6-methyl-5-methylformamido-2-methylthio-  (C8H12N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino6Methyl5Methylformamido2Methylthio;
+formula     C8H12N4OS;
+InChIKey    PPBONNYAAIYMMS-UHFFFAOYSA-N;
+MW          212.271;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

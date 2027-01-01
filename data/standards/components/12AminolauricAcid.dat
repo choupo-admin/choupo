@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 12-aminolauric acid  (C12H25NO2, CAS 693-57-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12AminolauricAcid;
+formula     C12H25NO2;
+CAS         693-57-2;
+InChIKey    PBLZLIFKVPJDCO-UHFFFAOYSA-N;
+MW          215.337;      // g/mol
+Tc          878.99;      // K
+Pc          20.218;      // bar
+omega       1.1341;      // -
+Tb          692.20;      // K
+HvapTb      70111.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.071 1.2565 -0.000745 1.706e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 11; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "12-azanyldodecanoic acid" "12-aminododecanoic acid" "12-amino-dodecanoic acid" "dodecanoic acid, 12-amino-" ".omega.-aminolauric acid" "omega-aminododecanoic acid" "12-aminododecanoicacid;12-aminolauric acid;l-aminolauric acid;w-aminododecanoic acid;w-aminolauric acid;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -607490.0;      // J/mol ideal-gas
+    s_298     728.16;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-227300.0"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-heptanamine  (C7H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptylamine;
+formula     C7H17N;
+CAS         111-68-2;
+InChIKey    WJYIASZWHGOTOU-UHFFFAOYSA-N;
+MW          115.220;      // g/mol
+Tc          608.40;      // K
+Pc          29.763;      // bar
+omega       0.5244;      // -
+Tb          430.41;      // K
+HvapTb      41630.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1872389  1489.589  -74.1759);
+    Trange        (260.0  450.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1070.577 -1.14321 0.00046313338);
+    Trange        (260.0  430.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0530709  0.00186101  0);
+    Trange        (260.0  430.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.759906;
+        B     1445.0833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  430.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4444026;
+        D     -0.00156797;
+        E     0;
+        Tmin  260.0;
+        Tmax  430.4;
+    }
+}
+surfaceTension
+{
+    A     0.056434035;
+    B     0;
+    Tc    662.16;
+    n     1.2573;
+    Tmin  260.0;
+    Tmax  430.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.117558 0.86551089 -0.00051465955 1.1931729e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153404.5;      // J/mol ideal gas
+    s_298     478.302;      // J/(mol K) absolute
+    vaporisation { dH_298 50534.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptan-1-amine" "1-aminoheptane" "1-heptanamine" "1-heptylamine" "n-heptylamine" "heptyl-amine" "heptanamine" "BRN 1731688" "heptyl amine" "ai3-24038" "NSC2074" "heptane, 1-amino-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.01.006"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.08.006"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

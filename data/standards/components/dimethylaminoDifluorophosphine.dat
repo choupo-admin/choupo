@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dimethylamino)difluorophosphine  (C2H6F2NP)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylaminoDifluorophosphine;
+formula     C2H6F2NP;
+InChIKey    GLCRDWZYRKGLLT-UHFFFAOYSA-N;
+MW          113.047;      // g/mol
+Tb          330.41;      // K
+HvapTb      30229.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2746415  1259.9845  -35.2588);
+    Trange        (200.0  350.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.221685;
+        B     1009.7277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.408053;
+        D     -0.00279415;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.4;
+    }
+}
+surfaceTension
+{
+    A     0.16461789;
+    B     0;
+    Tc    508.33;
+    n     2.36298;
+    Tmin  200.0;
+    Tmax  330.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

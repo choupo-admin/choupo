@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hexadecanol  (C16H34O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hexadecanol;
+formula     C16H34O;
+CAS         14852-31-4;
+InChIKey    FVDRFBGMOWJEOR-UHFFFAOYSA-N;
+MW          242.447;      // g/mol
+Tc          729.16;      // K
+Pc          14.197;      // bar
+omega       1.0733;      // -
+Tb          585.41;      // K
+HvapTb      64353.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4015671  1970.0715  -137.244);
+    Trange        (200.0  605.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1098.4468 -1.000551 0.00034726608);
+    Trange        (200.0  585.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8256111  0.00178209  0);
+    Trange        (200.0  585.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.584538;
+        B     3520.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3722988;
+        D     -0.00143071;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+surfaceTension
+{
+    A     0.053985201;
+    B     0;
+    Tc    900.63;
+    n     1.56939;
+    Tmin  200.0;
+    Tmax  585.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.321383 1.8050727 -0.0010895141 2.6036475e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -535696.0;      // J/mol ideal gas
+    s_298     817.788;      // J/(mol K) absolute
+    vaporisation { dH_298 106170.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecan-2-ol" "hexadecanol-2" "2-hexadecanol, (2r)-" "2-hexadecanol, (2s)-" "methyl tetradecyl carbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Heptatriynoic acid  (C7H2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246HeptatriynoicAcid;
+formula     C7H2O2;
+InChIKey    LHTLEMZSLRTWAV-UHFFFAOYSA-N;
+MW          118.091;      // g/mol
+Tb          492.17;      // K
+HvapTb      44664.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0884321  1730.6775  -68.2677);
+    Trange        (200.0  512.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1551.3822 -1.6836725 0.00068952395);
+    Trange        (200.0  492.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8211418  0.00178302  0);
+    Trange        (200.0  492.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.599142;
+        B     1679.7739;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  492.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

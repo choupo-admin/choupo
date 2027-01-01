@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phosphoric acid, tri-p-cresyl ester  (C21H21O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphoricAcidTriPCresylEster;
+formula     C21H21O4P;
+InChIKey    BOSMZFBHAYFUBJ-UHFFFAOYSA-N;
+MW          368.369;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1546.8245 -1.4523857 0.00050100354);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0680431  0.00106809  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.075514356;
+    B     0;
+    Tc    1153.85;
+    n     2.37999;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

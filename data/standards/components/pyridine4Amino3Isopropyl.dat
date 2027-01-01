@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-3-isopropyl-  (C8H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino3Isopropyl;
+formula     C8H12N2;
+InChIKey    QCXAZPBETOAZBK-UHFFFAOYSA-N;
+MW          136.198;      // g/mol
+Tb          597.14;      // K
+HvapTb      70058.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8731992  2308.5928  -122.85);
+    Trange        (200.0  617.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1454.4044 -1.3944278 0.00050219822);
+    Trange        (200.0  597.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1767166  0.00139399  0);
+    Trange        (200.0  597.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.233646;
+        B     4014.251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  597.1;
+    }
+}
+surfaceTension
+{
+    A     0.061417536;
+    B     0;
+    Tc    918.68;
+    n     1.03304;
+    Tmin  200.0;
+    Tmax  597.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

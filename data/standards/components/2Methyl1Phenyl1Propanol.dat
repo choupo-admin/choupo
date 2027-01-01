@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Isopropylbenzenemethanol  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl1Phenyl1Propanol;
+formula     C10H14O;
+CAS         611-69-8;
+InChIKey    GMDYDZMQHRTHJA-UHFFFAOYSA-N;
+MW          150.221;      // g/mol
+Tc          683.31;      // K
+Pc          33.067;      // bar
+omega       0.7869;      // -
+Tb          499.83;      // K
+HvapTb      53491.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6613026  1938.0429  -83.5476);
+    Trange        (200.0  519.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1281.7091 -1.1517611 0.00040501177);
+    Trange        (200.0  499.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1961445  0.00180629  0);
+    Trange        (200.0  499.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.375053;
+        B     3174.0125;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  499.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7666732;
+        D     -0.00061544;
+        E     0;
+        Tmin  200.0;
+        Tmax  499.8;
+    }
+}
+surfaceTension
+{
+    A     0.051704579;
+    B     0;
+    Tc    768.97;
+    n     0.933478;
+    Tmin  200.0;
+    Tmax  499.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.544622 0.95226736 -0.00066475136 1.9111127e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -207900.0;      // J/mol ideal gas
+    s_298     450.836;      // J/(mol K) absolute
+    vaporisation { dH_298 70965.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-1-phenyl-propan-1-ol" "2-methyl-1-phenylpropan-1-ol" ".alpha.-isopropylbenzyl alcohol" "benzenemethanol, .alpha.-(1-methylethyl)-, (r)-" "isopropyl benzyl alcohol" "1-phenyl-2-methylpropyl alcohol" "benzenemethanol, alpha-(1-methylethyl)-" "benzenemethanol, .alpha.-(1-methylethyl)-" "benzenemethanol, " "a-(1-methylethyl)-, (" "ar)-" "benzenemethanol, alpha-(1-methylethyl)-, (r)-" "benzenemethanol, a-(1-methylethyl)-,(r)-;benzyl alcohol, a-isopropyl-, (r)-(+)- (8ci);(+)-(ar)-a-(1-methylethyl)benzenemethanol;(+)-a-isopropylbenzylalcohol;(1r)-2-methyl-1-phenylpropan-1-ol;(r)-(+)-2-methyl-1-phenyl-1-propanol;(r)-1-phenyl-2-methyl-1-propanol;(r)-1-phenyl-2-methylpropanol;(r)-2-methyl-1-phenyl-1-propanol;(r)-a-(1-methylethyl)benzenemethanol;(r)-a-isopropylbenzylalcohol;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Prostaglandin E2  (C20H32O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        prostaglandinE2;
+formula     C20H32O5;
+InChIKey    XEYBRNLFEZDVAW-VZDIDWBNSA-N;
+MW          352.471;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1686.8369 -1.9140852 0.00076472594);
+    Trange        (350.0  550.0);
+}
+surfaceTension
+{
+    A     0.097110435;
+    B     0;
+    Tc    1153.85;
+    n     2.94804;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

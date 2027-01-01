@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Pyrazolo[3,4-d]pyrimidine-4,6(5H,7H)-dione, 3,5,7-trimethyl-  (C8H10N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HPyrazolo34DPyrimidine465H7HDione357Trimethyl;
+formula     C8H10N4O2;
+InChIKey    VSPRBFLKSINHLP-UHFFFAOYSA-N;
+MW          194.194;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

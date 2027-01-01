@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-decanone  (C10H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Decanone;
+formula     C10H20O;
+CAS         624-16-8;
+InChIKey    MKJDUHZPLQYUCB-UHFFFAOYSA-N;
+MW          156.269;      // g/mol
+Tc          652.80;      // K
+Pc          22.355;      // bar
+omega       0.6235;      // -
+Tb          480.56;      // K
+HvapTb      47645.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4497104  1832.6383  -68.1763);
+    Trange        (270.0  500.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.2021 -1.1149696 0.00042005161);
+    Trange        (270.0  480.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3370658  0.00149094  0);
+    Trange        (270.0  480.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.471949;
+        B     1451.0232;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  480.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4437242;
+        D     -0.00176114;
+        E     0;
+        Tmin  270.0;
+        Tmax  480.6;
+    }
+}
+surfaceTension
+{
+    A     0.054477135;
+    B     0;
+    Tc    739.33;
+    n     1.43387;
+    Tmin  270.0;
+    Tmax  480.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.405494 1.1112721 -0.00069225885 1.7348489e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363768.5;      // J/mol ideal gas
+    s_298     568.872;      // J/(mol K) absolute
+    vaporisation { dH_298 59132.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decan-4-one" "hexyl propyl ketone" "mkjduhzplqyucb-uhfffaoysa-" "4-decanone;hexyl propyl ketone;n-propyl n-hexyl ketone;n-hexyl n-propyl ketone;4-decanon;decan-4-one;propyl hexyl ketone;decan-1-oyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

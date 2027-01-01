@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethyl fluorodisulfate  (CF4O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethylFluorodisulfate;
+formula     CF4O6S2;
+InChIKey    AXXNZYQCWAYZED-UHFFFAOYSA-N;
+MW          248.117;      // g/mol
+Tb          355.88;      // K
+HvapTb      32103.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.107366  1270.6621  -46.0887);
+    Trange        (200.0  375.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2897.4644 -3.7850919 0.0018814911);
+    Trange        (200.0  355.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7274266;
+        D     -0.00162322;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.9;
+    }
+}
+surfaceTension
+{
+    A     0.088570422;
+    B     0;
+    Tc    547.51;
+    n     1.40688;
+    Tmin  200.0;
+    Tmax  355.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

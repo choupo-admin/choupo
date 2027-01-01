@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-2-naphthyl disulfide  (C20H14S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        di2NaphthylDisulfide;
+formula     C20H14S2;
+InChIKey    SUPMWVVVBKKGEL-UHFFFAOYSA-N;
+MW          318.452;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1567.3324 -1.207483 0.00035208278);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8365383  0.00106351  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.49206;
+        B     3195.7112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2572696;
+        D     0.00068013;
+        E     0;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079175378;
+    B     0;
+    Tc    1153.85;
+    n     2.09191;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl2-chloro-1-adamantanecarboxylate  (C12H17ClO2, CAS 103549-34-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2Chloro1Adamantanecarboxylate;
+formula     C12H17ClO2;
+CAS         103549-34-4;
+InChIKey    YBOYZNLGOLWXPZ-UHFFFAOYSA-N;
+MW          228.716;      // g/mol
+Tc          809.76;      // K
+Pc          24.801;      // bar
+omega       0.5608;      // -
+Tb          585.20;      // K
+HvapTb      52240.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-163.68 1.77782 -0.0015908 5.931e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 3; } { group C; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHCl; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 4; } { group C_ring; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-chloranyladamantane-1-carboxylate" "methyl 2-chloroadamantane-1-carboxylate" "2-chlorotricyclo[3.3.1.13,7decane-1-carboxylic acid, methyl ester" "tricyclo[3.3.1.13,7]decane-1-carboxylicacid, 2-chloro-, methyl ester" "2-chlorotricyclo(3.3.1.13,7decane-1-carboxylic acid, methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -437230.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     442.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122900.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

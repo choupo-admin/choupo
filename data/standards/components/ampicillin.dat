@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ampicillin  (C16H19N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ampicillin;
+formula     C16H19N3O4S;
+InChIKey    AVKUERGKIZMTKX-NJBDSQKTSA-N;
+MW          349.405;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

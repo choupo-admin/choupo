@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylthiirane  (C4H8S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylthiirane;
+formula     C4H8S;
+CAS         3195-86-6;
+InChIKey    ZXKFFOMHVCMTEV-UHFFFAOYSA-N;
+MW          88.168;      // g/mol
+Tc          597.39;      // K
+Pc          45.777;      // bar
+omega       0.2262;      // -
+Tb          379.85;      // K
+HvapTb      34571.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1389762  1365.022  -49.5932);
+    Trange        (200.0  399.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1315.3865 -1.3573954 0.00055376672);
+    Trange        (200.0  379.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5620524  0.00136737  0);
+    Trange        (200.0  379.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.891361;
+        B     1050.5276;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.416455;
+        D     -0.0019858;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.8;
+    }
+}
+surfaceTension
+{
+    A     0.078392711;
+    B     0;
+    Tc    597.39;
+    n     1.38604;
+    Tmin  200.0;
+    Tmax  379.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.537976 0.45965135 -0.00029939123 7.9605797e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiirane, 2-ethyl-" "butane,1,2-epithio- (7ci,8ci); thiirane, ethyl- (9ci); 1,2-epithiobutane;2-ethylthiirane; ethylthiirane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis(pentyloxy)silane  (C20H44O4Si, CAS 6382-12-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakisPentyloxySilane;
+formula     C20H44O4Si;
+CAS         6382-12-3;
+InChIKey    KCTGOQZIKPDZNK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          376.653;      // g/mol
+Tc          714.00;      // K
+Pc          8.900;      // bar 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 12; } { group CH2O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 16; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrapentyl silicate" "tetrapentyloxysilane" "silicic acid, tetrapentyl ester" "silicic acid (h4sio4), tetrapentyl ester" "pentyl silicate" "amyl silicate" "tetraamyl silicate" "amyl silicate ((c5h11o)4si)" "tetrapentyl orthosilicate" "pentyl silicate ((c5h11o)4si)" "tetraamyl silicate ((c5h11o)4si)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je800086s"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je800086s"; confidence measured; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

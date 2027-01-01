@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adenosine-5'-(tetrahydrogen triphosphate)  (C10H16N5O13P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine5TetrahydrogenTriphosphate;
+formula     C10H16N5O13P3;
+InChIKey    ZKHQWZAMYRWXGA-KQYNXXCUSA-N;
+MW          507.182;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

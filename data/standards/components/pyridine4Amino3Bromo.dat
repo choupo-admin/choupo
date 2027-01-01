@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-3-bromo-  (C5H5BrN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino3Bromo;
+formula     C5H5BrN2;
+InChIKey    DDQYSZWFFXOXER-UHFFFAOYSA-N;
+MW          173.013;      // g/mol
+Tb          615.77;      // K
+HvapTb      65536.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5557855  2293.1862  -111.78);
+    Trange        (200.0  635.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8593565  0.001919  0);
+    Trange        (200.0  615.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.001621;
+        B     3302.356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  615.8;
+    }
+}
+surfaceTension
+{
+    A     0.087172393;
+    B     0;
+    Tc    947.34;
+    n     1.23831;
+    Tmin  200.0;
+    Tmax  615.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.927875 0.43975548 -0.00033058646 9.6467715e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

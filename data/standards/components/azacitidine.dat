@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Azacitidine  (C8H12N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azacitidine;
+formula     C8H12N4O5;
+InChIKey    NMUSYJAQQFHJEW-KVTDHHQDSA-N;
+MW          244.207;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

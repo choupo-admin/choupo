@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (.+-.)-cis-3-hexenyl 2-methylbutyrate  (C11H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cis3Hexenyl2Methylbutyrate;
+formula     C11H20O2;
+InChIKey    JKKGTSUICJWEKB-SREVYHEPSA-N;
+MW          184.279;      // g/mol
+Tc          658.61;      // K
+Pc          20.493;      // bar
+omega       0.6250;      // -
+Tb          488.40;      // K
+HvapTb      48813.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3395816  1757.1629  -82.9506);
+    Trange        (210.0  508.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1142.8719 -1.0151197 0.00035384195);
+    Trange        (210.0  488.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5262446  0.00122145  0);
+    Trange        (210.0  488.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.470369;
+        B     1466.7838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  488.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5280802;
+        D     -0.00159339;
+        E     0;
+        Tmin  210.0;
+        Tmax  488.4;
+    }
+}
+surfaceTension
+{
+    A     0.054369016;
+    B     0;
+    Tc    751.38;
+    n     1.39509;
+    Tmin  210.0;
+    Tmax  488.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.755458 1.1755243 -0.00073180804 1.8038359e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -478802.0;      // J/mol ideal gas
+    s_298     620.832;      // J/(mol K) absolute
+    vaporisation { dH_298 64572.8; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

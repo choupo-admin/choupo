@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-nonenoic acid amide  (C9H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans2NonenoicAcidAmide;
+formula     C9H17NO;
+CAS         14952-05-7;
+InChIKey    PRCOWBGHTCNVDZ-BQYQJAHWSA-N;
+MW          155.241;      // g/mol
+Tc          762.35;      // K
+Pc          27.412;      // bar
+omega       0.7232;      // -
+Tb          560.43;      // K
+HvapTb      65597.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9141883  2208.4714  -110.495);
+    Trange        (200.0  580.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1270.4117 -1.1798322 0.00041870911);
+    Trange        (200.0  560.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2138809  0.00190338  0);
+    Trange        (200.0  560.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.648745;
+        B     2866.6042;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3677576;
+        D     -0.00132372;
+        E     0;
+        Tmin  200.0;
+        Tmax  560.4;
+    }
+}
+surfaceTension
+{
+    A     0.05990082;
+    B     0;
+    Tc    862.19;
+    n     1.29118;
+    Tmin  200.0;
+    Tmax  560.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.61998 0.98603417 -0.00061116282 1.4791394e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -271377.0;      // J/mol ideal gas
+    s_298     536.119;      // J/(mol K) absolute
+    vaporisation { dH_298 84619.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-non-2-enamide" "2-nonenamide" "trans-2-nonenoic acid amide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

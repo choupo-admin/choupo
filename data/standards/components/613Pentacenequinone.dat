@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,13-pentacenequinone  (C22H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        613Pentacenequinone;
+formula     C22H12O2;
+InChIKey    UFCVADNIXDUEFZ-UHFFFAOYSA-N;
+MW          308.336;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

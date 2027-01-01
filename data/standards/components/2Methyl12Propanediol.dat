@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-1,2-propanediol  (C4H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl12Propanediol;
+formula     C4H10O2;
+CAS         558-43-0;
+InChIKey    BTVWZWFKMIUSGS-UHFFFAOYSA-N;
+MW          90.122;      // g/mol
+Tc          613.12;      // K
+Pc          51.093;      // bar
+omega       1.0906;      // -
+Tb          452.56;      // K
+HvapTb      53721.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9440352  1779.975  -92.1188);
+    Trange        (360.0  472.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1311.0761 -1.206238 0.0004200213);
+    Trange        (360.0  452.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6200806  0.00273627  0);
+    Trange        (360.0  452.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4900302;
+        D     -0.00092049;
+        E     0;
+        Tmin  360.0;
+        Tmax  452.6;
+    }
+}
+surfaceTension
+{
+    A     0.049006071;
+    B     0;
+    Tc    696.25;
+    n     0.785607;
+    Tmin  360.0;
+    Tmax  452.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.4869789 0.48149399 -0.00026291534 5.1201827e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439100.0;      // J/mol ideal-gas
+    s_298     374.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH_p; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpropane-1,2-diol" "1,1-dimethyl-1,2-ethanediol" "1,1-dimethylethylene glycol" "1,2-dihydroxy-2-methylpropane" "1,2-dihydroxyisobutane" "1,2-propanediol, 2-methyl-" "2-hydroxy-2-methyl-1-propyl alcohol" "2-hydroxy-2-methylpropanol" "2-methyl-2-hydroxy-1-propanol" "2-methyl-2-hydroxy-1-propyl alcohol" "2-methyl-2-hydroxypropanol" "isobutene glycol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-288000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

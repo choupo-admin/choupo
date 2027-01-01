@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 5-amino-4-oxo-  (C5H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminolevulinicAcid;
+formula     C5H9NO3;
+CAS         106-60-5;
+InChIKey    ZGXJTSGNIOSYLO-UHFFFAOYSA-N;
+MW          131.131;      // g/mol
+Tc          799.71;      // K
+Pc          45.104;      // bar
+omega       0.9979;      // -
+Tb          588.53;      // K
+HvapTb      68565.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9047185  2321.0932  -114.738);
+    Trange        (200.0  608.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1655.0244 -1.6993297 0.00064711734);
+    Trange        (200.0  588.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9685169  0.00189823  0);
+    Trange        (200.0  588.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.901513;
+        B     2964.5779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.5;
+    }
+}
+surfaceTension
+{
+    A     0.076220125;
+    B     0;
+    Tc    905.43;
+    n     1.18069;
+    Tmin  200.0;
+    Tmax  588.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.443149 0.57058209 -0.00030724512 5.0026117e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -559774.5;      // J/mol ideal gas
+    s_298     477.550;      // J/(mol K) absolute
+    vaporisation { dH_298 92006.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-azanyl-4-oxidanylidene-pentanoic acid" "5-aminolevulinic acid" "5-amino-4-oxopentanoic acid" "5-aminolevulinate" "delta-aminolevulinic acid" "aminolevulinate" "kerastick" "aladerm" "pentanoic acid, 5-amino-4-oxo-" "5-amino-4-oxovaleric acid" "5-amino-levulinate" "aminolevulinic" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

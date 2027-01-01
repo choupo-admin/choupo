@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-1-methoxy-4,6-dimethyl-2-oxo-  (C7H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro1Methoxy46Dimethyl2Oxo;
+formula     C7H10N2O2;
+InChIKey    LLXRDKQDXBNFLO-UHFFFAOYSA-N;
+MW          154.169;      // g/mol
+Tc          965.99;      // K
+Pc          38.198;      // bar
+omega       0.6258;      // -
+Tb          682.04;      // K
+HvapTb      62497.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0003116  2273.7857  -112.82);
+    Trange        (200.0  702.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1560.268 -1.5345963 0.00055051692);
+    Trange        (200.0  682.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1968445  0.00154333  0);
+    Trange        (200.0  682.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.4657798 0.72691537 -0.00044960923 9.9845637e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172693.5;      // J/mol ideal gas
+    s_298     457.521;      // J/(mol K) absolute
+    vaporisation { dH_298 66296.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

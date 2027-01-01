@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-phenylacridin-9(10H )-one  (C19H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10Phenylacridin910HOne;
+formula     C19H13NO;
+InChIKey    GOKIEMZASYETFM-UHFFFAOYSA-N;
+MW          271.319;      // g/mol
+surfaceTension
+{
+    A     0.062169227;
+    B     0;
+    Tc    1153.85;
+    n     1.61682;
+    Tmin  550.0;
+    Tmax  580.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2'-(benzyloxy)-(1,1'-binaphthalen)-2-ol  (C27H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s2Benzyloxy11Binaphthalen2Ol;
+formula     C27H20O2;
+InChIKey    WLKLZUQBHZFLMA-UHFFFAOYSA-N;
+MW          376.455;      // g/mol
+Tm          346.10;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1544.6786 -1.2919012 0.0004085331);
+    Trange        (346.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3736442  0.0003378  0);
+    Trange        (346.1  550.0);
+}
+surfaceTension
+{
+    A     0.092664145;
+    B     0;
+    Tc    1153.85;
+    n     2.6991;
+    Tmin  346.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.12.008"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

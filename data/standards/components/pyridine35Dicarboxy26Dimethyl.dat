@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,5-dicarboxy-2,6-dimethyl-  (C9H9NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine35Dicarboxy26Dimethyl;
+formula     C9H9NO4;
+InChIKey    WQFXJSOUBPGBGW-UHFFFAOYSA-N;
+MW          195.174;      // g/mol
+Tc          922.10;      // K
+Pc          38.245;      // bar
+omega       1.2966;      // -
+Tb          707.65;      // K
+HvapTb      74586.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2852769  2354.1127  -157.567);
+    Trange        (200.0  727.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1849.8368 -1.9849957 0.00075520823);
+    Trange        (200.0  707.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2838368;
+        D     -0.00121456;
+        E     0;
+        Tmin  200.0;
+        Tmax  707.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ditetradecyl carbonate  (C29H58O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ditetradecylCarbonate;
+formula     C29H58O3;
+InChIKey    JTUSQSYFVVBAED-UHFFFAOYSA-N;
+MW          454.780;      // g/mol
+Tm          308.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1130.284 -0.93180509 0.00029388963);
+    Trange        (308.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5159037  0.00115979  0);
+    Trange        (308.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.360348;
+        B     2535.8191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  308.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5639314;
+        D     -0.00092533;
+        E     0;
+        Tmin  308.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.072772651;
+    B     0;
+    Tc    1153.85;
+    n     2.76728;
+    Tmin  308.1;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1121540.5;      // J/mol ideal gas
+    s_298     1324.748;      // J/(mol K) absolute
+    vaporisation { dH_298 150357.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.10.003"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

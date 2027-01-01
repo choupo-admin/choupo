@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-1-octanamine  (C10H23N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyloctylamine;
+formula     C10H23N;
+CAS         7378-99-6;
+InChIKey    UQKAOOAFEFCDGT-UHFFFAOYSA-N;
+MW          157.301;      // g/mol
+Tc          632.43;      // K
+Pc          21.042;      // bar
+omega       0.5563;      // -
+Tb          463.02;      // K
+HvapTb      42639.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0519822  1575.9449  -73.5356);
+    Trange        (220.0  483.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1096.4612 -1.2279814 0.00051725786);
+    Trange        (220.0  463.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3481095  0.00156387  0);
+    Trange        (220.0  463.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.529517;
+        B     1410.5698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  463.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.475315;
+        D     -0.00182805;
+        E     0;
+        Tmin  220.0;
+        Tmax  463.0;
+    }
+}
+surfaceTension
+{
+    A     0.060480147;
+    B     0;
+    Tc    712.33;
+    n     1.59914;
+    Tmin  220.0;
+    Tmax  463.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.585034 1.1907627 -0.00071187251 1.6654093e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -182200.0;      // J/mol ideal-gas
+    s_298     561.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 7; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyloctan-1-amine" "n,n-dimethyl-n-octylamine" "dimethyloctylamine" "octyldimethylamine" "n-octyldimethylamine" "dimethyl-n-octylamine" "1-octanamine, n,n-dimethyl-" "dimethyl(octyl)amine" "1-(dimethylamino)octane" "dmoa" "dimethyl-octyl-amine" "octyl dimethyl amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300568h"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=144100.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

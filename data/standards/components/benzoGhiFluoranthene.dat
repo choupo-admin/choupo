@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzo[ghi]fluoranthene  (C18H10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoGhiFluoranthene;
+formula     C18H10;
+CAS         203-12-3;
+InChIKey    YEIHPPOCKIHUQJ-UHFFFAOYSA-N;
+MW          226.278;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.246522;
+        B     2694.7817;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.280023;
+        D     0.00074215;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.064238453;
+    B     0;
+    Tc    1153.85;
+    n     1.38515;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-130.49484 1.6922532 -0.0014447301 4.9799186e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 10; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo[mno]fluoranthene" "2,13-benzofuranthene" "2,13-benzofluoranthene" "7,10-benzofluoranthene" "benzo(mno)fluoranthene" "1,12-benzfluoranthene" "benzo(ghi)fluoranthene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

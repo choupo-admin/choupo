@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromocyclohexane  (C6H11Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromocyclohexane;
+formula     C6H11Br;
+CAS         108-85-0;
+InChIKey    AQNQQHJNRPDOQV-UHFFFAOYSA-N;
+MW          163.058;      // g/mol
+Tc          669.38;      // K
+Pc          43.283;      // bar
+omega       0.2923;      // -
+Tb          435.87;      // K
+HvapTb      39559.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0496804  1503.5727  -64.0622);
+    Trange        (220.0  455.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1662.2997 -1.2313055 0.00037396411);
+    Trange        (220.0  435.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7462143  0.00148952  0);
+    Trange        (220.0  435.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.059092;
+        B     1417.1051;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  435.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9169728;
+        D     -0.00137126;
+        E     0;
+        Tmin  220.0;
+        Tmax  435.9;
+    }
+}
+surfaceTension
+{
+    A     0.067559053;
+    B     0;
+    Tc    670.57;
+    n     1.13541;
+    Tmin  220.0;
+    Tmax  435.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.152839 0.59811358 -0.00041280277 1.1933201e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -117533.0;      // J/mol ideal gas
+    s_298     364.841;      // J/(mol K) absolute
+    vaporisation { dH_298 46696.7; }
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylcyclohexane" "cyclohexyl bromide" "cyclohexane, bromo-" "1-bromocyclohexane" "bromo-cyclohexane" "agn-pc-00g778" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

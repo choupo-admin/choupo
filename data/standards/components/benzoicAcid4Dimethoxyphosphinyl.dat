@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-dimethoxyphosphinyl-  (C9H11O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Dimethoxyphosphinyl;
+formula     C9H11O5P;
+InChIKey    LBWLQJUDQFBOGR-UHFFFAOYSA-N;
+MW          230.156;      // g/mol
+Tb          671.84;      // K
+HvapTb      74847.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5625857  2397.3817  -145.735);
+    Trange        (200.0  691.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4785431  0.0015694  0);
+    Trange        (200.0  671.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6204758;
+        D     -0.00062976;
+        E     0;
+        Tmin  200.0;
+        Tmax  671.8;
+    }
+}
+surfaceTension
+{
+    A     0.080984454;
+    B     0;
+    Tc    1033.60;
+    n     1.8044;
+    Tmin  200.0;
+    Tmax  671.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

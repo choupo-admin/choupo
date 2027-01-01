@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brazilin  (C16H14O5, CAS 474-07-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brazilin;
+formula     C16H14O5;
+CAS         474-07-7;
+InChIKey    UWHUTZOCTZJUKC-JKSUJKDBSA-N;
+MW          286.283;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-200.37 2.3451 -0.0025799 1.1073e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 5; } { group AC; count 2; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 3; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group C_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 7; } { group OH; count 1; } { group OH_phenol; count 3; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(6as,11br)-7,11b-dihydro-6h-indeno[2,1-c]chromene-3,6a,9,10-tetrol" "brasilin" "braziletto" "superbresiline" "hypernic extract" "limawood extract" "pernambuco extract" "brasiline" "natural red 24" "7,11b-dihydrobenz(b)indeno(1,2-d)pyran-3,6a,9,10(6h)-tetrol" "benz(b)indeno(1,2-d)pyran-3,6a,9,10(6h)-tetrol, 7,11b-dihydro-, (6as,11br)-" "(+)-brazilin" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -572610.0;      // J/mol ideal-gas
+    s_298     502.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-269290.0"; }
+}

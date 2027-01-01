@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacyclo[4.2.0.02,5.03,8.04,7]octane-1,4-dicarboxylic acid  (C10H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentacyclo420025038047Octane14DicarboxylicAcid;
+formula     C10H8O4;
+InChIKey    JFKXMJUMOJJTCQ-UHFFFAOYSA-N;
+MW          192.170;      // g/mol
+Tc          822.31;      // K
+Pc          42.496;      // bar
+omega       1.2326;      // -
+Tb          623.23;      // K
+HvapTb      45115.2;      // J/mol
+Tm          495.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1536258  1633.3013  -104.376);
+    Trange        (495.0  643.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je101124p"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

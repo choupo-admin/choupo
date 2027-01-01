@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-tert-butyl-6,6'-bis(5,6-diethyl-1,2,4-triazin-3-yl)-2,2'-bipyridine  (C28H34N8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TertButyl66Bis56Diethyl124Triazin3Yl22Bipyridine;
+formula     C28H34N8;
+InChIKey    VYQDNNLSGUOJND-UHFFFAOYSA-N;
+MW          482.636;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8599151  0.00024652  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.13552902;
+    B     0;
+    Tc    1153.85;
+    n     4.30253;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

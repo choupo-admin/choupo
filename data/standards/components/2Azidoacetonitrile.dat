@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-azidoacetonitrile  (C2H2N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Azidoacetonitrile;
+formula     C2H2N4;
+InChIKey    SOUAUNWBTJIQRT-UHFFFAOYSA-N;
+MW          82.066;      // g/mol
+Tb          459.96;      // K
+HvapTb      37259.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8945947  1644.0185  -37.215);
+    Trange        (230.0  480.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1471.7012 -1.3718275 0.00049852965);
+    Trange        (230.0  460.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9214817  0.00030274  0);
+    Trange        (230.0  460.0);
+}
+surfaceTension
+{
+    A     0.063175244;
+    B     0;
+    Tc    707.64;
+    n     0.829219;
+    Tmin  230.0;
+    Tmax  460.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.0293235 0.2489852 -0.00014856177 2.1087807e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2011.05.028"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

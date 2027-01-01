@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-butanetriol  (C4H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Butanetriol;
+formula     C4H10O3;
+CAS         4435-50-1;
+InChIKey    YAXKTBLXMTYWDQ-UHFFFAOYSA-N;
+MW          106.121;      // g/mol
+Tc          700.71;      // K
+Pc          58.272;      // bar
+omega       1.7645;      // -
+Tb          545.86;      // K
+HvapTb      63010.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8513781  2125.7281  -107.174);
+    Trange        (200.0  565.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1660.0117 -1.7549098 0.00069239877);
+    Trange        (200.0  545.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0056707  0.00182345  0);
+    Trange        (200.0  545.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.0794174;
+        D     -0.00094843;
+        E     0;
+        Tmin  200.0;
+        Tmax  545.9;
+    }
+}
+surfaceTension
+{
+    A     0.087319685;
+    B     0;
+    Tc    839.79;
+    n     1.18648;
+    Tmin  200.0;
+    Tmax  545.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.852508 0.49867682 -0.0002444154 3.3388662e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -593140.0;      // J/mol ideal-gas
+    s_298     445.41;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group OH_p; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,2,3-triol" "1,2,3-butanetril" "1,2,3-trihydroxybutane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-432540.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

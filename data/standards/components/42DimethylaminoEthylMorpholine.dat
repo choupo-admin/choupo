@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[2-(dimethylamino)ethyl]morpholine  (C8H18N2O, CAS 4385-05-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        42DimethylaminoEthylMorpholine;
+formula     C8H18N2O;
+CAS         4385-05-1;
+InChIKey    PMHXGHYANBXRSZ-UHFFFAOYSA-N;
+MW          158.245;      // g/mol
+Tc          643.67;      // K
+Pc          31.350;      // bar
+omega       0.5365;      // -
+Tb          454.42;      // K
+HvapTb      42564.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.868 1.16684 -0.0008055 2.178e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group FCH2O; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH2OCH2; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-2-morpholin-4-yl-ethanamine" "4-morpholineethanamine, n,n-dimethyl-" "n,n-dimethyl-4-morpholineethanamine" "4-(2-(dimethylamino)ethyl)morpholine" "n-(2-dimethylaminoethyl)morpholine" "n,n-dimethyl-2-morpholinoethanamine" "dimethyl(2-morpholin-4-ylethyl)amine" "r433" "n,n-dimethyl-2-(4-morpholinyl)ethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -124570.0;      // J/mol ideal-gas
+    s_298     440.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=196180.0"; }
+}

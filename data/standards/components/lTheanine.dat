@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-theanine  (C7H14N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lTheanine;
+formula     C7H14N2O3;
+InChIKey    DATAGRPVKZEWHA-YFKPBYRVSA-N;
+MW          174.200;      // g/mol
+Tc          857.07;      // K
+Pc          36.290;      // bar
+omega       1.2488;      // -
+Tb          656.90;      // K
+HvapTb      74286.8;      // J/mol
+Tm          482.45;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.520123  2266.4315  -154.859);
+    Trange        (482.4  676.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1738.3502 -1.8880073 0.00068754941);
+    Trange        (482.4  656.9);
+}
+surfaceTension
+{
+    A     0.062840006;
+    B     0;
+    Tc    1010.62;
+    n     1.42143;
+    Tmin  482.4;
+    Tmax  656.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -637629.5;      // J/mol ideal gas
+    s_298     561.838;      // J/(mol K) absolute
+    vaporisation { dH_298 112365.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.017"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

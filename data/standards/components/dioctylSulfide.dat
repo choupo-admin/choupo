@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dioctyl sulfide  (C16H34S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dioctylSulfide;
+formula     C16H34S;
+CAS         2690-08-6;
+InChIKey    LOXRGHGHQYWXJK-UHFFFAOYSA-N;
+MW          258.508;      // g/mol
+Tc          764.24;      // K
+Pc          13.349;      // bar
+omega       0.7989;      // -
+Tb          600.07;      // K
+HvapTb      60664.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2516335  2048.6462  -117.575);
+    Trange        (200.0  620.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1103.5968 -0.99088932 0.00033867457);
+    Trange        (200.0  600.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.911624  0.00122712  0);
+    Trange        (200.0  600.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.354614;
+        B     2100.2756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.557382;
+        D     -0.00123095;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.1;
+    }
+}
+surfaceTension
+{
+    A     0.055943665;
+    B     0;
+    Tc    923.19;
+    n     1.705;
+    Tmin  200.0;
+    Tmax  600.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.655129 1.8042598 -0.0010906545 2.6060948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -331848.5;      // J/mol ideal gas
+    s_298     840.518;      // J/(mol K) absolute
+    vaporisation { dH_298 106922.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-octylsulfanyloctane" "di-n-octyl sulfide" "octyl sulfide" "octane, 1,1'-thiobis-" "n-octyl sulfide" "dioctyl thioether" "9-thiaheptadecane" "dioctylsulfane" "octylthiooctane" "dioctyl sulphide" "1-(octylthio)octane" "octane,1'-thiobis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

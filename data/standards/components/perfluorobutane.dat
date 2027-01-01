@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decafluorobutane  (C4F10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorobutane;
+formula     C4F10;
+CAS         355-25-9;
+InChIKey    KAVGMUDTWQVPDF-UHFFFAOYSA-N;
+MW          238.024;      // g/mol
+Tc          388.47;      // K
+Pc          25.611;      // bar
+omega       0.3888;      // -
+Tb          271.14;      // K
+HvapTb      24449.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0023806  919.56555  -41.0617);
+    Trange        (200.0  291.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3450.5202 -8.786651 0.0075642371);
+    Trange        (200.0  271.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9065672  0.0022348  0);
+    Trange        (200.0  271.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.224781;
+        B     972.2312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  271.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6761938;
+        D     -0.00404821;
+        E     0;
+        Tmin  200.0;
+        Tmax  271.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.387825 0.96527975 -0.0010676631 4.2356153e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2184109.0;      // J/mol ideal gas
+    s_298     478.133;      // J/(mol K) absolute
+    vaporisation { dH_298 23677.6; }
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 4; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,4-decafluorobutane" "ai 700" "butane, 1,1,1,2,2,3,3,4,4,4-decafluoro-" "butane, decafluoro-" "cea 410" "decafluorobutane" "fc 3110" "nc 100100" "pf 5040" "pfc 31-10" "perflubutane" "r 3110" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2011.01.017 doi:10.1016/j.fluid.2012.08.023 doi:10.1016/j.jct.2013.07.020"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cialis  (C22H19N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cialis;
+formula     C22H19N3O4;
+InChIKey    WOXKDUGGOYFFRN-IIBYNOLFSA-N;
+MW          389.411;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

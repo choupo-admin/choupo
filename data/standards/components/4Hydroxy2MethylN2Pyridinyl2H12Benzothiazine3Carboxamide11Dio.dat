@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-2-methyl-N-2-pyridinyl-2H-1,2-benzothiazine-3-carboxamide 1,1-dioxide  (C15H13N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy2MethylN2Pyridinyl2H12Benzothiazine3Carboxamide11Dio;
+formula     C15H13N3O4S;
+InChIKey    QYSPLQLAKJAUJT-UHFFFAOYSA-N;
+MW          331.346;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2134.086 -2.7602814 0.0011503071);
+    Trange        (540.0  570.0);
+}
+surfaceTension
+{
+    A     0.1289332;
+    B     0;
+    Tc    1153.85;
+    n     3.45011;
+    Tmin  540.0;
+    Tmax  570.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

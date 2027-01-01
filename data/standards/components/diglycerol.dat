@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diglycerol  (C6H14O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diglycerol;
+formula     C6H14O5;
+CAS         627-82-7;
+InChIKey    GPLRAVKSCUXZTP-UHFFFAOYSA-N;
+MW          166.173;      // g/mol
+Tc          849.83;      // K
+Pc          49.108;      // bar
+omega       2.3270;      // -
+Tb          690.99;      // K
+HvapTb      63358.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8833943  2169.362  -131.543);
+    Trange        (200.0  711.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1852.2085 -2.0805639 0.00082309584);
+    Trange        (200.0  691.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.8505168;
+        D     -0.00119246;
+        E     0;
+        Tmin  200.0;
+        Tmax  691.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.957938 0.69373561 -0.00030910271 2.3769897e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -918870.0;      // J/mol ideal-gas
+    s_298     585.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group OH; count 3; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 2; } { group OH_p; count 2; } { group CH2O; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH; count 2; } { group OH; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[2,3-bis(oxidanyl)propoxy]propane-1,2-diol" "diglycerine" "1,2-propanediol, 3,3'-oxybis-" "3-(2,3-dihydroxypropoxy)propane-1,2-diol" "gplravkscuxztp-uhfffaoysa-" "diglycerin" "3,2-propanediol" "oxydi(propanediol)" "oxybispropanediol" "tetrahydroxydipropyl ether" "agn-pc-00mwoj" "1, 3,3'-oxybis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-657520.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

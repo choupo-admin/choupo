@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Anandamide  (C22H37NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anandamide;
+formula     C22H37NO2;
+CAS         94421-68-8;
+InChIKey    LGEQQWMQCRIYKG-DOFZRALJSA-N;
+MW          347.543;      // g/mol
+Tc          622.45;      // K
+Pc          11.460;      // bar
+omega       1.0922;      // -
+Tb          508.41;      // K
+HvapTb      51983.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8227551  1386.9713  -145.048);
+    Trange        (200.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1285.5225 -1.2227436 0.0004489048);
+    Trange        (200.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2598361  0.001069  0);
+    Trange        (200.0  508.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.246263;
+        D     -0.0014377;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension
+{
+    A     0.078491702;
+    B     0;
+    Tc    782.17;
+    n     1.54592;
+    Tmin  200.0;
+    Tmax  508.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -333169.5;      // J/mol ideal gas
+    s_298     1046.256;      // J/(mol K) absolute
+    vaporisation { dH_298 173502.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.398 2.25602 -0.0015685 4.5146e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 4; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 4; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH; count 8; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(5z,8z,11z,14z)-n-(2-hydroxyethyl)icosa-5,8,11,14-tetraenamide" "arachidonylethanolamide" "arachidonoyl ethanolamide" "n-arachidonoyl-2-hydroxyethylamide" "5,8,11,14-eicosatetraenoylethanolamide" "anandamide (20.4, n-6)" "arachidonoyl-ea" "arachidonoylethanolamide" "n-(2-hydroxyethyl)anachidonamide" "n-arachidonoyl ethanolamine" "aea" "n-arachidonoylethanolamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

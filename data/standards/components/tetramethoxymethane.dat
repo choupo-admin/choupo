@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethoxymethane  (C5H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethoxymethane;
+formula     C5H12O4;
+CAS         1850-14-2;
+InChIKey    AHJWSRRHTXRLAQ-UHFFFAOYSA-N;
+MW          136.147;      // g/mol
+Tc          559.99;      // K
+Pc          32.765;      // bar
+omega       0.4562;      // -
+Tb          387.94;      // K
+HvapTb      36243.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2912767  1460.0704  -47.2473);
+    Trange        (280.0  407.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1425.3113 -1.6212976 0.00069548289);
+    Trange        (280.0  387.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1927217  0.00098186  0);
+    Trange        (280.0  387.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.353593;
+        B     1216.3514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  387.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4136386;
+        D     -0.00211137;
+        E     0;
+        Tmin  280.0;
+        Tmax  387.9;
+    }
+}
+surfaceTension
+{
+    A     0.063735797;
+    B     0;
+    Tc    596.83;
+    n     1.29637;
+    Tmin  280.0;
+    Tmax  387.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (75.87 0.35188 2.4e-05 -9.9e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -684160.0;      // J/mol ideal-gas
+    s_298     356.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C; count 1; } { group CH3O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group CH3O; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetramethyl orthocarbonate" "methane, tetramethoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-425940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

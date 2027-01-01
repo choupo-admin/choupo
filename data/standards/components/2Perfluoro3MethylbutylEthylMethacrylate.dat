@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(perfluoro-3-methylbutyl)ethyl methacrylate  (C11H9F11O2, CAS 65195-44-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Perfluoro3MethylbutylEthylMethacrylate;
+formula     C11H9F11O2;
+CAS         65195-44-0;
+InChIKey    JTEKNLSWXJADLG-UHFFFAOYSA-N;
+MW          382.169;      // g/mol
+Tc          621.60;      // K
+Pc          14.546;      // bar
+omega       0.7482;      // -
+Tb          481.88;      // K
+HvapTb      31430.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.748 1.73272 -0.0015446 5.029e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 2; } { group CF2; count 2; } { group CF; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 2; } { group CF2; count 2; } { group CF; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 5; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[3,3,4,4,5,6,6,6-octakis(fluoranyl)-5-(trifluoromethyl)hexyl] 2-methylprop-2-enoate" "[3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hexyl] 2-methylprop-2-enoate" "1h,1h,2h,2h-perfluoro(5-methylhex-1-yl) methacrylate" "2-methyl-2-propenoic acid [3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hexyl] ester" "2-propenoic acid,2-methyl-, 3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hexyl ester" "3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hex-1-yl 2-methylprop-2-enoate" "3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hexyl 2-methylprop-2-enoate" "1h,1h,2h,2h-perfluoro-5-methylhexyl methacrylate;3,3,4,4,5,6,6,6-octafluoro-5-(trifluoromethyl)hexyl methacrylate;2-(perfluoro-3-methylbutyl)ethyl methacrylate;daikin m-3420;2-(perfluoro-3-methylbutyl)ethyl methacrylate 97%;2-(perfluoro-3-methylbutyl)ethylmethacrylate97%" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2672970.0;      // J/mol ideal-gas
+    s_298     781.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2318050.0"; }
+}

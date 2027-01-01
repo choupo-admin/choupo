@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-aza-2-thiothymine  (C4H5N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Aza2Thiothymine;
+formula     C4H5N3OS;
+InChIKey    NKOPQOSBROLOFP-UHFFFAOYSA-N;
+MW          143.164;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

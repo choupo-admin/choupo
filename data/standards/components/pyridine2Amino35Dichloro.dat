@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-amino-3,5-dichloro-  (C5H4Cl2N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Amino35Dichloro;
+formula     C5H4Cl2N2;
+InChIKey    OCWBGKZFOYMCCN-UHFFFAOYSA-N;
+MW          163.001;      // g/mol
+Tc          779.61;      // K
+Pc          50.086;      // bar
+omega       0.5361;      // -
+Tb          530.41;      // K
+HvapTb      48504.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1851356  1939.6491  -66.3122);
+    Trange        (200.0  550.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1769.7969 -1.4444454 0.00046598872);
+    Trange        (200.0  530.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0015703  0.00124334  0);
+    Trange        (200.0  530.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.15424;
+        B     2050.1272;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  530.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.745745;
+        D     -0.00069545;
+        E     0;
+        Tmin  200.0;
+        Tmax  530.4;
+    }
+}
+surfaceTension
+{
+    A     0.07353869;
+    B     0;
+    Tc    816.01;
+    n     1.09954;
+    Tmin  200.0;
+    Tmax  530.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.5303342 0.53561113 -0.00040867898 1.2017558e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   58286.5;      // J/mol ideal gas
+    s_298     363.860;      // J/(mol K) absolute
+    vaporisation { dH_298 59113.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

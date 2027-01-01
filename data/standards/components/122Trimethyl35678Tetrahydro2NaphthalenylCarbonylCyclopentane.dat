@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2-trimethyl-3-[(5,6,7,8-tetrahydro-2-naphthalenyl)carbonyl]cyclopentanecarboxylic acid  (C20H26O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        122Trimethyl35678Tetrahydro2NaphthalenylCarbonylCyclopentane;
+formula     C20H26O3;
+InChIKey    VUDNIGPSXVTADS-UHFFFAOYSA-N;
+MW          314.425;      // g/mol
+Tc          944.64;      // K
+Pc          19.019;      // bar
+omega       1.0710;      // -
+Tb          742.66;      // K
+HvapTb      68440.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8857946  2322.7218  -144.03);
+    Trange        (370.0  762.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1762899  0.00047227  0);
+    Trange        (370.0  742.7);
+}
+surfaceTension
+{
+    A     0.051207995;
+    B     0;
+    Tc    1142.55;
+    n     1.5997;
+    Tmin  370.0;
+    Tmax  742.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.467208 1.8610015 -0.0012672825 3.4797912e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

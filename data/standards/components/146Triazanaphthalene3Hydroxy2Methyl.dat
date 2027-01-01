@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazanaphthalene, 3-hydroxy-2-methyl-  (C8H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazanaphthalene3Hydroxy2Methyl;
+formula     C8H7N3O;
+InChIKey    GGEXEBXTVZDTRN-UHFFFAOYSA-N;
+MW          161.164;      // g/mol
+Tc          985.34;      // K
+Pc          61.708;      // bar
+omega       0.8141;      // -
+Tb          692.86;      // K
+HvapTb      63819.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.945974  2235.8154  -125.43);
+    Trange        (200.0  712.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3418162  0.00131815  0);
+    Trange        (200.0  692.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.892896 0.78649342 -0.00055900284 1.4958586e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromosilane  (BrSi, CAS 13465-73-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromosilane;
+formula     BrSi;
+CAS         13465-73-1;
+InChIKey    FTYZKCCJUXJFLT-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          107.989;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylsilicon" "bromosilicon" "silane, bromo-" "bromosilane [forbidden]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

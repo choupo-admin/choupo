@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-carbamoyl-5-hydroxy-3-methylamino-  (C6H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Carbamoyl5Hydroxy3Methylamino;
+formula     C6H8N4O2;
+InChIKey    GGUWAAKIEMEVAT-UHFFFAOYSA-N;
+MW          168.156;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N ′-diphenyl-N ,N ′-di-p-tolylbenzene-1,4-diamine  (C32H28N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylNNDiPTolylbenzene14Diamine;
+formula     C32H28N2;
+InChIKey    FQNVFRPAQRVHKO-UHFFFAOYSA-N;
+MW          440.590;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2547737  0.00079974  0);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.496974;
+        B     3737.0474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.077112304;
+    B     0;
+    Tc    1153.85;
+    n     2.64359;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

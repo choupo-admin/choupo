@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphinic acid  (C6H7O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphinicAcid;
+formula     C6H7O2P;
+InChIKey    MLCHBQKMVKNBOV-UHFFFAOYSA-N;
+MW          142.094;      // g/mol
+Tb          572.56;      // K
+HvapTb      63449.2;      // J/mol
+Tm          356.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7258921  2203.8466  -105.66);
+    Trange        (356.0  592.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1680.0449 -1.5457041 0.00052239311);
+    Trange        (356.0  572.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je1009812"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

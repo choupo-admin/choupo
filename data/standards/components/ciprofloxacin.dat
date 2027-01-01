@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ciprofloxacin  (C17H18FN3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ciprofloxacin;
+formula     C17H18FN3O3;
+InChIKey    MYSWGUAQZAJSOK-UHFFFAOYSA-N;
+MW          331.347;      // g/mol
+Tc          911.34;      // K
+Pc          26.653;      // bar
+omega       1.4526;      // -
+Tb          724.21;      // K
+HvapTb      30203.5;      // J/mol
+Tm          543.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.06636  1411.6494  -39.1569);
+    Trange        (543.0  744.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.010"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

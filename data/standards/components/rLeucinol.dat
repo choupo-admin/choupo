@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-4-methyl-1-pentanol  (C6H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rLeucinol;
+formula     C6H15NO;
+CAS         16369-17-8;
+InChIKey    VPSSPAXIFBTOHY-UHFFFAOYSA-N;
+MW          117.192;      // g/mol
+Tc          651.77;      // K
+Pc          37.684;      // bar
+omega       0.8961;      // -
+Tb          479.32;      // K
+HvapTb      55996.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9694636  1935.3057  -89.4283);
+    Trange        (200.0  499.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1292.2756 -1.3242372 0.00052040283);
+    Trange        (200.0  479.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9470895  0.00244304  0);
+    Trange        (200.0  479.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4037744;
+        D     -0.00111933;
+        E     0;
+        Tmin  200.0;
+        Tmax  479.3;
+    }
+}
+surfaceTension
+{
+    A     0.060229475;
+    B     0;
+    Tc    737.41;
+    n     1.18165;
+    Tmin  200.0;
+    Tmax  479.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.121723 0.75667058 -0.00042474034 8.6592574e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -309674.5;      // J/mol ideal gas
+    s_298     466.974;      // J/(mol K) absolute
+    vaporisation { dH_298 67515.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-4-methyl-pentan-1-ol" "leucinol" "2-amino-4-methylpentan-1-ol" "1-pentanol, 2-amino-4-methyl-" "1-pentanol, 2-amino-4-methyl-, (s)-" "2-amino-4-methyl-1-pentanol" "d-(-)-leucinol" "dl-leucinol" "1-pentanol,2-amino-4-methyl-" "l-2-amino-4-methyl-1-pentanol" "1-pentanol, 2-amino-4-methyl-, (.+/-.)-" "leucinol(6ci); (1-hydroxymethyl-3-methylbutyl)amine; (?a'a a'a currency)-leucinol; 2-amino-4-methyl-1-pentanol;2-aminoisohexyl alcohol; dl-leucinol; dl-leucinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

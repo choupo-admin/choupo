@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ag-g-68309  (C5H5F3O2, CAS 69056-67-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agG68309;
+formula     C5H5F3O2;
+CAS         69056-67-3;
+InChIKey    QRRCTLYMABZQCS-UHFFFAOYSA-N;
+MW          154.087;      // g/mol
+Tc          644.01;      // K
+Pc          35.942;      // bar
+omega       0.6432;      // -
+Tb          458.13;      // K
+HvapTb      40179.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.13 0.71072 -0.0006279 2.142e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } { group F; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,4,4-tris(fluoranyl)-3-methyl-but-2-enoic acid" "?trifluoromethylcrotonic acid" "3-(trifluoromethyl)crotonic acid 95%" "2-butenoic acid,4,4,4-trifluoro-3-methyl-" "crotonicacid, 4,4,4-trifluoro-3-methyl- (6ci); 4,4,4-trifluoro-3-methyl-2-butenoicacid; b-(trifluoromethyl)crotonic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -986450.0;      // J/mol ideal-gas
+    s_298     449.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-862610.0"; }
+}

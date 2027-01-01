@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pentyl valerate  (C10H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentylValerate;
+formula     C10H20O2;
+CAS         2173-56-0;
+InChIKey    FGPPDYNPZTUNIU-UHFFFAOYSA-N;
+MW          172.268;      // g/mol
+Tc          643.95;      // K
+Pc          21.178;      // bar
+omega       0.6453;      // -
+Tb          477.67;      // K
+HvapTb      47021.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2656494  1685.8642  -81.9254);
+    Trange        (200.0  497.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1173.0554 -1.1674564 0.00044847272);
+    Trange        (200.0  477.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4156945  0.00137748  0);
+    Trange        (200.0  477.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.492123;
+        B     1462.2153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  477.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.474119;
+        D     -0.00173935;
+        E     0;
+        Tmin  200.0;
+        Tmax  477.7;
+    }
+}
+surfaceTension
+{
+    A     0.061748406;
+    B     0;
+    Tc    734.88;
+    n     1.60865;
+    Tmin  200.0;
+    Tmax  477.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.76725 1.081674 -0.00065093789 1.5263011e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560689.0;      // J/mol ideal gas
+    s_298     602.885;      // J/(mol K) absolute
+    vaporisation { dH_298 60080.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentyl pentanoate" "amyl valerate" "pentanoic acid, pentyl ester" "n-pentyl valerate" "valeric acid, pentyl ester" "amyl valerianate" "1-pentyl n-valerate" "pentanoic acid pentyl ester" "amyl pentanoate" "valeric acid pentyl ester" "pentanoicacid, pentyl ester" "valeric acid, pentyl ester (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

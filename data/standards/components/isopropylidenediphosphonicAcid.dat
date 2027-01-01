@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopropylidenediphosphonic acid  (C3H10O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylidenediphosphonicAcid;
+formula     C3H10O6P2;
+InChIKey    ROPQINLWRARCTM-UHFFFAOYSA-N;
+MW          204.055;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

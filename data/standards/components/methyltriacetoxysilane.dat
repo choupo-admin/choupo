@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyltriacetoxysilane  (C7H12O6Si, CAS 4253-34-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyltriacetoxysilane;
+formula     C7H12O6Si;
+CAS         4253-34-3;
+InChIKey    TVJPBVNWVPUZBM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          220.252;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3COO; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[diacetyloxy(methyl)silyl] ethanoate" "methylsilanetriyl triacetate" "silanetriol, methyl-, triacetate" "triacetoxy(methyl)silane" "silane, methyltriacetoxy-" "methylsilanetriol triacetate" "methyltrihydroxysilane triacetate" "apk 1 (silane derivative)" "k 10s" "silanetriol, 1-methyl-, 1,1,1-triacetate" "triacetoxy-methylsilane" "[diacetyloxy(methyl)silyl] acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

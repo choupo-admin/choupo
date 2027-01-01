@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5,8-trioxanonane  (C6H14O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diglyme;
+formula     C6H14O3;
+CAS         111-96-6;
+InChIKey    SBZXBUIDTXKZTM-UHFFFAOYSA-N;
+MW          134.175;      // g/mol
+Tc          619.70;      // K
+Pc          28.300;      // bar
+omega       0.5068;      // -
+Tb          438.83;      // K
+HvapTb      43474.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.528679  1734.7621  -55.2796);
+    Trange        (210.0  458.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1183.97 -0.66400651 -0.00052861517);
+    Trange        (210.0  438.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2538984  0.00118931  0);
+    Trange        (210.0  438.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.387536;
+        B     1332.719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  438.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.8933282;
+        D     -0.00339429;
+        E     0;
+        Tmin  210.0;
+        Tmax  438.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.9791524 0.70309437 -0.000371561 6.5220978e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -514713.5;      // J/mol ideal gas
+    s_298     493.133;      // J/(mol K) absolute
+    vaporisation { dH_298 50050.7; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH3O; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3O; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-2-(2-methoxyethoxy)ethane" "bis(2-methoxyethyl) ether" "2-methoxyethyl ether" "diethylene glycol dimethyl ether" "di(2-methoxyethyl) ether" "dimethyldiglycol" "ether, bis(2-methoxyethyl)" "dimethyl carbitol" "poly-solv" "2,5,8-trioxanonane" "methyldiglyme" "(2-methoxyethyl) ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2017.08.016 doi:10.1016/j.jct.2005.02.011 doi:10.1016/j.jct.2007.06.002 doi:10.1016/j.jct.2008.09.006 doi:10.1016/j.jct.2010.09.008 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.7b00176 doi:10.1021/je0302304 doi:10.1021/je0340304 doi:10.1021/je100757w doi:10.1021/je101361u doi:10.1021/je500389t doi:10.1021/je901072c"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.08.014 doi:10.1021/acs.jced.5b00662 doi:10.1021/je500389t"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900641w"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

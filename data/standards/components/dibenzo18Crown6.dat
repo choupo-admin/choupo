@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecane  (C20H24O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzo18Crown6;
+formula     C20H24O6;
+CAS         14187-32-7;
+InChIKey    YSSSPARMOAYJTE-UHFFFAOYSA-N;
+MW          360.406;      // g/mol
+Tc          1066.73;      // K
+Pc          22.208;      // bar
+omega       0.9492;      // -
+Tb          819.26;      // K
+HvapTb      60422.0;      // J/mol
+Tm          435.65;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.272355  2269.3469  -124.557);
+    Trange        (435.6  839.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9041049  0.0016244  0);
+    Trange        (435.6  819.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.09 1.6808 -0.00067432 -2.56e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -772630.0;      // J/mol ideal-gas
+    s_298     573.24;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 8; } { group AC; count 4; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 8; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dibenzo-18-crown-6-ether" "crown 18" "dibenzo-18-crown 6-ether" "6,7,9,10,17,18,20,21-octahydrodibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecine" "2,3,11,12-dibenzo-1,4,7,10,13,16-hexaoxacyclooctadeca-2,11-diene" "dibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecin, 6,7,9,10,17,18,20,21-octahydro-" "dibenzo(b,k)(1,4,7,10,13,16)hexaoxacyclooctadecane" "dibenzocrown" "2,3:11,12-dibenzo-1,4,7,10,13,16-hexaoxacyclooctadecane" "dibenzo(a,j)-1,4,7,10,13,16-hexaoxacyclooctadeca-2,11-diene" "6,7,9,10,17,18,20,21-octahydrodibenzo(b,k)(1,4,7,10,13,16)hexaoxacyclooctadecin" "6,7,9,10,17,18,20,21-octahydrodibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.03.013"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2016.03.013"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2016.03.013"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-258280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

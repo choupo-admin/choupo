@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-n-propyl-  (C8H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Propylpyridine;
+formula     C8H11N;
+CAS         622-39-9;
+InChIKey    OIALIKXMLIAOSN-UHFFFAOYSA-N;
+MW          121.183;      // g/mol
+Tc          658.64;      // K
+Pc          36.554;      // bar
+omega       0.3860;      // -
+Tb          445.36;      // K
+HvapTb      41740.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.240985  1631.8624  -60.0575);
+    Trange        (280.0  465.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1290.9753 -1.4119204 0.0005767326);
+    Trange        (280.0  445.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9595791  0.00146097  0);
+    Trange        (280.0  445.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.434525;
+        B     1368.925;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  445.4;
+    }
+}
+surfaceTension
+{
+    A     0.062713634;
+    B     0;
+    Tc    685.17;
+    n     1.26097;
+    Tmin  280.0;
+    Tmax  445.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.588065 0.78218641 -0.00055525228 1.6109004e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   54866.5;      // J/mol ideal gas
+    s_298     415.912;      // J/(mol K) absolute
+    vaporisation { dH_298 48782.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 3; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "conyrine" "pyridine, 2-propyl-" "2-n-propylpyridine" "conyrin" "2-propyl-pyridine" "1-(2-pyridyl)propane" "pyridine, 1-propyl-" "pyridine, 1-propyl" "1-(2-pyridyl)propane;2-propyl-pyridin;pyridine, 2-propyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

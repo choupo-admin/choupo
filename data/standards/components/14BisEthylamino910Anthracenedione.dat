@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(ethylamino)-9,10-anthracenedione  (C18H18N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BisEthylamino910Anthracenedione;
+formula     C18H18N2O2;
+InChIKey    JUUJTYPMICHIEM-UHFFFAOYSA-N;
+MW          294.354;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0862032  0.00060918  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.082182679;
+    B     0;
+    Tc    1153.85;
+    n     2.4877;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

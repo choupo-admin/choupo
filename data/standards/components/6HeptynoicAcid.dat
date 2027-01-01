@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Heptynoic acid  (C7H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6HeptynoicAcid;
+formula     C7H10O2;
+CAS         30964-00-2;
+InChIKey    OFCPMJGTZUVUSM-UHFFFAOYSA-N;
+MW          126.155;      // g/mol
+Tc          709.11;      // K
+Pc          36.598;      // bar
+omega       0.6605;      // -
+Tb          505.18;      // K
+HvapTb      60184.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1069069  2112.5072  -91.0595);
+    Trange        (200.0  525.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1342.6665 -1.2745544 0.00046762443);
+    Trange        (200.0  505.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8631446  0.00221422  0);
+    Trange        (200.0  505.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.009922;
+        B     2045.6194;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4535362;
+        D     -0.00135909;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.2;
+    }
+}
+surfaceTension
+{
+    A     0.059948399;
+    B     0;
+    Tc    777.20;
+    n     1.18301;
+    Tmin  200.0;
+    Tmax  505.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.978522 0.74156323 -0.00049679824 1.3385142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238527.0;      // J/mol ideal gas
+    s_298     466.598;      // J/(mol K) absolute
+    vaporisation { dH_298 75660.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group COOH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group COOH; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group tCH; count 1; } { group tC; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hept-6-ynoic acid" "hept-6-ynoic acid;" "ofcpmjgtzuvusm-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

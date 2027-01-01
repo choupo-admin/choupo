@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Hydroxy-2-naphthoic  acid  (C11H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy2NaphthoicAcid;
+formula     C11H8O3;
+CAS         86-48-6;
+InChIKey    SJJCQDRGABAVBB-UHFFFAOYSA-N;
+MW          188.182;      // g/mol
+Tc          875.58;      // K
+Pc          45.964;      // bar
+omega       1.0817;      // -
+Tb          649.92;      // K
+HvapTb      70233.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4706516  2295.3939  -135.828);
+    Trange        (470.0  669.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2502039  0.00147647  0);
+    Trange        (470.0  649.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7726424;
+        D     -0.00024013;
+        E     0;
+        Tmin  470.0;
+        Tmax  649.9;
+    }
+}
+surfaceTension
+{
+    A     0.056372687;
+    B     0;
+    Tc    999.88;
+    n     0.922029;
+    Tmin  470.0;
+    Tmax  649.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -409867.0;      // J/mol ideal gas
+    s_298     442.883;      // J/(mol K) absolute
+    vaporisation { dH_298 105009.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.48 1.1121 -0.00100444 3.625e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxidanylnaphthalene-2-carboxylic acid" "1-naphthol-2-carboxylic acid" "2-carboxy-1-naphthol" "1-hydroxynaphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid, 1-hydroxy-" "alpha-hydroxynaphthoic acid" "2-naphthoic acid, 1-hydroxy-" "1-hydroxy-2-naphthalenecarboxylic acid" "carboxynaphthol" "2-carboxy-1-hydroxynaphthalene" "2-naphthoic acid, 1-hydroxy- (8ci)" "p223" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-chlorobenzoyl)-5-methoxy-2-methyl-1H-indole-3-acetic acid  (C19H16ClNO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Chlorobenzoyl5Methoxy2Methyl1HIndole3AceticAcid;
+formula     C19H16ClNO4;
+InChIKey    CGIGDMFJXJATDK-UHFFFAOYSA-N;
+MW          357.790;      // g/mol
+Tm          433.35;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2102965  0.00064212  0);
+    Trange        (433.4  550.0);
+}
+surfaceTension
+{
+    A     0.096804226;
+    B     0;
+    Tc    1153.85;
+    n     2.95029;
+    Tmin  433.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.02.018 doi:10.1016/j.jct.2015.01.015"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

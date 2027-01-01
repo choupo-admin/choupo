@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Iodoethanol  (C2H5IO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Iodoethanol;
+formula     C2H5IO;
+CAS         624-76-0;
+InChIKey    QSECPQCFCWVBKM-UHFFFAOYSA-N;
+MW          171.965;      // g/mol
+Tc          667.19;      // K
+Pc          55.692;      // bar
+omega       0.6093;      // -
+Tb          456.66;      // K
+HvapTb      47510.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6579989  1818.8037  -65.713);
+    Trange        (200.0  476.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2328.7339 -1.2501262 0.00028840394);
+    Trange        (200.0  456.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.741114;
+        B     1958.3267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  456.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9683842;
+        D     -0.00024559;
+        E     0;
+        Tmin  200.0;
+        Tmax  456.7;
+    }
+}
+surfaceTension
+{
+    A     0.062598713;
+    B     0;
+    Tc    702.56;
+    n     0.510197;
+    Tmin  200.0;
+    Tmax  456.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.880762 0.27457671 -0.00018244832 5.01309e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -161788.0;      // J/mol ideal gas
+    s_298     340.756;      // J/(mol K) absolute
+    vaporisation { dH_298 56860.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group I; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylethanol" "ethanol, 2-iodo-" "ethylene iodohydrin" "iodoethanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

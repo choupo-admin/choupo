@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azacycloheptane  (C6H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexamethyleneimine;
+formula     C6H13N;
+CAS         111-49-9;
+InChIKey    ZSIQJIWKELUFRJ-UHFFFAOYSA-N;
+MW          99.177;      // g/mol
+Tc          626.43;      // K
+Pc          44.091;      // bar
+omega       0.2867;      // -
+Tb          406.63;      // K
+HvapTb      38000.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8713904  1244.7995  -84.6139);
+    Trange        (270.0  426.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1134.0175 -0.83885213 -8.1116989e-05);
+    Trange        (270.0  406.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7371981  0.00187399  0);
+    Trange        (270.0  406.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.271908;
+        B     1510.0391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  406.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4333564;
+        D     -0.00191108;
+        E     0;
+        Tmin  270.0;
+        Tmax  406.6;
+    }
+}
+surfaceTension
+{
+    A     0.052654084;
+    B     0;
+    Tc    626.43;
+    n     0.829672;
+    Tmin  270.0;
+    Tmax  406.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53172.0;      // J/mol ideal gas
+    s_298     336.715;      // J/(mol K) absolute
+    vaporisation { dH_298 46459.7; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.31 0.6994 -0.000332 3.52e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "azepane" "1h-azepine, hexahydro-" "homopiperidine" "perhydroazepine" "hexahydroazepine" "hexahydro-1h-azepine" "hexamethylenimine" "azacycloheptane" "hexamethylene imine" "azepine, hexahydro-" "cyclohexamethylenimine" "azepan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2018.07.016 doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2008.12.007"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0498661"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-carbamoyl-4,6-dimethyl-  (C7H10N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino5Carbamoyl46Dimethyl;
+formula     C7H10N4O;
+InChIKey    SBXLLPWEWVEYQF-UHFFFAOYSA-N;
+MW          166.184;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

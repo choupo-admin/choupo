@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl isocyanate  (C2H3NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylIsocyanate;
+formula     C2H3NO;
+CAS         624-83-9;
+InChIKey    HAMGRBXTJNITHG-UHFFFAOYSA-N;
+MW          57.052;      // g/mol
+Tc          490.49;      // K
+Pc          56.026;      // bar
+omega       0.2847;      // -
+Tb          311.62;      // K
+HvapTb      29485.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3391963  1184.0721  -38.384);
+    Trange        (200.0  331.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1530.0758 -2.5206606 0.0015302233);
+    Trange        (200.0  311.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8935137  -0.00245436  5.7985e-06);
+    Trange        (200.0  311.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.817543;
+        B     762.06219;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  311.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.0131138;
+        D     -0.00264776;
+        E     0;
+        Tmin  200.0;
+        Tmax  311.6;
+    }
+}
+surfaceTension
+{
+    A     0.10430912;
+    B     0;
+    Tc    490.49;
+    n     1.65456;
+    Tmin  200.0;
+    Tmax  311.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.0271739 0.25215676 -0.00016823211 4.2070434e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methylimino(oxidanylidene)methane" "methane, isocyanato-" "isocyanatomethane" "methyl carbonimide" "methylcarbylamine" "iso-cyanatomethane" "isocyanate de methyle" "methylisocyanate" "isocyanic acid, methyl ester" "(methylimino)(oxo)methane" "methylisocyanaat" "methyl isocyanat" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2012.10.011"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.10.011"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

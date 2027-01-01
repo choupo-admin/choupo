@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, chlorofluoroiodo-  (CHClFI, CAS 1512-28-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methaneChlorofluoroiodo;
+formula     CHClFI;
+CAS         1512-28-3;
+InChIKey    HLSRAOHMHGINPN-UHFFFAOYSA-N;
+MW          194.367;      // g/mol
+Tc          562.81;      // K
+Pc          50.299;      // bar
+omega       0.1998;      // -
+Tb          351.88;      // K
+HvapTb      30373.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.97 0.1623 -0.000152 5.47e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group I; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group F; count 1; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranyl-fluoranyl-iodanyl-methane" "agn-pc-00g6od" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -204230.0;      // J/mol ideal-gas
+    s_298     306.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-193520.0"; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bis(2-hydroxyethyl)amino-  (C6H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Diazaoctane18Diol;
+formula     C6H16N2O2;
+CAS         4439-20-7;
+InChIKey    GFIWSSUBVYLTRF-UHFFFAOYSA-N;
+MW          148.206;      // g/mol
+Tc          756.56;      // K
+Pc          39.856;      // bar
+omega       1.6924;      // -
+Tb          598.14;      // K
+HvapTb      64933.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3328622  1975.0731  -141.698);
+    Trange        (200.0  618.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1606.9789 -1.8796775 0.00078858193);
+    Trange        (200.0  598.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4957101  0.00143629  0);
+    Trange        (200.0  598.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.960432;
+        D     -0.00135105;
+        E     0;
+        Tmin  200.0;
+        Tmax  598.1;
+    }
+}
+surfaceTension
+{
+    A     0.10025252;
+    B     0;
+    Tc    920.21;
+    n     1.79233;
+    Tmin  200.0;
+    Tmax  598.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -367658.5;      // J/mol ideal gas
+    s_298     559.072;      // J/(mol K) absolute
+    vaporisation { dH_298 102766.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.596 0.7942 -0.0004606 1.008e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group OH; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-hydroxyethylamino)ethylamino]ethanol" "n,n'-bis(2-hydroxyethyl)ethylenediamine" "n,n'-diethanolethylenediamine" "1,2-bis((2-hydroxyethyl)amino)ethane" "ethanol, 2,2'-(1,2-ethanediyldiimino)bis-" "n,n'-bis(2-hydroxyethyl) ethylene diamine" "n,n'-bis(2-hydroxyethyl)ethylene diamine" "1,2-bis[(2-hydroxyethyl)amino]ethane" "2-((2-[(2-hydroxyethyl)amino]ethyl)amino)ethanol" "2-({2-[(2-hydroxyethyl)amino]ethyl}amino)ethanol" "2,2-ethanediyldiimino)bisethanol" "2,2'-(ethylenediimino)diethanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

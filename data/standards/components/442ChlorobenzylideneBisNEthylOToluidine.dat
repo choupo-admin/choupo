@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-(2-chlorobenzylidene)bis(n-ethyl-o-toluidine)  (C25H29ClN2, CAS 67828-30-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        442ChlorobenzylideneBisNEthylOToluidine;
+formula     C25H29ClN2;
+CAS         67828-30-2;
+InChIKey    PQXNGDLMOOLIHP-UHFFFAOYSA-N;
+MW          392.971;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.268 2.00978 -0.0012154 2.678e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 10; } { group AC; count 4; } { group ACCH3; count 2; } { group ACCH; count 1; } { group CH2NH; count 2; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 10; } { group AC; count 4; } { group ACCH3; count 2; } { group ACCH; count 1; } { group CH2NH; count 2; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 8; } { group Cl; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[(2-chlorophenyl)-[4-(ethylamino)-3-methyl-phenyl]methyl]-n-ethyl-2-methyl-aniline" "benzenamine, 4,4'-((2-chlorophenyl)methylene)bis(n-ethyl-2-methyl-" "benzenamine, 4,4'-[(2-chlorophenyl)methylene]bis[n-ethyl-2-methyl-" "4,4'-((2-chlorophenyl)methylene)bis(n-ethyl-2-methyl-benzenamine)" "4-[(2-chlorophenyl)-[4-(ethylamino)-3-methylphenyl]methyl]-n-ethyl-2-methylaniline" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   178830.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     884.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=613110.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-benzylidenehydrazinyl)-6-(3,5-dimethyl-1H-pyrazol-1-yl)-1,2,4,5-tetrazine  (C14H14N8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        32Benzylidenehydrazinyl635Dimethyl1HPyrazol1Yl1245Tetrazine;
+formula     C14H14N8;
+InChIKey    GJMDSVLGZGRCDC-OQLLNIDSSA-N;
+MW          294.322;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

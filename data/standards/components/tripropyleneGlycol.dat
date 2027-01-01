@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[2-(2-hydroxypropoxy)propoxy]-1-propanol  (C9H20O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tripropyleneGlycol;
+formula     C9H20O4;
+CAS         24800-44-0;
+InChIKey    LCZVSXRMYJUNFX-UHFFFAOYSA-N;
+MW          192.255;      // g/mol
+Tc          679.07;      // K
+Pc          27.469;      // bar
+omega       1.4578;      // -
+Tb          538.87;      // K
+HvapTb      61247.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7991911  2085.6278  -103.776);
+    Trange        (280.0  558.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1215.7227 -0.55845702 -0.00039778827);
+    Trange        (280.0  538.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5702769  0.00168982  0);
+    Trange        (280.0  538.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.25568;
+        B     3926.2842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  538.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6296946;
+        D     -0.00078737;
+        E     0;
+        Tmin  280.0;
+        Tmax  538.9;
+    }
+}
+surfaceTension
+{
+    A     0.055819794;
+    B     0;
+    Tc    829.04;
+    n     1.1815;
+    Tmin  280.0;
+    Tmax  538.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.0735675 1.0459079 -0.00055299489 9.6311698e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -813830.0;      // J/mol ideal-gas
+    s_298     602.31;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C2H4O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group CH2O; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-oxidanylpropoxy)propoxy]propan-1-ol" "((methylethylene)bis(oxy))dipropanol" "tripropylene glycolmixture of isomers" "2-(2-(2-hydroxypropoxy)propoxy)-1-propanol" "propanol, ((1-methyl-1,2-ethanediyl)bis(oxy))bis-" "propanol, [(1-methyl-1,2-ethanediyl)bis(oxy)]bis-" "tripropylene glycol  (mixture of isomers)" "2-[2-(2-hydroxypropoxy)propoxy]propan-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.08.005 doi:10.1021/je049960h"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049960h"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049960h"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-466060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

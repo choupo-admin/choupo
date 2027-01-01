@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(decylamino)-1,2-propanediol  (C13H29NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3DecylaminoPropane12Diol;
+formula     C13H29NO2;
+CAS         1191-45-3;
+InChIKey    UIEJEXBQVZLMGC-UHFFFAOYSA-N;
+MW          231.380;      // g/mol
+Tc          743.60;      // K
+Pc          19.561;      // bar
+omega       1.4988;      // -
+Tb          604.10;      // K
+HvapTb      67690.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4757355  2062.3262  -142.732);
+    Trange        (350.0  624.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1293.8213 -1.2832956 0.0004563914);
+    Trange        (350.0  604.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8617935  0.00159203  0);
+    Trange        (350.0  604.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -20.4734;
+        B     5786.6987;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  604.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1496228;
+        D     -0.00152786;
+        E     0;
+        Tmin  350.0;
+        Tmax  604.1;
+    }
+}
+surfaceTension
+{
+    A     0.058212206;
+    B     0;
+    Tc    929.39;
+    n     1.49733;
+    Tmin  350.0;
+    Tmax  604.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582633.5;      // J/mol ideal gas
+    s_298     789.071;      // J/(mol K) absolute
+    vaporisation { dH_298 126942.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.239 1.38892 -0.000796 1.731e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH; count 1; } { group OH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

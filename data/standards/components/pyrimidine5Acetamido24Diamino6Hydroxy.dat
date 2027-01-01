@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-acetamido-2,4-diamino-6-hydroxy-  (C6H9N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Acetamido24Diamino6Hydroxy;
+formula     C6H9N5O2;
+InChIKey    UEHJBHRJWPYURG-UHFFFAOYSA-N;
+MW          183.171;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

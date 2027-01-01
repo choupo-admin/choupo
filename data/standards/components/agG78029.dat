@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ag-g-78029  (C17H28, CAS 71046-96-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agG78029;
+formula     C17H28;
+CAS         71046-96-3;
+InChIKey    JXRNMQDTJAQLAQ-UHFFFAOYSA-N;
+MW          232.411;      // g/mol
+Tc          775.93;      // K
+Pc          14.218;      // bar
+omega       0.6810;      // -
+Tb          597.72;      // K
+HvapTb      52640.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.102 1.65882 -0.0011753 3.507e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group CH=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group CH=CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptadeca-1,8,11,14-tetraene" "(z,z,z)-heptadeca-1,8,11,14-tetraene" "1,8,11,14-heptadecatetraene,(8z,11z,14z)-" "(8e,11e,14e)-heptadeca-1,8,11,14-tetraene;" "1,8,11,14-heptadecatetraene,(z,z,z)-; aplotaxene (6ci,7ci); (z,z,z)-1,8,11,14-heptadecatetraene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   82880.0;      // J/mol ideal-gas
+    s_298     793.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=420760.0"; }
+}

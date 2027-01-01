@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylene diacetate  (C5H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyleneDiacetate;
+formula     C5H8O4;
+CAS         628-51-3;
+InChIKey    BPGDAMSIGCZZLK-UHFFFAOYSA-N;
+MW          132.115;      // g/mol
+Tc          628.95;      // K
+Pc          35.096;      // bar
+omega       0.5533;      // -
+Tb          441.37;      // K
+HvapTb      46450.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7475925  1805.355  -60.6413);
+    Trange        (200.0  461.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1524.4539 -1.4769526 0.00056145342);
+    Trange        (200.0  441.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0872875  0.00130565  0);
+    Trange        (200.0  441.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.752928;
+        B     1628.2883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4835844;
+        D     -0.00117598;
+        E     0;
+        Tmin  200.0;
+        Tmax  441.4;
+    }
+}
+surfaceTension
+{
+    A     0.060236446;
+    B     0;
+    Tc    679.03;
+    n     0.985704;
+    Tmin  200.0;
+    Tmax  441.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -794658.0;      // J/mol ideal gas
+    s_298     423.369;      // J/(mol K) absolute
+    vaporisation { dH_298 54465.7; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (49.161 0.36924 -5.9e-05 -6.59e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "acetyloxymethyl ethanoate" "methanediol, diacetate" "acetyloxymethyl acetate" "diacetoxymethane" "diacetoxy-methane" "(acetyloxy)methyl acetate" "polyoxymethylene diacetate" "methanediol,1,1-diacetate" "bisacetic acid methylene ester" "methanediol, diacetate (8ci)" "methylene diacetate, 99" "methanediol, diacetate (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

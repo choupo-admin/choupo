@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsilyl propionate  (C6H14O2Si, CAS 16844-98-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylPropionate;
+formula     C6H14O2Si;
+CAS         16844-98-7;
+InChIKey    QVSRWXFOZLIWJS-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          146.261;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethylsilyl propanoate" "silanol, trimethyl-, propanoate" "silanol, trimethyl-, propionate" "trimethylsilanol propanoate" "silanol,1,1,1-trimethyl-, 1-propanoate" "silanol,trimethyl-, propanoate (9ci);silanol, trimethyl-, propionate (7ci,8ci);trimethylpropionoxysilane;trimethylsilyl propanoate;trimethylsilyl propionate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

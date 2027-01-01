@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hexadecylbicyclopentyl  (C26H50)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Bicyclopentyl2Hexadecyl;
+formula     C26H50;
+CAS         55334-11-7;
+InChIKey    ZENJJKDYBBKFAI-UHFFFAOYSA-N;
+MW          362.686;      // g/mol
+Tc          901.78;      // K
+Pc          8.717;      // bar
+omega       0.7644;      // -
+Tb          731.05;      // K
+HvapTb      67266.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7513245  2133.9901  -161.32);
+    Trange        (200.0  751.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1104.2107 -0.88522349 0.00026771325);
+    Trange        (200.0  731.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2780942  0.00107345  0);
+    Trange        (200.0  731.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.216305;
+        B     3164.2783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6763842;
+        D     -0.00077644;
+        E     0;
+        Tmin  200.0;
+        Tmax  731.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-108.63024 2.6130689 -0.0016445367 4.1859407e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -467433.5;      // J/mol ideal gas
+    s_298     1055.707;      // J/(mol K) absolute
+    vaporisation { dH_298 122606.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 22; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group c-CH2; count 7; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group CH2_ring; count 7; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-cyclopentyl-2-hexadecyl-cyclopentane" "1-cyclopentyl-2-n-hexadecylcyclopentane" "1, 2-hexadecyl-" "2-hexadecyl-1,1'-bi(cyclopentyl)" "1-cyclopentyl-2-hexadecylcyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

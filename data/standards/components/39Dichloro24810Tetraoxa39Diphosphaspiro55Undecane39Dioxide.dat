@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-dichloro-2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane-3,9-dioxide  (C5H8Cl2O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        39Dichloro24810Tetraoxa39Diphosphaspiro55Undecane39Dioxide;
+formula     C5H8Cl2O6P2;
+InChIKey    OCSPARJUBMYNLY-UHFFFAOYSA-N;
+MW          296.961;      // g/mol
+Tb          725.69;      // K
+HvapTb      69390.8;      // J/mol
+Tm          512.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0613291  2389.8394  -136.428);
+    Trange        (512.1  745.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je060138i"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

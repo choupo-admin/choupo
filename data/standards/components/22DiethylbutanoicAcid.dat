@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Triethylacetic acid  (C8H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DiethylbutanoicAcid;
+formula     C8H16O2;
+CAS         813-58-1;
+InChIKey    GHXNRYVDXNZXID-UHFFFAOYSA-N;
+MW          144.214;      // g/mol
+Tc          680.35;      // K
+Pc          28.354;      // bar
+omega       0.6761;      // -
+Tb          495.42;      // K
+HvapTb      57333.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.042085  2078.8532  -82.6528);
+    Trange        (320.0  515.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1231.4974 -1.0240871 0.0003287454);
+    Trange        (320.0  495.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1058524  0.00196558  0);
+    Trange        (320.0  495.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.331051;
+        B     2896.1606;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  495.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6059264;
+        D     -0.00123528;
+        E     0;
+        Tmin  320.0;
+        Tmax  495.4;
+    }
+}
+surfaceTension
+{
+    A     0.044568682;
+    B     0;
+    Tc    762.19;
+    n     0.996332;
+    Tmin  320.0;
+    Tmax  495.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -554364.0;      // J/mol ideal gas
+    s_298     494.437;      // J/(mol K) absolute
+    vaporisation { dH_298 71626.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.257 0.94046 -0.0006558 1.839e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanoic acid, 2,2-diethyl-" "triethylacetic acid" "butanoic acid,2,2-diethyl-" "2,2-diethylbutyric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

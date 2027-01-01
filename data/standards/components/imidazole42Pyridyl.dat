@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(2-pyridyl)-  (C8H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole42Pyridyl;
+formula     C8H7N3;
+InChIKey    AHHQCRZKQHDXIY-UHFFFAOYSA-N;
+MW          145.165;      // g/mol
+Tc          947.43;      // K
+Pc          54.225;      // bar
+omega       0.5373;      // -
+Tb          640.85;      // K
+HvapTb      64255.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2957517  2252.0179  -115.908);
+    Trange        (200.0  660.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1695973  0.00144852  0);
+    Trange        (200.0  640.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.363632;
+        B     3701.7991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.8;
+    }
+}
+surfaceTension
+{
+    A     0.084845232;
+    B     0;
+    Tc    985.92;
+    n     1.54126;
+    Tmin  200.0;
+    Tmax  640.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

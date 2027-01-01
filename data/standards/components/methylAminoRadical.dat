@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl amino radical  (CH4N, CAS 49784-84-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylAminoRadical;
+formula     CH4N;
+CAS         49784-84-1;
+InChIKey    YKPQUSLRUFLVDA-UHFFFAOYSA-N;
+role        gasOnly;
+MW          30.05;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 1; } { group dNH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "$l^{2}-azanylmethane" "ch3nh" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

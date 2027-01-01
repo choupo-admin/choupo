@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-heptyltetrahydrofuran  (C11H22O, CAS 2435-16-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Heptyltetrahydrofuran;
+formula     C11H22O;
+CAS         2435-16-7;
+InChIKey    VBQKNJGYWOBPMY-UHFFFAOYSA-N;
+MW          170.296;      // g/mol
+Tc          680.71;      // K
+Pc          22.611;      // bar
+omega       0.5338;      // -
+Tb          493.51;      // K
+HvapTb      44847.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.274 1.17752 -0.0006881 1.505e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-heptyloxolane" "florane" "furan, 2-heptyltetrahydro-" "2-heptyl tetrahydrofuran" "2-heptyl-tetrahydrofuran" "furan, tetrahydro-2-heptyl-" "heptyltetrahydrofuran" "furan, heptyltetrahydro-" "agn-pc-0dai6x" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341890.0;      // J/mol ideal-gas
+    s_298     482.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-7830.0"; }
+}

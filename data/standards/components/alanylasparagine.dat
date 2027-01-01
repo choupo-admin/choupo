@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanylasparagine  (C7H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanylasparagine;
+formula     C7H13N3O4;
+InChIKey    CCUAQNUWXLYFRA-UHFFFAOYSA-N;
+MW          203.198;      // g/mol
+Tc          835.35;      // K
+Pc          42.607;      // bar
+omega       1.6127;      // -
+Tb          654.19;      // K
+HvapTb      54235.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5703036  1919.5324  -115.693);
+    Trange        (490.0  674.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.698294 0.73175264 -0.00034932809 2.9642304e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dioxaspiro[4.4]non-6-ene  (C7H10O2, CAS 695-56-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dioxaspiro44Non6Ene;
+formula     C7H10O2;
+CAS         695-56-7;
+InChIKey    ATFWVBMLTLPOHI-UHFFFAOYSA-N;
+MW          126.155;      // g/mol
+Tc          677.93;      // K
+Pc          46.977;      // bar
+omega       0.3421;      // -
+Tb          444.02;      // K
+HvapTb      39988.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-132.83 1.1982 -0.00120568 4.94e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group C; count 1; } { group CH=CH; count 1; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } { group dCH_ring; count 2; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dioxaspiro[4.4]non-8-ene" "2-cyclopenten-1-one ethylene ketal" "6,9-dioxaspiro[4.4]non-3-ene" "2-cyclopenten-1-one ethyl ene ketal" "cyclopent-2-en-1-one-ethyleneacetal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

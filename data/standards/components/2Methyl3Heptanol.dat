@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl1-3-heptanol  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl3Heptanol;
+formula     C8H18O;
+CAS         18720-62-2;
+InChIKey    QGVFLDUEHSIZIG-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          590.84;      // K
+Pc          28.354;      // bar
+omega       0.7923;      // -
+Tb          437.40;      // K
+HvapTb      47049.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4406354  1531.1627  -92.1469);
+    Trange        (200.0  457.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1140.9888 -1.2689259 0.00053933814);
+    Trange        (200.0  437.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0032613  0.00270721  0);
+    Trange        (200.0  437.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.658072;
+        B     3019.1963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5310296;
+        D     -0.00152477;
+        E     0;
+        Tmin  200.0;
+        Tmax  437.4;
+    }
+}
+surfaceTension
+{
+    A     0.053635369;
+    B     0;
+    Tc    672.92;
+    n     1.30584;
+    Tmin  200.0;
+    Tmax  437.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.728467 0.92880999 -0.00055813668 1.3309333e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382885.0;      // J/mol ideal gas
+    s_298     493.564;      // J/(mol K) absolute
+    vaporisation { dH_298 64714.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylheptan-3-ol" "3-heptanol, 2-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

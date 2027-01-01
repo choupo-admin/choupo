@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-acetylindoline  (C10H11NO, CAS 16078-34-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Acetylindoline;
+formula     C10H11NO;
+CAS         16078-34-5;
+InChIKey    GYMZRGMAWRJZPV-UHFFFAOYSA-N;
+MW          161.204;      // g/mol
+Tc          817.65;      // K
+Pc          37.823;      // bar
+omega       0.6376;      // -
+Tb          578.87;      // K
+HvapTb      55180.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.41 0.89192 -0.00061362 1.6906e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group CH3CO; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3CO; count 1; } { group CH2NH; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group CdO; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2,3-dihydro-1h-indol-5-yl)ethanone" "1-(2,3-dihydro-1h-indol-5-yl)-ethanone" "1-(indolin-5-yl)ethanone" "ethanone,3-dihydro-1h-indol-5-yl)-" "ethanone,1-(2,3-dihydro-1h-indol-5-yl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -17770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     399.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153720.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

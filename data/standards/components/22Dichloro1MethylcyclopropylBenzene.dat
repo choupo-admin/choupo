@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2,2-dichloro-1-methylcyclopropyl)benzene  (C10H10Cl2, CAS 3591-42-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dichloro1MethylcyclopropylBenzene;
+formula     C10H10Cl2;
+CAS         3591-42-2;
+InChIKey    NXYPRVQXSWVEOB-UHFFFAOYSA-N;
+MW          201.09;      // g/mol
+Tc          786.36;      // K
+Pc          33.258;      // bar
+omega       0.3563;      // -
+Tb          532.49;      // K
+HvapTb      46202.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-158.61 1.59672 -0.0018222 8.184e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CCl2; count 1; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group C_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2,2-bis(chloranyl)-1-methyl-cyclopropyl]benzene" "benzene, (2,2-dichloro-1-methylcyclopropyl)-" "(s)-n-cbz-leucinenitrile" "2,2-dichloro-1-methylcyclopropylbenzene" "(2,2-dichloro-1-methyl cyclopropyl)benzene" "1,1-dichloro-2-methyl-2-phenylcyclopropane" "1-phenyl-1-methyl-2,2-dichlorocyclopropane" "(2,2-dichloro-1-methyl-cyclopropyl)-benzene" "benzene,(2,2-dichloro-1-methylcyclopropyl)-" "(1-cyano-3-methyl-butyl)-carbamic acid benzyl ester" "(2,2-dichloro-1-methylcyclopropyl)benzene;1,1-dichloro-2-methyl-2-phenylcyclopropane;2,2-dichloro-1-methyl-1-phenylcyclopropane;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38260.0;      // J/mol ideal-gas
+    s_298     512.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=163930.0"; }
+}

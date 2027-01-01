@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-isopropylphenyl)-1-thia-3-azaspiro[5.5]undec-2-en-2-amine  (C18H26N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Isopropylphenyl1Thia3Azaspiro55Undec2En2Amine;
+formula     C18H26N2S;
+InChIKey    LRRXOVXPAWTMNJ-UHFFFAOYSA-N;
+MW          302.480;      // g/mol
+Tm          412.70;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1378.1955 -1.1190954 0.00034061549);
+    Trange        (412.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0310253  0.00093328  0);
+    Trange        (412.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.211889;
+        B     4620.4067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  412.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.067031432;
+    B     0;
+    Tc    1153.85;
+    n     2.07643;
+    Tmin  412.7;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   132366.5;      // J/mol ideal gas
+    s_298     653.149;      // J/(mol K) absolute
+    vaporisation { dH_298 160289.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je300143a"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

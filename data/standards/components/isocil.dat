@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isocil  (C8H11BrN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isocil;
+formula     C8H11BrN2O2;
+InChIKey    PSYBGEADHLUXCS-UHFFFAOYSA-N;
+MW          247.092;      // g/mol
+surfaceTension
+{
+    A     0.10819155;
+    B     0;
+    Tc    1153.85;
+    n     2.89311;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.91157867 0.84518794 -0.0005369257 1.2469264e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220399.0;      // J/mol ideal gas
+    s_298     491.429;      // J/(mol K) absolute
+    vaporisation { dH_298 87122.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

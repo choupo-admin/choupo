@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: maraviroc  (C29H41F2N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        maraviroc;
+formula     C29H41F2N5O;
+InChIKey    GSNHKUDZZFZSJB-QYOOZWMWSA-N;
+MW          513.677;      // g/mol
+Tm          468.10;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1787252  -0.00059714  0);
+    Trange        (468.1  550.0);
+}
+surfaceTension
+{
+    A     0.10423201;
+    B     0;
+    Tc    1153.85;
+    n     3.88903;
+    Tmin  468.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00710"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

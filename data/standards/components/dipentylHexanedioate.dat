@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipentyl adipate  (C16H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipentylHexanedioate;
+formula     C16H30O4;
+CAS         14027-78-2;
+InChIKey    UPPJFVSCGFPFHM-UHFFFAOYSA-N;
+MW          286.412;      // g/mol
+Tc          754.19;      // K
+Pc          13.281;      // bar
+omega       0.9736;      // -
+Tb          603.03;      // K
+HvapTb      64631.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.461346  2138.4427  -123.086);
+    Trange        (200.0  623.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1227.1549 -1.0456679 0.00034262702);
+    Trange        (200.0  603.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9388533  0.00124599  0);
+    Trange        (200.0  603.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.594007;
+        B     2255.6746;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5808914;
+        D     -0.00109883;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.0;
+    }
+}
+surfaceTension
+{
+    A     0.058085444;
+    B     0;
+    Tc    927.74;
+    n     1.68362;
+    Tmin  200.0;
+    Tmax  603.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.487516 1.6768972 -0.00098807667 2.1937191e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -986529.0;      // J/mol ideal gas
+    s_298     886.201;      // J/(mol K) absolute
+    vaporisation { dH_298 90794.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dipentyl adipate" "hexanedioic acid,1,6-dipentyl ester" "adipicacid, dipentyl ester (7ci,8ci); hexanedioic acid, dipentyl ester (9ci); adipicacid diamyl ester; di-n-amyl adipate; di-n-pentyl adipate; diamyl adipate;dipentyl adipate; dipentyl hexanedioate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3,6-diamino-  (C13H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine36Diamino;
+formula     C13H11N3;
+InChIKey    WDVSHHCDHLJJJR-UHFFFAOYSA-N;
+MW          209.252;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6333866  0.00109472  0);
+    Trange        (560.0  590.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

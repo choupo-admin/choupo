@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-2,4-dihydroxy-6,7-dimethyl-8-ribityl-  (C13H20N4O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro24Dihydroxy67Dimethyl8Ribityl;
+formula     C13H20N4O6;
+InChIKey    PRZNDLDFCAWCMY-UHFFFAOYSA-N;
+MW          328.325;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

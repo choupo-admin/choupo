@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-norbornanone dimethyl ketal  (C9H16O2, CAS 10395-51-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NorbornanoneDimethylKetal;
+formula     C9H16O2;
+CAS         10395-51-4;
+InChIKey    KQURPPICIBDUHU-UHFFFAOYSA-N;
+MW          156.225;      // g/mol
+Tc          669.25;      // K
+Pc          30.223;      // bar
+omega       0.4231;      // -
+Tb          463.68;      // K
+HvapTb      38986.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.95 1.29004 -0.001115 4.248e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 2; } { group c-CH2; count 4; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group C_ring; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethoxybicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane,2,2-dimethoxy-" "2-norbornanone,dimethyl acetal (7ci,8ci); norbornane, 2,2-dimethoxy- (8ci);2,2-dimethoxynorbornane; 2-norbornanone dimethyl ketal; norbornanone dimethylketal; norcamphor dimethyl ketal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -359190.0;      // J/mol ideal-gas
+    s_298     395.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-88900.0"; }
+}

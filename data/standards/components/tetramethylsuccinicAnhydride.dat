@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylsuccinic anhydride  (C8H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylsuccinicAnhydride;
+formula     C8H12O3;
+InChIKey    KYZIXHLDWJBHDI-UHFFFAOYSA-N;
+MW          156.181;      // g/mol
+Tc          719.26;      // K
+Pc          32.320;      // bar
+omega       0.5067;      // -
+Tb          503.76;      // K
+HvapTb      51856.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7709928  2127.5145  -57.2981);
+    Trange        (420.0  523.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1122619  0.00150012  0);
+    Trange        (420.0  503.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.578472;
+        B     1748.4124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  503.8;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -641365.0;      // J/mol ideal gas
+    s_298     434.136;      // J/(mol K) absolute
+    vaporisation { dH_298 60638.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

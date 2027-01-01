@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentylmalonic acid  (C8H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPentylmalonate;
+formula     C8H14O4;
+CAS         616-88-6;
+InChIKey    LAWHHRXCBUNWFI-UHFFFAOYSA-N;
+MW          174.196;      // g/mol
+Tc          764.04;      // K
+Pc          30.864;      // bar
+omega       1.1803;      // -
+Tb          587.70;      // K
+HvapTb      75644.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1693355  2330.7202  -136.325);
+    Trange        (360.0  607.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1465.7151 -1.2425808 0.00039231002);
+    Trange        (360.0  587.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2515112  0.00168848  0);
+    Trange        (360.0  587.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3233068;
+        D     -0.00150266;
+        E     0;
+        Tmin  360.0;
+        Tmax  587.7;
+    }
+}
+surfaceTension
+{
+    A     0.048827632;
+    B     0;
+    Tc    904.15;
+    n     0.94526;
+    Tmin  360.0;
+    Tmax  587.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.2601719 0.81642765 -0.00046494446 9.3286563e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -891449.0;      // J/mol ideal gas
+    s_298     593.915;      // J/(mol K) absolute
+    vaporisation { dH_298 104289.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-pentylpropanedioic acid" "malonic acid, pentyl-" "heptanoic acid, carboxy-" "2-pentylmalonate" "n-pentylmalonic acid" "2-pentylmalonic acid" "2-pentyl-propanedioic acid" "propanedioic acid, pentyl-" "1,1-hexanedicarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

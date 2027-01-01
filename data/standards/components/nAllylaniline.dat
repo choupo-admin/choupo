@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-allyl-  (C9H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAllylaniline;
+formula     C9H11N;
+CAS         589-09-3;
+InChIKey    LQFLWKPCQITJIH-UHFFFAOYSA-N;
+MW          133.194;      // g/mol
+Tc          718.95;      // K
+Pc          34.765;      // bar
+omega       0.4686;      // -
+Tb          496.84;      // K
+HvapTb      50891.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4682352  1849.2437  -82.444);
+    Trange        (200.0  516.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1307.3782 -1.2142545 0.0004388488);
+    Trange        (200.0  496.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0727326  0.00148834  0);
+    Trange        (200.0  496.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.213814;
+        B     1884.0497;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  496.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.680015;
+        D     -0.0007634;
+        E     0;
+        Tmin  200.0;
+        Tmax  496.8;
+    }
+}
+surfaceTension
+{
+    A     0.059243846;
+    B     0;
+    Tc    764.37;
+    n     0.961709;
+    Tmin  200.0;
+    Tmax  496.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   171979.5;      // J/mol ideal gas
+    s_298     424.532;      // J/(mol K) absolute
+    vaporisation { dH_298 62191.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.399 0.8361 -0.0005685 1.493e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-prop-2-enylaniline" "n-allyl-aniline" "benzenamine, n-2-propenyl-" "n-prop-2-en-1-ylaniline" "phenylprop-2-enylamine" "nyl" "allyl-phenyl-amine" "benzenamine,n-2-propen-1-yl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

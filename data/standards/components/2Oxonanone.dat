@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octanolactone  (C8H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxonanone;
+formula     C8H14O2;
+CAS         5698-29-3;
+InChIKey    ZYDGQQTXLBNSGJ-UHFFFAOYSA-N;
+MW          142.198;      // g/mol
+Tc          747.49;      // K
+Pc          33.881;      // bar
+omega       0.4088;      // -
+Tb          511.30;      // K
+HvapTb      50925.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5324066  2013.839  -66.4193);
+    Trange        (200.0  531.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.7751 -0.81902355 0.00022056333);
+    Trange        (200.0  511.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9978822  0.00170575  0);
+    Trange        (200.0  511.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.685913;
+        B     1977.3525;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6707456;
+        D     -0.00093317;
+        E     0;
+        Tmin  200.0;
+        Tmax  511.3;
+    }
+}
+surfaceTension
+{
+    A     0.059778218;
+    B     0;
+    Tc    786.62;
+    n     0.927532;
+    Tmin  200.0;
+    Tmax  511.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425958.5;      // J/mol ideal gas
+    s_298     499.812;      // J/(mol K) absolute
+    vaporisation { dH_298 63823.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.64 0.848 -0.0004068 3.48e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxonan-2-one" ".eta.-caprylolactone" "octanoicacid, 8-hydroxy-, lactone (6ci); octanoic acid, 8-hydroxy-, h-lactone (7ci); 8-octanolactone;8-octanolide; oxacyclononan-2-one; h-caprylolactone; w-hydroxyoctanoic acid lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

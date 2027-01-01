@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-Alanylglycine  (C5H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanylglycine;
+formula     C5H10N2O3;
+CAS         1188-01-8;
+InChIKey    CXISPYVYMQWFLE-UHFFFAOYSA-N;
+MW          146.146;      // g/mol
+Tc          857.06;      // K
+Pc          46.403;      // bar
+omega       1.1577;      // -
+Tb          641.13;      // K
+HvapTb      59433.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9697477  2080.5925  -116.262);
+    Trange        (550.0  661.1);
+}
+surfaceTension
+{
+    A     0.059594966;
+    B     0;
+    Tc    986.35;
+    n     1.14418;
+    Tmin  550.0;
+    Tmax  641.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.339257 0.53725698 -0.00026218281 2.7200209e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -589812.5;      // J/mol ideal gas
+    s_298     483.797;      // J/(mol K) absolute
+    vaporisation { dH_298 102039.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-azanylpropanoylamino)ethanoic acid" "dl-alanylglycine" "l-alanylglycine" "n-l-alanylglycine" "n-dl-alanylglycine" "ala-gly" "glycine, n-l-alanyl-" "dl-ala-gly" "glycine, n-dl-alanyl-" "2-[(2-aminopropanoyl)amino]acetic acid" "2-(2-aminopropanoylamino)acetic acid" "d-alanylglycine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

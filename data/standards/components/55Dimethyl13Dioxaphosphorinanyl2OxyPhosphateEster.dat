@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-dimethyl-1,3-dioxaphosphorinanyl-2-oxy phosphate ester  (C22H28O10P2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethyl13Dioxaphosphorinanyl2OxyPhosphateEster;
+formula     C22H28O10P2S;
+InChIKey    UUYUGFLXWMELFR-UHFFFAOYSA-N;
+MW          546.464;      // g/mol
+Tm          551.79;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2014.04.006"; confidence measured; }
+}

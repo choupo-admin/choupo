@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, chlorodifluoro-  (C2HClF2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorodifluoroaceticAcid;
+formula     C2HClF2O2;
+CAS         76-04-0;
+InChIKey    OAWAZQITIZDJRB-UHFFFAOYSA-N;
+MW          130.474;      // g/mol
+Tc          573.57;      // K
+Pc          48.971;      // bar
+omega       0.5571;      // -
+Tb          392.50;      // K
+HvapTb      39180.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.484698  1510.1494  -55.3369);
+    Trange        (300.0  412.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2342.6897 -2.8509128 0.0012790524);
+    Trange        (300.0  392.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4998315  0.00195141  0);
+    Trange        (300.0  392.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.888115;
+        B     1397.0557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  392.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7672468;
+        D     -0.00178246;
+        E     0;
+        Tmin  300.0;
+        Tmax  392.5;
+    }
+}
+surfaceTension
+{
+    A     0.07248316;
+    B     0;
+    Tc    603.85;
+    n     1.73099;
+    Tmin  300.0;
+    Tmax  392.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (37.177844 0.26421082 -0.00024386711 8.3154163e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -833985.0;      // J/mol ideal gas
+    s_298     373.921;      // J/(mol K) absolute
+    vaporisation { dH_298 49160.0; }
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CClF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 1; } { group F; count 2; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-2,2-bis(fluoranyl)ethanoic acid" "acetic acid, chlorodifluoro-" "acetic acid, 2-chloro-2,2-difluoro-" "2-chloro-2,2-difluoroacetic acid" "snpljqdjptadtaetp@" "difluorochloroacetic acid" "chloro(difluoro)acetic acid" "2923-14-0 (silver salt)" "1895-39-2 (hydrochloride salt)" "aceticacid, 2-chloro-2,2-difluoro-" "c102" "s096" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

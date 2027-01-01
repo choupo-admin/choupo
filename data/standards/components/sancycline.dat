@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sancycline  (C21H22N2O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sancycline;
+formula     C21H22N2O7;
+InChIKey    XDVCLKFLRAWGIT-ADOAZJKMSA-N;
+MW          414.414;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

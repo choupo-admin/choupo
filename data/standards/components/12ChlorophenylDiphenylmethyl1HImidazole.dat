@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-((2-chlorophenyl)diphenylmethyl)-1H-imidazole  (C22H17ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12ChlorophenylDiphenylmethyl1HImidazole;
+formula     C22H17ClN2;
+InChIKey    VNFPBHJOKIVQEB-UHFFFAOYSA-N;
+MW          344.842;      // g/mol
+Tm          416.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0244463  0.00092789  0);
+    Trange        (416.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.400883;
+        B     3958.0488;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  416.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.078522612;
+    B     0;
+    Tc    1153.85;
+    n     2.34481;
+    Tmin  416.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2019.178431"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: asparagine, leucyl-  (C10H19N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        asparagineLeucyl;
+formula     C10H19N3O4;
+InChIKey    MLTRLIITQPXHBJ-BQBZGAKWSA-N;
+MW          245.279;      // g/mol
+Tc          786.64;      // K
+Pc          30.457;      // bar
+omega       1.6292;      // -
+Tb          628.38;      // K
+HvapTb      50649.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.478555  1800.1004  -110.047);
+    Trange        (200.0  648.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.44168 1.0667744 -0.00055317193 7.885224e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

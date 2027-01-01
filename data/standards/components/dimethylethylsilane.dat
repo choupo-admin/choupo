@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylethylsilane  (C4H11Si, CAS 758-21-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylethylsilane;
+formula     C4H11Si;
+CAS         758-21-4;
+InChIKey    KJISMKWTHPWHFV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          87.217;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 3; } { group CH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl(dimethyl)silicon" "ethyldimethylsilane" "silane, ethyldimethyl-" "ethyl-dimethylsilicon" "agn-pc-0d76g4" "2-deuterioethyl(dimethyl)silicon" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

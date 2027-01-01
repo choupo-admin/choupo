@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,5-Trichlorobenzoic acid  (C7H3Cl3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        245TrichlorobenzoicAcid;
+formula     C7H3Cl3O2;
+CAS         50-82-8;
+InChIKey    PTFNNDHASFGWFI-UHFFFAOYSA-N;
+MW          225.449;      // g/mol
+Tc          828.29;      // K
+Pc          37.823;      // bar
+omega       0.8201;      // -
+Tb          602.85;      // K
+HvapTb      63267.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6011706  2322.4182  -97.4738);
+    Trange        (440.0  622.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1974.7773 -1.4751875 0.00041335201);
+    Trange        (440.0  602.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0902721  0.00151438  0);
+    Trange        (440.0  602.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8786366;
+        D     -0.00069837;
+        E     0;
+        Tmin  440.0;
+        Tmax  602.8;
+    }
+}
+surfaceTension
+{
+    A     0.058971207;
+    B     0;
+    Tc    927.46;
+    n     1.06273;
+    Tmin  440.0;
+    Tmax  602.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.328049 0.67081865 -0.00057093061 1.8994967e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -370547.0;      // J/mol ideal gas
+    s_298     429.999;      // J/(mol K) absolute
+    vaporisation { dH_298 91350.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,5-tris(chloranyl)benzoic acid" "benzoic acid, 2,4,5-trichloro-" "2,5-trichlorobenzoic acid" "benzoic acid,4,5-trichloro-" "benzoic acid,2,4,5-trichloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

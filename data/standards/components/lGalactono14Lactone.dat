@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-galactono-1,4-lactone  (C6H10O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lGalactono14Lactone;
+formula     C6H10O6;
+InChIKey    SXZYCXMUPBBULW-NEEWWZBLSA-N;
+MW          178.140;      // g/mol
+Tm          409.82;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.347036 0.56555025 -0.00025693182 1.6967702e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.07.007"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

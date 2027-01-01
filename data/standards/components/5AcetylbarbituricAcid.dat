@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Acetylbarbituric acid  (C6H6N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5AcetylbarbituricAcid;
+formula     C6H6N2O4;
+InChIKey    JYCJAUHMORTXOQ-UHFFFAOYSA-N;
+MW          170.124;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

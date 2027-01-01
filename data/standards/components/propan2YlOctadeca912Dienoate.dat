@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propan-2-yl octadeca-9,12-dienoate  (C21H38O2, CAS 22882-95-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propan2YlOctadeca912Dienoate;
+formula     C21H38O2;
+CAS         22882-95-7;
+InChIKey    XEIOPEQGDSYOIH-UHFFFAOYSA-N;
+MW          322.533;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.838 1.98996 -0.0011948 2.759e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH=CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH=CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 1; } { group dCH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "agn-pc-00nj1h" "propan-2-yl (9e,12e)-octadeca-9,12-dienoate" "9,12-octadecadienoicacid (9z,12z)-, 1-methylethyl ester" "9,12-octadecadienoicacid (z,z)-, 1-methylethyl ester; linoleic acid, isopropyl ester (7ci,8ci);ceraphyl ipl; isopropyl linolate; isopropyl linoleate; nikkol vf-ip" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -564890.0;      // J/mol ideal-gas
+    s_298     1002.6;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-26430.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyltris(methoxyethoxy)silane  (C10H24O6Si, CAS 17980-64-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyltrisMethoxyethoxySilane;
+formula     C10H24O6Si;
+CAS         17980-64-2;
+InChIKey    OLTVTFUBQOLTND-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          268.381;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3O; count 3; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(2-methoxyethoxy)-methyl-silane" "methyltris(2-methoxyethoxy)silane" "tris(2-methoxyethoxy)methylsilane" "2,5,7,10-tetraoxa-6-silaundecane, 6-(2-methoxyethoxy)-6-methyl-" "6-(2-methoxyethoxy)-6-methyl-2,5,7,10-tetraoxa-6-silaundecane" "tris(2-methoxyethoxy)-methylsilane" "2,7,10-tetraoxa-6-silaundecane, 6-(2-methoxyethoxy)-6-methyl-" "2,7,10-tetraoxa-6-silaundecane,6-(2-methoxyethoxy)-6-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

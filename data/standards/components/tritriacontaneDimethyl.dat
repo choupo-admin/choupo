@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyltetratriacontane  (C35H72)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tritriacontaneDimethyl;
+formula     C35H72;
+CAS         14167-65-8;
+InChIKey    MNFYUSLFGBQJRK-UHFFFAOYSA-N;
+MW          492.961;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1078.7819 -0.99766149 0.00035391879);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6583416  0.00113226  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.419237;
+        B     2597.0146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4288316;
+        D     -0.00128062;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.091816364;
+    B     0;
+    Tc    1153.85;
+    n     3.54815;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-150.02774 3.8697081 -0.0023646558 5.7658669e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -769365.0;      // J/mol ideal gas
+    s_298     1508.511;      // J/(mol K) absolute
+    vaporisation { dH_298 174894.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 31; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 31; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 31; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyltetratriacontane" "tetratriacontane, 2-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

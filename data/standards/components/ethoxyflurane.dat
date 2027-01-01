@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-1,1,2-trifluoroethyl ethyl ether  (C4H6ClF3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxyflurane;
+formula     C4H6ClF3O;
+CAS         310-71-4;
+InChIKey    WOKICPFFJCXEDW-UHFFFAOYSA-N;
+MW          162.535;      // g/mol
+Tc          528.38;      // K
+Pc          32.137;      // bar
+omega       0.3810;      // -
+Tb          360.88;      // K
+HvapTb      33528.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2055188  1311.6662  -48.5667);
+    Trange        (200.0  380.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2022.6063 -3.027823 0.0016709083);
+    Trange        (200.0  360.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9640625  0.00145183  0);
+    Trange        (200.0  360.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.425717;
+        B     1240.938;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  360.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6743574;
+        D     -0.00240343;
+        E     0;
+        Tmin  200.0;
+        Tmax  360.9;
+    }
+}
+surfaceTension
+{
+    A     0.12097857;
+    B     0;
+    Tc    555.20;
+    n     2.32239;
+    Tmin  200.0;
+    Tmax  360.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.0161056 0.5873394 -0.0004567177 1.4382412e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -898519.5;      // J/mol ideal gas
+    s_298     423.564;      // J/(mol K) absolute
+    vaporisation { dH_298 35835.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2O; count 1; } { group CF2; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-1-ethoxy-1,1,2-tris(fluoranyl)ethane" "2-chloro-1-ethoxy-1,1,2-trifluoroethane" "2-chloro-1,1,2-trifluoroethyl ethyl ether" "wokicpffjcxedw-uhfffaoysa-" "2-chloro-1-ethoxy-1,1,2-trifluoro-ethane" "ethane,2-chloro-1-ethoxy-1,1,2-trifluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

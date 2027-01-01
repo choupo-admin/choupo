@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anisopirol  (C21H27FN2O2, CAS 857-62-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anisopirol;
+formula     C21H27FN2O2;
+CAS         857-62-5;
+InChIKey    LCZRXFYSMJIDQQ-UHFFFAOYSA-N;
+MW          358.457;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-102.897 2.12612 -0.00144032 3.724e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group OH; count 1; } { group CH3O; count 1; } { group CH2N; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group ACH; count 8; } { group AC; count 2; } { group ACCH; count 1; } { group CH3O; count 1; } { group CH2N; count 2; } { group ACF; count 1; } { group c-CH2; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group F; count 1; } { group OH; count 1; } { group O; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(4-fluorophenyl)-4-[4-(2-methoxyphenyl)piperazin-1-yl]butan-1-ol" "amisopirol" "anisopirolum" "haloisol" "1-(4-p-fluorophenyl-4-hydroxybutyl)-4-o-methoxy-phenylpiperazine" "1-piperazinebutanol, alpha-(p-fluorophenyl)-4-(o-methoxyphenyl)-" "1-piperazinebutanol, beta-(4-fluorophenyl)-4-(2-methoxyphenyl)-" "( -)-beta-(p-fluorophenyl)-4-(o-methoxyphenyl)-1-piperazinebutanol" "1-piperazinebutanol, alpha-(4-fluorophenyl)-4-(2-methoxyphenyl)-" "dl-1-(4-fluorophenyl)-4-(1-(4-(2-methoxyphenyl))piperazinyl)butanol" "1-piperazinebutanol, beta-(p-fluorophenyl)-4-(o-methoxyphenyl)-, (+-)-" "alpha-(3-(4-(o-methoxyphenyl)-1-piperazinyl)propyl)-p-fluorobenzyl alcohol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -290450.0;      // J/mol ideal-gas
+    s_298     837.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=170350.0"; }
+}

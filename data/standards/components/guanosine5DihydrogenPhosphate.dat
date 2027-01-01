@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanosine-5'-(dihydrogen phosphate)  (C10H14N5O8P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanosine5DihydrogenPhosphate;
+formula     C10H14N5O8P;
+InChIKey    RQFCJASXJCIDSX-UUOKFMHZSA-N;
+MW          363.223;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

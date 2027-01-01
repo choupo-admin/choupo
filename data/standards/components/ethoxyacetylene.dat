@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethoxyacetylene  (C4H6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxyacetylene;
+formula     C4H6O;
+CAS         927-80-0;
+InChIKey    WMYNMYVRWWCRPS-UHFFFAOYSA-N;
+MW          70.091;      // g/mol
+Tc          499.58;      // K
+Pc          46.214;      // bar
+omega       0.2175;      // -
+Tb          316.55;      // K
+HvapTb      29497.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1393158  1111.214  -47.7221);
+    Trange        (200.0  336.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1342.6991 -2.3286277 0.0014674266);
+    Trange        (200.0  316.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4671119  0.00171491  0);
+    Trange        (200.0  316.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.212874;
+        B     912.47076;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  316.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1943236;
+        D     -0.00282502;
+        E     0;
+        Tmin  200.0;
+        Tmax  316.5;
+    }
+}
+surfaceTension
+{
+    A     0.12737506;
+    B     0;
+    Tc    499.58;
+    n     2.09813;
+    Tmin  200.0;
+    Tmax  316.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -54679.5;      // J/mol ideal gas
+    s_298     295.709;      // J/(mol K) absolute
+    vaporisation { dH_298 27902.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.531 0.22672 -7.873e-05 -1e-11);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2O; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethynoxyethane" "ethoxyethyne" "ethyl ethynyl ether" "ethyne, ethoxy-" "ethoxy-ethyne" "ether, ethyl ethynyl" "ethyne, ethoxy- (9ci)" "1-ethoxyacetylene" "ethoxyacetylene solution" "ethoxyacetylene 927-80-0" "ethyl ethynyl ether (50% by wt.in hexane)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

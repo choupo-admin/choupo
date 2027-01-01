@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Amino-3-pyridinecarboxylic acid  (C6H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino3PyridinecarboxylicAcid;
+formula     C6H6N2O2;
+InChIKey    ZCIFWRHIEBXBOY-UHFFFAOYSA-N;
+MW          138.126;      // g/mol
+Tb          741.55;      // K
+HvapTb      76343.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1687853  2389.9645  -167.468);
+    Trange        (590.0  761.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.8920034 0.5350935 -0.00035708021 8.6515069e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

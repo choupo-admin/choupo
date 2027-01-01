@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: iopromide  (C18H24I3N3O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iopromide;
+formula     C18H24I3N3O8;
+InChIKey    DGAIEPBNLOQYER-UHFFFAOYSA-N;
+MW          791.115;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

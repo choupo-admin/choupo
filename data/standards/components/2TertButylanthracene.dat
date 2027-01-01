@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(tert-butyl)anthracene  (C18H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButylanthracene;
+formula     C18H18;
+CAS         18801-00-8;
+InChIKey    WBPXZSIKOVBSAS-UHFFFAOYSA-N;
+MW          234.342;      // g/mol
+Tc          911.33;      // K
+Pc          21.918;      // bar
+omega       0.5917;      // -
+Tb          668.69;      // K
+HvapTb      60065.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9473446  2214.2305  -106.934);
+    Trange        (200.0  688.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5932247  0.00112033  0);
+    Trange        (200.0  668.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.288486;
+        B     2838.9688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  668.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.152957;
+        D     0.00033935;
+        E     0;
+        Tmin  200.0;
+        Tmax  668.7;
+    }
+}
+surfaceTension
+{
+    A     0.05232759;
+    B     0;
+    Tc    1028.75;
+    n     1.004;
+    Tmin  200.0;
+    Tmax  668.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.91191 1.6478733 -0.0012614589 3.9843245e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   118021.5;      // J/mol ideal gas
+    s_298     543.048;      // J/(mol K) absolute
+    vaporisation { dH_298 96420.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 9; } { group AC; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 9; } { group AC; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(tert-butyl)anthracene" "anthracene, 2-(1,1-dimethylethyl)-" "anthracene,2-(1,1-dimethylethyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

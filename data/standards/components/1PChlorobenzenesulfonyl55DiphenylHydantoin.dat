@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(p-Chlorobenzenesulfonyl)-5,5-diphenyl-hydantoin  (C21H15ClN2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PChlorobenzenesulfonyl55DiphenylHydantoin;
+formula     C21H15ClN2O4S;
+InChIKey    ARUSAIJPUSNEOA-UHFFFAOYSA-N;
+MW          426.871;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1954.5244 -2.347573 0.0010205535);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.17030163;
+    B     0;
+    Tc    1153.85;
+    n     4.02723;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

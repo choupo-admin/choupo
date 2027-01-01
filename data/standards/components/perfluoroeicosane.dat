@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoroeicosane  (C20F42, CAS 37589-57-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroeicosane;
+formula     C20F42;
+CAS         37589-57-4;
+InChIKey    WSXNCJNDCDTRSA-UHFFFAOYSA-N;
+MW          1038.136;      // g/mol
+Tm          436.20;      // K
+Tc          699.84;      // K
+Pc          4.629;      // bar
+omega       0.1501;      // -
+Tb          561.94;      // K
+HvapTb      -120.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-248.93 4.9154 -0.005189 1.9e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 18; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 18; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 20; } { group F; count 42; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-dotetracontakis(fluoranyl)icosane" "eicosane, dotetracontafluoro-" "perfluoroeicosane 97%" "dotetracontafluoroicosane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-dotetracontafluoroeicosane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-dotetracontafluoroicosane" "eicosane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-dotetracontafluoro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -8867750.0;      // J/mol ideal-gas
+    s_298     1488.98;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je300504f"; confidence measured; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-8007700.0"; }
+}

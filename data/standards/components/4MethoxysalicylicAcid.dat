@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-hydroxy-4-methoxy-  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4MethoxysalicylicAcid;
+formula     C8H8O4;
+CAS         2237-36-7;
+InChIKey    MRIXVKKOHPQOFK-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          806.62;      // K
+Pc          47.628;      // bar
+omega       1.0492;      // -
+Tb          595.16;      // K
+HvapTb      70197.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8854754  2300.3446  -123.755);
+    Trange        (200.0  615.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1726.4025 -1.586141 0.00055277372);
+    Trange        (200.0  595.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1314723  0.00169615  0);
+    Trange        (200.0  595.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5952128;
+        D     -0.00053166;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.2;
+    }
+}
+surfaceTension
+{
+    A     0.068915365;
+    B     0;
+    Tc    915.63;
+    n     0.972305;
+    Tmin  200.0;
+    Tmax  595.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -621047.0;      // J/mol ideal gas
+    s_298     468.810;      // J/(mol K) absolute
+    vaporisation { dH_298 97205.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.81 0.76762 -0.00059352 1.909e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-2-oxidanyl-benzoic acid" "2-hydroxy-4-methoxybenzoic acid" "2-hydroxy-4-methoxybenzoes" "2-hydroxy-p-anisic acid" "l746" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

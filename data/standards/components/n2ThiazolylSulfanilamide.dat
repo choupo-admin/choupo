@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-thiazolyl)sulfanilamide  (C9H9N3O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2ThiazolylSulfanilamide;
+formula     C9H9N3O2S2;
+InChIKey    JNMRHUJNCSQMMB-UHFFFAOYSA-N;
+MW          255.310;      // g/mol
+surfaceTension
+{
+    A     0.14322418;
+    B     0;
+    Tc    1153.85;
+    n     3.19288;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

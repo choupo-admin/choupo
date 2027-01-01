@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-((4-(4-N,N-diethyl)-phenylazo)sulfonyl)ethyl hydrogen sulfate  (C18H23N3O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        244NNDiethylPhenylazoSulfonylEthylHydrogenSulfate;
+formula     C18H23N3O6S2;
+InChIKey    CEJQQQZQZIOLPX-FMQUCBEESA-N;
+MW          441.517;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

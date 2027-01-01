@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl 2,2,2-trifluoroethyl ether  (C4H5F3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fluroxene;
+formula     C4H5F3O;
+CAS         406-90-6;
+InChIKey    DLEGDLSLRSOURQ-UHFFFAOYSA-N;
+MW          126.077;      // g/mol
+Tc          457.59;      // K
+Pc          34.889;      // bar
+omega       0.3319;      // -
+Tb          306.78;      // K
+HvapTb      27553.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0960501  1094.0263  -39.3103);
+    Trange        (200.0  326.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2154.6397 -4.5948991 0.0034018066);
+    Trange        (200.0  306.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6955798  0.00184284  0);
+    Trange        (200.0  306.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.177932;
+        B     934.65356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  306.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4425362;
+        D     -0.00321664;
+        E     0;
+        Tmin  200.0;
+        Tmax  306.8;
+    }
+}
+surfaceTension
+{
+    A     0.23485452;
+    B     0;
+    Tc    471.96;
+    n     2.83875;
+    Tmin  200.0;
+    Tmax  306.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.77121 0.59779355 -0.00048849026 1.609456e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -790505.5;      // J/mol ideal gas
+    s_298     366.930;      // J/(mol K) absolute
+    vaporisation { dH_298 32434.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH2O; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2O; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethenoxy-1,1,1-tris(fluoranyl)ethane" "2,2,2-trifluoroethyl vinyl ether" "(2,2,2-trifluoroethoxy)ethene" "fluoromar" "flurossene [dcit]" "fluroxenum [inn-latin]" "ethene, (2,2,2-trifluoroethoxy)-" "2-ethenoxy-1,1,1-trifluoroethane" "fluroxene [anaesthetics, volatile]" "ether, 2,2,2-trifluoroethyl vinyl" "flurossene" "fluroxenum" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

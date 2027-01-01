@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 4-(2-bromo-4,5-dihydroxyphenylazo)-  (C12H9BrN2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid42Bromo45Dihydroxyphenylazo;
+formula     C12H9BrN2O5S;
+InChIKey    DXYHFSBUXLWDIT-UHFFFAOYSA-N;
+MW          373.177;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

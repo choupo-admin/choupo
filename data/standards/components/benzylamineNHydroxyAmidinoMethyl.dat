@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, α-[(N-hydroxy)amidino]methyl-  (C9H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamineNHydroxyAmidinoMethyl;
+formula     C9H13N3O;
+InChIKey    ATHYKBFSYFGMGW-UHFFFAOYSA-N;
+MW          179.223;      // g/mol
+Tb          652.41;      // K
+HvapTb      75547.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.672602  2349.2112  -149.029);
+    Trange        (200.0  672.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.629115  0.00097923  0);
+    Trange        (200.0  652.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -20.001825;
+        B     6038.5146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.4;
+    }
+}
+surfaceTension
+{
+    A     0.090978186;
+    B     0;
+    Tc    1003.70;
+    n     1.68362;
+    Tmin  200.0;
+    Tmax  652.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

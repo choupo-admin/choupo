@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentadecafluorooctanoic acid  (C8HF15O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorooctanoicAcid;
+formula     C8HF15O2;
+CAS         335-67-1;
+InChIKey    SNGREZUHAYWORS-UHFFFAOYSA-N;
+MW          414.064;      // g/mol
+Tc          597.16;      // K
+Pc          16.810;      // bar
+omega       0.9119;      // -
+Tb          466.20;      // K
+HvapTb      50376.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3466753  1556.4997  -107.643);
+    Trange        (320.0  486.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7212951  0.00159161  0);
+    Trange        (320.0  466.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.21806;
+        B     2557.2122;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  466.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1876192;
+        D     -0.00097464;
+        E     0;
+        Tmin  320.0;
+        Tmax  466.2;
+    }
+}
+surfaceTension
+{
+    A     0.042357119;
+    B     0;
+    Tc    717.24;
+    n     1.22511;
+    Tmin  320.0;
+    Tmax  466.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.73 1.8722 -0.0019326 6.993e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3561620.0;      // J/mol ideal-gas
+    s_298     724.13;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 7; } { group F; count 15; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoic acid" "pentadecafluorooctanoic acid" "perfluorocaprylic acid" "pfoa" "octanoic acid, pentadecafluoro-" "perfluoroctanoic acid" "perfluoroheptanecarboxylic acid" "pentadecafluoro-1-octanoic acid" "pentadecafluoro-n-octanoic acid" "perfluoro-n-octanoic acid" "ipc-pffa-8 hg" "n-perfluorooctanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050070r"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3229700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

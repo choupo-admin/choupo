@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .gamma.-ethylpyridine  (C7H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Ethylpyridine;
+formula     C7H9N;
+CAS         536-75-4;
+InChIKey    VJXRKZJMGVSXPX-UHFFFAOYSA-N;
+MW          107.156;      // g/mol
+Tc          653.00;      // K
+Pc          41.900;      // bar
+omega       0.4052;      // -
+Tb          438.38;      // K
+HvapTb      41994.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3465937  1650.8359  -58.0749);
+    Trange        (200.0  458.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1321.6633 -1.4272796 0.00059245779);
+    Trange        (200.0  438.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8289562  0.00145111  0);
+    Trange        (200.0  438.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.282347;
+        B     1327.4177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  438.4;
+    }
+}
+surfaceTension
+{
+    A     0.068444525;
+    B     0;
+    Tc    653.00;
+    n     1.14204;
+    Tmin  200.0;
+    Tmax  438.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.954737 0.66536578 -0.00048314166 1.4337854e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   79145.0;      // J/mol ideal gas
+    s_298     377.893;      // J/(mol K) absolute
+    vaporisation { dH_298 48744.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group ACCH2; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyridine, 4-ethyl-" "4-ethyl-pyridine" ".gamma.-ethylpyridine" "pyridine, c1-3-alkyl derivs." "gamma-ethylpyridine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2017.05.010"; confidence measured; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2017.05.010"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

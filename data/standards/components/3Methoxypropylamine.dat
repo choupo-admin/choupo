@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .gamma.-methoxypropylamine  (C4H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methoxypropylamine;
+formula     C4H11NO;
+CAS         5332-73-0;
+InChIKey    FAXDZWQIWUSWJH-UHFFFAOYSA-N;
+MW          89.138;      // g/mol
+Tc          578.93;      // K
+Pc          40.986;      // bar
+omega       0.4520;      // -
+Tb          393.36;      // K
+HvapTb      38407.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3470427  1453.6618  -58.5164);
+    Trange        (230.0  413.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1245.3004 -1.4730278 0.00066094992);
+    Trange        (230.0  393.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8681327  0.00157024  0);
+    Trange        (230.0  393.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.727158;
+        B     1368.2563;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  393.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2911726;
+        D     -0.00164012;
+        E     0;
+        Tmin  230.0;
+        Tmax  393.4;
+    }
+}
+surfaceTension
+{
+    A     0.071421727;
+    B     0;
+    Tc    605.17;
+    n     1.27819;
+    Tmin  230.0;
+    Tmax  393.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.7066377 0.5476265 -0.00029717775 5.5688459e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -203162.5;      // J/mol ideal gas
+    s_298     400.557;      // J/(mol K) absolute
+    vaporisation { dH_298 43081.2; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methoxypropan-1-amine" "1-propanamine, 3-methoxy-" "propylamine, 3-methoxy-" "1-amino-3-methoxypropane" "3-aminopropyl methyl ether" "3-methyoxypropylamine" "3-methoxy-n-propylamine" "3-methoxy-1-propanamine" "propanolamine methyl ether" "3-mpa" "gamma-methoxypropylamine" "3-methoxypropan-1-amin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -80,8 +80,43 @@ uniquac
     q   5.8712;
 }
 
+InChIKey    ROORDVPLFPIABK-UHFFFAOYSA-N;
+Tm          355.20;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4230778  0.00140532  0);
+    Trange        (355.2  594.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.043232;
+        D     0.0002891;
+        E     0;
+        Tmin  355.2;
+        Tmax  594.1;
+    }
+}
+surfaceTension
+{
+    A     0.057319236;
+    B     0;
+    Tc    913.94;
+    n     0.871012;
+    Tmin  355.2;
+    Tmax  594.1;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2014.05.033 doi:10.1021/je800569v"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

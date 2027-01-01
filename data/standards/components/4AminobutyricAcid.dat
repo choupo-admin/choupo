@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobutanoic acid  (C4H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobutyricAcid;
+formula     C4H9NO2;
+CAS         56-12-2;
+InChIKey    BTCSSZJGUNDROE-UHFFFAOYSA-N;
+MW          103.121;      // g/mol
+Tc          720.96;      // K
+Pc          47.171;      // bar
+omega       0.7832;      // -
+Tb          513.95;      // K
+HvapTb      61654.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1692169  2186.7804  -90.4383);
+    Trange        (470.0  533.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1444.6123 -1.3287646 0.00044338291);
+    Trange        (470.0  513.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7308698  0.0020757  0);
+    Trange        (470.0  513.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.351906;
+        B     2444.0249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  513.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.356523;
+        D     -0.001125;
+        E     0;
+        Tmin  470.0;
+        Tmax  513.9;
+    }
+}
+surfaceTension
+{
+    A     0.049761447;
+    B     0;
+    Tc    790.69;
+    n     0.653064;
+    Tmin  470.0;
+    Tmax  513.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.4644835 0.48811963 -0.00026004617 4.3392015e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -432853.0;      // J/mol ideal gas
+    s_298     417.308;      // J/(mol K) absolute
+    vaporisation { dH_298 80303.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-azanylbutanoic acid" "4-aminobutanoic acid" "gaba" "gamma-aminobutyric acid" "piperidic acid" "piperidinic acid" "aminalon" "gaballon" "gammalon" "mielogen" "gammalone" "gammasol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

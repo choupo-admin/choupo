@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-dimethyl-2,5-piperazinedione  (C6H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Dimethyl25Piperazinedione;
+formula     C6H10N2O2;
+InChIKey    WWISPHBAYBECQZ-UHFFFAOYSA-N;
+MW          142.158;      // g/mol
+Tc          983.18;      // K
+Pc          44.326;      // bar
+omega       0.6107;      // -
+Tb          684.61;      // K
+HvapTb      64338.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9400967  2158.8522  -135.9);
+    Trange        (560.0  704.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

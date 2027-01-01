@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-quaterphenyl  (C24H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oOQuaterphenyl;
+formula     C24H18;
+CAS         641-96-3;
+InChIKey    YAVCXSHORWKJQQ-UHFFFAOYSA-N;
+MW          306.408;      // g/mol
+Tm          390.60;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9828039  0.00072392  0);
+    Trange        (390.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.095381;
+        B     3566.865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.064614583;
+    B     0;
+    Tc    1153.85;
+    n     1.68368;
+    Tmin  390.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-125.95 1.8492 -0.00127252 3.266e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   384490.0;      // J/mol ideal-gas
+    s_298     652.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenyl-2-(2-phenylphenyl)benzene" "1,1':2',1'':2'',1'''-quaterphenyl" "o-quaterphenyl" "o,o-quaterphenyl" "o-quaterphenyl (8ci)" "1, 2,2'-diphenyl-" "1,1'-biphenyl, 2,2'-diphenyl-" "1,1'':2'',1'''-quaterphenyl" "1,1':2',1'':2'',1'''-quaterphenyl (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.03.026"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=581580.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

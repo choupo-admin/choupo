@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-tert-pentyl peroxide  (C10H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diTertPentylPeroxide;
+formula     C10H22O2;
+InChIKey    JJRDRFZYKKFYMO-UHFFFAOYSA-N;
+MW          174.284;      // g/mol
+Tc          599.27;      // K
+Pc          21.158;      // bar
+omega       0.4519;      // -
+Tb          430.74;      // K
+HvapTb      39104.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0731506  1502.7806  -61.274);
+    Trange        (220.0  450.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1128.166 -1.1215273 0.00043419524);
+    Trange        (220.0  430.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4337631  0.00132524  0);
+    Trange        (220.0  430.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.729265 1.1249808 -0.00065383619 1.4511208e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

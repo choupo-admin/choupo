@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pteridine-4,6(1H,5H)-dione  (C6H4N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine461H5HDione;
+formula     C6H4N4O2;
+InChIKey    BJZIBODCUPQTSW-UHFFFAOYSA-N;
+MW          164.124;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.7417791 0.54636135 -0.00035521625 7.2442061e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N-ethyl-N-(2-hydroxyethyl)-  (C13H17NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyNEthylN2Hydroxyethyl;
+formula     C13H17NO4;
+InChIKey    IIZIPXWXNPFUOU-UHFFFAOYSA-N;
+MW          251.282;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1586.3371 -1.5208325 0.00055510656);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8278761  0.00116992  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5717846;
+        D     -0.00051037;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.095510409;
+    B     0;
+    Tc    1153.85;
+    n     2.56964;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.601008 1.2262145 -0.0007829283 1.8934548e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

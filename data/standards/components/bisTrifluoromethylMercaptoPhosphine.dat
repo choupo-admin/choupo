@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl)(mercapto)phosphine  (C2HF6PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylMercaptoPhosphine;
+formula     C2HF6PS;
+InChIKey    QMXFFKQXQLCIOH-UHFFFAOYSA-N;
+MW          202.052;      // g/mol
+Tb          328.14;      // K
+HvapTb      30747.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1419142  1146.9866  -50.8329);
+    Trange        (200.0  348.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3194.5325 -6.7824522 0.0049506693);
+    Trange        (200.0  328.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7431452  0.00195528  0);
+    Trange        (200.0  328.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.150444;
+        B     1061.7847;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  328.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6811398;
+        D     -0.00337936;
+        E     0;
+        Tmin  200.0;
+        Tmax  328.1;
+    }
+}
+surfaceTension
+{
+    A     0.30353083;
+    B     0;
+    Tc    504.83;
+    n     3.49011;
+    Tmin  200.0;
+    Tmax  328.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.284641 0.37207833 -0.00035817666 1.2529996e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1264252.0;      // J/mol ideal gas
+    s_298     375.081;      // J/(mol K) absolute
+    vaporisation { dH_298 31782.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

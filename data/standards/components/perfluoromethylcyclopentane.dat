@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonafluoro(trifluoromethyl)cyclopentane  (C6F12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoromethylcyclopentane;
+formula     C6F12;
+CAS         1805-22-7;
+InChIKey    BCNXQFASJTYKDJ-UHFFFAOYSA-N;
+MW          300.042;      // g/mol
+Tc          451.73;      // K
+Pc          23.982;      // bar
+omega       0.4706;      // -
+Tb          322.25;      // K
+HvapTb      29497.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9257445  1035.7277  -58.04);
+    Trange        (250.0  342.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3251.2094 -6.2623272 0.0041691332);
+    Trange        (250.0  322.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1236396  0.00194198  0);
+    Trange        (250.0  322.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.388392;
+        B     1304.7887;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  322.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8529718;
+        D     -0.00315191;
+        E     0;
+        Tmin  250.0;
+        Tmax  322.3;
+    }
+}
+surfaceTension
+{
+    A     0.16815121;
+    B     0;
+    Tc    495.78;
+    n     2.76588;
+    Tmin  250.0;
+    Tmax  322.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-240.63 2.3264 -0.00324 1.616e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2473920.0;      // J/mol ideal-gas
+    s_298     859.02;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF3; count 1; } { group CF2; count 4; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CF2; count 4; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group C_ring; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4,5-nonakis(fluoranyl)-5-(trifluoromethyl)cyclopentane" "perfluoro(methylcyclopentane)" "1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)cyclopentane" "nonafluoro(trifluoromethyl)cyclopentane" "cyclopentane, nonafluoro(trifluoromethyl)-" "cyclopentane, 1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)-" "perfluoro(methylcyclopentane), (pmcp)" "s062" "cyclopentane,1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)-" "cyclopentane,nonafluoro(trifluoromethyl)- (7ci,8ci,9ci);(trifluoromethyl)perfluorocyclopentane; flutec pci;nonafluoro(trifluoromethyl)cyclopentane; perfluoromethylcyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2356980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

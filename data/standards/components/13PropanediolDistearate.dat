@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-propanediol, distearate  (C39H76O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13PropanediolDistearate;
+formula     C39H76O4;
+InChIKey    UFASAALQMYZBEM-UHFFFAOYSA-N;
+MW          609.033;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1125.8011 -0.9045586 0.00027813863);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.854162  0.00103031  0);
+    Trange        (330.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.251547;
+        B     2615.4731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5349706;
+        D     -0.00087267;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.088458252;
+    B     0;
+    Tc    1153.85;
+    n     3.37367;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

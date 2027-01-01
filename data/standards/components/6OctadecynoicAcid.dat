@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-octadecynoic acid  (C18H32O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6OctadecynoicAcid;
+formula     C18H32O2;
+CAS         544-74-1;
+InChIKey    GVZXZHWIIXHZOB-UHFFFAOYSA-N;
+MW          280.452;      // g/mol
+Tb          634.63;      // K
+HvapTb      81289.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9422368  2311.5124  -166.383);
+    Trange        (330.0  654.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1207.2944 -1.0646761 0.00034500628);
+    Trange        (330.0  634.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9386013  0.0014767  0);
+    Trange        (330.0  634.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.253948;
+        B     2945.0771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  634.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3454906;
+        D     -0.00140567;
+        E     0;
+        Tmin  330.0;
+        Tmax  634.6;
+    }
+}
+surfaceTension
+{
+    A     0.054024573;
+    B     0;
+    Tc    976.35;
+    n     1.56476;
+    Tmin  330.0;
+    Tmax  634.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.875253 1.9110548 -0.0012018708 3.0141861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -473700.0;      // J/mol ideal gas
+    s_298     903.494;      // J/(mol K) absolute
+    vaporisation { dH_298 128077.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group COOH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group COOH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group tC; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadec-6-ynoic acid" "tariric acid" "taririnsaeure" "telfairiasaeure" "6-stearolic acid" "octadec-6-insaeure" "6,7-stearolic acid" "6-odya" "delta(6)-octadecynoic acid" "6-oda" "heptadecin-(5)-carbonsaeure" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

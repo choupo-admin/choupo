@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-dimethylamino-7-hydroxy-2-methylmercapto-  (C9H11N5OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Dimethylamino7Hydroxy2Methylmercapto;
+formula     C9H11N5OS;
+InChIKey    DPCRBAWMVAICNX-UHFFFAOYSA-N;
+MW          237.281;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

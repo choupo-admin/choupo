@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Dimethoxyhexadecane  (C18H38O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethoxyhexadecane;
+formula     C18H38O2;
+CAS         2791-29-9;
+InChIKey    LACZJJJYINHZIR-UHFFFAOYSA-N;
+MW          286.500;      // g/mol
+Tc          755.28;      // K
+Pc          11.321;      // bar
+omega       0.8634;      // -
+Tb          605.00;      // K
+HvapTb      61381.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2471854  2053.7947  -120.781);
+    Trange        (290.0  625.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1115.2334 -0.96063474 0.00031070454);
+    Trange        (290.0  605.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0444523  0.0010694  0);
+    Trange        (290.0  605.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.014147;
+        B     1974.6033;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  605.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.552062;
+        D     -0.00125805;
+        E     0;
+        Tmin  290.0;
+        Tmax  605.0;
+    }
+}
+surfaceTension
+{
+    A     0.050801387;
+    B     0;
+    Tc    930.77;
+    n     1.628;
+    Tmin  290.0;
+    Tmax  605.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.570259 2.0100486 -0.0011904038 2.735604e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -684570.0;      // J/mol ideal-gas
+    s_298     870.17;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecanal dimethyl acetal" "hexadecane, 1,1-dimethoxy-" "1,1-dimethoxy-hexadecane" "hexadecane,1,1-dimethoxy-" "palmitaldehyde, dimethyl acetal" "palmitaldehyde,dimethyl acetal (6ci,7ci,8ci); hexadecanal dimethyl acetal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-111760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

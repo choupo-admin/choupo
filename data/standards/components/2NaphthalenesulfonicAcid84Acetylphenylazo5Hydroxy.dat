@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonic acid, 8-(4-acetylphenylazo)-5-hydroxy-  (C18H14N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonicAcid84Acetylphenylazo5Hydroxy;
+formula     C18H14N2O5S;
+InChIKey    QIYBKUBTCSLILK-UHFFFAOYSA-N;
+MW          370.379;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

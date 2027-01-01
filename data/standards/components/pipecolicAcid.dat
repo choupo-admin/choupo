@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-piperidinecarboxylic acid  (C6H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pipecolicAcid;
+formula     C6H11NO2;
+CAS         535-75-1;
+InChIKey    HXEACLLIILLPRG-UHFFFAOYSA-N;
+MW          129.159;      // g/mol
+Tc          742.46;      // K
+Pc          45.964;      // bar
+omega       0.6774;      // -
+Tb          521.52;      // K
+HvapTb      61071.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9999385  2126.6533  -95.7013);
+    Trange        (500.0  541.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.549747;
+        B     3262.646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  530.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.587853;
+        D     -0.00095235;
+        E     0;
+        Tmin  500.0;
+        Tmax  530.0;
+    }
+}
+surfaceTension
+{
+    A     0.044299663;
+    B     0;
+    Tc    802.34;
+    n     0.440248;
+    Tmin  500.0;
+    Tmax  530.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425826.5;      // J/mol ideal gas
+    s_298     423.565;      // J/(mol K) absolute
+    vaporisation { dH_298 84545.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.65 0.7333 -0.0003956 6.49e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidine-2-carboxylic acid" "pipecolinic acid" "dl-pipecolinic acid" "2-piperidinecarboxylic acid" "homoproline" "pipecolate" "dihydrobaikiane" "dl-pipecolic acid" "hexahydropicolinic acid" "piperolinic acid" "l-pipecolicacid" ".alpha.-pipecolinic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

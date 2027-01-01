@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dichlorobutane  (C4H8Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dichlorobutane;
+formula     C4H8Cl2;
+CAS         1190-22-3;
+InChIKey    QBGVARBIQGHVKR-UHFFFAOYSA-N;
+MW          127.008;      // g/mol
+Tc          612.66;      // K
+Pc          35.942;      // bar
+omega       0.2931;      // -
+Tb          405.71;      // K
+HvapTb      38000.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2545775  1497.0188  -53.3714);
+    Trange        (200.0  425.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1416.5624 -1.0876006 0.00034479384);
+    Trange        (200.0  405.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9310206  0.00089276  0);
+    Trange        (200.0  405.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.055943;
+        B     1229.1761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6432554;
+        D     -0.00163453;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.7;
+    }
+}
+surfaceTension
+{
+    A     0.062034379;
+    B     0;
+    Tc    624.16;
+    n     1.1004;
+    Tmin  200.0;
+    Tmax  405.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.5017937 0.48825882 -0.00032838546 9.3464579e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -188423.5;      // J/mol ideal gas
+    s_298     390.340;      // J/(mol K) absolute
+    vaporisation { dH_298 42520.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-bis(chloranyl)butane" "butane, 1,3-dichloro-" "1,3-dichloro-butane" "agn-pc-04t8rk" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

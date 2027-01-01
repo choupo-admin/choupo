@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-phenyl-6-trifluoromethyl-  (C11H9F3N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Phenyl6Trifluoromethyl;
+formula     C11H9F3N4;
+InChIKey    ZTKLKARZOJNPEC-UHFFFAOYSA-N;
+MW          254.215;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

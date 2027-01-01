@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-dimethyl-2-heptanone  (C9H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        46Dimethylheptan2One;
+formula     C9H18O;
+CAS         19549-80-5;
+InChIKey    YXFDTUKUWNQPFV-UHFFFAOYSA-N;
+MW          142.242;      // g/mol
+Tc          624.14;      // K
+Pc          24.925;      // bar
+omega       0.5091;      // -
+Tb          446.88;      // K
+HvapTb      42147.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1930545  1590.5574  -67.0356);
+    Trange        (220.0  466.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1115.3011 -1.0887686 0.00041336431);
+    Trange        (220.0  446.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.21831  0.00151593  0);
+    Trange        (220.0  446.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.366055;
+        B     1352.5261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  446.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.538979;
+        D     -0.00180725;
+        E     0;
+        Tmin  220.0;
+        Tmax  446.9;
+    }
+}
+surfaceTension
+{
+    A     0.055143527;
+    B     0;
+    Tc    687.52;
+    n     1.39078;
+    Tmin  220.0;
+    Tmax  446.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.402603 1.0080471 -0.00062978028 1.5857079e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -353819.5;      // J/mol ideal gas
+    s_298     508.190;      // J/(mol K) absolute
+    vaporisation { dH_298 52961.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-heptanone, 4,6-dimethyl-" "4,6-dimethyl-2-heptanone" "4,6-dimethyl-2-heptanon" "4,6-dimethyl-2-heptanone;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-cyclopropyl-α-(4-methoxyphenyl)-5-pyrimidinemethanol  (C15H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropyl4Methoxyphenyl5Pyrimidinemethanol;
+formula     C15H16N2O2;
+InChIKey    HUTDUHSNJYTCAR-UHFFFAOYSA-N;
+MW          256.305;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1646.0743 -1.6112865 0.00056971556);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8726815  0.00092112  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.084042142;
+    B     0;
+    Tc    1153.85;
+    n     2.30969;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.40137 1.395192 -0.00097894297 2.7043367e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   28608.0;      // J/mol ideal gas
+    s_298     632.416;      // J/(mol K) absolute
+    vaporisation { dH_298 121824.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

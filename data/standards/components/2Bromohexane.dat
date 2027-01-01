@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromohexane  (C6H13Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromohexane;
+formula     C6H13Br;
+CAS         3377-86-4;
+InChIKey    NEBYCXAKZCQWAW-UHFFFAOYSA-N;
+MW          165.074;      // g/mol
+Tc          608.79;      // K
+Pc          33.920;      // bar
+omega       0.3920;      // -
+Tb          414.86;      // K
+HvapTb      37946.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0494907  1419.9296  -63.7245);
+    Trange        (200.0  434.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1516.3397 -1.4143497 0.00052553912);
+    Trange        (200.0  414.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.052434  0.00108733  0);
+    Trange        (200.0  414.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.88759;
+        B     1134.864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8254402;
+        D     -0.00163264;
+        E     0;
+        Tmin  200.0;
+        Tmax  414.9;
+    }
+}
+surfaceTension
+{
+    A     0.067324827;
+    B     0;
+    Tc    638.25;
+    n     1.44621;
+    Tmin  200.0;
+    Tmax  414.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.608923 0.72399754 -0.00047147768 1.2754206e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157839.0;      // J/mol ideal gas
+    s_298     441.248;      // J/(mol K) absolute
+    vaporisation { dH_298 44122.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylhexane" "hexane, 2-bromo-" "2-hexyl bromide" "2-bromo-hexane" "nebycxakzcqwaw-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ag-g-60816  (C17H22O6, CAS 68735-92-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agG60816;
+formula     C17H22O6;
+CAS         68735-92-2;
+InChIKey    BPAVWKYYIPGEQX-UHFFFAOYSA-N;
+MW          322.357;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.055 1.47364 -0.00085192 1.652e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group COOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group COOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(2-ethylhexoxycarbonyl)benzene-1,3-dicarboxylic acid" "4-{[(2-ethylhexyl)oxy]carbonyl}isophthalic acid" "1,2,4-benzenetricarboxylic acid, 1(or 2)-(2-ethylhexyl) ester" "trimellitic anhydride, mono-2-ethylhexyl ester" "1,2,4-benzenetricarboxylic acid 2-ethylhexyl ester" "1(or 2)-(2-ethylhexyl) dihydrogen benzene-1,2,4-tricarboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1203720.0;      // J/mol ideal-gas
+    s_298     847.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-815220.0"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Desmetryne  (C8H15N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        desmetryne;
+formula     C8H15N5S;
+InChIKey    HCRWJJJUKUVORR-UHFFFAOYSA-N;
+MW          213.303;      // g/mol
+Tc          984.16;      // K
+Pc          27.498;      // bar
+omega       0.8154;      // -
+Tb          732.44;      // K
+HvapTb      55777.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3808587  2097.5745  -110.961);
+    Trange        (200.0  752.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1626.7588 -1.8130002 0.00070451478);
+    Trange        (200.0  732.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6695338  0.00122408  0);
+    Trange        (200.0  732.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

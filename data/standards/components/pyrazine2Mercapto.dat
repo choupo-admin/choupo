@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-mercapto-  (C4H4N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Mercapto;
+formula     C4H4N2S;
+InChIKey    HKAVADYDPYUPRD-UHFFFAOYSA-N;
+MW          112.150;      // g/mol
+Tb          647.29;      // K
+HvapTb      66719.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.409972  2332.067  -117.79);
+    Trange        (200.0  667.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.814443  0.0017709  0);
+    Trange        (200.0  647.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.994694;
+        B     3321.2263;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  647.3;
+    }
+}
+surfaceTension
+{
+    A     0.098941372;
+    B     0;
+    Tc    995.84;
+    n     1.56418;
+    Tmin  200.0;
+    Tmax  647.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

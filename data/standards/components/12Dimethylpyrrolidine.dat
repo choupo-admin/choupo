@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrrolidine, 1,2-dimethyl-  (C6H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dimethylpyrrolidine;
+formula     C6H13N;
+CAS         765-48-0;
+InChIKey    PXHHIBMOFPCBJQ-UHFFFAOYSA-N;
+MW          99.177;      // g/mol
+Tc          563.62;      // K
+Pc          37.135;      // bar
+omega       0.2953;      // -
+Tb          372.34;      // K
+HvapTb      32810.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.826966  1181.2365  -63.2183);
+    Trange        (200.0  392.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1171.5329 -1.4332023 0.00067213425);
+    Trange        (200.0  372.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7163201  0.00176569  0);
+    Trange        (200.0  372.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.08079;
+        B     1067.8239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3656182;
+        D     -0.00234319;
+        E     0;
+        Tmin  200.0;
+        Tmax  372.3;
+    }
+}
+surfaceTension
+{
+    A     0.080743071;
+    B     0;
+    Tc    572.83;
+    n     1.55259;
+    Tmin  200.0;
+    Tmax  372.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.695487 0.59605965 -0.00037213644 9.2583109e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33000.0;      // J/mol ideal-gas
+    s_298     335.45;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyrrolidine, 1,2-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=159070.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

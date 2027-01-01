@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 3,4-dimethoxycinnamate  (C12H14O4, CAS 5396-64-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl34Dimethoxycinnamate;
+formula     C12H14O4;
+CAS         5396-64-5;
+InChIKey    JXRYDOZRPYFBKO-FNORWQNLSA-N;
+MW          222.24;      // g/mol
+Tc          827.92;      // K
+Pc          23.888;      // bar
+omega       0.7584;      // -
+Tb          618.02;      // K
+HvapTb      58091.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.9 0.78476 -0.00029332 -1.2e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (e)-3-(3,4-dimethoxyphenyl)prop-2-enoate" "3,4-o-dimethylcaffeic acid methyl ester" "methyl 3-(3,4-dimethoxyphenyl)acrylate" "2-propenoic acid, 3-(3,4-dimethoxyphenyl)-, methyl ester" "cinnamic acid, 3,4-dimethoxy-, methyl ester" "methyl (2e)-3-(3,4-dimethoxyphenyl)prop-2-enoate" "2-propenoic acid, 3-(3,4-dimethoxyphenyl)-, methyl ester, trans" "methyl 3-(3',4'-dimethoxyphenyl)propenoate" "methyl 3,4-dimethyoxycinnamate" "cinnamic acid,4-dimethoxy-, methyl ester" "2-propenoic acid,4-dimethoxyphenyl)-, methyl ester" "cinnamic acid, 3,4-dimethoxy-, methyl ester (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -541920.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     571.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296840.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

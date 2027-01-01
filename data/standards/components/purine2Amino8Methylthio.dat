@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-8-methylthio-  (C6H7N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino8Methylthio;
+formula     C6H7N5S;
+InChIKey    FLUHSXJXMPECDN-UHFFFAOYSA-N;
+MW          181.217;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

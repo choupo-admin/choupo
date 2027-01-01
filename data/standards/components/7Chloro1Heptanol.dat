@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Chloro-1-heptanol  (C7H15ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Chloro1Heptanol;
+formula     C7H15ClO;
+CAS         55944-70-2;
+InChIKey    DPNLUCKAZIFDLB-UHFFFAOYSA-N;
+MW          150.646;      // g/mol
+Tc          679.27;      // K
+Pc          29.698;      // bar
+omega       0.8805;      // -
+Tb          506.92;      // K
+HvapTb      56351.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7100599  1932.033  -96.2251);
+    Trange        (290.0  526.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1232.3184 -0.90070323 0.00026160892);
+    Trange        (290.0  506.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.134581  0.00203052  0);
+    Trange        (290.0  506.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.210232;
+        B     2996.3271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  506.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5373062;
+        D     -0.00096274;
+        E     0;
+        Tmin  290.0;
+        Tmax  506.9;
+    }
+}
+surfaceTension
+{
+    A     0.052647931;
+    B     0;
+    Tc    779.87;
+    n     0.927147;
+    Tmin  290.0;
+    Tmax  506.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.167444 0.80950461 -0.00049092573 1.1838826e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -365601.0;      // J/mol ideal gas
+    s_298     519.685;      // J/(mol K) absolute
+    vaporisation { dH_298 81654.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-chloranylheptan-1-ol" "1-heptanol, 7-chloro-" "7-chloroheptan-1-ol" "7-chloro-1-heptanol;heptamethylene chlorohydrin;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

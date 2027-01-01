@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanediamide, 2-[(phenyl)-(1,2,3,4-tetrahydro-2,4-dioxopyrimidin-5-yl)]methyl-  (C14H14N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanediamide2Phenyl1234Tetrahydro24Dioxopyrimidin5YlMethyl;
+formula     C14H14N4O4;
+InChIKey    VABFHLAIIHDOMI-UHFFFAOYSA-N;
+MW          302.290;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

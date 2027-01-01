@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-bromobenz [a]anthracene  (C18H11Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7BromobenzAAnthracene;
+formula     C18H11Br;
+CAS         32795-84-9;
+InChIKey    LGRNWCDRODWMOH-UHFFFAOYSA-N;
+MW          307.190;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.844168;
+        B     2985.1865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3558244;
+        D     0.00072482;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069029294;
+    B     0;
+    Tc    1153.85;
+    n     1.61767;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-106.25857 1.573385 -0.0013301285 4.5429798e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   301323.0;      // J/mol ideal gas
+    s_298     473.762;      // J/(mol K) absolute
+    vaporisation { dH_298 110716.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 11; } { group AC; count 7; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 7; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 11; } { group dC_ring; count 7; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-bromanylbenzo[a]anthracene" "7-bromobenzanthracene" "7-bromobenz(a)anthracene" "benz(a)anthracene, 7-bromo-" "10-bromo-1,2-benzanthracene" "10-brom-1,2-benzanthracen [german]" "benz[a]anthracene, 7-bromo-" "7-bromobenzo[a]anthracene" "7-bromo-benz[a]anthracene" "benz[a]anthracene,7-bromo-" "10-brom-1,2-benzanthracen" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

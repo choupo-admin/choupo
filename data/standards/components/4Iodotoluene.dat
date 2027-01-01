@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-iodotoluene  (C7H7I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Iodotoluene;
+formula     C7H7I;
+CAS         624-31-7;
+InChIKey    UDHAWRUAECEBHC-UHFFFAOYSA-N;
+MW          218.037;      // g/mol
+Tc          744.13;      // K
+Pc          39.259;      // bar
+omega       0.2913;      // -
+Tb          488.63;      // K
+HvapTb      44863.0;      // J/mol
+Tm          307.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2462895  1832.204  -56.5667);
+    Trange        (307.5  508.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2242.7751 -1.9558416 0.0006552448);
+    Trange        (307.5  488.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8133573  0.00127116  0);
+    Trange        (307.5  488.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.789944;
+        B     1297.9828;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  307.5;
+        Tmax  488.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0524978;
+        D     -0.00104676;
+        E     0;
+        Tmin  307.5;
+        Tmax  488.6;
+    }
+}
+surfaceTension
+{
+    A     0.069688887;
+    B     0;
+    Tc    751.74;
+    n     1.21415;
+    Tmin  307.5;
+    Tmax  488.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.718506 0.70038419 -0.00057131975 1.9225821e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   114120.0;      // J/mol ideal-gas
+    s_298     371.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyl-4-methyl-benzene" "1-iodo-4-methylbenzene" "p-iodotoluene" "benzene, 1-iodo-4-methyl-" "toluene, p-iodo-" "p-tolyl iodide" "iodotoluene(4-)" "p-methyliodobenzene" "1-methyl-4-iodobenzene" "4-iodo-toluene" "1-iodo-4-methyl-benzene" "agn-pc-00pnws" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500784s"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=168960.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

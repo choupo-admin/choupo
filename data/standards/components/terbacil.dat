@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terbacil  (C9H13ClN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        terbacil;
+formula     C9H13ClN2O2;
+InChIKey    NBQCNZYJJMBDKY-UHFFFAOYSA-N;
+MW          216.665;      // g/mol
+surfaceTension
+{
+    A     0.068918884;
+    B     0;
+    Tc    1153.85;
+    n     2.0967;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -271226.0;      // J/mol ideal gas
+    s_298     524.653;      // J/(mol K) absolute
+    vaporisation { dH_298 79897.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

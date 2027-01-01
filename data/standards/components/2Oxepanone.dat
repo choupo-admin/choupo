@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-hexanolactone  (C6H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxepanone;
+formula     C6H10O2;
+CAS         502-44-3;
+InChIKey    PAPBSGBWRJIAAV-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          740.18;      // K
+Pc          40.261;      // bar
+omega       0.3757;      // -
+Tb          495.21;      // K
+HvapTb      49947.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6592292  2035.5535  -57.7914);
+    Trange        (280.0  515.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1464.862 -1.551099 0.0006085956);
+    Trange        (280.0  495.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7801561  0.00163237  0);
+    Trange        (280.0  495.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.068518;
+        B     2354.7413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  495.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.596454;
+        D     -0.00098925;
+        E     0;
+        Tmin  280.0;
+        Tmax  495.2;
+    }
+}
+surfaceTension
+{
+    A     0.059023794;
+    B     0;
+    Tc    761.87;
+    n     0.813944;
+    Tmin  280.0;
+    Tmax  495.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.58 0.6772 -0.0003908 7.08e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -403630.0;      // J/mol ideal-gas
+    s_298     432.94;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxepan-2-one" "6-hexanolactone" "epsilon-caprolactone" "caprolactone" "hexan-6-olide" "6-hexanolide" "hexano-6-lactone" "1-oxa-2-oxocycloheptane" "e-caprolactone" "1,6-hexanolide" "epsilon-caprolactone monomer" ".epsilon.-caprolactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2016.12.032"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.05.004 doi:10.1016/j.jct.2016.12.032"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-266470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

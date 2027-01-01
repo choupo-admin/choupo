@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyridine 2,3,5-tricarboxylic acid  (C8H5NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine235TricarboxylicAcid;
+formula     C8H5NO6;
+InChIKey    NVONKHVIUAWOAO-UHFFFAOYSA-N;
+MW          211.129;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

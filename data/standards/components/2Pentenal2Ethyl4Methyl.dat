@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethyl-4-methyl-2-pentenal  (C8H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pentenal2Ethyl4Methyl;
+formula     C8H14O;
+CAS         28419-86-5;
+InChIKey    JBGRAQBQMATPJJ-UHFFFAOYSA-N;
+MW          126.199;      // g/mol
+Tc          615.15;      // K
+Pc          29.313;      // bar
+omega       0.4582;      // -
+Tb          430.34;      // K
+HvapTb      41295.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2920241  1577.3411  -62.3412);
+    Trange        (200.0  450.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.3156 -1.1775934 0.00046991274);
+    Trange        (200.0  430.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0777635  0.00154571  0);
+    Trange        (200.0  430.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.239585;
+        B     1222.9309;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.415901;
+        D     -0.00197705;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.3;
+    }
+}
+surfaceTension
+{
+    A     0.062694354;
+    B     0;
+    Tc    662.06;
+    n     1.42337;
+    Tmin  200.0;
+    Tmax  430.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.978214 0.9018073 -0.00059158965 1.5872557e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -197836.0;      // J/mol ideal gas
+    s_298     486.139;      // J/(mol K) absolute
+    vaporisation { dH_298 46937.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethyl-4-methyl-pent-2-enal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

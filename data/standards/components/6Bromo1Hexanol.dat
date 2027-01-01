@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-bromo-1-hexanol  (C6H13BrO, CAS 4286-55-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Bromo1Hexanol;
+formula     C6H13BrO;
+CAS         4286-55-9;
+InChIKey    FCMCSZXRVWDVAW-UHFFFAOYSA-N;
+MW          181.073;      // g/mol
+Tc          671.53;      // K
+Pc          37.500;      // bar
+omega       0.9152;      // -
+Tb          495.22;      // K
+HvapTb      52064.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.916 0.646 -0.0004044 1.041e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-bromanylhexan-1-ol" "6-bromohexan-1-ol" "6-bromohexanol" "1-hexanol, 6-bromo-" "hexamethylene bromohydrin" "6-bromo-hexan-1-ol" "6-bromo-1-hydroxyhexane" "agn-pc-0cri4q" "fcmcszxrvwdvaw-uhfffaoysa-" "6-bromohexanol;1-hexanol, 6-bromo-;6-bromohexan-1-ol;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -293070.0;      // J/mol ideal-gas
+    s_298     491.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-122860.0"; }
+}

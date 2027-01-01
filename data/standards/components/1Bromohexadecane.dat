@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromohexadecane  (C16H33Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromohexadecane;
+formula     C16H33Br;
+CAS         112-82-3;
+InChIKey    HNTGIJLWHDPAFN-UHFFFAOYSA-N;
+MW          305.344;      // g/mol
+Tc          780.65;      // K
+Pc          13.871;      // bar
+omega       0.8527;      // -
+Tb          614.65;      // K
+HvapTb      62045.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2153581  2065.8267  -123.916);
+    Trange        (300.0  634.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1231.9311 -0.99951598 0.00030702825);
+    Trange        (300.0  614.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9400357  0.0011782  0);
+    Trange        (300.0  614.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.223596;
+        B     2143.8284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  614.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.732722;
+        D     -0.00092885;
+        E     0;
+        Tmin  300.0;
+        Tmax  614.7;
+    }
+}
+surfaceTension
+{
+    A     0.051217813;
+    B     0;
+    Tc    945.62;
+    n     1.4921;
+    Tmin  300.0;
+    Tmax  614.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.386003 1.8073629 -0.0011276858 2.8436159e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -347240.0;      // J/mol ideal-gas
+    s_298     830.28;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 15; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylhexadecane" "cetyl bromide" "hexadecyl bromide" "hexadecane, 1-bromo-" "n-hexadecyl bromide" "1-hexadecyl bromide" "n-hexadecyl-1-bromide" "bromohexadecane" "hexadecane, bromo-" "hexadecane,1-bromo-" "i871" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=98160.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

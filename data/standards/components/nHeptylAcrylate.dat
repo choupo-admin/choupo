@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptyl acrylate  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nHeptylAcrylate;
+formula     C10H18O2;
+CAS         2499-58-3;
+InChIKey    SCFQUKBBGYTJNC-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          661.56;      // K
+Pc          22.021;      // bar
+omega       0.6220;      // -
+Tb          487.49;      // K
+HvapTb      48780.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4189324  1816.5847  -75.87);
+    Trange        (200.0  507.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1202.1963 -1.1684964 0.00043917222);
+    Trange        (200.0  487.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3594718  0.00146728  0);
+    Trange        (200.0  487.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.698269;
+        B     1579.9586;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.482083;
+        D     -0.00167455;
+        E     0;
+        Tmin  200.0;
+        Tmax  487.5;
+    }
+}
+surfaceTension
+{
+    A     0.0618475;
+    B     0;
+    Tc    749.99;
+    n     1.56814;
+    Tmin  200.0;
+    Tmax  487.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.49782 1.065426 -0.00066508278 1.6441319e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446309.0;      // J/mol ideal gas
+    s_298     591.815;      // J/(mol K) absolute
+    vaporisation { dH_298 60619.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptyl prop-2-enoate" "2-propenoic acid, heptyl ester" "heptyl acrylate" "2-propenoic acid,heptyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

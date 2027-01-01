@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-pentenyloxy)phenyl 5-cyano-2-thiophene carboxylate  (C17H15NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44PentenyloxyPhenyl5Cyano2ThiopheneCarboxylate;
+formula     C17H15NO3S;
+InChIKey    DKUXIODNOPPMDN-UHFFFAOYSA-N;
+MW          313.371;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1548.7732 -1.3395073 0.00043551576);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9299153  0.00127271  0);
+    Trange        (340.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8813184;
+        D     4.012e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.083390266;
+    B     0;
+    Tc    1153.85;
+    n     2.18657;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

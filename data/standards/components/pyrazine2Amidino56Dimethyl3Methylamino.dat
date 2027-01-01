@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-amidino-5,6-dimethyl-3-methylamino-  (C8H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Amidino56Dimethyl3Methylamino;
+formula     C8H13N5;
+InChIKey    YKNUPSMIPBOXGT-UHFFFAOYSA-N;
+MW          179.227;      // g/mol
+Tb          709.91;      // K
+HvapTb      72436.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2097948  2354.1687  -149.935);
+    Trange        (200.0  729.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

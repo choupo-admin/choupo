@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2'-deoxyinosine  (C10H12N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Deoxyinosine;
+formula     C10H12N4O4;
+InChIKey    VGONTNSXDCQUGY-RRKCRQDMSA-N;
+MW          252.230;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

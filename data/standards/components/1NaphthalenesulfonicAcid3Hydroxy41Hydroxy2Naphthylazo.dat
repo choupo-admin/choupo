@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 3-hydroxy-4-(1-hydroxy-2-naphthylazo)-  (C20H14N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid3Hydroxy41Hydroxy2Naphthylazo;
+formula     C20H14N2O5S;
+InChIKey    BRDGZOLJYALNOY-UHFFFAOYSA-N;
+MW          394.401;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

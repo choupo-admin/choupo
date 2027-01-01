@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Amino-1,3-naphthalenedi-sulfonic acid  (C10H9NO6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Amino13NaphthalenediSulfonicAcid;
+formula     C10H9NO6S2;
+InChIKey    CMOLPZZVECHXKN-UHFFFAOYSA-N;
+MW          303.303;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

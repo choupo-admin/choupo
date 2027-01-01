@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobenzoic acid  (C7H5ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ChlorobenzoicAcid;
+formula     C7H5ClO2;
+CAS         74-11-3;
+InChIKey    XRHGYUZYPHTUJZ-UHFFFAOYSA-N;
+MW          156.565;      // g/mol
+Tc          809.87;      // K
+Pc          43.169;      // bar
+omega       0.6884;      // -
+Tb          572.51;      // K
+HvapTb      65275.4;      // J/mol
+Tm          512.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8507075  2256.5536  -106.756);
+    Trange        (512.5  592.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1734.3864 -1.4205088 0.00042384944);
+    Trange        (512.5  572.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8245842  0.00188309  0);
+    Trange        (512.5  572.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.98611;
+        B     2322.7776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  512.5;
+        Tmax  572.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7821422;
+        D     -0.00058124;
+        E     0;
+        Tmin  512.5;
+        Tmax  572.5;
+    }
+}
+surfaceTension
+{
+    A     0.052290055;
+    B     0;
+    Tc    880.78;
+    n     0.744938;
+    Tmin  512.5;
+    Tmax  572.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.8296525 0.64452754 -0.0005074723 1.6011867e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328760.0;      // J/mol ideal-gas
+    s_298     402.63;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylbenzoic acid" "p-chlorobenzoic acid" "benzoic acid, 4-chloro-" "p-chlorbenzoic acid" "benzoic acid, p-chloro-" "chlorodracylic acid" "p-carboxychlorobenzene" "4-chloro-benzoic acid" "para-chlorobenzoic acid" "pcba" "mycosid" "acido p-clorobenzoico" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.09.005"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-245000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Streptozotocin  (C8H15N3O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        streptozotocin;
+formula     C8H15N3O7;
+InChIKey    ZSJLQEPLLKMAKR-YDEIVXIUSA-N;
+MW          265.222;      // g/mol
+Tc          499.13;      // K
+Pc          44.563;      // bar
+omega       2.2867;      // -
+Tb          406.81;      // K
+HvapTb      20538.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4564373  926.51288  -28.7554);
+    Trange        (200.0  426.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2183.0733 -2.720104 0.0012780988);
+    Trange        (200.0  406.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

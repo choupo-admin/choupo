@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azacyclobutane  (C3H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azetidine;
+formula     C3H7N;
+CAS         503-29-7;
+InChIKey    HONIICLYMWZJFZ-UHFFFAOYSA-N;
+MW          57.096;      // g/mol
+Tc          535.01;      // K
+Pc          59.814;      // bar
+omega       0.2412;      // -
+Tb          333.65;      // K
+HvapTb      32976.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1478987  1108.8986  -65.9455);
+    Trange        (210.0  353.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1213.6179 -1.4483671 0.00067309258);
+    Trange        (210.0  333.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.396053  0.00144549  0);
+    Trange        (210.0  333.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.459954;
+        B     872.05969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  333.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5113742;
+        D     -0.00133609;
+        E     0;
+        Tmin  210.0;
+        Tmax  333.7;
+    }
+}
+surfaceTension
+{
+    A     0.059553095;
+    B     0;
+    Tc    535.01;
+    n     0.983286;
+    Tmin  210.0;
+    Tmax  333.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.22 0.4432 -0.000308 8.92e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "azacyclobutane" "trimethylene imine" "1,3-propylenimine" "azetidin" "trimethylenimine" "azetidine, homopolymer" "azetidine, l-" "polypropylene amine" "1,3-propylenimine;azacyclobutane;azete, tetrahydro-;trimethylenimine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,102 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dibromonaphthalene  (C10H6Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dibromonaphthalene;
+formula     C10H6Br2;
+CAS         83-53-4;
+InChIKey    IBGUDZMIAZLJNY-UHFFFAOYSA-N;
+MW          285.966;      // g/mol
+Tc          877.56;      // K
+Pc          44.802;      // bar
+omega       0.6017;      // -
+Tb          609.60;      // K
+HvapTb      56006.4;      // J/mol
+Tm          353.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1526213  2184.5002  -82.8231);
+    Trange        (353.1  629.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2297.5149 -1.4972454 0.00038237114);
+    Trange        (353.1  609.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.671167;
+        B     2054.1826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  353.1;
+        Tmax  609.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.276917;
+        D     -0.0002823;
+        E     0;
+        Tmin  353.1;
+        Tmax  609.6;
+    }
+}
+surfaceTension
+{
+    A     0.065920725;
+    B     0;
+    Tc    937.85;
+    n     1.14913;
+    Tmin  353.1;
+    Tmax  609.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.647821 0.89306698 -0.00078319337 2.7519459e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   186155.0;      // J/mol ideal gas
+    s_298     376.148;      // J/(mol K) absolute
+    vaporisation { dH_298 75223.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 4; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(bromanyl)naphthalene" "naphthalene, 1,4-dibromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je5008795"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

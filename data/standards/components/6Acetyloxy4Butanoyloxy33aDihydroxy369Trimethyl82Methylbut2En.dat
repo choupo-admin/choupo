@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [6-acetyloxy-4-butanoyloxy-3,3a-dihydroxy-3,6,9-trimethyl-8-(2-methylbut-2-enoyloxy)-2-oxo-4,5,6a,7,8,9b-hexahydroazuleno[4,5-b]furan-7-yl] octanoate  (C34H50O12, CAS 67526-95-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Acetyloxy4Butanoyloxy33aDihydroxy369Trimethyl82Methylbut2En;
+formula     C34H50O12;
+CAS         67526-95-8;
+InChIKey    IXFPJGBNCFXKPI-UHFFFAOYSA-N;
+MW          650.762;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-149.132 4.04956 -0.0032415 1.1222e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 7; } { group CH; count 5; } { group C; count 3; } { group CH=C; count 1; } { group OH; count 2; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group C=C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2; count 6; } { group CH=C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group C=C; count 1; } { group COO; count 2; } { group c-CH2; count 1; } { group c-CH; count 5; } { group c-C; count 3; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 8; } { group CH2; count 8; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 5; } { group C_ring; count 3; } { group dC_ring; count 2; } { group OH; count 2; } { group COO; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[6-acetyloxy-4-butanoyloxy-3,6,9-trimethyl-8-(2-methylbut-2-enoyloxy)-3,3a-bis(oxidanyl)-2-oxidanylidene-4,5,6a,7,8,9b-hexahydroazuleno[4,5-b]furan-7-yl] octanoate" "[(3s,3ar,4s,6s,7s,8s,9bs)-6-acetyloxy-4-butanoyloxy-3,3a-dihydroxy-3,6,9-trimethyl-8-[(z)-2-methylbut-2-enoyl]oxy-2-oxo-4,5,6a,7,8,9b-hexahydroazuleno[4,5-b]furan-7-yl] octanoate" "6-(acetyloxy)-4-(butanoyloxy)-3,3a-dihydroxy-3,6,9-trimethyl-8-[(2-methylbut-2-enoyl)oxy]-2-oxo-2,3,3a,4,5,6,6a,7,8,9b-decahydroazuleno[4,5-b]furan-7-yl octanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2343580.0;      // J/mol ideal-gas
+    s_298     1543.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1404690.0"; }
+}

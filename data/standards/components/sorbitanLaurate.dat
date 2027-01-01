@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sorbitan laurate  (C18H34O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sorbitanLaurate;
+formula     C18H34O6;
+InChIKey    LWZFANDGMFTDAV-BURFUSLBSA-N;
+MW          346.464;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1520.7276 -1.4795199 0.00052323605);
+    Trange        (370.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2490688;
+        D     -0.00107706;
+        E     0;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.085468908;
+    B     0;
+    Tc    1153.85;
+    n     2.54747;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.6357074 1.8828489 -0.0010637942 2.143717e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

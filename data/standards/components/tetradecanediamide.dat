@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecanediamide  (C14H28N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecanediamide;
+formula     C14H28N2O2;
+InChIKey    MJUDKYVSUQWNTB-UHFFFAOYSA-N;
+MW          256.390;      // g/mol
+Tc          836.29;      // K
+Pc          18.547;      // bar
+omega       1.2436;      // -
+Tb          668.72;      // K
+HvapTb      73475.8;      // J/mol
+Tm          469.26;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3883016  2237.9479  -158.07);
+    Trange        (469.3  688.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9951928  0.00114678  0);
+    Trange        (469.3  668.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.398839;
+        B     4548.2441;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  469.3;
+        Tmax  668.7;
+    }
+}
+surfaceTension
+{
+    A     0.067413524;
+    B     0;
+    Tc    1028.79;
+    n     1.7827;
+    Tmin  469.3;
+    Tmax  668.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.04.004"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Chloroanthraquinone sulfonic acid  (C14H7ClO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16ChloroanthraquinoneSulfonicAcid;
+formula     C14H7ClO5S;
+InChIKey    UCCPGHXEJGZBGD-UHFFFAOYSA-N;
+MW          322.715;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

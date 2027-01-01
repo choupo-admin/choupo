@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(2-hydroxy-3-methoxyphenyl)-  (C11H13NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid22Hydroxy3Methoxyphenyl;
+formula     C11H13NO4S;
+InChIKey    UONSFKQBHNZYMD-UHFFFAOYSA-N;
+MW          255.288;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

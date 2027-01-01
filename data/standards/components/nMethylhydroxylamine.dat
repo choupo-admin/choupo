@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, N-hydroxyamino-  (CH5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylhydroxylamine;
+formula     CH5NO;
+CAS         593-77-1;
+InChIKey    CPQCSJYYDADLCZ-UHFFFAOYSA-N;
+MW          47.057;      // g/mol
+Tc          574.62;      // K
+Pc          68.414;      // bar
+omega       0.6850;      // -
+Tb          392.89;      // K
+HvapTb      45637.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9865327  1606.4379  -70.3611);
+    Trange        (370.0  412.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1316.7292 -1.4033699 0.00055482953);
+    Trange        (370.0  400.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.0769404  0.0026341  0);
+    Trange        (370.0  400.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.06 0.20902 -0.0001096 2.1e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -162730.0;      // J/mol ideal-gas
+    s_298     286.5;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group OH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group OH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methylhydroxylamine" "hydroxylamine, n-methyl-" "n-hydroxymethylamine" "methanamine, n-hydroxy-" "n-methyl-hydroxylamine" "4229-44-1 (hydrochloride)" "methanamine, n-hydroxy- (9ci)" "hydroxylamine,n-methyl- (6ci,7ci,8ci); methylhydroxylamine; n-hydroxymethanamine;n-hydroxymethylamine; n-methylhydroxyamine; n-methylhydroxylamine; b-methylhydroxylamine" "nsm" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-89890.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

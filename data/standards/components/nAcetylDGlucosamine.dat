@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-D-glucosamine  (C8H15NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylDGlucosamine;
+formula     C8H15NO6;
+InChIKey    MBLBDJOUHNCFQT-LXGUWJNJSA-N;
+MW          221.209;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2574.2827 -3.9622406 0.0019104608);
+    Trange        (480.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.569781 0.86362833 -0.0004034126 3.4793777e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

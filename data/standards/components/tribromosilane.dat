@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tribromosilane  (Br3Si, CAS 7789-57-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tribromosilane;
+formula     Br3Si;
+CAS         7789-57-3;
+InChIKey    KRCZLPQTJDWPKN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          267.797;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)silicon" "silane, tribromo-" "tribromosilicon" "sibr3" "silicobromoform" "tribromosilyl" "tribromomonosilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

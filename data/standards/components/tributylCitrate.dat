@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tributyl citrate  (C18H32O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tributylCitrate;
+formula     C18H32O7;
+CAS         77-94-1;
+InChIKey    ZFOZVQLOBQUTQQ-UHFFFAOYSA-N;
+MW          360.447;      // g/mol
+Tc          800.84;      // K
+Pc          12.575;      // bar
+omega       1.1761;      // -
+Tb          654.09;      // K
+HvapTb      65858.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2679955  2259.4493  -123.988);
+    Trange        (260.0  674.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1356.0042 -1.1425939 0.00036130883);
+    Trange        (260.0  654.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1490138  0.00126499  0);
+    Trange        (260.0  654.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.067322;
+        B     3463.7412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  654.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7055268;
+        D     -0.00061316;
+        E     0;
+        Tmin  260.0;
+        Tmax  654.1;
+    }
+}
+surfaceTension
+{
+    A     0.056049222;
+    B     0;
+    Tc    1006.30;
+    n     1.64558;
+    Tmin  260.0;
+    Tmax  654.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.3964866 1.8372025 -0.0010349389 2.0392866e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1504756.0;      // J/mol ideal gas
+    s_298     1027.559;      // J/(mol K) absolute
+    vaporisation { dH_298 125555.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 9; } { group C; count 1; } { group OH; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 9; } { group C; count 1; } { group CH2COO; count 2; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 11; } { group C; count 1; } { group OH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tributyl 2-oxidanylpropane-1,2,3-tricarboxylate" "butyl citrate" "tri-n-butyl citrate" "n-butyl citrate" "citroflex 4" "citric acid, tributyl ester" "butyl citrate (van)" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, tributyl ester" "tributyl 2-hydroxypropane-1,2,3-tricarboxylate" "tributyl 2-hydroxy-1,2,3-propanetricarboxylate" "2-hydroxy-1,2,3-propanetricarboxylic acid, tributyl ester" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, 1,2,3-tributyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

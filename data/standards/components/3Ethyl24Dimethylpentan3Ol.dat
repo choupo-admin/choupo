@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dimethyl-3-ethyl-3-pentanol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethyl24Dimethylpentan3Ol;
+formula     C9H20O;
+CAS         3970-59-0;
+InChIKey    PZPYIRQFCOFLGJ-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          601.94;      // K
+Pc          26.164;      // bar
+omega       0.7323;      // -
+Tb          444.64;      // K
+HvapTb      44179.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1530087  1473.609  -89.3251);
+    Trange        (200.0  464.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1098.0548 -1.0722072 0.00040976582);
+    Trange        (200.0  444.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2029825  0.00232163  0);
+    Trange        (200.0  444.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7468748;
+        D     -0.00119941;
+        E     0;
+        Tmin  200.0;
+        Tmax  444.6;
+    }
+}
+surfaceTension
+{
+    A     0.045174384;
+    B     0;
+    Tc    684.07;
+    n     1.10946;
+    Tmin  200.0;
+    Tmax  444.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.840284 1.0354344 -0.00062280768 1.4858427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -419485.5;      // J/mol ideal gas
+    s_298     501.014;      // J/(mol K) absolute
+    vaporisation { dH_298 65208.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-2,4-dimethyl-pentan-3-ol" "2,4-dimethyl-3-ethyl-3-pentanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethoxyacetonitrile  (C4H7NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxyacetonitrile;
+formula     C4H7NO;
+CAS         62957-60-2;
+InChIKey    WPYUCWSMVJJWFI-UHFFFAOYSA-N;
+MW          85.106;      // g/mol
+Tc          605.55;      // K
+Pc          37.000;      // bar
+omega       0.4447;      // -
+Tb          414.29;      // K
+HvapTb      39994.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5030791  1661.818  -44.7835);
+    Trange        (200.0  434.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1300.267 -1.3881771 0.00057551376);
+    Trange        (200.0  414.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8141441  0.00123511  0);
+    Trange        (200.0  414.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.425592;
+        B     1322.3597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2788754;
+        D     -0.00173153;
+        E     0;
+        Tmin  200.0;
+        Tmax  414.3;
+    }
+}
+surfaceTension
+{
+    A     0.069408873;
+    B     0;
+    Tc    637.37;
+    n     1.21673;
+    Tmin  200.0;
+    Tmax  414.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.316896 0.48162039 -0.00030661841 7.5127099e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -97333.5;      // J/mol ideal gas
+    s_298     356.627;      // J/(mol K) absolute
+    vaporisation { dH_298 44056.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethoxyethanenitrile" "2-ethoxyacetonitrile" "acetonitrile, ethoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

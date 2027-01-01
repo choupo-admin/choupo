@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-iodobutane  (C4H9I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodobutane;
+formula     C4H9I;
+CAS         542-69-8;
+InChIKey    KMGBZBJJOKUPIA-UHFFFAOYSA-N;
+MW          184.020;      // g/mol
+Tc          610.27;      // K
+Pc          37.916;      // bar
+omega       0.2580;      // -
+Tb          398.42;      // K
+HvapTb      36641.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1464304  1422.0519  -54.99);
+    Trange        (200.0  418.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2007.8828 -1.1320352 -0.00079533768);
+    Trange        (200.0  398.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7426892  0.00109905  0);
+    Trange        (200.0  398.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.600651;
+        B     1057.5209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  398.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9344542;
+        D     -0.00167249;
+        E     0;
+        Tmin  200.0;
+        Tmax  398.4;
+    }
+}
+surfaceTension
+{
+    A     0.087256141;
+    B     0;
+    Tc    612.96;
+    n     1.55122;
+    Tmin  200.0;
+    Tmax  398.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.014564 0.50621404 -0.00034584596 1.0011023e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53624.0;      // J/mol ideal gas
+    s_298     377.253;      // J/(mol K) absolute
+    vaporisation { dH_298 40930.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanylbutane" "butyl iodide" "butane, 1-iodo-" "n-butyl iodide" "butane, iodo-" "iodobutane" "1-iodo-butane" "1-jodbutan" "sjphavijup@" "1-butyliodide" "iodobutane(1-)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700020t"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

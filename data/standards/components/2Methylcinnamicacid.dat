@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-o-Methylcinnamic acid  (C10H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylcinnamicacid;
+formula     C10H10O2;
+CAS         2373-76-4;
+InChIKey    RSWBWHPZXKLUEX-VOTSOKGWSA-N;
+MW          162.188;      // g/mol
+Tc          797.73;      // K
+Pc          33.763;      // bar
+omega       0.7403;      // -
+Tb          578.79;      // K
+HvapTb      66018.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7258257  2164.3339  -120.252);
+    Trange        (450.0  598.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1478.8419 -1.1938814 0.00035650823);
+    Trange        (450.0  578.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1517507  0.00161936  0);
+    Trange        (450.0  578.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6969188;
+        D     -0.00048191;
+        E     0;
+        Tmin  450.0;
+        Tmax  578.8;
+    }
+}
+surfaceTension
+{
+    A     0.049541991;
+    B     0;
+    Tc    890.44;
+    n     0.711894;
+    Tmin  450.0;
+    Tmax  578.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.167438 0.91180467 -0.0006737093 2.0220671e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -243949.0;      // J/mol ideal gas
+    s_298     483.666;      // J/(mol K) absolute
+    vaporisation { dH_298 90762.0; }
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-3-(2-methylphenyl)prop-2-enoic acid" "(2e)-3-(2-methylphenyl)acrylic acid" "2-methylcinnamic acid" "2-methylcinnamic acid, predominantly trans" "(e)-3-(2-methylphenyl)-2-propenoic acid" "3-(2-methylphenyl)acrylic acid" "(2e)-3-(2-methylphenyl)prop-2-enoic acid" "o-methylcinnamic acid" "3-(2-methylphenyl)prop-2-enoic acid" "(e)-3-o-tolylacrylic acid" "rarechem bk hc t303" "methylcinnamic acid,2-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

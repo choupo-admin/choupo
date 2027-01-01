@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl hexacosanoate  (C27H54O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylHexacosanoate;
+formula     C27H54O2;
+CAS         5802-82-4;
+InChIKey    VHUJBYYFFWDLNM-UHFFFAOYSA-N;
+MW          410.727;      // g/mol
+Tc          915.84;      // K
+Pc          6.907;      // bar
+omega       0.6053;      // -
+Tb          746.00;      // K
+HvapTb      70385.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8333688  2217.7576  -166.599);
+    Trange        (340.0  766.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1110.1936 -0.9064535 0.00026919921);
+    Trange        (340.0  746.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4081979  0.00117913  0);
+    Trange        (340.0  746.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.079544;
+        B     2358.0886;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  746.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5513564;
+        D     -0.00099843;
+        E     0;
+        Tmin  340.0;
+        Tmax  746.0;
+    }
+}
+surfaceTension
+{
+    A     0.054784431;
+    B     0;
+    Tc    1147.70;
+    n     2.15817;
+    Tmin  340.0;
+    Tmax  746.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-95.159278 2.9416012 -0.0017788667 4.2278921e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -903434.0;      // J/mol ideal gas
+    s_298     1266.778;      // J/(mol K) absolute
+    vaporisation { dH_298 218093.2; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 24; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexacosanoic acid methyl ester" "hexacosanoic acid, methyl ester" "hexacosanoic acid,methyl ester" "hexacosanoic acid methyl ester (fame mix)" "ceroticacid, methyl ester;methyl cerotate;methyl hexacosanoate;methyln-hexacosanoate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

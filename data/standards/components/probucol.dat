@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: probucol  (C31H48O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        probucol;
+formula     C31H48O2S2;
+InChIKey    FYPMFJGVHOHGLL-UHFFFAOYSA-N;
+MW          516.843;      // g/mol
+Tc          776.94;      // K
+Pc          9.983;      // bar
+omega       0.9518;      // -
+Tb          633.78;      // K
+HvapTb      26459.7;      // J/mol
+Tm          348.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1274184  1308.3117  -17.1471);
+    Trange        (348.6  653.8);
+}
+surfaceTension
+{
+    A     0.052586617;
+    B     0;
+    Tc    975.05;
+    n     1.74219;
+    Tmin  348.6;
+    Tmax  633.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.09.007"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

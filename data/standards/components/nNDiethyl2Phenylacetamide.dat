@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -diethyl-2-phenylacetamide  (C12H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethyl2Phenylacetamide;
+formula     C12H17NO;
+CAS         2431-96-1;
+InChIKey    UXDAWVUDZLBBAM-UHFFFAOYSA-N;
+MW          191.274;      // g/mol
+Tc          796.38;      // K
+Pc          25.559;      // bar
+omega       0.6773;      // -
+Tb          584.71;      // K
+HvapTb      64554.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7362709  2268.9622  -105.068);
+    Trange        (200.0  604.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1303.8494 -1.1054883 0.0003625305);
+    Trange        (200.0  584.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4226037  0.0013794  0);
+    Trange        (200.0  584.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.147192;
+        B     2442.0022;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  584.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6478508;
+        D     -0.00084126;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.7;
+    }
+}
+surfaceTension
+{
+    A     0.062082172;
+    B     0;
+    Tc    899.55;
+    n     1.39455;
+    Tmin  200.0;
+    Tmax  584.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.495814 1.132332 -0.00076744786 2.0922019e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99530.0;      // J/mol ideal-gas
+    s_298     559.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethyl-2-phenyl-ethanamide" "n,n-diethyl phenylacetamide" "n,n-diethylphenylacetamide" "phenyl-n,n-diethylacetamide" "n,n-diethylbenzeneacetamide" "benzeneacetamide,n-diethyl-" "benzeneacetamide,n,n-diethyl-" "acetamide,n-diethyl-2-phenyl-" "benzeneacetamide, n,n-diethyl-" "n,n-diethyl-2-phenyl-acetamide" "benzeneacetamide, n,n-diethyl- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=144430.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

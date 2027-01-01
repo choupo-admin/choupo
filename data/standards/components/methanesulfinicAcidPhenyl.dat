@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfinic acid, phenyl-  (C7H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfinicAcidPhenyl;
+formula     C7H8O2S;
+InChIKey    NVSONFIVLCXXDH-UHFFFAOYSA-N;
+MW          156.199;      // g/mol
+Tb          579.80;      // K
+HvapTb      64036.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7528206  2264.7967  -102.705);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1704.2647 -1.5880209 0.00056199073);
+    Trange        (200.0  579.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

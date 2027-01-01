@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(hydroxy(phenyl)phosphoryl)propanoic acid  (C9H11O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxyPhenylPhosphorylPropanoicAcid;
+formula     C9H11O4P;
+InChIKey    MORLYCDUFHDZKO-UHFFFAOYSA-N;
+MW          214.157;      // g/mol
+Tb          697.10;      // K
+HvapTb      80089.7;      // J/mol
+Tm          432.66;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5447414  2393.2697  -169.837);
+    Trange        (432.7  717.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1846.8324 -1.9919619 0.00072276722);
+    Trange        (432.7  697.1);
+}
+surfaceTension
+{
+    A     0.068845282;
+    B     0;
+    Tc    1072.47;
+    n     1.65825;
+    Tmin  432.7;
+    Tmax  697.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je100341q"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

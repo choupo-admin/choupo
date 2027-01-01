@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-Tribromobenzoic acid  (C7H3Br3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234TribromobenzoicAcid;
+formula     C7H3Br3O2;
+InChIKey    JWHSTVSAXLKNAZ-UHFFFAOYSA-N;
+MW          358.811;      // g/mol
+Tc          908.98;      // K
+Pc          58.450;      // bar
+omega       1.0993;      // -
+Tb          666.07;      // K
+HvapTb      70563.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4925887  2423.2326  -125.999);
+    Trange        (480.0  686.1);
+}
+surfaceTension
+{
+    A     0.070868718;
+    B     0;
+    Tc    1024.72;
+    n     1.52499;
+    Tmin  480.0;
+    Tmax  666.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

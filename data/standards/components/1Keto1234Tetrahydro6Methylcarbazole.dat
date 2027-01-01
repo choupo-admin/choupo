@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-keto-1,2,3,4-tetrahydro-6-methylcarbazole  (C13H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Keto1234Tetrahydro6Methylcarbazole;
+formula     C13H13NO;
+InChIKey    ITWUGZSJDMBOPH-UHFFFAOYSA-N;
+MW          199.253;      // g/mol
+Tc          913.68;      // K
+Pc          32.728;      // bar
+omega       0.7314;      // -
+Tb          663.57;      // K
+HvapTb      62178.3;      // J/mol
+Tm          468.45;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0700688  2239.5926  -112.539);
+    Trange        (468.4  683.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4251777  0.00128787  0);
+    Trange        (468.4  663.6);
+}
+surfaceTension
+{
+    A     0.053032898;
+    B     0;
+    Tc    1020.88;
+    n     1.09397;
+    Tmin  468.4;
+    Tmax  663.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.181883 1.2600449 -0.00093422619 2.8015292e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je0600552"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

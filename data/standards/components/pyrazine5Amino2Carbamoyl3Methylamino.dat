@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 5-amino-2-carbamoyl-3-methylamino-  (C6H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine5Amino2Carbamoyl3Methylamino;
+formula     C6H9N5O;
+InChIKey    AAEAMZQVFLMOBK-UHFFFAOYSA-N;
+MW          167.172;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   105513.5;      // J/mol ideal gas
+    s_298     415.915;      // J/(mol K) absolute
+    vaporisation { dH_298 106853.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

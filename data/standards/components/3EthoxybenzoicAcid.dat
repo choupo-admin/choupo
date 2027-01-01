@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Ethoxybenzoic acid  (C9H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3EthoxybenzoicAcid;
+formula     C9H10O3;
+CAS         621-51-2;
+InChIKey    DTFQMPQJMDEWKJ-UHFFFAOYSA-N;
+MW          166.176;      // g/mol
+Tc          785.30;      // K
+Pc          34.848;      // bar
+omega       0.8137;      // -
+Tb          574.39;      // K
+HvapTb      66731.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8844683  2252.9383  -112.603);
+    Trange        (420.0  594.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1520.0053 -1.2755922 0.00039549004);
+    Trange        (420.0  574.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1219112  0.00175705  0);
+    Trange        (420.0  574.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.127712;
+        B     2756.0649;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  574.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.681547;
+        D     -0.0005476;
+        E     0;
+        Tmin  420.0;
+        Tmax  574.4;
+    }
+}
+surfaceTension
+{
+    A     0.053416227;
+    B     0;
+    Tc    883.68;
+    n     0.845564;
+    Tmin  420.0;
+    Tmax  574.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.073543 0.86831982 -0.00060151994 1.6556841e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -474076.0;      // J/mol ideal gas
+    s_298     472.696;      // J/(mol K) absolute
+    vaporisation { dH_298 95232.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethoxy benzoic acid" "benzoic acid, 3-ethoxy-" "3-ethoxybenzoicacid" "m-ethoxybenzoic acid" "3-ethoxy-benzoic acid" "benzoic acid, m-ethoxy-" "benzoicacid, m-ethoxy- (6ci,8ci);3-ethoxybenzoic acid;m-ethoxybenzoic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

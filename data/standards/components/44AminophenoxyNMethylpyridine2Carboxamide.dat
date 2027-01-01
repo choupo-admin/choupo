@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-aminophenoxy)-N-methylpyridine-2-carboxamide  (C13H13N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44AminophenoxyNMethylpyridine2Carboxamide;
+formula     C13H13N3O2;
+InChIKey    RXZZBPYPZLAEFC-UHFFFAOYSA-N;
+MW          243.266;      // g/mol
+Tm          390.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1897.9713 -2.3402018 0.00098416862);
+    Trange        (390.1  550.0);
+}
+surfaceTension
+{
+    A     0.12105878;
+    B     0;
+    Tc    1153.85;
+    n     2.98008;
+    Tmin  390.1;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   40219.0;      // J/mol ideal gas
+    s_298     578.125;      // J/(mol K) absolute
+    vaporisation { dH_298 137532.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00165"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

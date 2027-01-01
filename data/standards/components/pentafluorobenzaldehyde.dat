@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pentafluorobenzaldehyde  (C7HF5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluorobenzaldehyde;
+formula     C7HF5O;
+CAS         653-37-2;
+InChIKey    QJXCFMJTJYCLFG-UHFFFAOYSA-N;
+MW          196.074;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          587.02;      // K
+Pc          31.385;      // bar
+omega       0.6968;      // -
+Tb          425.48;      // K
+HvapTb      41136.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1228313  1428.1655  -78.5986);
+    Trange        (300.0  445.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1140585  0.00118877  0);
+    Trange        (300.0  425.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9068774;
+        D     -0.00106983;
+        E     0;
+        Tmin  300.0;
+        Tmax  425.5;
+    }
+}
+surfaceTension
+{
+    A     0.066436054;
+    B     0;
+    Tc    654.59;
+    n     1.24295;
+    Tmin  300.0;
+    Tmax  425.5;
+}
+groups
+{
+    unifac ( { group AC; count 1; } { group CHO; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 1; } { group CHO; count 1; } { group ACF; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group F; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(fluoranyl)benzaldehyde" "2,3,4,5,6-pentafluorobenzaldehyde" "benzaldehyde, pentafluoro-" "benzaldehyde, 2,3,4,5,6-pentafluoro-" "perfluorobenzaldehyde" "pentafluor-benzaldehyd" "agn-pc-0d2vjq" "qjxcfmjtjyclfg-uhfffaoysa-" "2,4,5,6-pentafluorobenzaldehyde" "benzaldehyde, pentafluoro- (8ci)" "benzaldehyde,3,4,5,6-pentafluoro-" "benzaldehyde, pentafluoro- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

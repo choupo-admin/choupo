@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-(p-chlorophenoxy)-  (C10H9ClN4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5PChlorophenoxy;
+formula     C10H9ClN4O;
+InChIKey    APTANHMYYZPGNW-UHFFFAOYSA-N;
+MW          236.659;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

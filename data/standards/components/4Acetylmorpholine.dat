@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-acetylmorpholine  (C6H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Acetylmorpholine;
+formula     C6H11NO2;
+CAS         1696-20-4;
+InChIKey    KYWXRBNOYGGPIZ-UHFFFAOYSA-N;
+MW          129.159;      // g/mol
+Tc          745.61;      // K
+Pc          42.775;      // bar
+omega       0.5050;      // -
+Tb          510.39;      // K
+HvapTb      49628.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4259879  1963.4647  -66.1948);
+    Trange        (290.0  530.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1396.7544 -1.0551764 0.00031456975);
+    Trange        (290.0  510.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9764601  0.00168419  0);
+    Trange        (290.0  510.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.614482;
+        B     2614.9399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  510.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4236114;
+        D     -0.00113368;
+        E     0;
+        Tmin  290.0;
+        Tmax  510.4;
+    }
+}
+surfaceTension
+{
+    A     0.059963929;
+    B     0;
+    Tc    785.22;
+    n     0.87867;
+    Tmin  290.0;
+    Tmax  510.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.1411341 0.58083149 -0.00034284479 7.3419256e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -263400.0;      // J/mol ideal-gas
+    s_298     373.12;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group FCH2O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2OCH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-morpholin-4-ylethanone" "n-acetylmorpholine" "morpholine, 4-acetyl-" "1-morpholinoethanone" "ethanone, 1-(4-morpholinyl)-" "n-acetylmorfolin" "n-acetyl morpholine" "1-(4-morpholinyl)ethanone" "1-(morpholin-4-yl)ethanone" "q128" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.07.009 doi:10.1021/je050021e"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050021e doi:10.1021/je8003194"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-60360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

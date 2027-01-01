@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylsilanol  (C18H16OSi, CAS 791-31-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylsilanol;
+formula     C18H16OSi;
+CAS         791-31-1;
+InChIKey    NLSXASIDNWDYMI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          276.41;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 15; } { group AC; count 3; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 15; } { group dC_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxidanyl(triphenyl)silane" "hydroxytriphenylsilane" "silanol, triphenyl-" "triphenylhydroxysilane" "silane, (hydroxytriphenyl)-" "silane, hydroxytriphenyl-" "silanol, 1,1,1-triphenyl-" "triphenyl-silanol" "hydroxy(triphenyl)silane" "(hydroxytriphenyl)silane" "si(oh)ph3" "hydroxy-tri(phenyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

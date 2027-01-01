@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-dodecanone  (C12H24O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Dodecanone;
+formula     C12H24O;
+CAS         6175-49-1;
+InChIKey    LSKONYYRONEBKA-UHFFFAOYSA-N;
+MW          184.323;      // g/mol
+Tc          690.13;      // K
+Pc          18.789;      // bar
+omega       0.7145;      // -
+Tb          521.87;      // K
+HvapTb      53184.7;      // J/mol
+Tm          294.13;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.457608  1943.0055  -85.4232);
+    Trange        (294.1  541.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1102.2677 -1.0204123 0.00035645589);
+    Trange        (294.1  521.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.521235  0.00144422  0);
+    Trange        (294.1  521.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.80435;
+        B     1717.0792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  294.1;
+        Tmax  521.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.463904;
+        D     -0.0015863;
+        E     0;
+        Tmin  294.1;
+        Tmax  521.9;
+    }
+}
+surfaceTension
+{
+    A     0.050189162;
+    B     0;
+    Tc    802.87;
+    n     1.36317;
+    Tmin  294.1;
+    Tmax  521.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.821035 1.3304901 -0.00082519469 2.0532279e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402867.5;      // J/mol ideal gas
+    s_298     647.506;      // J/(mol K) absolute
+    vaporisation { dH_298 73071.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-2-one" "decyl methyl ketone" "methyl decyl ketone" "dodecanone" "n-decyl methyl ketone" "decylmethyl ketone;methyl decyl ketone;" "l256" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je100725a"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

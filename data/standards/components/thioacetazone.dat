@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thioacetazone  (C10H12N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thioacetazone;
+formula     C10H12N4OS;
+InChIKey    SRVJKTDHMYAMHA-WUXMJOGZSA-N;
+MW          236.293;      // g/mol
+Tm          502.15;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.134342 1.0415362 -0.00065768268 1.4469703e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.12.034"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-bromophenyl)sulfinyl-  (C8H7BrO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24BromophenylSulfinyl;
+formula     C8H7BrO3S;
+InChIKey    DETVCIDATZVWRX-UHFFFAOYSA-N;
+MW          263.105;      // g/mol
+Tb          681.92;      // K
+HvapTb      74897.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4973512  2398.0779  -148.026);
+    Trange        (200.0  701.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3394571  0.00185204  0);
+    Trange        (200.0  681.9);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -414518.5;      // J/mol ideal gas
+    s_298     490.874;      // J/(mol K) absolute
+    vaporisation { dH_298 116235.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

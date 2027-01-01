@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis-(2-hydroxyethyl)silane  (C8H20O4Si, CAS 18928-76-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakis2HydroxyethylSilane;
+formula     C8H20O4Si;
+CAS         18928-76-2;
+InChIKey    LXFRPUMDYPOXOO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          208.329;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 8; } { group OH; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 8; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[tris(2-hydroxyethyl)silyl]ethanol" "tetra-(2-hydroxyethyl)silane" "2,2',2'',2'''-silanetetrayltetrakisethanol" "ethanol, 2,2',2'',2'''-silanetetrayltetrakis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

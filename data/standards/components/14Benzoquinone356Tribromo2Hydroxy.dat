@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 3,5,6-tribromo-2-hydroxy-  (C6HBr3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone356Tribromo2Hydroxy;
+formula     C6HBr3O3;
+InChIKey    AWYSCCOALBGFGW-UHFFFAOYSA-N;
+MW          360.783;      // g/mol
+Tc          830.03;      // K
+Pc          72.431;      // bar
+omega       1.4719;      // -
+Tb          624.21;      // K
+HvapTb      59857.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2390433  2233.3929  -96.6396);
+    Trange        (200.0  644.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

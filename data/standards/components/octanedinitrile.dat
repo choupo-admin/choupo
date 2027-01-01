@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octanedinitrile  (C8H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octanedinitrile;
+formula     C8H12N2;
+CAS         629-40-3;
+InChIKey    BTNXBLUGMAMSSH-UHFFFAOYSA-N;
+MW          136.198;      // g/mol
+Tc          792.59;      // K
+Pc          24.124;      // bar
+omega       0.7389;      // -
+Tb          589.66;      // K
+HvapTb      61326.8;      // J/mol
+Tm          267.38;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5387768  2230.394  -97.6286);
+    Trange        (267.4  609.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1258.7589 -1.0643359 0.00034235172);
+    Trange        (267.4  589.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1479844  0.0016019  0);
+    Trange        (267.4  589.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.039881;
+        B     2156.7632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  267.4;
+        Tmax  589.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4710622;
+        D     -0.00102814;
+        E     0;
+        Tmin  267.4;
+        Tmax  589.7;
+    }
+}
+surfaceTension
+{
+    A     0.063968399;
+    B     0;
+    Tc    907.16;
+    n     1.18856;
+    Tmin  267.4;
+    Tmax  589.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.230698 0.93164443 -0.00062593369 1.661398e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   111207.0;      // J/mol ideal gas
+    s_298     493.526;      // J/(mol K) absolute
+    vaporisation { dH_298 76485.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,6-dicyanohexane" "suberonitrile" "suberic acid dinitrile" "hexamethylene dicyanide" "hexamethylene di-isocyanide" "hexane-1,6-dicarbonitrile" "korksaeuredinitril [german]" "hexamethylenediisocyanic acid" "hexa-1,6-diyl diisocyanide" "isocyanic acid, hexamethylenedi-" "hexane, 1,6-dicyanato-" "suberodinitrile" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2007.03.005"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

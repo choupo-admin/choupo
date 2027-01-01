@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-prolylglycine  (C9H15N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLProlylglycine;
+formula     C9H15N3O4;
+InChIKey    NSVOVKWEKGEOQB-LURJTMIESA-N;
+MW          229.236;      // g/mol
+Tc          662.83;      // K
+Pc          37.000;      // bar
+omega       1.5510;      // -
+Tb          520.71;      // K
+HvapTb      30829.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7648554  1281.7867  -56.1449);
+    Trange        (470.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2135.295 -2.8619108 0.0012626654);
+    Trange        (470.0  520.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dacarbazine  (C6H10N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dacarbazine;
+formula     C6H10N6O;
+InChIKey    FDKXTQMXEQVLRF-UHFFFAOYSA-N;
+MW          182.187;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

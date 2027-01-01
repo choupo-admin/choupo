@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecane, 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-octacosafluoro-14-iodo-2-(trifluoromethyl)-  (C15F31I, CAS 3248-63-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecane11123344556677889910101111121213131414Octacosaflu;
+formula     C15F31I;
+CAS         3248-63-3;
+InChIKey    CCRYUWIVRLYGBO-UHFFFAOYSA-N;
+MW          896.003;      // g/mol
+Tc          692.37;      // K
+Pc          6.962;      // bar
+omega       0.6273;      // -
+Tb          564.86;      // K
+HvapTb      13590.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-177.33 3.7206 -0.003959 1.4593e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 2; } { group CF2; count 12; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 2; } { group CF2; count 12; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 15; } { group F; count 31; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-octacosakis(fluoranyl)-14-iodanyl-2-(trifluoromethyl)tetradecane" "tetradecane, octacosafluoro-1-iodo-13-(trifluoromethyl)-" "octacosafluoro-14-iodo-2-(trifluoromethyl)tetradecane" "tetradecane,octacosafluoro-1-iodo-13-(trifluoromethyl)- (7ci,8ci)" "1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-octacosafluoro-14-iodo-2-(trifluoromethyl)tetradecane" "tetradecane,1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-octacosafluoro-14-iodo-2-(trifluoromethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -6486720.0;      // J/mol ideal-gas
+    s_298     1195.5;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-5862970.0"; }
+}

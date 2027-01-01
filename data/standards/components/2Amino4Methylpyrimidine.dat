@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-methylpyrimidine  (C5H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Methylpyrimidine;
+formula     C5H7N3;
+InChIKey    GHCFWKFREBNSPC-UHFFFAOYSA-N;
+MW          109.132;      // g/mol
+Tb          640.35;      // K
+HvapTb      72501.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7009302  2386.9525  -131.967);
+    Trange        (440.0  660.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8843941  0.00164429  0);
+    Trange        (440.0  640.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.781841;
+        B     3874.7756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  640.3;
+    }
+}
+surfaceTension
+{
+    A     0.067547727;
+    B     0;
+    Tc    985.15;
+    n     1.26725;
+    Tmin  440.0;
+    Tmax  640.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

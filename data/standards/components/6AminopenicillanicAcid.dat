@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-aminopenicillanic acid  (C8H12N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6AminopenicillanicAcid;
+formula     C8H12N2O3S;
+InChIKey    NGHVIOIJCVXTGV-ALEPSDHESA-N;
+MW          216.255;      // g/mol
+Tc          952.95;      // K
+Pc          40.364;      // bar
+omega       1.0728;      // -
+Tb          712.51;      // K
+HvapTb      43603.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8439491  1795.5941  -79.8659);
+    Trange        (490.0  732.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

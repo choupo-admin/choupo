@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-cyclohexyl-n'-ethyleneurea  (C9H16N2O, CAS 13311-57-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nCyclohexylNEthyleneurea;
+formula     C9H16N2O;
+CAS         13311-57-4;
+InChIKey    YYBLYFZIRIAHTJ-UHFFFAOYSA-N;
+MW          168.24;      // g/mol
+Tc          765.24;      // K
+Pc          36.072;      // bar
+omega       0.6943;      // -
+Tb          548.69;      // K
+HvapTb      51332.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-126.5 1.34 -0.0010113 3.0176e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CHNH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH; count 1; } { group c-CH2; count 5; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-cyclohexylaziridine-1-carboxamide" "cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-1-aziridinecarboxamide" "1-aziridinecarboxamide, n-cyclohexyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -67050.0;      // J/mol ideal-gas
+    s_298     491.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=201160.0"; }
+}

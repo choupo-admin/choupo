@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-(1,4-phenylenebis(methylene))bis(N,N,N',N'-tetrabutylmalonamide)  (C46H82N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2214PhenylenebisMethyleneBisNNNNTetrabutylmalonamide;
+formula     C46H82N4O4;
+InChIKey    AVZYGYKOARTYKS-UHFFFAOYSA-N;
+MW          755.186;      // g/mol
+Tm          326.65;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1492.9167 -1.8902078 0.00082482925);
+    Trange        (326.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.3034352  0.00026598  0);
+    Trange        (326.6  550.0);
+}
+surfaceTension
+{
+    A     0.15071437;
+    B     0;
+    Tc    1153.85;
+    n     5.33884;
+    Tmin  326.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.10.021"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

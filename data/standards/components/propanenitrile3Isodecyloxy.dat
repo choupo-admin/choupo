@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanenitrile, 3-(isodecyloxy)-  (C13H25NO, CAS 64354-92-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanenitrile3Isodecyloxy;
+formula     C13H25NO;
+CAS         64354-92-3;
+InChIKey    XDCQMQXLBGPTHH-UHFFFAOYSA-N;
+MW          211.349;      // g/mol
+Tc          800.13;      // K
+Pc          16.000;      // bar
+omega       0.8249;      // -
+Tb          621.10;      // K
+HvapTb      57032.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.889 1.11634 -0.0005446 8.19e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(8-methylnonoxy)propanenitrile" "3-isodecoxypropionitrile" "propanenitrile, 3-(decyloxy)-, branched" "3-(isodecyloxy)propylnitrile" "3-(isodecyloxy)propiononitrile" "3-(decyloxy)propiononitrile, branched" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -284270.0;      // J/mol ideal-gas
+    s_298     670.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=84320.0"; }
+}

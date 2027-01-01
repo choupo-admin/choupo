@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-4-chlorophenol  (C6H6ClNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Chlorophenol;
+formula     C6H6ClNO;
+CAS         95-85-2;
+InChIKey    SWFNPENEBHAHEB-UHFFFAOYSA-N;
+MW          143.570;      // g/mol
+Tc          825.87;      // K
+Pc          58.361;      // bar
+omega       0.6728;      // -
+Tb          569.79;      // K
+HvapTb      61672.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.731997  2251.3012  -93.4568);
+    Trange        (420.0  589.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1722.0127 -1.5984806 0.00053620754);
+    Trange        (420.0  569.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0518746  0.00170774  0);
+    Trange        (420.0  569.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6357728;
+        D     -0.00024121;
+        E     0;
+        Tmin  420.0;
+        Tmax  569.8;
+    }
+}
+surfaceTension
+{
+    A     0.062542684;
+    B     0;
+    Tc    876.61;
+    n     0.664871;
+    Tmin  420.0;
+    Tmax  569.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.759072 0.6321822 -0.00046355888 1.3486046e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130720.0;      // J/mol ideal gas
+    s_298     363.307;      // J/(mol K) absolute
+    vaporisation { dH_298 74001.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-4-chloranyl-phenol" "5-chloro-2-hydroxyaniline" "fouramine py" "phenol, 2-amino-4-chloro-" "4-chloro-2-aminophenol" "p-chloro-o-aminophenol" "2-hydroxy-5-chloroaniline" "c.i. oxidation base 18" "2-amino-4-chloro-phenol" "4-chloro-2-amino phenol" "5471-76-1 (hydrochloride)" "2-amino-4-chlorophenol, pract" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

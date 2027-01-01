@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perphenazine  (C21H26ClN3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perphenazine;
+formula     C21H26ClN3OS;
+InChIKey    RGCVKNLCSQQDEP-UHFFFAOYSA-N;
+MW          403.969;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5711683  0.00036948  0);
+    Trange        (370.0  550.0);
+}
+surfaceTension
+{
+    A     0.093666191;
+    B     0;
+    Tc    1153.85;
+    n     3.09416;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

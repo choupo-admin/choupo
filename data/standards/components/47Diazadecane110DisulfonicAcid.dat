@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-Diazadecane-1,10-disulfonic acid  (C8H20N2O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47Diazadecane110DisulfonicAcid;
+formula     C8H20N2O6S2;
+InChIKey    ALXKXLYYPHLLJL-UHFFFAOYSA-N;
+MW          304.376;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6H -benzo[c d]pyren-6-one  (C19H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6HBenzoCDPyren6One;
+formula     C19H10O;
+InChIKey    CLIKSBRDCNSYNO-UHFFFAOYSA-N;
+MW          254.288;      // g/mol
+surfaceTension
+{
+    A     0.069358286;
+    B     0;
+    Tc    1153.85;
+    n     1.74117;
+    Tmin  530.0;
+    Tmax  560.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

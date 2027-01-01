@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoalloxazine, 8-chloro-10-(3-piperidinopropyl)-  (C18H20ClN5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoalloxazine8Chloro103Piperidinopropyl;
+formula     C18H20ClN5O2;
+InChIKey    ZPPIAJCTYOLZIQ-UHFFFAOYSA-N;
+MW          373.841;      // g/mol
+surfaceTension
+{
+    A     0.14345118;
+    B     0;
+    Tc    1153.85;
+    n     3.97164;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

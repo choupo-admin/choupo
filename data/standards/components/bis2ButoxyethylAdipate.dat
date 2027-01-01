@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-butoxyethyl) adipate  (C18H34O6, CAS 141-18-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2ButoxyethylAdipate;
+formula     C18H34O6;
+CAS         141-18-4;
+InChIKey    IHTSDBYPAZEUOP-UHFFFAOYSA-N;
+MW          346.464;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (88.344 1.47784 -0.0005442 -2.08e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-butoxyethyl) hexanedioate" "staflex dbea" "adipol bca" "di(2-butoxyethyl) adipate" "dibutoxyethyl adipate" "hexanedioic acid, bis(2-butoxyethyl) ester" "dibutyl cellosolve adipate" "adipic acid, dibutoxyethyl ester" "di(butoxyethyl)adipate" "adipic acid, bis(2-butoxyethyl) ester" "bis(ethylene glycol monobutyl ether) adipate" "adipic acid, bis(2-butyoxyethyl) ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1313850.0;      // J/mol ideal-gas
+    s_298     982.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-730060.0"; }
+}

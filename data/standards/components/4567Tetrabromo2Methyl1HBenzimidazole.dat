@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,6,7-tetrabromo-2-methyl-1H-benzimidazole  (C8H4Br4N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4567Tetrabromo2Methyl1HBenzimidazole;
+formula     C8H4Br4N2;
+InChIKey    AVAIXFPYWYLLRM-UHFFFAOYSA-N;
+MW          447.750;      // g/mol
+Tm          598.74;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.09.015"; confidence measured; }
+}

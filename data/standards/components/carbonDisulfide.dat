@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbon disulfide  (CS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbonDisulfide;
+formula     CS2;
+InChIKey    QGJOPFRUJISHPQ-UHFFFAOYSA-N;
+MW          76.131;      // g/mol
+Tc          552.50;      // K
+Tb          319.28;      // K
+HvapTb      27527.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1635694  1225.6329  -24.5004);
+    Trange        (200.0  339.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1868.7538 -1.8397989 0.00073663764);
+    Trange        (200.0  319.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2675629  0.00031072  0);
+    Trange        (200.0  319.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.907322;
+        B     630.4115;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  319.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3823342;
+        D     -0.00174114;
+        E     0;
+        Tmin  200.0;
+        Tmax  319.3;
+    }
+}
+surfaceTension
+{
+    A     0.077973507;
+    B     0;
+    Tc    552.50;
+    n     1.16133;
+    Tmin  200.0;
+    Tmax  319.3;
+}
+groups
+{
+    unifacDortmund ( { group CS2; count 1; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2007.07.013 doi:10.1021/je400885z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoro(trifluoromethyl)[2,2,2,1-tetrafluoro-1-(trifluoromethyl)ethyl]imino sulfur  (C4F11NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fluoroTrifluoromethyl2221Tetrafluoro1TrifluoromethylEthylImi;
+formula     C4F11NS;
+InChIKey    UEHQMEKAZUICAF-UHFFFAOYSA-N;
+MW          303.089;      // g/mol
+Tb          332.33;      // K
+HvapTb      29394.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8148053  1043.7036  -58.3302);
+    Trange        (200.0  352.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3232.5038 -6.5116834 0.0045611991);
+    Trange        (200.0  332.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.184823  0.00178106  0);
+    Trange        (200.0  332.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.257145;
+        B     1123.986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  332.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.818204;
+        D     -0.003288;
+        E     0;
+        Tmin  200.0;
+        Tmax  332.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

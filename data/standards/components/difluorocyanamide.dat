@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluorocyanamide  (CF2N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        difluorocyanamide;
+formula     CF2N2;
+InChIKey    HFFQLQRGCQEGJG-UHFFFAOYSA-N;
+MW          78.021;      // g/mol
+Tc          326.78;      // K
+Pc          48.834;      // bar
+omega       0.3977;      // -
+Tb          216.24;      // K
+HvapTb      18891.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2866571  868.45341  -13.3767);
+    Trange        (200.0  236.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.773985;
+        B     612.94134;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

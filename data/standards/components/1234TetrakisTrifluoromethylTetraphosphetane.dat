@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrakis(trifluoromethyl)tetraphosphetane  (C4F12P4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234TetrakisTrifluoromethylTetraphosphetane;
+formula     C4F12P4;
+InChIKey    TVWVWIPMQJSXJS-UHFFFAOYSA-N;
+MW          399.916;      // g/mol
+Tb          369.22;      // K
+HvapTb      34026.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0496948  1254.3837  -59.0385);
+    Trange        (200.0  389.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.429365;
+        B     1370.6766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  369.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.989416;
+        D     -0.00243515;
+        E     0;
+        Tmin  200.0;
+        Tmax  369.2;
+    }
+}
+surfaceTension
+{
+    A     0.12882723;
+    B     0;
+    Tc    568.04;
+    n     2.67501;
+    Tmin  200.0;
+    Tmax  369.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

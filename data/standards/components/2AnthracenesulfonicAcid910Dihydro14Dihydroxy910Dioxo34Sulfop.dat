@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Anthracenesulfonic acid, 9,10-dihydro-1,4-dihydroxy-9,10-dioxo-3-(4-sulfophenoxy)-  (C20H12O11S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AnthracenesulfonicAcid910Dihydro14Dihydroxy910Dioxo34Sulfop;
+formula     C20H12O11S2;
+InChIKey    YCNHRWJJRCWZQZ-UHFFFAOYSA-N;
+MW          492.425;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

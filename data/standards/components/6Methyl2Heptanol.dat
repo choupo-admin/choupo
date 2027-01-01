@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Methyl-2-heptanol  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Methyl2Heptanol;
+formula     C8H18O;
+CAS         4730-22-7;
+InChIKey    FCOUHTHQYOMLJT-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          601.44;      // K
+Pc          28.354;      // bar
+omega       0.7923;      // -
+Tb          445.25;      // K
+HvapTb      48861.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5328439  1591.961  -93.598);
+    Trange        (200.0  465.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1125.2852 -1.1630448 0.00046514177);
+    Trange        (200.0  445.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9988595  0.0025979  0);
+    Trange        (200.0  445.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.747939;
+        B     3143.5715;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  445.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5423496;
+        D     -0.00150322;
+        E     0;
+        Tmin  200.0;
+        Tmax  445.2;
+    }
+}
+surfaceTension
+{
+    A     0.051875023;
+    B     0;
+    Tc    685.00;
+    n     1.27553;
+    Tmin  200.0;
+    Tmax  445.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.918756 0.93567953 -0.00056226469 1.3407769e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379814.0;      // J/mol ideal gas
+    s_298     495.595;      // J/(mol K) absolute
+    vaporisation { dH_298 64879.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-methylheptan-2-ol" "2-methylheptan-6-ol" "2-heptanol, 6-methyl-" "6-methyl-heptan-2-ol" "fcouhthqyomljt-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

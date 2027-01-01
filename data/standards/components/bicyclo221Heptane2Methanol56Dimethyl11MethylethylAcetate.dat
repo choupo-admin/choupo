@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo(2.2.1)heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-, acetate  (C15H26O2, CAS 110458-86-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Heptane2Methanol56Dimethyl11MethylethylAcetate;
+formula     C15H26O2;
+CAS         110458-86-1;
+InChIKey    FOMATACSWQXYTE-UHFFFAOYSA-N;
+MW          238.371;      // g/mol
+Tc          804.50;      // K
+Pc          17.160;      // bar
+omega       0.6147;      // -
+Tb          604.56;      // K
+HvapTb      53923.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-124.799 1.8846 -0.0014612 4.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 5; } { group C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 4; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 4; } { group C_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2,3-dimethyl-4-propan-2-yl-5-bicyclo[2.2.1]heptanyl)methyl ethanoate" "bicyclo(2.2.1)heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-, 2-acetate" "bicyclo[2.2.1]heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-, 2-acetate" "bicyclo[2.2.1]heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-, acetate" "(2,3-dimethyl-4-propan-2-yl-5-bicyclo[2.2.1]heptanyl)methyl acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -581830.0;      // J/mol ideal-gas
+    s_298     563.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-156610.0"; }
+}

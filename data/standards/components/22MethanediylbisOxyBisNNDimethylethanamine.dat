@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-[methanediylbis(oxy)]bis(n,n-dimethylethanamine)  (C9H22N2O2, CAS 36996-87-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22MethanediylbisOxyBisNNDimethylethanamine;
+formula     C9H22N2O2;
+CAS         36996-87-9;
+InChIKey    GIAGDEKSOVTMFZ-UHFFFAOYSA-N;
+MW          190.287;      // g/mol
+Tc          636.19;      // K
+Pc          22.250;      // bar
+omega       0.7229;      // -
+Tb          475.24;      // K
+HvapTb      44534.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.325 0.98028 -0.000469 6.11e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 2; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group O; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(dimethylamino)ethoxymethoxy]-n,n-dimethyl-ethanamine" "ethanamine, 2,2'-(methylenebis(oxy))bis(n,n-dimethyl-" "ethanamine, 2,2'-[methylenebis(oxy)]bis[n,n-dimethyl-" "2,2'-(methylenedi(oxy))bis(ethyl(dimethyl)amine)" "2-(2-dimethylaminoethyloxymethoxy)-n,n-dimethylethanamine" "2-[2-(dimethylamino)ethoxymethoxy]-n,n-dimethylethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -358470.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     561.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36460.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

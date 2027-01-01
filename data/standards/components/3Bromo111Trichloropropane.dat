@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-1,1,1-trichloropropane  (C3H4BrCl3, CAS 13749-37-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo111Trichloropropane;
+formula     C3H4BrCl3;
+CAS         13749-37-6;
+InChIKey    PUNXOOKBNWKKKR-UHFFFAOYSA-N;
+MW          226.319;      // g/mol
+Tc          669.68;      // K
+Pc          42.775;      // bar
+omega       0.3542;      // -
+Tb          443.46;      // K
+HvapTb      40566.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.552 0.4732 -0.0004438 1.575e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CCl3; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CCl3; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 1; } { group Cl; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanyl-1,1,1-tris(chloranyl)propane" "propane, 3-bromo-1,1,1-trichloro-" "1,1,1-trichloro-3-bromopropane" "3-bromo-1,1,1-trichloro propane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -134890.0;      // J/mol ideal-gas
+    s_298     385.29;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-44250.0"; }
+}

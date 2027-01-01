@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Octanediyidiphosphonic acid  (C8H20O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11OctanediyidiphosphonicAcid;
+formula     C8H20O6P2;
+InChIKey    ROKLPPRTPHAGFK-UHFFFAOYSA-N;
+MW          274.190;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

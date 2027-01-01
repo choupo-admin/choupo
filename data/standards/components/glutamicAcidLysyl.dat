@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glutamic acid, lysyl-  (C11H21N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glutamicAcidLysyl;
+formula     C11H21N3O5;
+InChIKey    UGTZHPSKYRIGRJ-YUMQZZPRSA-N;
+MW          275.305;      // g/mol
+Tc          901.57;      // K
+Pc          27.995;      // bar
+omega       1.8262;      // -
+Tb          732.95;      // K
+HvapTb      66217.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7147569  2136.6932  -156.868);
+    Trange        (200.0  752.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.76208 1.1877803 -0.00059884575 7.6505861e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

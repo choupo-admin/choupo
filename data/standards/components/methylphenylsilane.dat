@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphenylsilane  (C7H8Si, CAS 766-08-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphenylsilane;
+formula     C7H8Si;
+CAS         766-08-5;
+InChIKey    LAQFLZHBVPULPL-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          120.226;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl(phenyl)silicon" "methyl(phenyl)silane" "silane, methylphenyl-" "benzene, (methylsilyl)-" "methyl-phenylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentamethyldisiloxane  (C5H15OSi2, CAS 1438-82-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentamethyldisiloxane;
+formula     C5H15OSi2;
+CAS         1438-82-0;
+InChIKey    XUKFPAQLGOOCNJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          147.344;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl(trimethylsilyloxy)silicon" "disiloxane, pentamethyl-" "disiloxane, 1,1,1,3,3-pentamethyl-" "agn-pc-0d6utj" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

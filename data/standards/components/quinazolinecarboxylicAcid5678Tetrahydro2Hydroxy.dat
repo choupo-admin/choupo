@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazolinecarboxylic acid, 5,6,7,8-tetrahydro-2-hydroxy-  (C9H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazolinecarboxylicAcid5678Tetrahydro2Hydroxy;
+formula     C9H10N2O3;
+InChIKey    STARWXDKVTUOKH-UHFFFAOYSA-N;
+MW          194.190;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1902.2665 -2.3332996 0.0010306835);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12831859;
+    B     0;
+    Tc    1153.85;
+    n     3.16672;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

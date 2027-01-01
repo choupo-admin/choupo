@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylene diacetate  (C6H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycolDiacetate;
+formula     C6H10O4;
+CAS         111-55-7;
+InChIKey    JTXMVXSTHSMVQF-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          654.90;      // K
+Pc          30.800;      // bar
+omega       0.5131;      // -
+Tb          461.05;      // K
+HvapTb      49073.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7832043  1892.7711  -64.8623);
+    Trange        (250.0  481.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1458.1546 -1.3664975 0.00049587806);
+    Trange        (250.0  461.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1526369  0.00148203  0);
+    Trange        (250.0  461.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.134861;
+        B     1826.1794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  461.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.485934;
+        D     -0.00123925;
+        E     0;
+        Tmin  250.0;
+        Tmax  461.0;
+    }
+}
+surfaceTension
+{
+    A     0.057096791;
+    B     0;
+    Tc    654.90;
+    n     0.877922;
+    Tmin  250.0;
+    Tmax  461.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.348793 0.58562843 -0.00032480388 5.9615321e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -797244.5;      // J/mol ideal gas
+    s_298     487.025;      // J/(mol K) absolute
+    vaporisation { dH_298 59188.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-acetyloxyethyl ethanoate" "1,2-diacetoxyethane" "ethylene diacetate" "ethylene glycol diacetate" "1,2-ethanediol, diacetate" "ethylene glycol, diacetate" "1,2-ethanediol diacetate" "ethanediol diacetate" "ethylene diethanoate" "aptex donor h-plus" "ethylene di(acetate)" "2-acetyloxyethyl acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2007.05.030"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

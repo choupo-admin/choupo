@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexacyclo[7:2:1:0(2,5):0(3,10):0(4,8):0(6,12)]dodacane  (C12H14, CAS 704-02-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexacyclo72102503100480612Dodacane;
+formula     C12H14;
+CAS         704-02-9;
+InChIKey    VTRWGAFQJZEOAR-UHFFFAOYSA-N;
+MW          158.244;      // g/mol
+Tc          671.03;      // K
+Pc          28.536;      // bar
+omega       0.4560;      // -
+Tb          470.30;      // K
+HvapTb      39516.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-254.99 2.0008 -0.002007 7.94e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 2; } { group c-CH; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexacyclo(7:2:1:0(2,5):0(3,10):0(4,8):0(6,12))dodacane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl sulfuric acid  (CH4O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylSulfuricAcid;
+formula     CH4O4S;
+InChIKey    JZMJDSHXVKJFKW-UHFFFAOYSA-N;
+MW          112.099;      // g/mol
+Tb          467.15;      // K
+HvapTb      49283.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8343972  1976.5893  -57.8047);
+    Trange        (250.0  487.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1980.8861 -1.8097936 0.00064239123);
+    Trange        (250.0  467.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (65.396995 0.067699098 7.3031802e-05 -6.9784087e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

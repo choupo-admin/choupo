@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dibromobenzoic acid  (C7H4Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DibromobenzoicAcid;
+formula     C7H4Br2O2;
+CAS         618-58-6;
+InChIKey    SFTFNJZWZHASAQ-UHFFFAOYSA-N;
+MW          279.915;      // g/mol
+Tc          914.32;      // K
+Pc          53.907;      // bar
+omega       0.9293;      // -
+Tb          659.35;      // K
+HvapTb      71156.6;      // J/mol
+Tm          491.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5180957  2381.6652  -131.545);
+    Trange        (491.2  679.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.691479;
+        B     2875.9792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  491.2;
+        Tmax  659.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.9567633 0.64227167 -0.00054230143 1.7940863e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -271830.0;      // J/mol ideal-gas
+    s_298     465.12;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-bis(bromanyl)benzoic acid" "benzoic acid, 3,5-dibromo-" "3,5-dibromobenzoicacid" "benzoicacid, 3,5-dibromo-" "buttpark 99\57-19" "q650" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.11.006"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2012.11.006"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-214060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

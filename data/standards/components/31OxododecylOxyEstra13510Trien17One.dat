@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(1-oxododecyl)oxy]-estra-1,3,5(10)-trien-17-one  (C30H44O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        31OxododecylOxyEstra13510Trien17One;
+formula     C30H44O3;
+InChIKey    NFJJOWKLCBOLGT-KWWFCQITSA-N;
+MW          452.679;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1311.6906 -1.0293496 0.00030924573);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6479886  0.00035822  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension
+{
+    A     0.072624078;
+    B     0;
+    Tc    1153.85;
+    n     2.69009;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-110.7624 2.8633145 -0.0018953033 5.055987e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

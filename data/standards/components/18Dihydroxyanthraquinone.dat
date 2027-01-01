@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-dihydroxyanthraquinone  (C14H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Dihydroxyanthraquinone;
+formula     C14H8O4;
+InChIKey    QBPFLULOKWLNNW-UHFFFAOYSA-N;
+MW          240.214;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6264385  0.00106752  0);
+    Trange        (470.0  550.0);
+}
+surfaceTension
+{
+    A     0.082520072;
+    B     0;
+    Tc    1153.85;
+    n     1.85465;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

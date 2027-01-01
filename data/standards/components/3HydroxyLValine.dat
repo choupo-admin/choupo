@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: valine, 3-hydroxy-  (C5H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxyLValine;
+formula     C5H11NO3;
+CAS         2280-27-5;
+InChIKey    LDRFQSZFVGJGGP-GSVOUGTGSA-N;
+MW          133.147;      // g/mol
+Tc          728.63;      // K
+Pc          48.698;      // bar
+omega       1.2424;      // -
+Tb          548.25;      // K
+HvapTb      66329.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0819172  2235.526  -107.856);
+    Trange        (200.0  568.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2269479  0.00141248  0);
+    Trange        (200.0  548.2);
+}
+surfaceTension
+{
+    A     0.0636226;
+    B     0;
+    Tc    843.46;
+    n     0.971088;
+    Tmin  200.0;
+    Tmax  548.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.035459 0.60053464 -0.0003008072 4.0217958e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643954.0;      // J/mol ideal gas
+    s_298     470.693;      // J/(mol K) absolute
+    vaporisation { dH_298 93022.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-3-methyl-3-oxidanyl-butanoic acid" "(s)-2-amino-3-hydroxy-3-methylbutanoic acid" "(s)-(+)-2-amino-3-hydroxy-3-methylbutanoic acid" "l-b-hydroxyvaline" "beta-hydroxy-l-valine" "threonine, 3-methyl-" "l-threonine, 3-methyl-" "(2s)-2-amino-3-hydroxy-3-methylbutanoic acid" "(s)-2-amino-3-hydroxy-3-methyl butanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

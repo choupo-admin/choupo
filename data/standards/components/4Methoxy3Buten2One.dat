@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Methoxy-3-buten-2-one  (C5H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methoxy3Buten2One;
+formula     C5H8O2;
+CAS         4652-27-1;
+InChIKey    VLLHEPHWWIDUSS-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          628.52;      // K
+Pc          39.062;      // bar
+omega       0.4177;      // -
+Tb          425.61;      // K
+HvapTb      42850.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.623469  1725.7279  -51.8902);
+    Trange        (200.0  445.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1358.6241 -1.4211471 0.00057747233);
+    Trange        (200.0  425.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8476504  0.00144104  0);
+    Trange        (200.0  425.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.44389;
+        B     1319.2986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  425.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2692346;
+        D     -0.00180282;
+        E     0;
+        Tmin  200.0;
+        Tmax  425.6;
+    }
+}
+surfaceTension
+{
+    A     0.071171625;
+    B     0;
+    Tc    654.78;
+    n     1.26945;
+    Tmin  200.0;
+    Tmax  425.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.2160892 0.53789137 -0.00034653102 8.8482588e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -276344.5;      // J/mol ideal gas
+    s_298     387.881;      // J/(mol K) absolute
+    vaporisation { dH_298 45727.0; }
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group CH3CO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH3CO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 2; } { group O; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxybut-3-en-2-one" "3-buten-2-one, 4-methoxy-, (3z)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

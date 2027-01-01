@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cholesterol valerate  (C32H54O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholesterolValerate;
+formula     C32H54O2;
+InChIKey    RWTQCZGAMKTBRV-PTHRTHQKSA-N;
+MW          470.782;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1226.2303 -0.87879779 0.00024450376);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6989215  0.00021907  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.979948;
+        B     5648.6963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.058287419;
+    B     0;
+    Tc    1153.85;
+    n     2.39533;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-122.51936 3.1646829 -0.0020282621 5.2269646e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

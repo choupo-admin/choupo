@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propene-1-thiol  (C3H6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylMercaptan;
+formula     C3H6S;
+CAS         870-23-5;
+InChIKey    ULIKDJVNUXNQHS-UHFFFAOYSA-N;
+MW          74.141;      // g/mol
+Tc          551.68;      // K
+Pc          51.020;      // bar
+omega       0.2100;      // -
+Tb          345.60;      // K
+HvapTb      32472.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2378199  1261.2475  -47.5818);
+    Trange        (200.0  365.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1259.139 -1.4743536 0.00067416035);
+    Trange        (200.0  345.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5074752  0.00132846  0);
+    Trange        (200.0  345.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.88405;
+        B     881.15356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3807678;
+        D     -0.00202441;
+        E     0;
+        Tmin  200.0;
+        Tmax  345.6;
+    }
+}
+surfaceTension
+{
+    A     0.08682249;
+    B     0;
+    Tc    551.68;
+    n     1.52645;
+    Tmin  200.0;
+    Tmax  345.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.6430179 0.37669486 -0.00025089486 6.8683068e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   60528.0;      // J/mol ideal gas
+    s_298     324.181;      // J/(mol K) absolute
+    vaporisation { dH_298 32101.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-ene-1-thiol" "2-propene-1-thiol" "allylthiol" "allyl sulfhydrate" "ulikdjvnuxnqhs-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo(2.2.1)heptane, 2,3-bis(methylene)-  (C9H12, CAS 36439-78-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Heptane23BisMethylene;
+formula     C9H12;
+CAS         36439-78-8;
+InChIKey    GUBNJQWOCZEVSJ-UHFFFAOYSA-N;
+MW          120.195;      // g/mol
+Tc          624.81;      // K
+Pc          32.320;      // bar
+omega       0.3303;      // -
+Tb          421.59;      // K
+HvapTb      35944.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.32 0.916 -0.000675 2.064e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 2; } { group CH2=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 2; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-dimethylidenebicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2,3-bis(methylene)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   78830.0;      // J/mol ideal-gas
+    s_298     293.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=240460.0"; }
+}

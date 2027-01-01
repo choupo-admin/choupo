@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6,11,12-tetraphenylnaphthacene  (C42H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rubrene;
+formula     C42H28;
+CAS         517-51-1;
+InChIKey    YYMBJDOZVAITBP-UHFFFAOYSA-N;
+MW          532.686;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-213.35 3.2312 -0.00242492 7.1e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   776830.0;      // J/mol ideal-gas
+    s_298     896.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 28; } { group AC; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 28; } { group AC; count 14; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 28; } { group dC_ring; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,6,11,12-tetraphenyltetracene" "5,6,11,12-tetraphenylnaphthacene" "rubren" "naphthacene, 5,6,11,12-tetraphenyl-" "5,11,12-tetraphenyltetracene" "5,11,12-tetraphenylnaphthacene" "naphthacene,6,11,12-tetraphenyl-" "5,6,11,12-tetraphenylnaphthacene;5,6,11,12-tetraphenyltetracene;rubren;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1126980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Xanthosine  (C10H12N4O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        xanthosine;
+formula     C10H12N4O6;
+InChIKey    UBORTCNDUKBEOP-UUOKFMHZSA-N;
+MW          284.228;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

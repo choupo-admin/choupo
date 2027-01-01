@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridin-2(1H)-one, 6-hydroxy-3-(2-hydroxyethyl)-4-methyl-  (C8H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridin21HOne6Hydroxy32Hydroxyethyl4Methyl;
+formula     C8H11NO3;
+InChIKey    APVIAOWQNOATCM-UHFFFAOYSA-N;
+MW          169.180;      // g/mol
+Tc          925.79;      // K
+Pc          61.131;      // bar
+omega       1.5137;      // -
+Tb          705.24;      // K
+HvapTb      70685.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.158529  2323.1273  -145.825);
+    Trange        (200.0  725.2);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -482131.5;      // J/mol ideal gas
+    s_298     478.951;      // J/(mol K) absolute
+    vaporisation { dH_298 100049.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

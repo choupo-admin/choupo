@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4,8-dihydro-2-hydroxy-8-(2-hydroxyethyl)-6,7-dimethyl-4-oxo-  (C10H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine48Dihydro2Hydroxy82Hydroxyethyl67Dimethyl4Oxo;
+formula     C10H12N4O3;
+InChIKey    YFLJDQVSXQDXCY-UHFFFAOYSA-N;
+MW          236.231;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

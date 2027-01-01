@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis(trimethylsilyl)silane  (C12H36Si5, CAS 4098-98-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakisTrimethylsilylSilane;
+formula     C12H36Si5;
+CAS         4098-98-0;
+InChIKey    BOJSDHZZKKYWAS-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          320.845;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 12; } { group Si; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakil(trimethylsilyl)silane" "1,1,1,3,3,3-hexamethyl-2,2-bis(trimethylsilyl)trisilane" "si(si(ch3)3)4" "2,2-bis(trimethylsilyl)-1,1,1,3,3,3-hexamethyl-trisilane" "bojsdhzzkkywas-uhfffaoysa-" "tetra(trimethylsilyl)silane;tetrakis(trimethylsilyl)silane;2,2-bis(trimethylsilyl)-1,1,1,3,3,3-hexamethyl-trisilane;1,1,1,3,3,3-hexamethyl-2,2-bis(trimethylsilyl)trisilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

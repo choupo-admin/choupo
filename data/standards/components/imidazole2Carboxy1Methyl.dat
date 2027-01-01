@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-carboxy-1-methyl-  (C5H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Carboxy1Methyl;
+formula     C5H6N2O2;
+InChIKey    WLDPWZQYAVZTTP-UHFFFAOYSA-N;
+MW          126.115;      // g/mol
+Tc          1004.09;      // K
+Pc          53.670;      // bar
+omega       0.7763;      // -
+Tb          708.67;      // K
+HvapTb      64739.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8782145  2227.1762  -133.547);
+    Trange        (200.0  728.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8805311  0.00170869  0);
+    Trange        (200.0  708.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

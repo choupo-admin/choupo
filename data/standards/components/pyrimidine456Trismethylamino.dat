@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5,6-trismethylamino-  (C7H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine456Trismethylamino;
+formula     C7H13N5;
+InChIKey    XSEYRWLJMIORJH-UHFFFAOYSA-N;
+MW          167.216;      // g/mol
+Tc          974.98;      // K
+Pc          35.179;      // bar
+omega       0.8723;      // -
+Tb          718.23;      // K
+HvapTb      54843.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3996597  2074.2384  -107.072);
+    Trange        (200.0  738.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4971707  0.00119832  0);
+    Trange        (200.0  718.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2894672;
+        D     -0.00093284;
+        E     0;
+        Tmin  200.0;
+        Tmax  718.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

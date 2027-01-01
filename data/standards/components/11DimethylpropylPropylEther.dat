@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylpropyl propyl ether  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11DimethylpropylPropylEther;
+formula     C8H18O;
+InChIKey    LFKBOUUQIPXNTJ-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          575.67;      // K
+Pc          25.405;      // bar
+omega       0.3796;      // -
+Tb          401.33;      // K
+HvapTb      35650.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.853418  1280.5261  -68.5276);
+    Trange        (200.0  421.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1121.8654 -1.3254264 0.00059836128);
+    Trange        (200.0  401.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0943723  0.00169716  0);
+    Trange        (200.0  401.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.119404;
+        B     1131.7225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  401.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5493522;
+        D     -0.00205939;
+        E     0;
+        Tmin  200.0;
+        Tmax  401.3;
+    }
+}
+surfaceTension
+{
+    A     0.068548309;
+    B     0;
+    Tc    617.43;
+    n     1.69151;
+    Tmin  200.0;
+    Tmax  401.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.368334 0.91580903 -0.00055032419 1.3123036e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379769.0;      // J/mol ideal gas
+    s_298     467.895;      // J/(mol K) absolute
+    vaporisation { dH_298 41331.3; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0255980"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

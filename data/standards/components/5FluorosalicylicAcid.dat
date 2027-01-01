@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-fluorosalicylic acid  (C7H5FO3, CAS 345-16-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5FluorosalicylicAcid;
+formula     C7H5FO3;
+CAS         345-16-4;
+InChIKey    JWPRICQKUNODPZ-UHFFFAOYSA-N;
+MW          156.112;      // g/mol
+Tc          849.23;      // K
+Pc          52.434;      // bar
+omega       0.9706;      // -
+Tb          616.82;      // K
+HvapTb      63475.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.31 0.7476 -0.00066652 2.394e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-fluoranyl-2-oxidanyl-benzoic acid" "5-fluoro-2-hydroxybenzoic acid" "2-hydroxy-5-fluorobenzoic acid" "345-16-4 5-fluorosalicylic acid" "2-carboxy-4-fluorophenol" "5-fluoro-2-hydroxybenzoicacid" "5-fluoro-2-hydroxy-benzoic acid" "buttpark 34\01-09" "wt418" "benzoic acid, 5-fluoro-2-hydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -686440.0;      // J/mol ideal-gas
+    s_298     427.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-582500.0"; }
+}

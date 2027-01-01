@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isopropyl ethyl sulfide  (C5H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylIsopropylSulfide;
+formula     C5H12S;
+CAS         5145-99-3;
+InChIKey    NZUQQADVSXWVNW-UHFFFAOYSA-N;
+MW          104.211;      // g/mol
+Tc          573.73;      // K
+Pc          35.728;      // bar
+omega       0.2919;      // -
+Tb          380.02;      // K
+HvapTb      33968.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0014238  1299.454  -54.8027);
+    Trange        (200.0  400.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1154.3489 -1.2441184 0.00052571339);
+    Trange        (200.0  380.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.918475  0.00124497  0);
+    Trange        (200.0  380.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.782036;
+        B     937.65772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5017854;
+        D     -0.00199893;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.0;
+    }
+}
+surfaceTension
+{
+    A     0.068547494;
+    B     0;
+    Tc    584.64;
+    n     1.43497;
+    Tmin  200.0;
+    Tmax  380.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.063944 0.63276057 -0.00038002477 9.0368249e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109940.0;      // J/mol ideal-gas
+    s_298     402.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethylsulfanylpropane" "propane, 2-(ethylthio)-" "sulfide, ethyl isopropyl" "isopropyl ethyl sulfide" "ethyl isopropyl sulphide" "2-methyl-3-thiapentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=21900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

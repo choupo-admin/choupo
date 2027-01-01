@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoroethane  (C2H4F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoroethane;
+formula     C2H4F2;
+InChIKey    NPNPZTNLOVBDOC-UHFFFAOYSA-N;
+MW          66.050;      // g/mol
+Tc          394.63;      // K
+Pc          44.922;      // bar
+omega       0.2012;      // -
+Tb          249.44;      // K
+HvapTb      22791.3;      // J/mol
+Tm          154.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2663117  948.74111  -26.7601);
+    Trange        (200.0  269.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1918.8541 -4.5727761 0.003794305);
+    Trange        (200.0  249.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2585018  0.00165925  0);
+    Trange        (200.0  249.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.231402;
+        B     784.93933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  249.4;
+    }
+}
+surfaceTension
+{
+    A     0.36253469;
+    B     0;
+    Tc    394.63;
+    n     2.8107;
+    Tmin  200.0;
+    Tmax  249.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je700384e"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2007.07.010 doi:10.1016/j.fluid.2008.07.007 doi:10.1016/j.fluid.2013.06.017 doi:10.1016/j.fluid.2014.04.015 doi:10.1016/j.jct.2008.06.002 doi:10.1016/j.jct.2015.04.011 doi:10.1021/acs.jced.7b00950 doi:10.1021/je049925a doi:10.1021/je060501l doi:10.1021/je900744x"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.09.005"; confidence measured; }
+}

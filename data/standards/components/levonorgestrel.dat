@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Levonorgestrel  (C21H28O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        levonorgestrel;
+formula     C21H28O2;
+InChIKey    WWYNJERNGUHSAO-XUDSTZEESA-N;
+MW          312.453;      // g/mol
+Tc          848.39;      // K
+Pc          19.424;      // bar
+omega       1.0503;      // -
+Tb          664.68;      // K
+HvapTb      33652.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3859443  1423.971  -66.4298);
+    Trange        (480.0  684.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2551434  0.00033107  0);
+    Trange        (480.0  664.7);
+}
+surfaceTension
+{
+    A     0.047852743;
+    B     0;
+    Tc    1022.58;
+    n     1.30303;
+    Tmin  480.0;
+    Tmax  664.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-mannaric acid, 1,4:3,6-dilactone  (C6H6O6, CAS 18404-63-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dMannaricAcid1436Dilactone;
+formula     C6H6O6;
+CAS         18404-63-2;
+InChIKey    QRFNDAVXJCGLFB-UHFFFAOYSA-N;
+MW          174.108;      // g/mol
+Tc          810.89;      // K
+Pc          47.171;      // bar
+omega       1.6490;      // -
+Tb          633.28;      // K
+HvapTb      75986.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.53 0.8002 -0.0005966 1.676e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 2; } { group c-CH; count 4; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 4; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,6-bis(oxidanyl)-3,3a,6,6a-tetrahydrofuro[3,2-b]furan-2,5-dione" "agn-pc-00c4o1" "2,6-dihydroxy-4,8-dioxabicyclo[3.3.0]octane-3,7-dione" "3,6-dihydroxy-3,3a,6,6a-tetrahydrofuro[3,2-b]furan-2,5-dione" "3,6-dihydroxytetrahydrofuro[3,2-b]furan-2,5-dione (non-preferred name)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

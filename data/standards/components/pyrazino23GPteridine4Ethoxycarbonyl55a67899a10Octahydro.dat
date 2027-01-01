@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazino[2,3-g]pteridine, 4-ethoxycarbonyl-5,5a,6,7,8,9,9a,10-octahydro-  (C11H16N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazino23GPteridine4Ethoxycarbonyl55a67899a10Octahydro;
+formula     C11H16N6O2;
+InChIKey    WKYQNDAHTACSDX-UHFFFAOYSA-N;
+MW          264.289;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

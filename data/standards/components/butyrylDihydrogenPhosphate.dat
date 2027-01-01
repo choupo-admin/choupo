@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butyryl dihydrogen phosphate  (C4H9O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyrylDihydrogenPhosphate;
+formula     C4H9O5P;
+InChIKey    JSHMCUNOMIZJDJ-UHFFFAOYSA-N;
+MW          168.085;      // g/mol
+Tb          551.53;      // K
+HvapTb      62491.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8767582  2211.1298  -97.5963);
+    Trange        (200.0  571.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1748.7431 -1.6084086 0.00056786002);
+    Trange        (200.0  551.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (50.418618 0.30476964 -6.4090073e-05 -3.8847583e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

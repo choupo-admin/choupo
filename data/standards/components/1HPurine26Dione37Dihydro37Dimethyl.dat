@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-purine-2,6-dione, 3,7-dihydro-3,7-dimethyl-  (C7H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HPurine26Dione37Dihydro37Dimethyl;
+formula     C7H8N4O2;
+InChIKey    YAPQBXQYLJRXSA-UHFFFAOYSA-N;
+MW          180.167;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

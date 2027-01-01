@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-amino-5-cyano-  (C6H5N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Amino5Cyano;
+formula     C6H5N3;
+InChIKey    KDVBYUUGYXUXNL-UHFFFAOYSA-N;
+MW          119.127;      // g/mol
+Tb          679.44;      // K
+HvapTb      68147.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2510888  2337.3672  -128.869);
+    Trange        (200.0  699.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8765331  0.00175179  0);
+    Trange        (200.0  679.4);
+}
+surfaceTension
+{
+    A     0.098630875;
+    B     0;
+    Tc    1045.29;
+    n     1.57627;
+    Tmin  200.0;
+    Tmax  679.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.966011 0.5935937 -0.00043799201 1.2272522e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

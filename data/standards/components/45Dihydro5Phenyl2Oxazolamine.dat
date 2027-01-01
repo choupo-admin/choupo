@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Dihydro-5-phenyl-2-oxazolamine  (C9H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Dihydro5Phenyl2Oxazolamine;
+formula     C9H10N2O;
+InChIKey    SYAKTDIEAPMBAL-UHFFFAOYSA-N;
+MW          162.192;      // g/mol
+Tb          605.70;      // K
+HvapTb      64363.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5283416  2232.0293  -112.172);
+    Trange        (420.0  625.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1594.4457 -1.4111265 0.00045252055);
+    Trange        (420.0  605.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

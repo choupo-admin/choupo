@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isosorbide  (C6H10O4, CAS 652-67-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isosorbide;
+formula     C6H10O4;
+CAS         652-67-5;
+InChIKey    KLDXJTOLSGUMSJ-JGWLITMVSA-N;
+MW          146.142;      // g/mol
+Tc          777.19;      // K
+Pc          52.207;      // bar
+omega       1.3370;      // -
+Tb          587.82;      // K
+HvapTb      70880.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-56.19 0.8654 -0.0005724 1.448e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 2; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 4; } { group OH; count 2; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,3ar,6r,6ar)-2,3,3a,5,6,6a-hexahydrofuro[3,2-b]furan-3,6-diol" "devicoran" "hydronol" "ismotic" "isobide" "sorbid" "vascardin dinitrate" "(+)-d-isosorbide" "1,4-dianhydrosorbitol" "dianhydrosorbitol" "hydronol (van)" "1,4:3,6-dianhydrosorbitol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

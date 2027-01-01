@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: docosamethyldecasiloxane  (C22H66O9Si10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        docosamethyldecasiloxane;
+formula     C22H66O9Si10;
+CAS         556-70-7;
+InChIKey    BWOVCDPFYDQAMX-UHFFFAOYSA-N;
+MW          755.611;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          651.34;      // K
+HvapTb      68661.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8917996  2824.097  -73.3542);
+    Trange        (200.0  671.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1270.9304 -1.3869743 0.0005432335);
+    Trange        (200.0  651.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9247468  0.00089113  0);
+    Trange        (200.0  651.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.688457;
+        B     2005.3826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.3;
+    }
+}
+groups
+{
+    unifac ( { group CH3; count 22; } { group Si; count 1; } { group SiO; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 22; } { group O; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[dimethyl(trimethylsilyloxy)silyl]oxy-[[[[[[dimethyl(trimethylsilyloxy)silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silane" "decasiloxane, docosamethyl-" "decasiloxane,docosamethyl- (7ci,8ci,9ci); docosamethyldecasiloxane" "[dimethyl(trimethylsilyloxy)silyl]oxy-[[[[[[dimethyl(trimethylsilyloxy)silyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy-dimethylsilane" "decasiloxane,1,1,1,3,3,5,5,7,7,9,9,11,11,13,13,15,15,17,17,19,19,19-docosamethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-dodecanamine  (C12H27N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecylamine;
+formula     C12H27N;
+CAS         124-22-1;
+InChIKey    JRBPAEWTRLWTQC-UHFFFAOYSA-N;
+MW          185.355;      // g/mol
+Tc          702.03;      // K
+Pc          18.692;      // bar
+omega       0.7608;      // -
+Tb          534.25;      // K
+HvapTb      52393.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1721002  1810.4276  -99.72);
+    Trange        (310.0  554.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1077.6798 -1.0311894 0.00036695947);
+    Trange        (310.0  534.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5800204  0.00156451  0);
+    Trange        (310.0  534.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.483244;
+        B     2025.8052;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  534.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4812222;
+        D     -0.00134459;
+        E     0;
+        Tmin  310.0;
+        Tmax  534.3;
+    }
+}
+surfaceTension
+{
+    A     0.047922751;
+    B     0;
+    Tc    821.93;
+    n     1.23792;
+    Tmin  310.0;
+    Tmax  534.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.977329 1.4098036 -0.00084467777 1.9833876e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256785.0;      // J/mol ideal gas
+    s_298     671.683;      // J/(mol K) absolute
+    vaporisation { dH_298 78250.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-1-amine" "1-dodecanamine" "laurylamine" "n-dodecylamine" "1-aminododecane" "dodecanamine" "laurinamine" "lauramine" "monododecylamine" "n-laurylamine" "lauryl amine" "1-dodecylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

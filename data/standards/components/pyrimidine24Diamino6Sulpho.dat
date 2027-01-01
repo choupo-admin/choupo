@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-sulpho-  (C4H6N4O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Sulpho;
+formula     C4H6N4O3S;
+InChIKey    OVCWDURVDZJNJU-UHFFFAOYSA-N;
+MW          190.177;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl undecyl sulfide  (C13H28S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylUndecylSulfide;
+formula     C13H28S;
+CAS         66577-30-8;
+InChIKey    OSWITQLVZPPUIR-UHFFFAOYSA-N;
+MW          216.427;      // g/mol
+Tc          731.13;      // K
+Pc          16.673;      // bar
+omega       0.6973;      // -
+Tb          556.98;      // K
+HvapTb      55455.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2976192  1972.82  -97.3228);
+    Trange        (200.0  577.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1108.2849 -1.0021491 0.00034853396);
+    Trange        (200.0  557.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.711548  0.00124525  0);
+    Trange        (200.0  557.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.063686;
+        B     1869.3711;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  557.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5607952;
+        D     -0.00133369;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.0;
+    }
+}
+surfaceTension
+{
+    A     0.055205141;
+    B     0;
+    Tc    856.90;
+    n     1.56231;
+    Tmin  200.0;
+    Tmax  557.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.10785 1.4777125 -0.00089262017 2.1317621e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -270534.0;      // J/mol ideal gas
+    s_298     723.126;      // J/(mol K) absolute
+    vaporisation { dH_298 78466.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethylsulfanylundecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

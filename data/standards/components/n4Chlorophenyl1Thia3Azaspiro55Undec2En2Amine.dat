@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-1-thia-3-azaspiro[5.5]undec-2-en-2-amine  (C15H19ClN2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl1Thia3Azaspiro55Undec2En2Amine;
+formula     C15H19ClN2S;
+InChIKey    DLEJAHXLMNCPMF-UHFFFAOYSA-N;
+MW          294.841;      // g/mol
+Tm          435.70;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8614563  0.00122253  0);
+    Trange        (435.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.822117;
+        B     4144.7197;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.075249311;
+    B     0;
+    Tc    1153.85;
+    n     2.16708;
+    Tmin  435.7;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.145284 1.4111011 -0.00096656072 2.618276e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   182348.0;      // J/mol ideal gas
+    s_298     577.657;      // J/(mol K) absolute
+    vaporisation { dH_298 173786.9; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je300143a"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-2-butanol  (C4H9BrO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo2Butanol;
+formula     C4H9BrO;
+CAS         2482-57-7;
+InChIKey    DMRXISNUOWIOKV-UHFFFAOYSA-N;
+MW          153.019;      // g/mol
+Tc          607.60;      // K
+Pc          48.698;      // bar
+omega       0.7712;      // -
+Tb          431.40;      // K
+HvapTb      46232.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6405455  1655.5094  -74.2134);
+    Trange        (200.0  451.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.288654;
+        B     2716.9988;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8626938;
+        D     -0.00067561;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.4;
+    }
+}
+surfaceTension
+{
+    A     0.060464972;
+    B     0;
+    Tc    663.70;
+    n     0.928277;
+    Tmin  200.0;
+    Tmax  431.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.1003042 0.50531151 -0.00031543962 7.9143195e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275499.0;      // J/mol ideal gas
+    s_298     404.549;      // J/(mol K) absolute
+    vaporisation { dH_298 59315.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylbutan-2-ol" "1-bromobutan-2-ol" "2-butanol, 1-bromo-" "1,2-butane bromohydrin" "(?a'a a'a currency)-1-bromo-2-butanol;1-bromo-2-butanol; 1-bromo-2-hydroxybutane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

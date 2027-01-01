@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Bromoisatin 350  (2-Bromoisopropyl)-benzene  (C8H4BrNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromoisatin3502BromoisopropylBenzene;
+formula     C8H4BrNO2;
+InChIKey    MBVCESWADCIXJN-UHFFFAOYSA-N;
+MW          226.029;      // g/mol
+Tc          1002.08;      // K
+Pc          54.225;      // bar
+omega       0.7890;      // -
+Tb          708.12;      // K
+HvapTb      64345.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9215371  2287.6347  -123.914);
+    Trange        (530.0  728.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0561278  0.00180841  0);
+    Trange        (530.0  708.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

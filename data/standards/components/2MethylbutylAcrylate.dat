@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methylbutyl acrylate  (C8H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylbutylAcrylate;
+formula     C8H14O2;
+CAS         44914-03-6;
+InChIKey    NCTBYWFEJFTVEL-UHFFFAOYSA-N;
+MW          142.198;      // g/mol
+Tc          612.73;      // K
+Pc          26.819;      // bar
+omega       0.4917;      // -
+Tb          434.64;      // K
+HvapTb      41954.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2864157  1579.6563  -65.6228);
+    Trange        (200.0  454.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1237.4657 -1.2713538 0.00050773596);
+    Trange        (200.0  434.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1530282  0.00150495  0);
+    Trange        (200.0  434.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.524576;
+        B     1390.2285;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  434.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4745258;
+        D     -0.00187686;
+        E     0;
+        Tmin  200.0;
+        Tmax  434.6;
+    }
+}
+surfaceTension
+{
+    A     0.065196074;
+    B     0;
+    Tc    668.68;
+    n     1.50779;
+    Tmin  200.0;
+    Tmax  434.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.093328 0.85165975 -0.00053571107 1.3349766e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -415054.5;      // J/mol ideal gas
+    s_298     503.471;      // J/(mol K) absolute
+    vaporisation { dH_298 48644.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylbutyl prop-2-enoate" "2-propenoic acid, 2-methylbutyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

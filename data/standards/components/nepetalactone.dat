@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nepetalactone  (C10H14O2, CAS 490-10-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nepetalactone;
+formula     C10H14O2;
+CAS         490-10-8;
+InChIKey    ZDKZHVNKFOXMND-UHFFFAOYSA-N;
+MW          166.22;      // g/mol
+Tc          709.82;      // K
+Pc          27.701;      // bar
+omega       0.5101;      // -
+Tb          503.84;      // K
+HvapTb      45904.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.38 1.04924 -0.00068444 1.705e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,7-dimethyl-5,6,7,7a-tetrahydro-4ah-cyclopenta[c]pyran-1-one" "md(sub 1) 84" "cyclopenta[c]pyran-1(4ah)-one, 5,6,7,7a-tetrahydro-4,7-dimethyl-" "4,7-dimethyl-5,6,7,7a-tetrahydrocyclopenta[c]pyran-1(4ah)-on" "5,6,7,7a-tetrahydro-4,7-dimethyl-cyclopenta(c)pyran-1(4ah)-one" "cyclopenta(c)pyran-1-(4ah)-one, 5,6,7,7a-tetrahydro-4,7-dimethyl-" "cyclopentanecarboxylic acid, 2-(2-hydroxy-1-methylvinyl)-5-methyl-, delta-lactone (6ci,7ci)" "agn-pc-0cnbp7" "(4as,7s,7ar)-4,7-dimethyl-5,6,7,7a-tetrahydrocyclopenta[c]pyran-1(4ah)-one" "4,7-dimethyl-5,6,7,7a-tetrahydrocyclopenta[c]pyran-1(4ah)-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -401600.0;      // J/mol ideal-gas
+    s_298     350.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-155030.0"; }
+}

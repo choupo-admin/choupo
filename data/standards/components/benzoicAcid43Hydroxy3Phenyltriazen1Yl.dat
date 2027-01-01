@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-(3-hydroxy-3-phenyltriazen-1-yl)-  (C13H11N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid43Hydroxy3Phenyltriazen1Yl;
+formula     C13H11N3O3;
+InChIKey    SRWOFDTVVMATQK-UHFFFAOYSA-N;
+MW          257.249;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1808.0678 -1.9724994 0.00079645431);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11864;
+    B     0;
+    Tc    1153.85;
+    n     2.92901;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

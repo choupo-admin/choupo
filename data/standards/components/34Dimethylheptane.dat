@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dimethylheptane  (C9H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethylheptane;
+formula     C9H20;
+CAS         922-28-1;
+InChIKey    MAKRYGRRIKSDES-UHFFFAOYSA-N;
+MW          128.259;      // g/mol
+Tc          582.10;      // K
+Pc          23.428;      // bar
+omega       0.3881;      // -
+Tb          409.51;      // K
+HvapTb      36979.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8360393  1273.7957  -76.9573);
+    Trange        (200.0  429.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1045.6883 -1.2188804 0.00054285277);
+    Trange        (200.0  409.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1263098  0.00162803  0);
+    Trange        (200.0  409.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.853277;
+        B     1005.8827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  409.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5580396;
+        D     -0.00208067;
+        E     0;
+        Tmin  200.0;
+        Tmax  409.5;
+    }
+}
+surfaceTension
+{
+    A     0.063064387;
+    B     0;
+    Tc    630.02;
+    n     1.61467;
+    Tmin  200.0;
+    Tmax  409.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.669649 1.0217074 -0.00063690724 1.6240975e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -234820.5;      // J/mol ideal gas
+    s_298     486.615;      // J/(mol K) absolute
+    vaporisation { dH_298 44307.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-dimethylheptane, (d)" "3,4-dimethylheptane, (l)" "heptane,4-dimethyl-" "3,4-dimethyl heptane" "agn-pc-0d4vfp" "heptane, 3,4-dimethyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

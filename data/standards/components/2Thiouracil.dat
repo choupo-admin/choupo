@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiouracil  (C4H4N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiouracil;
+formula     C4H4N2OS;
+InChIKey    ZEMGGZBWXRYJHK-UHFFFAOYSA-N;
+MW          128.149;      // g/mol
+Tc          1028.34;      // K
+Pc          89.675;      // bar
+omega       0.6129;      // -
+Tb          680.80;      // K
+HvapTb      56060.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7065005  2167.8454  -95.0236);
+    Trange        (520.0  700.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8390348  0.00167508  0);
+    Trange        (520.0  680.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.753782;
+        B     2953.9863;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  520.0;
+        Tmax  680.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

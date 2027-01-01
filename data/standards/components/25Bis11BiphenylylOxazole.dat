@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-bis(1,1 -biphenylyl)oxazole  (C27H19NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Bis11BiphenylylOxazole;
+formula     C27H19NO;
+InChIKey    VYKLMAMBDNFDBN-UHFFFAOYSA-N;
+MW          373.455;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2825202  0.0005379  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10250478;
+    B     0;
+    Tc    1153.85;
+    n     2.895;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

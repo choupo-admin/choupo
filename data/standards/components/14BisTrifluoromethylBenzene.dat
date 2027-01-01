@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(trifluoromethyl)benzene  (C8H4F6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BisTrifluoromethylBenzene;
+formula     C8H4F6;
+CAS         433-19-2;
+InChIKey    PDCBZHHORLHNCZ-UHFFFAOYSA-N;
+MW          214.108;      // g/mol
+Tc          557.02;      // K
+Pc          27.643;      // bar
+omega       0.4392;      // -
+Tb          390.17;      // K
+HvapTb      37689.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1935492  1356.1931  -66.329);
+    Trange        (200.0  410.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2261.8338 -3.4415072 0.0019000785);
+    Trange        (200.0  390.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0016165  0.00174034  0);
+    Trange        (200.0  390.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.229562;
+        B     1238.6382;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8734592;
+        D     -0.00204959;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.2;
+    }
+}
+surfaceTension
+{
+    A     0.12584827;
+    B     0;
+    Tc    600.26;
+    n     2.53153;
+    Tmin  200.0;
+    Tmax  390.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.939635 1.0752181 -0.0010160278 3.7264999e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1177550.0;      // J/mol ideal-gas
+    s_298     467.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(trifluoromethyl)-benzene" "p-bis(trifluoromethyl)benzene" "1,4-di(trifluoromethyl)benzene" "benzene, 1,4-bis(trifluoromethyl)-" "hexafluoro-p-xylene" "1,4-bis(trifluormethyl)benzol" "p-trifluoromethylbenzotrifluoride" "ptf-tfm" "alpha,alpha,alpha,alpha',alpha',alpha'-hexafluoro-p-xylene" "a,a,a,a',a',a'-hexafluoro-p-xylene" "p-xylene, .alpha.,.alpha.,.alpha.,.alpha.',.alpha.',.alpha.'-hexafluoro-" "p-xylene hexafluoride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1043920.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

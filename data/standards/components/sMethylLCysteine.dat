@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-methyl-  (C4H9NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sMethylLCysteine;
+formula     C4H9NO2S;
+CAS         1187-84-4;
+InChIKey    IDIDJDIHTAOVLG-VKHMYHEASA-N;
+MW          135.181;      // g/mol
+Tc          782.52;      // K
+Pc          48.834;      // bar
+omega       0.8277;      // -
+Tb          560.13;      // K
+HvapTb      65856.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0321853  2304.4183  -101.677);
+    Trange        (200.0  580.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9598981  0.00180896  0);
+    Trange        (200.0  560.1);
+}
+surfaceTension
+{
+    A     0.068958057;
+    B     0;
+    Tc    861.74;
+    n     1.05165;
+    Tmin  200.0;
+    Tmax  560.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.064343 0.49599522 -0.00023596558 2.2958012e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -395984.0;      // J/mol ideal gas
+    s_298     472.717;      // J/(mol K) absolute
+    vaporisation { dH_298 80030.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-3-methylsulfanyl-propanoic acid" "s-methylcysteine" "h-cys(me)-oh" "s-methyl-dl-cysteine" "l-cysteine, s-methyl-" "(r)-2-amino-3-(methylthio)propanoic acid" "(r)-2-amino-3-(methylmercapto)propionic acid" "methylcysteine, l-" "(2r)-2-amino-3-methylthiopropanoic acid" "(2r)-2-amino-3-methylsulfanylpropanoic acid" "usaf cb-24" "methylcysteine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

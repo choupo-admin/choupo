@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-oxa-1,7-heptanediol  (C6H14O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Oxa17Heptanediol;
+formula     C6H14O3;
+InChIKey    SZXQTJUDPRGNJN-UHFFFAOYSA-N;
+MW          134.175;      // g/mol
+Tc          705.20;      // K
+Pc          33.800;      // bar
+omega       0.6583;      // -
+Tb          505.25;      // K
+HvapTb      53065.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6873989  2018.5969  -74.0782);
+    Trange        (200.0  525.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1158.1091 -0.2253707 -0.00082453221);
+    Trange        (200.0  505.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2019456  0.00195825  0);
+    Trange        (200.0  505.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.947148;
+        B     4207.6157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3147864;
+        D     0.00280732;
+        E     -4.275e-06;
+        Tmin  200.0;
+        Tmax  505.2;
+    }
+}
+surfaceTension
+{
+    A     0.065002243;
+    B     0;
+    Tc    705.20;
+    n     0.810446;
+    Tmin  200.0;
+    Tmax  505.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.7715212 0.68479866 -0.00036189235 6.3523817e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j doi:10.1021/je4009014"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.12.003 doi:10.1021/je049960h"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.02.022 doi:10.1016/j.tca.2009.01.008 doi:10.1016/j.tca.2012.02.017"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049960h"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049960h"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

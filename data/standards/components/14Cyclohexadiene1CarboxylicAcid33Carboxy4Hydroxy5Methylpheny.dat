@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Cyclohexadiene-1-carboxylic acid, 3-((3-carboxy-4-hydroxy-5-methylphenyl)(2,6-dichloro-3-sulfophenyl)methylene)-5-methyl-6-oxo-  (C23H16Cl2O9S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Cyclohexadiene1CarboxylicAcid33Carboxy4Hydroxy5Methylpheny;
+formula     C23H16Cl2O9S;
+InChIKey    GNKCWVPIWVNYKN-UHFFFAOYSA-N;
+MW          539.332;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

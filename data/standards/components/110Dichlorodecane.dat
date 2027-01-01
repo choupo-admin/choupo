@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-dichlorodecane  (C10H20Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        110Dichlorodecane;
+formula     C10H20Cl2;
+CAS         2162-98-3;
+InChIKey    RBBNTRDPSVZESY-UHFFFAOYSA-N;
+MW          211.170;      // g/mol
+Tc          738.53;      // K
+Pc          19.718;      // bar
+omega       0.6125;      // -
+Tb          548.40;      // K
+HvapTb      56420.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5081378  2068.6693  -88.9391);
+    Trange        (290.0  568.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1264.2214 -0.92737454 0.00026755295);
+    Trange        (290.0  548.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5299074  0.00121284  0);
+    Trange        (290.0  548.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.919135;
+        B     1938.0483;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  548.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6849034;
+        D     -0.00104433;
+        E     0;
+        Tmin  290.0;
+        Tmax  548.4;
+    }
+}
+surfaceTension
+{
+    A     0.051851399;
+    B     0;
+    Tc    843.69;
+    n     1.12827;
+    Tmin  290.0;
+    Tmax  548.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.258438 1.1473443 -0.00072585224 1.8764322e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -304386.0;      // J/mol ideal gas
+    s_298     629.337;      // J/(mol K) absolute
+    vaporisation { dH_298 80434.5; }
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,10-bis(chloranyl)decane" "decane, 1,10-dichloro-" "decamethylene dichloride" "decane,10-dichloro-" "1,10-decamethylene dichloride" "u778" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

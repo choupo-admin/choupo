@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-dodecyne  (C12H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Dodecyne;
+formula     C12H22;
+CAS         19780-12-2;
+InChIKey    JQPXWRQCSIYOOP-UHFFFAOYSA-N;
+MW          166.308;      // g/mol
+Tb          486.72;      // K
+HvapTb      50071.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4333049  1775.619  -85.6832);
+    Trange        (200.0  506.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1089.1294 -1.1714145 0.00047718535);
+    Trange        (200.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4106986  0.00155118  0);
+    Trange        (200.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.577783;
+        B     1491.6605;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.445154;
+        D     -0.00183105;
+        E     0;
+        Tmin  200.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension
+{
+    A     0.060525784;
+    B     0;
+    Tc    748.80;
+    n     1.66471;
+    Tmin  200.0;
+    Tmax  486.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.036034 1.3027219 -0.00085489757 2.3152589e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -13143.0;      // J/mol ideal gas
+    s_298     608.386;      // J/(mol K) absolute
+    vaporisation { dH_298 61126.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 8; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodec-5-yne" "5-c12h22" "5-c12h22;dodec-5-yne;dodecyne;timtec-bb sbb008733;5-dodecyne;n-butyl n-hexyl acetylene;5-dodecyne 98+%" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

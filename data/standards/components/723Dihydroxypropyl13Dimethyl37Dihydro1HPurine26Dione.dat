@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-(2,3-dihydroxypropyl)-1,3-dimethyl-3,7-dihydro-1H-purine-2,6-dione  (C10H14N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        723Dihydroxypropyl13Dimethyl37Dihydro1HPurine26Dione;
+formula     C10H14N4O4;
+InChIKey    KSCFJBIXMNOVSH-UHFFFAOYSA-N;
+MW          254.246;      // g/mol
+Tm          433.05;      // K
+surfaceTension
+{
+    A     0.17350373;
+    B     0;
+    Tc    1153.85;
+    n     4.02309;
+    Tmin  433.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2019.06.007"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

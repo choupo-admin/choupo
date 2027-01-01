@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethyl-4-nitrosopyrazole  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl4Nitrosopyrazole;
+formula     C5H7N3O;
+InChIKey    YATNSGHJIRFYKI-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tc          797.00;      // K
+Pc          47.562;      // bar
+omega       0.6235;      // -
+Tb          553.30;      // K
+HvapTb      52329.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2852066  2051.2191  -73.9901);
+    Trange        (200.0  573.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9735193  0.00164993  0);
+    Trange        (200.0  553.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

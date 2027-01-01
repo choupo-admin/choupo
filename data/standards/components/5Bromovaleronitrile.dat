@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Bromopentanenitrile  (C5H8BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromovaleronitrile;
+formula     C5H8BrN;
+CAS         5414-21-1;
+InChIKey    NWWWGAKVHCSAEU-UHFFFAOYSA-N;
+MW          162.030;      // g/mol
+Tc          736.00;      // K
+Pc          36.554;      // bar
+omega       0.5453;      // -
+Tb          514.07;      // K
+HvapTb      52555.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6707576  2095.0688  -64.9752);
+    Trange        (200.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1699.2217 -1.3289477 0.00041583668);
+    Trange        (200.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.998138  0.00133251  0);
+    Trange        (200.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.692547;
+        B     1837.0813;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7719024;
+        D     -0.00085353;
+        E     0;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension
+{
+    A     0.06682891;
+    B     0;
+    Tc    790.88;
+    n     1.00366;
+    Tmin  200.0;
+    Tmax  514.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.33372 0.61498834 -0.00043061882 1.2202603e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   31476.5;      // J/mol ideal gas
+    s_298     418.342;      // J/(mol K) absolute
+    vaporisation { dH_298 60356.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2CN; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2CN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group Br; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-bromanylpentanenitrile" "5-bromopentanenitrile" "pentanenitrile, 5-bromo-" "snxhflqiuzjp@" "4-bromobutyl cyanide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

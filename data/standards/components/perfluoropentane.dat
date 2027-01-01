@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoropentane  (C5F12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoropentane;
+formula     C5F12;
+CAS         678-26-2;
+InChIKey    NJCBUSHGCBERSK-UHFFFAOYSA-N;
+MW          288.031;      // g/mol
+Tc          420.21;      // K
+Pc          21.775;      // bar
+omega       0.4529;      // -
+Tb          301.33;      // K
+HvapTb      27775.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9571688  977.19948  -54.025);
+    Trange        (210.0  321.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3196.0863 -6.8305001 0.0050548758);
+    Trange        (210.0  301.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.119585  0.00204599  0);
+    Trange        (210.0  301.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.273335;
+        B     1090.8513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  301.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8365078;
+        D     -0.00342296;
+        E     0;
+        Tmin  210.0;
+        Tmax  301.3;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2586289.5;      // J/mol ideal gas
+    s_298     553.494;      // J/(mol K) absolute
+    vaporisation { dH_298 27904.7; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.93 1.2494 -0.001304 4.75e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,5-dodecafluoropentane" "dodecafluoropentane" "fc 4112" "fc 87" "fluorinert fc 87" "fluorinert pf 5050" "flutec pp 50" "nvx 108" "pf 5050" "pfc 41-12" "pentane, 1,1,1,2,2,3,3,4,4,5,5,5-dodecafluoro-" "pentane, dodecafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octadecanal  (C18H36O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecanal;
+formula     C18H36O;
+CAS         638-66-4;
+InChIKey    FWWQKRXKHIRPJY-UHFFFAOYSA-N;
+MW          268.485;      // g/mol
+Tc          776.02;      // K
+Pc          12.124;      // bar
+omega       0.9108;      // -
+Tb          621.12;      // K
+HvapTb      64082.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2130716  2040.2179  -136.203);
+    Trange        (200.0  641.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1086.1876 -0.93596244 0.00030794994);
+    Trange        (200.0  621.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9569928  0.001377  0);
+    Trange        (200.0  621.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.38164;
+        B     2257.1389;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4697284;
+        D     -0.00125898;
+        E     0;
+        Tmin  200.0;
+        Tmax  621.1;
+    }
+}
+surfaceTension
+{
+    A     0.057387055;
+    B     0;
+    Tc    955.57;
+    n     1.69675;
+    Tmin  200.0;
+    Tmax  621.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.282103 1.9943033 -0.0012278018 3.0177355e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -499535.5;      // J/mol ideal gas
+    s_298     890.828;      // J/(mol K) absolute
+    vaporisation { dH_298 99510.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 16; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "stearaldehyde" "stearyl aldehyde" "octadecyl aldehyde" "n-octadecanal" "octadecanaldehyde" "1-octadecanal" "octadecanal (9ci)" "cpd-55" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

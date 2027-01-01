@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N4-Acetylsulfamerazine  (C13H14N4O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Acetylsulfamerazine;
+formula     C13H14N4O3S;
+InChIKey    PHFJZKMLXDFUNB-UHFFFAOYSA-N;
+MW          306.340;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

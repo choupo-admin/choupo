@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: protoporphyrin IX, dimethyl ester  (C36H38N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        protoporphyrinIXDimethylEster;
+formula     C36H38N4O4;
+InChIKey    WASRLAPXOHTNAX-MFBGAUBSSA-N;
+MW          590.724;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.2311732  -0.00043148  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

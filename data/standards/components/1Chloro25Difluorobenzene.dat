@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2,5-difluorobenzene  (C6H3ClF2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro25Difluorobenzene;
+formula     C6H3ClF2;
+CAS         2367-91-1;
+InChIKey    XWCKSJOUZQHFKI-UHFFFAOYSA-N;
+MW          148.536;      // g/mol
+Tc          601.34;      // K
+Pc          38.104;      // bar
+omega       0.3658;      // -
+Tb          403.29;      // K
+HvapTb      36953.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1667619  1458.9088  -52.6764);
+    Trange        (250.0  423.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1927.1663 -2.1580801 0.00091838269);
+    Trange        (250.0  403.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7983999  0.00115691  0);
+    Trange        (250.0  403.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.85866;
+        B     1172.127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  403.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7380776;
+        D     -0.00155917;
+        E     0;
+        Tmin  250.0;
+        Tmax  403.3;
+    }
+}
+surfaceTension
+{
+    A     0.084523331;
+    B     0;
+    Tc    620.44;
+    n     1.51648;
+    Tmin  250.0;
+    Tmax  403.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.573977 0.69728149 -0.00065197503 2.4011069e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -361540.0;      // J/mol ideal-gas
+    s_298     367.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCl; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCl; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-1,4-bis(fluoranyl)benzene" "2-chloro-1,4-difluorobenzene" "2,5-difluorochlorobenzene" "benzene,2-chloro-1,4-difluoro-" "h611" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-308760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

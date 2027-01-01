@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-disilaoct-4-ene, 2,2,7,7-tetramethyl-, (e)-  (C10H24Si2, CAS 16054-35-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Disilaoct4Ene2277TetramethylE;
+formula     C10H24Si2;
+CAS         16054-35-6;
+InChIKey    DHTZZPHEAHKIBY-BQYQJAHWSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          200.472;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH=CH; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[(e)-4-trimethylsilylbut-2-enyl]silane" "silane, 2-butene-1,4-diylbis[trimethyl-" "trimethyl[(2e)-4-(trimethylsilyl)-2-butenyl]silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

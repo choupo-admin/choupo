@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-1-propanol  (C3H7ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro1Propanol;
+formula     C3H7ClO;
+CAS         627-30-5;
+InChIKey    LAMUXTNQCICZQX-UHFFFAOYSA-N;
+MW          94.538;      // g/mol
+Tc          609.35;      // K
+Pc          47.497;      // bar
+omega       0.6743;      // -
+Tb          426.78;      // K
+HvapTb      45466.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6847158  1679.0687  -67.9279);
+    Trange        (250.0  446.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1308.8004 -0.77797281 0.00019522303);
+    Trange        (250.0  426.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6244616  0.00190795  0);
+    Trange        (250.0  426.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.608351;
+        B     2135.9172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  426.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6007254;
+        D     -0.00061833;
+        E     0;
+        Tmin  250.0;
+        Tmax  426.8;
+    }
+}
+surfaceTension
+{
+    A     0.052679676;
+    B     0;
+    Tc    656.58;
+    n     0.590986;
+    Tmin  250.0;
+    Tmax  426.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.5336905 0.36716853 -0.00022267775 5.4166279e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -282324.5;      // J/mol ideal gas
+    s_298     361.718;      // J/(mol K) absolute
+    vaporisation { dH_298 56687.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloropropan-1-ol" "1-chloro-3-hydroxypropane" "1-chloro-3-propanol" "1-propanol, 3-chloro-" "3-chloro-1-hydroxypropane" "3-chloropropanol" "3-chloropropyl alcohol" "trimethylene chlorohydrin" "3-chloro-propan-1-ol" "3-chloro-l-propanol" "3-chlorpropan-1-ol" "3-chloropropanol-1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

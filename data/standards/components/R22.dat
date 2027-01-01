@@ -77,8 +77,34 @@ groups
     joback ( { group CH; count 1; } { group F; count 2; } { group Cl; count 1; } );
 }
 
+InChIKey    VOPWNXZWBYDODV-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.723238;
+        B     673.72131;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  232.3;
+    }
+}
+surfaceTension
+{
+    A     0.26232164;
+    B     0;
+    Tc    369.27;
+    n     2.44449;
+    Tmin  200.0;
+    Tmax  232.3;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

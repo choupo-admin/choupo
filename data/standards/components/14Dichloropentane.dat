@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dichloropentane  (C5H10Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dichloropentane;
+formula     C5H10Cl2;
+CAS         626-92-6;
+InChIKey    IJZUPZAYWWVHIO-UHFFFAOYSA-N;
+MW          141.035;      // g/mol
+Tc          643.25;      // K
+Pc          32.137;      // bar
+omega       0.3404;      // -
+Tb          435.29;      // K
+HvapTb      41706.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3662707  1653.8516  -56.0179);
+    Trange        (200.0  455.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1379.5703 -1.0451466 0.00032509696);
+    Trange        (200.0  435.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.040776  0.00099634  0);
+    Trange        (200.0  435.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.27043;
+        B     1370.3547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  435.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.675605;
+        D     -0.0015051;
+        E     0;
+        Tmin  200.0;
+        Tmax  435.3;
+    }
+}
+surfaceTension
+{
+    A     0.059604945;
+    B     0;
+    Tc    669.68;
+    n     1.12238;
+    Tmin  200.0;
+    Tmax  435.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.2116245 0.59978248 -0.00039535898 1.0920382e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -211851.5;      // J/mol ideal gas
+    s_298     429.586;      // J/(mol K) absolute
+    vaporisation { dH_298 48007.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(chloranyl)pentane" "pentane, 1,4-dichloro-" "1,6-dichloropentane" "pentane,4-dichloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

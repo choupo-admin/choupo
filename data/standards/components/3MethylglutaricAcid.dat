@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylpentanedioic acid  (C6H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3MethylglutaricAcid;
+formula     C6H10O4;
+CAS         626-51-7;
+InChIKey    XJMMNTGIMDZPMU-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          772.76;      // K
+Pc          38.675;      // bar
+omega       1.0913;      // -
+Tb          580.55;      // K
+HvapTb      75670.7;      // J/mol
+Tm          358.61;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.224004  2321.9809  -135.581);
+    Trange        (358.6  600.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1555.6291 -1.3164576 0.00041589562);
+    Trange        (358.6  580.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0359791  0.00173462  0);
+    Trange        (358.6  580.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.384125;
+        B     3354.7632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.6;
+        Tmax  580.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3484194;
+        D     -0.00135078;
+        E     0;
+        Tmin  358.6;
+        Tmax  580.6;
+    }
+}
+surfaceTension
+{
+    A     0.049671113;
+    B     0;
+    Tc    893.16;
+    n     0.796007;
+    Tmin  358.6;
+    Tmax  580.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.602818 0.59420332 -0.00032955972 6.0488221e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -872990.0;      // J/mol ideal-gas
+    s_298     486.45;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylpentanedioic acid" "methylglutaric acid" "beta-methylglutaric acid" "3-methyl-pentanedioic acid" "pentanedioic acid, 3-methyl-" "3-methylglutaricacid" "3-methylpentanedioate" "methylglutarate" "b-methylglutarate" "3-methylglutarate" "3-methyl-glutarate" "beta-methylglutarate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je200681k doi:10.1021/je200800f"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-690620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

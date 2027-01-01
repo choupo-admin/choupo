@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,12-dibromochrysene  (C18H10Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        612Dibromochrysene;
+formula     C18H10Br2;
+InChIKey    RULVBMDEPWAFIN-UHFFFAOYSA-N;
+MW          386.086;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3735048;
+        D     0.00050159;
+        E     0;
+        Tmin  550.0;
+        Tmax  580.0;
+    }
+}
+surfaceTension
+{
+    A     0.068699622;
+    B     0;
+    Tc    1153.85;
+    n     1.78445;
+    Tmin  550.0;
+    Tmax  580.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-98.973162 1.6100109 -0.0013881307 4.799774e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   328559.0;      // J/mol ideal gas
+    s_298     491.924;      // J/(mol K) absolute
+    vaporisation { dH_298 119747.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

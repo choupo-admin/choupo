@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl glyoxalate  (C4H6O3, CAS 924-44-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylGlyoxalate;
+formula     C4H6O3;
+CAS         924-44-7;
+InChIKey    DBPFRRFGLYGEJI-UHFFFAOYSA-N;
+MW          102.089;      // g/mol
+Tc          581.30;      // K
+Pc          43.112;      // bar
+omega       0.5092;      // -
+Tb          398.00;      // K
+HvapTb      38625.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.061 0.30352 -9.22e-05 -2.28e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CHO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CHO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group OdCH_al; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-oxidanylideneethanoate" "ethyl glyoxylate" "ethyl oxoacetate" "ethyl 2-oxoacetate" "ethyl glyoxalate solution" "acetic acid, oxo-, ethyl ester" "acetic acid, 2-oxo-, ethyl ester" "2-oxoacetic acid, ethyl ester" "ethyl 2-oxoacetate 50% in toluene" "ethyl oxoacetate, tech 50% solution in toluene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528750.0;      // J/mol ideal-gas
+    s_298     381.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-427090.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alpha-hydroxybenzeneacetic acid 2-(2-ethoxyethoxy)ethyl ester  (C14H20O5, CAS 66267-67-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaHydroxybenzeneaceticAcid22EthoxyethoxyEthylEster;
+formula     C14H20O5;
+CAS         66267-67-2;
+InChIKey    CJYLPNJTRIHDKM-UHFFFAOYSA-N;
+MW          268.309;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.275 1.11362 -0.000486 2.35e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2O; count 2; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-ethoxyethoxy)ethyl 2-oxidanyl-2-phenyl-ethanoate" "benzeneacetic acid, alpha-hydroxy-, 2-(2-ethoxyethoxy)ethyl ester" "2-(2-ethoxyethoxy)ethyl 2-hydroxy-2-phenylacetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -834990.0;      // J/mol ideal-gas
+    s_298     710.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-480220.0"; }
+}

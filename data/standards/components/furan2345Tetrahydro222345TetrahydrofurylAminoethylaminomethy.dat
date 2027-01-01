@@ -1,0 +1,91 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furan, 2,3,4,5-tetrahydro- 2-[2-(2,3,4,5-tetrahydrofuryl)aminoethylaminomethyl]-  (C11H22N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        furan2345Tetrahydro222345TetrahydrofurylAminoethylaminomethy;
+formula     C11H22N2O2;
+InChIKey    MPAIPSONJNJTIN-UHFFFAOYSA-N;
+MW          214.309;      // g/mol
+Tc          807.22;      // K
+Pc          27.527;      // bar
+omega       0.8528;      // -
+Tb          603.60;      // K
+HvapTb      58058.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1745071  2087.8353  -102.771);
+    Trange        (200.0  623.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1387.3853 -1.1895353 0.00039162787);
+    Trange        (200.0  603.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6067806  0.00137355  0);
+    Trange        (200.0  603.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.394638;
+        B     3998.7896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7076248;
+        D     -0.00050376;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.6;
+    }
+}
+surfaceTension
+{
+    A     0.064251865;
+    B     0;
+    Tc    928.61;
+    n     1.35476;
+    Tmin  200.0;
+    Tmax  603.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -298560.5;      // J/mol ideal gas
+    s_298     591.525;      // J/(mol K) absolute
+    vaporisation { dH_298 89068.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

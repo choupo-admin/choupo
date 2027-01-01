@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[3,5-bis[4-(dodecyloxy)phenyl]-1H -pyrazol-1-yl]pyridine  (C44H63N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        235Bis4DodecyloxyPhenyl1HPyrazol1YlPyridine;
+formula     C44H63N3O2;
+InChIKey    BQZWXAUPRWPUME-UHFFFAOYSA-N;
+MW          666.007;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1366.5997 -1.4356582 0.00054109386);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0108671  0.00066324  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension
+{
+    A     0.1310077;
+    B     0;
+    Tc    1153.85;
+    n     4.62328;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

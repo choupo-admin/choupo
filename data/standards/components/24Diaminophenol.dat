@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-amino-4-hydroxy-  (C6H8N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Diaminophenol;
+formula     C6H8N2O;
+CAS         95-86-3;
+InChIKey    XIWMTQIUUWJNRP-UHFFFAOYSA-N;
+MW          124.143;      // g/mol
+Tc          867.82;      // K
+Pc          67.740;      // bar
+omega       0.8211;      // -
+Tb          607.10;      // K
+HvapTb      68693.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7469224  2309.0369  -120.084);
+    Trange        (200.0  627.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1993.694 -2.6329574 0.0012061861);
+    Trange        (200.0  607.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1738454  0.00145457  0);
+    Trange        (200.0  607.1);
+}
+surfaceTension
+{
+    A     0.10533609;
+    B     0;
+    Tc    934.00;
+    n     1.29422;
+    Tmin  200.0;
+    Tmax  607.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -95351.0;      // J/mol ideal gas
+    s_298     348.460;      // J/(mol K) absolute
+    vaporisation { dH_298 89261.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.11 0.7138 -0.00060992 2.159e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-bis(azanyl)phenol" "diaminopropane" "phenol, 2,4-diamino-" "amidol" "xiwmtqiuuwjnrp-uhfffaoysa-" "137-09-7 (di-hydrochloride)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

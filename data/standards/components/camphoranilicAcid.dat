@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Camphoranilic acid  (C16H21NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        camphoranilicAcid;
+formula     C16H21NO3;
+InChIKey    OUERZMHYXITZFA-UHFFFAOYSA-N;
+MW          275.348;      // g/mol
+Tc          914.08;      // K
+Pc          23.703;      // bar
+omega       1.1155;      // -
+Tb          710.90;      // K
+HvapTb      77711.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3812869  2383.6753  -166.129);
+    Trange        (480.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0961065  0.0003929  0);
+    Trange        (480.0  710.9);
+}
+surfaceTension
+{
+    A     0.049881246;
+    B     0;
+    Tc    1093.69;
+    n     1.33158;
+    Tmin  480.0;
+    Tmax  710.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582514.0;      // J/mol ideal gas
+    s_298     663.813;      // J/(mol K) absolute
+    vaporisation { dH_298 144215.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Aminohexanoic acid  (C6H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5AminohexanoicAcid;
+formula     C6H13NO2;
+CAS         628-47-7;
+InChIKey    IPCUHQYGWOKSLR-UHFFFAOYSA-N;
+MW          131.175;      // g/mol
+Tc          715.34;      // K
+Pc          37.180;      // bar
+omega       0.8493;      // -
+Tb          523.34;      // K
+HvapTb      63615.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1597076  2189.5198  -98.522);
+    Trange        (440.0  543.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1342.0341 -1.2061904 0.00039728656);
+    Trange        (440.0  523.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0169544  0.00199403  0);
+    Trange        (440.0  523.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.67127;
+        B     2903.7764;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  523.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4005192;
+        D     -0.00126964;
+        E     0;
+        Tmin  440.0;
+        Tmax  523.3;
+    }
+}
+surfaceTension
+{
+    A     0.045556368;
+    B     0;
+    Tc    805.14;
+    n     0.796047;
+    Tmin  440.0;
+    Tmax  523.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.4860381 0.70251846 -0.0003910564 7.5291745e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491004.5;      // J/mol ideal gas
+    s_298     493.015;      // J/(mol K) absolute
+    vaporisation { dH_298 80495.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-azanylhexanoic acid" "5-aminocaproic acid" "hexanoic acid, 5-amino-" "delta-aminocaproic acid" "5-aminocaproicacid; 5-aminohexanoic acid; d-aminocaproic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

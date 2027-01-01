@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl hexadecanamide  (C17H35NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylHexadecanamide;
+formula     C17H35NO;
+CAS         7388-58-1;
+InChIKey    STEVSDAHHBNTQD-UHFFFAOYSA-N;
+MW          269.473;      // g/mol
+Tc          813.91;      // K
+Pc          12.995;      // bar
+omega       0.9870;      // -
+Tb          652.65;      // K
+HvapTb      64149.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9719417  1999.7405  -148.457);
+    Trange        (200.0  672.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1163.2962 -1.047665 0.00035391314);
+    Trange        (200.0  652.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9535155  0.00142227  0);
+    Trange        (200.0  652.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.199039;
+        B     3232.4087;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3479096;
+        D     -0.00139462;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.6;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528624.5;      // J/mol ideal gas
+    s_298     854.760;      // J/(mol K) absolute
+    vaporisation { dH_298 121084.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.416 1.66704 -0.0009309 1.9256e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylhexadecanamide" "hexadecanamide, n-methyl" "hexadecanoic acid methylamide" "n-methyl-hexadecanoic acid amide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

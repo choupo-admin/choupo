@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: citral dimethylacetal  (C12H22O2, CAS 7549-37-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        citralDimethylacetal;
+formula     C12H22O2;
+CAS         7549-37-3;
+InChIKey    ZSKAJFSSXURRGL-UHFFFAOYSA-N;
+MW          198.306;      // g/mol
+Tc          710.54;      // K
+Pc          19.203;      // bar
+omega       0.5855;      // -
+Tb          526.64;      // K
+HvapTb      46814.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.552 1.0632 -0.0005824 1.199e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 2; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 2; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group dCH; count 2; } { group dC; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dimethoxy-3,7-dimethyl-octa-2,6-diene" "2,6-octadiene, 1,1-dimethoxy-3,7-dimethyl-" "2,6-octadienal,3,7-dimethyl-, dimethyl acetal (7ci,8ci); citral dimethyl acetal (6ci);1,1-dimethoxy-3,7-dimethyl-2,6-octadiene; 3,7-dimethyl-2,6-octadienal dimethylacetal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -345870.0;      // J/mol ideal-gas
+    s_298     614.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-18940.0"; }
+}

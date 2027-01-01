@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2,4-tris-trimethylsilyl-,  (C15H30Si3, CAS 17864-15-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene124TrisTrimethylsilyl;
+formula     C15H30Si3;
+CAS         17864-15-2;
+InChIKey    JBUNNBYNEZNCGH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          294.66;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group ACH; count 3; } { group AC; count 3; } { group Si; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2,4-bis(trimethylsilyl)phenyl]-trimethyl-silane" "[2,5-bis(trimethylsilyl)phenyl](trimethyl)silane" "benzene, 1,2,4-tris-trimethylsilyl-" "[2,4-bis(trimethylsilyl)phenyl]-trimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

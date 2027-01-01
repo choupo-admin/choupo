@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Propanesulfonic acid, 2,3-dimercapto-  (C3H8O3S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PropanesulfonicAcid23Dimercapto;
+formula     C3H8O3S3;
+InChIKey    JLVSRWOIZZXQAD-UHFFFAOYSA-N;
+MW          188.274;      // g/mol
+Tb          676.19;      // K
+HvapTb      73165.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.468458  2382.8235  -142.257);
+    Trange        (200.0  696.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

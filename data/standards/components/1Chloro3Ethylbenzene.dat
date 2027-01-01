@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-3-ethylbenzene  (C8H9Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro3Ethylbenzene;
+formula     C8H9Cl;
+CAS         620-16-6;
+InChIKey    LOXUEGMPESDGBQ-UHFFFAOYSA-N;
+MW          140.610;      // g/mol
+Tc          671.72;      // K
+Pc          34.319;      // bar
+omega       0.3496;      // -
+Tb          452.89;      // K
+HvapTb      42653.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3503247  1737.7223  -52.9177);
+    Trange        (220.0  472.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1413.4257 -1.3695844 0.00051595407);
+    Trange        (220.0  452.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.95306  0.00121924  0);
+    Trange        (220.0  452.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.832757;
+        B     1163.4932;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  452.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.69004;
+        D     -0.0013689;
+        E     0;
+        Tmin  220.0;
+        Tmax  452.9;
+    }
+}
+surfaceTension
+{
+    A     0.068261925;
+    B     0;
+    Tc    696.75;
+    n     1.31462;
+    Tmin  220.0;
+    Tmax  452.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.328472 0.76890991 -0.00058999127 1.8851513e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -6602.0;      // J/mol ideal gas
+    s_298     395.433;      // J/(mol K) absolute
+    vaporisation { dH_298 49326.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3-ethyl-benzene" "m-chloroethylbenzene" "benzene, 1-chloro-3-ethyl-" "3-ethylchlorobenzene" "benzene,1-chloro-3-ethyl-" "3-chloro-ethylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

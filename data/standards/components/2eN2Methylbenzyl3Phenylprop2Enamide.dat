@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2e)-n-(2-methylbenzyl)-3-phenylprop-2-enamide  (C17H17NO, CAS 63815-56-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2eN2Methylbenzyl3Phenylprop2Enamide;
+formula     C17H17NO;
+CAS         63815-56-5;
+InChIKey    IKQJPGLNXOZQNY-VAWYXSNFSA-N;
+MW          251.329;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.109 1.46972 -0.00101006 2.6606e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACCH3; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACCH3; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-n-[(2-methylphenyl)methyl]-3-phenyl-prop-2-enamide" "(e)-n-[(2-methylphenyl)methyl]-3-phenylprop-2-enamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   125490.0;      // J/mol ideal-gas
+    s_298     659.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=348140.0"; }
+}

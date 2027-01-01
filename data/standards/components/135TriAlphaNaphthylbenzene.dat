@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-tri-alpha-naphthylbenzene  (C36H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135TriAlphaNaphthylbenzene;
+formula     C36H24;
+InChIKey    ZVUZLHDATWCFQW-UHFFFAOYSA-N;
+MW          456.588;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

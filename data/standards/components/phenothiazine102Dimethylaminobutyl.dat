@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-dimethylaminobutyl)-  (C18H22N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Dimethylaminobutyl;
+formula     C18H22N2S;
+InChIKey    JFIGSDCKINKCLS-UHFFFAOYSA-N;
+MW          298.448;      // g/mol
+Tc          972.65;      // K
+Pc          20.605;      // bar
+omega       0.8664;      // -
+Tb          744.12;      // K
+HvapTb      61424.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6048118  2235.5414  -122.982);
+    Trange        (200.0  764.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1378.9182 -1.0482523 0.00030313377);
+    Trange        (200.0  744.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8964402  0.00095471  0);
+    Trange        (200.0  744.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.764773;
+        B     3768.7651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  744.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0241602;
+        D     4.206e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  744.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5,7-Octatetraene  (C8H10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1357Octatetraene;
+formula     C8H10;
+CAS         1482-91-3;
+InChIKey    VXQUABLSXKFKLO-UHFFFAOYSA-N;
+MW          106.168;      // g/mol
+Tc          605.73;      // K
+Pc          30.933;      // bar
+omega       0.2882;      // -
+Tb          406.14;      // K
+HvapTb      38323.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1610444  1422.8104  -63.7337);
+    Trange        (330.0  426.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1177.4396 -1.4262421 0.00062881462);
+    Trange        (330.0  406.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.131277;
+        B     1022.6496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  406.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.371177;
+        D     -0.0021153;
+        E     0;
+        Tmin  330.0;
+        Tmax  406.1;
+    }
+}
+surfaceTension
+{
+    A     0.060205505;
+    B     0;
+    Tc    624.83;
+    n     1.29551;
+    Tmin  330.0;
+    Tmax  406.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   236933.0;      // J/mol ideal gas
+    s_298     410.133;      // J/(mol K) absolute
+    vaporisation { dH_298 47444.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.73 0.7638 -0.0006248 2.136e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CH=CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CH=CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 2; } { group dCH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octa-1,3,5,7-tetraene" "(e,e)-1,3,5,7-octatetraene" "1,3,5,7-octatetraene, (e,z)-" "1,3,5,7-octatetraene, (z,z)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

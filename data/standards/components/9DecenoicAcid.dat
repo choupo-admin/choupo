@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-Decenoic acid  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9DecenoicAcid;
+formula     C10H18O2;
+CAS         14436-32-9;
+InChIKey    KHAVLLBUVKBTBG-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          713.52;      // K
+Pc          23.865;      // bar
+omega       0.8559;      // -
+Tb          539.31;      // K
+HvapTb      66899.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0301454  2101.2825  -121.1);
+    Trange        (300.0  559.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1226.3664 -1.1178115 0.00038340775);
+    Trange        (300.0  539.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2566898  0.00201513  0);
+    Trange        (300.0  539.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.371464;
+        B     2263.9204;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  539.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.410514;
+        D     -0.00151115;
+        E     0;
+        Tmin  300.0;
+        Tmax  539.3;
+    }
+}
+surfaceTension
+{
+    A     0.05016863;
+    B     0;
+    Tc    829.71;
+    n     1.19255;
+    Tmin  300.0;
+    Tmax  539.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.40613 1.0617393 -0.00066278139 1.6384427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -469817.5;      // J/mol ideal gas
+    s_298     600.907;      // J/(mol K) absolute
+    vaporisation { dH_298 90172.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dec-9-enoic acid" "caproleic acid" "caproleicacid;" "9-decylenic acid" "delta(9)-decenoic acid" "c10:1n-1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

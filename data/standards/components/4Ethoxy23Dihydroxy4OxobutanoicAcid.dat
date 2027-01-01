@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-ethoxy-2,3-dihydroxy-4-oxobutanoic acid  (C6H10O6, CAS 608-89-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Ethoxy23Dihydroxy4OxobutanoicAcid;
+formula     C6H10O6;
+CAS         608-89-9;
+InChIKey    ZUDZWKJBYZAGBS-UHFFFAOYSA-N;
+MW          178.14;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.661 0.64962 -0.0003478 4.97e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group COO; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethoxy-2,3-bis(oxidanyl)-4-oxidanylidene-butanoic acid" "butanedioic acid, 2,3-dihydroxy- (2r,3r)-, 1-ethyl ester" "butanedioic acid, 2,3-dihydroxy- (2r,3r)-, monoethyl ester" "ethyl tartrate, acid" "(2s,3s)-4-ethoxy-2,3-dihydroxy-4-oxobutanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1149740.0;      // J/mol ideal-gas
+    s_298     576.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-933160.0"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-carboxymethyl-, S-oxide-  (C5H9NO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineSCarboxymethylSOxide;
+formula     C5H9NO5S;
+InChIKey    DUGSIUCROZRSMS-JAFRLTCSSA-N;
+MW          195.189;      // g/mol
+Tb          709.78;      // K
+HvapTb      81365.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.520979  2416.7196  -174.549);
+    Trange        (200.0  729.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (65.783497 0.50708446 -0.00018068181 -2.2989541e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

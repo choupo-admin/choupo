@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purin-2(1H)-one, 8-mercapto-1-methyl-  (C6H6N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purin21HOne8Mercapto1Methyl;
+formula     C6H6N4OS;
+InChIKey    QKGDXCCMHZBYNT-UHFFFAOYSA-N;
+MW          182.201;      // g/mol
+surfaceTension
+{
+    A     0.15727165;
+    B     0;
+    Tc    1153.85;
+    n     3.59943;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

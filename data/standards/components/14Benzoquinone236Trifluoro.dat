@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2,3,6-trifluoro-  (C6HF3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone236Trifluoro;
+formula     C6HF3O2;
+InChIKey    XZUKPUPEYNAPPU-UHFFFAOYSA-N;
+MW          162.066;      // g/mol
+Tc          592.20;      // K
+Pc          39.357;      // bar
+omega       0.5919;      // -
+Tb          414.73;      // K
+HvapTb      37519.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0200576  1414.3207  -62.4097);
+    Trange        (200.0  434.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.506533;
+        B     1297.6746;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

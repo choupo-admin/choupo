@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-hexylheptadecane  (C23H48)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9NHexylheptadecane;
+formula     C23H48;
+CAS         55124-79-3;
+InChIKey    ZUSMXUXZJCOSPV-UHFFFAOYSA-N;
+MW          324.637;      // g/mol
+Tc          799.03;      // K
+Pc          8.560;      // bar
+omega       0.7728;      // -
+Tb          649.31;      // K
+HvapTb      64666.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.002265  1993.6398  -150.47);
+    Trange        (200.0  669.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1056.846 -0.97356069 0.00033502125);
+    Trange        (200.0  649.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.177726  0.00128992  0);
+    Trange        (200.0  649.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.955273;
+        B     2450.2434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  649.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4973452;
+        D     -0.00131069;
+        E     0;
+        Tmin  200.0;
+        Tmax  649.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-99.295358 2.5482256 -0.001563095 3.8450481e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -522125.5;      // J/mol ideal gas
+    s_298     1043.469;      // J/(mol K) absolute
+    vaporisation { dH_298 109366.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-hexylheptadecane" "heptadecane, 9-hexyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

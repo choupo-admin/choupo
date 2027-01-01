@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[4-(dimethylamino)benzoyl]-1,2,2-trimethylcyclopentanecarboxylic acid  (C18H25NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DimethylaminoBenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C18H25NO3;
+InChIKey    DDXBYHJLXJRQBO-UHFFFAOYSA-N;
+MW          303.402;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.15379  0.00043272  0);
+    Trange        (450.0  550.0);
+}
+surfaceTension
+{
+    A     0.058557928;
+    B     0;
+    Tc    1153.85;
+    n     1.83747;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

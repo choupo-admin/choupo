@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-hydroxy-9-methyl-  (C6H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Hydroxy9Methyl;
+formula     C6H6N4O;
+InChIKey    PIVJPLYRMYPIAF-UHFFFAOYSA-N;
+MW          150.141;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

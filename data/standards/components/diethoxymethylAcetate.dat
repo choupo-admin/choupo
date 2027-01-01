@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethoxymethyl acetate  (C7H14O4, CAS 14036-06-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethoxymethylAcetate;
+formula     C7H14O4;
+CAS         14036-06-7;
+InChIKey    IRUNKQSGDBYUDC-UHFFFAOYSA-N;
+MW          162.185;      // g/mol
+Tc          638.46;      // K
+Pc          27.383;      // bar
+omega       0.6231;      // -
+Tb          462.38;      // K
+HvapTb      43015.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.252 0.49356 -4.36e-05 -9.51e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3COO; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3COO; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethoxymethyl ethanoate" "methanol, diethoxy-, acetate" "methyl2,2-diethoxyacetate" "methanol, 1,1-diethoxy-, 1-acetate" "acetic acid diethoxymethyl ester" "diethoxy-acetic acid methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -774810.0;      // J/mol ideal-gas
+    s_298     492.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-514750.0"; }
+}

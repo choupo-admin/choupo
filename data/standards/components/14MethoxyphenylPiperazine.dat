@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-methoxyphenyl)piperazine  (C11H16N2O, CAS 38212-30-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14MethoxyphenylPiperazine;
+formula     C11H16N2O;
+CAS         38212-30-5;
+InChIKey    MRDGZSKYFPGAKP-UHFFFAOYSA-N;
+MW          192.262;      // g/mol
+Tc          820.90;      // K
+Pc          33.067;      // bar
+omega       0.6285;      // -
+Tb          586.30;      // K
+HvapTb      54795.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.41 1.11592 -0.00066256 1.377e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH2NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH2NH; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(4-methoxyphenyl)piperazine" "1-(4-anisyl)piperazine" "1-methoxy-4-piperazinylbenzene" "4-methoxy-1-piperazinylbenzene" "piperazine, 1-(4-methoxyphenyl)-" "1-(4-methoxy-phenyl)-piperazine 2hcl salt" "1-(4-methoxyphenyl)piperazine monohydrochloride" "1-(4'-methoxyphenyl)piperazine;1-(p-anisyl)piperazine;1-(p-methoxyphenyl)piperazine;4-(4-methoxyphenyl)piperazine;n-(4-methoxyphenyl)piperazine;n-(p-methoxyphenyl)piperazine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   8630.0;      // J/mol ideal-gas
+    s_298     484.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=282270.0"; }
+}

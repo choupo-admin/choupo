@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Sulfophthalic acid  (C8H6O7S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4SulfophthalicAcid;
+formula     C8H6O7S;
+InChIKey    WNKQDGLSQUASME-UHFFFAOYSA-N;
+MW          246.189;      // g/mol
+Tb          744.62;      // K
+HvapTb      82594.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3654929  2442.8102  -184.309);
+    Trange        (420.0  764.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2585.2279 -3.3822189 0.0013981562);
+    Trange        (420.0  744.6);
+}
+surfaceTension
+{
+    A     0.10435801;
+    B     0;
+    Tc    1145.56;
+    n     2.32471;
+    Tmin  420.0;
+    Tmax  744.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

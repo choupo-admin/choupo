@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,9-Triazaundecanoic acid, 11-amino-2-(4-imidazolylmethyl)-4,7,10-trioxo-  (C12H18N6O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        369TriazaundecanoicAcid11Amino24Imidazolylmethyl4710Trioxo;
+formula     C12H18N6O5;
+InChIKey    VTDNTJVCHTWETI-UHFFFAOYSA-N;
+MW          326.313;      // g/mol
+Tc          509.10;      // K
+Pc          34.930;      // bar
+omega       2.0834;      // -
+Tb          415.30;      // K
+HvapTb      16849.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9964147  776.6094  -25.1815);
+    Trange        (200.0  435.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

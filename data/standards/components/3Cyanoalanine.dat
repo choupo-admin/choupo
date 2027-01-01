@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 2-amino-3-cyano-  (C4H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Cyanoalanine;
+formula     C4H6N2O2;
+CAS         923-01-3;
+InChIKey    BXRLWGXPSRYJDZ-UHFFFAOYSA-N;
+MW          114.104;      // g/mol
+Tc          824.11;      // K
+Pc          46.089;      // bar
+omega       0.9469;      // -
+Tb          601.81;      // K
+HvapTb      69018.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8235129  2331.8161  -117.806);
+    Trange        (200.0  621.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8289782  0.00178294  0);
+    Trange        (200.0  601.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.530222 0.48420591 -0.00027484345 4.6731857e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272633.5;      // J/mol ideal gas
+    s_298     423.643;      // J/(mol K) absolute
+    vaporisation { dH_298 89071.0; }
+}
+groups
+{
+    unifac ( { group CHNH2; count 1; } { group CH2CN; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group CH2CN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3-cyano-propanoic acid" "alanine, 3-cyano-" "beta-cyanoalanine" "beta-cyanolalanine" "bcna" "2-amino-3-cyanopropanoic acid" "beta-cyano-l-alanine" ".beta.-cyanoalanine" ".beta.-cyanolalanine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

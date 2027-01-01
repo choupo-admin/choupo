@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoxsuprine  (C18H23NO3, CAS 395-28-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoxsuprine;
+formula     C18H23NO3;
+CAS         395-28-8;
+InChIKey    BMUKKTUHUDJSNZ-UHFFFAOYSA-N;
+MW          301.386;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.669 1.77534 -0.00125176 3.511e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 9; } { group AC; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 1; } { group CH2O; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 9; } { group AC; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } { group CH2O; count 1; } { group CHNH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 3; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 1; } { group O; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[1-oxidanyl-2-(1-phenoxypropan-2-ylamino)propyl]phenol" "vasodilian" "vasosurpine" "dilavase" "isoxsuprine [inn:ban]" "isoxsuprinum [inn-latin]" "benzenemethanol, 4-hydroxy-.alpha.-[1-[(1-methyl-2-phenoxyethyl)amino]ethyl]-" "benzenemethanol, 4-hydroxy-alpha-(1-((1-methyl-2-phenoxyethyl)amino)ethyl)-" "p-hydroxy-n-(1-methyl-2-phenoxyethyl)norephedrine" "1-(4-hydroxyphenyl)-2-(1-methyl-2-phenoxyethylamino)propanol" "2-(3-phenoxy-2-propylamino)-1-(p-hydroxyphenyl)-1-propanol" "1-(p-hydroxyphenyl)-2-(1-methyl-2-phenoxyethylamino)-1-propanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -365920.0;      // J/mol ideal-gas
+    s_298     745.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=11130.0"; }
+}

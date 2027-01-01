@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(perfluoro-3-methylbutyl)-2-hydroxypropyl methacrylate  (C12H11F11O3, CAS 16083-79-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Perfluoro3Methylbutyl2HydroxypropylMethacrylate;
+formula     C12H11F11O3;
+CAS         16083-79-7;
+InChIKey    LZKRGSPBGVICLV-UHFFFAOYSA-N;
+MW          412.195;      // g/mol
+Tc          741.96;      // K
+Pc          14.590;      // bar
+omega       1.1116;      // -
+Tb          596.50;      // K
+HvapTb      49947.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.048 1.86762 -0.0016326 5.241e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group OH; count 1; } { group CF3; count 2; } { group CF2; count 2; } { group CF; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CF3; count 2; } { group CF2; count 2; } { group CF; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group C; count 5; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 11; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4,4,5,5,6,7,7,7-octakis(fluoranyl)-2-oxidanyl-6-(trifluoromethyl)heptyl] 2-methylprop-2-enoate" "4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl methacrylate" "[4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl] 2-methylprop-2-enoate" "1h,1h,2h,3h,3h-perfluoro(2-hydroxy-6-methylhept-1-yl) methacrylate" "2-hydroxy-4,4,5,5,6,7,7,7-octafluoro-6-(trifluoromethyl)hept-1-yl 2-methylprop-2-enoate" "4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl 2-methylprop-2-enoate" "2-methyl-2-propenoic acid [4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl] ester" "2-propenoic acid,2-methyl-, 4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl ester" "methacrylicacid, 4,4,5,5,6,7,7,7-octafluoro-2-hydroxy-6-(trifluoromethyl)heptyl ester(8ci);1,2-heptanediol, 4,4,5,5,6,7,7,7-octafluoro-6-(trifluoromethyl)-,1-methacrylate (8ci);" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2851120.0;      // J/mol ideal-gas
+    s_298     861.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2448890.0"; }
+}

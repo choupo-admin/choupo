@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phloroglucinol  (C6H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phloroglucinol;
+formula     C6H6O3;
+CAS         108-73-6;
+InChIKey    QCDYQQDYXPDABM-UHFFFAOYSA-N;
+MW          126.111;      // g/mol
+Tc          897.74;      // K
+Pc          99.800;      // bar
+omega       0.9847;      // -
+Tb          627.66;      // K
+HvapTb      79616.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9239665  2291.4861  -161.744);
+    Trange        (500.0  647.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2050.0307 -2.2737209 0.0008434007);
+    Trange        (500.0  627.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.277979  0.00109116  0);
+    Trange        (500.0  627.7);
+}
+surfaceTension
+{
+    A     0.08122972;
+    B     0;
+    Tc    965.63;
+    n     0.866129;
+    Tmin  500.0;
+    Tmax  627.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-77.53 1.0182 -0.00116992 5.099e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -451100.0;      // J/mol ideal-gas
+    s_298     368.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,3,5-triol" "1,3,5-benzenetriol" "1,3,5-trihydroxybenzene" "phloroglucin" "phloroglucine" "spasfon-lyoc" "benzene-s-triol" "s-trihydroxybenzene" "5-hydroxyresorcinol" "benzene, trihydroxy" "sym-trihydroxybenzene" "3,5-dihydroxyphenol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-342180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

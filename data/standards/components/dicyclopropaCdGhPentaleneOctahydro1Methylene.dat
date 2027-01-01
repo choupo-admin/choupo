@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dicyclopropa(cd,gh)pentalene, octahydro-1-methylene-  (C9H10, CAS 3721-64-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclopropaCdGhPentaleneOctahydro1Methylene;
+formula     C9H10;
+CAS         3721-64-0;
+InChIKey    MKRXKCZUFPUCCC-UHFFFAOYSA-N;
+MW          118.179;      // g/mol
+Tc          598.42;      // K
+Pc          34.239;      // bar
+omega       0.3674;      // -
+Tb          405.22;      // K
+HvapTb      34133.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-151.61 1.3303 -0.001329 5.272e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 6; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 6; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dicyclopropa[cd,gh]pentalene,octahydro-1-methylene-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

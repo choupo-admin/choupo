@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-nitrobenzamide  (C7H6N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Nitrobenzamide;
+formula     C7H6N2O3;
+InChIKey    KWAYEPXDGHYGRW-UHFFFAOYSA-N;
+MW          166.136;      // g/mol
+Tc          885.44;      // K
+Pc          48.092;      // bar
+omega       0.8371;      // -
+Tb          635.32;      // K
+HvapTb      51038.1;      // J/mol
+Tm          414.66;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8808793  2273.6211  -48.6024);
+    Trange        (414.7  655.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8013735  0.0020398  0);
+    Trange        (414.7  635.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.871124;
+        B     1396.3689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  414.7;
+        Tmax  635.3;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -35447.0;      // J/mol ideal gas
+    s_298     425.688;      // J/(mol K) absolute
+    vaporisation { dH_298 62134.2; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.07.006"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

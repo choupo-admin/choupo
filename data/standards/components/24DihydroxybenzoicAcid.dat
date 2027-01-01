@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dihydroxybenzoic acid  (C7H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24DihydroxybenzoicAcid;
+formula     C7H6O4;
+CAS         89-86-1;
+InChIKey    UIAFKZKHHVMJGS-UHFFFAOYSA-N;
+MW          154.121;      // g/mol
+Tc          851.61;      // K
+Pc          72.802;      // bar
+omega       1.2293;      // -
+Tb          625.02;      // K
+HvapTb      77940.4;      // J/mol
+Tm          501.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9498913  2345.6181  -150.596);
+    Trange        (501.7  645.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1909.1721 -1.8258123 0.00060704754);
+    Trange        (501.7  625.0);
+}
+surfaceTension
+{
+    A     0.063524852;
+    B     0;
+    Tc    961.56;
+    n     0.735276;
+    Tmin  501.7;
+    Tmax  625.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643042.0;      // J/mol ideal gas
+    s_298     410.061;      // J/(mol K) absolute
+    vaporisation { dH_298 106004.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.62 0.9499 -0.00097352 3.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-bis(oxidanyl)benzoic acid" "beta-resorcylic acid" "benzoic acid, 2,4-dihydroxy-" "beta-resorcinolic acid" "p-hydroxysalicylic acid" "4-hydroxysalicylic acid" "b-resorcylic acid" "4-carboxyresorcinol" ".beta.-resorcylic acid" "2,4-dhba" "resorcylic acid, beta" "2,4-resorcylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2011.01.001"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2011.01.001"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

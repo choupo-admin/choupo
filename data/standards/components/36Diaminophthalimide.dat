@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-diaminophthalimide  (C8H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Diaminophthalimide;
+formula     C8H7N3O2;
+InChIKey    GNDGADUBGMTBEC-UHFFFAOYSA-N;
+MW          177.163;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

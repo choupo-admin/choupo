@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 1-amino-8-hydroxy-3,6-disulpho-  (C10H9NO7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1Amino8Hydroxy36Disulpho;
+formula     C10H9NO7S2;
+InChIKey    APRRQJCCBSJQOQ-UHFFFAOYSA-N;
+MW          319.302;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

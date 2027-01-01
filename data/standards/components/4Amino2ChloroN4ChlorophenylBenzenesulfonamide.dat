@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-2-chloro-N-(4-chlorophenyl)benzenesulfonamide  (C12H10Cl2N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino2ChloroN4ChlorophenylBenzenesulfonamide;
+formula     C12H10Cl2N2O2S;
+InChIKey    RLAKZPRFFJDPOI-UHFFFAOYSA-N;
+MW          317.184;      // g/mol
+Tm          468.70;      // K
+surfaceTension
+{
+    A     0.11247347;
+    B     0;
+    Tc    1153.85;
+    n     2.81052;
+    Tmin  468.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

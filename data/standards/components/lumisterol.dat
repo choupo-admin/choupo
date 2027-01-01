@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lumisterol  (C28H44O, CAS 474-69-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lumisterol;
+formula     C28H44O;
+CAS         474-69-1;
+InChIKey    DNVPQKQSNYMLRS-NVGLTBPYSA-N;
+MW          396.659;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-307.02 3.59102 -0.00306688 1.1236e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 7; } { group CH; count 7; } { group C; count 2; } { group CH=CH; count 1; } { group CH=C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH; count 3; } { group CH=CH; count 1; } { group CH=C; count 2; } { group c-CH2; count 7; } { group c-CH; count 4; } { group c-C; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH; count 3; } { group dCH; count 2; } { group CH2_ring; count 7; } { group CH_ring; count 4; } { group C_ring; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,9r,10s,13r,14r,17r)-17-[(2r,5r)-5,6-dimethylhept-3-en-2-yl]-10,13-dimethyl-2,3,4,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-ol" "9" "a,10" "a-ergosterol" "9.beta.,10" "a-ergosta-5,7,22-trien-3-ol" "9" "a,10" "a-ergosta-5,7,22-trien-3.beta.-ol" "(3" "a,9" "a,10" "a,22e)-ergosta-5,7,22-trien-3-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -329280.0;      // J/mol ideal-gas
+    s_298     968.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=317720.0"; }
+}

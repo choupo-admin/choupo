@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-hydroxy-5-iodo-  (C7H5IO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5IodosalicylicAcid;
+formula     C7H5IO3;
+CAS         119-30-2;
+InChIKey    SWDNKOFGNPGRPI-UHFFFAOYSA-N;
+MW          264.018;      // g/mol
+Tc          872.22;      // K
+Pc          54.225;      // bar
+omega       0.9595;      // -
+Tb          631.25;      // K
+HvapTb      69497.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6154346  2332.5104  -125.247);
+    Trange        (200.0  651.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2419.172 -2.0227341 0.00064814134);
+    Trange        (200.0  631.2);
+}
+surfaceTension
+{
+    A     0.080255705;
+    B     0;
+    Tc    971.15;
+    n     1.21044;
+    Tmin  200.0;
+    Tmax  631.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375452.5;      // J/mol ideal gas
+    s_298     431.269;      // J/(mol K) absolute
+    vaporisation { dH_298 97393.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.71 0.7748 -0.00073152 2.737e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COOH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COOH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-iodanyl-2-oxidanyl-benzoic acid" "2-hydroxy-5-iodobenzoic acid" "salicylic acid, 5-iodo-" "benzoic acid, 2-hydroxy-5-iodo-" "5-iodo-2-hydroxybenzoic acid" "5-iodsalicylsaeure" "benzoic acid, 2-hydroxy-5-iodo- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

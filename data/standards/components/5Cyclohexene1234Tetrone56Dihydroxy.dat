@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Cyclohexene-1,2,3,4-tetrone, 5,6-dihydroxy-  (C6H2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Cyclohexene1234Tetrone56Dihydroxy;
+formula     C6H2O6;
+InChIKey    WCJLIWFWHPOTAC-UHFFFAOYSA-N;
+MW          170.076;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

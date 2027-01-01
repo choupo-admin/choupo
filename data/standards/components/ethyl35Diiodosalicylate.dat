@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 3,5-diiodosalicylate  (C9H8I2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl35Diiodosalicylate;
+formula     C9H8I2O3;
+InChIKey    MQDTTXKPBCFGFR-UHFFFAOYSA-N;
+MW          417.968;      // g/mol
+Tc          870.65;      // K
+Pc          35.814;      // bar
+omega       0.8398;      // -
+Tb          637.83;      // K
+HvapTb      63516.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.368757  2334.2353  -102.824);
+    Trange        (410.0  657.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2720.4396 -2.0974384 0.00060158807);
+    Trange        (410.0  637.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.246169;
+        B     2915.2764;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  637.8;
+    }
+}
+surfaceTension
+{
+    A     0.071902335;
+    B     0;
+    Tc    981.27;
+    n     1.48927;
+    Tmin  410.0;
+    Tmax  637.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -280370.5;      // J/mol ideal gas
+    s_298     536.896;      // J/(mol K) absolute
+    vaporisation { dH_298 97423.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

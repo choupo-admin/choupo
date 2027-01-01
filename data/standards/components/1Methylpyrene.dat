@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylpyrene  (C17H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylpyrene;
+formula     C17H12;
+CAS         2381-21-7;
+InChIKey    KBSPJIWZDWBDGM-UHFFFAOYSA-N;
+MW          216.283;      // g/mol
+Tc          1019.00;      // K
+Pc          27.269;      // bar
+omega       0.6733;      // -
+Tb          743.95;      // K
+HvapTb      57551.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.423473  2150.6046  -114.701);
+    Trange        (350.0  763.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4209641  0.00116887  0);
+    Trange        (350.0  743.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.51694;
+        B     2650.5562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  743.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2013098;
+        D     0.00052229;
+        E     0;
+        Tmin  350.0;
+        Tmax  743.9;
+    }
+}
+surfaceTension
+{
+    A     0.055624413;
+    B     0;
+    Tc    1144.53;
+    n     1.14117;
+    Tmin  350.0;
+    Tmax  743.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.4765 1.4903234 -0.0012260812 4.1127045e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196136.5;      // J/mol ideal gas
+    s_298     446.676;      // J/(mol K) absolute
+    vaporisation { dH_298 108754.9; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyrene, 1-methyl-" "1-methyl pyrene" "3-methylpyrene" "methylpyrene" "pyrene, methyl-" "kbspjiwzdwbdgm-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

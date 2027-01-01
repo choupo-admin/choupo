@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Boscalid  (C18H12Cl2N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        boscalid;
+formula     C18H12Cl2N2O;
+InChIKey    WYEMLYFITZORAB-UHFFFAOYSA-N;
+MW          343.207;      // g/mol
+Tm          419.88;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1727.797 -1.6282 0.00055519842);
+    Trange        (419.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0280447  0.00092764  0);
+    Trange        (419.9  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9352172;
+        D     5.581e-05;
+        E     0;
+        Tmin  419.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.091727511;
+    B     0;
+    Tc    1153.85;
+    n     2.69324;
+    Tmin  419.9;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.04.017"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

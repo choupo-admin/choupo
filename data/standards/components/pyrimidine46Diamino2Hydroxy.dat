@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-diamino-2-hydroxy-  (C4H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Diamino2Hydroxy;
+formula     C4H6N4O;
+InChIKey    OKSVBJJXPDBPKN-UHFFFAOYSA-N;
+MW          126.119;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

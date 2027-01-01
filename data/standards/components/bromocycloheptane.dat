@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromocycloheptane  (C7H13Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromocycloheptane;
+formula     C7H13Br;
+CAS         2404-35-5;
+InChIKey    LOXORFRCPXUORP-UHFFFAOYSA-N;
+MW          177.085;      // g/mol
+Tc          699.70;      // K
+Pc          39.506;      // bar
+omega       0.3083;      // -
+Tb          461.24;      // K
+HvapTb      42025.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.067642  1599.0059  -67.5822);
+    Trange        (200.0  481.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1574.7724 -1.0640058 0.00029865787);
+    Trange        (200.0  461.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8652084  0.00156056  0);
+    Trange        (200.0  461.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.332965;
+        B     1605.5552;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  461.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9534158;
+        D     -0.00119961;
+        E     0;
+        Tmin  200.0;
+        Tmax  461.2;
+    }
+}
+surfaceTension
+{
+    A     0.06331359;
+    B     0;
+    Tc    709.60;
+    n     1.0922;
+    Tmin  200.0;
+    Tmax  461.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.026102 0.66884304 -0.00045360577 1.2825133e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126715.0;      // J/mol ideal gas
+    s_298     382.664;      // J/(mol K) absolute
+    vaporisation { dH_298 49795.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group c-CH2; count 6; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylcycloheptane" "cycloheptyl bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

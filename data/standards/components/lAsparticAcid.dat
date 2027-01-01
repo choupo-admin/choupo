@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-aminosuccinic acid  (C4H7NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lAsparticAcid;
+formula     C4H7NO4;
+CAS         56-84-8;
+InChIKey    CKLJMWTZIZZHCS-REOHCLBHSA-N;
+MW          133.103;      // g/mol
+Tc          809.60;      // K
+Pc          54.145;      // bar
+omega       1.2296;      // -
+Tb          604.56;      // K
+HvapTb      76314.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0871257  2367.5089  -138.644);
+    Trange        (550.0  624.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.300241;
+        B     3881.6431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  550.0;
+        Tmax  604.6;
+    }
+}
+surfaceTension
+{
+    A     0.056571875;
+    B     0;
+    Tc    930.09;
+    n     0.688395;
+    Tmin  550.0;
+    Tmax  604.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.044797 0.41601056 -0.00018607931 8.1076328e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -797920.0;      // J/mol ideal-gas
+    s_298     460.14;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanylbutanedioic acid" "aspartic acid" "h-asp-oh" "asparagic acid" "l-asparaginic acid" "l-aspartate" "asparaginic acid" "l-asparagic acid" "(2s)-aspartic acid" "aspatofort" "(s)-2-aminosuccinic acid" "aspartate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-641010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

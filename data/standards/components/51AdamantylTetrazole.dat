@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-(1-adamantyl)tetrazole  (C11H16N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        51AdamantylTetrazole;
+formula     C11H16N4;
+InChIKey    OBWRBAQXRLLXFR-UHFFFAOYSA-N;
+MW          204.277;      // g/mol
+Tc          1033.46;      // K
+Pc          41.677;      // bar
+omega       0.6875;      // -
+Tb          732.34;      // K
+HvapTb      36587.2;      // J/mol
+Tm          524.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4141904  1627.9296  -56.4274);
+    Trange        (524.1  752.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4918394  0.00116986  0);
+    Trange        (524.1  732.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.07.018"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

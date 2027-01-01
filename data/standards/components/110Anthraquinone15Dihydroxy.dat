@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Anthraquinone, 1,5-dihydroxy-  (C14H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        110Anthraquinone15Dihydroxy;
+formula     C14H8O4;
+InChIKey    JPICKYUTICNNNJ-UHFFFAOYSA-N;
+MW          240.214;      // g/mol
+surfaceTension
+{
+    A     0.076970456;
+    B     0;
+    Tc    1153.85;
+    n     1.81339;
+    Tmin  560.0;
+    Tmax  590.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

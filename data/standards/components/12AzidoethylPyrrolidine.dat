@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-azidoethyl)pyrrolidine  (C6H12N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12AzidoethylPyrrolidine;
+formula     C6H12N4;
+InChIKey    XDEOCNXROZOGPZ-UHFFFAOYSA-N;
+MW          140.190;      // g/mol
+Tb          442.31;      // K
+HvapTb      38838.9;      // J/mol
+Tm          140.79;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3408623  1812.3507  -24.2492);
+    Trange        (200.0  462.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1263.9653 -0.88342532 -5.2093952e-05);
+    Trange        (200.0  442.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1600068  0.00120888  0);
+    Trange        (200.0  442.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.96412;
+        B     1295.4303;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.491768;
+        D     -0.00151135;
+        E     0;
+        Tmin  200.0;
+        Tmax  442.3;
+    }
+}
+surfaceTension
+{
+    A     0.067698817;
+    B     0;
+    Tc    680.48;
+    n     1.16311;
+    Tmin  200.0;
+    Tmax  442.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.168819 0.58802878 -0.00033574406 6.2311469e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2016.08.022"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2016.08.022"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.08.022"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.08.022"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

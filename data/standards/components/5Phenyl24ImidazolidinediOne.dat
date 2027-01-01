@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Phenyl-2,4-imidazolidinedi-one  (C9H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Phenyl24ImidazolidinediOne;
+formula     C9H8N2O2;
+InChIKey    NXQJDVBMMRCKQG-UHFFFAOYSA-N;
+MW          176.175;      // g/mol
+Tc          976.18;      // K
+Pc          47.497;      // bar
+omega       0.7274;      // -
+Tb          689.62;      // K
+HvapTb      70665.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2251463  2293.8917  -145.97);
+    Trange        (460.0  709.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1755.9091 -1.7421743 0.00059189721);
+    Trange        (460.0  689.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2155547  0.00161859  0);
+    Trange        (460.0  689.6);
+}
+surfaceTension
+{
+    A     0.071379216;
+    B     0;
+    Tc    1060.95;
+    n     1.40319;
+    Tmin  460.0;
+    Tmax  689.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

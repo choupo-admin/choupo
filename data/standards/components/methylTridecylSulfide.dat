@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl tridecyl sulfide  (C14H30S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylTridecylSulfide;
+formula     C14H30S;
+CAS         62155-09-3;
+InChIKey    QVXOOYOFFITGCV-UHFFFAOYSA-N;
+MW          230.454;      // g/mol
+Tc          748.29;      // K
+Pc          15.439;      // bar
+omega       0.7357;      // -
+Tb          576.43;      // K
+HvapTb      58132.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3024915  2020.2512  -106.248);
+    Trange        (200.0  596.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1106.1496 -0.98654212 0.00033756565);
+    Trange        (200.0  576.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7764764  0.00125528  0);
+    Trange        (200.0  576.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.176971;
+        B     1980.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.556132;
+        D     -0.00128975;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.4;
+    }
+}
+surfaceTension
+{
+    A     0.0555576;
+    B     0;
+    Tc    886.81;
+    n     1.58672;
+    Tmin  200.0;
+    Tmax  576.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.615309 1.5970023 -0.00096494029 2.3049428e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -285377.0;      // J/mol ideal gas
+    s_298     761.651;      // J/(mol K) absolute
+    vaporisation { dH_298 84918.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylsulfanyltridecane" "tridecane, 1-(methylthio)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

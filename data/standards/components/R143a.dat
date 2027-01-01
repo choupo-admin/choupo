@@ -75,8 +75,24 @@ groups { unifac ( { group CH3; count 1; } { group CF3; count 1; } ); joback ( { 
     unifacDortmund ( { group CH3; count 1; } { group CF3; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+InChIKey    UJPMYEOUBPIPHQ-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.137589;
+        B     687.93518;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

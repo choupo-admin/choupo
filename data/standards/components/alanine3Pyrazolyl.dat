@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, 3-pyrazolyl-  (C6H9N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanine3Pyrazolyl;
+formula     C6H9N3O2;
+InChIKey    VOWKMMDXKYIBPG-YFKPBYRVSA-N;
+MW          155.157;      // g/mol
+Tc          917.51;      // K
+Pc          55.361;      // bar
+omega       1.0593;      // -
+Tb          671.41;      // K
+HvapTb      75908.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5702627  2368.8107  -152.452);
+    Trange        (200.0  691.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.4181454 0.70893121 -0.0004056881 7.146271e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

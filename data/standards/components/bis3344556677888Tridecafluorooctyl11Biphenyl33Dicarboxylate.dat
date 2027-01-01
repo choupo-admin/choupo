@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl) [1,1'-biphenyl]-3,3'-dicarboxylate  (C30H16F26O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis3344556677888Tridecafluorooctyl11Biphenyl33Dicarboxylate;
+formula     C30H16F26O4;
+InChIKey    FOJIDPKPFPXXAC-UHFFFAOYSA-N;
+MW          934.402;      // g/mol
+Tc          899.04;      // K
+Pc          5.170;      // bar
+omega       0.0970;      // -
+Tb          704.86;      // K
+HvapTb      76176.8;      // J/mol
+Tm          345.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2850954  2286.5942  -170.527);
+    Trange        (345.1  724.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1170842;
+        D     -5.64e-06;
+        E     0;
+        Tmin  345.1;
+        Tmax  704.9;
+    }
+}
+surfaceTension
+{
+    A     0.041921363;
+    B     0;
+    Tc    1084.39;
+    n     1.8852;
+    Tmin  345.1;
+    Tmax  704.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.09.019"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

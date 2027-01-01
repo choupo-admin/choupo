@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecane, 1-amino-  (C18H39N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecylamine;
+formula     C18H39N;
+CAS         124-30-1;
+InChIKey    REYJJPSVUYRZGE-UHFFFAOYSA-N;
+MW          269.517;      // g/mol
+Tc          792.81;      // K
+Pc          11.981;      // bar
+omega       0.9185;      // -
+Tb          635.62;      // K
+HvapTb      60063.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8920906  1944.9827  -135.154);
+    Trange        (330.0  655.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1075.0819 -0.95992579 0.00031397748);
+    Trange        (330.0  635.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9957656  0.00138703  0);
+    Trange        (330.0  635.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.741697;
+        B     2391.5698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  635.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4690634;
+        D     -0.00121953;
+        E     0;
+        Tmin  330.0;
+        Tmax  635.6;
+    }
+}
+surfaceTension
+{
+    A     0.050267464;
+    B     0;
+    Tc    977.87;
+    n     1.57309;
+    Tmin  330.0;
+    Tmax  635.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.091539 2.0646723 -0.0012417744 2.9343478e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379986.0;      // J/mol ideal gas
+    s_298     904.801;      // J/(mol K) absolute
+    vaporisation { dH_298 106117.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecan-1-amine" "1-octadecanamine" "stearylamine" "1-aminooctadecane" "octadecanamine" "stearamine" "n-octadecylamine" "n-stearylamine" "armofilm" "stearyl amine" "1-octadecylamine" "monooctadecylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

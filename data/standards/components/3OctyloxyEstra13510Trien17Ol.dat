@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(octyloxy)-estra-1,3,5(10)-trien-17-ol  (C26H40O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3OctyloxyEstra13510Trien17Ol;
+formula     C26H40O2;
+InChIKey    WSQSEDJYFHIVMO-GPNZQGTJSA-N;
+MW          384.604;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1321.6631 -1.0468727 0.00031755156);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6582254  -1.132e-05  0);
+    Trange        (340.0  550.0);
+}
+surfaceTension
+{
+    A     0.069726615;
+    B     0;
+    Tc    1153.85;
+    n     2.55291;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-101.55022 2.5209293 -0.0016627998 4.4390691e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

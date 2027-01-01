@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyl-1-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethylhex1Ene;
+formula     C8H16;
+CAS         3404-58-8;
+InChIKey    OLGHJTHQWQKJQQ-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          554.05;      // K
+Pc          26.680;      // bar
+omega       0.3481;      // -
+Tb          381.94;      // K
+HvapTb      34955.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9354054  1233.8117  -67.9692);
+    Trange        (200.0  401.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1079.4819 -1.3946784 0.00068047197);
+    Trange        (200.0  381.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9813783  0.001699  0);
+    Trange        (200.0  381.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.97271;
+        B     963.32947;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  381.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4406062;
+        D     -0.00237789;
+        E     0;
+        Tmin  200.0;
+        Tmax  381.9;
+    }
+}
+surfaceTension
+{
+    A     0.075232659;
+    B     0;
+    Tc    587.60;
+    n     1.75644;
+    Tmin  200.0;
+    Tmax  381.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.99724 0.90561777 -0.00059036888 1.5979773e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -88863.0;      // J/mol ideal gas
+    s_298     450.057;      // J/(mol K) absolute
+    vaporisation { dH_298 39630.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-hexene, 3-ethyl-" "3-ethyl-1-hexene" "3-ethyl-hex-1-ene" "1-hexene,3-ethyl-" "3-ethyl-1-hexene;3-propyl-1-pentene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

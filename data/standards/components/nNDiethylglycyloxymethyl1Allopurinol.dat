@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-Diethylglycyloxymethyl-1-allopurinol  (C12H17N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylglycyloxymethyl1Allopurinol;
+formula     C12H17N5O3;
+InChIKey    YVDDVGOVEDYMLX-UHFFFAOYSA-N;
+MW          279.300;      // g/mol
+Tc          901.42;      // K
+Pc          33.529;      // bar
+omega       1.4138;      // -
+Tb          704.43;      // K
+HvapTb      43642.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8789354  1796.9827  -79.0007);
+    Trange        (200.0  724.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1672.1295 -1.8629949 0.00072966587);
+    Trange        (200.0  704.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0327806  0.00094623  0);
+    Trange        (200.0  704.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

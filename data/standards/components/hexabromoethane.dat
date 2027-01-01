@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexabromoethane  (C2Br6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexabromoethane;
+formula     C2Br6;
+CAS         594-73-0;
+InChIKey    POJPQMDDRCILHJ-UHFFFAOYSA-N;
+MW          503.446;      // g/mol
+Tc          861.20;      // K
+Pc          108.960;      // bar
+omega       0.7072;      // -
+Tb          572.92;      // K
+HvapTb      52057.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1876102  2111.0217  -68.115);
+    Trange        (200.0  592.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3971.4024 -2.0583049 0.00045032529);
+    Trange        (200.0  572.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.973606;
+        B     2326.4041;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  572.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (122.66146 0.14581782 -0.0003159591 1.5321116e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   175719.0;      // J/mol ideal gas
+    s_298     478.085;      // J/(mol K) absolute
+    vaporisation { dH_298 79937.0; }
+}
+groups
+{
+    unifac ( { group C; count 2; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 2; } { group Br; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,2-hexakis(bromanyl)ethane" "ethane, hexabromo-" "1,1,1,2,2,2-hexabromoethane" "1,1,1,2,2,2-hexabromo-ethane" "ethane,1,1,1,2,2,2-hexabromo-" "ethane,hexabromo- (6ci,7ci,8ci,9ci); hexabromoethane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quercetin  (C15H10O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quercetin;
+formula     C15H10O7;
+InChIKey    REFJWTPEDVJJIY-UHFFFAOYSA-N;
+MW          302.238;      // g/mol
+Tm          595.15;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je7001094"; confidence measured; }
+}

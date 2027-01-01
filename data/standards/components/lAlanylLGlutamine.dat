@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-alanyl-L-glutamine  (C8H15N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lAlanylLGlutamine;
+formula     C8H15N3O4;
+InChIKey    HJCMDXDYPOUFDY-WHFBIAKZSA-N;
+MW          217.225;      // g/mol
+Tc          844.23;      // K
+Pc          37.730;      // bar
+omega       1.6355;      // -
+Tb          666.70;      // K
+HvapTb      59634.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.759289  2010.5194  -131.075);
+    Trange        (480.0  686.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.141229 0.83971374 -0.00041549961 4.5891993e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

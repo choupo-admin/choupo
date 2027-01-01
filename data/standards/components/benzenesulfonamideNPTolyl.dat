@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, N-(p-tolyl)-  (C13H13NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamideNPTolyl;
+formula     C13H13NO2S;
+InChIKey    UOPLDEWGEPWRMH-UHFFFAOYSA-N;
+MW          247.312;      // g/mol
+Tb          732.37;      // K
+HvapTb      69157.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9661026  2328.9146  -144.322);
+    Trange        (200.0  752.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1715.3323 -1.67504 0.00058951206);
+    Trange        (200.0  732.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5614322  0.00139976  0);
+    Trange        (200.0  732.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8611612;
+        D     -5.414e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  732.4;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109768.5;      // J/mol ideal gas
+    s_298     509.716;      // J/(mol K) absolute
+    vaporisation { dH_298 86620.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

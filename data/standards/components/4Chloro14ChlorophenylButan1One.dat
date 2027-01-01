@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloro-1-(4-chlorophenyl)butan-1-one  (C10H10Cl2O, CAS 40877-09-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro14ChlorophenylButan1One;
+formula     C10H10Cl2O;
+CAS         40877-09-6;
+InChIKey    UKCHLVFIVJBCKE-UHFFFAOYSA-N;
+MW          217.089;      // g/mol
+Tc          813.77;      // K
+Pc          28.505;      // bar
+omega       0.6372;      // -
+Tb          588.79;      // K
+HvapTb      56308.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.333 0.801 -0.00050646 1.1736e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranyl-1-(4-chlorophenyl)butan-1-one" "4,4'-dichlorobutyrophenone" "gamma,p-dichlorobutyrophenone" "4-chloro-1-(4-chlorophenyl)-1-oxobutane" "4-chloro-1-(4-chlorophenyl)-1-butanone" "butyrophenone,4,4'-dichloro- (6ci,7ci);4,4'-dichlorobutyrophenone;4-chloro-1-(4-chlorophenyl)-1-butanone;4-chlorophenyl 3-chloropropyl ketone;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168730.0;      // J/mol ideal-gas
+    s_298     526.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-16680.0"; }
+}

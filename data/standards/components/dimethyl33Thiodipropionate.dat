@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 3,3'-thiodipropanoate  (C8H14O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl33Thiodipropionate;
+formula     C8H14O4S;
+CAS         4131-74-2;
+InChIKey    MYWWWNVEZBAKHR-UHFFFAOYSA-N;
+MW          206.256;      // g/mol
+Tc          742.54;      // K
+Pc          26.057;      // bar
+omega       0.7785;      // -
+Tb          552.14;      // K
+HvapTb      61280.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8483997  2233.5367  -90.9194);
+    Trange        (200.0  572.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1530.2078 -1.3819309 0.00048078336);
+    Trange        (200.0  552.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4941952  0.00136053  0);
+    Trange        (200.0  552.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.341801;
+        B     2516.2324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5680534;
+        D     -0.00096678;
+        E     0;
+        Tmin  200.0;
+        Tmax  552.1;
+    }
+}
+surfaceTension
+{
+    A     0.068724752;
+    B     0;
+    Tc    849.44;
+    n     1.31544;
+    Tmin  200.0;
+    Tmax  552.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.908085 0.82215659 -0.00044243058 7.4597284e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -765824.0;      // J/mol ideal gas
+    s_298     641.164;      // J/(mol K) absolute
+    vaporisation { dH_298 79646.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3-(3-methoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "dimethyl thiodipropionate" "propanoic acid, 3,3'-thiobis-, dimethyl ester" "dimethyl 3,3'-thiodipropanoate" "3,3'-thiodipropionic acid dimethyl ester" "bis(2-methoxycarbonylethyl)sulfide" "propanoic acid, 3,3'-thiobis-, 1,1'-dimethyl ester" "propionic acid,3'-thiodi-, dimethyl ester" "propanoic acid,3'-thiobis-, dimethyl ester" ".beta.,.beta.'-dicarbomethoxydiethyl sulfide" "dimethyl 3,3?-thiodipropionate" "dimethyl 3,3'-thiobispropionate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylmaleic anhydride  (C16H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylmaleicAnhydride;
+formula     C16H10O3;
+InChIKey    OUJCFCNZIUTYBH-UHFFFAOYSA-N;
+MW          250.253;      // g/mol
+Tc          955.53;      // K
+Pc          28.203;      // bar
+omega       0.8443;      // -
+Tb          712.47;      // K
+HvapTb      61075.1;      // J/mol
+Tm          430.67;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7379856  2216.4664  -118.601);
+    Trange        (430.7  732.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5407385  0.00142418  0);
+    Trange        (430.7  712.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.706685;
+        B     2759.876;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.7;
+        Tmax  712.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.096695;
+        D     0.0005066;
+        E     0;
+        Tmin  430.7;
+        Tmax  712.5;
+    }
+}
+surfaceTension
+{
+    A     0.062024597;
+    B     0;
+    Tc    1096.10;
+    n     1.30111;
+    Tmin  430.7;
+    Tmax  712.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.784214 1.2108396 -0.00096656859 3.0890078e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.12.001"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

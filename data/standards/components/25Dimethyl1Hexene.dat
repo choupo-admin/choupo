@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethyl-1-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl1Hexene;
+formula     C8H16;
+CAS         6975-92-4;
+InChIKey    ISZWTVCVSJVEOL-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          562.51;      // K
+Pc          26.819;      // bar
+omega       0.3225;      // -
+Tb          385.34;      // K
+HvapTb      34795.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9218997  1252.9954  -65.3903);
+    Trange        (200.0  405.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1090.7199 -1.472383 0.00074252803);
+    Trange        (200.0  385.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9682967  0.00169973  0);
+    Trange        (200.0  385.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.841364;
+        B     911.03784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  385.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4314724;
+        D     -0.00247293;
+        E     0;
+        Tmin  200.0;
+        Tmax  385.3;
+    }
+}
+surfaceTension
+{
+    A     0.077459781;
+    B     0;
+    Tc    592.84;
+    n     1.84572;
+    Tmin  200.0;
+    Tmax  385.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.988878 0.90542845 -0.00059024546 1.5976432e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104710.0;      // J/mol ideal gas
+    s_298     447.749;      // J/(mol K) absolute
+    vaporisation { dH_298 39359.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-dimethylhex-1-ene" "1-hexene, 2,5-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: artesunate  (C19H28O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        artesunate;
+formula     C19H28O8;
+InChIKey    FIHJKUPKCHIPAT-AHIGJZGOSA-N;
+MW          384.425;      // g/mol
+Tc          811.56;      // K
+Pc          17.275;      // bar
+omega       1.2484;      // -
+Tb          652.27;      // K
+HvapTb      47923.3;      // J/mol
+Tm          412.81;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2715607  1812.7833  -97.1942);
+    Trange        (412.8  672.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4541762  0.00034406  0);
+    Trange        (412.8  652.3);
+}
+surfaceTension
+{
+    A     0.056705011;
+    B     0;
+    Tc    1003.49;
+    n     1.52036;
+    Tmin  412.8;
+    Tmax  652.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je7000039"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

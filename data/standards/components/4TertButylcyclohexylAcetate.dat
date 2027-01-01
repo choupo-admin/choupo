@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetic acid, 4-tert-butylcyclohexyl ester  (C12H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TertButylcyclohexylAcetate;
+formula     C12H22O2;
+CAS         32210-23-4;
+InChIKey    MBZRJSQZCBXRGK-UHFFFAOYSA-N;
+MW          198.306;      // g/mol
+Tc          711.44;      // K
+Pc          21.158;      // bar
+omega       0.4816;      // -
+Tb          514.10;      // K
+HvapTb      50077.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3499586  1906.8902  -75.1505);
+    Trange        (200.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1183.121 -0.90101186 0.00027583814);
+    Trange        (200.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4123512  0.00153069  0);
+    Trange        (200.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.813488;
+        B     2245.5801;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7821602;
+        D     -0.00105509;
+        E     0;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension
+{
+    A     0.052194053;
+    B     0;
+    Tc    790.92;
+    n     1.2637;
+    Tmin  200.0;
+    Tmax  514.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.548182 1.2320305 -0.00076525296 1.8817245e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -586966.5;      // J/mol ideal gas
+    s_298     568.024;      // J/(mol K) absolute
+    vaporisation { dH_298 65258.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-tert-butylcyclohexyl) ethanoate" "vertenex" "p-tert-butyl cyclohexyl acetate" "p-tert-butylcyclohexyl acetate" "4-tert-butyl cyclohexyl acetate" "4-tert-butylcyclohexanol acetate" "4-tert-butylhexahydrophenyl acetate" "cyclohexanol, 4-(1,1-dimethylethyl)-, acetate" "4-t-butylcyclohexyl acetate" "cyclohexanol, 4-(1,1-dimethylethyl)-, acetate, cis-" "4-tert butylcyclohexyl acetate 1" "4-tert-butylcyclohexyl acetate 2" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

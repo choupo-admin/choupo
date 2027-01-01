@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-5-ethylheptane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl2Methylheptane;
+formula     C10H22;
+CAS         13475-78-0;
+InChIKey    DGEMPTLPTFNEHJ-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          600.60;      // K
+Pc          21.394;      // bar
+omega       0.4354;      // -
+Tb          429.96;      // K
+HvapTb      39040.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.854112  1342.5798  -81.0876);
+    Trange        (200.0  450.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1030.0511 -1.1306053 0.00047674403);
+    Trange        (200.0  430.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2486826  0.00162561  0);
+    Trange        (200.0  430.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.057411;
+        B     1144.0216;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5771008;
+        D     -0.00193801;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.0;
+    }
+}
+surfaceTension
+{
+    A     0.057902719;
+    B     0;
+    Tc    661.47;
+    n     1.56095;
+    Tmin  200.0;
+    Tmax  430.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.704654 1.1268168 -0.00070066023 1.7768585e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258275.5;      // J/mol ideal gas
+    s_298     522.096;      // J/(mol K) absolute
+    vaporisation { dH_298 48494.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-ethyl-2-methyl-heptane" "2-methyl-5-ethylheptane" "6-methyl-3-ethylheptane" "heptane,5-ethyl-2-methyl-" "2-methyl-5-ethylheptane;5-ethyl-2-methylheptane; 6-methyl-3-ethylheptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyldocosane  (C23H48)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyldocosane;
+formula     C23H48;
+CAS         1560-81-2;
+InChIKey    AISQJRLSHDWVGU-UHFFFAOYSA-N;
+MW          324.637;      // g/mol
+Tc          809.25;      // K
+Pc          8.560;      // bar
+omega       0.7728;      // -
+Tb          657.61;      // K
+HvapTb      65023.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9730935  2004.1125  -152.461);
+    Trange        (200.0  677.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1052.7141 -0.96731301 0.00033148094);
+    Trange        (200.0  657.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.184418  0.00129187  0);
+    Trange        (200.0  657.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.718201;
+        B     2382.9583;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  657.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4827704;
+        D     -0.00133478;
+        E     0;
+        Tmin  200.0;
+        Tmax  657.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-99.765223 2.5602838 -0.0015704916 3.8632428e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -523130.5;      // J/mol ideal gas
+    s_298     1041.337;      // J/(mol K) absolute
+    vaporisation { dH_298 114519.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "docosane, 2-methyl" "docosane, 2-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

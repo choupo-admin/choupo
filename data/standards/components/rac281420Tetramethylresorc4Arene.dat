@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rac-2,8,14,20-tetramethylresorc[4]arene  (C32H32O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rac281420Tetramethylresorc4Arene;
+formula     C32H32O8;
+InChIKey    WGDNYTQTRISCMM-GEEKYZPCSA-N;
+MW          544.600;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

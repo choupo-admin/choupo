@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzenedicarboxylic acid, 2-(bis(2-hydroxyethyl))amino-5-(2-hydroxyethyl)amino-  (C14H20N2O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BenzenedicarboxylicAcid2Bis2HydroxyethylAmino52Hydroxyethy;
+formula     C14H20N2O7;
+InChIKey    MACBYPVOAYKGKV-UHFFFAOYSA-N;
+MW          328.321;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3011.6678 -5.6125285 0.0033719527);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Hydroxybutanal  (C4H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Hydroxybutanal;
+formula     C4H8O2;
+CAS         107-89-1;
+InChIKey    HSJKGGMUJITCBW-UHFFFAOYSA-N;
+MW          88.106;      // g/mol
+Tc          632.93;      // K
+Pc          49.039;      // bar
+omega       0.8094;      // -
+Tb          451.72;      // K
+HvapTb      48686.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7410668  1799.2299  -71.763);
+    Trange        (200.0  471.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1348.0633 -1.191948 0.00041939721);
+    Trange        (200.0  451.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5847502  0.00238706  0);
+    Trange        (200.0  451.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4638678;
+        D     -0.00078886;
+        E     0;
+        Tmin  200.0;
+        Tmax  451.7;
+    }
+}
+surfaceTension
+{
+    A     0.060169483;
+    B     0;
+    Tc    694.95;
+    n     0.894198;
+    Tmin  200.0;
+    Tmax  451.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.6276799 0.47829873 -0.00028439564 6.4423634e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -378422.5;      // J/mol ideal gas
+    s_298     383.117;      // J/(mol K) absolute
+    vaporisation { dH_298 54938.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CHO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-butanolal" "3-hydroxybutyraldehyde" "acetaldol" "aldol" "butanal, 3-hydroxy-" "butyraldehyde, 3-hydroxy-" "β-hydroxybutyraldehyde" "oxybutanal" "oxybutyric aldehyde" "beta-hydroxybutyraldehyde" ".beta.-hydroxybutyraldehyde" "3-hydroxy-butyraldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-iodophenyl acridine-9-carboxylate  (C20H12INO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2IodophenylAcridine9Carboxylate;
+formula     C20H12INO2;
+InChIKey    SGHAFWMUMAURPT-UHFFFAOYSA-N;
+MW          425.225;      // g/mol
+surfaceTension
+{
+    A     0.087371435;
+    B     0;
+    Tc    1153.85;
+    n     2.4686;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

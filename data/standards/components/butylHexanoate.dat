@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butyl hexanoate  (C10H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butylHexanoate;
+formula     C10H20O2;
+CAS         626-82-4;
+InChIKey    RPRPDTXKGSIXMD-UHFFFAOYSA-N;
+MW          172.268;      // g/mol
+Tc          645.15;      // K
+Pc          21.178;      // bar
+omega       0.6453;      // -
+Tb          478.56;      // K
+HvapTb      47191.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2788646  1696.5054  -81.5454);
+    Trange        (230.0  498.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1172.416 -1.1599097 0.00043965362);
+    Trange        (230.0  478.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4155439  0.00137471  0);
+    Trange        (230.0  478.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.495025;
+        B     1464.9998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  478.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4756504;
+        D     -0.00173403;
+        E     0;
+        Tmin  230.0;
+        Tmax  478.6;
+    }
+}
+surfaceTension
+{
+    A     0.059142283;
+    B     0;
+    Tc    736.25;
+    n     1.55593;
+    Tmin  230.0;
+    Tmax  478.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.776469 1.0820936 -0.00065119039 1.5268932e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560817.0;      // J/mol ideal gas
+    s_298     602.987;      // J/(mol K) absolute
+    vaporisation { dH_298 60168.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl caproate" "hexanoic acid, butyl ester" "n-butyl hexanoate" "butyl caproate (natural)" "hexanoic acid butyl ester" "n-caproic acid n-butyl ester" "we(4:0/6:0)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

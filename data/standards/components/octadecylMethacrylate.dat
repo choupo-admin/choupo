@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octadecyl methacrylate  (C22H42O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecylMethacrylate;
+formula     C22H42O2;
+CAS         32360-05-7;
+InChIKey    HMZGPNHSPWNGEP-UHFFFAOYSA-N;
+MW          338.576;      // g/mol
+Tc          826.65;      // K
+Pc          9.306;      // bar
+omega       0.8513;      // -
+Tb          672.04;      // K
+HvapTb      66610.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1339462  2212.2267  -136.167);
+    Trange        (200.0  692.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1131.223 -0.96356737 0.0003100614);
+    Trange        (200.0  672.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1794505  0.00117654  0);
+    Trange        (200.0  672.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.453035;
+        B     2324.5671;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5736046;
+        D     -0.00106242;
+        E     0;
+        Tmin  200.0;
+        Tmax  672.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-77.153454 2.3792462 -0.0014615254 3.5509216e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -694050.0;      // J/mol ideal gas
+    s_298     1062.219;      // J/(mol K) absolute
+    vaporisation { dH_298 109770.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecyl 2-methylprop-2-enoate" "stearyl methacrylate" "2-propenoic acid, 2-methyl-, octadecyl ester" "methacrylic acid, octadecyl ester" "n-octadecyl methacrylate" "octadecyl 2-methylacrylate" "methacrylic acid, stearyl ester" "methacrylic acid octadecyl ester" "methacrylic acid stearyl ester" "poly(octadecyl methacrylate) solution" "2-methyl-2-propenoic acid octadecyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

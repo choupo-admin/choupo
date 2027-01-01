@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, (phenylethylidyne)tris[trimethyl-  (C17H34Si3, CAS 35449-08-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silanePhenylethylidyneTrisTrimethyl;
+formula     C17H34Si3;
+CAS         35449-08-2;
+InChIKey    RRMMCVWTYVTPKU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          322.714;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group C; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group Si; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[2-phenyl-1,1-bis(trimethylsilyl)ethyl]silane" "alpha,alpha,alpha-tris(trimethylsilyl)ethylbenzene" "(2-phenylethane-1,1,1-triyl)tris(trimethylsilane)" "(.alpha.,.alpha.,.alpha.-tris(trimethylsilyl)ethylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

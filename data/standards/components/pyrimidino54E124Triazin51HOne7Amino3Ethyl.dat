@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidino[5,4-e]-1,2,4-triazin-5(1H)-one, 7-amino-3-ethyl-  (C7H8N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidino54E124Triazin51HOne7Amino3Ethyl;
+formula     C7H8N6O;
+InChIKey    CVPIUAAZJXRHIC-UHFFFAOYSA-N;
+MW          192.182;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

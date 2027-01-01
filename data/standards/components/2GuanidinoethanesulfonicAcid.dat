@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Guanidinoethanesulfonic acid  (C3H9N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2GuanidinoethanesulfonicAcid;
+formula     C3H9N3O3S;
+InChIKey    JKLRIMRKZBSSED-UHFFFAOYSA-N;
+MW          167.183;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-methano-1h-inden-5-amine,octahydro-  (C10H17N, CAS 18530-46-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47Methano1hInden5AmineOctahydro;
+formula     C10H17N;
+CAS         18530-46-6;
+InChIKey    CRGOACNDJXEJHP-UHFFFAOYSA-N;
+MW          151.253;      // g/mol
+Tc          741.22;      // K
+Pc          31.847;      // bar
+omega       0.4696;      // -
+Tb          516.08;      // K
+HvapTb      47788.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-143.68 1.4058 -0.001067 3.304e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,7-methano-1h-inden-5-amine, octahydro-, (3ar,4s,5r,7s,7ar)-rel-" "exo-5-aminotetrahydro-endo-dicyclopentadiene" "4,7-methano-1h-inden-5-amine, octahydro-" "tricyclo[5.2.1.0^{2,6}]decan-8-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

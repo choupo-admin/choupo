@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide  (C6H7NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide;
+formula     C6H7NO2S;
+InChIKey    KHBQMWCZKVMBLN-UHFFFAOYSA-N;
+MW          157.187;      // g/mol
+Tb          625.84;      // K
+HvapTb      67459.2;      // J/mol
+Tm          425.41;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5636315  2309.2682  -119.195);
+    Trange        (425.4  645.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2060.4495 -2.1972962 0.00080603718);
+    Trange        (425.4  625.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7557961  0.00210874  0);
+    Trange        (425.4  625.8);
+}
+surfaceTension
+{
+    A     0.075248306;
+    B     0;
+    Tc    962.84;
+    n     1.27213;
+    Tmin  425.4;
+    Tmax  625.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.11.026 doi:10.1021/acs.jced.9b00360"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

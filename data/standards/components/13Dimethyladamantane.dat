@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dimethyladamantane  (C12H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dimethyladamantane;
+formula     C12H20;
+CAS         702-79-4;
+InChIKey    CWNOIUTVJRWADX-UHFFFAOYSA-N;
+MW          164.292;      // g/mol
+Tc          696.00;      // K
+Pc          27.759;      // bar
+omega       0.3432;      // -
+Tb          477.54;      // K
+HvapTb      41855.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8114586  1510.7707  -80.568);
+    Trange        (250.0  497.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1101.673 -0.65400442 -9.7998085e-05);
+    Trange        (250.0  477.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4471604  0.004708164  -3.3566e-06);
+    Trange        (250.0  477.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.919706;
+        B     1853.4628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  477.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8308848;
+        D     -0.00129686;
+        E     0;
+        Tmin  250.0;
+        Tmax  477.5;
+    }
+}
+surfaceTension
+{
+    A     0.052266009;
+    B     0;
+    Tc    734.68;
+    n     1.21078;
+    Tmin  250.0;
+    Tmax  477.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-257.91 2.14424 -0.002253 9.674e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -68630.0;      // J/mol ideal-gas
+    s_298     469.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 2; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group c-CH2; count 6; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 6; } { group CH_ring; count 2; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "adamantane, 1,3-dimethyl-" "tricyclo[3.3.1.1(3,7)]decane, 1,3-dimethyl-" "ambap702-79-4" "1,3-dimethyltricyclo(3.3.1.13,7)decane" "1,3-dimethyltricyclo[3.3.1.1(3,7)]decane" "adamantane,1,3-dimethyl- (6ci,8ci);1,3-dimethyltricyclo[3.3.1.13,7]decane;1,3-dimethyl-adamantane;tricyclo[3.3.1.13,7]decane,1,3-dimethyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.9b00074 doi:10.1021/je4008926 doi:10.1021/je500381c"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2004.06.009"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.9b00074 doi:10.1021/je4008926 doi:10.1021/je500381c"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je500381c"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=201620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

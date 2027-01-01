@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dimethylnonane  (C11H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dimethylnonane;
+formula     C11H24;
+CAS         17302-24-8;
+InChIKey    JZUUOAUSQCXSTN-UHFFFAOYSA-N;
+MW          156.313;      // g/mol
+Tc          617.83;      // K
+Pc          19.613;      // bar
+omega       0.4822;      // -
+Tb          449.49;      // K
+HvapTb      41538.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9427919  1443.3949  -82.8718);
+    Trange        (200.0  469.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1045.9384 -1.1766538 0.00050264847);
+    Trange        (200.0  449.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2973201  0.0017437  0);
+    Trange        (200.0  449.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.299009;
+        B     1286.9866;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  449.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5540696;
+        D     -0.00196202;
+        E     0;
+        Tmin  200.0;
+        Tmax  449.5;
+    }
+}
+surfaceTension
+{
+    A     0.058528986;
+    B     0;
+    Tc    691.52;
+    n     1.64477;
+    Tmin  200.0;
+    Tmax  449.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.515746 1.2515462 -0.00077658564 1.9603362e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -281278.0;      // J/mol ideal gas
+    s_298     561.980;      // J/(mol K) absolute
+    vaporisation { dH_298 52694.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane, 2,4-dimethyl" "agn-pc-0coawo" "nonane, 2,4-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

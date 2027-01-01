@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-chloro-4-methyl-6-methylamino-  (C6H9ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Chloro4Methyl6Methylamino;
+formula     C6H9ClN4;
+InChIKey    GRKBHWUDUVHOQC-UHFFFAOYSA-N;
+MW          172.616;      // g/mol
+Tc          959.47;      // K
+Pc          38.531;      // bar
+omega       0.7294;      // -
+Tb          688.31;      // K
+HvapTb      69825.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2633103  2354.7108  -135.253);
+    Trange        (200.0  708.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4565118  0.00132217  0);
+    Trange        (200.0  688.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

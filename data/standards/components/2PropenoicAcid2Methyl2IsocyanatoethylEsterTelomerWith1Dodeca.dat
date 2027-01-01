@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propenoic acid, 2-methyl-, 2-isocyanatoethyl ester, telomer with 1-dodecanethiol and ethenylbenzene  (C27H43NO3S, CAS 70942-11-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PropenoicAcid2Methyl2IsocyanatoethylEsterTelomerWith1Dodeca;
+formula     C27H43NO3S;
+CAS         70942-11-9;
+InChIKey    GAFLKVDGJKSDHV-UHFFFAOYSA-N;
+MW          461.705;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2SH; count 1; } { group COO; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 2; } { group CH2; count 13; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group dCd; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecane-1-thiol;ethenylbenzene;2-isocyanatoethyl 2-methylprop-2-enoate" "2-isocyanatoethyl methacrylate, styrene, dodecanethiol telomer" );
+// formation datum unavailable (element entropy missing): dHf_298=-630460.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

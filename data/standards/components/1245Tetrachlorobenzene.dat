@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-tetrachlorobenzene  (C6H2Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrachlorobenzene;
+formula     C6H2Cl4;
+CAS         95-94-3;
+InChIKey    JHBKHLUZVFWLAG-UHFFFAOYSA-N;
+MW          215.882;      // g/mol
+Tc          759.26;      // K
+Pc          36.465;      // bar
+omega       0.4253;      // -
+Tb          517.96;      // K
+HvapTb      45711.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0614937  1848.2634  -62.249);
+    Trange        (420.0  538.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1909.4147 -1.2429227 0.00031886894);
+    Trange        (420.0  518.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0618623  0.00085517  0);
+    Trange        (420.0  518.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.834743;
+        B     1471.032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  518.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9420374;
+        D     -0.00101218;
+        E     0;
+        Tmin  420.0;
+        Tmax  518.0;
+    }
+}
+surfaceTension
+{
+    A     0.054314167;
+    B     0;
+    Tc    796.86;
+    n     0.902564;
+    Tmin  420.0;
+    Tmax  518.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.203645 0.61285876 -0.00059158524 2.2259455e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33350.0;      // J/mol ideal gas
+    s_298     388.068;      // J/(mol K) absolute
+    vaporisation { dH_298 56522.8; }
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4,5-tetrakis(chloranyl)benzene" "s-tetrachlorobenzene" "benzene, 1,2,4,5-tetrachloro-" "benzene tetrachloride" "tetrachlorobenzene" "benzene, tetrachloro-" "1,2,4,5-tetrachlorbenzol" "1,2,4,5-tetrachlorbenzol [russian]" "1,4,5-tetrachlorobenzene" "1,2,4,5-tetrachloro-benzene" "i104" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-2-methylpentane  (C6H13Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2Methylpentane;
+formula     C6H13Br;
+CAS         4283-80-1;
+InChIKey    JXHHVVMPTVKBGI-UHFFFAOYSA-N;
+MW          165.074;      // g/mol
+Tc          603.14;      // K
+Pc          34.359;      // bar
+omega       0.3273;      // -
+Tb          404.45;      // K
+HvapTb      35997.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9583483  1359.1886  -60.579);
+    Trange        (200.0  424.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1474.4736 -1.3545853 0.0004986784);
+    Trange        (200.0  404.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9834086  0.00135415  0);
+    Trange        (200.0  404.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.788756;
+        B     1129.1639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9257318;
+        D     -0.00157281;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+surfaceTension
+{
+    A     0.064821375;
+    B     0;
+    Tc    622.23;
+    n     1.40787;
+    Tmin  200.0;
+    Tmax  404.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -182616.0;      // J/mol ideal gas
+    s_298     414.751;      // J/(mol K) absolute
+    vaporisation { dH_298 40280.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.848 0.73786 -0.0005458 1.662e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanyl-2-methyl-pentane" "pentane, 2-bromo-2-methyl-" "tert-hexane, bromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

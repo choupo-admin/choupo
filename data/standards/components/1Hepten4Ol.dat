@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Hepten-4-ol  (C7H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hepten4Ol;
+formula     C7H14O;
+CAS         3521-91-3;
+InChIKey    AQTUHJABKZECGA-UHFFFAOYSA-N;
+MW          114.188;      // g/mol
+Tc          585.50;      // K
+Pc          32.728;      // bar
+omega       0.7535;      // -
+Tb          426.59;      // K
+HvapTb      47363.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5274634  1503.9636  -93.9835);
+    Trange        (200.0  446.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1182.1448 -1.3538146 0.00059108388);
+    Trange        (200.0  426.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8234273  0.00280213  0);
+    Trange        (200.0  426.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.110556;
+        B     2786.5417;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  426.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.468471;
+        D     -0.00157;
+        E     0;
+        Tmin  200.0;
+        Tmax  426.6;
+    }
+}
+surfaceTension
+{
+    A     0.059846257;
+    B     0;
+    Tc    656.29;
+    n     1.3764;
+    Tmin  200.0;
+    Tmax  426.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.349448 0.80117858 -0.00050466138 1.2874236e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -231191.0;      // J/mol ideal gas
+    s_298     457.397;      // J/(mol K) absolute
+    vaporisation { dH_298 59779.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hept-1-en-4-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

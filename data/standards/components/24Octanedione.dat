@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Octadione  (C8H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Octanedione;
+formula     C8H14O2;
+CAS         14090-87-0;
+InChIKey    GJYXGIIWJFZCLN-UHFFFAOYSA-N;
+MW          142.198;      // g/mol
+Tc          650.81;      // K
+Pc          28.905;      // bar
+omega       0.6588;      // -
+Tb          471.95;      // K
+HvapTb      46994.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5819778  1900.2856  -56.7021);
+    Trange        (200.0  492.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1252.1565 -1.213917 0.00045743252);
+    Trange        (200.0  472.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1934498  0.00148162  0);
+    Trange        (200.0  472.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.544239;
+        B     1480.3613;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4094356;
+        D     -0.00165697;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.0;
+    }
+}
+surfaceTension
+{
+    A     0.063348126;
+    B     0;
+    Tc    726.08;
+    n     1.38296;
+    Tmin  200.0;
+    Tmax  472.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.491059 0.87038111 -0.00054748719 1.3643223e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -435296.0;      // J/mol ideal gas
+    s_298     519.602;      // J/(mol K) absolute
+    vaporisation { dH_298 58297.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octane-2,4-dione" "valerylacetone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

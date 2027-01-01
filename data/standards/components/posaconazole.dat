@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: posaconazole  (C37H42F2N8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        posaconazole;
+formula     C37H42F2N8O4;
+InChIKey    RAGOYPUPXAKGKH-XAKZXMRKSA-N;
+MW          700.791;      // g/mol
+Tm          444.60;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00179"; confidence measured; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, bis(2-chloroethoxy)methyl-  (C5H11Cl2O2Si, CAS 18147-17-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneBis2ChloroethoxyMethyl;
+formula     C5H11Cl2O2Si;
+CAS         18147-17-6;
+InChIKey    ITPGCYGWDOEMIG-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          202.126;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-chloroethyloxy)-methyl-silicon" "methylbis(2-chloroethoxy)silane" "bis(2-chloroethoxy)methylsilane" "bis(2-chloroethoxy)-methylsilicon" "bis(2-chloroethoxy)(methyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

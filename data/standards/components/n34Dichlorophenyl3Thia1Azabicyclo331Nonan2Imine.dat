@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3,4-dichlorophenyl)-3-thia-1-azabicyclo[3.3.1]nonan-2-imine  (C13H14Cl2N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n34Dichlorophenyl3Thia1Azabicyclo331Nonan2Imine;
+formula     C13H14Cl2N2S;
+InChIKey    NYCSZYVBMGKGEO-UHFFFAOYSA-N;
+MW          301.229;      // g/mol
+Tc          971.51;      // K
+Pc          24.219;      // bar
+omega       0.7235;      // -
+Tb          721.02;      // K
+HvapTb      71241.6;      // J/mol
+Tm          370.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1874808  2443.0674  -136.805);
+    Trange        (370.9  741.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1628.5748 -1.2943736 0.00037627388);
+    Trange        (370.9  721.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.09.042"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

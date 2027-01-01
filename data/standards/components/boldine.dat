@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: boldine  (C19H21NO4, CAS 476-70-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        boldine;
+formula     C19H21NO4;
+CAS         476-70-0;
+InChIKey    LZJRNLRASBVRRX-ZDUSSCGKSA-N;
+MW          327.38;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-84.41 2.00776 -0.00172892 6.22e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 4; } { group ACCH2; count 2; } { group ACCH; count 1; } { group ACOH; count 2; } { group CH3O; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 7; } { group ACOH; count 2; } { group CH3O; count 2; } { group CH3N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 9; } { group OH_phenol; count 2; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(6as)-1,10-dimethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-2,9-diol" "uniboldina" "boldin" "boldine chloroform" "(s)-boldine" "1,10-dimethoxy-2,9-dihydroxyaporphine" "1,10-dimethoxy-6a-alpha-aporphine-2,9-diol" "6a-alpha-aporphine-2,9-diol, 1,10-dimethoxy-" "4h-dibenzo(de,g)quinoline-2,9-diol, 5,6,6a,7-tetrahydro-1,10-dimethoxy-6-methyl-, (6as)-" "4h-dibenzo(de,g)quinoline-2,9-diol, 5,6,6a,7-tetrahydro-1,10-dimethoxy-6-methyl-, (s)-" "aprophine alkaloid" "2,9-dihydroxy-1,10-dimethoxyaporphine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -393050.0;      // J/mol ideal-gas
+    s_298     565.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=30720.0"; }
+}

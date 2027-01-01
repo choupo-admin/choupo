@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromoheptane  (C7H15Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromoheptane;
+formula     C7H15Br;
+CAS         1974-05-6;
+InChIKey    MLHXKYLLJRLHGH-UHFFFAOYSA-N;
+MW          179.101;      // g/mol
+Tc          627.89;      // K
+Pc          30.423;      // bar
+omega       0.4412;      // -
+Tb          436.39;      // K
+HvapTb      40402.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0897367  1505.1008  -67.855);
+    Trange        (200.0  456.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1451.7741 -1.2852619 0.00045470033);
+    Trange        (200.0  436.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1907444  0.00111101  0);
+    Trange        (200.0  436.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.1503;
+        B     1283.2098;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  436.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8338788;
+        D     -0.00147851;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.4;
+    }
+}
+surfaceTension
+{
+    A     0.06207315;
+    B     0;
+    Tc    671.37;
+    n     1.39012;
+    Tmin  200.0;
+    Tmax  436.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.708991 0.8287819 -0.00053471166 1.4254743e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -182014.0;      // J/mol ideal gas
+    s_298     472.750;      // J/(mol K) absolute
+    vaporisation { dH_298 48257.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylheptane" "3-heptyl bromide" "3-bromoheptane;3-heptyl bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

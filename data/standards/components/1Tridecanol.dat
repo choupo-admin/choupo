@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tridecanol  (C13H28O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Tridecanol;
+formula     C13H28O;
+CAS         112-70-9;
+InChIKey    XFRVVPUIAFSTFO-UHFFFAOYSA-N;
+MW          200.366;      // g/mol
+Tc          697.81;      // K
+Pc          17.743;      // bar
+omega       1.0539;      // -
+Tb          550.40;      // K
+HvapTb      60588.5;      // J/mol
+Tm          304.36;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4622737  1901.1538  -123.804);
+    Trange        (304.4  570.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1085.3717 -0.94005287 0.00030853813);
+    Trange        (304.4  550.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9704996  0.005119644  -3.7976e-06);
+    Trange        (304.4  550.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.882158;
+        B     3223.8286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  304.4;
+        Tmax  550.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3736172;
+        D     -0.00144114;
+        E     0;
+        Tmin  304.4;
+        Tmax  550.4;
+    }
+}
+surfaceTension
+{
+    A     0.048576217;
+    B     0;
+    Tc    846.77;
+    n     1.2945;
+    Tmin  304.4;
+    Tmax  550.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.638 1.27282 -0.0007138 1.533e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -463880.0;      // J/mol ideal-gas
+    s_298     713.27;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecan-1-ol" "tridecanol" "tridecyl alcohol" "n-tridecan-1-ol" "n-tridecanol" "n-tridecyl alcohol" "fatty alcohol c-13" "alcohols, c12-14" "agn-pc-00gu0s" "tridecanol  (mixture of isomers)" "22758-82-3 (tri-aluminum salt)" "tridecyl alcohol,mix prim alcohols" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je025524o"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je025524o"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-78240.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

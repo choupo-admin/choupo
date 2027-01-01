@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluoroethyl ethyl ether  (C4H5F5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethoxy11222Pentafluoroethane;
+formula     C4H5F5O;
+CAS         22052-81-9;
+InChIKey    CRJVPUWOURIOCW-UHFFFAOYSA-N;
+MW          164.073;      // g/mol
+Tc          436.45;      // K
+Pc          30.659;      // bar
+omega       0.3720;      // -
+Tb          298.73;      // K
+HvapTb      27891.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1554963  1054.8364  -44.5377);
+    Trange        (200.0  318.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2549.2074 -5.9026552 0.0046651774);
+    Trange        (200.0  298.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8153528  0.00201297  0);
+    Trange        (200.0  298.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.213461;
+        B     950.23193;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  298.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5696564;
+        D     -0.00353908;
+        E     0;
+        Tmin  200.0;
+        Tmax  298.7;
+    }
+}
+surfaceTension
+{
+    A     0.30062953;
+    B     0;
+    Tc    459.58;
+    n     3.23625;
+    Tmin  200.0;
+    Tmax  298.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.0746688 0.69065358 -0.00058811948 1.9869994e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1320345.5;      // J/mol ideal gas
+    s_298     410.915;      // J/(mol K) absolute
+    vaporisation { dH_298 26216.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2O; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2O; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 2; } { group F; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethoxy-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethyl pentafluoroethyl ether" "pentafluoroethyl ethyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

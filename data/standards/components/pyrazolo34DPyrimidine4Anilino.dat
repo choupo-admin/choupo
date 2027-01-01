@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-anilino-  (C11H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Anilino;
+formula     C11H9N5;
+InChIKey    UOIOGRJMBMHOJZ-UHFFFAOYSA-N;
+MW          211.228;      // g/mol
+Tc          994.01;      // K
+Pc          42.166;      // bar
+omega       0.8688;      // -
+Tb          722.81;      // K
+HvapTb      41609.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7216031  1773.0753  -69.9545);
+    Trange        (200.0  742.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6500256  0.00110421  0);
+    Trange        (200.0  722.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

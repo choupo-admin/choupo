@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (-)-Ambroxide  (C16H28O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ambroxide;
+formula     C16H28O;
+InChIKey    YPZUZOLGGMJZJO-LQKXBSAESA-N;
+MW          236.399;      // g/mol
+Tc          833.81;      // K
+Pc          20.586;      // bar
+omega       0.4566;      // -
+Tb          601.29;      // K
+HvapTb      56771.6;      // J/mol
+Tm          346.98;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0005331  1945.747  -114.226);
+    Trange        (347.0  621.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1161.9508 -0.73967635 0.0001858797);
+    Trange        (347.0  601.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5993368  0.0013183  0);
+    Trange        (347.0  601.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.999239;
+        B     2946.9053;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  347.0;
+        Tmax  601.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0115776;
+        D     -0.00042732;
+        E     0;
+        Tmin  347.0;
+        Tmax  601.3;
+    }
+}
+surfaceTension
+{
+    A     0.042666657;
+    B     0;
+    Tc    925.07;
+    n     1.06189;
+    Tmin  347.0;
+    Tmax  601.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.09.012"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2018.09.012"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

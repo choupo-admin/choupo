@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Sulfanilamido-2,4-dimethylpyrimidine  (C12H14N4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Sulfanilamido24Dimethylpyrimidine;
+formula     C12H14N4O2S;
+InChIKey    BQNMYNCENJIWSY-UHFFFAOYSA-N;
+MW          278.330;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

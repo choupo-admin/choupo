@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarboxylic acid, 3-hydroxy-  (C6H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarboxylicAcid3Hydroxy;
+formula     C6H5NO3;
+InChIKey    BRARRAHGNDUELT-UHFFFAOYSA-N;
+MW          139.110;      // g/mol
+Tc          809.91;      // K
+Pc          66.748;      // bar
+omega       0.9771;      // -
+Tb          579.79;      // K
+HvapTb      66515.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.801389  2225.2032  -115.787);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1804.6092 -1.7380341 0.00063126245);
+    Trange        (200.0  579.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8474317  0.00192215  0);
+    Trange        (200.0  579.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

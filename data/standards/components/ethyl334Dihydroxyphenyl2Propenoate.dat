@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-(3,4-dihydroxyphenyl)-2-propenoate  (C11H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl334Dihydroxyphenyl2Propenoate;
+formula     C11H12O4;
+InChIKey    WDKYDMULARNCIS-XQRVVYSFSA-N;
+MW          208.213;      // g/mol
+Tc          865.76;      // K
+Pc          39.655;      // bar
+omega       1.0802;      // -
+Tb          648.59;      // K
+HvapTb      72238.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5542928  2306.5673  -141.489);
+    Trange        (430.0  668.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1718.641 -1.6797926 0.00057360458);
+    Trange        (430.0  648.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6054833  0.0011675  0);
+    Trange        (430.0  648.6);
+}
+surfaceTension
+{
+    A     0.063503597;
+    B     0;
+    Tc    997.82;
+    n     1.11412;
+    Tmin  430.0;
+    Tmax  648.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

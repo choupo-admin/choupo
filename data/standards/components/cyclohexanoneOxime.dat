@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanone oxime  (C6H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanoneOxime;
+formula     C6H11NO;
+InChIKey    VEZUQRBDRNJBJY-UHFFFAOYSA-N;
+MW          113.160;      // g/mol
+Tc          679.42;      // K
+Pc          39.456;      // bar
+omega       0.7216;      // -
+Tb          485.99;      // K
+HvapTb      54316.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9285066  2017.3869  -76.1804);
+    Trange        (370.0  506.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1248.5675 -0.91786543 0.00026439376);
+    Trange        (370.0  486.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8309359  0.00213398  0);
+    Trange        (370.0  486.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.002939;
+        B     2588.5903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  486.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5177224;
+        D     -0.00113403;
+        E     0;
+        Tmin  370.0;
+        Tmax  486.0;
+    }
+}
+surfaceTension
+{
+    A     0.049741494;
+    B     0;
+    Tc    747.67;
+    n     0.681075;
+    Tmin  370.0;
+    Tmax  486.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.448859 0.55274263 -0.00034631259 8.4235943e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je700546r"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700546r"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

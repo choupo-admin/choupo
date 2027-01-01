@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxybenzoic acid  (C7H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydroxybenzoicAcid;
+formula     C7H6O4;
+CAS         303-38-8;
+InChIKey    GLDQAMYCGOIJDV-UHFFFAOYSA-N;
+MW          154.121;      // g/mol
+Tc          861.20;      // K
+Pc          72.802;      // bar
+omega       1.2293;      // -
+Tb          632.05;      // K
+HvapTb      76313.9;      // J/mol
+Tm          476.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8201362  2322.9366  -149.555);
+    Trange        (476.4  652.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1839.5663 -1.7593481 0.00058729195);
+    Trange        (476.4  632.1);
+}
+surfaceTension
+{
+    A     0.060972839;
+    B     0;
+    Tc    972.39;
+    n     0.84546;
+    Tmin  476.4;
+    Tmax  632.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643194.0;      // J/mol ideal gas
+    s_298     411.070;      // J/(mol K) absolute
+    vaporisation { dH_298 99326.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.62 0.9499 -0.00097352 3.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)benzoic acid" "o-pyrocatechuic acid" "2-pyrocatechuic acid" "pyrocatechuic acid" "3-hydroxysalicylic acid" "dobk" "benzoic acid, 2,3-dihydroxy-" "dhba" "catecholcarboxylic acid" "2,3 dhb" "2,3-dihydroxybenzoicacid" "2,3-dihydroxy-benzoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900777q"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

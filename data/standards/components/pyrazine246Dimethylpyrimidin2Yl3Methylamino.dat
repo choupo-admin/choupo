@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-(4,6-dimethylpyrimidin-2-yl)-3-methylamino-  (C11H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine246Dimethylpyrimidin2Yl3Methylamino;
+formula     C11H13N5;
+InChIKey    YSROHZWEVRFKHN-UHFFFAOYSA-N;
+MW          215.260;      // g/mol
+Tc          919.89;      // K
+Pc          37.180;      // bar
+omega       0.9172;      // -
+Tb          678.94;      // K
+HvapTb      54969.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6353431  2115.0589  -96.2226);
+    Trange        (200.0  698.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6521271  0.00122401  0);
+    Trange        (200.0  678.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6600502;
+        D     -0.00041919;
+        E     0;
+        Tmin  200.0;
+        Tmax  678.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

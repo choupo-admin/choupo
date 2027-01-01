@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -isopropyl-S-methyl-N ′-tosylisothiourea  (C12H18N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nIsopropylSMethylNTosylisothiourea;
+formula     C12H18N2O2S2;
+InChIKey    OIBKQMUTVYRDQG-UHFFFAOYSA-N;
+MW          286.408;      // g/mol
+Tb          711.04;      // K
+HvapTb      72639.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2399996  2389.0446  -146.824);
+    Trange        (400.0  731.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1647.8802 -1.5607972 0.00051632313);
+    Trange        (400.0  711.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157529.5;      // J/mol ideal gas
+    s_298     621.088;      // J/(mol K) absolute
+    vaporisation { dH_298 56446.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

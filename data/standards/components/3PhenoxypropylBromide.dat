@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromopropyl phenyl ether  (C9H11BrO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3PhenoxypropylBromide;
+formula     C9H11BrO;
+CAS         588-63-6;
+InChIKey    NIDWUZTTXGJFNN-UHFFFAOYSA-N;
+MW          215.090;      // g/mol
+Tc          772.75;      // K
+Pc          34.643;      // bar
+omega       0.5412;      // -
+Tb          541.65;      // K
+HvapTb      55075.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5601536  2115.4185  -77.1753);
+    Trange        (290.0  561.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.5762 -1.3368929 0.00041081941);
+    Trange        (290.0  541.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2705955  0.00127094  0);
+    Trange        (290.0  541.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.315755;
+        B     2064.3047;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  541.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9827374;
+        D     -0.00038458;
+        E     0;
+        Tmin  290.0;
+        Tmax  541.6;
+    }
+}
+surfaceTension
+{
+    A     0.059914637;
+    B     0;
+    Tc    833.31;
+    n     1.01594;
+    Tmin  290.0;
+    Tmax  541.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.53269 0.89460754 -0.00065409697 1.9632716e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -96388.0;      // J/mol ideal gas
+    s_298     500.730;      // J/(mol K) absolute
+    vaporisation { dH_298 71528.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylpropoxybenzene" "(3-bromopropoxy)benzene" "benzene, (3-bromopropoxy)-" "3-bromopropyl phenyl ether" "1-bromo-3-phenoxypropane" "3-bromopropoxybenzene" "ether, 3-bromopropyl phenyl" "3-phenoxybromopropane" "3-bromo-propoxy-benzene" "3-bromo-1-phenoxypropane" "gamma-phenoxypropyl bromide" ".gamma.-phenoxypropyl bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

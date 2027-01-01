@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 2-acetylimino-  (C5H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine2Acetylimino;
+formula     C5H9N3O;
+InChIKey    DNRFPVXCXURUTI-UHFFFAOYSA-N;
+MW          127.147;      // g/mol
+Tc          931.60;      // K
+Pc          53.907;      // bar
+omega       0.7059;      // -
+Tb          649.99;      // K
+HvapTb      72485.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6129191  2368.5619  -135.891);
+    Trange        (200.0  670.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1712.156 -1.8761888 0.00073742822);
+    Trange        (200.0  650.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0264126  0.0016376  0);
+    Trange        (200.0  650.0);
+}
+surfaceTension
+{
+    A     0.089726624;
+    B     0;
+    Tc    999.99;
+    n     1.57732;
+    Tmin  200.0;
+    Tmax  650.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

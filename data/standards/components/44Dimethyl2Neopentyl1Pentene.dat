@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-dimethyl-2-neopentyl-1-pentene  (C12H24, CAS 141-70-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Dimethyl2Neopentyl1Pentene;
+formula     C12H24;
+CAS         141-70-8;
+InChIKey    TUFZRYOCZCLYJO-UHFFFAOYSA-N;
+MW          168.324;      // g/mol
+Tc          652.03;      // K
+Pc          19.153;      // bar
+omega       0.3557;      // -
+Tb          464.26;      // K
+HvapTb      39124.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.648 1.37542 -0.0009978 2.946e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,6,6-tetramethyl-4-methylidene-heptane" "heptane, 2,2,6,6-tetramethyl-4-methylene-" "2,2,6,6-tetramethyl-4-methylideneheptane" "3-acetyloxazolidin-2-one" "2-neopentyl-4,4-dimethylpentene-1" "2,2,6,6-tetramethyl-4-methyleneheptane" "heptane,2,2,6,6-tetramethyl-4-methylene-" "2-(2,2-dimethylpropyl)-4,4-dimethylpent-1-ene" "1-pentene,4,4-dimethyl-2-neopentyl- (6ci,7ci,8ci);ethylene, 1,1-dineopentyl- (4ci);1,1-dineopentylethylene;2,2,6,6-tetramethyl-4-methyleneheptane;2-neopentyl-4,4-dimethyl-1-pentene;4,4-dimethyl-2-neopentyl-1-pentene;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -192870.0;      // J/mol ideal-gas
+    s_298     536.92;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=135130.0"; }
+}

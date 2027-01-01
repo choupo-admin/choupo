@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-formyl-3-hydroxy-  (C6H5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Formyl3Hydroxy;
+formula     C6H5NO2;
+InChIKey    ICDSWZBXIZCMHR-UHFFFAOYSA-N;
+MW          123.111;      // g/mol
+Tc          715.51;      // K
+Pc          65.141;      // bar
+omega       0.7014;      // -
+Tb          492.27;      // K
+HvapTb      48094.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4790392  1930.2579  -60.7644);
+    Trange        (200.0  512.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8335169  0.00171261  0);
+    Trange        (200.0  492.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.029992;
+        B     1982.0631;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  492.3;
+    }
+}
+surfaceTension
+{
+    A     0.069280316;
+    B     0;
+    Tc    757.34;
+    n     0.795472;
+    Tmin  200.0;
+    Tmax  492.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

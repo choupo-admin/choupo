@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrido[3,2-f] [1,7]phenanthroline  (C15H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrido32F17Phenanthroline;
+formula     C15H9N3;
+InChIKey    ZYKDOZFGHIXSDZ-UHFFFAOYSA-N;
+MW          231.258;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.799948;
+        B     3143.8882;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.091725883;
+    B     0;
+    Tc    1153.85;
+    n     2.39019;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -112,8 +112,17 @@ surfaceTension
     Tmax  304.95;
 }
 
+InChIKey    OTMSDBZUPAUEDD-UHFFFAOYSA-N;
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.0843341  0.00120453  0);
+    Trange        (200.0  230.0);
+}
+
 provenance
 {
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je300762m"; confidence measured; }
     surfaceTension
     {
         origin        fitted;

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(4-methoxyphenyl)benzenesulfonamide  (C13H14N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN4MethoxyphenylBenzenesulfonamide;
+formula     C13H14N2O3S;
+InChIKey    PKCILPHWDZXVQT-UHFFFAOYSA-N;
+MW          278.326;      // g/mol
+Tm          467.40;      // K
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228386.0;      // J/mol ideal gas
+    s_298     571.644;      // J/(mol K) absolute
+    vaporisation { dH_298 226409.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

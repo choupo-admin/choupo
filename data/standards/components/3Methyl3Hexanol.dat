@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-3-hexanol  (C7H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl3Hexanol;
+formula     C7H16O;
+CAS         597-96-6;
+InChIKey    KYWJZCSJMOILIZ-UHFFFAOYSA-N;
+MW          116.204;      // g/mol
+Tc          569.19;      // K
+Pc          31.597;      // bar
+omega       0.7036;      // -
+Tb          412.76;      // K
+HvapTb      43777.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3048984  1377.1332  -92.4404);
+    Trange        (200.0  432.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1127.3888 -1.2293703 0.00051865367);
+    Trange        (200.0  412.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8837814  0.00270098  0);
+    Trange        (200.0  412.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.239968;
+        B     2887.9563;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  412.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6358472;
+        D     -0.00143524;
+        E     0;
+        Tmin  200.0;
+        Tmax  412.8;
+    }
+}
+surfaceTension
+{
+    A     0.053742041;
+    B     0;
+    Tc    635.02;
+    n     1.25726;
+    Tmin  200.0;
+    Tmax  412.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.009092 0.79926907 -0.00047970888 1.1432358e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -374940.5;      // J/mol ideal gas
+    s_298     445.958;      // J/(mol K) absolute
+    vaporisation { dH_298 58781.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylhexan-3-ol" "3-hexanol, 3-methyl-" "2-ethyl-2-pentanol" "3-methyl-hexanol-(3) [german]" "3-methyl-hexanol-(3)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

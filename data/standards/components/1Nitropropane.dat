@@ -123,8 +123,20 @@ groups
     unifac ( { group CH2; count 1; } { group CH2NO2; count 1; } { group CH3; count 1; } );   // derived from structure CCCN(=O)=O by bin/curate/unifac_groups.py
 }
 
+InChIKey    JSZOAYXJRCEYSX-UHFFFAOYSA-N;
+surfaceTension
+{
+    A     0.066823145;
+    B     0;
+    Tc    641.25;
+    n     1.22282;
+    Tmin  200.0;
+    Tmax  416.8;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

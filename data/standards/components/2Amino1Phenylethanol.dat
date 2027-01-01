@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (2-amino-1-hydroxy)ethyl-  (C8H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino1Phenylethanol;
+formula     C8H11NO;
+CAS         7568-93-6;
+InChIKey    ULSIYEODSMZIPX-UHFFFAOYSA-N;
+MW          137.182;      // g/mol
+Tc          733.40;      // K
+Pc          44.563;      // bar
+omega       0.9339;      // -
+Tb          535.87;      // K
+HvapTb      60486.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7957588  2085.4024  -100.509);
+    Trange        (340.0  555.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1493.4002 -1.4940944 0.0005459403);
+    Trange        (340.0  535.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1665382  0.00171525  0);
+    Trange        (340.0  535.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.33135;
+        B     4199.4487;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  535.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6097148;
+        D     -0.00031976;
+        E     0;
+        Tmin  340.0;
+        Tmax  535.9;
+    }
+}
+surfaceTension
+{
+    A     0.06067883;
+    B     0;
+    Tc    824.42;
+    n     0.843103;
+    Tmin  340.0;
+    Tmax  535.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126795.5;      // J/mol ideal gas
+    s_298     431.432;      // J/(mol K) absolute
+    vaporisation { dH_298 78867.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.189 0.7867 -0.0005196 1.298e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-1-phenyl-ethanol" "phenylethanolamine" "2-hydroxy-2-phenylethylamine" "bisnorephedrine" "beta-hydroxyphenethylamine" "beta-phenethanolamine" "phenethanolamine" "alpha-(aminomethyl)benzyl alcohol" "2-phenyl-2-hydroxyethylamine" "phenylethanolamin" "2-amino-1-phenyl-1-ethanol" "beta-hydroxy-beta-phenylethylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

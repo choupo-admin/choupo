@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroethyl orthoformate  (C7H13Cl3O3, CAS 18719-58-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroethylOrthoformate;
+formula     C7H13Cl3O3;
+CAS         18719-58-9;
+InChIKey    RKHRVKJTCSHZCR-UHFFFAOYSA-N;
+MW          251.528;      // g/mol
+Tc          724.80;      // K
+Pc          23.935;      // bar
+omega       0.7297;      // -
+Tb          538.87;      // K
+HvapTb      51173.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (110.016 0.5055 -8.84e-05 -6.58e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group CH2O; count 3; } { group CH2Cl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH2O; count 3; } { group CH2Cl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group CH; count 1; } { group Cl; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[bis(2-chloroethyloxy)methoxy]-2-chloranyl-ethane" "tris(2-chloroethyl) orthoformate" "tris(chloroethyl)orthoformate" "tris-(2-chloroethyl)orthoformate" "1-[bis(2-chloroethoxy)methoxy]-2-chloroethane" "orthoformic acid, tris(2-chloroethyl) ester" "ethane, 1,1',1''-(methylidynetris(oxy))tris(2-chloro-" "ethane, 1,1',1''-[methylidynetris(oxy)]tris[2-chloro-" "rkhrvkjtcshzcr-uhfffaoysa-" "ethane,1',1''-[methylidynetris(oxy)]tris[2-chloro-" "ethane,1,1',1''-[methylidynetris(oxy)]tris[2-chloro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -636970.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     553.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345170.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

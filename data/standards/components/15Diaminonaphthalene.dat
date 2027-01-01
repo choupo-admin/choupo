@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diaminonaphthalene  (C10H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Diaminonaphthalene;
+formula     C10H10N2;
+CAS         2243-62-1;
+InChIKey    KQSABULTKYLFEV-UHFFFAOYSA-N;
+MW          158.204;      // g/mol
+Tc          967.96;      // K
+Pc          43.397;      // bar
+omega       0.7141;      // -
+Tb          686.81;      // K
+HvapTb      59005.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7773843  2177.2226  -109.557);
+    Trange        (470.0  706.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3193247  0.00130657  0);
+    Trange        (470.0  686.8);
+}
+surfaceTension
+{
+    A     0.066467601;
+    B     0;
+    Tc    1056.64;
+    n     1.05479;
+    Tmin  470.0;
+    Tmax  686.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.048294 0.98004366 -0.00072824011 2.1650033e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145441.0;      // J/mol ideal gas
+    s_298     373.198;      // J/(mol K) absolute
+    vaporisation { dH_298 93825.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene-1,5-diamine" "1,5-naphthalenediamine" "1,5-naphthylenediamine" "1,5-napthalenediamine" "1,5-diamino naphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

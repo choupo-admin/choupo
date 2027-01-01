@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Norazine  (C7H12ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        norazine;
+formula     C7H12ClN5;
+InChIKey    KLJYRZOFJHYOCO-UHFFFAOYSA-N;
+MW          201.658;      // g/mol
+Tc          903.43;      // K
+Pc          28.750;      // bar
+omega       0.7536;      // -
+Tb          664.60;      // K
+HvapTb      61266.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9701194  2169.1818  -117.43);
+    Trange        (200.0  684.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5305587  0.00133981  0);
+    Trange        (200.0  664.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.552254;
+        B     4539.0332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl iodoacetate  (C4H7IO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylIodoacetate;
+formula     C4H7IO2;
+CAS         623-48-3;
+InChIKey    MFFXVVHUKRKXCI-UHFFFAOYSA-N;
+MW          214.002;      // g/mol
+Tc          678.64;      // K
+Pc          38.151;      // bar
+omega       0.3987;      // -
+Tb          458.53;      // K
+HvapTb      44513.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5072344  1832.3692  -51.4728);
+    Trange        (200.0  478.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2232.044 -1.9694359 0.00069043424);
+    Trange        (200.0  458.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0586355  0.00105123  0);
+    Trange        (200.0  458.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.350794;
+        B     1521.6134;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8013982;
+        D     -0.00127674;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.5;
+    }
+}
+surfaceTension
+{
+    A     0.071542317;
+    B     0;
+    Tc    705.43;
+    n     1.17504;
+    Tmin  200.0;
+    Tmax  458.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.387174 0.4428435 -0.00028469396 7.15547e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -366989.0;      // J/mol ideal gas
+    s_298     428.063;      // J/(mol K) absolute
+    vaporisation { dH_298 54837.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group I; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-iodanylethanoate" "acetic acid, iodo-, ethyl ester" "ethyl monoiodoacetate" "iodoacetic acid, ethyl ester" "ethyl 2-iodoacetate" "acetic acid, 2-iodo-, ethyl ester" "s 9" "ethylester kyseliny jodoctove" "acetic acid, 2-iodo-,ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

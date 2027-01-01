@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinoline, 5-amino-  (C9H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminoisoquinoline;
+formula     C9H8N2;
+CAS         1125-60-6;
+InChIKey    DTVYNUOOZIKEEX-UHFFFAOYSA-N;
+MW          144.177;      // g/mol
+Tc          889.54;      // K
+Pc          46.721;      // bar
+omega       0.5738;      // -
+Tb          612.83;      // K
+HvapTb      58941.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2210001  2167.5345  -98.6217);
+    Trange        (200.0  632.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0823216  0.00153589  0);
+    Trange        (200.0  612.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.513044;
+        B     2948.8503;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7854602;
+        D     5.441e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  612.8;
+    }
+}
+surfaceTension
+{
+    A     0.075250988;
+    B     0;
+    Tc    942.82;
+    n     1.0453;
+    Tmin  200.0;
+    Tmax  612.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.720202 0.84811082 -0.00064593635 1.9606612e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   201916.5;      // J/mol ideal gas
+    s_298     371.547;      // J/(mol K) absolute
+    vaporisation { dH_298 79809.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACNH2; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isoquinolin-5-amine" "5-isoquinolinamine" "isoquinoline, 5-amino-" "isoquinolin-5-ylamine" "5-isoquinolylamine" "5iq" "5-aminoisoquinolin" "isoquinol-5-ylamine" "5-amino isoquinoline" "5-amino-isoquinoline" "isoquinoline, 5-amino- (8ci)" "u223" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

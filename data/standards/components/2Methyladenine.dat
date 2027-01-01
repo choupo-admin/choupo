@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyladenine  (C6H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyladenine;
+formula     C6H7N5;
+InChIKey    SMADWRYCYBUIKH-UHFFFAOYSA-N;
+MW          149.157;      // g/mol
+Tc          998.61;      // K
+Pc          66.748;      // bar
+omega       0.8288;      // -
+Tb          700.10;      // K
+HvapTb      60173.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8075873  2254.0168  -107.226);
+    Trange        (200.0  720.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3025818  0.00139132  0);
+    Trange        (200.0  700.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

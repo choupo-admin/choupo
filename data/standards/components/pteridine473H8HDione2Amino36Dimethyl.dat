@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-4,7(3H,8H)-dione, 2-amino-3,6-dimethyl-  (C8H9N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine473H8HDione2Amino36Dimethyl;
+formula     C8H9N5O2;
+InChIKey    XYRDZWWFMSGFHP-UHFFFAOYSA-N;
+MW          207.193;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.49597515 0.77735269 -0.00046380218 8.407486e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

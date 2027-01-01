@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adenosine, N(6)-(3-methyl-2-butenyl)-  (C15H21N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adenosineN63Methyl2Butenyl;
+formula     C15H21N5O4;
+InChIKey    USVMJSALORZVDV-SDBHATRESA-N;
+MW          335.364;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

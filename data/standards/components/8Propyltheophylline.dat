@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-propyltheophylline  (C10H14N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Propyltheophylline;
+formula     C10H14N4O2;
+InChIKey    LMQXNURVVYWBSR-UHFFFAOYSA-N;
+MW          222.248;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

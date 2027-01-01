@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-leucine  (C6H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lLeucine;
+formula     C6H13NO2;
+CAS         61-90-5;
+InChIKey    ROHFNLRQFUQHCH-YFKPBYRVSA-N;
+MW          131.175;      // g/mol
+Tc          711.04;      // K
+Pc          37.546;      // bar
+omega       0.8110;      // -
+Tb          517.13;      // K
+HvapTb      61390.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1289543  2188.9846  -89.866);
+    Trange        (370.0  537.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0223948  0.00186296  0);
+    Trange        (370.0  517.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5156928;
+        D     -0.00114116;
+        E     0;
+        Tmin  370.0;
+        Tmax  517.1;
+    }
+}
+surfaceTension
+{
+    A     0.04626372;
+    B     0;
+    Tc    795.59;
+    n     0.827729;
+    Tmin  370.0;
+    Tmax  517.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5027642 0.71042567 -0.00039545794 7.6139192e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491055.5;      // J/mol ideal gas
+    s_298     485.228;      // J/(mol K) absolute
+    vaporisation { dH_298 74045.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-4-methyl-pentanoic acid" "leucine" "(s)-leucine" "(s)-2-amino-4-methylpentanoic acid" "leucinum" "(2s)-alpha-leucine" "l-alpha-aminoisocaproic acid" "(s)-2-amino-4-methylvaleric acid" "2-amino-4-methylvaleric acid" "(s)-(+)-leucine" "leucin [german]" "(2s)-2-amino-4-methylpentanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Butanediol di-methanesulfonate  (C6H14O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14ButanediolDiMethanesulfonate;
+formula     C6H14O6S2;
+InChIKey    COVZYZSDYWQREU-UHFFFAOYSA-N;
+MW          246.292;      // g/mol
+Tb          658.76;      // K
+HvapTb      53215.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5892301  2004.8634  -99.2944);
+    Trange        (390.0  678.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.976309;
+        B     4229.9688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  658.8;
+    }
+}
+surfaceTension
+{
+    A     0.074853157;
+    B     0;
+    Tc    1013.48;
+    n     1.54944;
+    Tmin  390.0;
+    Tmax  658.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

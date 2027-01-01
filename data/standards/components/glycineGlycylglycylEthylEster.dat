@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycine, glycylglycyl-, ethyl ester  (C8H15N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineGlycylglycylEthylEster;
+formula     C8H15N3O4;
+InChIKey    ZAYKMXMHMVCLSJ-UHFFFAOYSA-N;
+MW          217.225;      // g/mol
+Tc          723.55;      // K
+Pc          31.847;      // bar
+omega       1.3919;      // -
+Tb          566.13;      // K
+HvapTb      31607.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.6119642  1318.6283  -60.1804);
+    Trange        (200.0  586.1);
+}
+surfaceTension
+{
+    A     0.12115465;
+    B     0;
+    Tc    870.97;
+    n     1.92105;
+    Tmin  200.0;
+    Tmax  566.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -749010.0;      // J/mol ideal gas
+    s_298     623.508;      // J/(mol K) absolute
+    vaporisation { dH_298 126908.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

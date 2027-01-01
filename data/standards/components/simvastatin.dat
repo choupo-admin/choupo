@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (+)-Simvastatin  (C25H38O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        simvastatin;
+formula     C25H38O5;
+InChIKey    RYMZZMVNJRMUDD-HGQWONQESA-N;
+MW          418.574;      // g/mol
+Tm          413.88;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8286888  -0.00038537  0);
+    Trange        (413.9  550.0);
+}
+surfaceTension
+{
+    A     0.069152078;
+    B     0;
+    Tc    1153.85;
+    n     2.41234;
+    Tmin  413.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.48682 2.4980275 -0.0015843587 3.9364462e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2009.03.006 doi:10.1016/j.fluid.2015.07.055"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

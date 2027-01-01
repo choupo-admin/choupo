@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobenzenesulfonic acid  (C6H7NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzenesulfonicAcid;
+formula     C6H7NO3S;
+InChIKey    HVBSAKJJOYLTQU-UHFFFAOYSA-N;
+MW          173.186;      // g/mol
+Tb          655.33;      // K
+HvapTb      73090.3;      // J/mol
+Tm          561.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5976836  2371.9294  -138.787);
+    Trange        (561.1  675.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500867u"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

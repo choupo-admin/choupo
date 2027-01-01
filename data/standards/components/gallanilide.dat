@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Gallanilide  (C13H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gallanilide;
+formula     C13H11NO4;
+InChIKey    HLVGXGQCLASQJU-UHFFFAOYSA-N;
+MW          245.234;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2252.4125 -3.0907969 0.0013722954);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.13028688;
+    B     0;
+    Tc    1153.85;
+    n     2.97871;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

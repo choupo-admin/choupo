@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, trimethyl(3,3,3-trifluoro-1-propynyl)-  (C6H9F3Si, CAS 6618-09-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneTrimethyl333Trifluoro1Propynyl;
+formula     C6H9F3Si;
+CAS         6618-09-3;
+InChIKey    KPNMUIRDJDHQBD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          166.217;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group C_C; count 1; } { group CF3; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group C; count 1; } { group tC; count 2; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[3,3,3-tris(fluoranyl)prop-1-ynyl]silane" "trimethyl(3,3,3-trifluoroprop-1-ynyl)silane" "trimethyl-(3,3,3-trifluoroprop-1-ynyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

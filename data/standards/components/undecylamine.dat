@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecane, 1-amino-  (C11H25N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecylamine;
+formula     C11H25N;
+CAS         7307-55-3;
+InChIKey    QFKMMXYLAPZKIB-UHFFFAOYSA-N;
+MW          171.328;      // g/mol
+Tc          686.61;      // K
+Pc          20.346;      // bar
+omega       0.7176;      // -
+Tb          516.15;      // K
+HvapTb      50640.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2009079  1772.5627  -93.6242);
+    Trange        (290.0  536.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1082.7083 -1.064285 0.00039069235);
+    Trange        (290.0  516.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4897972  0.00161497  0);
+    Trange        (290.0  516.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.387594;
+        B     1939.3649;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  516.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4797642;
+        D     -0.00138094;
+        E     0;
+        Tmin  290.0;
+        Tmax  516.1;
+    }
+}
+surfaceTension
+{
+    A     0.049226754;
+    B     0;
+    Tc    794.07;
+    n     1.23782;
+    Tmin  290.0;
+    Tmax  516.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.798638 1.3008074 -0.00077858775 1.8251265e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -236033.0;      // J/mol ideal gas
+    s_298     632.955;      // J/(mol K) absolute
+    vaporisation { dH_298 70444.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-1-amine" "1-undecanamine" "n-undecylamine" "1-aminoundecane" "hendecylamine" "1-undecylamine" "monoundecylamine" "undecyl-amine" "n-undecylamin" "1-amino-undecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

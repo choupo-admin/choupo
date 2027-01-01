@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-(4-fluorophenyl)-2-methylamino-  (C11H10FN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine54Fluorophenyl2Methylamino;
+formula     C11H10FN3;
+InChIKey    YIIVBRVVKYTIHA-UHFFFAOYSA-N;
+MW          203.220;      // g/mol
+Tc          967.96;      // K
+Pc          30.524;      // bar
+omega       0.6796;      // -
+Tb          701.24;      // K
+HvapTb      65989.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0042063  2280.8612  -130.807);
+    Trange        (200.0  721.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4480397  0.00134571  0);
+    Trange        (200.0  701.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.362778;
+        B     3742.4055;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  701.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

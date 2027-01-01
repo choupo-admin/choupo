@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-tribromophenol  (C6H3Br3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Tribromophenol;
+formula     C6H3Br3O;
+CAS         118-79-6;
+InChIKey    BSWWXRFVMJHFBN-UHFFFAOYSA-N;
+MW          330.801;      // g/mol
+Tc          875.88;      // K
+Pc          77.353;      // bar
+omega       0.8614;      // -
+Tb          611.18;      // K
+HvapTb      59206.9;      // J/mol
+Tm          366.07;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3295333  2258.104  -88.9277);
+    Trange        (366.1  631.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.318981;
+        B     2433.115;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  366.1;
+        Tmax  611.2;
+    }
+}
+surfaceTension
+{
+    A     0.08161608;
+    B     0;
+    Tc    940.27;
+    n     1.48931;
+    Tmin  366.1;
+    Tmax  611.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.881233 0.58104558 -0.00053535235 1.9074142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -51900.0;      // J/mol ideal-gas
+    s_298     450.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,6-tris(bromanyl)phenol" "tribromophenol" "bromkal pur 3" "bromol" "phenol, 2,4,6-tribromo-" "xeroform" "flammex 3bp" "ta 10" "bismuth tribromophenate" "2,4,6-tbp" "2,6-tribromophenol" "phenol,4,6-tribromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00062"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-18870.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

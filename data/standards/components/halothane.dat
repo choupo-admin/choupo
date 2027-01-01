@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-1-chloro-2,2,2-trifluoroethane  (C2HBrClF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        halothane;
+formula     C2HBrClF3;
+CAS         151-67-7;
+InChIKey    BCQZXOMGPXTTIC-UHFFFAOYSA-N;
+MW          197.378;      // g/mol
+Tc          493.38;      // K
+Pc          45.286;      // bar
+omega       0.3297;      // -
+Tb          323.14;      // K
+HvapTb      29234.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1272194  1161.602  -41.3039);
+    Trange        (200.0  343.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3216.5025 -5.6054802 0.0035347679);
+    Trange        (200.0  323.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6842576  0.00133719  0);
+    Trange        (200.0  323.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.784773;
+        B     1019.2859;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7118928;
+        D     -0.00305711;
+        E     0;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+surfaceTension
+{
+    A     0.22351321;
+    B     0;
+    Tc    497.14;
+    n     2.78277;
+    Tmin  200.0;
+    Tmax  323.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.143332 0.39253921 -0.00043539627 1.7567316e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -715514.0;      // J/mol ideal gas
+    s_298     370.059;      // J/(mol K) absolute
+    vaporisation { dH_298 29966.1; }
+}
+groups
+{
+    unifac ( { group CHCl; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanyl-2-chloranyl-1,1,1-tris(fluoranyl)ethane" "fluothane" "narcotan" "narcotane" "phthorothanum" "ftorotan" "rhodialothan" "halotan" "bromochlorotrifluoroethane" "2-bromo-2-chloro-1,1,1-trifluoroethane" "fluorotane" "anestan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

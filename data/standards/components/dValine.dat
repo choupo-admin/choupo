@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-(-)-valine  (C5H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dValine;
+formula     C5H11NO2;
+CAS         640-68-6;
+InChIKey    KZSNJWFQEVHDMF-SCSAIBSYSA-N;
+MW          117.148;      // g/mol
+Tc          697.58;      // K
+Pc          42.386;      // bar
+omega       0.7586;      // -
+Tb          499.20;      // K
+HvapTb      57912.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0986019  2136.7908  -79.6408);
+    Trange        (350.0  519.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8859326  0.00189421  0);
+    Trange        (350.0  499.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5428324;
+        D     -0.00106128;
+        E     0;
+        Tmin  350.0;
+        Tmax  499.2;
+    }
+}
+surfaceTension
+{
+    A     0.046883899;
+    B     0;
+    Tc    768.01;
+    n     0.722382;
+    Tmin  350.0;
+    Tmax  499.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.9532832 0.6022371 -0.00032943147 6.0105687e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466263.0;      // J/mol ideal gas
+    s_298     441.225;      // J/(mol K) absolute
+    vaporisation { dH_298 72932.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-3-methyl-butanoic acid" "(r)-valine" "h-d-val-oh" "d-2-amino-3-methylbutanoic acid" "d-2-aminoisovaleric acid" "d-val" "(2r)-2-amino-3-methylbutanoic acid" "(r)-alpha-aminoisovaleric acid" "d-2-amino-3-methylbutyric acid" "(r)-2-amino-3-methylbutyric acid" "(r)-2-amino-3-methylbutanoic acid" "d-valin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

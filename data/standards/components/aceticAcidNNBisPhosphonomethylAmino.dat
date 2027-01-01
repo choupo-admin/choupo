@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, N,N-bis(phosphonomethyl)amino-  (C4H11NO8P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidNNBisPhosphonomethylAmino;
+formula     C4H11NO8P2;
+InChIKey    OXHDYFKENBXUEM-UHFFFAOYSA-N;
+MW          263.079;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

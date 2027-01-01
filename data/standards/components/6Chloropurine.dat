@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-chloropurine  (C5H3ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Chloropurine;
+formula     C5H3ClN4;
+InChIKey    ZKBQDFAWXLTYKS-UHFFFAOYSA-N;
+MW          154.557;      // g/mol
+Tc          914.53;      // K
+Pc          68.641;      // bar
+omega       0.6298;      // -
+Tb          618.94;      // K
+HvapTb      51402.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7926554  2046.1575  -78.6189);
+    Trange        (530.0  638.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1163707  0.00146545  0);
+    Trange        (530.0  618.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.04763;
+        B     3492.3777;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  530.0;
+        Tmax  618.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.3938717 0.52486622 -0.00037872385 9.5197244e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-thiophenecarboxylic acid  (C5H4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiophene3CarboxylicAcid;
+formula     C5H4O2S;
+CAS         88-13-1;
+InChIKey    YNVOMSDITJMNET-UHFFFAOYSA-N;
+MW          128.145;      // g/mol
+Tc          794.66;      // K
+Pc          55.278;      // bar
+omega       0.6133;      // -
+Tb          544.60;      // K
+HvapTb      60666.6;      // J/mol
+Tm          411.85;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7736268  2127.7113  -98.3439);
+    Trange        (411.9  564.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1805.3395 -1.620651 0.00053408528);
+    Trange        (411.9  544.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5970974  0.00212689  0);
+    Trange        (411.9  544.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.194746;
+        B     1986.5784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  411.9;
+        Tmax  544.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6689094;
+        D     -0.00056383;
+        E     0;
+        Tmin  411.9;
+        Tmax  544.6;
+    }
+}
+surfaceTension
+{
+    A     0.060682564;
+    B     0;
+    Tc    837.85;
+    n     0.690803;
+    Tmin  411.9;
+    Tmax  544.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -301676.0;      // J/mol ideal gas
+    s_298     353.036;      // J/(mol K) absolute
+    vaporisation { dH_298 77158.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.8 0.53071 -0.00042982 1.363e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group COOH; count 1; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COOH; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-thiophenecarboxylic acid" "3-thenoic acid" "3-thiophenezoic acid" "beta-thiophenic acid" "3-carboxythiophene" "3-thiophenic acid" "3-thiophenoic acid" "3-thienylcarboxylic acid" "thiophene-3-carboxylicacid" "beta-thiophenecarboxylic acid" ".beta.-thiophenecarboxylic acid" "3-thiophene carboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.11.008"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

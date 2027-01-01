@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4,8-dihydro-6,7,8-trimethyl-4-methylimino-  (C10H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine48Dihydro678Trimethyl4Methylimino;
+formula     C10H13N5;
+InChIKey    MMWOVFHJBBFTOX-UHFFFAOYSA-N;
+MW          203.249;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6770463  0.00103841  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

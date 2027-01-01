@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 5-(phenylmethoxy)-, 2-(4-quinazolinyl)hydrazone  (C21H17N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde5Phenylmethoxy24QuinazolinylHydrazone;
+formula     C21H17N5O;
+InChIKey    FSLAQKQTXNZVRE-BRJLIKDPSA-N;
+MW          355.401;      // g/mol
+Tm          458.30;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1636.0405 -1.6818287 0.00060698055);
+    Trange        (458.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2420879  0.00082808  0);
+    Trange        (458.3  550.0);
+}
+surfaceTension
+{
+    A     0.10002115;
+    B     0;
+    Tc    1153.85;
+    n     3.00264;
+    Tmin  458.3;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

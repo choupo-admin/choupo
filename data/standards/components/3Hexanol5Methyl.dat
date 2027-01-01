@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-3-hexanol  (C7H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Hexanol5Methyl;
+formula     C7H16O;
+CAS         623-55-2;
+InChIKey    RGCZULIFYUPTAR-UHFFFAOYSA-N;
+MW          116.204;      // g/mol
+Tc          573.98;      // K
+Pc          31.491;      // bar
+omega       0.7422;      // -
+Tb          418.71;      // K
+HvapTb      46040.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4415222  1434.4668  -95.3287);
+    Trange        (230.0  438.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1146.1666 -1.2724402 0.00053841623);
+    Trange        (230.0  418.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8421754  0.00288248  0);
+    Trange        (230.0  418.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.067774;
+        B     3166.2471;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  418.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.547197;
+        D     -0.00153545;
+        E     0;
+        Tmin  230.0;
+        Tmax  418.7;
+    }
+}
+surfaceTension
+{
+    A     0.052340321;
+    B     0;
+    Tc    644.17;
+    n     1.25035;
+    Tmin  230.0;
+    Tmax  418.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.489742 0.81755491 -0.00049068376 1.169391e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363331.0;      // J/mol ideal gas
+    s_298     454.195;      // J/(mol K) absolute
+    vaporisation { dH_298 59344.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-methylhexan-3-ol" "5-methyl-3-hexanol" "3-hexanol, 5-methyl-, (3s)-" "2-methyl-4-hexanol" "agn-pc-00h0o4" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

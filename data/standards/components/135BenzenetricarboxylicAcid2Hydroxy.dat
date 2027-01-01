@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Benzenetricarboxylic acid, 2-hydroxy-  (C9H6O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135BenzenetricarboxylicAcid2Hydroxy;
+formula     C9H6O7;
+InChIKey    AYARGAAVUXXAON-UHFFFAOYSA-N;
+MW          226.140;      // g/mol
+Tc          939.41;      // K
+Pc          53.670;      // bar
+omega       2.0053;      // -
+Tb          746.85;      // K
+HvapTb      86495.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4708162  2461.4206  -195.591);
+    Trange        (200.0  766.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

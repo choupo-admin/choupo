@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-formyl-L-methionyl-L-leucyl-L-phenylalanine  (C21H31N3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nFormylLMethionylLLeucylLPhenylalanine;
+formula     C21H31N3O5S;
+InChIKey    PRQROPMIIGLWRP-BZSNNMDCSA-N;
+MW          437.555;      // g/mol
+surfaceTension
+{
+    A     0.20861292;
+    B     0;
+    Tc    1153.85;
+    n     4.8242;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-difluorophenol  (C6H4F2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Difluorophenol;
+formula     C6H4F2O;
+CAS         28177-48-2;
+InChIKey    CKKOVFGIBXCEIJ-UHFFFAOYSA-N;
+MW          130.093;      // g/mol
+Tc          641.81;      // K
+Pc          49.663;      // bar
+omega       0.5361;      // -
+Tb          436.94;      // K
+HvapTb      45239.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5244707  1649.724  -71.8556);
+    Trange        (300.0  456.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1795.3317 -1.7596878 0.00065733778);
+    Trange        (300.0  436.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7106009  0.00173242  0);
+    Trange        (300.0  436.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.9944;
+        B     1739.8995;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  436.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8104192;
+        D     -0.00089979;
+        E     0;
+        Tmin  300.0;
+        Tmax  436.9;
+    }
+}
+surfaceTension
+{
+    A     0.067087076;
+    B     0;
+    Tc    672.21;
+    n     1.19758;
+    Tmin  300.0;
+    Tmax  436.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.704378 0.70045177 -0.00060916379 2.1104088e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -464482.0;      // J/mol ideal gas
+    s_298     353.767;      // J/(mol K) absolute
+    vaporisation { dH_298 53636.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(fluoranyl)phenol" "phenol, 2,6-difluoro-" "2,6- difluorophenol" "2,6-difluoro-phenol" "ckkovfgibxceij-uhfffaoysa-" "s123" "ffp" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

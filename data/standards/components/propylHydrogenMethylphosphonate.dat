@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl hydrogen methylphosphonate  (C4H11O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylHydrogenMethylphosphonate;
+formula     C4H11O3P;
+InChIKey    WPEAFCGWTBGVNU-UHFFFAOYSA-N;
+MW          138.103;      // g/mol
+Tb          510.69;      // K
+HvapTb      57634.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9462636  2114.6384  -82.6758);
+    Trange        (200.0  530.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1445.5579 -1.2750765 0.00044036144);
+    Trange        (200.0  510.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.098218 0.38372796 -0.00013667557 -7.4938134e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

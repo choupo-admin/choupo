@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dimethyloctane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethyloctane;
+formula     C10H22;
+CAS         2051-30-1;
+InChIKey    ZALHPSXXQIPKTQ-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          603.39;      // K
+Pc          21.394;      // bar
+omega       0.4354;      // -
+Tb          431.95;      // K
+HvapTb      39297.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8536794  1345.9253  -82.1747);
+    Trange        (200.0  452.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1042.2074 -1.2033478 0.00052782334);
+    Trange        (200.0  432.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.201609  0.00173874  0);
+    Trange        (200.0  432.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.088984;
+        B     1153.2477;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  432.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5516548;
+        D     -0.00205061;
+        E     0;
+        Tmin  200.0;
+        Tmax  432.0;
+    }
+}
+surfaceTension
+{
+    A     0.060745148;
+    B     0;
+    Tc    664.54;
+    n     1.65597;
+    Tmin  200.0;
+    Tmax  432.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.07005 1.1360269 -0.0007063871 1.7913818e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -259945.5;      // J/mol ideal gas
+    s_298     524.604;      // J/(mol K) absolute
+    vaporisation { dH_298 49105.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octane, 2,6-dimethyl-" "octane,6-dimethyl-" "2,6-dimethyl octane" "octane, 2,6-dimethyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

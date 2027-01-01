@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dibromothiophene  (C4H2Br2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dibromothiophene;
+formula     C4H2Br2S;
+CAS         3141-27-3;
+InChIKey    KBVDUUXRXJTAJC-UHFFFAOYSA-N;
+MW          241.928;      // g/mol
+Tc          747.20;      // K
+Pc          67.740;      // bar
+omega       0.4297;      // -
+Tb          485.33;      // K
+HvapTb      44426.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3026826  1874.1567  -49.1701);
+    Trange        (270.0  505.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2915.741 -2.3142497 0.00072599799);
+    Trange        (270.0  485.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6562803  0.00128693  0);
+    Trange        (270.0  485.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.857424;
+        B     1474.6084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  485.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9883374;
+        D     -0.00125593;
+        E     0;
+        Tmin  270.0;
+        Tmax  485.3;
+    }
+}
+surfaceTension
+{
+    A     0.085503651;
+    B     0;
+    Tc    747.20;
+    n     1.26234;
+    Tmin  270.0;
+    Tmax  485.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.607902 0.38292998 -0.00036500128 1.3261373e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145470.0;      // J/mol ideal-gas
+    s_298     368.91;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group Br; count 2; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 2; } { group Br; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-bis(bromanyl)thiophene" "thiophene, 2,5-dibromo-" "2,5-dibromo-thiophene" "thiophene,5-dibromo-" "l085" "thiophene, 2,5-dibromo-;2,5-dibromo thiophene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=136220.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

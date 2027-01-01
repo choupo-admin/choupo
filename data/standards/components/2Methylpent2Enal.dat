@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-2-pentenal  (C6H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpent2Enal;
+formula     C6H10O;
+CAS         14250-96-5;
+InChIKey    IDEYZABHVQLHAF-UHFFFAOYSA-N;
+MW          98.145;      // g/mol
+Tc          593.09;      // K
+Pc          36.159;      // bar
+omega       0.3922;      // -
+Tb          401.97;      // K
+HvapTb      38765.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3098046  1478.2672  -58.5107);
+    Trange        (200.0  422.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1192.5878 -1.3185899 0.00056453446);
+    Trange        (200.0  402.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8306459  0.00157449  0);
+    Trange        (200.0  402.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.072693;
+        B     1076.493;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2981556;
+        D     -0.00204892;
+        E     0;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+surfaceTension
+{
+    A     0.070208552;
+    B     0;
+    Tc    618.41;
+    n     1.40499;
+    Tmin  200.0;
+    Tmax  402.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.7356 0.66026423 -0.00044463754 1.2334839e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -151348.0;      // J/mol ideal gas
+    s_298     416.353;      // J/(mol K) absolute
+    vaporisation { dH_298 41131.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-pentenoic aldehyde" "2-pentenal, 2-methyl-, (2e)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

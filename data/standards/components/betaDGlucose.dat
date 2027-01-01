@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-D-glucose  (C6H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaDGlucose;
+formula     C6H12O6;
+InChIKey    WQZGKKKJIJFFOK-VFUOTHLCSA-N;
+MW          180.156;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2224.7286 -2.7826258 0.0011701954);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.14648257;
+    B     0;
+    Tc    1153.85;
+    n     2.67584;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 1-isoamylamino-3-methyl-  (C10H23N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisopentylamine;
+formula     C10H23N;
+CAS         544-00-3;
+InChIKey    SPVVMXMTSODFPU-UHFFFAOYSA-N;
+MW          157.301;      // g/mol
+Tc          627.66;      // K
+Pc          21.653;      // bar
+omega       0.5853;      // -
+Tb          460.54;      // K
+HvapTb      43725.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0644534  1529.8239  -83.6237);
+    Trange        (230.0  480.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1075.6158 -1.1203807 0.00044478632);
+    Trange        (230.0  460.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4245291  0.00149074  0);
+    Trange        (230.0  460.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.727266;
+        B     1510.0616;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  460.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6409888;
+        D     -0.00145941;
+        E     0;
+        Tmin  230.0;
+        Tmax  460.5;
+    }
+}
+surfaceTension
+{
+    A     0.049445011;
+    B     0;
+    Tc    708.53;
+    n     1.29837;
+    Tmin  230.0;
+    Tmax  460.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -214187.0;      // J/mol ideal gas
+    s_298     564.806;      // J/(mol K) absolute
+    vaporisation { dH_298 54342.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.776 1.04188 -0.0005752 1.173e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-n-(3-methylbutyl)butan-1-amine" "diisoamylamine" "di(3-methylbutyl)amine" "1-butanamine, 3-methyl-n-(3-methylbutyl)-" "bis(3-methylbutyl)amine" "spvvmxmtsodfpu-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

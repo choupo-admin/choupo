@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 1,4-diamino-  (C10H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Naphthalenediamine;
+formula     C10H10N2;
+CAS         2243-61-0;
+InChIKey    OKBVMLGZPNDWJK-UHFFFAOYSA-N;
+MW          158.204;      // g/mol
+Tc          955.79;      // K
+Pc          43.397;      // bar
+omega       0.7141;      // -
+Tb          678.18;      // K
+HvapTb      58222.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7745167  2148.1206  -108.205);
+    Trange        (200.0  698.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3155871  0.00131645  0);
+    Trange        (200.0  678.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7104324;
+        D     0.00011467;
+        E     0;
+        Tmin  200.0;
+        Tmax  678.2;
+    }
+}
+surfaceTension
+{
+    A     0.08061034;
+    B     0;
+    Tc    1043.35;
+    n     1.25163;
+    Tmin  200.0;
+    Tmax  678.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.074795 0.98053326 -0.00072860392 2.1660849e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   144758.0;      // J/mol ideal gas
+    s_298     373.383;      // J/(mol K) absolute
+    vaporisation { dH_298 93843.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene-1,4-diamine" "1,4-diaminonaphthalene" "1,4-naphthylenediamine" "1,4-naphthalene diamine" "1,4-diaminonaphthalene;naphthalene-1,4-diamine;(4-amino-1-naphthyl)amine;1,4-naphthylenediamine;1,4-naphthalene diamine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

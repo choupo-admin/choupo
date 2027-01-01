@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl acetaminophen  (C15H13NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylAcetaminophen;
+formula     C15H13NO4;
+InChIKey    ZKKFVCNYJQHJOB-UHFFFAOYSA-N;
+MW          271.272;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1711.1209 -1.6295085 0.00059163495);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7865855  0.00129101  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.094508848;
+    B     0;
+    Tc    1153.85;
+    n     2.1026;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.519366 1.320367 -0.00094631227 2.6528096e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -497404.5;      // J/mol ideal gas
+    s_298     605.556;      // J/(mol K) absolute
+    vaporisation { dH_298 137072.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

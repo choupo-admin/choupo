@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-dimethyl-1,3-cyclohexanedione  (C8H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Dimethyl13Cyclohexanedione;
+formula     C8H12O2;
+CAS         562-46-9;
+InChIKey    PLGPBTCNKJQJHQ-UHFFFAOYSA-N;
+MW          140.182;      // g/mol
+Tc          760.34;      // K
+Pc          36.029;      // bar
+omega       0.4387;      // -
+Tb          520.70;      // K
+HvapTb      50619.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4812128  2053.9436  -61.7676);
+    Trange        (200.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1273.9253 -0.81243614 0.00021424713);
+    Trange        (200.0  520.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0169373  0.00164975  0);
+    Trange        (200.0  520.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.648195;
+        B     1862.4167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6166156;
+        D     -0.00095487;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.7;
+    }
+}
+surfaceTension
+{
+    A     0.055794386;
+    B     0;
+    Tc    801.07;
+    n     0.851131;
+    Tmin  200.0;
+    Tmax  520.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.12 0.84124 -0.000537 1.656e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -414290.0;      // J/mol ideal-gas
+    s_298     349.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2CO; count 2; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,4-dimethylcyclohexane-1,3-dione" "1,3-cyclohexanedione, 4,4-dimethyl-" "1,3-cyclohexanedione,4,4-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-209740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

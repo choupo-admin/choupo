@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoylsarcosine  (C10H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylsarcosine;
+formula     C10H11NO3;
+CAS         2568-34-5;
+InChIKey    PKCSYDDSNIJRIX-UHFFFAOYSA-N;
+MW          193.202;      // g/mol
+Tc          833.81;      // K
+Pc          34.725;      // bar
+omega       1.0024;      // -
+Tb          624.61;      // K
+HvapTb      70976.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7298355  2348.5115  -127.477);
+    Trange        (200.0  644.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1624.8158 -1.5291421 0.00053865362);
+    Trange        (200.0  624.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2585798  0.00166781  0);
+    Trange        (200.0  624.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.92144;
+        B     3253.1235;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  624.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6160722;
+        D     -0.00067664;
+        E     0;
+        Tmin  200.0;
+        Tmax  624.6;
+    }
+}
+surfaceTension
+{
+    A     0.074050691;
+    B     0;
+    Tc    960.94;
+    n     1.42314;
+    Tmin  200.0;
+    Tmax  624.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.761405 0.91867017 -0.00062212227 1.6263737e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -408520.0;      // J/mol ideal-gas
+    s_298     535.01;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group AMCH3CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[methyl(phenylcarbonyl)amino]ethanoic acid" "n-methylhippuric acid" "n-benzoyl-n-methylglycine" "n-benzoylsarcosine" "glycine, n-benzoyl-n-methyl-" "sarcosine, n-benzoyl-" "[benzoyl(methyl)amino]acetic acid" "n-methyl hippuric acid" "glycine,n-benzoyl-n-methyl-" "hippuric acid, .beta.-methyl-" "2-(n-methylbenzamido)acetic acid" "(benzoyl-methyl-amino)-acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-216320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

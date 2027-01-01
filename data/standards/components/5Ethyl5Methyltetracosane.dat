@@ -1,0 +1,88 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-ethyl-5-methyltetracosane  (C27H56)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl5Methyltetracosane;
+formula     C27H56;
+InChIKey    JPWIVQKZDFCTCT-UHFFFAOYSA-N;
+MW          380.745;      // g/mol
+Tc          859.21;      // K
+Pc          6.958;      // bar
+omega       0.6381;      // -
+Tb          701.80;      // K
+HvapTb      66693.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8282775  2065.8591  -161.36);
+    Trange        (200.0  721.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1059.2079 -0.93489202 0.00030694921);
+    Trange        (200.0  701.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3665542  0.00119507  0);
+    Trange        (200.0  701.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.400167;
+        B     2775.1572;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  701.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5338088;
+        D     -0.00113726;
+        E     0;
+        Tmin  200.0;
+        Tmax  701.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-116.23265 2.9893668 -0.0018306941 4.4864212e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -606930.0;      // J/mol ideal gas
+    s_298     1180.107;      // J/(mol K) absolute
+    vaporisation { dH_298 187894.4; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

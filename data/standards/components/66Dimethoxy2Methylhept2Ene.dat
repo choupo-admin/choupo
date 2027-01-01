@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6-dimethoxy-2-methylhept-2-ene  (C10H20O2, CAS 68992-08-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        66Dimethoxy2Methylhept2Ene;
+formula     C10H20O2;
+CAS         68992-08-5;
+InChIKey    GCBQWUQBDZJZLB-UHFFFAOYSA-N;
+MW          172.268;      // g/mol
+Tc          657.36;      // K
+Pc          21.918;      // bar
+omega       0.4874;      // -
+Tb          474.05;      // K
+HvapTb      41416.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.452 0.9732 -0.0005561 1.193e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH=C; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH=C; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6,6-dimethoxy-2-methyl-hept-2-ene" "2-heptene, 6,6-dimethoxy-2-methyl-" "2-methyl-6,6-dimethoxyhept-2-ene" "2-heptene,6,6-dimethoxy-2-methyl-" "5-hepten-2-one,6-methyl-, dimethyl acetal (6ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -415490.0;      // J/mol ideal-gas
+    s_298     518.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-102170.0"; }
+}

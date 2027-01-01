@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azobenzene, 2-carboxy-4'-hydroxy-  (C13H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azobenzene2Carboxy4Hydroxy;
+formula     C13H10N2O3;
+InChIKey    DWQOTEPNRWVUDA-CCEZHUSRSA-N;
+MW          242.234;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1766.3633 -1.6989567 0.00062172003);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6508881  0.00121159  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10318925;
+    B     0;
+    Tc    1153.85;
+    n     2.38195;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

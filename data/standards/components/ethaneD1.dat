@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane-d1  (C2H5D, CAS 5505-49-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethaneD1;
+formula     C2H5D;
+CAS         5505-49-7;
+InChIKey    OTMSDBZUPAUEDD-MICDWDOJSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          31.076;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "deuterioethane" "ccd" "(2h1)ethane" "c2h5d" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-(aminosulfonyl)-4-chloro-2-[(2-furanylmethyl)amino]benzoic acid  (C12H11ClN2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminosulfonyl4Chloro22FuranylmethylAminoBenzoicAcid;
+formula     C12H11ClN2O5S;
+InChIKey    ZZUFCTLCJUWOSV-UHFFFAOYSA-N;
+MW          330.739;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

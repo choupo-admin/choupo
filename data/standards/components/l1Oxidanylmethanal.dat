@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: $l^{1}-oxidanylmethanal  (CHO2, CAS 2564-86-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        l1Oxidanylmethanal;
+formula     CHO2;
+CAS         2564-86-5;
+InChIKey    JRCLCXAVSVCEQC-UHFFFAOYSA-N;
+MW          45.017;      // g/mol
+aliases     ( "formyloxidanyl" );
+// formation datum unavailable (element entropy missing): dHf_298=None dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

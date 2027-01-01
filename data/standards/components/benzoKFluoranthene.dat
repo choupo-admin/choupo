@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[k]fluoranthene  (C20H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoKFluoranthene;
+formula     C20H12;
+CAS         207-08-9;
+InChIKey    HAXBIWFMXWRORI-UHFFFAOYSA-N;
+MW          252.316;      // g/mol
+Tm          490.15;      // K
+surfaceTension
+{
+    A     0.062359509;
+    B     0;
+    Tc    1153.85;
+    n     1.42324;
+    Tmin  490.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-140.99882 1.8732454 -0.0015764893 5.3721948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   464810.0;      // J/mol ideal-gas
+    s_298     372.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo(k)fluoranthene" "11,12-benzofluoranthene" "8,9-benzfluoranthene" "dibenzo(b,jk)fluorene" "dibenzo[b,jk]fluorene" "8,9-benzofluoranthene" "benzo[k]fluoranthene solution" "11,12-benzo(k)fluoranthene" "2,3,1',8'-binaphthylene" "benzo(k)fluoranthene [polycyclic aromatic compounds]" "benzo(k)fluoranthene [polycyclic aromatic hydrocarbons]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.05.030"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=621880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

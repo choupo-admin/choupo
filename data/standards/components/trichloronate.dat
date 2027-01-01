@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trichloronate  (C10H12Cl3O2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trichloronate;
+formula     C10H12Cl3O2PS;
+InChIKey    ANIAQSUBRGXWLS-UHFFFAOYSA-N;
+MW          333.588;      // g/mol
+Tb          659.11;      // K
+HvapTb      59875.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9305066  2139.6981  -113.935);
+    Trange        (200.0  679.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9813134;
+        D     -0.00042963;
+        E     0;
+        Tmin  200.0;
+        Tmax  659.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

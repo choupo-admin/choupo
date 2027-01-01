@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Sulfanilamido-2-hydroxypyridine  (C11H11N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Sulfanilamido2Hydroxypyridine;
+formula     C11H11N3O3S;
+InChIKey    QMPNMVLJEDUDHW-UHFFFAOYSA-N;
+MW          265.287;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

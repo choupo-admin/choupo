@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-methyl-9-acridinimine  (C14H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10Methyl9Acridinimine;
+formula     C14H12N2;
+InChIKey    SQFZLHHJWJODCA-UHFFFAOYSA-N;
+MW          208.264;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4890844  0.00110644  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.078226951;
+    B     0;
+    Tc    1153.85;
+    n     1.87814;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

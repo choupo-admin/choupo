@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Guanidinophosphonic acid, 3-benzyl-3-methyl-  (C9H14N3O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1GuanidinophosphonicAcid3Benzyl3Methyl;
+formula     C9H14N3O3P;
+InChIKey    GHOLBPBRWNBQKM-UHFFFAOYSA-N;
+MW          243.203;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

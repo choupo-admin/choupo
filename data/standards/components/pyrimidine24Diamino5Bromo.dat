@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-bromo-  (C4H5BrN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Bromo;
+formula     C4H5BrN4;
+InChIKey    SUHXPSAYNUCJSC-UHFFFAOYSA-N;
+MW          189.016;      // g/mol
+surfaceTension
+{
+    A     0.19783137;
+    B     0;
+    Tc    1153.85;
+    n     3.4819;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.1199871 0.36411133 -0.00023024426 4.6235973e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

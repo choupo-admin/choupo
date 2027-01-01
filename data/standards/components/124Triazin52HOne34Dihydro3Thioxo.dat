@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(2H)-one, 3,4-dihydro-3-thioxo-  (C3H3N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin52HOne34Dihydro3Thioxo;
+formula     C3H3N3OS;
+InChIKey    HZPZCLDCTLLJTF-UHFFFAOYSA-N;
+MW          129.137;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9436032  0.00162012  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

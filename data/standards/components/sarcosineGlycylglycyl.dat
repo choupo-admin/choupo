@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sarcosine, glycylglycyl-  (C7H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sarcosineGlycylglycyl;
+formula     C7H13N3O4;
+InChIKey    WTUVOOODVFIARR-UHFFFAOYSA-N;
+MW          203.198;      // g/mol
+Tc          779.76;      // K
+Pc          38.723;      // bar
+omega       1.5293;      // -
+Tb          609.96;      // K
+HvapTb      32440.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.5082833  1375.1384  -60.4734);
+    Trange        (200.0  630.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

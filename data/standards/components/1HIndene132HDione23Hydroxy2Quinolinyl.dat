@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-indene-1,3(2H)-dione, 2-(3-hydroxy-2-quinolinyl)-  (C18H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndene132HDione23Hydroxy2Quinolinyl;
+formula     C18H11NO3;
+InChIKey    FDTLQXNAPKJJAM-UHFFFAOYSA-N;
+MW          289.290;      // g/mol
+Tm          533.80;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9648264  0.00074055  0);
+    Trange        (533.8  563.8);
+}
+surfaceTension
+{
+    A     0.081892972;
+    B     0;
+    Tc    1153.85;
+    n     2.22249;
+    Tmin  533.8;
+    Tmax  563.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2007.07.070"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

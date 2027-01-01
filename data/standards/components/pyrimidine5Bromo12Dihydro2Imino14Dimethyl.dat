@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-1,2-dihydro-2-imino-1,4-dimethyl-  (C6H8BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo12Dihydro2Imino14Dimethyl;
+formula     C6H8BrN3;
+InChIKey    JRVJHABTKLLVHJ-UHFFFAOYSA-N;
+MW          202.055;      // g/mol
+Tb          706.83;      // K
+HvapTb      57679.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6641055  2219.3992  -100.166);
+    Trange        (200.0  726.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1356747  0.00161465  0);
+    Trange        (200.0  706.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.639535;
+        B     3310.4668;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  706.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.023262 0.65125505 -0.0004371659 1.0903218e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

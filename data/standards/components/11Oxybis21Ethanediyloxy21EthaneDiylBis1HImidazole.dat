@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-[oxybis(2,1-ethanediyloxy-2,1-ethane-diyl)]bis-(1H-imidazole)  (C14H22N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Oxybis21Ethanediyloxy21EthaneDiylBis1HImidazole;
+formula     C14H22N4O3;
+InChIKey    QPUAWDGNYRCKSZ-UHFFFAOYSA-N;
+MW          294.355;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1422.5131 -0.9074375 0.00023206146);
+    Trange        (320.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -20.403723;
+        B     5858.4385;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.10496891;
+    B     0;
+    Tc    1153.85;
+    n     2.82363;
+    Tmin  320.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.06.026"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

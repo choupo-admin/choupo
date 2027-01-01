@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methoxybut-1-ene  (C5H10O, CAS 10034-13-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methoxybut1Ene;
+formula     C5H10O;
+CAS         10034-13-6;
+InChIKey    KMQWOHBEYVPGQJ-UHFFFAOYSA-N;
+MW          86.134;      // g/mol
+Tc          514.07;      // K
+Pc          36.159;      // bar
+omega       0.2971;      // -
+Tb          340.58;      // K
+HvapTb      29092.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.661 0.43564 -0.000221 4.09e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-1-methoxybut-1-ene" "1-butene, 1-methoxy-,(1e)-" "1-butene, 1-methoxy-, (1z)-" "1-butene,1-methoxy-, (e)-; ether, 1-butenyl methyl, (e)- (8ci); (e)-1-butenyl methylether; 1-methoxy-trans-2-butene; trans-methylbutenyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -161530.0;      // J/mol ideal-gas
+    s_298     355.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-33560.0"; }
+}

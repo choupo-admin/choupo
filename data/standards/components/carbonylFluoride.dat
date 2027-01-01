@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbonyl fluoride  (CF2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbonylFluoride;
+formula     CF2O;
+InChIKey    IYRWEQXVUNLMAY-UHFFFAOYSA-N;
+MW          66.006;      // g/mol
+Tc          284.70;      // K
+Pc          55.609;      // bar
+omega       0.3000;      // -
+Tb          181.77;      // K
+HvapTb      16592.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5095536  773.34249  -10.0657);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.876904;
+        B     570.85156;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

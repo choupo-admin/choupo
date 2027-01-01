@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diiodobenzene  (C6H4I2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diiodobenzene;
+formula     C6H4I2;
+CAS         624-38-4;
+InChIKey    LFMWZTSOMGDDJU-UHFFFAOYSA-N;
+MW          329.906;      // g/mol
+Tc          851.69;      // K
+Pc          43.169;      // bar
+omega       0.2891;      // -
+Tb          554.23;      // K
+HvapTb      50665.0;      // J/mol
+Tm          403.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2289081  2070.1866  -64.0393);
+    Trange        (403.1  574.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3430.6522 -2.6196144 0.00076053004);
+    Trange        (403.1  554.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5514227  0.00186664  0);
+    Trange        (403.1  554.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.040316;
+        B     1656.4485;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.1;
+        Tmax  554.2;
+    }
+}
+surfaceTension
+{
+    A     0.085610803;
+    B     0;
+    Tc    852.67;
+    n     1.50013;
+    Tmin  403.1;
+    Tmax  554.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.21 0.5134 -0.00042956 1.406e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   211630.0;      // J/mol ideal-gas
+    s_298     388.36;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(iodanyl)benzene" "benzene, 1,4-diiodo-" "p-diiodobenzene" "benzene, p-diiodo-" "p-benzene diiodide" "benzene,4-diiodo-" "benzene,1,4-diiodo-" "benzene, p-diiodo- (8ci)" "diiodobenzene, 1,4-" "624-38-4 1,4-diiodobenzene" "p181" "1,4-diiodo-benzen;benzene, 1,4-iodo-;benzene, p-diiodo-;benzene,1,4-diiode-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2009.10.010"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=218660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

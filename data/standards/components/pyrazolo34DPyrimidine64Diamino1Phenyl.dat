@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 6,4-diamino-1-phenyl-  (C11H10N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine64Diamino1Phenyl;
+formula     C11H10N6;
+InChIKey    JUCSNAMHVJOWAV-UHFFFAOYSA-N;
+MW          226.243;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

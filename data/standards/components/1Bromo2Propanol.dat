@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Bromo-2-propanol  (C3H7BrO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo2Propanol;
+formula     C3H7BrO;
+CAS         19686-73-8;
+InChIKey    WEGOLYBUWCMMMY-UHFFFAOYSA-N;
+MW          138.992;      // g/mol
+Tc          595.37;      // K
+Pc          55.942;      // bar
+omega       0.7182;      // -
+Tb          415.15;      // K
+HvapTb      44108.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6252991  1596.4404  -69.5712);
+    Trange        (200.0  435.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1833.0348 -1.2095557 0.00033643249);
+    Trange        (200.0  415.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.574453;
+        B     2462.9707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.909807;
+        D     -0.00062495;
+        E     0;
+        Tmin  200.0;
+        Tmax  415.2;
+    }
+}
+surfaceTension
+{
+    A     0.059860313;
+    B     0;
+    Tc    638.70;
+    n     0.793476;
+    Tmin  200.0;
+    Tmax  415.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.980018 0.39793237 -0.00025063869 6.3748998e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -249262.0;      // J/mol ideal gas
+    s_298     367.909;      // J/(mol K) absolute
+    vaporisation { dH_298 52332.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylpropan-2-ol" "2-propanol, 1-bromo-" "1-bromopropan-2-ol" "2-hydroxypropyl bromide" "2-propanol, 1-bromo-, (r)-" "propylene bromohydrin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-[(1E)-2-(4-hydroxyphenyl)-ethenyl]-1,3-benzenediol  (C14H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        resveratrol;
+formula     C14H12O3;
+CAS         501-36-0;
+InChIKey    LUKBXSAWLPMMSZ-OWOJBTEDSA-N;
+MW          228.247;      // g/mol
+Tm          541.30;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-118.59 1.6598 -0.00165308 6.531e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273940.0;      // J/mol ideal-gas
+    s_298     561.32;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-[(e)-2-(4-hydroxyphenyl)ethenyl]benzene-1,3-diol" "trans-resveratrol" "3,4',5-trihydroxystilbene" "3,5,4'-trihydroxystilbene" "resvida" "3,4',5-stilbenetriol" "(e)-resveratrol" "3,4',5-trihydroxy-trans-stilbene" "(e)-5-(4-hydroxystyryl)benzene-1,3-diol" "resveratrol, e-" "prestwick_619" "s1396_selleck" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2007.10.006"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-91820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Piperidineethanol  (C7H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Piperidineethanol;
+formula     C7H15NO;
+CAS         622-26-4;
+InChIKey    LDSQQXKSEFZAPE-UHFFFAOYSA-N;
+MW          129.203;      // g/mol
+Tc          706.09;      // K
+Pc          40.673;      // bar
+omega       0.8143;      // -
+Tb          510.88;      // K
+HvapTb      57174.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6864539  1914.7734  -101.808);
+    Trange        (410.0  530.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1282.7695 -1.0091498 0.00030245734);
+    Trange        (410.0  510.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0443545  0.0018744  0);
+    Trange        (410.0  510.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.163748;
+        B     4246.9185;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  510.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.572481;
+        D     -0.0008256;
+        E     0;
+        Tmin  410.0;
+        Tmax  510.9;
+    }
+}
+surfaceTension
+{
+    A     0.048322669;
+    B     0;
+    Tc    785.97;
+    n     0.757783;
+    Tmin  410.0;
+    Tmax  510.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -241763.0;      // J/mol ideal gas
+    s_298     448.904;      // J/(mol K) absolute
+    vaporisation { dH_298 76787.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.868 0.8115 -0.0004078 5.86e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-piperidin-4-ylethanol" "4-(2-hydroxyethyl)piperidine" "2-(piperidin-4-yl)ethanol" "4-piperidine ethanol" "2-(piperidin-4-yl)ethan-1-ol" "4-hydroxyethyl-piperidine" "4-ethanolpiperidine" "2-(4-piperidyl)ethan-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

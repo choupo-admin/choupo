@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-sulfanylethyl) 3,3'-sulfanediyldipropanoate  (C10H18O4S3, CAS 67874-44-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2Sulfanylethyl33Sulfanediyldipropanoate;
+formula     C10H18O4S3;
+CAS         67874-44-6;
+InChIKey    FZSIEPOWYMJQCT-UHFFFAOYSA-N;
+MW          298.43;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (93.998 0.89319 -0.0003356 -2.28e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2COO; count 2; } { group CH2SH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2COO; count 2; } { group CH2SH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group COO; count 2; } { group SH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-sulfanylethyl 3-[3-oxidanylidene-3-(2-sulfanylethoxy)propyl]sulfanylpropanoate" "bis(2-mercaptoethyl) 3,3'-thiodipropionate" "propanoic acid, 3,3'-thiobis-, 1,1'-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) 3,3'-thiobispropionate" "bis(2-mercaptoethyl ester) 3,3'-thiodipropionic acid" "propanoic acid, 3,3'-thiobis-, bis(2-mercaptoethyl) ester" "2-sulfanylethyl 3-[3-oxo-3-(2-sulfanylethoxy)propyl]sulfanylpropanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -765460.0;      // J/mol ideal-gas
+    s_298     834.57;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-495520.0"; }
+}

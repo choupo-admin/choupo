@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrabromophthalic anhydride  (C8Br4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrabromophthalicAnhydride;
+formula     C8Br4O3;
+InChIKey    QHWKHLYUUZGSCW-UHFFFAOYSA-N;
+MW          463.701;      // g/mol
+Tc          974.88;      // K
+Pc          59.081;      // bar
+omega       1.2634;      // -
+Tb          726.79;      // K
+HvapTb      66003.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9652406  2402.0573  -120.136);
+    Trange        (560.0  746.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

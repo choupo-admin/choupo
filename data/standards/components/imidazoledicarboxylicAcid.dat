@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α,β-Imidazoledicarboxylic acid  (C5H4N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazoledicarboxylicAcid;
+formula     C5H4N2O4;
+InChIKey    ZEVWQFWTGHFIDH-UHFFFAOYSA-N;
+MW          156.097;      // g/mol
+Tc          999.31;      // K
+Pc          65.141;      // bar
+omega       1.3261;      // -
+Tb          745.54;      // K
+HvapTb      78276.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1641648  2350.8403  -180.222);
+    Trange        (200.0  765.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2363.4337 -3.2809529 0.0014899433);
+    Trange        (200.0  745.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

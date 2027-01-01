@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-(hydroxymethyl)-6-bromo-2-oxo-2H -1-benzopyran-3-carboxylic acid, ethyl ester  (C13H11BrO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Hydroxymethyl6Bromo2Oxo2H1Benzopyran3CarboxylicAcidEthylEst;
+formula     C13H11BrO5;
+InChIKey    OTNIQQNTZBJFFO-UHFFFAOYSA-N;
+MW          327.130;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9489822  0.00112911  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.085871928;
+    B     0;
+    Tc    1153.85;
+    n     2.36435;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.8773835 1.1566807 -0.00082455909 2.2811646e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

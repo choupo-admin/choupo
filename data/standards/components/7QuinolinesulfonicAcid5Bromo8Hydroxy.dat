@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Quinolinesulfonic acid, 5-bromo-8-hydroxy-  (C9H6BrNO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7QuinolinesulfonicAcid5Bromo8Hydroxy;
+formula     C9H6BrNO4S;
+InChIKey    XWZCNMGJWOCRSM-UHFFFAOYSA-N;
+MW          304.114;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

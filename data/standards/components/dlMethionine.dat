@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-2-amino-4-(methylthio)butanoic acid  (C5H11NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlMethionine;
+formula     C5H11NO2S;
+CAS         59-51-8;
+InChIKey    FFEARJCKVFRZRR-UHFFFAOYSA-N;
+MW          149.208;      // g/mol
+Tc          789.48;      // K
+Pc          42.887;      // bar
+omega       0.8805;      // -
+Tb          574.32;      // K
+HvapTb      68132.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0071816  2318.4612  -110.764);
+    Trange        (480.0  594.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1096172  0.00174069  0);
+    Trange        (480.0  574.3);
+}
+surfaceTension
+{
+    A     0.052705462;
+    B     0;
+    Tc    883.57;
+    n     0.853087;
+    Tmin  480.0;
+    Tmax  574.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.644997 0.60914407 -0.00030616575 4.0591462e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418541.5;      // J/mol ideal gas
+    s_298     511.423;      // J/(mol K) absolute
+    vaporisation { dH_298 84443.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-4-methylsulfanyl-butanoic acid" "methionine" "racemethionine" "acimetion" "banthionine" "cynaron" "lobamine" "meonine" "mertionin" "metione" "urimeth" "dyprin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

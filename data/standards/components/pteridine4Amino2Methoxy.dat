@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-2-methoxy-  (C7H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino2Methoxy;
+formula     C7H7N5O;
+InChIKey    JYIKDSAFJVGVAH-UHFFFAOYSA-N;
+MW          177.167;      // g/mol
+Tc          911.52;      // K
+Pc          59.172;      // bar
+omega       0.9067;      // -
+Tb          651.37;      // K
+HvapTb      54573.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7959595  2138.2811  -87.2197);
+    Trange        (200.0  671.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1772.5181 -1.9694435 0.0007819065);
+    Trange        (200.0  651.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.179875;
+        B     3473.251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

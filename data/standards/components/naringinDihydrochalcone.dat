@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naringin dihydrochalcone  (C27H34O14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naringinDihydrochalcone;
+formula     C27H34O14;
+InChIKey    CWBZAESOUBENAP-QVNVHUMTSA-N;
+MW          582.555;      // g/mol
+Tm          432.22;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (4361.4037 -9.3722397 0.0058013211);
+    Trange        (432.2  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00543 doi:10.1021/acs.jced.6b00552"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

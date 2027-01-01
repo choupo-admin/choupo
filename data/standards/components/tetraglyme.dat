@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5,8,11,14-pentaoxapentadecane  (C10H22O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraglyme;
+formula     C10H22O5;
+CAS         143-24-8;
+InChIKey    ZUHZGEOKBKGPSW-UHFFFAOYSA-N;
+MW          222.281;      // g/mol
+Tc          726.60;      // K
+Pc          19.800;      // bar
+omega       0.8088;      // -
+Tb          553.76;      // K
+HvapTb      60064.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7628906  2211.9326  -88.792);
+    Trange        (250.0  573.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1302.5197 -1.0567489 0.00021775354);
+    Trange        (250.0  553.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7904871  0.0009531  0);
+    Trange        (250.0  553.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.222942;
+        B     1946.9311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  553.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4358744;
+        D     -0.00158453;
+        E     0;
+        Tmin  250.0;
+        Tmax  553.8;
+    }
+}
+surfaceTension
+{
+    A     0.050541118;
+    B     0;
+    Tc    726.60;
+    n     0.815447;
+    Tmin  250.0;
+    Tmax  553.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.849925 1.1204783 -0.00057444117 9.0271298e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -910830.0;      // J/mol ideal-gas
+    s_298     601.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH3O; count 2; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH3O; count 2; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-2-[2-[2-(2-methoxyethoxy)ethoxy]ethoxy]ethane" "tetraethylene glycol dimethyl ether" "2,5,8,11,14-pentaoxapentadecane" "glyme 5" "dimethoxytetraethylene glycol" "dimethoxytetraglycol" "bis[2-(2-methoxyethoxy)ethyl] ether" "dimethyltetraglycol" "e181 (ether)" "bis(2-(2-methoxyethoxy)ethyl) ether" "ether, bis(2-(2-methoxyethoxy)ethyl)" "ether, bis[2-(2-methoxyethoxy)ethyl]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-013-1469-0 doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2014.04.002 doi:10.1016/j.jct.2007.05.006 doi:10.1016/j.jct.2010.09.008 doi:10.1016/j.tca.2012.10.024 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.6b00596 doi:10.1021/je0302304 doi:10.1021/je034056v doi:10.1021/je049788h doi:10.1021/je049903o doi:10.1021/je100757w doi:10.1021/je800503d"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-013-1469-0 doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2014.04.002 doi:10.1021/acs.jced.5b00662 doi:10.1021/je049788h"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je900641w"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100757w"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-491680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

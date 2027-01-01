@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4’-Dihydroxybenzophenone  (C13H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydroxybenzophenone;
+formula     C13H10O3;
+InChIKey    LJQVLJXQHTULEP-UHFFFAOYSA-N;
+MW          214.220;      // g/mol
+Tc          950.64;      // K
+Pc          48.025;      // bar
+omega       1.1015;      // -
+Tb          705.28;      // K
+HvapTb      78653.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4719515  2415.1048  -164.529);
+    Trange        (480.0  725.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1920.0631 -2.055411 0.00073257423);
+    Trange        (480.0  705.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7810716  0.00075288  0);
+    Trange        (480.0  705.3);
+}
+surfaceTension
+{
+    A     0.076108772;
+    B     0;
+    Tc    1085.04;
+    n     1.56211;
+    Tmin  480.0;
+    Tmax  705.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 5-(phenylmethoxy)-, 2-(6-chloro-4-pyrimidinyl)hydrazone  (C17H14ClN5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde5Phenylmethoxy26Chloro4PyrimidinylHyd;
+formula     C17H14ClN5O;
+InChIKey    GLUGPCHZDGNJPZ-LSFURLLWSA-N;
+MW          339.783;      // g/mol
+Tm          471.90;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1412809  0.0009827  0);
+    Trange        (471.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.44198;
+        B     4782.3604;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  471.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.092397556;
+    B     0;
+    Tc    1153.85;
+    n     2.80305;
+    Tmin  471.9;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

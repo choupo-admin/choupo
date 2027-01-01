@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-2,4,7(1H,3H,8H)-trione, 3,6-dimethyl-  (C8H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2471H3H8HTrione36Dimethyl;
+formula     C8H8N4O3;
+InChIKey    RSDQOGLXQFLTJH-UHFFFAOYSA-N;
+MW          208.177;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

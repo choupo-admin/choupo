@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorodecylethyl acrylate  (C15H7F21O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorodecylethylAcrylate;
+formula     C15H7F21O2;
+InChIKey    XODCWGUQLGDNAZ-UHFFFAOYSA-N;
+MW          618.177;      // g/mol
+Tc          632.19;      // K
+Pc          8.868;      // bar
+omega       0.7768;      // -
+Tb          512.37;      // K
+HvapTb      52533.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0867509  1593.4056  -121.931);
+    Trange        (370.0  532.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3419445  0.00090955  0);
+    Trange        (370.0  512.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.70135;
+        B     2300.4961;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  512.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.39078;
+        D     -0.000351;
+        E     0;
+        Tmin  370.0;
+        Tmax  512.4;
+    }
+}
+surfaceTension
+{
+    A     0.029514969;
+    B     0;
+    Tc    788.27;
+    n     0.815212;
+    Tmin  370.0;
+    Tmax  512.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

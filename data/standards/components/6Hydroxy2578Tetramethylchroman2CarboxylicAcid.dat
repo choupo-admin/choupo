@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-hydroxy-2,5,7,8-tetramethylchroman-2-carboxylic acid  (C14H18O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Hydroxy2578Tetramethylchroman2CarboxylicAcid;
+formula     C14H18O4;
+InChIKey    GLEVLJDDWXEYCO-UHFFFAOYSA-N;
+MW          250.294;      // g/mol
+Tc          928.63;      // K
+Pc          28.843;      // bar
+omega       1.2211;      // -
+Tb          720.17;      // K
+HvapTb      70570.3;      // J/mol
+Tm          463.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.08951  2346.5319  -145.575);
+    Trange        (463.0  740.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1622.5068 -1.4704776 0.00046355156);
+    Trange        (463.0  720.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1813191  8.084e-05  0);
+    Trange        (463.0  720.2);
+}
+surfaceTension
+{
+    A     0.054760734;
+    B     0;
+    Tc    1107.95;
+    n     1.48246;
+    Tmin  463.0;
+    Tmax  720.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.360859 1.4270063 -0.00094132095 2.4408672e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.11.032"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

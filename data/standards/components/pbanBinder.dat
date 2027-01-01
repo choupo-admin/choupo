@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pban (binder)  (C10H13NO2, CAS 68891-50-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pbanBinder;
+formula     C10H13NO2;
+CAS         68891-50-9;
+InChIKey    LTMGJWZFKVPEBX-UHFFFAOYSA-N;
+MW          179.219;      // g/mol
+Tc          886.45;      // K
+Pc          22.208;      // bar
+omega       0.7594;      // -
+Tb          665.51;      // K
+HvapTb      63404.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (85.07 0.447 0.0001762 -2.353e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 3; } { group COOH; count 1; } { group ACRY; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 3; } { group COOH; count 1; } { group acrylonitrile; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 4; } { group dCH; count 4; } { group COOH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "buta-1,3-diene;prop-2-enenitrile;prop-2-enoic acid" "pban" "acrylic acid; buta-1,3-diene; prop-2-enenitrile" "2-propenoic acid, polymer with 1,3-butadiene and 2-propenenitrile" "2-propenoic acid, polymer with 1,3-butadiene and 2-propenenitrile, 3-carboxy-1-cyano-1-methylpropyl-terminated" "acrylic acid, polymer with acrylonitrile and 1,3-butadiene (8ci)" "buta-1,3-diene; prop-2-enenitrile; prop-2-enoic acid" "acrylic acid, polymer with acrylonitrile and 1,3-butadiene" "poly(acrylonitrile-co-butadiene-co-acrylic acid), dicarboxy terminated" "poly(acrylonitrile-co-butadiene-co-acrylic acid), dicarboxy terminated, glycidyl methacrylate diester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -156640.0;      // J/mol ideal-gas
+    s_298     801.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-35570.0"; }
+}

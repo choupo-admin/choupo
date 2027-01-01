@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 4-hydroxy-  (C4H4N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine4Hydroxy;
+formula     C4H4N2O;
+InChIKey    VHVUTJZQFZBIRR-UHFFFAOYSA-N;
+MW          96.089;      // g/mol
+Tc          872.76;      // K
+Pc          81.898;      // bar
+omega       0.5279;      // -
+Tb          571.41;      // K
+HvapTb      62483.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7391572  2241.4926  -97.8687);
+    Trange        (200.0  591.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7028806  0.0018857  0);
+    Trange        (200.0  571.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.464993;
+        B     3460.48;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  571.4;
+    }
+}
+surfaceTension
+{
+    A     0.082051569;
+    B     0;
+    Tc    879.10;
+    n     1.00341;
+    Tmin  200.0;
+    Tmax  571.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

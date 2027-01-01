@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Aminotricarballylic acid  (C6H9NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminotricarballylicAcid;
+formula     C6H9NO6;
+InChIKey    BZJZJZZWFXEMRG-UHFFFAOYSA-N;
+MW          191.139;      // g/mol
+Tc          854.95;      // K
+Pc          47.301;      // bar
+omega       1.7777;      // -
+Tb          673.85;      // K
+HvapTb      86792.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9349246  2433.5918  -180.143);
+    Trange        (200.0  693.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.926991 0.57431748 -0.00025190483 6.2231856e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

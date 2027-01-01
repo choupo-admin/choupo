@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-(3-chlorophenyl)-2,6,7,8-tetrahydroimidazo[2,1-c][1,2,4]triazine-3,4-dione  (C11H9ClN4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        83Chlorophenyl2678Tetrahydroimidazo21C124Triazine34Dione;
+formula     C11H9ClN4O2;
+InChIKey    BRICYXSLNPYIHP-UHFFFAOYSA-N;
+MW          264.669;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

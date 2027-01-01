@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bibenzyl, 4-iodo-  (C14H13I, CAS 14310-25-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bibenzyl4Iodo;
+formula     C14H13I;
+CAS         14310-25-9;
+InChIKey    CTNREHGTRZZBQM-UHFFFAOYSA-N;
+MW          308.158;      // g/mol
+Tc          940.81;      // K
+Pc          26.653;      // bar
+omega       0.5222;      // -
+Tb          671.40;      // K
+HvapTb      61345.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.658 1.1555 -0.00081456 2.214e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 2; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 1; } { group ACCH2; count 2; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyl-4-(2-phenylethyl)benzene" "benzene, 1-iodo-4-(2-phenylethyl)-" "1-iodo-4-phenethylbenzene" "1-(4-iodophenyl)-2-phenylethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   206170.0;      // J/mol ideal-gas
+    s_298     537.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=340310.0"; }
+}

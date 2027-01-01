@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylhexyl 2-ethylhexanoate  (C16H32O2, CAS 7425-14-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylhexyl2Ethylhexanoate;
+formula     C16H32O2;
+CAS         7425-14-1;
+InChIKey    OUCGJMIVSYHBEC-UHFFFAOYSA-N;
+MW          256.43;      // g/mol
+Tc          792.50;      // K
+Pc          13.388;      // bar
+omega       0.8122;      // -
+Tb          623.02;      // K
+HvapTb      57841.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.389 1.48088 -0.0007584 1.211e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanoic acid, 2-ethyl-, 2-ethylhexyl ester" "2-ethylhexyl-2-ethylhexanoate" "2-ethylhexanoic acid, 2-ethylhexyl ester" "2-ethylhexylester kyseliny 2-ethylkapronove" "hexanoic acid,2-ethyl-, 2-ethylhexyl ester" "caproicacid, a-ethyl-, 2-ethylhexyl ester(4ci); 2-ethylhexyl 2-ethylhexanoate; 2-ethylhexyl 2-ethylhexanonate; dragoxateh; hatco 2976; ooe; octyl octanoate; petrofree lv; tegosoft ee" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701410.0;      // J/mol ideal-gas
+    s_298     811.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-231410.0"; }
+}

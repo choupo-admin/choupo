@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: h-Pyran-2,6-dicarboxylic acid, 3-hydroxy-4-oxo-  (C7H4O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hPyran26DicarboxylicAcid3Hydroxy4Oxo;
+formula     C7H4O7;
+InChIKey    ZEGRKMXCOCRTCS-UHFFFAOYSA-N;
+MW          200.102;      // g/mol
+Tc          965.98;      // K
+Pc          63.289;      // bar
+omega       1.7051;      // -
+Tb          746.01;      // K
+HvapTb      78775.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2050988  2385.1839  -178.026);
+    Trange        (200.0  766.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

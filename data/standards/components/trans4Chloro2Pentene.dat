@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Chloro-2-pentene  (C5H9Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans4Chloro2Pentene;
+formula     C5H9Cl;
+CAS         18610-33-8;
+InChIKey    FKKCIOTUMHPTSB-UHFFFAOYSA-N;
+MW          104.577;      // g/mol
+Tc          563.39;      // K
+Pc          35.643;      // bar
+omega       0.2521;      // -
+Tb          369.32;      // K
+HvapTb      33610.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0250972  1255.1331  -57.048);
+    Trange        (200.0  389.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1256.1806 -1.3650068 0.00058274248);
+    Trange        (200.0  369.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8447658  0.00109743  0);
+    Trange        (200.0  369.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.867493;
+        B     931.90955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  369.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.500001;
+        D     -0.0021906;
+        E     0;
+        Tmin  200.0;
+        Tmax  369.3;
+    }
+}
+surfaceTension
+{
+    A     0.074780141;
+    B     0;
+    Tc    568.18;
+    n     1.48977;
+    Tmin  200.0;
+    Tmax  369.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.348089 0.58986739 -0.00040879824 1.1970464e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -77311.5;      // J/mol ideal gas
+    s_298     379.931;      // J/(mol K) absolute
+    vaporisation { dH_298 31710.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylpent-2-ene" "2-pentene, 4-chloro-, (2e)-" "2-pentene, 4-chloro-, (2z)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

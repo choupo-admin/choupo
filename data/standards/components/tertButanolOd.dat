@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butanol-od  (C4H9DO, CAS 3972-25-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButanolOd;
+formula     C4H9DO;
+CAS         3972-25-6;
+InChIKey    DKGAVHZHDRPRBM-UICOGKGYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          75.129;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-deuteriooxy-2-methyl-propane" "tert-butan(ol-d)" "tert-butyl alcohol-d" "2-methyl-2-propan(ol-d)" "2-propanol, 2-methyl-d" "t-c4h9od" "2-propanol-d, 2-methyl-" "2-methylpropan-2-(2h)ol" "2-deuteriooxy-2-methylpropane" "tert-butanol-od >99.5 atom % d" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

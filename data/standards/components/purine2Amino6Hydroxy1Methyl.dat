@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-6-hydroxy-1-methyl-  (C6H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino6Hydroxy1Methyl;
+formula     C6H7N5O;
+InChIKey    JCYDDPHTVWLTLP-UHFFFAOYSA-N;
+MW          165.156;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   91286.0;      // J/mol ideal gas
+    s_298     411.581;      // J/(mol K) absolute
+    vaporisation { dH_298 53426.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

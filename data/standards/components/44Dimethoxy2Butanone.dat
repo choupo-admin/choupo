@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-dimethoxy-2-butanone  (C6H12O3, CAS 5436-21-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Dimethoxy2Butanone;
+formula     C6H12O3;
+CAS         5436-21-5;
+InChIKey    PJCCSZUMZMCWSX-UHFFFAOYSA-N;
+MW          132.159;      // g/mol
+Tc          616.61;      // K
+Pc          32.393;      // bar
+omega       0.5491;      // -
+Tb          435.15;      // K
+HvapTb      40128.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.111 0.42536 -6.51e-05 -5.894e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group O; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,4-dimethoxybutan-2-one" "2-butanone, 4,4-dimethoxy-" "acetylacetaldehyde dimethyl acetal" "acetoacetaldehyde dimethyl acetal" "1,1-dimethoxy-3-butanone" "3-oxobutyraldehyde dimethyl acetal" "3-ketobutyraldehyde dimethyl acetal" "acetylacetaldehyddimethylacetal" "4,4-dimethoxybutanone" "3-ketobutyraldehyde dimethylacetal" "acetoacetaldehyde, 1-(dimethyl acetal)" "3-oxobutanal dimethyl acetal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -549470.0;      // J/mol ideal-gas
+    s_298     429.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-341720.0"; }
+}

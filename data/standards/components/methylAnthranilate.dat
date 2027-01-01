@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2-aminobenzoate  (C8H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylAnthranilate;
+formula     C8H9NO2;
+CAS         134-20-3;
+InChIKey    VAMXMNNIEUEQDV-UHFFFAOYSA-N;
+MW          151.165;      // g/mol
+Tc          759.15;      // K
+Pc          38.675;      // bar
+omega       0.6214;      // -
+Tb          535.09;      // K
+HvapTb      53613.0;      // J/mol
+Tm          294.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5287212  2091.6297  -72.646);
+    Trange        (294.1  555.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1528.1904 -1.3265964 0.00043897462);
+    Trange        (294.1  535.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0781103  0.00161522  0);
+    Trange        (294.1  535.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.961908;
+        B     2423.5627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  294.1;
+        Tmax  535.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6787458;
+        D     -0.00046501;
+        E     0;
+        Tmin  294.1;
+        Tmax  535.1;
+    }
+}
+surfaceTension
+{
+    A     0.065325152;
+    B     0;
+    Tc    823.21;
+    n     0.957383;
+    Tmin  294.1;
+    Tmax  535.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.621875 0.7830128 -0.00054154081 1.4669813e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283898.0;      // J/mol ideal gas
+    s_298     408.009;      // J/(mol K) absolute
+    vaporisation { dH_298 69999.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-azanylbenzoate" "methyl 2-aminobenzoate" "2-aminobenzoic acid methyl ester" "methyl o-aminobenzoate" "nevoli oil" "anthranilic acid methyl ester" "o-carbomethoxyaniline" "2-carbomethoxyaniline" "benzoic acid, 2-amino-, methyl ester" "anthranilic acid, methyl ester" "2-(methoxycarbonyl)aniline" "methylanthranilate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.04.006"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

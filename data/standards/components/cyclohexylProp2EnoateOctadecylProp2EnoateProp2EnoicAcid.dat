@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexyl prop-2-enoate;octadecyl prop-2-enoate;prop-2-enoic acid  (C33H58O6, CAS 67712-10-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylProp2EnoateOctadecylProp2EnoateProp2EnoicAcid;
+formula     C33H58O6;
+CAS         67712-10-1;
+InChIKey    OAQTWJLTQLYVEW-UHFFFAOYSA-N;
+MW          550.821;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.367 2.72972 -0.0009749 -7.73e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 22; } { group CH; count 1; } { group CH2=CH; count 3; } { group COOH; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group CH2=CH; count 3; } { group COOH; count 1; } { group COO; count 2; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group dCH2; count 3; } { group dCH; count 3; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propenoic acid, cyclohexyl 2-propenoate, octadecyl 2-propenoate polymer" "cyclohexyl prop-2-enoate; octadecyl prop-2-enoate; prop-2-enoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1501910.0;      // J/mol ideal-gas
+    s_298     1768.16;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-659220.0"; }
+}

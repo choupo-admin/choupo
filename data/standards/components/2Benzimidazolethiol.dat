@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzimidazolethiol  (C7H6N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzimidazolethiol;
+formula     C7H6N2S;
+InChIKey    YHMYGUUIMTVXNW-UHFFFAOYSA-N;
+MW          150.199;      // g/mol
+Tc          956.92;      // K
+Pc          59.172;      // bar
+omega       0.5283;      // -
+Tb          641.83;      // K
+HvapTb      62837.8;      // J/mol
+Tm          589.42;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2223716  2231.5764  -112.606);
+    Trange        (589.4  661.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.561475;
+        B     3293.8843;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  589.4;
+        Tmax  641.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.02.018"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

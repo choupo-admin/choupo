@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-5-methylisoxazole  (C4H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino5Methylisoxazole;
+formula     C4H6N2O;
+InChIKey    FKPXGNGUVSHWQQ-UHFFFAOYSA-N;
+MW          98.105;      // g/mol
+Tb          577.34;      // K
+HvapTb      66408.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8972513  2299.2434  -107.297);
+    Trange        (340.0  597.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1700.3735 -1.8923425 0.00074131151);
+    Trange        (340.0  577.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7334001  0.0018429  0);
+    Trange        (340.0  577.3);
+}
+surfaceTension
+{
+    A     0.070933988;
+    B     0;
+    Tc    888.22;
+    n     0.969119;
+    Tmin  340.0;
+    Tmax  577.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.9050309 0.41423531 -0.00025911756 5.7525114e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-diaza-7-bicyclo[5.4.0]undecene  (C9H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Diaza7Bicyclo540Undecene;
+formula     C9H16N2;
+InChIKey    GQHTUMJGOHRCHB-UHFFFAOYSA-N;
+MW          152.241;      // g/mol
+Tc          781.63;      // K
+Pc          37.362;      // bar
+omega       0.4558;      // -
+Tb          535.56;      // K
+HvapTb      50830.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2810682  1974.6051  -73.7001);
+    Trange        (290.0  555.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1116.5455 0.010973737 -0.001175144);
+    Trange        (290.0  535.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.45386;
+        B     2662.0535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  535.6;
+    }
+}
+surfaceTension
+{
+    A     0.092469165;
+    B     0;
+    Tc    823.94;
+    n     1.95656;
+    Tmin  290.0;
+    Tmax  535.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.494935 0.80820256 -0.00051560877 1.286457e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2014.04.021 doi:10.1016/j.jct.2018.03.017"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.04.017"; confidence measured; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2018.05.013"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

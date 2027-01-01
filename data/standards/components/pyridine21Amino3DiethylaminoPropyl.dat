@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-[1-amino-3-(diethylamino)propyl]-  (C12H21N3, CAS 16273-79-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine21Amino3DiethylaminoPropyl;
+formula     C12H21N3;
+CAS         16273-79-3;
+InChIKey    PIYDNWVOQQTDJO-UHFFFAOYSA-N;
+MW          207.321;      // g/mol
+Tc          856.30;      // K
+Pc          25.637;      // bar
+omega       0.7971;      // -
+Tb          639.07;      // K
+HvapTb      63088.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.746 1.2904 -0.00082866 2.068e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CHNH2; count 1; } { group CH2N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group ACH; count 3; } { group CHNH2; count 1; } { group CH2N; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group NH2; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n',n'-diethyl-1-pyridin-2-yl-propane-1,3-diamine" "1,3-propanediamine, n,n-diethyl-3-(2-pyridyl)-," "n',n'-diethyl-1-(2-pyridinyl)propane-1,3-diamine" "n',n'-diethyl-1-pyridin-2-ylpropane-1,3-diamine" "n3,n3-diethyl-1-(pyridin-2-yl)propane-1,3-diamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   74350.0;      // J/mol ideal-gas
+    s_298     587.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=414410.0"; }
+}

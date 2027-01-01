@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyldiphenylphosphine oxide  (C13H13OP)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyldiphenylphosphineOxide;
+formula     C13H13OP;
+InChIKey    PEGCITODQASXKH-UHFFFAOYSA-N;
+MW          216.220;      // g/mol
+Tb          654.70;      // K
+HvapTb      68585.2;      // J/mol
+Tm          385.42;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3885235  2298.3029  -130.308);
+    Trange        (385.4  674.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4658927  0.00134467  0);
+    Trange        (385.4  654.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9585788;
+        D     6.579e-05;
+        E     0;
+        Tmin  385.4;
+        Tmax  654.7;
+    }
+}
+surfaceTension
+{
+    A     0.058019907;
+    B     0;
+    Tc    1007.23;
+    n     1.23497;
+    Tmin  385.4;
+    Tmax  654.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900277m"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

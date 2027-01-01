@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyltetrahydrothiopyran  (C6H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylthiane;
+formula     C6H12S;
+CAS         5161-17-1;
+InChIKey    MCSVISNPQJAWJX-UHFFFAOYSA-N;
+MW          116.222;      // g/mol
+Tc          674.47;      // K
+Pc          39.308;      // bar
+omega       0.2279;      // -
+Tb          435.14;      // K
+HvapTb      40181.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2307456  1610.4408  -53.9774);
+    Trange        (200.0  455.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1251.3037 -1.1083555 0.00039242133);
+    Trange        (200.0  435.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7457115  0.00162982  0);
+    Trange        (200.0  435.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.240437;
+        B     1386.8838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  435.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6401122;
+        D     -0.00163294;
+        E     0;
+        Tmin  200.0;
+        Tmax  435.1;
+    }
+}
+surfaceTension
+{
+    A     0.065793257;
+    B     0;
+    Tc    674.47;
+    n     1.2578;
+    Tmin  200.0;
+    Tmax  435.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.300952 0.61343412 -0.00039045783 1.0057891e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -103209.5;      // J/mol ideal gas
+    s_298     363.591;      // J/(mol K) absolute
+    vaporisation { dH_298 46259.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2h-thiopyran, tetrahydro-4-methyl-" "thiopyran, tetrahydro-4-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

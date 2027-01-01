@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hydrogen (2,4,5-trichlorophenoxymethyl)phosphonate  (C9H10Cl3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHydrogen245TrichlorophenoxymethylPhosphonate;
+formula     C9H10Cl3O4P;
+InChIKey    QDJQVROAJZZLHT-UHFFFAOYSA-N;
+MW          319.499;      // g/mol
+Tb          720.70;      // K
+HvapTb      67958.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0184516  2356.1146  -133.541);
+    Trange        (200.0  740.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

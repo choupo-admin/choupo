@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetraiodoethene  (C2I4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraiodoethylene;
+formula     C2I4;
+CAS         513-92-8;
+InChIKey    ZGQURDGVBSSDNF-UHFFFAOYSA-N;
+MW          531.638;      // g/mol
+Tc          960.22;      // K
+Pc          48.494;      // bar
+omega       0.2146;      // -
+Tb          605.20;      // K
+HvapTb      53903.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0737877  2152.7859  -76.006);
+    Trange        (470.0  625.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (70.443749 0.24716039 -0.00043500447 2.0919507e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   320510.0;      // J/mol ideal-gas
+    s_298     441.48;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group I; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC; count 2; } { group I; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2-tetrakis(iodanyl)ethene" "ethene, tetraiodo-" "periodoethene" "tetraiodoethene" "diiodoform" "ethylene, tetraiodo-" "ethylene periodide" "ethylene tetraiodide" "diodoform" "ethene, 1,1,2,2-tetraiodo-" "1,1,2,2-tetraiodoethene" "ethene,1,1,2,2-tetraiodo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=261560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

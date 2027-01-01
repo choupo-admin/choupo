@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl benzylphosphoramidate  (C19H18NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylBenzylphosphoramidate;
+formula     C19H18NO3P;
+InChIKey    WWOHGSPVWZHMKU-UHFFFAOYSA-N;
+MW          339.331;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1593.6768 -1.5094445 0.0005204051);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0315598  0.00106685  0);
+    Trange        (390.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0031506;
+        D     0.00026263;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.077489958;
+    B     0;
+    Tc    1153.85;
+    n     2.22875;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

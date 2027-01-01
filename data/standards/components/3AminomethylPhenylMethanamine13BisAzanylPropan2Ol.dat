@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [3-(aminomethyl)phenyl]methanamine;1,3-bis(azanyl)propan-2-ol  (C11H22N4O, CAS 135470-04-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AminomethylPhenylMethanamine13BisAzanylPropan2Ol;
+formula     C11H22N4O;
+CAS         135470-04-1;
+InChIKey    LBAXTWOGRMLTJH-UHFFFAOYSA-N;
+MW          226.324;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.674 0.9917 -0.00033116 -4.36e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group OH; count 1; } { group CH2NH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "poly(m-xylylenediamine-alt-epichlorohydrin), diamine terminated" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179280.0;      // J/mol ideal-gas
+    s_298     827.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=166300.0"; }
+}

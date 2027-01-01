@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,6,6,10,10,14,14,18,18,22,22-dodecamethyl-1,3,13,15-tetraoxacyclotetracosane  (C32H64O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22661010141418182222Dodecamethyl131315Tetraoxacyclotetracosa;
+formula     C32H64O4;
+InChIKey    WHLHWJFNAJETTJ-UHFFFAOYSA-N;
+MW          512.860;      // g/mol
+Tc          912.42;      // K
+Pc          7.864;      // bar
+omega       0.6092;      // -
+Tb          734.45;      // K
+HvapTb      64646.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6649359  2138.9569  -149.907);
+    Trange        (350.0  754.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1151.0134 -0.80875748 0.00021391537);
+    Trange        (350.0  734.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7886406  0.00037965  0);
+    Trange        (350.0  734.4);
+}
+surfaceTension
+{
+    A     0.046679398;
+    B     0;
+    Tc    1129.92;
+    n     2.0389;
+    Tmin  350.0;
+    Tmax  734.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-penten-1-yl acetate  (C7H12O2, CAS 1576-85-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Penten1YlAcetate;
+formula     C7H12O2;
+CAS         1576-85-8;
+InChIKey    LVHDNIMNOMRZMF-UHFFFAOYSA-N;
+MW          128.171;      // g/mol
+Tc          591.01;      // K
+Pc          29.441;      // bar
+omega       0.4752;      // -
+Tb          414.66;      // K
+HvapTb      37913.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.943 0.59402 -0.0002853 3.24e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pent-4-enyl ethanoate" "4-pentenyl acetate" "5-acetoxy-1-pentene" "pent-4-enyl acetate" "pent-4-ene-1-yl acetate" "4-penten-1-ol,1-acetate" "acetic acid 4-pentenyl ester" "ch3c(o)o(ch2)3ch=ch2" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379660.0;      // J/mol ideal-gas
+    s_298     475.35;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-214470.0"; }
+}

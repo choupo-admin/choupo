@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lovastatin  (C24H36O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lovastatin;
+formula     C24H36O5;
+InChIKey    PCZOHLXUXFIOCF-BXMDZJJMSA-N;
+MW          404.547;      // g/mol
+Tm          452.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7627298  -0.00031441  0);
+    Trange        (452.1  550.0);
+}
+surfaceTension
+{
+    A     0.067821433;
+    B     0;
+    Tc    1153.85;
+    n     2.32701;
+    Tmin  452.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.146657 2.3863015 -0.0015167195 3.7746743e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je800063d"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Diazahexane-1,6-diphosphonic acid, 1,6-bis(2-hydroxyphenyl)-  (C16H22N2O8P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Diazahexane16DiphosphonicAcid16Bis2Hydroxyphenyl;
+formula     C16H22N2O8P2;
+InChIKey    CDUZXGZLRQGNKP-UHFFFAOYSA-N;
+MW          432.306;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

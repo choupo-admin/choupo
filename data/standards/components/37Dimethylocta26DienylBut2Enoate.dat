@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-dimethylocta-2,6-dienyl but-2-enoate  (C14H22O2, CAS 56172-46-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dimethylocta26DienylBut2Enoate;
+formula     C14H22O2;
+CAS         56172-46-4;
+InChIKey    MQTAGIYIVBMTBT-UHFFFAOYSA-N;
+MW          222.328;      // g/mol
+Tc          780.78;      // K
+Pc          17.492;      // bar
+omega       0.6706;      // -
+Tb          590.38;      // K
+HvapTb      54199.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.357 1.33888 -0.0008992 2.441e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH=C; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH=C; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH; count 4; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butenoic acid (2e)-3,7-dimethyl-2,6-octadienyl ester" "(,z)-3,7-dimethyl-2,6-octadienyl 2-butenoate" "(z)-3,7-dimethyl-2,6-octadienyl 2-butenoate" "2-butenoic acid, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "2-butenoic acid,(2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "2-butenoic acid,3,7-dimethyl-2,6-octadienyl ester, (?,z)- (9ci)" "2-butenoicacid, (2e)-3,7-dimethyl-2,6-octadienyl ester (9ci); 2-butenoic acid,3,7-dimethyl-2,6-octadienyl ester, (?,e)-; geranyl crotonate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -317490.0;      // J/mol ideal-gas
+    s_298     724.56;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-19810.0"; }
+}

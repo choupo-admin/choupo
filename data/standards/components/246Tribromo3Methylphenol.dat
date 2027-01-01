@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nol  (C7H5Br3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Tribromo3Methylphenol;
+formula     C7H5Br3O;
+CAS         4619-74-3;
+InChIKey    QKHROXOPRBWBDD-UHFFFAOYSA-N;
+MW          344.828;      // g/mol
+Tc          841.92;      // K
+Pc          64.205;      // bar
+omega       0.9116;      // -
+Tb          598.87;      // K
+HvapTb      55975.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.241828  2201.131  -79.2545);
+    Trange        (360.0  618.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2889.0637 -1.7352267 0.00041505615);
+    Trange        (360.0  598.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.573589;
+        B     2500.3447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  598.9;
+    }
+}
+surfaceTension
+{
+    A     0.075723547;
+    B     0;
+    Tc    921.33;
+    n     1.40905;
+    Tmin  360.0;
+    Tmax  598.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.7757796 0.71794444 -0.00061367817 2.0789789e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -84010.0;      // J/mol ideal-gas
+    s_298     483.33;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Br; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,6-tris(bromanyl)-3-methyl-phenol" "micatex" "triphysan" "triphysol" "2,4,6-tribromo-m-cresol" "m-cresol, 2,4,6-tribromo-" "2,6-tribromo-m-cresol" "m-cresol,4,6-tribromo-" "2,6-tribromo-3-methylphenol" "phenol,4,6-tribromo-3-methyl-" "phenol,2,4,6-tribromo-3-methyl-" "phenol, 2,4,6-tribromo-3-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-20080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-methyl-5-phenoxy-  (C11H12N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Methyl5Phenoxy;
+formula     C11H12N4O;
+InChIKey    TXNCONOTMCNWHE-UHFFFAOYSA-N;
+MW          216.244;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.723078 1.0013602 -0.00067444819 1.6931834e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   188721.5;      // J/mol ideal gas
+    s_298     466.927;      // J/(mol K) absolute
+    vaporisation { dH_298 44010.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

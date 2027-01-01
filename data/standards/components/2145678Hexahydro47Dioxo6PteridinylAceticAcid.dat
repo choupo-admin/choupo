@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(1,4,5,6,7,8-hexahydro-4,7-dioxo-6-pteridinyl) Acetic acid  (C8H8N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2145678Hexahydro47Dioxo6PteridinylAceticAcid;
+formula     C8H8N4O4;
+InChIKey    MWJYPCAROPIBPJ-UHFFFAOYSA-N;
+MW          224.176;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

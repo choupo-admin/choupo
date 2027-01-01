@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diguanide  (C2H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diguanide;
+formula     C2H7N5;
+InChIKey    XNCOSPRUTUOJCJ-UHFFFAOYSA-N;
+MW          101.113;      // g/mol
+Tb          637.62;      // K
+HvapTb      78586.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9623911  2433.4135  -146.688);
+    Trange        (410.0  657.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

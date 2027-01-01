@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Naphthalenedisulfonic acid, 7-hydroxy-  (C10H8O7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13NaphthalenedisulfonicAcid7Hydroxy;
+formula     C10H8O7S2;
+InChIKey    DOBIZWYVJFIYOV-UHFFFAOYSA-N;
+MW          304.287;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

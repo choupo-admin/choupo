@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-3-Penten-1-yne  (C5H6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propenylacetylene;
+formula     C5H6;
+CAS         2206-23-7;
+InChIKey    XAJOPMVSQIBJCW-SNAWJCMRSA-N;
+MW          66.103;      // g/mol
+Tc          514.39;      // K
+Pc          44.563;      // bar
+omega       0.1642;      // -
+Tb          321.52;      // K
+HvapTb      29200.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0244115  1094.595  -49.1454);
+    Trange        (200.0  341.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1224.9185 -2.0686129 0.0012743237);
+    Trange        (200.0  321.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3826515  0.00184477  0);
+    Trange        (200.0  321.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.232569;
+        B     867.05573;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  321.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1696244;
+        D     -0.00292993;
+        E     0;
+        Tmin  200.0;
+        Tmax  321.5;
+    }
+}
+surfaceTension
+{
+    A     0.12301852;
+    B     0;
+    Tc    514.39;
+    n     2.11214;
+    Tmin  200.0;
+    Tmax  321.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.638575 0.55337748 -0.00043493181 1.4355257e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   262590.0;      // J/mol ideal-gas
+    s_298     313.68;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-pent-3-en-1-yne" "3-penten-1-yne" "3-penten-1-yne, (e)-" "trans-2-penten-4-yne" "2-penten-4-yne" "(3e)-pent-3-en-1-yne" "3-penten-1-yne, (3e)-" "3-penten-1-yne (mixture of cis/trans)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=294510.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

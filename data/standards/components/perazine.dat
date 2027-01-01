@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perazine  (C20H25N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perazine;
+formula     C20H25N3S;
+InChIKey    WEYVCQFUGFRXOM-UHFFFAOYSA-N;
+MW          339.501;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1380.2175 -1.0742672 0.00032206742);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0991286  0.00085535  0);
+    Trange        (330.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.969871;
+        D     -4.95e-06;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076733069;
+    B     0;
+    Tc    1153.85;
+    n     2.51685;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

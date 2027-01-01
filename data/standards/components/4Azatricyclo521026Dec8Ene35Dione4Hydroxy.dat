@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Azatricyclo[5.2.1.0(2,6)]dec-8-ene-3,5-dione, 4-hydroxy-  (C9H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Azatricyclo521026Dec8Ene35Dione4Hydroxy;
+formula     C9H9NO3;
+InChIKey    ZUSSTQCWRDLYJA-UHFFFAOYSA-N;
+MW          179.175;      // g/mol
+Tc          810.81;      // K
+Pc          42.775;      // bar
+omega       1.1280;      // -
+Tb          607.67;      // K
+HvapTb      53495.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8726642  1976.1158  -96.6469);
+    Trange        (450.0  627.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

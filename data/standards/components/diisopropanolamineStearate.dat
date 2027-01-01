@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopropanolamine stearate  (C24H51NO4, CAS 10042-66-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropanolamineStearate;
+formula     C24H51NO4;
+CAS         10042-66-7;
+InChIKey    WGQPIPNTXUNINT-UHFFFAOYSA-N;
+MW          417.675;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.498 2.28446 -0.0010554 1.143e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 2; } { group OH; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecanoic acid;1-(2-oxidanylpropylamino)propan-2-ol" "octadecanoic acid- 1,1'-iminodipropan-2-ol(1:1)" "stearic acid, compound with 1,1'-iminodi(propan-2-ol) (1:1)" "1-(2-hydroxypropylamino)propan-2-ol; octadecanoic acid" "stearic acid, compound with 1,1-iminodi(propan-2-ol) (1:1)" "octadecanoic acid, compd. with 1,1'-iminobis(2-propanol) (1:1)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1262130.0;      // J/mol ideal-gas
+    s_298     1375.04;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-486600.0"; }
+}

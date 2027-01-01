@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-fluoro-2,4(1H,3H)-pyrimidinedione  (C4H3FN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Fluoro241H3HPyrimidinedione;
+formula     C4H3FN2O2;
+InChIKey    GHASVSINZRGABV-UHFFFAOYSA-N;
+MW          130.078;      // g/mol
+Tc          944.99;      // K
+Pc          96.875;      // bar
+omega       0.8868;      // -
+Tb          652.58;      // K
+HvapTb      68256.1;      // J/mol
+Tm          556.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4031927  2309.865  -127.312);
+    Trange        (556.4  672.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8583176  0.00178217  0);
+    Trange        (556.4  652.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00425 doi:10.1021/je049551l"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

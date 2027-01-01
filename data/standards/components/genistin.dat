@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: genistin  (C21H20O10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        genistin;
+formula     C21H20O10;
+InChIKey    ZCOLJUOHXJRHDI-CMWLGVBASA-N;
+MW          432.381;      // g/mol
+Tm          547.47;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.05.019"; confidence measured; }
+}

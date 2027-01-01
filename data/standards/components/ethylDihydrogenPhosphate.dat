@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl dihydrogen phosphate  (C2H7O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylDihydrogenPhosphate;
+formula     C2H7O4P;
+InChIKey    ZJXZSIYSNXKHEA-UHFFFAOYSA-N;
+MW          126.048;      // g/mol
+Tb          540.91;      // K
+HvapTb      61156.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7953015  2101.098  -102.226);
+    Trange        (200.0  560.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1760.3994 -1.6017742 0.00056236408);
+    Trange        (200.0  540.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.718219 0.15672556 1.6565842e-05 -5.1721496e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -565089.5;      // J/mol ideal gas
+    s_298     316.301;      // J/(mol K) absolute
+    vaporisation { dH_298 72694.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

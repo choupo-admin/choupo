@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.2]oct-5-ene-2,2,3,3-tetracarbonitrile  (C12H8N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Oct5Ene2233Tetracarbonitrile;
+formula     C12H8N4;
+InChIKey    GFDRDNGZQZLSRI-UHFFFAOYSA-N;
+MW          208.224;      // g/mol
+Tc          785.35;      // K
+Pc          22.676;      // bar
+omega       0.9946;      // -
+Tb          605.21;      // K
+HvapTb      32598.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.5776549  1422.9745  -51.9438);
+    Trange        (540.0  625.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

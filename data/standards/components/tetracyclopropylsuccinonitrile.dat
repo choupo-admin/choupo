@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetracyclopropylsuccinonitrile  (C16H20N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclopropylsuccinonitrile;
+formula     C16H20N2;
+InChIKey    YJJFFDGLUZTUKN-UHFFFAOYSA-N;
+MW          240.350;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7042753  0.00106888  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.060491833;
+    B     0;
+    Tc    1153.85;
+    n     1.72343;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

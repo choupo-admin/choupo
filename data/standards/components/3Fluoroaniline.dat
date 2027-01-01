@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-fluoro-  (C6H6FN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Fluoroaniline;
+formula     C6H6FN;
+CAS         372-19-0;
+InChIKey    QZVQQUVWFIZUBQ-UHFFFAOYSA-N;
+MW          111.119;      // g/mol
+Tc          696.98;      // K
+Pc          46.530;      // bar
+omega       0.4218;      // -
+Tb          465.61;      // K
+HvapTb      46350.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5174482  1822.7664  -61.608);
+    Trange        (200.0  485.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1586.1968 -1.6642153 0.00066924032);
+    Trange        (200.0  465.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7659018  0.00170753  0);
+    Trange        (200.0  465.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.065664;
+        B     1841.4434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  465.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6643458;
+        D     -0.00059926;
+        E     0;
+        Tmin  200.0;
+        Tmax  465.6;
+    }
+}
+surfaceTension
+{
+    A     0.072300632;
+    B     0;
+    Tc    716.33;
+    n     1.01347;
+    Tmin  200.0;
+    Tmax  465.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.409462 0.6462627 -0.00051196889 1.6389883e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -107236.5;      // J/mol ideal gas
+    s_298     323.557;      // J/(mol K) absolute
+    vaporisation { dH_298 55441.4; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACNH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACNH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-fluoranylaniline" "m-fluoroaniline" "1-amino-3-fluorobenzene" "benzenamine, 3-fluoro-" "3-fluoranilin" "3-fluoro-phenylamine" "aniline, 3-fluoro-" "3-fluorophenylamine" "3-fluorobenzenamine" "aniline, m-fluoro-" "m-fluorophenylamine" "m-aminofluorobenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

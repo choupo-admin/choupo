@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,6-dicarboxy-4-chloro-  (C7H4ClNO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine26Dicarboxy4Chloro;
+formula     C7H4ClNO4;
+InChIKey    IYUMNONNHYADBU-UHFFFAOYSA-N;
+MW          201.562;      // g/mol
+Tc          928.16;      // K
+Pc          47.760;      // bar
+omega       1.2822;      // -
+Tb          701.96;      // K
+HvapTb      80826.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5811943  2443.3942  -167.939);
+    Trange        (200.0  722.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2162.0967 -2.5456679 0.001039544);
+    Trange        (200.0  702.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.065315 0.63129571 -0.00044184658 1.1014079e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -624756.5;      // J/mol ideal gas
+    s_298     454.505;      // J/(mol K) absolute
+    vaporisation { dH_298 115805.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

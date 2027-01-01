@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylbutanoic acid  (C5H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isovalericAcid;
+formula     C5H10O2;
+CAS         503-74-2;
+InChIKey    GWYFCOCPABKNJV-UHFFFAOYSA-N;
+MW          102.133;      // g/mol
+Tc          640.65;      // K
+Pc          39.014;      // bar
+omega       0.5958;      // -
+Tb          449.27;      // K
+HvapTb      49566.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9547006  1909.4972  -63.4381);
+    Trange        (250.0  469.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1263.6899 -1.2999686 0.00050984378);
+    Trange        (250.0  449.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.604356  0.00243678  0);
+    Trange        (250.0  449.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.981128;
+        B     1714.262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  449.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.515211;
+        D     -0.0016597;
+        E     0;
+        Tmin  250.0;
+        Tmax  449.3;
+    }
+}
+surfaceTension
+{
+    A     0.056206751;
+    B     0;
+    Tc    691.19;
+    n     1.34882;
+    Tmin  250.0;
+    Tmax  449.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.7831071 0.53936088 -0.00032201158 7.3815363e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -502080.0;      // J/mol ideal-gas
+    s_298     394.37;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylbutanoic acid" "3-methylbutyric acid" "isopentanoic acid" "delphinic acid" "butanoic acid, 3-methyl-" "isopropylacetic acid" "3-methylbutyrate" "beta-methylbutyric acid" "isovalerianic acid" "isobutylformic acid" "isovalerianic" "isovalerate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je034180e"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2015.07.035"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-355130.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

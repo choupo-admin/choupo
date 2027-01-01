@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Oxa-3,9-diazaundecane-2,10-diphosphonic acid, 2,10-dimethyl-  (C10H26N2O7P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Oxa39Diazaundecane210DiphosphonicAcid210Dimethyl;
+formula     C10H26N2O7P2;
+InChIKey    JKWUIQZBFSYWAC-UHFFFAOYSA-N;
+MW          348.273;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

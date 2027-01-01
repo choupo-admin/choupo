@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylhexylamine  (C7H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Aminoheptane;
+formula     C7H17N;
+CAS         123-82-0;
+InChIKey    VSRBKQFNFZQRBM-UHFFFAOYSA-N;
+MW          115.220;      // g/mol
+Tc          598.00;      // K
+Pc          30.024;      // bar
+omega       0.4209;      // -
+Tb          414.36;      // K
+HvapTb      39767.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1388537  1412.0252  -72.7273);
+    Trange        (250.0  434.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1108.9527 -1.3375729 0.00060114967);
+    Trange        (250.0  414.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0463333  0.00198534  0);
+    Trange        (250.0  414.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.997034;
+        B     1509.1177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  414.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4855578;
+        D     -0.00165061;
+        E     0;
+        Tmin  250.0;
+        Tmax  414.4;
+    }
+}
+surfaceTension
+{
+    A     0.053524587;
+    B     0;
+    Tc    598.00;
+    n     1.12735;
+    Tmin  250.0;
+    Tmax  414.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.204606 0.86819039 -0.00051625286 1.1968668e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168124.5;      // J/mol ideal gas
+    s_298     469.542;      // J/(mol K) absolute
+    vaporisation { dH_298 46297.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptan-2-amine" "2-heptanamine" "1-methylhexylamine" "2-heptylamine" "tuaminoheptan" "heptamine" "heptedrine" "rineptil" "rineptyl" "tuamine" "heptin" "methyl-n-hexylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

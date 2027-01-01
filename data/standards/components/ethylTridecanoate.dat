@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl tridecanoate  (C15H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylTridecanoate;
+formula     C15H30O2;
+CAS         28267-29-0;
+InChIKey    QJYYMNOTJXIOBP-UHFFFAOYSA-N;
+MW          242.403;      // g/mol
+Tc          723.51;      // K
+Pc          14.208;      // bar
+omega       0.8378;      // -
+Tb          567.68;      // K
+HvapTb      58108.1;      // J/mol
+Tm          272.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3135387  1970.3275  -110.298);
+    Trange        (272.4  587.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1124.4242 -0.98247649 0.00032574728);
+    Trange        (272.4  567.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8840972  0.00108326  0);
+    Trange        (272.4  567.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.95483;
+        B     1874.0613;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  272.4;
+        Tmax  567.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5210764;
+        D     -0.00137363;
+        E     0;
+        Tmin  272.4;
+        Tmax  567.7;
+    }
+}
+surfaceTension
+{
+    A     0.051403113;
+    B     0;
+    Tc    873.36;
+    n     1.53929;
+    Tmin  272.4;
+    Tmax  567.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.667182 1.6250853 -0.0009804944 2.3157245e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -666004.5;      // J/mol ideal gas
+    s_298     795.302;      // J/(mol K) absolute
+    vaporisation { dH_298 83881.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecanoic acid ethyl ester" "tridecanoic acid, ethyl ester" "tridecanoic acid, ethylester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je050065n"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050065n"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

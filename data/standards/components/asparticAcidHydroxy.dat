@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aspartic acid, hydroxy-  (C4H7NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        asparticAcidHydroxy;
+formula     C4H7NO5;
+InChIKey    YDBVAWZTOAZPTJ-REOHCLBHSA-N;
+MW          149.102;      // g/mol
+Tc          862.81;      // K
+Pc          58.183;      // bar
+omega       1.8247;      // -
+Tb          675.09;      // K
+HvapTb      82343.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7422069  2377.155  -173.211);
+    Trange        (200.0  695.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.671386 0.3623076 -0.00013193263 -1.4656673e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -874626.0;      // J/mol ideal gas
+    s_298     470.064;      // J/(mol K) absolute
+    vaporisation { dH_298 120763.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

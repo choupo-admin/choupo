@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl octyl sulfide  (C9H20S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylNOctylSulfide;
+formula     C9H20S;
+CAS         3698-95-1;
+InChIKey    AHCJTMBRROLNHV-UHFFFAOYSA-N;
+MW          160.319;      // g/mol
+Tc          676.25;      // K
+Pc          23.451;      // bar
+omega       0.5166;      // -
+Tb          487.34;      // K
+HvapTb      47244.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3425313  1810.1205  -69.9544);
+    Trange        (200.0  507.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1140.2333 -1.1170447 0.00042250529);
+    Trange        (200.0  487.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3318587  0.00139898  0);
+    Trange        (200.0  487.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.557453;
+        B     1506.6453;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.534748;
+        D     -0.00159655;
+        E     0;
+        Tmin  200.0;
+        Tmax  487.3;
+    }
+}
+surfaceTension
+{
+    A     0.059712413;
+    B     0;
+    Tc    749.75;
+    n     1.49328;
+    Tmin  200.0;
+    Tmax  487.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.604329 1.0511496 -0.00063389714 1.512007e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -183263.0;      // J/mol ideal gas
+    s_298     567.967;      // J/(mol K) absolute
+    vaporisation { dH_298 60323.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylsulfanyloctane" "octane, 1-(methylthio)-" "methyl octyl sulfide" "methyl octyl sulphide" "1-(methylsulfanyl)octane" "sulfide,methyl octyl (6ci,7ci,8ci);methyl n-octyl sulfide;methyl octyl sulfide;octyl methyl sulfide;n-octyl methyl sulfide;1-methylthiooctane;2-thiadecane;methyl 1-octylsulfide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

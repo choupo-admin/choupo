@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-fluorophenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C13H15FN2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Fluorophenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C13H15FN2S;
+InChIKey    JCYXKHMRPJADQM-UHFFFAOYSA-N;
+MW          250.335;      // g/mol
+Tc          958.45;      // K
+Pc          25.303;      // bar
+omega       0.6624;      // -
+Tb          702.70;      // K
+HvapTb      68708.3;      // J/mol
+Tm          362.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1640832  2379.2009  -130.556);
+    Trange        (362.6  722.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1528.2535 -1.2061963 0.00035074128);
+    Trange        (362.6  702.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.06.014"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rac-(3aS,6aS)-1,4-diethyl-3,6-dimethyltetrahydroimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C10H18N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rac3aS6aS14Diethyl36Dimethyltetrahydroimidazo45DImidazole251;
+formula     C10H18N4O2;
+InChIKey    OYMJBLPBWFQYBE-YUMQZZPRSA-N;
+MW          226.280;      // g/mol
+Tc          696.26;      // K
+Pc          27.527;      // bar
+omega       0.9843;      // -
+Tb          528.77;      // K
+HvapTb      23229.2;      // J/mol
+Tm          392.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9798668  898.07147  -73.8552);
+    Trange        (392.0  548.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5235951  0.00145319  0);
+    Trange        (392.0  528.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.486524;
+        D     -0.00096845;
+        E     0;
+        Tmin  392.0;
+        Tmax  528.8;
+    }
+}
+surfaceTension
+{
+    A     0.064350945;
+    B     0;
+    Tc    813.49;
+    n     1.15096;
+    Tmin  392.0;
+    Tmax  528.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.02.012 doi:10.1016/j.jct.2016.06.020"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

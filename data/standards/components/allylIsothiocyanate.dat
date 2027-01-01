@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl isothiocyanate  (C4H5NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylIsothiocyanate;
+formula     C4H5NS;
+InChIKey    ZOJBYZNEUISWFT-UHFFFAOYSA-N;
+MW          99.151;      // g/mol
+Tb          425.07;      // K
+HvapTb      39752.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4140331  1691.0589  -41.4679);
+    Trange        (200.0  445.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1433.8716 -1.5417819 0.00064057917);
+    Trange        (200.0  425.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7730311  0.00103453  0);
+    Trange        (200.0  425.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.909752;
+        B     1068.561;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  425.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.408522;
+        D     -0.00169855;
+        E     0;
+        Tmin  200.0;
+        Tmax  425.1;
+    }
+}
+surfaceTension
+{
+    A     0.079431971;
+    B     0;
+    Tc    653.96;
+    n     1.3639;
+    Tmin  200.0;
+    Tmax  425.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.2025131 0.46090915 -0.00032570516 8.9780232e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   221522.5;      // J/mol ideal gas
+    s_298     371.605;      // J/(mol K) absolute
+    vaporisation { dH_298 43680.5; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-β-Phenylalanine  (C9H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino3PhenylpropanoicAcid;
+formula     C9H11NO2;
+CAS         614-19-7;
+InChIKey    UJOYFRCOTPUKAK-UHFFFAOYSA-N;
+MW          165.192;      // g/mol
+Tc          790.37;      // K
+Pc          39.209;      // bar
+omega       0.8977;      // -
+Tb          579.80;      // K
+HvapTb      69012.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9394673  2270.0182  -119.697);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1581.9697 -1.4999611 0.0005381473);
+    Trange        (200.0  579.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2391376  0.00153593  0);
+    Trange        (200.0  579.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.953768;
+        B     3671.8687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  579.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6406892;
+        D     -0.00049494;
+        E     0;
+        Tmin  200.0;
+        Tmax  579.8;
+    }
+}
+surfaceTension
+{
+    A     0.064789673;
+    B     0;
+    Tc    891.99;
+    n     1.00481;
+    Tmin  200.0;
+    Tmax  579.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.602848 0.84193999 -0.00057267656 1.5298386e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273792.0;      // J/mol ideal gas
+    s_298     490.857;      // J/(mol K) absolute
+    vaporisation { dH_298 103705.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azanyl-3-phenyl-propanoic acid" "3-amino-3-phenylpropionic acid" "dl-3-amino-3-phenylpropionic acid" "dl-beta-phenylalanine" "3-phenyl-dl-beta-alanine" "3 amino-phenylpropionic acid" "benzenepropanoic acid, beta-amino-" "beta-phenyl-beta-alanine" "dl-beta-homophenylglycine" "beta-aminohydrocinnamic acid" "benzenepropanoic acid, 3-amino-" "(r)-3-amino-3-phenylpropionicacid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

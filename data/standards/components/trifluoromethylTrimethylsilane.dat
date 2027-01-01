@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (trifluoromethyl)trimethylsilane  (C4H9F3Si, CAS 81290-20-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethylTrimethylsilane;
+formula     C4H9F3Si;
+CAS         81290-20-2;
+InChIKey    MWKJTNBSKNUMFN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          142.195;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CF3; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group C; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(trifluoromethyl)silane" "ruppert's reagent" "tfmtms" "trifluoromethyltrimethylsilane" "(trimethylsilyl)trifluoromethane" "ruppert-prakash reagent" "trimethyl-trifluoromethyl-silane" "trimethyl(trifluoromethyl)silane solution" "tms-cf3" "trimethyltrifluoromethylsilane" "trifluoromethyl trimethyl silane" "trifluoromethyl(trimethylsilane)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

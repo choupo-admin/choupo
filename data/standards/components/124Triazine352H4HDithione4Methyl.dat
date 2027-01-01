@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dithione, 4-methyl-  (C4H5N3S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDithione4Methyl;
+formula     C4H5N3S2;
+InChIKey    XRECKQPYUGJKPY-UHFFFAOYSA-N;
+MW          159.225;      // g/mol
+Tb          736.90;      // K
+HvapTb      54483.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3465221  2129.6041  -99.4435);
+    Trange        (200.0  756.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.145458  0.0015383  0);
+    Trange        (200.0  736.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.614841;
+        B     3396.8379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  736.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

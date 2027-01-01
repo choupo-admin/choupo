@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(dodecylamino)-1,2-propanediol  (C15H33NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3DodecylaminoPropane12Diol;
+formula     C15H33NO2;
+CAS         821-91-0;
+InChIKey    VWGWFMQZURGKKK-UHFFFAOYSA-N;
+MW          259.434;      // g/mol
+Tc          766.65;      // K
+Pc          16.619;      // bar
+omega       1.4164;      // -
+Tb          625.57;      // K
+HvapTb      65600.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2226877  2030.9616  -143.958);
+    Trange        (360.0  645.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1275.7486 -1.248476 0.00043606387);
+    Trange        (360.0  625.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0132281  0.0014585  0);
+    Trange        (360.0  625.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -20.054684;
+        B     5676.6089;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  625.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1314154;
+        D     -0.00157628;
+        E     0;
+        Tmin  360.0;
+        Tmax  625.6;
+    }
+}
+surfaceTension
+{
+    A     0.058436721;
+    B     0;
+    Tc    962.42;
+    n     1.60762;
+    Tmin  360.0;
+    Tmax  625.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -645645.5;      // J/mol ideal gas
+    s_298     867.100;      // J/(mol K) absolute
+    vaporisation { dH_298 145377.9; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.057 1.57892 -0.0009048 1.969e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group OH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-propanediol, 3-(dodecylamino)-" "n-(2,3-dihydroxypropyl)dodecylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

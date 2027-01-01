@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-carbamoyl-5,6-dimethyl-3-methylamino-  (C8H12N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Carbamoyl56Dimethyl3Methylamino;
+formula     C8H12N4O;
+InChIKey    ZFCNNTRTKUUOGM-UHFFFAOYSA-N;
+MW          180.211;      // g/mol
+Tc          973.77;      // K
+Pc          34.480;      // bar
+omega       0.9173;      // -
+Tb          722.44;      // K
+HvapTb      76048.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2827971  2403.546  -160.478);
+    Trange        (200.0  742.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

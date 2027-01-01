@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-cyclohexanedicarboxylic acid, polymer with 1,6-hexanediamine and 1,11-undecanediamine  (C25H54N4O4, CAS 72928-96-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14CyclohexanedicarboxylicAcidPolymerWith16HexanediamineAnd11;
+formula     C25H54N4O4;
+CAS         72928-96-2;
+InChIKey    ZNAWNWKBAARHQB-UHFFFAOYSA-N;
+MW          474.731;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (37.297 2.4112 -0.000851 -6.67e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 17; } { group CH; count 2; } { group CH2NH2; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 13; } { group CH2NH2; count 4; } { group COOH; count 2; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 17; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group COOH; count 2; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexane-1,4-dicarboxylic acid;hexane-1,6-diamine;undecane-1,11-diamine" "1,4-cyclohexanedicarboxylic acid, 1,11-undecanediamine, 1,6-hexanediamine polymer" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1313970.0;      // J/mol ideal-gas
+    s_298     1584.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-455180.0"; }
+}

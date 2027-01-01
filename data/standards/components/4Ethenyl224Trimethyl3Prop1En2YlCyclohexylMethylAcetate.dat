@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [4-ethenyl-2,2,4-trimethyl-3-(prop-1-en-2-yl)cyclohexyl]methyl acetate  (C17H28O2, CAS 22601-92-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Ethenyl224Trimethyl3Prop1En2YlCyclohexylMethylAcetate;
+formula     C17H28O2;
+CAS         22601-92-9;
+InChIKey    WVBWGEUOGUDKGD-UHFFFAOYSA-N;
+MW          264.409;      // g/mol
+Tc          853.67;      // K
+Pc          15.259;      // bar
+omega       0.5936;      // -
+Tb          646.04;      // K
+HvapTb      56783.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-140.599 2.1504 -0.0018345 6.916e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH3COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group C_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-ethenyl-2,2,4-trimethyl-3-prop-1-en-2-yl-cyclohexyl)methyl ethanoate" "cyclohexanemethanol, 4-ethenyl-alpha,alpha,4-trimethyl-3-(1-methylethenyl)-, acetate, (1r,3s,4s)-" "(4-ethenyl-2,2,4-trimethyl-3-prop-1-en-2-ylcyclohexyl)methyl acetate" "cyclohexanemethanol, 4-ethenyl-.alpha.,.alpha.,4-trimethyl-3-(1-methylethenyl)-, 1-acetate, (1r,3s,4s)-" "cyclohexanemethanol, 4-ethenyl-.alpha.,.alpha.,4-trimethyl-3-(1-methylethenyl)-, acetate, (1r,3s,4s)-" "cyclohexanemethanol, 4-ethenyl-alpha,alpha,4-trimethyl-3-(1-methylethenyl)-, 1-acetate, (1r,3s,4s)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446640.0;      // J/mol ideal-gas
+    s_298     837.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-60640.0"; }
+}

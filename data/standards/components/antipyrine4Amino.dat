@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: antipyrine, 4-amino-  (C11H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        antipyrine4Amino;
+formula     C11H13N3O;
+InChIKey    RLFWWDJHLFCNIJ-UHFFFAOYSA-N;
+MW          203.245;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5817459  0.00111635  0);
+    Trange        (390.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6417994;
+        D     -0.00029388;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.086744106;
+    B     0;
+    Tc    1153.85;
+    n     2.2637;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   34175.5;      // J/mol ideal gas
+    s_298     518.828;      // J/(mol K) absolute
+    vaporisation { dH_298 88625.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

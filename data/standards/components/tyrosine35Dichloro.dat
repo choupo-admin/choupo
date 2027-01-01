@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, 3,5-dichloro-  (C9H9Cl2NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosine35Dichloro;
+formula     C9H9Cl2NO3;
+InChIKey    MPHURJQUHZHALJ-ZETCQYMHSA-N;
+MW          250.075;      // g/mol
+Tc          883.90;      // K
+Pc          41.516;      // bar
+omega       1.3308;      // -
+Tb          677.15;      // K
+HvapTb      77486.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6224406  2414.6862  -154.118);
+    Trange        (200.0  697.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2021.1806 -2.2673676 0.00089978019);
+    Trange        (200.0  677.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -530330.5;      // J/mol ideal gas
+    s_298     585.978;      // J/(mol K) absolute
+    vaporisation { dH_298 120343.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

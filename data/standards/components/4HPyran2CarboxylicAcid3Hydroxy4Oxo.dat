@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-2-carboxylic acid, 3-hydroxy-4-oxo-  (C6H4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran2CarboxylicAcid3Hydroxy4Oxo;
+formula     C6H4O5;
+InChIKey    XZUDOWCTKOXYCZ-UHFFFAOYSA-N;
+MW          156.093;      // g/mol
+Tc          844.16;      // K
+Pc          65.564;      // bar
+omega       1.1157;      // -
+Tb          615.46;      // K
+HvapTb      68190.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5906229  2235.5321  -127.871);
+    Trange        (200.0  635.5);
+}
+surfaceTension
+{
+    A     0.080499095;
+    B     0;
+    Tc    946.86;
+    n     1.06412;
+    Tmin  200.0;
+    Tmax  615.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.168716 0.46768376 -0.00030694862 6.969191e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

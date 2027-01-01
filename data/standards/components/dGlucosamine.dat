@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Glucosamine  (C6H13NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucosamine;
+formula     C6H13NO5;
+InChIKey    MSWZFWKMSRAUBD-IVMDWMLBSA-N;
+MW          179.172;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2217.3299 -2.8753633 0.0012550632);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.15172777;
+    B     0;
+    Tc    1153.85;
+    n     2.804;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2r,3r)-4-bromo-1-carboxy-2,3-dihydroxycyclohexa-4,6-diene  (C7H7BrO4, CAS 115524-22-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2r3r4Bromo1Carboxy23Dihydroxycyclohexa46Diene;
+formula     C7H7BrO4;
+CAS         115524-22-6;
+InChIKey    SVPDQYJPNWAGFC-UHFFFAOYSA-N;
+MW          235.033;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.39 0.6904 -0.00042788 9.38e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 2; } { group CH=C; count 2; } { group OH; count 2; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 2; } { group COOH; count 1; } { group Br; count 1; } { group c-CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group Br; count 1; } { group OH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-bromanyl-5,6-bis(oxidanyl)cyclohexa-1,3-diene-1-carboxylic acid" "1,3-cyclohexadiene-1-carboxylicacid, 4-bromo-5,6-dihydroxy-, (5r,6r)-" "4-bromo-5,6-dihydroxycyclohexa-1,3-diene-1-carboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -689610.0;      // J/mol ideal-gas
+    s_298     474.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-537770.0"; }
+}

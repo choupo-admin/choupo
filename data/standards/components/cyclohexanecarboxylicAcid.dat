@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid  (C7H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid;
+formula     C7H12O2;
+CAS         98-89-5;
+InChIKey    NZNMSOFKMUBTKW-UHFFFAOYSA-N;
+MW          128.171;      // g/mol
+Tc          718.44;      // K
+Pc          39.259;      // bar
+omega       0.5914;      // -
+Tb          503.19;      // K
+HvapTb      55484.7;      // J/mol
+Tm          302.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8429028  2044.2046  -80.5869);
+    Trange        (302.9  523.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1311.1184 -1.0497513 0.00032759644);
+    Trange        (302.9  503.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7670724  0.00219823  0);
+    Trange        (302.9  503.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.170211;
+        B     3358.9643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.9;
+        Tmax  503.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6389654;
+        D     -0.00120823;
+        E     0;
+        Tmin  302.9;
+        Tmax  503.2;
+    }
+}
+surfaceTension
+{
+    A     0.048910073;
+    B     0;
+    Tc    774.14;
+    n     0.818468;
+    Tmin  302.9;
+    Tmax  503.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.48 0.8417 -0.0005106 1.097e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -483760.0;      // J/mol ideal-gas
+    s_298     451.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexahydrobenzoic acid" "cyclohexanoic acid" "benzoic acid, hexahydro-" "carboxycyclohexane" "cyclohexylcarboxylic acid" "cyclohexylformic acid" "cyclohexylmethanoic acid" "cyclohexancarbonsaeure" "cyclohexane-1-carboxylate" "cyclohexane-carboxylic acid" "cyclohexanecarboxylicacid" "cyclohexancarbons&#xe4;ure" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2007.10.004"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2009.02.013"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2009.02.013"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-311400.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

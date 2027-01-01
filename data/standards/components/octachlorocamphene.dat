@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octachlorocamphene  (C10H8Cl8, CAS 1319-80-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octachlorocamphene;
+formula     C10H8Cl8;
+CAS         1319-80-8;
+InChIKey    LVJGHULVGIFLAE-UHFFFAOYSA-N;
+MW          411.774;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-262.58 2.82834 -0.003959 1.9946e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2=C; count 1; } { group CCl2; count 3; } { group CCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CCl; count 2; } { group CCl2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group C_ring; count 6; } { group dC_ring; count 1; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,2,3,3,4,7,7-octakis(chloranyl)-5,5-dimethyl-6-methylidene-bicyclo[2.2.1]heptane" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylenebicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo[2.2.1]heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv" "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylidenebicyclo[2.2.1]heptane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -141890.0;      // J/mol ideal-gas
+    s_298     873.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=36580.0"; }
+}

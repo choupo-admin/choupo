@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl dihydrojasmonate  (C13H22O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hedione;
+formula     C13H22O3;
+CAS         24851-98-7;
+InChIKey    KVWWIYGFBYDJQC-UHFFFAOYSA-N;
+MW          226.316;      // g/mol
+Tc          759.39;      // K
+Pc          19.254;      // bar
+omega       0.7658;      // -
+Tb          576.94;      // K
+HvapTb      60066.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5529622  2193.6583  -94.5223);
+    Trange        (200.0  596.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1293.6006 -1.0298052 0.00032169802);
+    Trange        (200.0  576.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5995888  0.00141061  0);
+    Trange        (200.0  576.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.903468;
+        B     2794.5493;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6654048;
+        D     -0.00088076;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.9;
+    }
+}
+surfaceTension
+{
+    A     0.06035771;
+    B     0;
+    Tc    887.60;
+    n     1.4709;
+    Tmin  200.0;
+    Tmax  576.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.670504 1.2849059 -0.00079769951 1.9333461e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677132.0;      // J/mol ideal gas
+    s_298     686.791;      // J/(mol K) absolute
+    vaporisation { dH_298 88586.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 2; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-(3-oxidanylidene-2-pentyl-cyclopentyl)ethanoate" "kharismal" "methyl dihydrojasmonate" "cyclopentaneacetic acid, 3-oxo-2-pentyl-, methyl ester" "methyl (3-oxo-2-pentylcyclopentyl)acetate" "methyl 2-(3-oxo-2-pentylcyclopentyl)acetate" "methyl(2-amyl-3-oxocyclopentyl)acetate" "methyl 3-oxo-2-pentylcyclopentaneacetate" "methyl (2-pentyl-3-oxocyclopentyl)acetate" "methyl 3-oxo-2-pentyl-cyclopentaneacetate" "dihydrojasmonic acid methyl ester" "(1r,2r)-methyl dihydrojasmonate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

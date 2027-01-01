@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: metaquaterphenyl  (C24H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mQuaterphenyl;
+formula     C24H18;
+CAS         1166-18-3;
+InChIKey    OWPJBAYCIXEHFA-UHFFFAOYSA-N;
+MW          306.408;      // g/mol
+Tm          360.00;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1409.3729 -0.99367685 0.00027342893);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9483165  0.00082004  0);
+    Trange        (360.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.583229;
+        B     3395.1479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.070932754;
+    B     0;
+    Tc    1153.85;
+    n     1.8401;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-145.36498 2.0813138 -0.0016790036 5.5293148e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   384490.0;      // J/mol ideal-gas
+    s_298     652.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenyl-3-(3-phenylphenyl)benzene" "quaterphenyl" "3,3'-diphenylbiphenyl" "m,m-quaterphenyl" "1,1':3',1'':3'',1'''-quaterphenyl" "m-quaterphenyl (8ci)" "1, 3,3'-diphenyl-" "1,1'-biphenyl, 3,3'-diphenyl-" "1,1'':3'',1'''-quaterphenyl" "1,1':3',1'':3'',1'''-quaterphenyl (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.03.026"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=581580.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

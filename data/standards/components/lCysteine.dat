@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-2-amino-3-mercaptopropanoic acid  (C3H7NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteine;
+formula     C3H7NO2S;
+CAS         52-90-4;
+InChIKey    XUJNEKJLAYXESH-REOHCLBHSA-N;
+MW          121.154;      // g/mol
+Tc          785.46;      // K
+Pc          60.279;      // bar
+omega       0.7812;      // -
+Tb          550.40;      // K
+HvapTb      65155.8;      // J/mol
+Tm          604.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0720327  2284.7321  -99.4332);
+    Trange        (400.4  570.4);
+}
+surfaceTension
+{
+    A     0.058462799;
+    B     0;
+    Tc    846.77;
+    n     0.613236;
+    Tmin  400.4;
+    Tmax  550.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.12167 0.38144733 -0.00016405815 4.4710145e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -378527.0;      // J/mol ideal gas
+    s_298     435.667;      // J/(mol K) absolute
+    vaporisation { dH_298 75535.0; }
+}
+groups
+{
+    unifac ( { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-3-sulfanyl-propanoic acid" "cysteine" "half-cystine" "thioserine" "cystein" "(r)-cysteine" "l-(+)-cysteine" "beta-mercaptoalanine" "(r)-2-amino-3-mercaptopropanoic acid" "half cystine" "cysteine, l-" "l-cys" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1039/d0ra08947h"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

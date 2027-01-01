@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-bis(diphenylphosphino)hexane  (C30H32P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16BisDiphenylphosphinoHexane;
+formula     C30H32P2;
+InChIKey    GPORFKPYXATYNX-UHFFFAOYSA-N;
+MW          454.534;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1405.4544 -1.2414932 0.00040464858);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4548516  0.00074654  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.545015;
+        B     4290.9019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0628484;
+        D     0.00032357;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.074040011;
+    B     0;
+    Tc    1153.85;
+    n     2.60418;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

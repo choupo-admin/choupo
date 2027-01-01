@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (5-amino)pentyl-  (C11H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenepentanamine;
+formula     C11H17N;
+CAS         17734-21-3;
+InChIKey    CGNLNKFBSBFJHY-UHFFFAOYSA-N;
+MW          163.264;      // g/mol
+Tc          725.99;      // K
+Pc          28.114;      // bar
+omega       0.6144;      // -
+Tb          523.95;      // K
+HvapTb      53666.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5224608  1997.8729  -81.6194);
+    Trange        (200.0  543.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1249.317 -1.1878727 0.00043400633);
+    Trange        (200.0  523.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3426344  0.00142649  0);
+    Trange        (200.0  523.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.575976;
+        B     2075.646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.664251;
+        D     -0.0008117;
+        E     0;
+        Tmin  200.0;
+        Tmax  523.9;
+    }
+}
+surfaceTension
+{
+    A     0.060175853;
+    B     0;
+    Tc    806.07;
+    n     1.1612;
+    Tmin  200.0;
+    Tmax  523.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.095907 1.1280019 -0.00076695837 2.1248868e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1430.5;      // J/mol ideal gas
+    s_298     527.255;      // J/(mol K) absolute
+    vaporisation { dH_298 69083.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-phenylpentan-1-amine" "5-phenyl-1-pentanamine" "5-phenylpentylamine" "5-phenylpentylammonium bromide" "benzenepentanamine, hydrochloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

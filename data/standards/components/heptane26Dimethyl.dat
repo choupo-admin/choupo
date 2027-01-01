@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dimethylheptane  (C9H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptane26Dimethyl;
+formula     C9H20;
+CAS         1072-05-5;
+InChIKey    KBPCCVWUMVGXGF-UHFFFAOYSA-N;
+MW          128.259;      // g/mol
+Tc          579.88;      // K
+Pc          23.428;      // bar
+omega       0.3881;      // -
+Tb          407.95;      // K
+HvapTb      36623.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7938654  1248.4037  -78.3939);
+    Trange        (200.0  427.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1059.9849 -1.3689447 0.00066125996);
+    Trange        (200.0  407.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.048324  0.00194547  0);
+    Trange        (200.0  407.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.110307;
+        B     1090.8405;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5202728;
+        D     -0.00227411;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+surfaceTension
+{
+    A     0.068318413;
+    B     0;
+    Tc    627.61;
+    n     1.80101;
+    Tmin  200.0;
+    Tmax  407.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.807431 1.0251688 -0.00063906498 1.6295996e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -241674.0;      // J/mol ideal gas
+    s_298     479.177;      // J/(mol K) absolute
+    vaporisation { dH_298 43993.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-dimethylheptane" "2,6-dimethyl heptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

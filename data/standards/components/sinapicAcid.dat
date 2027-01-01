@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sinapic acid  (C11H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sinapicAcid;
+formula     C11H12O5;
+InChIKey    PCMORTLOPMLEFB-ONEGZZNKSA-N;
+MW          224.212;      // g/mol
+Tc          892.77;      // K
+Pc          33.920;      // bar
+omega       1.2425;      // -
+Tb          686.72;      // K
+HvapTb      78614.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5676053  2389.9789  -162.816);
+    Trange        (470.0  706.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

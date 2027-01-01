@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-(1-methylethyl)carbazole  (C15H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        91MethylethylCarbazole;
+formula     C15H15N;
+InChIKey    LSZJZNNASZFXKN-UHFFFAOYSA-N;
+MW          209.292;      // g/mol
+Tc          897.85;      // K
+Pc          26.791;      // bar
+omega       0.6444;      // -
+Tb          653.53;      // K
+HvapTb      58159.8;      // J/mol
+Tm          393.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9293557  2164.3863  -101.902);
+    Trange        (393.9  673.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4646107  0.00113612  0);
+    Trange        (393.9  653.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.477913;
+        B     2829.5874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.9;
+        Tmax  653.5;
+    }
+}
+surfaceTension
+{
+    A     0.048913786;
+    B     0;
+    Tc    1005.43;
+    n     0.942228;
+    Tmin  393.9;
+    Tmax  653.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   170526.0;      // J/mol ideal gas
+    s_298     532.646;      // J/(mol K) absolute
+    vaporisation { dH_298 85957.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00679"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

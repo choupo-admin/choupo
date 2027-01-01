@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Oxo-1H-indole-3-propanoic acid  (C11H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxo1HIndole3PropanoicAcid;
+formula     C11H9NO3;
+InChIKey    RSTKLPZEZYGQPY-UHFFFAOYSA-N;
+MW          203.197;      // g/mol
+Tc          946.22;      // K
+Pc          39.209;      // bar
+omega       1.1397;      // -
+Tb          713.93;      // K
+HvapTb      74693.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2732318  2379.1843  -156.421);
+    Trange        (490.0  733.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4532565  0.00125986  0);
+    Trange        (490.0  713.9);
+}
+surfaceTension
+{
+    A     0.061689815;
+    B     0;
+    Tc    1098.36;
+    n     1.40812;
+    Tmin  490.0;
+    Tmax  713.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -343111.0;      // J/mol ideal gas
+    s_298     533.990;      // J/(mol K) absolute
+    vaporisation { dH_298 115915.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

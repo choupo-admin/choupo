@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D(+)-Biotin  (C10H16N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dBiotin;
+formula     C10H16N2O3S;
+InChIKey    YBJHBAHKTGYVGT-ZKWXMUAHSA-N;
+MW          244.309;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

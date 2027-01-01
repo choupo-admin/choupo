@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetratriacontafluorohexadecane  (C16F34)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899101011111212131314141515161616Tetratriaco;
+formula     C16F34;
+CAS         355-49-7;
+InChIKey    AQPUCGPFMVEJGS-UHFFFAOYSA-N;
+MW          838.108;      // g/mol
+Tc          617.05;      // K
+Pc          6.313;      // bar
+omega       0.5496;      // -
+Tb          504.01;      // K
+HvapTb      48431.9;      // J/mol
+Tm          399.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8021474  1447.2374  -122.796);
+    Trange        (399.7  524.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5949753  0.00069112  0);
+    Trange        (399.7  504.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-196.13 3.9378 -0.004153 1.52e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -7181310.0;      // J/mol ideal-gas
+    s_298     1235.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 14; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 16; } { group F; count 34; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-tetratriacontafluoro-" "hexadecane, tetratriacontafluoro-" "perfluoro-n-hexadecane" "perfluorohexadecane" "tetratriacontafluorohexadecane" "hexadecane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16-tetratriacontafluoro-" "NS00018985" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300504f"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-6494260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-6-carboxy-7,8-dihydro-4-methoxy-8-methyl-7-oxo-  (C9H9N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino6Carboxy78Dihydro4Methoxy8Methyl7Oxo;
+formula     C9H9N5O4;
+InChIKey    BSHASISCHIXYCQ-UHFFFAOYSA-N;
+MW          251.202;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

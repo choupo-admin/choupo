@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[f]quinoline, 3-amino-1-methyl-  (C14H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoFQuinoline3Amino1Methyl;
+formula     C14H12N2;
+InChIKey    MJLVHTAIORJJEH-UHFFFAOYSA-N;
+MW          208.264;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.66937  0.00084501  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.091129989;
+    B     0;
+    Tc    1153.85;
+    n     2.19556;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-bis(methylsulfanyl)pentane  (C7H16S2, CAS 54410-63-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15BisMethylsulfanylPentane;
+formula     C7H16S2;
+CAS         54410-63-8;
+InChIKey    AHJYQSDQHJYGCW-UHFFFAOYSA-N;
+MW          164.325;      // g/mol
+Tc          706.51;      // K
+Pc          29.030;      // bar
+omega       0.4861;      // -
+Tb          497.32;      // K
+HvapTb      44810.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.725 0.65762 -0.0002766 1.69e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH3S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH3S; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentane, 1,5-bis(methylthio)-" "pentane,5-bis(methylthio)-" "pentane, 1,5-bis (methylthio)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104070.0;      // J/mol ideal-gas
+    s_298     551.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=74300.0"; }
+}

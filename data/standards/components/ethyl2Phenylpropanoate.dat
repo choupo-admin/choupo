@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2-phenylpropionate  (C11H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Phenylpropanoate;
+formula     C11H14O2;
+CAS         2510-99-8;
+InChIKey    UTUVIKZNQWNGIM-UHFFFAOYSA-N;
+MW          178.231;      // g/mol
+Tc          696.92;      // K
+Pc          26.846;      // bar
+omega       0.5543;      // -
+Tb          499.83;      // K
+HvapTb      50621.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5797937  1976.8279  -67.6488);
+    Trange        (200.0  519.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1297.7425 -1.0768682 0.00035499843);
+    Trange        (200.0  499.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3240206  0.00136178  0);
+    Trange        (200.0  499.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.092193;
+        B     1848.7629;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  499.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7720516;
+        D     -0.00081267;
+        E     0;
+        Tmin  200.0;
+        Tmax  499.8;
+    }
+}
+surfaceTension
+{
+    A     0.056539674;
+    B     0;
+    Tc    768.97;
+    n     1.13035;
+    Tmin  200.0;
+    Tmax  499.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.308217 1.0166833 -0.0007064781 1.993071e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -352978.0;      // J/mol ideal gas
+    s_298     522.168;      // J/(mol K) absolute
+    vaporisation { dH_298 63320.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-phenylpropionate" "ethyl hydratropate" "ethyl hydrotropate" "hydratropic acid, ethyl ester" "benzeneacetic acid, alpha-methyl-, ethyl ester" "benzeneacetic acid, a-methyl-, ethyl ester, (ar)-" "2-phenylpropanoic acid ethyl ester" "2-phenyl-propionic acid ethyl ester" "benzeneacetic acid, .alpha.-methyl-, ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Homocystine  (C8H16N2O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        homocystine;
+formula     C8H16N2O4S2;
+InChIKey    ZTVZLYBCZNMWCF-WDSKDSINSA-N;
+MW          268.346;      // g/mol
+Tc          927.73;      // K
+Pc          37.000;      // bar
+omega       1.7366;      // -
+Tb          738.67;      // K
+HvapTb      84607.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4605465  2450.2333  -188.655);
+    Trange        (540.0  758.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (58.300591 0.93100686 -0.00040688792 1.4653587e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

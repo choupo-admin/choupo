@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octadecyl 3-(3,5-di-tert-butyl-4-hydroxyphenyl)propanoate  (C35H62O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecyl335DiTertButyl4HydroxyphenylPropanoate;
+formula     C35H62O3;
+InChIKey    SSDSCDGVMJFTEQ-UHFFFAOYSA-N;
+MW          530.878;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1190.4735 -0.96326461 0.00029784558);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8813534  0.00043508  0);
+    Trange        (330.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5965798;
+        D     -0.00069741;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07081166;
+    B     0;
+    Tc    1153.85;
+    n     2.83877;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

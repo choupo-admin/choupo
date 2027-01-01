@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-pentacosafluorohexacosane  (C26H29F25)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899101011111212Pentacosafluorohexacosane;
+formula     C26H29F25;
+InChIKey    OUASUHCMZXPMCH-UHFFFAOYSA-N;
+MW          816.468;      // g/mol
+Tb          627.00;      // K
+HvapTb      61910.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9297804  1871.9046  -149.963);
+    Trange        (370.0  647.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.418087;
+        B     2364.2256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  627.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3652664;
+        D     0.00014862;
+        E     0;
+        Tmin  370.0;
+        Tmax  627.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-(1-thia-3-azaspiro[5.5]undec-2-en-2-ylamino)phenyl)ethanone  (C17H22N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        141Thia3Azaspiro55Undec2En2YlaminoPhenylEthanone;
+formula     C17H22N2OS;
+InChIKey    FWRNNBKICMVCJP-UHFFFAOYSA-N;
+MW          302.436;      // g/mol
+Tm          436.60;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0098246  0.00101039  0);
+    Trange        (436.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.723331;
+        B     4684.8071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  436.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07969721;
+    B     0;
+    Tc    1153.85;
+    n     2.28756;
+    Tmin  436.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.770183 1.5974023 -0.0010737493 2.8320536e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.07.005"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

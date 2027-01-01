@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Hydroxy-6,7-diphenylpteridine  (C18H12N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy67Diphenylpteridine;
+formula     C18H12N4O;
+InChIKey    UMUYUDSQRKTBKA-UHFFFAOYSA-N;
+MW          300.321;      // g/mol
+Tc          971.64;      // K
+Pc          39.805;      // bar
+omega       1.2465;      // -
+Tb          740.35;      // K
+HvapTb      29825.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9961077  1393.8262  -40.0724);
+    Trange        (200.0  760.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.468124;
+        B     4410.1304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  740.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-oxabicyclo[3.2.1]octan-2-one, 5,8,8-trimethyl-  (C10H16O2, CAS 90820-47-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Oxabicyclo321Octan2One588Trimethyl;
+formula     C10H16O2;
+CAS         90820-47-6;
+InChIKey    DBRCQDHKXZLHJE-UHFFFAOYSA-N;
+MW          168.236;      // g/mol
+Tc          708.26;      // K
+Pc          29.030;      // bar
+omega       0.4585;      // -
+Tb          495.91;      // K
+HvapTb      42476.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-175.32 1.75816 -0.0018758 8.171e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group C; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,8,8-trimethyl-3-oxabicyclo[3.2.1]octan-2-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -411270.0;      // J/mol ideal-gas
+    s_298     512.98;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-174240.0"; }
+}

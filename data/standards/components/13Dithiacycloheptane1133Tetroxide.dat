@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Dithiacycloheptane-1,1,3,3-tetroxide  (C5H10O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dithiacycloheptane1133Tetroxide;
+formula     C5H10O4S2;
+InChIKey    HZCVGDQGPPVGCX-UHFFFAOYSA-N;
+MW          198.251;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

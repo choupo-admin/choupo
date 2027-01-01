@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptyl butanoate  (C11H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptylButyrate;
+formula     C11H22O2;
+CAS         5870-93-9;
+InChIKey    JPQHLIYIQARLQM-UHFFFAOYSA-N;
+MW          186.295;      // g/mol
+Tc          661.89;      // K
+Pc          19.424;      // bar
+omega       0.6907;      // -
+Tb          497.60;      // K
+HvapTb      49663.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2865737  1749.168  -88.9977);
+    Trange        (220.0  517.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1156.6189 -1.1022333 0.00040437663);
+    Trange        (220.0  497.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5129318  0.00132122  0);
+    Trange        (220.0  497.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.58515;
+        B     1546.3535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  497.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4897958;
+        D     -0.00165391;
+        E     0;
+        Tmin  220.0;
+        Tmax  497.6;
+    }
+}
+surfaceTension
+{
+    A     0.057814245;
+    B     0;
+    Tc    765.54;
+    n     1.56762;
+    Tmin  220.0;
+    Tmax  497.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.968032 1.1911046 -0.00071730075 1.6852527e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -580671.5;      // J/mol ideal gas
+    s_298     642.200;      // J/(mol K) absolute
+    vaporisation { dH_298 68049.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptyl butanoate" "butanoic acid, heptyl ester" "butyric acid, heptyl ester" "butanoic acid, heptylester" "u491" "we(7:0/4:0)" "butyricacid, heptyl ester (6ci,7ci,8ci); heptyl butanoate; heptyl butyrate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

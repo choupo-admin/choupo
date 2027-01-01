@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Trihydroxybenzophenone  (C13H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Trihydroxybenzophenone;
+formula     C13H10O4;
+InChIKey    CPEXFJVZFNYXGU-UHFFFAOYSA-N;
+MW          230.219;      // g/mol
+Tc          930.34;      // K
+Pc          59.722;      // bar
+omega       1.4350;      // -
+Tb          704.70;      // K
+HvapTb      75913.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3670646  2382.2032  -158.491);
+    Trange        (200.0  724.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1940.5295 -2.1370131 0.00082968196);
+    Trange        (200.0  704.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8713226  0.00067701  0);
+    Trange        (200.0  704.7);
+}
+surfaceTension
+{
+    A     0.094460093;
+    B     0;
+    Tc    1084.15;
+    n     1.7584;
+    Tmin  200.0;
+    Tmax  704.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

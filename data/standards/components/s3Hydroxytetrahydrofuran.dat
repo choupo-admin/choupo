@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (s)-(+)-3-hydroxytetrahydrofuran  (C4H8O2, CAS 86087-23-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s3Hydroxytetrahydrofuran;
+formula     C4H8O2;
+CAS         86087-23-2;
+InChIKey    XDPCNPCKDGQBAN-BYPYZUCNSA-N;
+MW          88.106;      // g/mol
+Tc          616.90;      // K
+Pc          55.775;      // bar
+omega       0.6531;      // -
+Tb          425.53;      // K
+HvapTb      45944.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.62 0.5465 -0.0003377 7.7e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group OH; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s)-oxolan-3-ol" "(s)-3-hydroxytetrahydrofuran" "(s)-(+)-tetrahyro-3-furanol" "(s)-(+)-tetrahydro-3-furanol" "(s)-tetrahydro-3-furanol" "(s)-(+)-3-hydoxy tetahydro tetrahydro furan" "(s)-tetrahydrofuran-3-ol" "(3s)oxolan-3-ol" "s-3-hydroxytetrahydrofuran" "3s-hydroxytetrahydrofuran" "(2s)-2-hydroxy-1,4-epoxybutane" "(3s)-tetrahydrofuran-3-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

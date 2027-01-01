@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dichloropropanoic acid  (C3H4Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dalapon;
+formula     C3H4Cl2O2;
+CAS         75-99-0;
+InChIKey    NDUPDOJHUQKPAG-UHFFFAOYSA-N;
+MW          142.963;      // g/mol
+Tc          687.74;      // K
+Pc          46.151;      // bar
+omega       0.5467;      // -
+Tb          471.82;      // K
+HvapTb      51702.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9374843  2004.9569  -65.2836);
+    Trange        (330.0  491.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1765.3955 -1.1410805 0.00029930042);
+    Trange        (330.0  471.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6897594  0.00188166  0);
+    Trange        (330.0  471.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.145969;
+        B     2298.3157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  471.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8128282;
+        D     -0.00101249;
+        E     0;
+        Tmin  330.0;
+        Tmax  471.8;
+    }
+}
+surfaceTension
+{
+    A     0.047757654;
+    B     0;
+    Tc    725.88;
+    n     0.716844;
+    Tmin  330.0;
+    Tmax  471.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.272885 0.31101704 -0.00019606707 4.6199767e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -464647.5;      // J/mol ideal gas
+    s_298     398.315;      // J/(mol K) absolute
+    vaporisation { dH_298 58145.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group COOH; count 1; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 1; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(chloranyl)propanoic acid" "2,2-dichloropropionic acid" "2,2-dichloropropanoic acid" "kenapon" "liropon" "proprop" "alatex" "unipon" "sys-omnidel" "d-granulat" "dawpon-rae" "basinex p" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

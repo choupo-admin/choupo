@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-diphenyl-2-cyclohexen-1-one  (C18H16O, CAS 4528-64-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Diphenyl2Cyclohexen1One;
+formula     C18H16O;
+CAS         4528-64-7;
+InChIKey    LUFGFXHHSGISSL-UHFFFAOYSA-N;
+MW          248.325;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-152.67 1.7457 -0.00137468 4.528e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group C; count 1; } { group CH=CH; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,4-diphenylcyclohex-2-en-1-one" "2-cyclohexen-1-one, 4,4-diphenyl-" "4,4-diphenylcyclohex-2-enone" "2-cyclohexen-1-one,4-diphenyl-" "2-cyclohexen-1-one,4,4-diphenyl-" "4,4-diphenyl-cyclohex-2-en-one" "2'h-[1,1':1',1''-terphenyl]-4'(3'h)-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   47850.0;      // J/mol ideal-gas
+    s_298     567.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=251830.0"; }
+}

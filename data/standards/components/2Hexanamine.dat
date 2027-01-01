@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methylpentylamine  (C6H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hexanamine;
+formula     C6H15N;
+CAS         5329-79-3;
+InChIKey    WGBBUURBHXLGFM-UHFFFAOYSA-N;
+MW          101.193;      // g/mol
+Tc          563.72;      // K
+Pc          33.451;      // bar
+omega       0.4411;      // -
+Tb          388.64;      // K
+HvapTb      37303.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1334941  1320.7819  -68.6687);
+    Trange        (260.0  408.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1114.1791 -1.4112478 0.00066257115);
+    Trange        (260.0  388.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9213219  0.00204017  0);
+    Trange        (260.0  388.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.83909;
+        B     1384.5098;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  388.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4661132;
+        D     -0.00172464;
+        E     0;
+        Tmin  260.0;
+        Tmax  388.6;
+    }
+}
+surfaceTension
+{
+    A     0.057442123;
+    B     0;
+    Tc    597.91;
+    n     1.29033;
+    Tmin  260.0;
+    Tmax  388.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.033507 0.7592679 -0.00045021706 1.0387725e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -147452.0;      // J/mol ideal gas
+    s_298     430.586;      // J/(mol K) absolute
+    vaporisation { dH_298 41640.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexan-2-amine" "2-aminohexane" "1-methylpentylamine" "pentylamine, 1-methyl-" "2-hexylamine" "1-methyl-pentyl-amine" "pentylamine, 1-methyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

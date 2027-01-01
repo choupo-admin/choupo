@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Testosterone benzoate  (C26H32O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        testosteroneBenzoate;
+formula     C26H32O3;
+InChIKey    RZJSCADWIWNGKI-IXKNJLPQSA-N;
+MW          392.539;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4293586  0.00036075  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.079575689;
+    B     0;
+    Tc    1153.85;
+    n     2.57468;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

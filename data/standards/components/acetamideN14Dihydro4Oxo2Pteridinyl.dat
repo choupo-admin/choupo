@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, N-(1,4-dihydro-4-oxo-2-pteridinyl)-  (C8H7N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN14Dihydro4Oxo2Pteridinyl;
+formula     C8H7N5O2;
+InChIKey    AXKMFGWQEXGDBE-UHFFFAOYSA-N;
+MW          205.177;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

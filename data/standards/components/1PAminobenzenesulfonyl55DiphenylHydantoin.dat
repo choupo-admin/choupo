@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(p-Aminobenzenesulfonyl)-5,5-diphenyl-hydantoin  (C21H17N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PAminobenzenesulfonyl55DiphenylHydantoin;
+formula     C21H17N3O4S;
+InChIKey    ITBLMBSISZAGFF-UHFFFAOYSA-N;
+MW          407.444;      // g/mol
+surfaceTension
+{
+    A     0.23428756;
+    B     0;
+    Tc    1153.85;
+    n     4.54829;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

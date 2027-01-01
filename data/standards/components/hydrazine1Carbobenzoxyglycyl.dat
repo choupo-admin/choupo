@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-(carbobenzoxyglycyl)-  (C10H13N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycyl;
+formula     C10H13N3O3;
+InChIKey    FBXJOIKPPWLCJU-UHFFFAOYSA-N;
+MW          223.232;      // g/mol
+Tc          549.06;      // K
+Pc          34.765;      // bar
+omega       1.2478;      // -
+Tb          421.90;      // K
+HvapTb      29282.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1219015  1130.0887  -59.2478);
+    Trange        (200.0  441.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1915.1486 -2.4368508 0.0011575844);
+    Trange        (200.0  421.9);
+}
+surfaceTension
+{
+    A     0.11940362;
+    B     0;
+    Tc    649.08;
+    n     1.3287;
+    Tmin  200.0;
+    Tmax  421.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.6430783 0.94546467 -0.00057663376 1.214831e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

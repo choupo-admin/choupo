@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: agn-pc-01v9id  (C6H16O4, CAS 27637-03-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agnPc01v9id;
+formula     C6H16O4;
+CAS         27637-03-2;
+InChIKey    KQBTUOVABZLXGP-UHFFFAOYSA-N;
+MW          152.19;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (59.416 0.5036 -9.4e-06 -1.178e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group OH; count 2; } { group _CH2OH_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group DOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,4-diol;ethane-1,2-diol" "polytetrahydrofuran, linear-chain polymer with oxirane" "a-hydro-" "o-hydroxypoly(oxy-1,4-butanediyl, oxy-1,2-ethanediyl)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -887710.0;      // J/mol ideal-gas
+    s_298     700.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-652400.0"; }
+}

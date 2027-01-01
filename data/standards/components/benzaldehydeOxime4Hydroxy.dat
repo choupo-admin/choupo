@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde oxime, 4-hydroxy-  (C7H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzaldehydeOxime4Hydroxy;
+formula     C7H7NO2;
+InChIKey    LJEARAFLOCEYHX-UHFFFAOYSA-N;
+MW          137.138;      // g/mol
+Tc          800.53;      // K
+Pc          49.384;      // bar
+omega       1.0452;      // -
+Tb          589.04;      // K
+HvapTb      68644.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7847912  2210.1195  -126.58);
+    Trange        (200.0  609.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1725.7198 -1.6394921 0.00058758639);
+    Trange        (200.0  589.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.039495  0.00170112  0);
+    Trange        (200.0  589.0);
+}
+surfaceTension
+{
+    A     0.074732113;
+    B     0;
+    Tc    906.21;
+    n     0.820809;
+    Tmin  200.0;
+    Tmax  589.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

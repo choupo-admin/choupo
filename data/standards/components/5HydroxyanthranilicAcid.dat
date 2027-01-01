@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminobenzoic acid, 5-hydroxy-  (C7H7NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5HydroxyanthranilicAcid;
+formula     C7H7NO3;
+CAS         394-31-0;
+InChIKey    HYNQTSZBTIOFKH-UHFFFAOYSA-N;
+MW          153.137;      // g/mol
+Tc          912.79;      // K
+Pc          61.131;      // bar
+omega       1.1388;      // -
+Tb          670.07;      // K
+HvapTb      81102.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7526925  2388.3181  -166.947);
+    Trange        (200.0  690.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2145.6413 -2.6657458 0.0011437741);
+    Trange        (200.0  670.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3577235  0.00105721  0);
+    Trange        (200.0  670.1);
+}
+surfaceTension
+{
+    A     0.11000335;
+    B     0;
+    Tc    1030.88;
+    n     1.7376;
+    Tmin  200.0;
+    Tmax  670.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466476.0;      // J/mol ideal gas
+    s_298     396.395;      // J/(mol K) absolute
+    vaporisation { dH_298 108860.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.91 0.7977 -0.00069352 2.448e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-5-oxidanyl-benzoic acid" "2-amino-5-hydroxybenzoic acid" "5-hydroxyanthranillicacid" "2-amino-5-hydroxy benzoic acid" "benzoic acid, 2-amino-5-hydroxy-" "diabeton" "4-amino-3-carboxyphenol" "2-carboxy-4-hydroxyaniline" "anthranilicacid, 5-hydroxy- (8ci);2-amino-5-hydroxybenzoic acid;benzoic acid, 2-amino-5-hydroxy-;diabeton;glyklaside;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

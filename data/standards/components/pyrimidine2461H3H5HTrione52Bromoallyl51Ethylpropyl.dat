@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-(2-bromoallyl)-5-(1-ethylpropyl)-  (C12H17BrN2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione52Bromoallyl51Ethylpropyl;
+formula     C12H17BrN2O3;
+InChIKey    ICBPTPKCMPQQIT-UHFFFAOYSA-N;
+MW          317.183;      // g/mol
+Tc          938.06;      // K
+Pc          29.505;      // bar
+omega       1.0852;      // -
+Tb          716.81;      // K
+HvapTb      73720.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2297259  2380.7722  -153.179);
+    Trange        (200.0  736.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1727.9926 -1.6404887 0.00056745032);
+    Trange        (200.0  716.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8548966  0.001329  0);
+    Trange        (200.0  716.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6829992;
+        D     -0.00054164;
+        E     0;
+        Tmin  200.0;
+        Tmax  716.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

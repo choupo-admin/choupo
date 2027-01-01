@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dihydro-3-[(2-hydroxyethoxy)methyl]-6-(4-methoxyphenyl)-9H-imidazo[1,2-a]purin-9-one  (C17H17N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydro32HydroxyethoxyMethyl64Methoxyphenyl9HImidazo12APur;
+formula     C17H17N5O4;
+InChIKey    XWCDMALRJYUKBH-UHFFFAOYSA-N;
+MW          355.354;      // g/mol
+Tm          510.10;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.12.014"; confidence measured; }
+}

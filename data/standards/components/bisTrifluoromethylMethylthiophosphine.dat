@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl) methylthiophosphine  (C3H3F6PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylMethylthiophosphine;
+formula     C3H3F6PS;
+InChIKey    SIXNOGOXVLKMGX-UHFFFAOYSA-N;
+MW          216.079;      // g/mol
+Tb          364.58;      // K
+HvapTb      32563.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0809688  1297.8082  -46.1171);
+    Trange        (200.0  384.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2753.4416 -5.1058695 0.0033107213);
+    Trange        (200.0  364.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9128474  0.00175667  0);
+    Trange        (200.0  364.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.226698;
+        B     1129.4937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.753741;
+        D     -0.00290895;
+        E     0;
+        Tmin  200.0;
+        Tmax  364.6;
+    }
+}
+surfaceTension
+{
+    A     0.20399985;
+    B     0;
+    Tc    560.89;
+    n     3.26756;
+    Tmin  200.0;
+    Tmax  364.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.493204 0.51279807 -0.00044232578 1.4510079e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

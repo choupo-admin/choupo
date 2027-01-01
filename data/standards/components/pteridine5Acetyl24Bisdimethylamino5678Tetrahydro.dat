@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5-acetyl-2,4-bisdimethylamino-5,6,7,8-tetrahydro-  (C12H20N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5Acetyl24Bisdimethylamino5678Tetrahydro;
+formula     C12H20N6O;
+InChIKey    ARVRIMDXFDDULP-UHFFFAOYSA-N;
+MW          264.333;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.882041  0.00114222  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

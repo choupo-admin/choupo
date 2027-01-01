@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[4,5-c]pyridine, 6-chloro-2-methylthio-  (C7H6ClN3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo45CPyridine6Chloro2Methylthio;
+formula     C7H6ClN3S;
+InChIKey    GDSCGHPQBBLLDA-UHFFFAOYSA-N;
+MW          199.656;      // g/mol
+Tc          944.79;      // K
+Pc          51.166;      // bar
+omega       0.6996;      // -
+Tb          660.94;      // K
+HvapTb      59514.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9717055  2210.3496  -103.616);
+    Trange        (200.0  680.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3830434  0.00137431  0);
+    Trange        (200.0  660.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.805726;
+        B     3860.7573;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  660.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

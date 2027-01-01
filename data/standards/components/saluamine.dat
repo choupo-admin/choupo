@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Saluamine  (C7H7ClN2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        saluamine;
+formula     C7H7ClN2O4S;
+InChIKey    QQLJBZFXGDHSRU-UHFFFAOYSA-N;
+MW          250.653;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

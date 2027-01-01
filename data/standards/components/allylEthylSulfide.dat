@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl ethyl sulfide  (C5H10S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylEthylSulfide;
+formula     C5H10S;
+CAS         5296-62-8;
+InChIKey    NOJXPGXFDASWEI-UHFFFAOYSA-N;
+MW          102.195;      // g/mol
+Tc          597.57;      // K
+Pc          37.226;      // bar
+omega       0.2994;      // -
+Tb          395.10;      // K
+HvapTb      35666.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1055998  1408.491  -51.5565);
+    Trange        (200.0  415.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1242.5498 -1.4122038 0.00061953001);
+    Trange        (200.0  395.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8768453  0.00126296  0);
+    Trange        (200.0  395.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.987402;
+        B     1018.2195;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4095658;
+        D     -0.00196366;
+        E     0;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+surfaceTension
+{
+    A     0.077314424;
+    B     0;
+    Tc    607.85;
+    n     1.52125;
+    Tmin  200.0;
+    Tmax  395.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.323214 0.59094586 -0.00037965952 9.9078738e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   20770.0;      // J/mol ideal-gas
+    s_298     407.56;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethylsulfanylprop-1-ene" "allyl(ethyl)sulfide" "4-thia-1-hexene" "allyl ethylsulfide" "allylethylsulfide" "1-propene-1-one, 3-(ethylthio)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=112180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexamethoxycarbonylbenzene  (C18H18O12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexamethylBenzenehexacarboxylate;
+formula     C18H18O12;
+CAS         6237-59-8;
+InChIKey    BQLICNRRYLYEDI-UHFFFAOYSA-N;
+MW          426.330;      // g/mol
+Tc          905.56;      // K
+Pc          14.133;      // bar
+omega       1.2742;      // -
+Tb          739.17;      // K
+HvapTb      76156.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.217623  2436.6471  -160.657);
+    Trange        (470.0  759.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (176.57 1.00872 -8.38e-05 -2.386e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2139350.0;      // J/mol ideal-gas
+    s_298     1027.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group AC; count 6; } { group COO; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group AC; count 6; } { group COO; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group dC_ring; count 6; } { group COO; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexamethyl benzene-1,2,3,4,5,6-hexacarboxylate" "hexamethyl mellitate" "benzenehexacarboxylic acid, hexamethyl ester" "benzenehexacarboxylic acid hexamethyl ester" "mellitic acid hexamethyl ester" "benzene-1,2,3,4,5,6-hexacarboxylic acid hexamethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1697280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

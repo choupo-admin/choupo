@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2,4-diamino-8-ethyl-  (C10H12N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline24Diamino8Ethyl;
+formula     C10H12N4;
+InChIKey    UXGODLMTNRKWLV-UHFFFAOYSA-N;
+MW          188.234;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

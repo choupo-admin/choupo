@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-Dimethyl-1-pentyne  (C7H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentyne44Dimethyl;
+formula     C7H12;
+CAS         13361-63-2;
+InChIKey    KHBYKPSFBHWBJQ-UHFFFAOYSA-N;
+MW          96.173;      // g/mol
+Tc          541.91;      // K
+Pc          33.684;      // bar
+omega       0.1971;      // -
+Tb          351.58;      // K
+HvapTb      31404.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9255256  1157.8238  -56.2073);
+    Trange        (200.0  371.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1146.8415 -1.7262181 0.00096036203);
+    Trange        (200.0  351.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6910066  0.00209544  0);
+    Trange        (200.0  351.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.091427;
+        B     978.61523;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  351.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4275858;
+        D     -0.00263106;
+        E     0;
+        Tmin  200.0;
+        Tmax  351.6;
+    }
+}
+surfaceTension
+{
+    A     0.092179512;
+    B     0;
+    Tc    541.91;
+    n     1.90817;
+    Tmin  200.0;
+    Tmax  351.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.077403 0.79641571 -0.0005512535 1.6019989e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94627.0;      // J/mol ideal gas
+    s_298     369.773;      // J/(mol K) absolute
+    vaporisation { dH_298 33157.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,4-dimethylpent-1-yne" "4,4-dimethyl-1-pentyne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

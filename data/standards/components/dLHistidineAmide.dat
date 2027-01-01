@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-Histidine, amide-  (C6H10N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dLHistidineAmide;
+formula     C6H10N4O;
+InChIKey    UMMQVDUMUMBTAV-UHFFFAOYSA-N;
+MW          154.173;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

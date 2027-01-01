@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-D-Galactopyranose  (C6H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaDGalactose;
+formula     C6H12O6;
+CAS         3646-73-9;
+InChIKey    WQZGKKKJIJFFOK-PHYPRBDBSA-N;
+MW          180.156;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2220.4189 -2.765568 0.0011533689);
+    Trange        (450.0  550.0);
+}
+surfaceTension
+{
+    A     0.14317437;
+    B     0;
+    Tc    1153.85;
+    n     2.6373;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.639 0.7569 -0.0003001 -2.7e-09);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1087360.0;      // J/mol ideal-gas
+    s_298     392.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 5; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH_ring; count 5; } { group OH; count 5; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3r,4s,5r,6r)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol" "alpha d-galactose" "d-galactose" "galactose" "gal-alpha" "alpha-d-gal" "alpha-d-galactopyranose" "hexose" "(+)-galactose" "d-(+)-galactose" "gal" "alpha-galactose" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-776970.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-picoline N-oxide  (C6H7NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3PicolineNOxide;
+formula     C6H7NO;
+InChIKey    DMGGLIWGZFZLIY-UHFFFAOYSA-N;
+MW          109.128;      // g/mol
+Tb          549.22;      // K
+HvapTb      54238.0;      // J/mol
+Tm          310.25;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4611093  2113.5448  -74.8413);
+    Trange        (310.2  569.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.244324;
+        B     2202.9954;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.2;
+        Tmax  549.2;
+    }
+}
+surfaceTension
+{
+    A     0.054789427;
+    B     0;
+    Tc    844.95;
+    n     0.642575;
+    Tmin  310.2;
+    Tmax  549.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.412679 0.46339032 -0.00033063966 9.4083332e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   82841.0;      // J/mol ideal gas
+    s_298     314.740;      // J/(mol K) absolute
+    vaporisation { dH_298 65733.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2019.04.014"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2019.04.014"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

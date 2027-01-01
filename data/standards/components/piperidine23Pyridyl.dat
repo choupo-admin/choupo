@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 2-(3-pyridyl)-  (C10H14N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine23Pyridyl;
+formula     C10H14N2;
+InChIKey    MTXSIJUGVMTTMU-JTQLQIEISA-N;
+MW          162.236;      // g/mol
+Tc          809.09;      // K
+Pc          38.293;      // bar
+omega       0.4713;      // -
+Tb          555.02;      // K
+HvapTb      56695.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4569327  2061.0024  -92.0021);
+    Trange        (290.0  575.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1385.8463 -1.2140097 0.00040294331);
+    Trange        (290.0  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2276956  0.00149116  0);
+    Trange        (290.0  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.88286;
+        B     2849.1582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  555.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7836278;
+        D     -0.00043931;
+        E     0;
+        Tmin  290.0;
+        Tmax  555.0;
+    }
+}
+surfaceTension
+{
+    A     0.056969952;
+    B     0;
+    Tc    853.88;
+    n     0.89655;
+    Tmin  290.0;
+    Tmax  555.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2014.08.033"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

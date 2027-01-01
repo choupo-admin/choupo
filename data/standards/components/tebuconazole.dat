@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tebuconazole  (C16H22ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tebuconazole;
+formula     C16H22ClN3O;
+InChIKey    PXMNMQRDXWABCY-UHFFFAOYSA-N;
+MW          307.822;      // g/mol
+Tm          373.47;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1483.8075 -1.4090628 0.00048871924);
+    Trange        (373.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2637144  0.00060455  0);
+    Trange        (373.5  550.0);
+}
+surfaceTension
+{
+    A     0.074563225;
+    B     0;
+    Tc    1153.85;
+    n     2.43921;
+    Tmin  373.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.737917 1.6658735 -0.0010955509 2.7913224e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -89124.5;      // J/mol ideal gas
+    s_298     758.977;      // J/(mol K) absolute
+    vaporisation { dH_298 133462.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.11.032"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Iodosobenzene  (C6H5IO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodosobenzene;
+formula     C6H5IO;
+InChIKey    JYJVVHFRSFVEJM-UHFFFAOYSA-N;
+MW          220.009;      // g/mol
+Tc          802.97;      // K
+Pc          49.874;      // bar
+omega       0.3436;      // -
+Tb          523.44;      // K
+HvapTb      50046.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3981588  2022.2286  -63.0559);
+    Trange        (490.0  543.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.387945;
+        B     1664.2869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  523.4;
+    }
+}
+surfaceTension
+{
+    A     0.056995111;
+    B     0;
+    Tc    805.30;
+    n     0.896933;
+    Tmin  490.0;
+    Tmax  523.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

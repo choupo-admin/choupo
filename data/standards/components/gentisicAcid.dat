@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dihydroxybenzoic acid  (C7H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gentisicAcid;
+formula     C7H6O4;
+CAS         490-79-9;
+InChIKey    WXTMDXOMEHJXQO-UHFFFAOYSA-N;
+MW          154.121;      // g/mol
+Tc          859.12;      // K
+Pc          72.802;      // bar
+omega       1.2293;      // -
+Tb          630.52;      // K
+HvapTb      78841.9;      // J/mol
+Tm          476.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9406547  2351.0341  -154.118);
+    Trange        (476.2  650.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1932.9518 -1.9115145 0.0006544939);
+    Trange        (476.2  630.5);
+}
+surfaceTension
+{
+    A     0.066148296;
+    B     0;
+    Tc    970.04;
+    n     0.819141;
+    Tmin  476.2;
+    Tmax  630.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -641893.0;      // J/mol ideal gas
+    s_298     408.776;      // J/(mol K) absolute
+    vaporisation { dH_298 107037.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.62 0.9499 -0.00097352 3.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-bis(oxidanyl)benzoic acid" "2,5-dihydroxybenzoic acid" "gentisate" "hydroquinonecarboxylic acid" "5-hydroxysalicylic acid" "benzoic acid, 2,5-dihydroxy-" "gensigen" "gensigon" "2,5-dioxybenzoic acid" "gentisinic acid" "carboxyhydroquinone" "salicylic acid, 5-hydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je900777q"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

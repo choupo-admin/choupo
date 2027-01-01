@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(methoxymethyl)-6-(phenylmethoxy)-9H -pyrido[3,4-b]indole-3-carboxylic acid, 1-methylethyl ester  (C24H24N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methoxymethyl6Phenylmethoxy9HPyrido34BIndole3CarboxylicAcid;
+formula     C24H24N2O4;
+InChIKey    RLFKILXOLJVUNF-UHFFFAOYSA-N;
+MW          404.466;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5254766  0.00039424  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.090106554;
+    B     0;
+    Tc    1153.85;
+    n     2.94423;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

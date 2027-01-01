@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde, 3-chloro-6-hydroxy-  (C7H5ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Chlorosalicylaldehyde;
+formula     C7H5ClO2;
+CAS         635-93-8;
+InChIKey    FUGKCSRLAQKUHG-UHFFFAOYSA-N;
+MW          156.565;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          717.78;      // K
+Pc          51.906;      // bar
+omega       0.7046;      // -
+Tb          502.04;      // K
+HvapTb      48683.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4043488  1917.6536  -66.0707);
+    Trange        (200.0  522.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.5625 -1.2494218 0.00037465021);
+    Trange        (200.0  502.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.922087  0.00153325  0);
+    Trange        (200.0  502.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.242738;
+        B     1693.2126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7911924;
+        D     -0.00047738;
+        E     0;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+surfaceTension
+{
+    A     0.065807979;
+    B     0;
+    Tc    772.36;
+    n     0.810365;
+    Tmin  200.0;
+    Tmax  502.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.2102469 0.67230932 -0.00052934644 1.6702044e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-chloranyl-2-oxidanyl-benzaldehyde" "5-chloro-2-hydroxybenzaldehyde" "benzaldehyde, 5-chloro-2-hydroxy-" "2-hydroxy-5-chlorobenzaldehyde" "salicylaldehyde, 5-chloro-" "4-chloro-2-formylphenol" "5-chloro-2-hydroxy-benzaldehyde" "5-chorosalicylaldehyde" "chlorosalysilic(5-) acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

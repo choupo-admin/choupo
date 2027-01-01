@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,5,5-tetramethylhexane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bineopentyl;
+formula     C10H22;
+CAS         1071-81-4;
+InChIKey    HXQDUXXBVMMIKL-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          604.47;      // K
+Pc          21.836;      // bar
+omega       0.3114;      // -
+Tb          421.07;      // K
+HvapTb      37374.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8360293  1332.4895  -73.1942);
+    Trange        (270.0  441.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1022.8086 -1.1166462 0.00046030586);
+    Trange        (270.0  421.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.11489  0.00199294  0);
+    Trange        (270.0  421.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.140469;
+        B     1236.618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  421.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7761578;
+        D     -0.00176176;
+        E     0;
+        Tmin  270.0;
+        Tmax  421.1;
+    }
+}
+surfaceTension
+{
+    A     0.049805377;
+    B     0;
+    Tc    647.81;
+    n     1.3912;
+    Tmin  270.0;
+    Tmax  421.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.882952 1.1313109 -0.00070345471 1.7839453e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275318.0;      // J/mol ideal gas
+    s_298     470.645;      // J/(mol K) absolute
+    vaporisation { dH_298 44811.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,5,5-tetramethylhexane" "hexane, 2,2,5,5-tetramethyl-" "2,2,5,5-tetramethyl hexane" "hexane,2,2,5,5-tetramethyl-" "2,2,5,5-tetramethylhexane;bineopentyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

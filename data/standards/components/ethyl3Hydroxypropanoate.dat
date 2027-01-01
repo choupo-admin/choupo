@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hydroxypropionic acid, ethyl ester  (C5H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3Hydroxypropanoate;
+formula     C5H10O3;
+CAS         623-72-3;
+InChIKey    UKDLORMZNPQILV-UHFFFAOYSA-N;
+MW          118.132;      // g/mol
+Tc          629.08;      // K
+Pc          39.014;      // bar
+omega       0.8890;      // -
+Tb          461.11;      // K
+HvapTb      50741.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7710427  1821.7368  -78.8223);
+    Trange        (200.0  481.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1361.277 -1.0742003 0.00034332728);
+    Trange        (200.0  461.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9341828  0.00183013  0);
+    Trange        (200.0  461.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.060067;
+        B     2262.3835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  461.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4707752;
+        D     -0.00094669;
+        E     0;
+        Tmin  200.0;
+        Tmax  461.1;
+    }
+}
+surfaceTension
+{
+    A     0.061482538;
+    B     0;
+    Tc    709.40;
+    n     1.01672;
+    Tmin  200.0;
+    Tmax  461.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.208793 0.53073328 -0.00029224311 5.5146131e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -618866.0;      // J/mol ideal gas
+    s_298     452.753;      // J/(mol K) absolute
+    vaporisation { dH_298 63479.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group OH_p; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-oxidanylpropanoate" "propanoic acid, 3-hydroxy-, ethyl ester" "agn-pc-00jv5i" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

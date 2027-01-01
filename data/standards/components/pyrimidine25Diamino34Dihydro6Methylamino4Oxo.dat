@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,5-diamino-3,4-dihydro-6-methylamino-4-oxo-  (C5H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine25Diamino34Dihydro6Methylamino4Oxo;
+formula     C5H9N5O;
+InChIKey    XJNLXUKLYDSPRP-UHFFFAOYSA-N;
+MW          155.161;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   4726.5;      // J/mol ideal gas
+    s_298     373.902;      // J/(mol K) absolute
+    vaporisation { dH_298 55964.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Ethyl-4-heptanol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Ethyl4Heptanol;
+formula     C9H20O;
+CAS         597-90-0;
+InChIKey    GNROHGFUVTWFNG-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          599.06;      // K
+Pc          25.741;      // bar
+omega       0.8027;      // -
+Tb          447.28;      // K
+HvapTb      46393.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2859471  1512.4331  -93.9221);
+    Trange        (200.0  467.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1100.2059 -1.1127468 0.00043709235);
+    Trange        (200.0  447.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1754789  0.00236106  0);
+    Trange        (200.0  447.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.080097;
+        B     2897.7295;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  447.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6040426;
+        D     -0.00136467;
+        E     0;
+        Tmin  200.0;
+        Tmax  447.3;
+    }
+}
+surfaceTension
+{
+    A     0.050516565;
+    B     0;
+    Tc    688.12;
+    n     1.2429;
+    Tmin  200.0;
+    Tmax  447.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.23626 1.0144753 -0.00061020087 1.4557664e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -416307.0;      // J/mol ideal gas
+    s_298     520.433;      // J/(mol K) absolute
+    vaporisation { dH_298 67405.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethylheptan-4-ol" "4-heptanol, 4-ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

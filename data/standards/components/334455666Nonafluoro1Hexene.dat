@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,4,4,5,5,6,6,6-nonafluoro-1-hexene  (C6H3F9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        334455666Nonafluoro1Hexene;
+formula     C6H3F9;
+CAS         19430-93-4;
+InChIKey    GVEUEBXMTMZVSD-UHFFFAOYSA-N;
+MW          246.072;      // g/mol
+Tc          470.52;      // K
+Pc          23.092;      // bar
+omega       0.4051;      // -
+Tb          332.58;      // K
+HvapTb      31778.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.081565  1107.027  -60.9764);
+    Trange        (220.0  352.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2652.6123 -5.0399228 0.0033489023);
+    Trange        (220.0  332.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0659721  0.00200784  0);
+    Trange        (220.0  332.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.300701;
+        B     1128.7554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  332.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8566604;
+        D     -0.00294318;
+        E     0;
+        Tmin  220.0;
+        Tmax  332.6;
+    }
+}
+surfaceTension
+{
+    A     0.17617755;
+    B     0;
+    Tc    511.67;
+    n     2.93982;
+    Tmin  220.0;
+    Tmax  332.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1839193.5;      // J/mol ideal gas
+    s_298     536.046;      // J/(mol K) absolute
+    vaporisation { dH_298 32463.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.63 1.1632 -0.0011603 4.156e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,4,4,5,5,6,6,6-nonakis(fluoranyl)hex-1-ene" "(perfluorobutyl)ethylene" "perfluorobutylethylene" "(perfluorobutyl)ethene" "1h,1h,2h-perfluoro-1-hexene" "1-hexene, 3,3,4,4,5,5,6,6,6-nonafluoro-" "1h,1h,2h-nonafluorohex-1-ene" "3,3,4,4,5,5,6,6,6-nonafluorohex-1-ene" "zonyl(r) pfbe fluorotelomer intermediate" "3,3,4,4,5,5,6,6,6-nonafluorohexene" "3,3,4,4,5,5,6,6-nonafluoro-1-hexene" "(nonafluorobutyl)ethylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

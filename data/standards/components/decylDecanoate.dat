@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Decyl decanoate  (C20H40O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decylDecanoate;
+formula     C20H40O2;
+CAS         1654-86-0;
+InChIKey    XAKXZZPEUKNHMA-UHFFFAOYSA-N;
+MW          312.538;      // g/mol
+Tc          790.25;      // K
+Pc          10.188;      // bar
+omega       0.8858;      // -
+Tb          639.78;      // K
+HvapTb      64733.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.146684  2075.8239  -138.492);
+    Trange        (290.0  659.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1114.1713 -0.95684233 0.00030611133);
+    Trange        (290.0  639.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1064808  0.0012044  0);
+    Trange        (290.0  639.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.25008;
+        B     2184.0498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  639.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5421908;
+        D     -0.00116211;
+        E     0;
+        Tmin  290.0;
+        Tmax  639.8;
+    }
+}
+surfaceTension
+{
+    A     0.052209266;
+    B     0;
+    Tc    984.28;
+    n     1.73251;
+    Tmin  290.0;
+    Tmax  639.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.538471 2.1682789 -0.0013099131 3.1047803e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -767770.5;      // J/mol ideal gas
+    s_298     990.411;      // J/(mol K) absolute
+    vaporisation { dH_298 103161.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decanoic acid, decyl ester" "decanoic acid, decylester" "decanoic acid decyl ester" "we(10:0/10:0)" "1-decyldecanoate; capryl caprate; decyl caprate; decyl decanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

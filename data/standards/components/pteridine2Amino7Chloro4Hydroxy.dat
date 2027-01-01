@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-7-chloro-4-hydroxy-  (C6H4ClN5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino7Chloro4Hydroxy;
+formula     C6H4ClN5O;
+InChIKey    QJBXWUUYXFGYEQ-UHFFFAOYSA-N;
+MW          197.582;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

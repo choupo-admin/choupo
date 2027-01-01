@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorobutyric acid  (C4HF7O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptafluorobutyricAcid;
+formula     C4HF7O2;
+CAS         375-22-4;
+InChIKey    YPJUNDFVDDCYIH-UHFFFAOYSA-N;
+MW          214.036;      // g/mol
+Tc          548.79;      // K
+Pc          31.883;      // bar
+omega       0.6919;      // -
+Tb          397.00;      // K
+HvapTb      41275.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4622016  1451.9029  -71.2093);
+    Trange        (260.0  417.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2530.1703 -3.3968461 0.0016632255);
+    Trange        (260.0  397.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8911273  0.00232398  0);
+    Trange        (260.0  397.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.107198;
+        B     1887.8586;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  397.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9060328;
+        D     -0.00195811;
+        E     0;
+        Tmin  260.0;
+        Tmax  397.0;
+    }
+}
+surfaceTension
+{
+    A     0.094127377;
+    B     0;
+    Tc    610.78;
+    n     2.27926;
+    Tmin  260.0;
+    Tmax  397.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.133972 0.70509841 -0.00070743173 2.6007687e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1876646.5;      // J/mol ideal gas
+    s_298     502.056;      // J/(mol K) absolute
+    vaporisation { dH_298 53821.0; }
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 3; } { group F; count 7; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,4-heptakis(fluoranyl)butanoic acid" "perfluorobutyric acid" "perfluorobutanoic acid" "heptafluorobutanoic acid" "butanoic acid, heptafluoro-" "heptafluoro-1-butanoic acid" "perfluoropropanecarboxylic acid" "edman reagent no. 3" "2,2,3,3,4,4,4-heptafluorobutanoic acid" "butanoic acid, 2,2,3,3,4,4,4-heptafluoro-" "hfba solution" "heptaflurorbutyric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

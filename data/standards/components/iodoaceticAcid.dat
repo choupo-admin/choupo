@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, iodo-  (C2H3IO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodoaceticAcid;
+formula     C2H3IO2;
+CAS         64-69-7;
+InChIKey    JDNTWHVOXJZDSN-UHFFFAOYSA-N;
+MW          185.948;      // g/mol
+Tc          774.26;      // K
+Pc          55.443;      // bar
+omega       0.5291;      // -
+Tb          521.97;      // K
+HvapTb      55470.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7882295  2150.706  -72.2637);
+    Trange        (360.0  542.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.542695;
+        B     1722.2303;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  522.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7709512;
+        D     -0.00116749;
+        E     0;
+        Tmin  360.0;
+        Tmax  522.0;
+    }
+}
+surfaceTension
+{
+    A     0.06120184;
+    B     0;
+    Tc    803.02;
+    n     0.74738;
+    Tmin  360.0;
+    Tmax  522.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.723521 0.21287056 -0.00014703502 3.8959549e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -343385.0;      // J/mol ideal gas
+    s_298     357.392;      // J/(mol K) absolute
+    vaporisation { dH_298 67884.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group COOH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group COOH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group I; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylethanoic acid" "iodoacetate" "acetic acid, iodo-" "monoiodoacetic acid" "2-iodoacetic acid" "monoiodoacetate" "monoiodine acetate" "acetic acid, 2-iodo-" "monoiodo acetate" "iodoethanoic acid" "iodoaceticacid" "kyselina jodoctova" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dihydroxyl diamantane  (C14H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16DihydroxylDiamantane;
+formula     C14H20O2;
+InChIKey    ZDTKTUIFQISHLI-UHFFFAOYSA-N;
+MW          220.312;      // g/mol
+Tc          781.40;      // K
+Pc          32.210;      // bar
+omega       1.3581;      // -
+Tb          609.23;      // K
+HvapTb      30598.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3077122  1230.6386  -74.637);
+    Trange        (490.0  629.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.976838  0.00021722  0);
+    Trange        (490.0  609.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

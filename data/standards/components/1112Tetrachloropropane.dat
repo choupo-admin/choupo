@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2-tetrachloropropane  (C3H4Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112Tetrachloropropane;
+formula     C3H4Cl4;
+CAS         812-03-3;
+InChIKey    FEKGWIHDBVDVSM-UHFFFAOYSA-N;
+MW          181.865;      // g/mol
+Tc          646.86;      // K
+Pc          37.777;      // bar
+omega       0.2640;      // -
+Tb          423.15;      // K
+HvapTb      38844.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2002751  1552.6561  -52.9862);
+    Trange        (210.0  443.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1741.3231 -1.0756389 0.00028157505);
+    Trange        (210.0  423.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9604448  0.00089533  0);
+    Trange        (210.0  423.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.968418;
+        B     1366.014;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  423.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8777124;
+        D     -0.00149108;
+        E     0;
+        Tmin  210.0;
+        Tmax  423.1;
+    }
+}
+surfaceTension
+{
+    A     0.059547082;
+    B     0;
+    Tc    650.99;
+    n     1.07129;
+    Tmin  210.0;
+    Tmax  423.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.239465 0.34933082 -0.0002712305 8.9126084e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -180865.0;      // J/mol ideal gas
+    s_298     386.381;      // J/(mol K) absolute
+    vaporisation { dH_298 40617.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CHCl; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHCl; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2-tetrakis(chloranyl)propane" "propane, 1,1,1,2-tetrachloro-" "propane,1,1,1,2-tetrachloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-5-trifluoromethyl-  (C9H7F3N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy5Trifluoromethyl;
+formula     C9H7F3N2O;
+InChIKey    XPVRZQQVJLQFDS-UHFFFAOYSA-N;
+MW          216.162;      // g/mol
+Tc          786.56;      // K
+Pc          39.655;      // bar
+omega       1.0871;      // -
+Tb          589.71;      // K
+HvapTb      60636.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4284243  2147.6511  -104.109);
+    Trange        (200.0  609.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1737.4186 -1.5129625 0.00050614713);
+    Trange        (200.0  589.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

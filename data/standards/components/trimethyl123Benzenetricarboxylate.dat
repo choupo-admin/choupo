@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-benzenetricarboxylic acid, trimethyl ester  (C12H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethyl123Benzenetricarboxylate;
+formula     C12H12O6;
+CAS         2672-57-3;
+InChIKey    SBOCVSUCRFVXFE-UHFFFAOYSA-N;
+MW          252.222;      // g/mol
+Tc          856.81;      // K
+Pc          23.703;      // bar
+omega       0.9514;      // -
+Tb          655.15;      // K
+HvapTb      61020.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0356753  2187.0701  -112.45);
+    Trange        (380.0  675.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1637.7637 -1.4324631 0.00045398119);
+    Trange        (380.0  655.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.598023  0.00142767  0);
+    Trange        (380.0  655.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.208931;
+        B     3692.6526;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  655.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7588782;
+        D     -0.00039894;
+        E     0;
+        Tmin  380.0;
+        Tmax  655.2;
+    }
+}
+surfaceTension
+{
+    A     0.062292575;
+    B     0;
+    Tc    1007.93;
+    n     1.42258;
+    Tmin  380.0;
+    Tmax  655.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (62.9 0.78156 -0.00024232 -6.4e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1029260.0;      // J/mol ideal-gas
+    s_298     658.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl benzene-1,2,3-tricarboxylate" "methyl 2,6-bis(methoxycarbonyl)benzoate" "benzenetricarboxylic acid, trimethyl ester" "1,2,3-benzenetricarboxylic acid, trimethyl ester" "benzene-1,2,3-tricarboxylic acid trimethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-787800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

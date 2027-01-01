@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-Triazanaphthalene, 3,4-dihydro-2-hydroxy-  (C7H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        145Triazanaphthalene34Dihydro2Hydroxy;
+formula     C7H7N3O;
+InChIKey    HIGOCZJARKJCGG-UHFFFAOYSA-N;
+MW          149.153;      // g/mol
+Tc          998.56;      // K
+Pc          59.172;      // bar
+omega       0.6773;      // -
+Tb          688.79;      // K
+HvapTb      64352.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0062414  2258.8712  -124.148);
+    Trange        (200.0  708.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1377675  0.00158934  0);
+    Trange        (200.0  688.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

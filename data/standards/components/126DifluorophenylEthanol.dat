@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2,6-difluorophenyl)ethanol  (C8H8F2O, CAS 87327-65-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        126DifluorophenylEthanol;
+formula     C8H8F2O;
+CAS         87327-65-9;
+InChIKey    SIYWDKQSSDBLOA-UHFFFAOYSA-N;
+MW          158.147;      // g/mol
+Tc          694.46;      // K
+Pc          35.643;      // bar
+omega       0.8491;      // -
+Tb          509.56;      // K
+HvapTb      51659.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.1 0.62942 -0.00037492 8.02e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH; count 1; } { group OH; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group ACCH; count 1; } { group ACF; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2,6-bis(fluoranyl)phenyl]ethanol" "1-(2,6-difluorophenyl)ethan-1-ol" "(1s)-1-(2,6-difluorophenyl)ethanol" "agn-pc-00lyua" "2,6-difluoro-alpha-methylbenzyl alcohol" "benzenemethanol,2,6-difluoro-a-methyl-" "1-(2,6-difluorophenyl)ethanol;2,6-difluoro-a-methylbenzenemethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -544590.0;      // J/mol ideal-gas
+    s_298     453.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-419250.0"; }
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-1,2,4-triazole-3,5-diamine  (C2H5N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1H124Triazole35Diamine;
+formula     C2H5N5;
+InChIKey    PKWIYNIDEDLDCJ-UHFFFAOYSA-N;
+MW          99.097;      // g/mol
+Tb          725.81;      // K
+HvapTb      83279.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5247526  2473.1429  -178.535);
+    Trange        (530.0  745.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0203121  0.00126024  0);
+    Trange        (530.0  725.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.9384006 0.26241286 -0.00011475287 -2.5287353e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   195006.0;      // J/mol ideal gas
+    vaporisation { dH_298 7887.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+}

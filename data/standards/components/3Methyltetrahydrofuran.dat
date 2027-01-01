@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyltetrahydrofuran  (C5H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyltetrahydrofuran;
+formula     C5H10O;
+CAS         13423-15-9;
+InChIKey    LJPCNSSTRWGCMZ-UHFFFAOYSA-N;
+MW          86.134;      // g/mol
+Tc          554.15;      // K
+Pc          42.887;      // bar
+omega       0.2462;      // -
+Tb          356.55;      // K
+HvapTb      33000.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0370077  1198.5913  -59.2305);
+    Trange        (200.0  376.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1271.5268 -1.6185204 0.00078797143);
+    Trange        (200.0  356.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5485215  0.00169392  0);
+    Trange        (200.0  356.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.159438;
+        B     1085.5834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3012576;
+        D     -0.00254917;
+        E     0;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}
+surfaceTension
+{
+    A     0.092692492;
+    B     0;
+    Tc    554.15;
+    n     1.67069;
+    Tmin  200.0;
+    Tmax  356.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.342821 0.45259523 -0.00028923804 7.5458249e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -216415.0;      // J/mol ideal gas
+    s_298     330.539;      // J/(mol K) absolute
+    vaporisation { dH_298 33590.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyloxolane" "tetrahydro-3-methylfuran" "furan, tetrahydro-3-methyl-" "3-methyltetrahydrofurane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

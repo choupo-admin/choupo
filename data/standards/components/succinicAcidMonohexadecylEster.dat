@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: succinic acid monohexadecyl ester  (C20H38O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        succinicAcidMonohexadecylEster;
+formula     C20H38O4;
+InChIKey    XGIPGWJHNHEEAL-UHFFFAOYSA-N;
+MW          342.520;      // g/mol
+Tc          850.35;      // K
+Pc          10.792;      // bar
+omega       1.0319;      // -
+Tb          694.24;      // K
+HvapTb      72164.8;      // J/mol
+Tm          337.35;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2277151  2279.162  -154.406);
+    Trange        (337.4  714.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1234.2635 -1.0323213 0.0003161484);
+    Trange        (337.4  694.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1487922  0.00134148  0);
+    Trange        (337.4  694.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.183983;
+        B     3008.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  337.4;
+        Tmax  694.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4208438;
+        D     -0.00120586;
+        E     0;
+        Tmin  337.4;
+        Tmax  694.2;
+    }
+}
+surfaceTension
+{
+    A     0.055167811;
+    B     0;
+    Tc    1068.06;
+    n     1.75501;
+    Tmin  337.4;
+    Tmax  694.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.473999 2.1147945 -0.0012537705 2.8309215e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1112321.5;      // J/mol ideal gas
+    s_298     1051.104;      // J/(mol K) absolute
+    vaporisation { dH_298 140805.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.10.015"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

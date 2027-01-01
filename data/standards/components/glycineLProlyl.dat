@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, L-prolyl-  (C7H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLProlyl;
+formula     C7H12N2O3;
+InChIKey    RNKSNIBMTUYWSH-YFKPBYRVSA-N;
+MW          172.184;      // g/mol
+Tc          893.97;      // K
+Pc          43.283;      // bar
+omega       1.1201;      // -
+Tb          668.93;      // K
+HvapTb      56524.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6511141  2014.0195  -116.446);
+    Trange        (200.0  688.9);
+}
+surfaceTension
+{
+    A     0.088564849;
+    B     0;
+    Tc    1029.12;
+    n     1.76424;
+    Tmin  200.0;
+    Tmax  668.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -554226.5;      // J/mol ideal gas
+    s_298     508.117;      // J/(mol K) absolute
+    vaporisation { dH_298 117616.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

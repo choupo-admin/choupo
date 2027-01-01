@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Uridine-5'-(trihydrogen diphosphate)  (C9H14N2O12P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        uridine5TrihydrogenDiphosphate;
+formula     C9H14N2O12P2;
+InChIKey    XCCTYIAWTASOJW-XVFCMESISA-N;
+MW          404.161;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

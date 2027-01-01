@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2-hydroxyphenyl)-  (C10H11NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid32Hydroxyphenyl;
+formula     C10H11NO5;
+InChIKey    GJFXENUPRQPECY-UHFFFAOYSA-N;
+MW          225.200;      // g/mol
+Tc          945.11;      // K
+Pc          43.169;      // bar
+omega       1.6178;      // -
+Tb          739.91;      // K
+HvapTb      80685.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2999444  2395.389  -182.089);
+    Trange        (200.0  759.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2111.6045 -2.6389349 0.0011129648);
+    Trange        (200.0  739.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

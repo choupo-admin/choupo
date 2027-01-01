@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (6R,7R)-3-[(Acetyloxy)methyl]-7-[[2-[[[(1-methylethyl)amino][(1-methylethyl)imino]methyl]thio]acetyl]amino]-8-oxo-5-thia-1-azabicyclo[4.2.0]oct-2-ene-2-carboxylic acid  (C19H28N4O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6R7R3AcetyloxyMethyl721MethylethylAmino1MethylethylIminoMeth;
+formula     C19H28N4O6S2;
+InChIKey    JYXACOFERDBGGQ-RHSMWYFYSA-N;
+MW          472.575;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

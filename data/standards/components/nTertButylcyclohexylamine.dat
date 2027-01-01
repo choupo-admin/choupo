@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexane, t-butylamino-  (C10H21N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nTertButylcyclohexylamine;
+formula     C10H21N;
+CAS         51609-06-4;
+InChIKey    MTEWAFVECQBILW-UHFFFAOYSA-N;
+MW          155.285;      // g/mol
+Tc          665.73;      // K
+Pc          26.543;      // bar
+omega       0.4181;      // -
+Tb          466.00;      // K
+HvapTb      42711.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0002651  1553.1245  -77.1873);
+    Trange        (200.0  486.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1122.3107 -1.0486536 0.0003842889);
+    Trange        (200.0  466.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2704789  0.0017877  0);
+    Trange        (200.0  466.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.89302;
+        B     2141.2881;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  466.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7813092;
+        D     -0.00113739;
+        E     0;
+        Tmin  200.0;
+        Tmax  466.0;
+    }
+}
+surfaceTension
+{
+    A     0.050006241;
+    B     0;
+    Tc    716.92;
+    n     1.09707;
+    Tmin  200.0;
+    Tmax  466.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -193249.0;      // J/mol ideal gas
+    s_298     489.338;      // J/(mol K) absolute
+    vaporisation { dH_298 51765.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-97.49 1.27796 -0.0008216 1.998e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CHNH; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-tert-butylcyclohexanamine" "(tert-butyl)cyclohexylamine" "n-(tert-butyl)cyclohexanamine" "cyclohexanamine,n-(1,1-dimethylethyl)-" "cyclohexylamine,n-tert-butyl- (7ci); n-tert-butyl-n-(cyclohexyl)amine;n-tert-butylcyclohexylamine; tert-butylcyclohexylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

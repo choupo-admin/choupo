@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-iodo-1,2-dihydroacenaphthylene  (C12H9I, CAS 6861-64-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Iodo12Dihydroacenaphthylene;
+formula     C12H9I;
+CAS         6861-64-9;
+InChIKey    UBYOMLSMSGFXOY-UHFFFAOYSA-N;
+MW          280.104;      // g/mol
+Tc          908.47;      // K
+Pc          33.684;      // bar
+omega       0.5143;      // -
+Tb          635.04;      // K
+HvapTb      57631.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.84 1.1087 -0.0009992 3.608e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 3; } { group ACCH2; count 2; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 5; } { group I; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-iodanyl-1,2-dihydroacenaphthylene" "5-iodoacenaphthene" "acenaphthylene, 1,2-dihydro-5-iodo-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   278350.0;      // J/mol ideal-gas
+    s_298     377.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=379010.0"; }
+}

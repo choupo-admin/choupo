@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecylbenzene  (C18H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecylbenzene;
+formula     C18H30;
+CAS         123-01-3;
+InChIKey    KWKXNDCHNDYVRT-UHFFFAOYSA-N;
+MW          246.438;      // g/mol
+Tc          770.46;      // K
+Pc          14.624;      // bar
+omega       0.7461;      // -
+Tb          596.88;      // K
+HvapTb      60893.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3087632  2073.9665  -114.901);
+    Trange        (280.0  616.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1060.6513 -0.70820766 2.2796597e-05);
+    Trange        (280.0  596.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.821091  0.00123241  0);
+    Trange        (280.0  596.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.166583;
+        B     2028.8624;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  596.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.642963;
+        D     -0.0010348;
+        E     0;
+        Tmin  280.0;
+        Tmax  596.9;
+    }
+}
+surfaceTension
+{
+    A     0.052797779;
+    B     0;
+    Tc    918.27;
+    n     1.47413;
+    Tmin  280.0;
+    Tmax  596.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.379 1.63492 -0.0009866 2.285e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -178320.0;      // J/mol ideal-gas
+    s_298     750.72;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenyldodecane" "benzene, dodecyl-" "laurylbenzene" "n-dodecylbenzene" "dodecane, 1-phenyl-" "marlican" "alkane" "detergent alkylate" "alkylate p 1" "dodecylbenzene, crude" "phenyldodecan" "phenyldodecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00087"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00087"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00087"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=213090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

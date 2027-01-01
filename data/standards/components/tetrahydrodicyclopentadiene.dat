@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyclo[5.2.1.0(2,6)]decane  (C10H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrodicyclopentadiene;
+formula     C10H16;
+CAS         6004-38-2;
+InChIKey    LPSXSORODABQKT-UHFFFAOYSA-N;
+MW          136.238;      // g/mol
+Tc          676.66;      // K
+Pc          31.002;      // bar
+omega       0.3295;      // -
+Tb          458.20;      // K
+HvapTb      40640.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.859367  1468.7653  -77.0681);
+    Trange        (350.0  478.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1243.9719 -1.1731704 0.00041699402);
+    Trange        (350.0  458.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.084441  7.6882e-05  2.7512e-06);
+    Trange        (350.0  458.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.252312;
+        B     1893.8933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  458.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6838146;
+        D     -0.00151242;
+        E     0;
+        Tmin  350.0;
+        Tmax  458.2;
+    }
+}
+surfaceTension
+{
+    A     0.056141416;
+    B     0;
+    Tc    704.93;
+    n     1.15308;
+    Tmin  350.0;
+    Tmax  458.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-156.11 1.3704 -0.001079 3.476e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,7-methano-1h-indene, octahydro-" "trimethylenenorbornane" "2,3-trimethylenenorbornane" "exo-tetrahydrodicyclopentadiene" "tetrahydrocyclopentadiene dimer" "endo-tetrahydrodicyclopentadiene" "hexahydro-4,7-methanoindan" "4,7-methanoindan, hexahydro-" "norbornane, 2,3-trimethylene-" "octahydro-1h-4,7-methanoindene" "tricyclo(5.2.1.02,6)decane" "tricyclo[5.2.1.02,6]decane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800984q"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800984q"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.11.031"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800984q"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200757a"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

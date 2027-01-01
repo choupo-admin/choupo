@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2-hydroxyethyl)-1-piperazineethanesulfonic acid  (C8H18N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        42Hydroxyethyl1PiperazineethanesulfonicAcid;
+formula     C8H18N2O4S;
+InChIKey    JKMHFZQWWAIEOD-UHFFFAOYSA-N;
+MW          238.302;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

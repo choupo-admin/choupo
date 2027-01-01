@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl cyclobutanecarboxylate  (C6H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylCyclobutanecarboxylate;
+formula     C6H10O2;
+CAS         765-85-5;
+InChIKey    CBTGNLZUIZHUHY-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          614.91;      // K
+Pc          37.454;      // bar
+omega       0.3799;      // -
+Tb          414.35;      // K
+HvapTb      38669.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2075057  1500.6854  -57.1989);
+    Trange        (210.0  434.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1339.6972 -1.359878 0.00053971462);
+    Trange        (210.0  414.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8274021  0.00151987  0);
+    Trange        (210.0  414.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.326846;
+        B     1321.9127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  414.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.418041;
+        D     -0.00191425;
+        E     0;
+        Tmin  210.0;
+        Tmax  414.4;
+    }
+}
+surfaceTension
+{
+    A     0.0738403;
+    B     0;
+    Tc    637.47;
+    n     1.37311;
+    Tmin  210.0;
+    Tmax  414.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.353162 0.62527129 -0.00039848875 1.0064891e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417810.0;      // J/mol ideal-gas
+    s_298     370.66;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclobutanecarboxylic acid methyl ester" "methylcyclobutanecarboxylate;" "wt580" "cyclobutanecarboxylicacid, methyl ester" "765-85-5 methyl cyclobutanecarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-262080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

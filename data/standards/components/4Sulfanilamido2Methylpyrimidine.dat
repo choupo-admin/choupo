@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Sulfanilamido-2-methylpyrimidine  (C11H12N4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Sulfanilamido2Methylpyrimidine;
+formula     C11H12N4O2S;
+InChIKey    XXFFPIGCLCJRHI-UHFFFAOYSA-N;
+MW          264.303;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

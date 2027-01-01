@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,9-Diazatetradecan-7-one, 6,9-bis(5-hydroxypentyl)-1,14 dihydroxy-8-thioxo-  (C22H44N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        69Diazatetradecan7One69Bis5Hydroxypentyl114Dihydroxy8Thioxo;
+formula     C22H44N2O5S;
+InChIKey    NYEHGFFHEPVKIJ-UHFFFAOYSA-N;
+MW          448.663;      // g/mol
+surfaceTension
+{
+    A     0.37223022;
+    B     0;
+    Tc    1153.85;
+    n     6.00884;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

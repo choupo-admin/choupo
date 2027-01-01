@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Benzylpyridine  (C12H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Benzylpyridine;
+formula     C12H11N;
+CAS         620-95-1;
+InChIKey    UUCLVSDUMKMBSM-UHFFFAOYSA-N;
+MW          169.227;      // g/mol
+Tc          810.37;      // K
+Pc          34.319;      // bar
+omega       0.4730;      // -
+Tb          561.11;      // K
+HvapTb      56753.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4864834  2132.3356  -85.2206);
+    Trange        (310.0  581.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1410.3695 -1.281823 0.00043512691);
+    Trange        (310.0  561.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2060285  0.00138026  0);
+    Trange        (310.0  561.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.284918;
+        B     2054.364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  561.1;
+    }
+}
+surfaceTension
+{
+    A     0.059439482;
+    B     0;
+    Tc    863.24;
+    n     1.03615;
+    Tmin  310.0;
+    Tmax  561.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   209879.0;      // J/mol ideal gas
+    s_298     461.514;      // J/(mol K) absolute
+    vaporisation { dH_298 72416.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.769 1.01976 -0.00070066 1.844e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 1; } { group ACCH2; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(phenylmethyl)pyridine" "pyridine, 3-(phenylmethyl)-" "3-benzyl-pyridine" "o340" "cdd 3515;3-(phenylmethyl)pyridine;3-benzylpyridine;pyridine,3-benzyl- (6ci,7ci,8ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

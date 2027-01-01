@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(benzoxazolyl-2-methyl) sulfide  (C16H12N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisBenzoxazolyl2MethylSulfide;
+formula     C16H12N2O2S;
+InChIKey    ROAXLGSFGIOFMH-UHFFFAOYSA-N;
+MW          296.344;      // g/mol
+Tm          350.00;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1597.7844 -1.3596221 0.00043543964);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9036571  0.00099408  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension
+{
+    A     0.084715106;
+    B     0;
+    Tc    1153.85;
+    n     2.41305;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je8005419"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

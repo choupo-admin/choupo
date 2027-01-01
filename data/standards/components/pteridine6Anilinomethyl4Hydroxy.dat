@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-anilinomethyl-4-hydroxy-  (C13H11N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Anilinomethyl4Hydroxy;
+formula     C13H11N5O;
+InChIKey    JKBXCYBRFWFQPJ-UHFFFAOYSA-N;
+MW          253.265;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

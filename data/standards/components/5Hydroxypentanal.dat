@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hydroxy-1-pentanal  (C5H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxypentanal;
+formula     C5H10O2;
+CAS         4221-03-8;
+InChIKey    CNRGMQRNYAIBTN-UHFFFAOYSA-N;
+MW          102.133;      // g/mol
+Tc          678.91;      // K
+Pc          42.607;      // bar
+omega       0.9019;      // -
+Tb          495.50;      // K
+HvapTb      54833.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7832025  1956.5424  -85.9633);
+    Trange        (200.0  515.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1290.8172 -1.0157975 0.00032100855);
+    Trange        (200.0  495.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.718305  0.00231638  0);
+    Trange        (200.0  495.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.917945;
+        B     2846.1829;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  495.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.426435;
+        D     -0.00079925;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.5;
+    }
+}
+surfaceTension
+{
+    A     0.060720404;
+    B     0;
+    Tc    762.30;
+    n     0.893618;
+    Tmin  200.0;
+    Tmax  495.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9308443 0.56799207 -0.00033910509 7.7733744e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -384340.0;      // J/mol ideal-gas
+    s_298     420.29;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group OH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group OH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-oxidanylpentanal" "pentanal, 5-hydroxy-" "5-hydroxy-pentanal" "5-hydroxyvaleraldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-245120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

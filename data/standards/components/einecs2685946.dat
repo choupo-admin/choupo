@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: einecs 268-594-6  (C37H68O8, CAS 68130-51-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        einecs2685946;
+formula     C37H68O8;
+CAS         68130-51-8;
+InChIKey    HEOVQHQGCAUONE-UHFFFAOYSA-N;
+MW          640.943;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.736 3.4314 -0.0017856 2.721e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 22; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 22; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 26; } { group CH; count 1; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxy-propyl] dodecanoate" "decanoic acid, mixed esters with heptanoic acid, isovaleric acid, octanoic acid and pentaerythritol" "decanoic acid mixed esters with heptanoic acid isovaleric acid octanoic acid and pentaerythritol" "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxypropyl] dodecanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2090160.0;      // J/mol ideal-gas
+    s_298     1753.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-980420.0"; }
+}

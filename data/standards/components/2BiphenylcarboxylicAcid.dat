@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-biphenylcarboxylic acid  (C13H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2BiphenylcarboxylicAcid;
+formula     C13H10O2;
+CAS         947-84-2;
+InChIKey    ILYSAKHOYBPSPC-UHFFFAOYSA-N;
+MW          198.221;      // g/mol
+Tc          858.65;      // K
+Pc          33.412;      // bar
+omega       0.8236;      // -
+Tb          630.77;      // K
+HvapTb      66598.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4137117  2222.3786  -126.604);
+    Trange        (390.0  650.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1532.8355 -1.2240947 0.00036289311);
+    Trange        (390.0  630.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3510715  0.00137874  0);
+    Trange        (390.0  630.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9440556;
+        D     0.00010498;
+        E     0;
+        Tmin  390.0;
+        Tmax  630.8;
+    }
+}
+surfaceTension
+{
+    A     0.055810187;
+    B     0;
+    Tc    970.42;
+    n     0.898235;
+    Tmin  390.0;
+    Tmax  630.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.84 1.0723 -0.00075136 1.976e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -200330.0;      // J/mol ideal-gas
+    s_298     496.5;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylbenzoic acid" "o-phenylbenzoic acid" "biphenyl-2-carboxylic acid" "[1,1'-biphenyl]-2-carboxylic acid" "biphenylcarboxylic acid" "(1,1'-biphenyl)carboxylic acid" "2-phenyl-menzoic acid" "diphenyl-2-carboxylic acid" "2-carboxyl diphenyl" "[1,1'-biphenyl]carboxylicacid" "ilysakhoybpspc-uhfffaoysa-" "1,1'-biphenyl-2-carboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-70140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-Butene-1,4-diol  (C4H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butene14Diol;
+formula     C4H8O2;
+CAS         821-11-4;
+InChIKey    ORTVZLZNOYNASJ-OWOJBTEDSA-N;
+MW          88.106;      // g/mol
+Tc          673.10;      // K
+Pc          53.592;      // bar
+omega       1.1828;      // -
+Tb          500.47;      // K
+HvapTb      58470.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6681397  1782.7456  -118.105);
+    Trange        (310.0  520.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1365.8146 -1.0467334 0.0003150136);
+    Trange        (310.0  500.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5908188  0.00239033  0);
+    Trange        (310.0  500.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.360182;
+        D     -0.0005032;
+        E     0;
+        Tmin  310.0;
+        Tmax  500.5;
+    }
+}
+surfaceTension
+{
+    A     0.058948883;
+    B     0;
+    Tc    769.95;
+    n     0.672768;
+    Tmin  310.0;
+    Tmax  500.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.5214872 0.4470937 -0.00026584118 6.0220526e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -311268.0;      // J/mol ideal gas
+    s_298     390.139;      // J/(mol K) absolute
+    vaporisation { dH_298 78199.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=CH; count 1; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-but-2-ene-1,4-diol" "penitricin c" "1,4-dihydroxy-2-butene" "agrisynth b2d" "2-buten-1,4-diol" "butenediol" "2-butene, 1,4-dihydroxy-" "trans-2-butene-1,4-diol" "1,4-butenediol" "but-2-ene-1,4-diol" "(2e)-but-2-ene-1,4-diol" "trans-1,4-dihydroxy-2-butene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

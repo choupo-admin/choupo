@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxopropanoic acid  (C3H4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyruvicAcid;
+formula     C3H4O3;
+CAS         127-17-3;
+InChIKey    LCTONWCANYUPML-UHFFFAOYSA-N;
+MW          88.062;      // g/mol
+Tc          633.13;      // K
+Pc          54.546;      // bar
+omega       0.6739;      // -
+Tb          439.01;      // K
+HvapTb      47609.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8339081  1806.6271  -64.8227);
+    Trange        (290.0  459.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1570.6361 -1.3270382 0.00044104514);
+    Trange        (290.0  439.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.513038  0.00178989  0);
+    Trange        (290.0  439.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.416504;
+        B     1248.179;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  439.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5127898;
+        D     -0.00101796;
+        E     0;
+        Tmin  290.0;
+        Tmax  439.0;
+    }
+}
+surfaceTension
+{
+    A     0.045503219;
+    B     0;
+    Tc    675.39;
+    n     0.555172;
+    Tmin  290.0;
+    Tmax  439.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.649257 0.27870023 -0.00016338598 3.2267607e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528408.5;      // J/mol ideal gas
+    s_298     359.761;      // J/(mol K) absolute
+    vaporisation { dH_298 56475.1; }
+}
+groups
+{
+    unifac ( { group CH3CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylidenepropanoic acid" "2-oxopropanoic acid" "pyroracemic acid" "acetylformic acid" "2-oxopropionic acid" "alpha-ketopropionic acid" "pyruvate" "2-ketopropionic acid" "propanoic acid, 2-oxo-" "2-oxopropanoate" "2-oxopropansaeure" "2-oxopropionsaeure" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2018.05.009"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

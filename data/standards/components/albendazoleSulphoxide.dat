@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Albendazole sulphoxide  (C12H15N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        albendazoleSulphoxide;
+formula     C12H15N3O3S;
+InChIKey    VXTGHWHFYNYFFV-UHFFFAOYSA-N;
+MW          281.330;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

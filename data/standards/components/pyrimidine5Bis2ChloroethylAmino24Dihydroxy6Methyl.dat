@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-[bis(2-chloroethyl)]amino-2,4-dihydroxy-6-methyl-  (C9H13Cl2N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bis2ChloroethylAmino24Dihydroxy6Methyl;
+formula     C9H13Cl2N3O2;
+InChIKey    SDTHIDMOBRXVOQ-UHFFFAOYSA-N;
+MW          266.122;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

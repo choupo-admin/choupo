@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-diisopropylphenol  (C12H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Diisopropylphenol;
+formula     C12H18O;
+CAS         2934-05-6;
+InChIKey    KEUMBYCOWGLRBQ-UHFFFAOYSA-N;
+MW          178.275;      // g/mol
+Tc          722.20;      // K
+Pc          28.024;      // bar
+omega       0.6480;      // -
+Tb          524.12;      // K
+HvapTb      57188.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8019415  2115.4204  -83.0584);
+    Trange        (200.0  544.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1209.0906 -0.9643641 0.00030584149);
+    Trange        (200.0  524.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4291994  0.00150118  0);
+    Trange        (200.0  524.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7911602;
+        D     -0.00067494;
+        E     0;
+        Tmin  200.0;
+        Tmax  524.1;
+    }
+}
+surfaceTension
+{
+    A     0.045575152;
+    B     0;
+    Tc    806.34;
+    n     0.878778;
+    Tmin  200.0;
+    Tmax  524.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242419.0;      // J/mol ideal gas
+    s_298     523.986;      // J/(mol K) absolute
+    vaporisation { dH_298 71904.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.91 1.17188 -0.00085592 2.643e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group ACH; count 3; } { group ACCH; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group ACH; count 3; } { group ACCH; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-di(propan-2-yl)phenol" "phenol, 2,4-bis(1-methylethyl)-" "phenol, 2,4-diisopropyl-" "2,4-diisopropyl-phenol" "phenol, bis(1-methylethyl)-" "2,4-bis(1-methylethyl)phenol" "keumbycowglrbq-uhfffaoysa-" "phenol,2,4-bis(1-methylethyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

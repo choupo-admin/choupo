@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethyl-1-phenyl-3-pyrrolecarboxaldehyde  (C13H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl1Phenyl3Pyrrolecarboxaldehyde;
+formula     C13H13NO;
+InChIKey    LNROIXNEIZSESG-UHFFFAOYSA-N;
+MW          199.253;      // g/mol
+Tc          929.58;      // K
+Pc          29.282;      // bar
+omega       0.7179;      // -
+Tb          679.43;      // K
+HvapTb      56699.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7169909  2146.8729  -100.955);
+    Trange        (460.0  699.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4436863  0.00124339  0);
+    Trange        (460.0  679.4);
+}
+surfaceTension
+{
+    A     0.053182484;
+    B     0;
+    Tc    1045.27;
+    n     1.04662;
+    Tmin  460.0;
+    Tmax  679.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(benzylamino)-3-methylnaphthalene-1,4-dione  (C18H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzylamino3Methylnaphthalene14Dione;
+formula     C18H15NO2;
+InChIKey    UGGZASAXCCJYCN-UHFFFAOYSA-N;
+MW          277.323;      // g/mol
+Tm          364.80;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1482.3258 -1.1785851 0.00035659851);
+    Trange        (364.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7928994  0.00108971  0);
+    Trange        (364.8  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.398412;
+        B     3593.6082;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.8;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9567844;
+        D     0.00017772;
+        E     0;
+        Tmin  364.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079149968;
+    B     0;
+    Tc    1153.85;
+    n     2.15974;
+    Tmin  364.8;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.08.016"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

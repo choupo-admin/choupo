@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-1,2,3-Triazolo[4,5-d]pyrimidin-7(6H)-imine, 6-methyl-  (C5H6N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1H123Triazolo45DPyrimidin76HImine6Methyl;
+formula     C5H6N6;
+InChIKey    ZIQVEXYARHWUNZ-UHFFFAOYSA-N;
+MW          150.145;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.947797 0.59786317 -0.00034859768 5.429209e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

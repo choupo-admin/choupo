@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Dithiaoctanedioic acid  (C6H10O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36DithiaoctanedioicAcid;
+formula     C6H10O4S2;
+InChIKey    CCQMORVULNZXIA-UHFFFAOYSA-N;
+MW          210.262;      // g/mol
+Tc          896.92;      // K
+Pc          39.956;      // bar
+omega       1.3080;      // -
+Tb          687.24;      // K
+HvapTb      83068.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7255399  2424.8565  -173.484);
+    Trange        (200.0  707.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.295454;
+        B     4589.3784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  687.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.863725 0.58373712 -0.00026663289 1.6449241e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

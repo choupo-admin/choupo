@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl pentyl ether  (C8H16O, CAS 23186-70-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylPentylEther;
+formula     C8H16O;
+CAS         23186-70-1;
+InChIKey    QHOPNDWHOHMZPV-UHFFFAOYSA-N;
+MW          128.215;      // g/mol
+Tc          569.05;      // K
+Pc          26.004;      // bar
+omega       0.4524;      // -
+Tb          401.74;      // K
+HvapTb      35142.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.125 0.68062 -0.0003233 4.66e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-prop-2-enoxypentane" "ether, allyl pentyl" "pentane, 1-(2-propenyloxy)-" "allylpentyl ether" "pentane,1-(2-propen-1-yloxy)-" "ether,allyl pentyl (8ci); pentane, 1-(2-propenyloxy)- (9ci); 1-pentyl 2-propenylether; 2,2-dimethylpropionic acid 4-(4-allyloxybutyl)-[1,2,3]triazol-1-ylmethylester; allyl pentyl ether; pentyl allyl ether; n-pentyl allyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215240.0;      // J/mol ideal-gas
+    s_298     474.29;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-680.0"; }
+}

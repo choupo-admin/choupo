@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ciclesonide  (C32H44O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ciclesonide;
+formula     C32H44O7;
+InChIKey    LUKZNWIVRBCLON-GXOBDPJESA-N;
+MW          540.697;      // g/mol
+Tm          479.20;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9279898  0.0035782  0);
+    Trange        (479.2  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.014"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.10.014"; confidence measured; }
+}

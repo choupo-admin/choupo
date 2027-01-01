@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: riddelliine  (C18H23NO6, CAS 23246-96-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        riddelliine;
+formula     C18H23NO6;
+CAS         23246-96-0;
+InChIKey    SVCNNZDUGWLODJ-RAYFHMIRSA-N;
+MW          349.383;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-123.379 2.20142 -0.00178994 6.031e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 2; } { group C; count 1; } { group CH2=C; count 1; } { group CH=C; count 2; } { group OH; count 2; } { group CH2N; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH=C; count 2; } { group OH_p; count 1; } { group CH2N; count 1; } { group COO; count 2; } { group c-CH2; count 4; } { group c-CH; count 2; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 3; } { group OH; count 2; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "riddelline" "riddeliine" "riddeliin" "riddeline" "13,19-didehydro-12,18-dihydroxysenecionan-11,16-dione" "(15z)-12,18-dihydroxy-13,19-didehydrosenecionan-11,16-dione" "riddelliin" "18-hydroxyseneciphylline" "senecionan-11,16-dione, 13,19-didehydro-12,18-dihydroxy-" "trans-15-ethylidene-12beta-hydroxy-12alpha-hydroxymethyl-13-methylenesenec-1-enine" "stereoisomer of 3-ethylidene-3,4,5,6,9,11,13,14,14alpha,14beta-decahydro-6-hydroxy-6-(hydroxymethyl)-5-methylene(1,6)dioxacyclododecino[2,3,4-gh] -pyrrolizidine-2,7-dione" "stereoisomer of 3-ethylidene-3,4,5,6,9,11,13,14,14alpha,14beta-decahydro-6-hydroxy-6-(hydroxymethyl)-5-methylene(1,6)dioxacyclododecino[2,3,4-gh]-pyrrolizidine-2,7-dione" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -864600.0;      // J/mol ideal-gas
+    s_298     838.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-423590.0"; }
+}

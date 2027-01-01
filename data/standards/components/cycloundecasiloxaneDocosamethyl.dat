@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cycloundecasiloxane, docosamethyl  (C22H66O11Si11, CAS 18766-38-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloundecasiloxaneDocosamethyl;
+formula     C22H66O11Si11;
+CAS         18766-38-6;
+InChIKey    QKFCLXPIIJGSQB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          815.694;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 22; } { group SiO; count 11; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 22; } { group O_ring; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4,6,6,8,8,10,10,12,12,14,14,16,16,18,18,20,20,22,22-docosamethyl-1,3,5,7,9,11,13,15,17,19,21-undecaoxa-2,4,6,8,10,12,14,16,18,20,22-undecasilacyclodocosane" "cycloundecasiloxane, docosamethyl-" "docosamethylcycloundecasiloxane" "cycloundecasiloxane,docosamethyl- (8ci,9ci); docosamethylcycloundecasiloxane" "cycloundecasiloxane,2,2,4,4,6,6,8,8,10,10,12,12,14,14,16,16,18,18,20,20,22,22-docosamethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

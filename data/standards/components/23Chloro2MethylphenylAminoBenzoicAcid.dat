@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(3-chloro-2-methylphenyl)amino]benzoic acid  (C14H12ClNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Chloro2MethylphenylAminoBenzoicAcid;
+formula     C14H12ClNO2;
+InChIKey    YEZNLOUZAIOMLT-UHFFFAOYSA-N;
+MW          261.705;      // g/mol
+Tc          912.23;      // K
+Pc          28.293;      // bar
+omega       1.1104;      // -
+Tb          700.80;      // K
+HvapTb      73698.0;      // J/mol
+Tm          487.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3379799  2394.4822  -148.09);
+    Trange        (487.1  720.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.781583;
+        D     -0.0002034;
+        E     0;
+        Tmin  487.1;
+        Tmax  700.8;
+    }
+}
+surfaceTension
+{
+    A     0.05683863;
+    B     0;
+    Tc    1078.15;
+    n     1.38214;
+    Tmin  487.1;
+    Tmax  700.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.02.007"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

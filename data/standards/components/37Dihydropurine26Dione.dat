@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-dihydropurine-2,6-dione  (C5H4N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dihydropurine26Dione;
+formula     C5H4N4O2;
+InChIKey    LRFVTYWOQMYALW-UHFFFAOYSA-N;
+MW          152.113;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

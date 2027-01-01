@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(1H)-one, 2-amino-6-methyl-  (C7H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin41HOne2Amino6Methyl;
+formula     C7H7N5O;
+InChIKey    UDOGNMDURIJYQC-UHFFFAOYSA-N;
+MW          177.167;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

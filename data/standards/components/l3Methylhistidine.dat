@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-3-Methylhistidine  (C7H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        l3Methylhistidine;
+formula     C7H11N3O2;
+InChIKey    JDHILDINMRGULE-LURJTMIESA-N;
+MW          169.184;      // g/mol
+Tc          903.27;      // K
+Pc          44.922;      // bar
+omega       1.0650;      // -
+Tb          670.18;      // K
+HvapTb      70661.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3556722  2302.6058  -140.841);
+    Trange        (530.0  690.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.55642159 0.82233097 -0.00047493459 8.855419e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -251933.0;      // J/mol ideal gas
+    s_298     550.696;      // J/(mol K) absolute
+    vaporisation { dH_298 108718.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

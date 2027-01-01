@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-dimethylamino-6-aminophthalimide  (C10H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Dimethylamino6Aminophthalimide;
+formula     C10H11N3O2;
+InChIKey    AMOAMRPHNDRRBA-UHFFFAOYSA-N;
+MW          205.217;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -89365.0;      // J/mol ideal gas
+    s_298     511.031;      // J/(mol K) absolute
+    vaporisation { dH_298 132249.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

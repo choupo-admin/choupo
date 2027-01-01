@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dichloro-1,4-benzenediol  (C6H4Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dichlorohydroquinone;
+formula     C6H4Cl2O2;
+CAS         824-69-1;
+InChIKey    AYNPIRVEWMUJDE-UHFFFAOYSA-N;
+MW          178.996;      // g/mol
+Tc          718.27;      // K
+Pc          63.592;      // bar
+omega       0.8096;      // -
+Tb          503.71;      // K
+HvapTb      46444.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1337863  1782.2237  -71.9733);
+    Trange        (450.0  523.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.034401  0.00158341  0);
+    Trange        (450.0  503.7);
+}
+surfaceTension
+{
+    A     0.051044451;
+    B     0;
+    Tc    774.93;
+    n     0.372333;
+    Tmin  450.0;
+    Tmax  503.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.23 0.7582 -0.00082028 3.45e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328210.0;      // J/mol ideal-gas
+    s_298     396.9;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACOH; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACOH; count 2; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-bis(chloranyl)benzene-1,4-diol" "2,5-dichlorobenzene-1,4-diol" "1,4-benzenediol, 2,5-dichloro-" "hydroquinone, 2,5-dichloro-" "2,5-dchq" "2,5-dichloro-p-hydroquinone" "2,5-dichloro-1,4-benzenediol" "2,5-dichloro-p-benzohydroquinone" "2,5-dichlorohydroquinol" "2,5-dichloro-p-quinol" "2,5-dichloro-1,4-hydroquinone" "1,4-dihydroxy-2,5-dichlorobenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-230680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

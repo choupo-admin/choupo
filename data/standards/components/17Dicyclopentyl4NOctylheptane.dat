@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-cyclopentyl-4-(3-cyclopentylpropyl)dodecane  (C25H48)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        17Dicyclopentyl4NOctylheptane;
+formula     C25H48;
+CAS         7225-68-5;
+InChIKey    ZMXUNXRABSSJDU-UHFFFAOYSA-N;
+MW          348.659;      // g/mol
+Tc          878.79;      // K
+Pc          9.467;      // bar
+omega       0.7825;      // -
+Tb          708.68;      // K
+HvapTb      66377.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7962605  2081.2793  -159.606);
+    Trange        (200.0  728.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1100.2855 -0.87499837 0.00026436821);
+    Trange        (200.0  708.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2171113  0.00110659  0);
+    Trange        (200.0  708.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.385839;
+        B     3190.9575;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  708.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.694848;
+        D     -0.0007754;
+        E     0;
+        Tmin  200.0;
+        Tmax  708.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-104.15755 2.4977871 -0.0015742798 4.0162371e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -444976.0;      // J/mol ideal gas
+    s_298     1015.850;      // J/(mol K) absolute
+    vaporisation { dH_298 113435.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 21; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH; count 1; } { group c-CH2; count 8; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group CH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(3-cyclopentylpropyl)dodecylcyclopentane" "dodecane, 1-cyclopentyl-4-(3-cyclopentylpropyl)-" "[4-(3-cyclopentylpropyl)dodecyl]cyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

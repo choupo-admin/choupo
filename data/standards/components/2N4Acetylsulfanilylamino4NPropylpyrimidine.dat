@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(N4-Acetylsulfanilylamino)-4-n-propylpyrimidine  (C15H18N4O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2N4Acetylsulfanilylamino4NPropylpyrimidine;
+formula     C15H18N4O3S;
+InChIKey    IRXZQNMHIFVDJH-UHFFFAOYSA-N;
+MW          334.394;      // g/mol
+surfaceTension
+{
+    A     0.18432169;
+    B     0;
+    Tc    1153.85;
+    n     4.12203;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

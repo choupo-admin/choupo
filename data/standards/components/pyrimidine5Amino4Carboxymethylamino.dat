@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-4-carboxymethylamino-  (C6H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino4Carboxymethylamino;
+formula     C6H8N4O2;
+InChIKey    HDNXMNFEXORIOL-UHFFFAOYSA-N;
+MW          168.156;      // g/mol
+Tc          977.30;      // K
+Pc          47.236;      // bar
+omega       1.1284;      // -
+Tb          727.97;      // K
+HvapTb      77094.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2702968  2393.3456  -166.753);
+    Trange        (200.0  748.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.155663 0.57179991 -0.00032165567 4.9739169e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

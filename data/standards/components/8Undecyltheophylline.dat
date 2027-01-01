@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-undecyltheophylline  (C18H30N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Undecyltheophylline;
+formula     C18H30N4O2;
+InChIKey    GWHSJGVPKWCBKU-UHFFFAOYSA-N;
+MW          334.464;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3164326  0.00071117  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.750669;
+        B     5187.7075;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076025809;
+    B     0;
+    Tc    1153.85;
+    n     2.75934;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

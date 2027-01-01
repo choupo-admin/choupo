@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[[(2-chlorophenyl)methylene]amino]-2-(2-furanyl)-4(3H)-quinazolinone  (C19H12ClN3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        32ChlorophenylMethyleneAmino22Furanyl43HQuinazolinone;
+formula     C19H12ClN3O2;
+InChIKey    IYLGEWUBWFSDJW-CIAFOILYSA-N;
+MW          349.774;      // g/mol
+Tm          203.00;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0320442  0.00102794  0);
+    Trange        (203.0  550.0);
+}
+surfaceTension
+{
+    A     0.1212503;
+    B     0;
+    Tc    1153.85;
+    n     3.22115;
+    Tmin  203.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.09.013"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

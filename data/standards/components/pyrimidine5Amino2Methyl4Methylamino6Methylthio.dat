@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-2-methyl-4-methylamino-6-methylthio-  (C7H12N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino2Methyl4Methylamino6Methylthio;
+formula     C7H12N4S;
+InChIKey    AQIYBMPBNMBUCW-UHFFFAOYSA-N;
+MW          184.261;      // g/mol
+Tc          907.77;      // K
+Pc          43.569;      // bar
+omega       0.8799;      // -
+Tb          659.61;      // K
+HvapTb      54049.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7039694  2107.7944  -89.6686);
+    Trange        (200.0  679.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4884874  0.00145443  0);
+    Trange        (200.0  659.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4455392;
+        D     -0.00065294;
+        E     0;
+        Tmin  200.0;
+        Tmax  659.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-1,1,1,2-tetrafluoroethane  (C2HClF4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hcfc124;
+formula     C2HClF4;
+CAS         2837-89-0;
+InChIKey    BOUGCJDAQLKBQH-UHFFFAOYSA-N;
+MW          136.472;      // g/mol
+Tc          397.41;      // K
+Pc          39.062;      // bar
+omega       0.2698;      // -
+Tb          259.58;      // K
+HvapTb      23272.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1762208  964.13481  -28.4036);
+    Trange        (200.0  279.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3025.4027 -7.551486 0.0064481999);
+    Trange        (200.0  259.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5726268  0.00165407  0);
+    Trange        (200.0  259.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.955246;
+        B     834.55701;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  259.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5204928;
+        D     -0.00387061;
+        E     0;
+        Tmin  200.0;
+        Tmax  259.6;
+    }
+}
+surfaceTension
+{
+    A     0.3993369;
+    B     0;
+    Tc    399.36;
+    n     3.03809;
+    Tmin  200.0;
+    Tmax  259.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.709583 0.43884109 -0.00047200163 1.8785334e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -957837.0;      // J/mol ideal gas
+    s_298     346.028;      // J/(mol K) absolute
+    vaporisation { dH_298 22602.0; }
+}
+groups
+{
+    unifac ( { group CF3; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group C; count 1; } { group F; count 4; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloro-1,1,1,2-tetrafluoroethane" "1,1,1,2-tetrafluoro-2-chloroethane" "1,1,1,2-tetrafluorochloroethane" "1-chloro-1,2,2,2-tetrafluoroethane" "CFC 124" "ethane, 2-chloro-1,1,1,2-tetrafluoro-" "f 124" "f 124 (halocarbon)" "fc 124" "freon 124" "fron 124" "khladon 124" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl pentaerythritol  (C8H16O4, CAS 91648-24-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylPentaerythritol;
+formula     C8H16O4;
+CAS         91648-24-7;
+InChIKey    RFIMISVNSAUMBU-UHFFFAOYSA-N;
+MW          176.212;      // g/mol
+Tc          840.78;      // K
+Pc          36.029;      // bar
+omega       1.8416;      // -
+Tb          675.05;      // K
+HvapTb      83883.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.525 0.9084 -0.0005863 1.479e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 1; } { group OH; count 3; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 1; } { group OH_p; count 3; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(hydroxymethyl)-2-(prop-2-enoxymethyl)propane-1,3-diol" "1,3-propanediol, 2,2-bis(hydroxymethyl)-, allyl ether" "2,2-bis(hydroxymethyl)-1,3-propanediol allyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -680680.0;      // J/mol ideal-gas
+    s_298     588.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-408300.0"; }
+}

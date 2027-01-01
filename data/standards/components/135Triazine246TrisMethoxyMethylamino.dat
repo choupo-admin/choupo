@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine, 2,4,6-tris(methoxy)methylamino-  (C9H18N6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine246TrisMethoxyMethylamino;
+formula     C9H18N6O3;
+InChIKey    CZFJRMBYCKMYHU-UHFFFAOYSA-N;
+MW          258.282;      // g/mol
+surfaceTension
+{
+    A     0.13697196;
+    B     0;
+    Tc    1153.85;
+    n     3.42169;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -159524.5;      // J/mol ideal gas
+    s_298     558.848;      // J/(mol K) absolute
+    vaporisation { dH_298 25119.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

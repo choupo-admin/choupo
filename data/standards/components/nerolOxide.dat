@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nerol oxide  (C10H16O, CAS 1786-08-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nerolOxide;
+formula     C10H16O;
+CAS         1786-08-9;
+InChIKey    FRISMOQHTLZZRP-UHFFFAOYSA-N;
+MW          152.237;      // g/mol
+Tc          696.55;      // K
+Pc          27.585;      // bar
+omega       0.3898;      // -
+Tb          483.08;      // K
+HvapTb      43785.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.28 0.97736 -0.00059364 1.372e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH=C; count 2; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-2-(2-methylprop-1-enyl)-3,6-dihydro-2h-pyran" "2h-pyran, 3,6-dihydro-4-methyl-2-(2-methyl-1-propenyl)-" "3,6-dihydro-4-methyl-2-(2-methyl-1-propenyl)-2h-pyran" "3,6-dihydro-4-methyl-2-(2-methylpropenyl)-2h-pyran" "2h-pyran, 3,6-dihydro-4-methyl-2-(2-methylpropenyl)-" "2h-pyran, 3,6-dihydro-4-methyl-2-(2-methyl-1-propeyl)-" "2h-pyran, 3,6-dihydro-4-methyl-2-(2-methyl-1-propen-1-yl)-" "3,6-dihydro-4-methyl-2-(2-methylpropen-1-yl)-2h-pyran" "2h-pyran, 3,6-dihydro-4-methyl-2-(2-methylpropenyl)- (7ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -173670.0;      // J/mol ideal-gas
+    s_298     409.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=63650.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: photomirex  (C10HCl11, CAS 39801-14-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        photomirex;
+formula     C10HCl11;
+CAS         39801-14-4;
+InChIKey    KFDNXHKRTQRVGV-UHFFFAOYSA-N;
+MW          511.068;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-510.23 4.3257 -0.006594 3.3938e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group CCl2; count 2; } { group CCl; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 7; } { group CCl2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 1; } { group C_ring; count 9; } { group Cl; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hydromirex" "mirex photoproduct" "mirex, photo-" "8-monohydro mirex" "1,2,3,4,5,5,6,7,9,10,10- undecachloropentacyclo(5.3.0.0.0.0)decane" "1,1a,2,2,3,3a,4,5,5,5a,5b-undecachlorooctahydro-1h-1,3,4-(methanetriyl)cyclobuta[cd]pentalene" "8-monohydromirex" "1,3,4-metheno-1h-cyclobuta(cd)pentalene, 1,1a,2,2,3,3a,4,5,5,5a,5-undecachlorooctahydro-" "1,2,3,4,5,5,6,7,9,10,10-undecachloropentacyclo(5.3.0.0(sup 2,6).0(sup 3,9).0(sup 4,8))decane" "8-hydromirex" "1,3,4-metheno-1h-cyclobuta(cd)pentalene, 1,1a,2,2,3,3a,4,5,5,5a,5b-undecachlorooctahydro-" "1,3,4-metheno-1h-cyclobuta[cd]pentalene, 1,1a,2,2,3,3a,4,5,5,5a,5b-undecachlorooctahydro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   7390.0;      // J/mol ideal-gas
+    s_298     776.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=178380.0"; }
+}

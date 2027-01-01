@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 13H-Dibenzo[a,i]carbazole  (C20H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13HDibenzoAICarbazole;
+formula     C20H13N;
+InChIKey    IUILSTHMSGDSHQ-UHFFFAOYSA-N;
+MW          267.331;      // g/mol
+surfaceTension
+{
+    A     0.070368027;
+    B     0;
+    Tc    1153.85;
+    n     1.8735;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

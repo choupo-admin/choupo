@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-vinylthiirane  (C4H6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiiraneEthenyl;
+formula     C4H6S;
+CAS         5954-75-6;
+InChIKey    JNUIIZUUNVYHCS-UHFFFAOYSA-N;
+MW          86.152;      // g/mol
+Tc          605.18;      // K
+Pc          48.494;      // bar
+omega       0.2045;      // -
+Tb          380.22;      // K
+HvapTb      34840.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2282523  1416.3713  -44.7867);
+    Trange        (200.0  400.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1397.7185 -1.5097094 0.00063902425);
+    Trange        (200.0  380.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5204001  0.00135564  0);
+    Trange        (200.0  380.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.014671;
+        B     1075.1831;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3484608;
+        D     -0.00206296;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.2;
+    }
+}
+surfaceTension
+{
+    A     0.08560575;
+    B     0;
+    Tc    605.18;
+    n     1.45318;
+    Tmin  200.0;
+    Tmax  380.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.897212 0.45804415 -0.00032781872 9.6827609e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   185405.5;      // J/mol ideal gas
+    s_298     326.534;      // J/(mol K) absolute
+    vaporisation { dH_298 38354.0; }
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group CH2=CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethenylthiirane" "1-butene, 3,4-epithio-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

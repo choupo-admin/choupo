@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexyl-18-crown-6  (C20H36O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexano18Crown6;
+formula     C20H36O6;
+CAS         16069-36-6;
+InChIKey    BBGKDYHZQOSNMU-UHFFFAOYSA-N;
+MW          372.502;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1440.7132 -1.1142763 0.00034235429);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3009295  0.00085273  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.644352;
+        B     5279.7627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.082260297;
+    B     0;
+    Tc    1153.85;
+    n     2.46943;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-143.21 2.1488 -0.0007972 -6.4e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1154790.0;      // J/mol ideal-gas
+    s_298     652.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 4; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 16; } { group CH_ring; count 4; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dicyclohexyl-18-crown-6" "cis-dicyclohexano-18-crown-6" "dicyclohexo-18-crown-6" "perhydrodibenzo-18-crown-6" "dicyclohexyl-18-crown-6 ether" "dch-18-crown-6" "dicyclohexyl 18-crown-6" "icosahydrodibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecine" "dicyclohexano-18-crown 6-ether" "dibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecin, eicosahydro-" "d2-06" "perhydro-dibenzo-18-crown-6" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-430360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

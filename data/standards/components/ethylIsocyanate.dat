@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl isocyanate  (C3H5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylIsocyanate;
+formula     C3H5NO;
+CAS         109-90-0;
+InChIKey    WUDNUHPRLBTKOJ-UHFFFAOYSA-N;
+MW          71.079;      // g/mol
+Tc          522.85;      // K
+Pc          48.766;      // bar
+omega       0.3313;      // -
+Tb          340.41;      // K
+HvapTb      32467.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3370362  1281.9086  -44.4497);
+    Trange        (200.0  360.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1454.9668 -2.225343 0.0012594197);
+    Trange        (200.0  340.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6029283  0.00097217  0);
+    Trange        (200.0  340.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.835599;
+        B     835.60315;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  340.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1797538;
+        D     -0.00243126;
+        E     0;
+        Tmin  200.0;
+        Tmax  340.4;
+    }
+}
+surfaceTension
+{
+    A     0.098830036;
+    B     0;
+    Tc    523.71;
+    n     1.71818;
+    Tmin  200.0;
+    Tmax  340.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.6763033 0.36111725 -0.00023356344 5.763183e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -113940.5;      // J/mol ideal gas
+    s_298     331.346;      // J/(mol K) absolute
+    vaporisation { dH_298 30196.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isocyanatoethane" "ethane, isocyanato-" "ethylisocyanate" "isocyanic acid, ethyl ester" "isocyanic acid ethyl ester" "ethane, isocyanato" "agn-pc-02zz28" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

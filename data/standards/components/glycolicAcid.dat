@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxyethanoic acid  (C2H4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycolicAcid;
+formula     C2H4O3;
+CAS         79-14-1;
+InChIKey    AEMRFAOFKBGASW-UHFFFAOYSA-N;
+MW          76.051;      // g/mol
+Tc          718.78;      // K
+Pc          66.206;      // bar
+omega       1.0227;      // -
+Tb          517.85;      // K
+HvapTb      61456.8;      // J/mol
+Tm          350.75;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0293715  2108.2779  -98.1799);
+    Trange        (350.8  537.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1657.3165 -1.2930983 0.00038955141);
+    Trange        (350.8  517.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3232231  0.00210859  0);
+    Trange        (350.8  517.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.726791;
+        B     2358.1028;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.8;
+        Tmax  517.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.417237;
+        D     -0.0005938;
+        E     0;
+        Tmin  350.8;
+        Tmax  517.9;
+    }
+}
+surfaceTension
+{
+    A     0.053364809;
+    B     0;
+    Tc    796.69;
+    n     0.407797;
+    Tmin  350.8;
+    Tmax  517.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.870464 0.19953506 -8.9503935e-05 5.6395411e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -587110.0;      // J/mol ideal-gas
+    s_298     337.92;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylethanoic acid" "hydroxyacetic acid" "2-hydroxyacetic acid" "hydroxyethanoic acid" "acetic acid, hydroxy-" "glycollic acid" "glycolate" "glycocide" "alpha-hydroxyacetic acid" "glypure" "glypure 70" "glycollate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.01.004"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-514770.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

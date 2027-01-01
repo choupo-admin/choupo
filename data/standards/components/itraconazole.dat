@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Itraconazole  (C35H38Cl2N8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        itraconazole;
+formula     C35H38Cl2N8O4;
+InChIKey    VHVPQPYKVGDNFY-UHFFFAOYSA-N;
+MW          705.641;      // g/mol
+Tm          354.50;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.004"; confidence measured; }
+}

@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-(4-chlorophenyl)-4-(4-hydroxy-3-methoxyphenyl)-2-oxo-1,2-dihydropyridine-3-carbonitrile  (C19H13ClN2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        64Chlorophenyl44Hydroxy3Methoxyphenyl2Oxo12Dihydropyridine3C;
+formula     C19H13ClN2O3;
+InChIKey    IBKMRGAZRIFOIV-UHFFFAOYSA-N;
+MW          352.774;      // g/mol
+Tm          601.49;      // K
+surfaceTension
+{
+    A     0.077606088;
+    B     0;
+    Tc    1153.85;
+    n     2.41043;
+    Tmin  601.5;
+    Tmax  631.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00627"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

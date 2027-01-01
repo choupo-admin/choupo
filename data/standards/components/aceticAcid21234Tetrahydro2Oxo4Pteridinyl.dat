@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(1,2,3,4-tetrahydro-2-oxo-4-pteridinyl)-  (C8H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid21234Tetrahydro2Oxo4Pteridinyl;
+formula     C8H8N4O3;
+InChIKey    HVKDVTBDHSUHBZ-UHFFFAOYSA-N;
+MW          208.177;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

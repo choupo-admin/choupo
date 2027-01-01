@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dioxan-2-one  (C4H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dioxan2One;
+formula     C4H6O3;
+CAS         3041-16-5;
+InChIKey    VPVXHAANQNHFSF-UHFFFAOYSA-N;
+MW          102.089;      // g/mol
+Tc          750.80;      // K
+Pc          49.733;      // bar
+omega       0.4000;      // -
+Tb          496.35;      // K
+HvapTb      50488.5;      // J/mol
+Tm          301.56;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6984248  2057.239  -57.962);
+    Trange        (301.6  516.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1588.2547 -1.2038442 0.00036011961);
+    Trange        (301.6  496.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7663431  0.00124853  0);
+    Trange        (301.6  496.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.377234;
+        B     1715.467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  301.6;
+        Tmax  496.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4874476;
+        D     -0.00080307;
+        E     0;
+        Tmin  301.6;
+        Tmax  496.4;
+    }
+}
+surfaceTension
+{
+    A     0.063336006;
+    B     0;
+    Tc    763.62;
+    n     0.621807;
+    Tmin  301.6;
+    Tmax  496.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.32 0.4938 -0.0003145 6.82e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -488190.0;      // J/mol ideal-gas
+    s_298     283.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2COO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 3; } { group O_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "p-dioxanone" "dioxanone" "4-dioxanone" "p-dioxan-2-one" "2-p-dioxanone" "(2-hydroxyethoxy)acetic acic gamma-lactone" "acetic acid, (2-hydroxyethoxy)-, gamma-lactone (6ci,7ci)" "poly-p-dioxanone" "poly-4-dioxan-2-one" "1,4-dioxane-2-one" "1,4-dioxan-2-one (9ci)" "1,4-dioxan-2-one, homopolymer" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je050149w doi:10.1021/je050406x"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-357330.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

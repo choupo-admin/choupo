@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminoethanol formate  (C3H9NO3, CAS 53226-35-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoethanolFormate;
+formula     C3H9NO3;
+CAS         53226-35-0;
+InChIKey    IKAHFTWDTODWID-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          107.109;      // g/mol
+Tm          189.05;      // K   
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylethanol;methanoic acid" "2-aminoethanol, formate" "2-aminoethanol; formic acid" "formic acid, compd. with 2-aminoethanol (1:1)" "formic acid, compound with 2-aminoethanol (1:1)" "2-hydroxyethylammonium formate" "formic acid - 2-aminoethanol (1:1)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je060479w"; confidence measured; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

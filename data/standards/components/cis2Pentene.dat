@@ -124,8 +124,21 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+InChIKey    QMMOXUPEWRXHJS-UHFFFAOYSA-N;
+
+surfaceTension
+{
+    A     0.11158821;
+    B     0;
+    Tc    477.74;
+    n     1.99501;
+    Tmin  200.0;
+    Tmax  310.1;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

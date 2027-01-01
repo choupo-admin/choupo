@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,3-dihydro-8-hydroxy-3-methyl-2-oxo-  (C6H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine23Dihydro8Hydroxy3Methyl2Oxo;
+formula     C6H6N4O2;
+InChIKey    RWTDELNZTAXKEW-UHFFFAOYSA-N;
+MW          166.140;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.6203855 0.66675267 -0.00040172313 7.1871469e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

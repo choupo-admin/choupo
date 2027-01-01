@@ -88,8 +88,17 @@ groups
     unifacDortmund ( { group CH; count 2; } { group COOH; count 2; } { group OH_s; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+InChIKey    FEWJPZIEWOKRBE-UHFFFAOYSA-N;
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.943746 0.35198013 -0.00011694917 -2.1982371e-08);
+    Trange        (298.15  1000);
+}
+
 provenance
 {
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
     uniquac
     {
         origin        definition;

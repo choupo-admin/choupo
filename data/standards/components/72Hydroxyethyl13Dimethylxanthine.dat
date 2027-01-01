@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-(2-hydroxyethyl)-1,3-dimethylxanthine  (C9H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        72Hydroxyethyl13Dimethylxanthine;
+formula     C9H12N4O3;
+InChIKey    NWPRCRWQMGIBOT-UHFFFAOYSA-N;
+MW          224.220;      // g/mol
+Tm          435.80;      // K
+surfaceTension
+{
+    A     0.13122364;
+    B     0;
+    Tc    1153.85;
+    n     3.36513;
+    Tmin  435.8;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.05.005"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

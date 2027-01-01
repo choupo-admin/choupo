@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-4-methoxy-2-pentanol  (C7H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methoxy4Methyl2Pentanol;
+formula     C7H16O2;
+CAS         141-73-1;
+InChIKey    OMSLSFZIEVFEIH-UHFFFAOYSA-N;
+MW          132.203;      // g/mol
+Tc          600.63;      // K
+Pc          31.280;      // bar
+omega       0.7517;      // -
+Tb          438.96;      // K
+HvapTb      45580.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5680105  1684.5961  -69.7204);
+    Trange        (200.0  459.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1188.9568 -1.1225677 0.00041822031);
+    Trange        (200.0  439.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0489675  0.00228089  0);
+    Trange        (200.0  439.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6337156;
+        D     -0.00125567;
+        E     0;
+        Tmin  200.0;
+        Tmax  439.0;
+    }
+}
+surfaceTension
+{
+    A     0.053882735;
+    B     0;
+    Tc    675.33;
+    n     1.20933;
+    Tmin  200.0;
+    Tmax  439.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.5253063 0.82913941 -0.00047330269 1.0141608e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -504691.5;      // J/mol ideal gas
+    s_298     475.780;      // J/(mol K) absolute
+    vaporisation { dH_298 61871.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-4-methyl-pentan-2-ol" "pent-oxol solvent" "pent-oxol" "2-pentanol, 4-methoxy-4-methyl-" "4-methoxy-4-methylpentan-2-ol" "2-pentanol,4-methoxy-4-methyl-" "4-methoxy-4-methyl-2-pentanol;4-methyl-4-methoxy-2-pentanol; pent-oxol; pent-oxol solvent" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

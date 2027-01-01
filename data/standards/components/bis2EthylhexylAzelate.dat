@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(2-ethylhexyl) azelate  (C25H48O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2EthylhexylAzelate;
+formula     C25H48O4;
+CAS         103-24-2;
+InChIKey    ZDWGXBPVPXVXMQ-UHFFFAOYSA-N;
+MW          412.655;      // g/mol
+Tc          840.35;      // K
+Pc          7.750;      // bar
+omega       0.7291;      // -
+Tb          685.91;      // K
+HvapTb      71419.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2299817  2250.4898  -153.161);
+    Trange        (200.0  705.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1205.4175 -1.0353674 0.00033416692);
+    Trange        (200.0  685.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3437636  0.0011267  0);
+    Trange        (200.0  685.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.654827;
+        B     2848.0469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  685.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6889042;
+        D     -0.00075539;
+        E     0;
+        Tmin  200.0;
+        Tmax  685.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.59305 2.6609481 -0.0015850977 3.625225e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1186453.5;      // J/mol ideal gas
+    s_298     1214.615;      // J/(mol K) absolute
+    vaporisation { dH_298 118836.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 15; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 15; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 17; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-ethylhexyl) nonanedioate" "dioctyl azelate" "nonanedioic acid, bis(2-ethylhexyl) ester" "sansocizer doz" "di(2-ethylhexyl) azelate" "staflex dox" "truflex dox" "dioctyl nonanedioate" "azelaic acid, bis(2-ethylhexyl) ester" "di-2-ethylhexyl azelate" "bis(2-ethylhexyl)azelate" "azelaic acid, di(2-ethylhexyl)ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

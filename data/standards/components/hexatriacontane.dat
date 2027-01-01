@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexatriacontane  (C36H74)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexatriacontane;
+formula     C36H74;
+CAS         630-06-8;
+InChIKey    YDLYQMBWCWFRAI-UHFFFAOYSA-N;
+MW          506.988;      // g/mol
+Tc          888.00;      // K
+Tm          347.62;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.2215 -0.97616342 0.00032999512);
+    Trange        (347.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6874557  0.00116107  0);
+    Trange        (347.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.934343;
+        B     2447.1501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  347.6;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4029966;
+        D     -0.00132322;
+        E     0;
+        Tmin  347.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069154714;
+    B     0;
+    Tc    888.00;
+    n     2.09224;
+    Tmin  347.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-153.90887 3.9709007 -0.0024259913 5.9125974e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -782932.5;      // J/mol ideal gas
+    s_298     1557.396;      // J/(mol K) absolute
+    vaporisation { dH_298 371522.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 34; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 34; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 34; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-hexatriacontane" "CH3-[CH2]34-ch3" "ai3-52389" "CH3-(CH2)34-CH3" "hexatriacontane, analytical standard" "hexatriacontane; nsc 407536; n-hexatriacontane" "hexatriacontane, 98%" "nhexatriacontane" "hexatriacontane, n-" "N-c-36" "NSC407536" "HY-W131353" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.017"; confidence measured; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2006.03.011 doi:10.1016/j.tca.2006.06.022"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

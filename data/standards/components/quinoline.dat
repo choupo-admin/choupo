@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline  (C9H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline;
+formula     C9H7N;
+CAS         91-22-5;
+InChIKey    SMWDFEZZVXVKRB-UHFFFAOYSA-N;
+MW          129.162;      // g/mol
+Tc          765.85;      // K
+Pc          44.150;      // bar
+omega       0.3912;      // -
+Tb          510.26;      // K
+HvapTb      49580.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.391577  1933.8497  -69.3271);
+    Trange        (260.0  530.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1442.0178 -1.3206643 0.00046288498);
+    Trange        (260.0  510.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8746568  0.00138077  0);
+    Trange        (260.0  510.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.438513;
+        B     1606.5398;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  510.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8282672;
+        D     -0.00044714;
+        E     0;
+        Tmin  260.0;
+        Tmax  510.3;
+    }
+}
+surfaceTension
+{
+    A     0.065822377;
+    B     0;
+    Tc    785.01;
+    n     1.01872;
+    Tmin  260.0;
+    Tmax  510.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.596772 0.75508213 -0.00060768453 1.9786734e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   231300.0;      // J/mol ideal-gas
+    s_298     303.95;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-azanaphthalene" "1-benzazine" "chinoline" "benzopyridine" "chinoleine" "chinolin" "quinolin" "leucol" "benzo[b]pyridine" "leukol" "2,3-benzopyridine" "benzo(b)pyridine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je025576d doi:10.1021/je034107o"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700233p doi:10.1021/je8006265"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=321010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

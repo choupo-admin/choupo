@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 2-(2-pyridinyl)hydrazone  (C11H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde22PyridinylHydrazone;
+formula     C11H10N4;
+InChIKey    KYDLWVBNCQERCD-NTEUORMPSA-N;
+MW          198.229;      // g/mol
+Tm          455.30;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1575.6815 -1.5754237 0.00055720955);
+    Trange        (455.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5081922  0.00129792  0);
+    Trange        (455.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.692873;
+        B     3880.5127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  455.3;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7355622;
+        D     -0.00014679;
+        E     0;
+        Tmin  455.3;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.080962225;
+    B     0;
+    Tc    1153.85;
+    n     2.08392;
+    Tmin  455.3;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

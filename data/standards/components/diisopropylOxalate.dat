@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopropyl oxalate  (C8H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropylOxalate;
+formula     C8H14O4;
+CAS         615-81-6;
+InChIKey    ITHNIFCFNUZYLQ-UHFFFAOYSA-N;
+MW          174.196;      // g/mol
+Tc          654.14;      // K
+Pc          26.031;      // bar
+omega       0.6355;      // -
+Tb          476.56;      // K
+HvapTb      47677.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5264498  1863.807  -64.2845);
+    Trange        (260.0  496.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1360.1997 -1.2969716 0.00047380481);
+    Trange        (260.0  476.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3074844  0.00158092  0);
+    Trange        (260.0  476.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.542506;
+        B     1956.54;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  476.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5514106;
+        D     -0.00147707;
+        E     0;
+        Tmin  260.0;
+        Tmax  476.6;
+    }
+}
+surfaceTension
+{
+    A     0.055526095;
+    B     0;
+    Tc    733.18;
+    n     1.33819;
+    Tmin  260.0;
+    Tmax  476.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.3237087 0.82270757 -0.00046852079 9.4004118e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -846011.5;      // J/mol ideal gas
+    s_298     546.449;      // J/(mol K) absolute
+    vaporisation { dH_298 57994.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dipropan-2-yl ethanedioate" "ethanedioic acid, bis(1-methylethyl) ester" "dipropan-2-yl oxalate" "dipropan-2-yl oxalate;diisopropyl oxalate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

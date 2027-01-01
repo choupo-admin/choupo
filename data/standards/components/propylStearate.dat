@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl stearate  (C21H42O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylStearate;
+formula     C21H42O2;
+CAS         3634-92-2;
+InChIKey    BTAXGNQLYFDKEF-UHFFFAOYSA-N;
+MW          326.565;      // g/mol
+Tc          803.77;      // K
+Pc          9.591;      // bar
+omega       0.8710;      // -
+Tb          653.02;      // K
+HvapTb      65757.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1344526  2116.3895  -140.423);
+    Trange        (200.0  673.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1115.566 -0.95939953 0.00031257419);
+    Trange        (200.0  653.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1540951  0.00119548  0);
+    Trange        (200.0  653.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.236903;
+        B     2207.9768;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5537678;
+        D     -0.00111706;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.73974 2.2778441 -0.0013763563 3.2639156e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -788111.5;      // J/mol ideal gas
+    s_298     1029.467;      // J/(mol K) absolute
+    vaporisation { dH_298 109435.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyl octadecanoate" "octadecanoic acid, propyl ester" "stearic acid, propyl ester" "stearic acid propyl ester" "octadecanoic acid propyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

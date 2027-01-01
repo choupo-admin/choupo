@@ -104,8 +104,20 @@ groups
     unifac ( { group ACCH3; count 1; } { group ACH; count 3; } { group ACNO2; count 2; } );   // derived from structure c1(C)c(N(=O)=O)cc(N(=O)=O)cc1 by bin/curate/unifac_groups.py
 }
 
+InChIKey    RMBFBMJGBANMMK-UHFFFAOYSA-N;
+surfaceTension
+{
+    A     0.069969824;
+    B     0;
+    Tc    1006.90;
+    n     0.9814;
+    Tmin  350.0;
+    Tmax  654.5;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

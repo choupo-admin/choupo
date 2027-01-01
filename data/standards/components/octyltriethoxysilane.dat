@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octyltriethoxysilane  (C14H32O3Si, CAS 2943-75-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octyltriethoxysilane;
+formula     C14H32O3Si;
+CAS         2943-75-1;
+InChIKey    MSRJTTSHWYDFIU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          276.492;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 7; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 10; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethoxy(octyl)silane" "n-octyltriethoxysilane" "triethoxyoctylsilane" "silane, triethoxyoctyl-" "octyl(triethoxy)silane" "dynasylan octeo" "a 137 (coupling agent)" "triethoxy-n-octylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

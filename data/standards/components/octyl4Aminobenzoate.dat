@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octyl p-aminobenzoate  (C15H23NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octyl4Aminobenzoate;
+formula     C15H23NO2;
+CAS         14309-41-2;
+InChIKey    XOEUGELJHSUYGP-UHFFFAOYSA-N;
+MW          249.354;      // g/mol
+Tc          833.03;      // K
+Pc          19.237;      // bar
+omega       0.9476;      // -
+Tb          646.33;      // K
+HvapTb      65032.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2990315  2266.8009  -118.348);
+    Trange        (200.0  666.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1347.9501 -1.1900279 0.00039645533);
+    Trange        (200.0  646.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7605887  0.00134303  0);
+    Trange        (200.0  646.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.683006;
+        B     3356.738;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  646.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6606552;
+        D     -0.00059769;
+        E     0;
+        Tmin  200.0;
+        Tmax  646.3;
+    }
+}
+surfaceTension
+{
+    A     0.065895996;
+    B     0;
+    Tc    994.36;
+    n     1.60951;
+    Tmin  200.0;
+    Tmax  646.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -431331.0;      // J/mol ideal gas
+    s_298     672.878;      // J/(mol K) absolute
+    vaporisation { dH_298 103178.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.547 1.29752 -0.00070516 1.218e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octyl 4-azanylbenzoate" "benzoic acid, 4-amino-, octyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

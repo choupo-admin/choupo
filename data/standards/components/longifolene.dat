@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: longifolene  (C15H24, CAS 475-20-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        longifolene;
+formula     C15H24;
+CAS         475-20-7;
+InChIKey    PDSNLYSELAIEBU-PQNSMMMDSA-N;
+MW          204.357;      // g/mol
+Tc          786.19;      // K
+Pc          21.139;      // bar
+omega       0.4208;      // -
+Tb          561.86;      // K
+HvapTb      46306.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-237.53 2.27566 -0.002222 9.159e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 3; } { group C; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2=C; count 1; } { group c-CH2; count 5; } { group c-CH; count 3; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH2; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "kuromatsuen" "kuromatsuene" "longifolen" "junipen" "junipene" "d-longifolene" "1,4-methanoazulene, decahydro-4,8,8-trimethyl-9-methylene-" "(+)-longifolene" "1,4-methanoazulene, decahydro-4,8,8-trimethyl-9-methylene-, (1s,3ar,4s,8as)-" "1,4-methanoazulene, decahydro-4,8,8-trimethyl-9-methylene-, (1s-(1alpha,3abeta,4alpha,8abeta))" "1,4-methanoazulene, decahydro-9-methylene-4,8,8-trimethyl-, (1s-(1-alpha,3a-beta,4-alpha,8a-beta))-" "(1s-(1alpha,3abeta,4alpha,8abeta))-decahydro-4,8,8-trimethyl-9-methylene-1,4-methanoazulene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72810.0;      // J/mol ideal-gas
+    s_298     537.51;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=260150.0"; }
+}

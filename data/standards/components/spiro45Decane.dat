@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: spiro[4.5]decane  (C10H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        spiro45Decane;
+formula     C10H18;
+CAS         176-63-6;
+InChIKey    CTDQAGUNKPRERK-UHFFFAOYSA-N;
+MW          138.254;      // g/mol
+Tc          684.45;      // K
+Pc          33.029;      // bar
+omega       0.2856;      // -
+Tb          455.87;      // K
+HvapTb      39649.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7274161  1389.8523  -82.4213);
+    Trange        (200.0  475.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1152.1854 -1.0424025 0.00037325285);
+    Trange        (200.0  455.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9443303  0.00177865  0);
+    Trange        (200.0  455.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.132847;
+        B     1461.1991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  455.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7034568;
+        D     -0.00153646;
+        E     0;
+        Tmin  200.0;
+        Tmax  455.9;
+    }
+}
+surfaceTension
+{
+    A     0.061930573;
+    B     0;
+    Tc    701.33;
+    n     1.22381;
+    Tmin  200.0;
+    Tmax  455.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -134544.0;      // J/mol ideal gas
+    s_298     407.357;      // J/(mol K) absolute
+    vaporisation { dH_298 50824.4; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-183.1 1.5356 -0.001363 5.13e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "spiro[4.5]decan" "spiro(4-5)decane" "spirodecane" "spiro[4,5]decane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

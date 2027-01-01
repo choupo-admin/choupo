@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-difluorobenzene  (C6H4F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Difluorobenzene;
+formula     C6H4F2;
+CAS         367-11-3;
+InChIKey    GOYDNIKZWGIXJT-UHFFFAOYSA-N;
+MW          114.094;      // g/mol
+Tc          558.73;      // K
+Pc          40.673;      // bar
+omega       0.3094;      // -
+Tb          367.47;      // K
+HvapTb      34874.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1479839  1271.9021  -60.4123);
+    Trange        (230.0  387.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1777.3316 -2.4306074 0.0012333776);
+    Trange        (230.0  367.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.612492  0.00149442  0);
+    Trange        (230.0  367.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.993236;
+        B     1102.172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  367.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.639204;
+        D     -0.0017346;
+        E     0;
+        Tmin  230.0;
+        Tmax  367.5;
+    }
+}
+surfaceTension
+{
+    A     0.10186112;
+    B     0;
+    Tc    565.33;
+    n     1.76256;
+    Tmin  230.0;
+    Tmax  367.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.99 0.459 -0.00029956 7.2e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -334330.0;      // J/mol ideal-gas
+    s_298     340.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(fluoranyl)benzene" "o-difluorobenzene" "benzene, 1,2-difluoro-" "benzene, o-difluoro-" "o-difluoro benzene" "ortho-difluorobenzene" "1,2-difluoro-benzene" "benzene, difluoro-" "1,2-difluorbenzol" "1 2-difluorobenzene" "benzene,2-difluoro-" "1,2-difluoro benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8006474"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-287200.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

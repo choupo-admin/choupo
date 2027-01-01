@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-dimethylformamide dineopentyl acetal  (C13H29NO2, CAS 4909-78-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylformamideDineopentylAcetal;
+formula     C13H29NO2;
+CAS         4909-78-8;
+InChIKey    KEXFRBIOHPDZQM-UHFFFAOYSA-N;
+MW          231.38;      // g/mol
+Tc          726.50;      // K
+Pc          16.578;      // bar
+omega       0.6131;      // -
+Tb          547.42;      // K
+HvapTb      48415.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.248 1.49396 -0.0009208 2.146e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH; count 1; } { group C; count 2; } { group CH2O; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH; count 1; } { group C; count 2; } { group CH2O; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 8; } { group CH2; count 2; } { group CH; count 1; } { group C; count 2; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-bis(2,2-dimethylpropoxy)-n,n-dimethyl-methanamine" "1,1-dineopentyloxytrimethylamine" "1,1-bis(2,2-dimethylpropoxy)-n,n-dimethylmethanamine" "methanamine, 1,1-bis(2,2-dimethylpropoxy)-n,n-dimethyl-" "1,1-dineopentyloxy-n,n-dimethylmethylamine" "[bis(2,2-dimethylpropoxy)methyl]dimethylamine" "1,1-bis(2,2-dimethylpropoxy)-n,n,n-trimethylamine" "methanamine,1,1-bis(2,2-dimethylpropoxy)-n,n-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -531340.0;      // J/mol ideal-gas
+    s_298     613.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-37400.0"; }
+}

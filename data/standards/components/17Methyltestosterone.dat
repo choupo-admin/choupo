@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17-methyltestosterone  (C20H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        17Methyltestosterone;
+formula     C20H30O2;
+InChIKey    GCKMFJBGXUYNAG-HLXURNFRSA-N;
+MW          302.458;      // g/mol
+Tc          831.05;      // K
+Pc          19.304;      // bar
+omega       1.0295;      // -
+Tb          650.06;      // K
+HvapTb      33984.6;      // J/mol
+Tm          437.34;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4586287  1432.306  -66.137);
+    Trange        (437.3  670.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3009825  0.00018248  0);
+    Trange        (437.3  650.1);
+}
+surfaceTension
+{
+    A     0.047155336;
+    B     0;
+    Tc    1000.09;
+    n     1.20792;
+    Tmin  437.3;
+    Tmax  650.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.02.003"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

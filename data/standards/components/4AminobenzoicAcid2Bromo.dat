@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobenzoic acid, 2-bromo-  (C7H6BrNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzoicAcid2Bromo;
+formula     C7H6BrNO2;
+InChIKey    AQBXIOGPHBWBFP-UHFFFAOYSA-N;
+MW          216.034;      // g/mol
+Tc          941.02;      // K
+Pc          52.970;      // bar
+omega       0.9921;      // -
+Tb          684.90;      // K
+HvapTb      75722.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4936558  2388.7602  -152.636);
+    Trange        (200.0  704.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2220.2935 -2.395571 0.00092115921);
+    Trange        (200.0  684.9);
+}
+surfaceTension
+{
+    A     0.09604918;
+    B     0;
+    Tc    1053.69;
+    n     1.70058;
+    Tmin  200.0;
+    Tmax  684.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

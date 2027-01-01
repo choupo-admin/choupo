@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tribromomethane  (CHBr3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromoform;
+formula     CHBr3;
+CAS         75-25-2;
+InChIKey    DIKBFYAXUHHXCS-UHFFFAOYSA-N;
+MW          252.731;      // g/mol
+Tc          666.35;      // K
+Pc          82.795;      // bar
+omega       0.4020;      // -
+Tb          423.24;      // K
+HvapTb      38196.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2042254  1582.6623  -46.2835);
+    Trange        (290.0  443.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3509.0301 -2.5117867 0.00073145889);
+    Trange        (290.0  423.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5234266  0.00107154  0);
+    Trange        (290.0  423.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.368203;
+        B     1251.934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  423.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7647936;
+        D     -0.00197487;
+        E     0;
+        Tmin  290.0;
+        Tmax  423.2;
+    }
+}
+surfaceTension
+{
+    A     0.096149697;
+    B     0;
+    Tc    666.35;
+    n     1.23537;
+    Tmin  290.0;
+    Tmax  423.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.87 0.2193 -0.000248 1.025e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   9740.0;      // J/mol ideal-gas
+    s_298     338.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)methane" "tribromomethane" "methane, tribromo-" "methyl tribromide" "methenyl tribromide" "tribrommethan" "bromoforme" "bromoformio" "tribrommethaan" "tribromometan" "bromoforme [french]" "tribrommethaan [dutch]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

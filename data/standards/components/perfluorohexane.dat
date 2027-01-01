@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorohexane  (C6F14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorohexane;
+formula     C6F14;
+CAS         355-42-0;
+InChIKey    ZJIJAJXFLBMLCK-UHFFFAOYSA-N;
+MW          338.038;      // g/mol
+Tc          449.61;      // K
+Pc          18.740;      // bar
+omega       0.5150;      // -
+Tb          330.23;      // K
+HvapTb      31089.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9250362  1031.5708  -67.0318);
+    Trange        (200.0  350.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2828.6363 -4.7119787 0.0028610729);
+    Trange        (200.0  330.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3292274  0.00181758  0);
+    Trange        (200.0  330.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.328023;
+        B     1199.1144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9836778;
+        D     -0.00283711;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.2;
+    }
+}
+surfaceTension
+{
+    A     0.0866247;
+    B     0;
+    Tc    508.05;
+    n     2.19383;
+    Tmin  200.0;
+    Tmax  330.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.13 1.4938 -0.001563 5.7e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2965210.0;      // J/mol ideal-gas
+    s_298     600.28;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,6-tetradecakis(fluoranyl)hexane" "perflexane" "tetradecafluorohexane" "perfluoro-n-hexane" "flutec pp1" "hexane, tetradecafluoro-" "n-tetradecafluorohexane" "fluorinert fc72" "fluorinert fc-72" "fluorinertr(fc-72)" "perflexane [usan:inn]" "perfluoro-compound fc-72" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2018.12.005 doi:10.1021/acs.jced.6b00409 doi:10.1021/je050056e"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.01.027 doi:10.1016/j.fluid.2010.05.018 doi:10.1016/j.fluid.2018.12.005 doi:10.1021/acs.jced.6b00409 doi:10.1021/je050056e doi:10.1021/je500455u"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060199g"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2710660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

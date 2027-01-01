@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(2,4,5-trichlorophenyl)benzenesulfonamide  (C12H9Cl3N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN245TrichlorophenylBenzenesulfonamide;
+formula     C12H9Cl3N2O2S;
+InChIKey    NAEQJWFRAJVALC-UHFFFAOYSA-N;
+MW          351.626;      // g/mol
+Tm          461.20;      // K
+surfaceTension
+{
+    A     0.11909381;
+    B     0;
+    Tc    1153.85;
+    n     3.10283;
+    Tmin  461.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

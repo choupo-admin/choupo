@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azacyclopropane  (C2H5N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aziridine;
+formula     C2H5N;
+CAS         151-56-4;
+InChIKey    NOWKCMXCCJGMRR-UHFFFAOYSA-N;
+MW          43.069;      // g/mol
+Tc          533.03;      // K
+Pc          66.966;      // bar
+omega       0.2270;      // -
+Tb          327.69;      // K
+HvapTb      33414.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3135473  1141.6864  -62.6602);
+    Trange        (200.0  347.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1249.0261 -1.5655654 0.00076119543);
+    Trange        (200.0  327.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.39794;
+        B     784.05457;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  327.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4838096;
+        D     -0.00105067;
+        E     0;
+        Tmin  200.0;
+        Tmax  327.7;
+    }
+}
+surfaceTension
+{
+    A     0.05678157;
+    B     0;
+    Tc    533.03;
+    n     0.936704;
+    Tmin  200.0;
+    Tmax  327.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.19 0.3578 -0.0003 1.072e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethylenimine" "ethyleneimine" "azacyclopropane" "polyethyleneimine" "aziridine, homopolymer" "everamine" "polymin" "dimethyleneimine" "ethylene imine" "polymine p" "polymin p" "polymin fl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

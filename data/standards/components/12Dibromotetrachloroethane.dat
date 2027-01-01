@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dibromotetrachloroethane  (C2Br2Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dibromotetrachloroethane;
+formula     C2Br2Cl4;
+CAS         630-25-1;
+InChIKey    WJUKOGPNGRUXMG-UHFFFAOYSA-N;
+MW          325.630;      // g/mol
+Tc          751.05;      // K
+Pc          52.358;      // bar
+omega       0.3878;      // -
+Tb          493.00;      // K
+HvapTb      45102.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.248596  1857.1963  -55.2745);
+    Trange        (200.0  513.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2637.7505 -1.3404061 0.00029273454);
+    Trange        (200.0  493.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.195167;
+        B     1756.4382;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.0;
+    }
+}
+surfaceTension
+{
+    A     0.07729411;
+    B     0;
+    Tc    758.45;
+    n     1.3858;
+    Tmin  200.0;
+    Tmax  493.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (123.78852 0.084087631 -0.00019450028 9.8082786e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -17856.5;      // J/mol ideal gas
+    s_298     439.531;      // J/(mol K) absolute
+    vaporisation { dH_298 56853.0; }
+}
+groups
+{
+    unifac ( { group CCl2; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl2; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group Cl; count 4; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(bromanyl)-1,1,2,2-tetrakis(chloranyl)ethane" "1,2-dibromo-1,1,2,2-tetrachloroethane" "dbtce" "sym-dibromotetrachloroethane" "ethane, 1,2-dibromo-1,1,2,2-tetrachloro-" "1,2-dibrom-1,1,2,2-tetrachlorethan" "ambap630-25-1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ergostan-3-ol, (3β,5α)  (C28H50O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ergostan3Ol35;
+formula     C28H50O;
+InChIKey    PNSWSBWRTBNWNG-RKVDDWOGSA-N;
+MW          402.707;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7521074  -0.00023667  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.056214025;
+    B     0;
+    Tc    1153.85;
+    n     2.32709;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

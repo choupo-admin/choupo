@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-8-benzyl-2,8-dihydro-6,7-dimethyl-2-oxo-  (C15H15N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino8Benzyl28Dihydro67Dimethyl2Oxo;
+formula     C15H15N5O;
+InChIKey    HKGYVQUUMRTLHU-UHFFFAOYSA-N;
+MW          281.319;      // g/mol
+surfaceTension
+{
+    A     0.23821364;
+    B     0;
+    Tc    1153.85;
+    n     4.92617;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

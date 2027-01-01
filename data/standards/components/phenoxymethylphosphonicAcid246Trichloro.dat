@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxymethylphosphonic acid, 2,4,6-trichloro-  (C7H6Cl3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphonicAcid246Trichloro;
+formula     C7H6Cl3O4P;
+InChIKey    AVDRGQSPOBWJDD-UHFFFAOYSA-N;
+MW          291.445;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

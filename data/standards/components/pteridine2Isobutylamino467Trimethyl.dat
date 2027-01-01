@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-isobutylamino-4,6,7-trimethyl-  (C13H19N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Isobutylamino467Trimethyl;
+formula     C13H19N5;
+InChIKey    SQRSVCOCEYETJG-UHFFFAOYSA-N;
+MW          245.330;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.97802  0.000789  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.089954111;
+    B     0;
+    Tc    1153.85;
+    n     2.91837;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

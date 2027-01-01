@@ -1,0 +1,95 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-bromoanthracene  (C14H9Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Bromoanthracene;
+formula     C14H9Br;
+CAS         1564-64-3;
+InChIKey    ZIRVQSRSPDUEOJ-UHFFFAOYSA-N;
+MW          257.130;      // g/mol
+Tc          956.43;      // K
+Pc          34.521;      // bar
+omega       0.6288;      // -
+Tb          680.88;      // K
+HvapTb      58961.4;      // J/mol
+Tm          374.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8311686  2202.8621  -105.035);
+    Trange        (374.1  700.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.009617;
+        B     2353.4119;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  374.1;
+        Tmax  680.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.304902;
+        D     0.0004125;
+        E     0;
+        Tmin  374.1;
+        Tmax  680.9;
+    }
+}
+surfaceTension
+{
+    A     0.058481993;
+    B     0;
+    Tc    1047.51;
+    n     1.0322;
+    Tmin  374.1;
+    Tmax  680.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.243703 1.216035 -0.0010288093 3.5230122e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   231515.0;      // J/mol ideal gas
+    s_298     418.267;      // J/(mol K) absolute
+    vaporisation { dH_298 87601.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 5; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-bromanylanthracene" "anthracene, 9-bromo-" "9-bromanthracen" "9-bromo-anthracene" "9-bromoanthracene," "n962" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.12.036"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

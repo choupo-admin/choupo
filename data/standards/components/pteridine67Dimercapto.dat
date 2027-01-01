@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6,7-dimercapto-  (C6H4N4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine67Dimercapto;
+formula     C6H4N4S2;
+InChIKey    IKENBCFYJPRFGX-UHFFFAOYSA-N;
+MW          196.246;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

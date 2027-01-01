@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-4,6-dinitrobenzenamine  (C6H4ClN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro46Dinitrobenzenamine;
+formula     C6H4ClN3O4;
+InChIKey    LHRIICYSGQGXSX-UHFFFAOYSA-N;
+MW          217.565;      // g/mol
+Tc          971.50;      // K
+Pc          46.657;      // bar
+omega       1.0012;      // -
+Tb          713.67;      // K
+HvapTb      51107.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5015721  2331.711  -46.6801);
+    Trange        (440.0  733.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+}

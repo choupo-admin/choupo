@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Nonenoic acid  (C9H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NonenoicAcid;
+formula     C9H16O2;
+CAS         3760-11-0;
+InChIKey    ADLXTJMPCFOTOO-UHFFFAOYSA-N;
+MW          156.225;      // g/mol
+Tc          709.33;      // K
+Pc          26.543;      // bar
+omega       0.7976;      // -
+Tb          528.06;      // K
+HvapTb      62328.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9929142  2130.292  -100.905);
+    Trange        (200.0  548.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1243.8294 -1.1511606 0.00041116589);
+    Trange        (200.0  528.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1277212  0.00210299  0);
+    Trange        (200.0  528.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.765144;
+        B     2307.9553;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  528.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4501526;
+        D     -0.00147577;
+        E     0;
+        Tmin  200.0;
+        Tmax  528.1;
+    }
+}
+surfaceTension
+{
+    A     0.054666346;
+    B     0;
+    Tc    812.40;
+    n     1.30867;
+    Tmin  200.0;
+    Tmax  528.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.094946 0.94941314 -0.00059466293 1.4752881e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -460071.5;      // J/mol ideal gas
+    s_298     562.719;      // J/(mol K) absolute
+    vaporisation { dH_298 85208.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "non-2-enoic acid" "agn-pc-03eaxc" "2-nonenoic acid, 96%" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

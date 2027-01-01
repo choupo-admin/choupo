@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,6,8-triamino-  (C5H7N7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine268Triamino;
+formula     C5H7N7;
+InChIKey    FNUSUXSXQXLDBC-UHFFFAOYSA-N;
+MW          165.160;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

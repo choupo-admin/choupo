@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-pentanetriol  (C5H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Pentanetriol;
+formula     C5H12O3;
+CAS         14642-48-9;
+InChIKey    JJAIIULJXXEFLV-UHFFFAOYSA-N;
+MW          120.148;      // g/mol
+Tc          684.70;      // K
+Pc          51.166;      // bar
+omega       1.7493;      // -
+Tb          536.38;      // K
+HvapTb      61648.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8051322  2058.0397  -107.573);
+    Trange        (200.0  556.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1628.4466 -1.7985922 0.00073633229);
+    Trange        (200.0  536.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1738636  0.00175057  0);
+    Trange        (200.0  536.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1741818;
+        D     -0.00096696;
+        E     0;
+        Tmin  200.0;
+        Tmax  536.4;
+    }
+}
+surfaceTension
+{
+    A     0.078739529;
+    B     0;
+    Tc    825.21;
+    n     1.17334;
+    Tmin  200.0;
+    Tmax  536.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.278061 0.62745765 -0.00032193548 5.1705675e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -619060.0;      // J/mol ideal-gas
+    s_298     474.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 3; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 3; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 3; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentane-2,3,4-triol" "agn-pc-0cnier" "pentitol, 1,5-dideoxy-" "dl-arabinitol, 1,5-dideoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-426560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

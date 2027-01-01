@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro(2-methyl-3-methylenecyclobutene)  (C6F8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro2Methyl3Methylenecyclobutene;
+formula     C6F8;
+InChIKey    IUXLZGVMGNFAJA-UHFFFAOYSA-N;
+MW          224.050;      // g/mol
+Tc          425.13;      // K
+Pc          27.847;      // bar
+omega       0.5070;      // -
+Tb          301.46;      // K
+HvapTb      26651.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8392074  959.3458  -51.2042);
+    Trange        (200.0  321.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9570656  0.00187487  0);
+    Trange        (200.0  301.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.056437;
+        B     1055.2927;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  301.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6238532;
+        D     -0.00351699;
+        E     0;
+        Tmin  200.0;
+        Tmax  301.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.387617 1.1399317 -0.0012293379 4.8359596e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

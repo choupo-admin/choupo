@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl O,O'-(oxybis(ethane-2,1-diyl)) dimalonate  (C12H18O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylOOOxybisEthane21DiylDimalonate;
+formula     C12H18O9;
+InChIKey    VGSSGKAKNFZLSY-UHFFFAOYSA-N;
+MW          306.267;      // g/mol
+Tc          850.90;      // K
+Pc          17.849;      // bar
+omega       1.2102;      // -
+Tb          680.26;      // K
+HvapTb      69231.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2780203  2335.7193  -133.548);
+    Trange        (320.0  700.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1730.798 -1.7055977 0.00059609418);
+    Trange        (320.0  680.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.917709  0.0014563  0);
+    Trange        (320.0  680.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7019108;
+        D     -0.00033366;
+        E     0;
+        Tmin  320.0;
+        Tmax  680.3;
+    }
+}
+surfaceTension
+{
+    A     0.071704533;
+    B     0;
+    Tc    1046.55;
+    n     1.5117;
+    Tmin  320.0;
+    Tmax  680.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.058624 1.1032582 -0.00055846612 7.1533555e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1597855.0;      // J/mol ideal gas
+    s_298     867.420;      // J/(mol K) absolute
+    vaporisation { dH_298 110082.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

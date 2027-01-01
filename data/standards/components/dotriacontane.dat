@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dotriacontane  (C32H66)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dotriacontane;
+formula     C32H66;
+CAS         544-85-4;
+InChIKey    QHMGJGNTMQDRQA-UHFFFAOYSA-N;
+MW          450.880;      // g/mol
+Tc          987.04;      // K
+Pc          5.434;      // bar
+omega       0.2924;      // -
+Tb          793.68;      // K
+HvapTb      67926.2;      // J/mol
+Tm          340.05;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4575247  2115.4446  -180.833);
+    Trange        (340.1  813.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1061.3757 -0.93366559 0.00029028293);
+    Trange        (340.1  793.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5494155  0.00120897  0);
+    Trange        (340.1  793.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.089465;
+        B     2426.0452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.1;
+        Tmax  793.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4333996;
+        D     -0.00129447;
+        E     0;
+        Tmin  340.1;
+        Tmax  793.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-137.14131 3.5340729 -0.0021610577 5.2778923e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701190.5;      // J/mol ideal gas
+    s_298     1401.870;      // J/(mol K) absolute
+    vaporisation { dH_298 261577.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 30; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 30; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 30; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicetyl" "n-dotriacontane" "BRN 1783260" "ai3-52367" "4-01-00-00595 (Beilstein Handbook Reference)" "CH3-(CH2)30-CH3" "CH3-[CH2]30-ch3" "dicetyl" "dotriacontane; bicetyl; nsc 6361; n-dotriacontane" "lacceran" "dotriacontane, n-" "dotriacontane, 97%" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.08.016"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je030236t"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.08.016"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

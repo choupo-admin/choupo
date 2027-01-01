@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydrazide, 4-dimethylamino-  (C9H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydrazide4Dimethylamino;
+formula     C9H13N3O;
+InChIKey    HITIGLAGJBMISF-UHFFFAOYSA-N;
+MW          179.223;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5510814  0.00101886  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11274337;
+    B     0;
+    Tc    1153.85;
+    n     2.82478;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   86023.0;      // J/mol ideal gas
+    s_298     506.995;      // J/(mol K) absolute
+    vaporisation { dH_298 110424.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

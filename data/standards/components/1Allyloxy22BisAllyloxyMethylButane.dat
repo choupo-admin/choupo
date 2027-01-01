@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(allyloxy)-2,2-bis((allyloxy)methyl)butane  (C15H26O3, CAS 682-08-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Allyloxy22BisAllyloxyMethylButane;
+formula     C15H26O3;
+CAS         682-08-6;
+InChIKey    JPTSCQGFFOSLQE-UHFFFAOYSA-N;
+MW          254.37;      // g/mol
+Tc          770.95;      // K
+Pc          15.211;      // bar
+omega       0.7675;      // -
+Tb          596.87;      // K
+HvapTb      52908.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.307 1.30502 -0.0006997 1.27e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-prop-2-enoxy-2,2-bis(prop-2-enoxymethyl)butane" "1-(allyloxy)-2,2-bis[(allyloxy)methyl]butane" "butane, 1-(2-propenyloxy)-2,2-bis((2-propenyloxy)methyl)-" "butane, 1-(2-propenyloxy)-2,2-bis[(2-propenyloxy)methyl]-" "butane, 1-(2-propen-1-yloxy)-2,2-bis((2-propen-1-yloxy)methyl)-" "butane, 1-(2-propen-1-yloxy)-2,2-bis[(2-propen-1-yloxy)methyl]-" "butane, 2,2-di((2-propenyloxy)methyl)-1-(2-propenyloxy)-" "1,1,1-trimethylolpropane triallyl ether" "butane,1-(2-propen-1-yloxy)-2,2-bis[(2-propen-1-yloxy)methyl]-" "butane,1-(2-propenyloxy)-2,2-bis[(2-propenyloxy)methyl]- (9ci); butane,1-(allyloxy)-2,2-bis[(allyloxy)methyl]- (7ci,8ci);1,1,1-tris(allyloxymethyl)propane; trimethylolpropane triallyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382050.0;      // J/mol ideal-gas
+    s_298     721.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=26780.0"; }
+}

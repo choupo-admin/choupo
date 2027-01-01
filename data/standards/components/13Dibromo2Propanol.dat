@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Dibromo-2-propanol  (C3H6Br2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dibromo2Propanol;
+formula     C3H6Br2O;
+CAS         96-21-9;
+InChIKey    KIHQZLPHVZKELA-UHFFFAOYSA-N;
+MW          217.888;      // g/mol
+Tc          686.56;      // K
+Pc          62.196;      // bar
+omega       0.8786;      // -
+Tb          487.10;      // K
+HvapTb      50949.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7000243  1964.6829  -68.5792);
+    Trange        (200.0  507.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2578.5252 -1.7417425 0.00048579803);
+    Trange        (200.0  487.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.639142;
+        B     2762.2749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9935968;
+        D     -0.00060621;
+        E     0;
+        Tmin  200.0;
+        Tmax  487.1;
+    }
+}
+surfaceTension
+{
+    A     0.077443896;
+    B     0;
+    Tc    749.39;
+    n     0.973449;
+    Tmin  200.0;
+    Tmax  487.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.18189 0.39857915 -0.00026952343 7.3748402e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228840.0;      // J/mol ideal gas
+    s_298     415.189;      // J/(mol K) absolute
+    vaporisation { dH_298 68080.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-bis(bromanyl)propan-2-ol" "1,3-dibromopropan-2-ol" "2-propanol, 1,3-dibromo-" "1,3-dibromohydrin" ".alpha.-dibromohydrin" "glycerol 1,3-dibromohydrin" "alpha-dibromohydrin" "2-hydroxy-1,3-dibromopropane" "1,3-dibromo-2-hydroxypropane" "glycerol alpha,gamma-dibromohydrin" "glycerol alpha,gamma-dibromohydrine" "glycerol-alpha,gamma-dibromohydrine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

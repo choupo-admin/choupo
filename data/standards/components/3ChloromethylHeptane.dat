@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2-ethylhexane  (C8H17Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3ChloromethylHeptane;
+formula     C8H17Cl;
+CAS         123-04-6;
+InChIKey    WLVCBAMXYMWGLJ-UHFFFAOYSA-N;
+MW          148.674;      // g/mol
+Tc          630.78;      // K
+Pc          24.629;      // bar
+omega       0.4280;      // -
+Tb          445.40;      // K
+HvapTb      42365.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1641453  1549.5514  -72.6896);
+    Trange        (220.0  465.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1031.4158 -0.91096215 0.00031910005);
+    Trange        (220.0  445.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2470529  0.00122719  0);
+    Trange        (220.0  445.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.235003;
+        B     1301.4052;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  445.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6003638;
+        D     -0.00169776;
+        E     0;
+        Tmin  220.0;
+        Tmax  445.4;
+    }
+}
+surfaceTension
+{
+    A     0.055981607;
+    B     0;
+    Tc    685.23;
+    n     1.33253;
+    Tmin  220.0;
+    Tmax  445.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.709817 0.92191567 -0.00058257438 1.5132641e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -237888.5;      // J/mol ideal gas
+    s_298     502.067;      // J/(mol K) absolute
+    vaporisation { dH_298 51015.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptane, 3-(chloromethyl)-" "2-ethylhexyl chloride" "3-chloromethylheptane" "hexane, 1-chloro-2-ethyl-" "hexane, 1-chloro-2-ethyl-," "wlvcbamxymwglj-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1021/je300848z"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300848z"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8001249"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

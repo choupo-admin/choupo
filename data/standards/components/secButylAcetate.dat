@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylpropyl ethanoate  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        secButylAcetate;
+formula     C6H12O2;
+CAS         105-46-4;
+InChIKey    DCKVNWZUADLDEH-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          558.61;      // K
+Pc          31.526;      // bar
+omega       0.4173;      // -
+Tb          385.16;      // K
+HvapTb      36438.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0752139  1290.7892  -67.9736);
+    Trange        (200.0  405.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1243.0156 -1.4632309 0.00066245148);
+    Trange        (200.0  385.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9671725  0.00157119  0);
+    Trange        (200.0  385.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.218145;
+        B     1153.0725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  385.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4212016;
+        D     -0.00210617;
+        E     0;
+        Tmin  200.0;
+        Tmax  385.2;
+    }
+}
+surfaceTension
+{
+    A     0.072808915;
+    B     0;
+    Tc    592.55;
+    n     1.56173;
+    Tmin  200.0;
+    Tmax  385.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.0317546 0.65047453 -0.00038939037 8.9950762e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -502052.0;      // J/mol ideal gas
+    s_298     432.039;      // J/(mol K) absolute
+    vaporisation { dH_298 41462.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butan-2-yl ethanoate" "2-butyl acetate" "acetic acid, 1-methylpropyl ester" "acetic acid, sec-butyl ester" "sec-butyl ethanoate" "dl-sec-butyl acetate" "1-methylpropyl acetate" "1-methylpropyl ethanoate" "sec-butyl alcohol acetate" "2-butanol acetate" "acetic acid, 2-butoxy ester" "butan-2-yl acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.6b00471 doi:10.1021/je500160t"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.jct.2019.05.005 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.6b00471 doi:10.1021/acs.jced.7b00999 doi:10.1021/acs.jced.9b00430 doi:10.1021/je400226q doi:10.1021/je500160t"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.05.032 doi:10.1016/j.fluid.2016.10.027 doi:10.1021/acs.jced.5b00582 doi:10.1021/acs.jced.7b00445 doi:10.1021/acs.jced.9b00430 doi:10.1021/je500160t doi:10.1021/je900332x"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

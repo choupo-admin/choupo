@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-naphthaldehyde  (C11H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Naphthaldehyde;
+formula     C11H8O;
+CAS         66-99-9;
+InChIKey    PJKVFARRVXDXAD-UHFFFAOYSA-N;
+MW          156.184;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          823.46;      // K
+Pc          37.226;      // bar
+omega       0.5515;      // -
+Tb          574.99;      // K
+HvapTb      56192.4;      // J/mol
+Tm          333.27;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2338113  2013.6435  -98.7369);
+    Trange        (333.3  595.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1458.076 -1.0668039 0.00030245346);
+    Trange        (333.3  575.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0283167  0.00152349  0);
+    Trange        (333.3  575.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.383274;
+        B     1903.8054;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  333.3;
+        Tmax  575.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9403568;
+        D     -4.11e-06;
+        E     0;
+        Tmin  333.3;
+        Tmax  575.0;
+    }
+}
+surfaceTension
+{
+    A     0.060158287;
+    B     0;
+    Tc    884.60;
+    n     0.729622;
+    Tmin  333.3;
+    Tmax  575.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.797497 0.96346108 -0.00078190428 2.5810572e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene-2-carbaldehyde" "2-naphthalenecarboxaldehyde" "beta-naphthaldehyde" "2-formylnaphthalene" "beta-formylnaphthalene" "beta-naphthylaldehyde" "beta-naphthylcarboxaldehyde" "a-naphthaldehyde" ".beta.-naphthaldehyde" ".beta.-naphthylaldehyde" ".beta.-formylnaphthalene" ".beta.-naphthylcarboxaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00377"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

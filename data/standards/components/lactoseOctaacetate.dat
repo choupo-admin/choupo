@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactose octaacetate  (C28H38O19)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lactoseOctaacetate;
+formula     C28H38O19;
+InChIKey    WOTQVEKSRLZRSX-CWLXKMOZSA-N;
+MW          678.593;      // g/mol
+Tc          901.05;      // K
+Pc          7.092;      // bar
+omega       0.2329;      // -
+Tb          695.76;      // K
+HvapTb      85816.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8134294  2496.1569  -176.558);
+    Trange        (200.0  715.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

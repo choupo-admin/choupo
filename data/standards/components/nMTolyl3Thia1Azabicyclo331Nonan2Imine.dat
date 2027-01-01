@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(m-tolyl)-3-thia-1-azabicyclo[3.3.1]nonan-2-imine  (C14H18N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMTolyl3Thia1Azabicyclo331Nonan2Imine;
+formula     C14H18N2S;
+InChIKey    UGXLFYLFGAQQLJ-UHFFFAOYSA-N;
+MW          246.372;      // g/mol
+Tc          950.28;      // K
+Pc          24.053;      // bar
+omega       0.6513;      // -
+Tb          698.36;      // K
+HvapTb      67026.8;      // J/mol
+Tm          398.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.103186  2338.7725  -127.573);
+    Trange        (398.5  718.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1423.2552 -1.1135746 0.00031962698);
+    Trange        (398.5  698.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.09.042"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

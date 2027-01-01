@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4,7,7,13,13,16,16-octamethylcyclooctadecane-1,10-dione  (C26H48O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        447713131616Octamethylcyclooctadecane110Dione;
+formula     C26H48O2;
+InChIKey    GGUHXEQMOYWVQE-UHFFFAOYSA-N;
+MW          392.668;      // g/mol
+Tc          903.91;      // K
+Pc          10.694;      // bar
+omega       0.6431;      // -
+Tb          710.29;      // K
+HvapTb      61333.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7349116  2190.0487  -123.02);
+    Trange        (500.0  730.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4733894  0.00054934  0);
+    Trange        (500.0  710.3);
+}
+surfaceTension
+{
+    A     0.038878808;
+    B     0;
+    Tc    1092.76;
+    n     1.39641;
+    Tmin  500.0;
+    Tmax  710.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

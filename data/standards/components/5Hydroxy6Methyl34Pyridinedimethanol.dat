@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hydroxy-6-methyl-3,4-pyridinedimethanol  (C8H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxy6Methyl34Pyridinedimethanol;
+formula     C8H11NO3;
+InChIKey    LXNHXLLTXMVWPM-UHFFFAOYSA-N;
+MW          169.180;      // g/mol
+Tm          433.18;      // K
+surfaceTension
+{
+    A     0.10781964;
+    B     0;
+    Tc    1153.85;
+    n     2.65328;
+    Tmin  433.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.7186334 0.84169545 -0.000525976 1.2152862e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je200853g"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

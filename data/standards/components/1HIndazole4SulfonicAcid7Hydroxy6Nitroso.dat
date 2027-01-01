@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indazole-4-sulfonic acid, 7-hydroxy-6-nitroso-  (C7H5N3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndazole4SulfonicAcid7Hydroxy6Nitroso;
+formula     C7H5N3O5S;
+InChIKey    FOLWTBCTTBYJDC-UHFFFAOYSA-N;
+MW          243.193;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

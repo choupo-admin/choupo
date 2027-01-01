@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-valylglycine  (C9H17N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLValylglycine;
+formula     C9H17N3O4;
+InChIKey    RYAOJUMWLWUGNW-QMMMGPOBSA-N;
+MW          231.252;      // g/mol
+Tc          650.65;      // K
+Pc          31.992;      // bar
+omega       1.6129;      // -
+Tb          517.72;      // K
+HvapTb      32256.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.858577  1294.7555  -63.8773);
+    Trange        (490.0  537.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

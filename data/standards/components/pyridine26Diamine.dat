@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine-2,6-diamine  (C5H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine26Diamine;
+formula     C5H7N3;
+InChIKey    VHNQIURBCCNWDN-UHFFFAOYSA-N;
+MW          109.132;      // g/mol
+Tb          646.55;      // K
+HvapTb      75386.2;      // J/mol
+Tm          394.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7695309  2409.1988  -140.822);
+    Trange        (394.8  666.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9676361  0.00156999  0);
+    Trange        (394.8  646.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.182843;
+        D     -0.0007369;
+        E     0;
+        Tmin  394.8;
+        Tmax  646.6;
+    }
+}
+surfaceTension
+{
+    A     0.089374495;
+    B     0;
+    Tc    994.69;
+    n     1.35474;
+    Tmin  394.8;
+    Tmax  646.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.689925 0.46349202 -0.00030355224 7.2879886e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   146337.5;      // J/mol ideal gas
+    s_298     296.206;      // J/(mol K) absolute
+    vaporisation { dH_298 44877.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je8007843"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

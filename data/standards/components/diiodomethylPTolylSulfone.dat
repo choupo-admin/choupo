@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diiodomethyl p-tolyl sulfone  (C8H8I2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diiodomethylPTolylSulfone;
+formula     C8H8I2O2S;
+InChIKey    XOILGBPDXMVFIP-UHFFFAOYSA-N;
+MW          422.018;      // g/mol
+Tb          737.70;      // K
+HvapTb      55604.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3564761  2103.6962  -109.872);
+    Trange        (400.0  757.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2494.4687 -2.4245402 0.00081256588);
+    Trange        (400.0  737.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9658734;
+        D     -0.00054388;
+        E     0;
+        Tmin  400.0;
+        Tmax  737.7;
+    }
+}
+surfaceTension
+{
+    A     0.080742046;
+    B     0;
+    Tc    1134.92;
+    n     1.98339;
+    Tmin  400.0;
+    Tmax  737.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114197.0;      // J/mol ideal gas
+    s_298     510.633;      // J/(mol K) absolute
+    vaporisation { dH_298 110932.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

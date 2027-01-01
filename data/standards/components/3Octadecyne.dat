@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-octadecyne  (C18H34)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Octadecyne;
+formula     C18H34;
+InChIKey    UQMLWEGZEBCVLH-UHFFFAOYSA-N;
+MW          250.470;      // g/mol
+Tb          589.32;      // K
+HvapTb      63996.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.424024  2028.1972  -130.28);
+    Trange        (200.0  609.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1073.7708 -1.0045521 0.00035568071);
+    Trange        (200.0  589.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9007459  0.0013094  0);
+    Trange        (200.0  589.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.163601;
+        B     2005.26;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.480194;
+        D     -0.0014079;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.3;
+    }
+}
+surfaceTension
+{
+    A     0.056272031;
+    B     0;
+    Tc    906.65;
+    n     1.72974;
+    Tmin  200.0;
+    Tmax  589.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-84.115297 1.9563504 -0.0012512315 3.2643386e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130877.5;      // J/mol ideal gas
+    s_298     840.458;      // J/(mol K) absolute
+    vaporisation { dH_298 91349.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+}

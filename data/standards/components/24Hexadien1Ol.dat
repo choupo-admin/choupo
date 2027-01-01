@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Hexadien-1-ol  (C6H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Hexadien1Ol;
+formula     C6H10O;
+CAS         111-28-4;
+InChIKey    MEIRRNXMZYDVDW-UHFFFAOYSA-N;
+MW          98.145;      // g/mol
+Tc          629.60;      // K
+Pc          39.160;      // bar
+omega       0.6881;      // -
+Tb          448.25;      // K
+HvapTb      48411.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6238438  1694.634  -81.2971);
+    Trange        (310.0  468.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1199.0776 -1.0715904 0.00036978063);
+    Trange        (310.0  448.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7048731  0.00229193  0);
+    Trange        (310.0  448.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4440178;
+        D     -0.00124766;
+        E     0;
+        Tmin  310.0;
+        Tmax  448.2;
+    }
+}
+surfaceTension
+{
+    A     0.05106302;
+    B     0;
+    Tc    689.62;
+    n     0.932963;
+    Tmin  310.0;
+    Tmax  448.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.553044 0.65496261 -0.0004410673 1.2235796e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99003.5;      // J/mol ideal gas
+    s_298     411.503;      // J/(mol K) absolute
+    vaporisation { dH_298 61712.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 2; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexa-2,4-dien-1-ol" "2,4-hexadien-1-ol, tech." "2,4-hexadien-1-ol, (2z,4e)-" "1-hydroxy-2,4-hexadiene;2,4-hexadienol; hexacose; hexakose; n-hex-2,4-dien-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

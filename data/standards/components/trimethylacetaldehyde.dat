@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dimethylpropanal  (C5H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylacetaldehyde;
+formula     C5H10O;
+CAS         630-19-3;
+InChIKey    FJJYHTVHBVXEEQ-UHFFFAOYSA-N;
+MW          86.134;      // g/mol
+Tc          524.85;      // K
+Pc          38.819;      // bar
+omega       0.3088;      // -
+Tb          346.56;      // K
+HvapTb      32463.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1446715  1213.388  -53.3976);
+    Trange        (280.0  366.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1163.833 -1.4517163 0.0006788646);
+    Trange        (280.0  346.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5953751  0.00203844  0);
+    Trange        (280.0  346.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.163494;
+        B     1095.6959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  346.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4675462;
+        D     -0.00215679;
+        E     0;
+        Tmin  280.0;
+        Tmax  346.6;
+    }
+}
+surfaceTension
+{
+    A     0.061002648;
+    B     0;
+    Tc    533.17;
+    n     1.29632;
+    Tmin  280.0;
+    Tmax  346.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.57709 0.57119168 -0.00036502896 9.5231062e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -236063.5;      // J/mol ideal gas
+    s_298     354.305;      // J/(mol K) absolute
+    vaporisation { dH_298 31059.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylpropanal" "pivalaldehyde" "propanal, 2,2-dimethyl-" "pivaldehyde" "neopentanal" "pivalic aldehyde" "2,2-dimethylpropionaldehyde" "trimethyl acetaldehyde" "triethylacetaldehyde" "alpha,alpha-dimethylpropanal" ".alpha.,.alpha.-dimethylpropanal" "alpha,alpha-dimethylpropionaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

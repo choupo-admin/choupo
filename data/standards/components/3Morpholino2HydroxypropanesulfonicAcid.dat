@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-morpholino-2-hydroxypropanesulfonic acid  (C7H15NO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Morpholino2HydroxypropanesulfonicAcid;
+formula     C7H15NO5S;
+InChIKey    NUFBIAUZAMHTSP-UHFFFAOYSA-N;
+MW          225.259;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

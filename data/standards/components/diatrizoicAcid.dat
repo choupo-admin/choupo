@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diatrizoic acid  (C11H9I3N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diatrizoicAcid;
+formula     C11H9I3N2O4;
+InChIKey    YVPYQUNUQOZFHG-UHFFFAOYSA-N;
+MW          613.915;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

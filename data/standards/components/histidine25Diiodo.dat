@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: histidine, 2,5-diiodo-  (C6H7I2N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        histidine25Diiodo;
+formula     C6H7I2N3O2;
+InChIKey    ZMELUTBTYDGWOF-REOHCLBHSA-N;
+MW          406.949;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

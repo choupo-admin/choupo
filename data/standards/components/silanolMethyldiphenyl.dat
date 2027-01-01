@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silanol, methyldiphenyl-  (C13H14OSi, CAS 778-25-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silanolMethyldiphenyl;
+formula     C13H14OSi;
+CAS         778-25-6;
+InChIKey    MLPRTGXXQKWLDM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          214.339;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl-oxidanyl-diphenyl-silane" "diphenylmethylsilanol" "methyldiphenylsilanol" "hydroxymethyldiphenylsilane" "methyl(diphenyl)silanol" "silanol, diphenylmethyl-" "silanol, 1-methyl-1,1-diphenyl-" "agn-pc-0cvd9n" "hydroxy-methyl-diphenylsilane" "hydroxy-methyl-di(phenyl)silane" "silanol,1-methyl-1,1-diphenyl-" "silanol,methyldiphenyl- (6ci,7ci,8ci,9ci); diphenyl(hydroxy)methylsilane;diphenylmethylhydroxysilane; diphenylmethylsilanol; methyldiphenylhydroxysilane;methyldiphenylsilanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

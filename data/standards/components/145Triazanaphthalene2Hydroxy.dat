@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-Triazanaphthalene, 2-hydroxy-  (C7H5N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        145Triazanaphthalene2Hydroxy;
+formula     C7H5N3O;
+InChIKey    DCBOUXKSNFDXER-UHFFFAOYSA-N;
+MW          147.137;      // g/mol
+Tc          983.44;      // K
+Pc          60.279;      // bar
+omega       0.6473;      // -
+Tb          673.91;      // K
+HvapTb      67523.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2320893  2300.0397  -129.697);
+    Trange        (200.0  693.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.10275;
+        B     3829.3713;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  673.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.981658 0.62611434 -0.00045707784 1.2428063e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

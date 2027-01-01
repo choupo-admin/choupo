@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silicon tetraacetate  (C8H12O8Si, CAS 16201-97-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        siliconTetraacetate;
+formula     C8H12O8Si;
+CAS         16201-97-1;
+InChIKey    YZVRVDPMGYFCGL-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          264.261;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3COO; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triacetyloxysilyl ethanoate" "tetraacetyl orthosilicate" "tetraacetoxysilane" "triacetyloxysilyl acetate" "silanetetrol, tetraacetate" "silicon tetra acetate" "acetic acid, tetraanhydride with silicic acid (h4sio4)" "acetic acid, 1,1',1'',1'''-tetraanhydride with silicic acid (h4sio4)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

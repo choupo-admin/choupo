@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine-2,6(1H,3H)-dione, 8-bromo-9-methyl-  (C6H5BrN4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine261H3HDione8Bromo9Methyl;
+formula     C6H5BrN4O2;
+InChIKey    WYMSIRQFOZSNQS-UHFFFAOYSA-N;
+MW          245.036;      // g/mol
+surfaceTension
+{
+    A     0.19665814;
+    B     0;
+    Tc    1153.85;
+    n     4.093;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

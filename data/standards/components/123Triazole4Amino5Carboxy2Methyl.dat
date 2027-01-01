@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole, 4-amino-5-carboxy-2-methyl-  (C4H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4Amino5Carboxy2Methyl;
+formula     C4H6N4O2;
+InChIKey    GZSRIKXCNIDURK-UHFFFAOYSA-N;
+MW          142.118;      // g/mol
+Tc          857.89;      // K
+Pc          66.530;      // bar
+omega       1.0794;      // -
+Tb          622.23;      // K
+HvapTb      63852.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3889192  2230.2633  -113.409);
+    Trange        (200.0  642.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

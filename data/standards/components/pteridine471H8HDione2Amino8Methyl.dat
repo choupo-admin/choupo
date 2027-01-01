@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-4,7(1H,8H)-dione, 2-amino-8-methyl-  (C7H7N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine471H8HDione2Amino8Methyl;
+formula     C7H7N5O2;
+InChIKey    SLNSAAHOIROZOZ-UHFFFAOYSA-N;
+MW          193.166;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

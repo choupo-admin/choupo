@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furan, 2,2,3,3,4,4-hexafluorotetrahydro-5-[2,2,2-trifluoro-1,1-bis(trifluoromethyl)ethyl]-  (C8HF15O, CAS 71302-72-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        furan223344Hexafluorotetrahydro5222Trifluoro11BisTrifluorome;
+formula     C8HF15O;
+CAS         71302-72-2;
+InChIKey    PCNHGPSESDZSRB-UHFFFAOYSA-N;
+MW          398.065;      // g/mol
+Tc          515.58;      // K
+Pc          17.684;      // bar
+omega       0.6372;      // -
+Tb          387.71;      // K
+HvapTb      16350.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-186.23 2.3689 -0.0028897 1.2958e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group C; count 1; } { group CH-O; count 1; } { group CF3; count 3; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 4; } { group CH_ring; count 1; } { group C_ring; count 3; } { group F; count 15; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4-hexakis(fluoranyl)-5-[1,1,1,3,3,3-hexakis(fluoranyl)-2-(trifluoromethyl)propan-2-yl]oxolane" "furan, 2,2,3,3,4,4-hexafluorotetrahydro-5-(2,2,2-trifluoro-1,1-bis(trifluoromethyl)ethyl)-" "5-(perfluoro-tert-butyl)-2,2,3,3,4,4-hexafluorotetrahydrofuran" "2,2,3,3,4,4-hexafluoro-5-[1,1,1,3,3,3-hexafluoro-2-(trifluoromethyl)propan-2-yl]oxolane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3271920.0;      // J/mol ideal-gas
+    s_298     767.4;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2983480.0"; }
+}

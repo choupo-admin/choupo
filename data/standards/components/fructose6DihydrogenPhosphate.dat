@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fructose 6-(dihydrogen phosphate)  (C6H13O9P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fructose6DihydrogenPhosphate;
+formula     C6H13O9P;
+InChIKey    GSXOAOHZAIYLCY-HSUXUTPPSA-N;
+MW          260.135;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2925.8099 -4.9927092 0.00281592);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (111.56388 0.514189 -5.2338966e-05 -1.0611859e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

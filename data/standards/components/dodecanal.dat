@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dodecanal  (C12H24O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecanal;
+formula     C12H24O;
+CAS         112-54-9;
+InChIKey    HFJRKMMYBMWEAD-UHFFFAOYSA-N;
+MW          184.323;      // g/mol
+Tc          688.56;      // K
+Pc          18.970;      // bar
+omega       0.7437;      // -
+Tb          522.26;      // K
+HvapTb      53793.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4453145  1913.3119  -91.2969);
+    Trange        (310.0  542.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1093.5481 -0.99380119 0.00034076314);
+    Trange        (310.0  522.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5036102  0.00158286  0);
+    Trange        (310.0  522.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.074468;
+        B     1864.9355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  522.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.466038;
+        D     -0.0014864;
+        E     0;
+        Tmin  310.0;
+        Tmax  522.3;
+    }
+}
+surfaceTension
+{
+    A     0.048909897;
+    B     0;
+    Tc    803.48;
+    n     1.27298;
+    Tmin  310.0;
+    Tmax  522.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.104213 1.3388961 -0.00083040825 2.0662001e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375081.5;      // J/mol ideal gas
+    s_298     656.832;      // J/(mol K) absolute
+    vaporisation { dH_298 76099.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "lauraldehyde" "dodecyl aldehyde" "lauric aldehyde" "lauryl aldehyde" "dodecanaldehyde" "n-dodecanal" "1-dodecanal" "n-dodecyl aldehyde" "n-lauraldehyde" "duodecylic aldehyde" "1-dodecyl aldehyde" "n-dodecylic aldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromotrichloromethane  (CBrCl3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromotrichloromethane;
+formula     CBrCl3;
+CAS         75-62-7;
+InChIKey    XNNQFQFUQLJSQT-UHFFFAOYSA-N;
+MW          198.265;      // g/mol
+Tc          597.81;      // K
+Pc          55.942;      // bar
+omega       0.2609;      // -
+Tb          377.24;      // K
+HvapTb      33667.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0821757  1344.7896  -47.3525);
+    Trange        (270.0  397.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2764.142 -2.9075685 0.0011799068);
+    Trange        (270.0  377.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7289744  0.00062729  0);
+    Trange        (270.0  377.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.994417;
+        B     980.67181;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  377.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7959088;
+        D     -0.00203756;
+        E     0;
+        Tmin  270.0;
+        Tmax  377.2;
+    }
+}
+surfaceTension
+{
+    A     0.071693362;
+    B     0;
+    Tc    597.81;
+    n     1.27583;
+    Tmin  270.0;
+    Tmax  377.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.37 0.2832 -0.000335 1.337e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -93610.0;      // J/mol ideal-gas
+    s_298     307.39;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CCl3; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group Cl; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanyl-tris(chloranyl)methane" "methane, bromotrichloro-" "trichlorobromomethane" "carbon bromotrichloride" "bromo(trichloro)methane" "monobromotrichloromethane" "carbon trichlorobromide" "trichloromethyl bromide" "bromo-trichloromethane" "bromo-trichloro-methane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2015.03.023"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.03.023 doi:10.1021/je300775u"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-61090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

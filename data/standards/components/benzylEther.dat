@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzyl ether  (C14H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylEther;
+formula     C14H14O;
+CAS         103-50-4;
+InChIKey    MHDVGSVTJDSBDK-UHFFFAOYSA-N;
+MW          198.265;      // g/mol
+Tc          796.33;      // K
+Pc          27.212;      // bar
+omega       0.5520;      // -
+Tb          570.27;      // K
+HvapTb      57747.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4405081  2120.4347  -92.134);
+    Trange        (280.0  590.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1337.4917 -1.1044877 0.00034934808);
+    Trange        (280.0  570.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.434237  0.00123076  0);
+    Trange        (280.0  570.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.355124;
+        B     2086.9343;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  570.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9382638;
+        D     -0.00020871;
+        E     0;
+        Tmin  280.0;
+        Tmax  570.3;
+    }
+}
+surfaceTension
+{
+    A     0.056224171;
+    B     0;
+    Tc    877.34;
+    n     1.03944;
+    Tmin  280.0;
+    Tmax  570.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.589448 1.1942738 -0.00090315965 2.8044022e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   8550.0;      // J/mol ideal-gas
+    s_298     499.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenylmethoxymethylbenzene" "dibenzyl ether" "benzyl oxide" "plastikator ba" "ba (plasticizer)" "dibenzylether" "benzene, 1,1'-[oxybis(methylene)]bis-" "ether, dibenzyl" "plasticator ba" "1,1-oxybis methylene, bis benzene" "(oxybis(methylene))dibenzene" "1,1-oxybismethylene, bis benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.01.050 doi:10.1016/j.jct.2015.07.035"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=186820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

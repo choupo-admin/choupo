@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dotetracontane  (C42H86)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dotetracontane;
+formula     C42H86;
+CAS         7098-20-6;
+InChIKey    FTJPDYTXORWVLU-UHFFFAOYSA-N;
+MW          591.150;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1073.4406 -1.0119486 0.00035015505);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8761981  0.00109257  0);
+    Trange        (360.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.791895;
+        B     2485.6665;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3364786;
+        D     -0.00141017;
+        E     0;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.097759694;
+    B     0;
+    Tc    1153.85;
+    n     3.92894;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-179.05514 4.6260308 -0.0028233146 6.864417e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -905136.0;      // J/mol ideal gas
+    s_298     1790.351;      // J/(mol K) absolute
+    vaporisation { dH_298 518367.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 40; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 40; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 40; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-dotetracontane" "dotetracontane, analytical standard" "Q12039474" "0b6fe812-f9bf-431b-a762-4bb192817ed1" "C42" "nc42" "n-c42" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

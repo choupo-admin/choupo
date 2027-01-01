@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-2-pentanol  (C6H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl2Pentanol;
+formula     C6H14O;
+CAS         565-60-6;
+InChIKey    ZXNBBWHRUSXUFZ-UHFFFAOYSA-N;
+MW          102.177;      // g/mol
+Tc          565.44;      // K
+Pc          35.179;      // bar
+omega       0.6908;      // -
+Tb          405.97;      // K
+HvapTb      44357.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4411891  1399.4048  -90.4632);
+    Trange        (200.0  426.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1143.3667 -1.2220788 0.00050851923);
+    Trange        (200.0  406.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7922379  0.00256357  0);
+    Trange        (200.0  406.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5844638;
+        D     -0.00140681;
+        E     0;
+        Tmin  200.0;
+        Tmax  406.0;
+    }
+}
+surfaceTension
+{
+    A     0.054010869;
+    B     0;
+    Tc    624.56;
+    n     1.16835;
+    Tmin  200.0;
+    Tmax  406.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.414007 0.71257891 -0.00042699838 1.0168262e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -336177.5;      // J/mol ideal gas
+    s_298     419.159;      // J/(mol K) absolute
+    vaporisation { dH_298 55213.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylpentan-2-ol" "2-pentanol, 3-methyl-" "threo-3-methylpentan-2-ol" "2-pentanol, 3-methyl-, (2s,3r)-" "3-methyl-4-pentanol" "sec-butyl methyl carbinol" "agn-pc-04rw2i" "sec-butyl methylcarbinol" "zxnbbwhrusxufz-uhfffaoysa-" "2-pentanol, 3-methyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

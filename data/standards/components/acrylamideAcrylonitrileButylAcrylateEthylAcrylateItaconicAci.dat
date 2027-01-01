@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acrylamide, acrylonitrile, butyl acrylate, ethyl acrylate, itaconic acid polymer  (C23H34N2O9, CAS 51329-93-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acrylamideAcrylonitrileButylAcrylateEthylAcrylateItaconicAci;
+formula     C23H34N2O9;
+CAS         51329-93-2;
+InChIKey    XSYKKQSDNJJPOV-UHFFFAOYSA-N;
+MW          482.53;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (221.475 1.22464 0.0003653 -5.8004e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=CH; count 3; } { group CH2=C; count 1; } { group COOH; count 2; } { group ACRY; count 1; } { group COO; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2=CH; count 3; } { group CH2=C; count 1; } { group COOH; count 2; } { group acrylonitrile; count 1; } { group COO; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group dCH2; count 5; } { group dCH; count 4; } { group dC; count 1; } { group CdO; count 1; } { group COOH; count 2; } { group COO; count 2; } { group NH2; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl prop-2-enoate;ethyl prop-2-enoate;2-methylidenebutanedioic acid;prop-2-enamide;prop-2-enenitrile" "butyl prop-2-enoate; ethyl prop-2-enoate; 2-methylidenebutanedioic acid; prop-2-enamide; prop-2-enenitrile" "butanedioic acid, 2-methylene-, polymer with butyl 2-propenoate, ethyl 2-propenoate, 2-propenamide and 2-propenenitrile" "butanedioic acid, methylene-, polymer with butyl 2-propenoate, ethyl 2-propenoate, 2-propenamide and 2-propenenitrile" "butanedioic acid, methylene-, polymer with butyl 2-propenoate, ethyl 2-propenoate, 2-propenamide and 2-propenenitrile;acrylamide, acrylonitrile, butyl acrylate, ethyl acrylate, itaconicacid polymer" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1596180.0;      // J/mol ideal-gas
+    s_298     1748.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1083460.0"; }
+}

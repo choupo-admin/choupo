@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-dihydroxy-5-isopropyl-  (C7H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Dihydroxy5Isopropyl;
+formula     C7H10N2O2;
+InChIKey    SKGOSYAHFKTZBX-UHFFFAOYSA-N;
+MW          154.169;      // g/mol
+Tc          1026.91;      // K
+Pc          63.898;      // bar
+omega       0.9291;      // -
+Tb          732.45;      // K
+HvapTb      68127.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9408992  2334.599  -139.184);
+    Trange        (200.0  752.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

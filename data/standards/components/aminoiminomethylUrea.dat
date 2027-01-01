@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Aminoiminomethyl)urea  (C2H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminoiminomethylUrea;
+formula     C2H6N4O;
+InChIKey    SVJWTOSRACVBNV-UHFFFAOYSA-N;
+MW          102.097;      // g/mol
+Tc          953.53;      // K
+Pc          56.960;      // bar
+omega       0.8357;      // -
+Tb          676.26;      // K
+HvapTb      76355.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5656071  2384.2411  -153.389);
+    Trange        (380.0  696.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2057.049 -2.8083088 0.0012305521);
+    Trange        (380.0  676.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8938171  0.00167055  0);
+    Trange        (380.0  676.3);
+}
+surfaceTension
+{
+    A     0.11512884;
+    B     0;
+    Tc    1040.40;
+    n     2.02647;
+    Tmin  380.0;
+    Tmax  676.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

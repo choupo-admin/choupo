@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',4,4',5,5'-hexabromodiphenyl ether  (C12H4Br6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224455HexabromodiphenylEther;
+formula     C12H4Br6O;
+InChIKey    RZXIRSKYBISPGF-UHFFFAOYSA-N;
+MW          643.587;      // g/mol
+Tc          945.35;      // K
+Pc          50.948;      // bar
+omega       1.3712;      // -
+Tb          718.30;      // K
+HvapTb      68350.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1489072  2480.809  -119.535);
+    Trange        (440.0  738.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.072134;
+        B     3472.064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  718.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

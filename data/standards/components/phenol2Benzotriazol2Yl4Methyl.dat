@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-(benzotriazol-2-yl)-4-methyl-  (C13H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol2Benzotriazol2Yl4Methyl;
+formula     C13H11N3O;
+InChIKey    MCPKSFINULVDNX-UHFFFAOYSA-N;
+MW          225.251;      // g/mol
+Tc          939.18;      // K
+Pc          43.800;      // bar
+omega       0.9999;      // -
+Tb          692.65;      // K
+HvapTb      57983.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7112825  2175.1202  -105.665);
+    Trange        (200.0  712.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1523.2196 -1.2831807 0.0004072204);
+    Trange        (200.0  692.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5368535  0.00121698  0);
+    Trange        (200.0  692.7);
+}
+surfaceTension
+{
+    A     0.071926683;
+    B     0;
+    Tc    1065.62;
+    n     1.65573;
+    Tmin  200.0;
+    Tmax  692.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

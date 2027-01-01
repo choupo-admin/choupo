@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-2-phenethyl-  (C12H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino2Phenethyl;
+formula     C12H14N4;
+InChIKey    RFAOZTGOURAIRL-UHFFFAOYSA-N;
+MW          214.272;      // g/mol
+Tb          657.31;      // K
+HvapTb      37378.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.6766641  1578.7229  -66.2406);
+    Trange        (200.0  677.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8820218  0.00078261  0);
+    Trange        (200.0  657.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.163006 1.1573257 -0.00079378364 2.0904725e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

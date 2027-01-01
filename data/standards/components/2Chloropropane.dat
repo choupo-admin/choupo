@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloropropane  (C3H7Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloropropane;
+formula     C3H7Cl;
+CAS         75-29-6;
+InChIKey    ULYZAYCEDJDHCC-UHFFFAOYSA-N;
+MW          78.539;      // g/mol
+Tc          481.62;      // K
+Pc          42.441;      // bar
+omega       0.1945;      // -
+Tb          305.41;      // K
+HvapTb      27605.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0774097  1072.4504  -42.0225);
+    Trange        (200.0  325.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1338.653 -1.9354089 0.0010637664);
+    Trange        (200.0  305.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5745864  0.00090798  0);
+    Trange        (200.0  305.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.603069;
+        B     750.96429;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  305.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4835542;
+        D     -0.00252734;
+        E     0;
+        Tmin  200.0;
+        Tmax  305.4;
+    }
+}
+surfaceTension
+{
+    A     0.083006267;
+    B     0;
+    Tc    481.62;
+    n     1.54872;
+    Tmin  200.0;
+    Tmax  305.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.37 0.30154 -0.000163 3.3e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126270.0;      // J/mol ideal-gas
+    s_298     296.76;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylpropane" "isopropyl chloride" "propane, 2-chloro-" "2-propyl chloride" "sec-propyl chloride" "chlorodimethylmethane" "isoprid" "narcosop" "isopropylchloride" "2-propylchloride" "2-chloro-propane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je3003805"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-39990.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

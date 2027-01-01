@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[3.2.2]non-6-ene  (C9H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo322Non6Ene;
+formula     C9H14;
+CAS         7124-86-9;
+InChIKey    JBAWYNWUHODEAV-UHFFFAOYSA-N;
+MW          122.211;      // g/mol
+Tc          643.82;      // K
+Pc          34.159;      // bar
+omega       0.2821;      // -
+Tb          427.10;      // K
+HvapTb      38543.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9904965  1438.6721  -66.0567);
+    Trange        (200.0  447.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1235.3681 -1.3090081 0.00053717352);
+    Trange        (200.0  427.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7455096  0.00185226  0);
+    Trange        (200.0  427.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.328239;
+        B     1355.897;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  427.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5905016;
+        D     -0.00182132;
+        E     0;
+        Tmin  200.0;
+        Tmax  427.1;
+    }
+}
+surfaceTension
+{
+    A     0.074527029;
+    B     0;
+    Tc    657.07;
+    n     1.46922;
+    Tmin  200.0;
+    Tmax  427.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-113.36 1.0758 -0.00075428 2.09e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -44190.0;      // J/mol ideal-gas
+    s_298     348.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 2; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group c-CH2; count 5; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 2; } { group dCH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[3.2.2]non-6-ene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=140060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

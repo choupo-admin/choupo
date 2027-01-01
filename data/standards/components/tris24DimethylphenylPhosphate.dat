@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(2,4-dimethylphenyl) phosphate  (C24H27O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris24DimethylphenylPhosphate;
+formula     C24H27O4P;
+InChIKey    KOWVWXQNQNCRRS-UHFFFAOYSA-N;
+MW          410.450;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1484.9221 -1.3326664 0.00046161161);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2964326  0.00080891  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.078313381;
+    B     0;
+    Tc    1153.85;
+    n     2.53853;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.136694 2.2008262 -0.0014982324 4.0559456e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

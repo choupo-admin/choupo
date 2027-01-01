@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzyl 2-bromoacetate  (C9H9BrO2, CAS 5437-45-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzyl2Bromoacetate;
+formula     C9H9BrO2;
+CAS         5437-45-6;
+InChIKey    JHVLLYQQQYIWKX-UHFFFAOYSA-N;
+MW          229.073;      // g/mol
+Tc          784.78;      // K
+Pc          35.558;      // bar
+omega       0.6199;      // -
+Tb          556.58;      // K
+HvapTb      51746.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.598 0.7633 -0.0004738 9.84e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(phenylmethyl) 2-bromanylethanoate" "benzyl bromoacetate" "bromoacetic acid benzyl ester" "merbac 35" "acetic acid, bromo-, phenylmethyl ester" "phenylmethyl 2-bromoacetate" "acetic acid, bromo-, benzyl ester" "benzyl-bromoacetate" "benzyl bromoethanoate" "jhvllyqqqyiwkx-uhfffaoysa-" "q775" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283510.0;      // J/mol ideal-gas
+    s_298     502.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-158740.0"; }
+}

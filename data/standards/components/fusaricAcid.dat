@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Butyl-2-pyridinecarboxylic acid  (C10H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fusaricAcid;
+formula     C10H13NO2;
+CAS         536-69-6;
+InChIKey    DGMPVYSXXIOGJY-UHFFFAOYSA-N;
+MW          179.219;      // g/mol
+Tc          811.66;      // K
+Pc          31.847;      // bar
+omega       0.8894;      // -
+Tb          603.41;      // K
+HvapTb      70398.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8551525  2328.5727  -123.232);
+    Trange        (380.0  623.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1440.7568 -1.2893209 0.00042097505);
+    Trange        (380.0  603.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2717464  0.00162849  0);
+    Trange        (380.0  603.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.179949;
+        B     3160.9351;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  603.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5940472;
+        D     -0.00085244;
+        E     0;
+        Tmin  380.0;
+        Tmax  603.4;
+    }
+}
+surfaceTension
+{
+    A     0.054611753;
+    B     0;
+    Tc    928.32;
+    n     1.19896;
+    Tmin  380.0;
+    Tmax  603.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.372107 1.0057383 -0.00067531756 1.7841074e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -330276.5;      // J/mol ideal gas
+    s_298     522.084;      // J/(mol K) absolute
+    vaporisation { dH_298 94509.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group C5H3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 2; } { group ACCH2; count 1; } { group AC2HN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-butylpyridine-2-carboxylic acid" "5-butylpicolinic acid" "picolinic acid, 5-butyl-" "2-pyridinecarboxylic acid, 5-butyl-" "fusarinic acid" "5-butyl-2-pyridinecarboxylic acid" "5-n-butylpyridine-2-carboxylic acid" "5-butylpyridine-3-carboxylic acid" "prestwick_233" "5-butyl-2-pyridinedicarboxylic acid" "picolinic acid, 5-butyl- (8ci)" "2-pyridinecarboxylicacid, 5-butyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

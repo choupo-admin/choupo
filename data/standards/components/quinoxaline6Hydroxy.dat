@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 6-hydroxy-  (C8H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline6Hydroxy;
+formula     C8H6N2O;
+InChIKey    RQPVXTQTNVVKEJ-UHFFFAOYSA-N;
+MW          146.149;      // g/mol
+Tc          874.57;      // K
+Pc          63.088;      // bar
+omega       0.6962;      // -
+Tb          602.52;      // K
+HvapTb      63378.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5046934  2219.5917  -109.16);
+    Trange        (200.0  622.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1208482  0.00158651  0);
+    Trange        (200.0  602.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.896957;
+        B     3685.7024;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  602.5;
+    }
+}
+surfaceTension
+{
+    A     0.079681996;
+    B     0;
+    Tc    926.95;
+    n     1.18207;
+    Tmin  200.0;
+    Tmax  602.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.165871 0.75312678 -0.00057106408 1.6865505e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

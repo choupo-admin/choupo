@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyridine-2,3,6-tricarboxylic acid  (C8H5NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine236TricarboxylicAcid;
+formula     C8H5NO6;
+InChIKey    NQSMDRQSCOCSKD-UHFFFAOYSA-N;
+MW          211.129;      // g/mol
+Tc          948.39;      // K
+Pc          49.804;      // bar
+omega       1.7644;      // -
+Tb          744.81;      // K
+HvapTb      86177.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4797375  2466.8253  -193.439);
+    Trange        (380.0  764.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2482.7685 -3.3522926 0.0014301099);
+    Trange        (380.0  744.8);
+}
+surfaceTension
+{
+    A     0.10819317;
+    B     0;
+    Tc    1145.86;
+    n     2.49796;
+    Tmin  380.0;
+    Tmax  744.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

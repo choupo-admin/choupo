@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol trilaurate  (C41H78O7, CAS 67874-04-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTrilaurate;
+formula     C41H78O7;
+CAS         67874-04-8;
+InChIKey    CYCUQBHCRPDWQM-UHFFFAOYSA-N;
+MW          683.068;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.664 3.89426 -0.002125 3.871e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 31; } { group C; count 1; } { group OH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 31; } { group C; count 1; } { group OH_p; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 34; } { group C; count 1; } { group OH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2,2-bis(dodecanoyloxymethyl)-3-oxidanyl-propyl] dodecanoate" "2-(hydroxymethyl)-2-(((1-oxododecyl)oxy)methyl)propane-1,3-diyl dilaurate" "2-(hydroxymethyl)-2-[[(1-oxododecyl)oxy]methyl]propane-1,3-diyl dilaurate" "dodecanoic acid, 1,1'-(2-(hydroxymethyl)-2-(((1-oxododecyl)oxy)methyl)-1,3-propanediyl) ester" "dodecanoic acid, 1,1'-[2-(hydroxymethyl)-2-[[(1-oxododecyl)oxy]methyl]-1,3-propanediyl] ester" "[2,2-bis(dodecanoyloxymethyl)-3-hydroxypropyl] dodecanoate" "dodecanoic acid, 2-(hydroxymethyl)-2-(((1-oxododecyl)oxy)methyl)-1,3-propanediyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2002390.0;      // J/mol ideal-gas
+    s_298     1918.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-770750.0"; }
+}

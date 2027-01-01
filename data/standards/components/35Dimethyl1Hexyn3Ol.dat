@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dimethyl-1-hexyn-3-ol  (C8H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl1Hexyn3Ol;
+formula     C8H14O;
+CAS         107-54-0;
+InChIKey    NECRQCBKTGZNMH-UHFFFAOYSA-N;
+MW          126.199;      // g/mol
+Tc          593.99;      // K
+Pc          33.841;      // bar
+omega       0.6443;      // -
+Tb          424.58;      // K
+HvapTb      42997.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2974441  1478.3929  -80.1058);
+    Trange        (200.0  444.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1160.4565 -1.2341692 0.0005083748);
+    Trange        (200.0  424.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9670257  0.00233155  0);
+    Trange        (200.0  424.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.661139;
+        D     -0.0015168;
+        E     0;
+        Tmin  200.0;
+        Tmax  424.6;
+    }
+}
+surfaceTension
+{
+    A     0.057438513;
+    B     0;
+    Tc    653.20;
+    n     1.36641;
+    Tmin  200.0;
+    Tmax  424.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.348353 0.91224549 -0.00059843714 1.6056278e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -111022.0;      // J/mol ideal gas
+    s_298     455.051;      // J/(mol K) absolute
+    vaporisation { dH_298 59153.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-dimethylhex-1-yn-3-ol" "surfynol" "1-hexyn-3-ol, 3,5-dimethyl-" "surfynol 61" "(3s)-3,5-dimethylhex-1-yn-3-ol" "surfynol (van)" "1-hexyn-3-ol,5-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

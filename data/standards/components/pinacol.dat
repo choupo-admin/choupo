@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethyl-2,3-butanediol  (C6H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pinacol;
+formula     C6H14O2;
+CAS         76-09-5;
+InChIKey    IVDFJHOHABJVEH-UHFFFAOYSA-N;
+MW          118.176;      // g/mol
+Tc          603.69;      // K
+Pc          40.466;      // bar
+omega       1.0641;      // -
+Tb          450.86;      // K
+HvapTb      51878.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8137964  1734.1649  -90.1829);
+    Trange        (320.0  470.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.2845 -1.2002822 0.00043558698);
+    Trange        (320.0  450.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0402292  0.00246708  0);
+    Trange        (320.0  450.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6535746;
+        D     -0.00097947;
+        E     0;
+        Tmin  320.0;
+        Tmax  450.9;
+    }
+}
+surfaceTension
+{
+    A     0.044888446;
+    B     0;
+    Tc    693.63;
+    n     0.879831;
+    Tmin  320.0;
+    Tmax  450.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.1752189 0.71633804 -0.0004048684 8.5013796e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -533323.5;      // J/mol ideal gas
+    s_298     422.367;      // J/(mol K) absolute
+    vaporisation { dH_298 73218.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 2; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-dimethylbutane-2,3-diol" "pinacone" "tetramethylethylene glycol" "2,3-butanediol, 2,3-dimethyl-" "2,3-dimethyl-2,3-butanediol" "1,1,2,2-tetramethylethylene glycol" "2,3-dimethyl-butane-2,3-diol" "agn-pc-00kbys" "bm567" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

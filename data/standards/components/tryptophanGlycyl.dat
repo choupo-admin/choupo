@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tryptophan, glycyl-  (C13H15N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tryptophanGlycyl;
+formula     C13H15N3O3;
+InChIKey    AJHCSUXXECOXOY-NSHDSACASA-N;
+MW          261.281;      // g/mol
+Tc          924.21;      // K
+Pc          34.159;      // bar
+omega       1.5831;      // -
+Tb          731.09;      // K
+HvapTb      34616.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2372614  1472.0397  -71.4415);
+    Trange        (200.0  751.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.248036 1.270927 -0.00082605903 1.9828862e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

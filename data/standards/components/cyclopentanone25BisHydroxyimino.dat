@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopentanone, 2,5-bis(hydroxyimino)-  (C5H6N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentanone25BisHydroxyimino;
+formula     C5H6N2O3;
+InChIKey    HELXNKLADADCQF-UHFFFAOYSA-N;
+MW          142.114;      // g/mol
+Tc          815.35;      // K
+Pc          43.169;      // bar
+omega       1.4781;      // -
+Tb          631.28;      // K
+HvapTb      69278.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5872523  2311.6189  -126.728);
+    Trange        (200.0  651.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.794851 0.39780584 -0.00022723494 3.7581006e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azahexanedioic acid, 3-phosphonomethyl-  (C6H12NO7P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzahexanedioicAcid3Phosphonomethyl;
+formula     C6H12NO7P;
+InChIKey    CBHXEJUOZATVLT-UHFFFAOYSA-N;
+MW          241.136;      // g/mol
+surfaceTension
+{
+    A     0.22848722;
+    B     0;
+    Tc    1153.85;
+    n     4.13889;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

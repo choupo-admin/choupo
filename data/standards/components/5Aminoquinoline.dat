@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 5-amino-  (C9H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Aminoquinoline;
+formula     C9H8N2;
+CAS         611-34-7;
+InChIKey    XMIAFAKRAAMSGX-UHFFFAOYSA-N;
+MW          144.177;      // g/mol
+Tc          857.88;      // K
+Pc          46.721;      // bar
+omega       0.5738;      // -
+Tb          591.01;      // K
+HvapTb      57803.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3201239  2153.4653  -91.8811);
+    Trange        (390.0  611.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1545.7968 -1.4021619 0.00046293087);
+    Trange        (390.0  591.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.088779  0.00151267  0);
+    Trange        (390.0  591.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.520916;
+        B     2816.605;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  591.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8121438;
+        D     4.519e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  591.0;
+    }
+}
+surfaceTension
+{
+    A     0.06367494;
+    B     0;
+    Tc    909.25;
+    n     0.877613;
+    Tmin  390.0;
+    Tmax  591.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.307037 0.84076782 -0.00064034379 1.9436856e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   200786.0;      // J/mol ideal gas
+    s_298     375.037;      // J/(mol K) absolute
+    vaporisation { dH_298 78791.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group ACNH2; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "quinolin-5-amine" "5-quinolinamine" "quinoline, 5-amino-" "quinolin-5-ylamine" "5-quinolylamine" "5-amino-quinoline" "5-quinolinamine (9ci)" "5-amino-1-azanaphthalene" "5-quinolylamine;quinoline, 5-amino-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

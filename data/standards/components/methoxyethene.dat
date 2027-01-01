@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl vinyl ether  (C3H6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methoxyethene;
+formula     C3H6O;
+CAS         107-25-5;
+InChIKey    XJRBAMWJDBPFIM-UHFFFAOYSA-N;
+MW          58.080;      // g/mol
+Tc          436.40;      // K
+Pc          45.592;      // bar
+omega       0.2161;      // -
+Tb          276.74;      // K
+HvapTb      24942.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1165032  993.33857  -35.0943);
+    Trange        (200.0  296.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1322.6806 -2.4854243 0.0016976647);
+    Trange        (200.0  276.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3908025  0.00142183  0);
+    Trange        (200.0  276.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.171343;
+        B     760.44153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  276.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9912822;
+        D     -0.00335199;
+        E     0;
+        Tmin  200.0;
+        Tmax  276.7;
+    }
+}
+surfaceTension
+{
+    A     0.14689365;
+    B     0;
+    Tc    436.40;
+    n     1.98753;
+    Tmin  200.0;
+    Tmax  276.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.0994198 0.35236076 -0.00023255398 6.3598186e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99611.5;      // J/mol ideal gas
+    s_298     295.653;      // J/(mol K) absolute
+    vaporisation { dH_298 24429.9; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethene, methoxy-" "methyl vinyl ether" "methoxyethylene" "ether, methyl vinyl" "poly(vinyl methyl ether)" "vinyl methyl ether" "poly(methyl vinyl ether)" "agrisynth mve" "gantrez m" "methyl vinyl ether polymer" "texapret wl" "vinyl methyl ether polymer" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

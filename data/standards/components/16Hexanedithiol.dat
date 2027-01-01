@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-hexanedithiol  (C6H14S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Hexanedithiol;
+formula     C6H14S2;
+CAS         1191-43-1;
+InChIKey    SRZXCOWFGPICGA-UHFFFAOYSA-N;
+MW          150.298;      // g/mol
+Tc          744.81;      // K
+Pc          36.029;      // bar
+omega       0.4408;      // -
+Tb          510.28;      // K
+HvapTb      53278.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6546735  2022.1824  -75.3019);
+    Trange        (260.0  530.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1274.549 -1.0156899 0.00031842539);
+    Trange        (260.0  510.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1471137  0.00144675  0);
+    Trange        (260.0  510.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.913263;
+        B     1799.655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  510.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6654032;
+        D     -0.00102124;
+        E     0;
+        Tmin  260.0;
+        Tmax  510.3;
+    }
+}
+surfaceTension
+{
+    A     0.055194802;
+    B     0;
+    Tc    785.04;
+    n     1.00606;
+    Tmin  260.0;
+    Tmax  510.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.3799212 0.74681959 -0.00042510598 8.9036541e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -92737.0;      // J/mol ideal gas
+    s_298     513.547;      // J/(mol K) absolute
+    vaporisation { dH_298 64329.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexane-1,6-dithiol" "1,6-dimercaptohexane" "hexamethylene dimercaptan" "usaf uctl-72" "1,6-hexanedimercaptan" "1,6-hexamethylenedithiol" "srzxcowfgpicga-uhfffaoysa-" "k905" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

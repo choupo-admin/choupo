@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl docosanoate  (C23H46O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylBehenate;
+formula     C23H46O2;
+CAS         929-77-1;
+InChIKey    QSQLTHHMFHEFIY-UHFFFAOYSA-N;
+MW          354.619;      // g/mol
+Tc          842.75;      // K
+Pc          8.545;      // bar
+omega       0.8147;      // -
+Tb          687.69;      // K
+HvapTb      68433.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0617173  2176.5414  -151.069);
+    Trange        (330.0  707.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1094.679 -0.8662473 0.00025493315);
+    Trange        (330.0  687.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2468841  0.00118798  0);
+    Trange        (330.0  687.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.04389;
+        B     2227.4136;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  687.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.550411;
+        D     -0.0010555;
+        E     0;
+        Tmin  330.0;
+        Tmax  687.7;
+    }
+}
+surfaceTension
+{
+    A     0.052641557;
+    B     0;
+    Tc    1057.99;
+    n     1.84942;
+    Tmin  330.0;
+    Tmax  687.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.385654 2.5047191 -0.001513924 3.5932993e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -821800.0;      // J/mol ideal gas
+    s_298     1111.293;      // J/(mol K) absolute
+    vaporisation { dH_298 171226.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 19; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 19; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 20; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl docosanoate" "docosanoic acid, methyl ester" "behenic acid, methyl ester" "docosanoic acid methyl ester" "behenic acid methyl ester" "docosanoic acid,methyl ester" "a+/-a(3/4)xooiea(1/4)xo yen" "docosanoic acid methyl ester (fame mix)" "c444918b-abde-4650-8507-da7e3aac54eb" "paragraph signthorne(r) paragraph signthornea(1/4)xo yen" "paragraph signthorne(r) paragraph signthornieea(1/4)xo yen" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je1012235"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je1012235"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

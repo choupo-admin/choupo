@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 4-methylhexanoate  (C9H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4Methylhexanoate;
+formula     C9H18O2;
+CAS         1561-10-0;
+InChIKey    XLBBXJVJKKWJTQ-UHFFFAOYSA-N;
+MW          158.241;      // g/mol
+Tc          622.97;      // K
+Pc          23.360;      // bar
+omega       0.5648;      // -
+Tb          452.74;      // K
+HvapTb      44749.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3327636  1641.9037  -73.2923);
+    Trange        (200.0  472.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1180.6856 -1.1595713 0.00044411433);
+    Trange        (200.0  452.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3327193  0.00134848  0);
+    Trange        (200.0  452.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.432432;
+        B     1395.1328;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  452.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5001846;
+        D     -0.00176862;
+        E     0;
+        Tmin  200.0;
+        Tmax  452.7;
+    }
+}
+surfaceTension
+{
+    A     0.060519056;
+    B     0;
+    Tc    696.53;
+    n     1.49474;
+    Tmin  200.0;
+    Tmax  452.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.641981 0.97600511 -0.00058683674 1.3726394e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -553399.0;      // J/mol ideal gas
+    s_298     553.778;      // J/(mol K) absolute
+    vaporisation { dH_298 54842.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanoic acid, 4-methyl-, ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

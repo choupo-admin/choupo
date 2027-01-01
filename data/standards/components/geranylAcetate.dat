@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Geranyl acetate  (C12H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        geranylAcetate;
+formula     C12H20O2;
+CAS         105-87-3;
+InChIKey    HIGQPQRQIQDZMP-DHZHZOJOSA-N;
+MW          196.290;      // g/mol
+Tc          694.42;      // K
+Pc          19.736;      // bar
+omega       0.6150;      // -
+Tb          515.79;      // K
+HvapTb      54484.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6399327  2007.5979  -82.5796);
+    Trange        (200.0  535.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1197.371 -1.0846357 0.00038214231);
+    Trange        (200.0  515.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5843461  0.00123829  0);
+    Trange        (200.0  515.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.813821;
+        B     1688.8621;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4703502;
+        D     -0.00154809;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.8;
+    }
+}
+surfaceTension
+{
+    A     0.057323397;
+    B     0;
+    Tc    793.53;
+    n     1.42744;
+    Tmin  200.0;
+    Tmax  515.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -401237.5;      // J/mol ideal gas
+    s_298     655.284;      // J/(mol K) absolute
+    vaporisation { dH_298 70190.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.357 1.12888 -0.0007066 1.729e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 2; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(2e)-3,7-dimethylocta-2,6-dienyl] ethanoate" "geraniol acetate" "acetic acid, geraniol ester" "geranyl acetate, cis-" "bay pine (oyster) oil" "acetic acid, geranyl ester" "3,7-dimethylocta-2,6-dien-1-yl acetate" "neryl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate" "trans-3,7-dimethyl-2,6-octadien-1-yl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate, (e)-" "[(2e)-3,7-dimethylocta-2,6-dienyl] acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

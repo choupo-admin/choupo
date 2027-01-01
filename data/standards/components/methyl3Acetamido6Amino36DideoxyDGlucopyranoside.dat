@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3-acetamido-6-amino-3,6-dideoxy-α-D-glucopyranoside  (C9H18N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl3Acetamido6Amino36DideoxyDGlucopyranoside;
+formula     C9H18N2O5;
+InChIKey    VZEKCZDTFDCTQV-WUNNTHRKSA-N;
+MW          234.252;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.322299 0.98368847 -0.00047898328 5.3519098e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-(2,3,4,6-tetraacetyl-β-D-glucopyranosyloxy)-2-dimethylamino-  (C22H27N5O10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine72346TetraacetylDGlucopyranosyloxy2Dimethylamino;
+formula     C22H27N5O10;
+InChIKey    ROHALBQKQIGQKK-BSMMNEDFSA-N;
+MW          521.483;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

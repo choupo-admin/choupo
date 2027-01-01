@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3,3,3-trifluoropropyl) ether  (C6H8F6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Trifluoro3333TrifluoropropoxyPropane;
+formula     C6H8F6O;
+CAS         674-65-7;
+InChIKey    IWDSRIHZWYDMFC-UHFFFAOYSA-N;
+MW          210.117;      // g/mol
+Tc          550.63;      // K
+Pc          23.959;      // bar
+omega       0.5271;      // -
+Tb          396.81;      // K
+HvapTb      39162.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3844351  1475.8109  -59.7667);
+    Trange        (210.0  416.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2064.1608 -3.0077567 0.0015962739);
+    Trange        (210.0  396.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1976382  0.0015608  0);
+    Trange        (210.0  396.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.532552;
+        B     1341.2202;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  396.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7702592;
+        D     -0.00216459;
+        E     0;
+        Tmin  210.0;
+        Tmax  396.8;
+    }
+}
+surfaceTension
+{
+    A     0.1065158;
+    B     0;
+    Tc    610.47;
+    n     2.43652;
+    Tmin  210.0;
+    Tmax  396.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.712704 0.9669117 -0.00078657032 2.5649026e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1493550.0;      // J/mol ideal-gas
+    s_298     513.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2O; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2O; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group C; count 2; } { group F; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-tris(fluoranyl)-3-[3,3,3-tris(fluoranyl)propoxy]propane" "bis(3,3,3-trifluoropropyl)ether" "bis(3,3,3-trifluoropropyl)-ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1268540.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

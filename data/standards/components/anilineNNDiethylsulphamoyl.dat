@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N',N'-diethylsulphamoyl-  (C10H16N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anilineNNDiethylsulphamoyl;
+formula     C10H16N2O2S;
+InChIKey    YSASFQAGHCOYAL-UHFFFAOYSA-N;
+MW          228.310;      // g/mol
+Tb          705.60;      // K
+HvapTb      60439.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7047855  2157.9187  -122.235);
+    Trange        (200.0  725.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.614636;
+        D     -0.0006252;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

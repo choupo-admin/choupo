@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,6-Tetrabromophenol  (C6H2Br4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2346Tetrabromophenol;
+formula     C6H2Br4O;
+CAS         14400-94-3;
+InChIKey    CXPJZISGVIVNEL-UHFFFAOYSA-N;
+MW          409.697;      // g/mol
+Tc          915.12;      // K
+Pc          85.260;      // bar
+omega       1.0374;      // -
+Tb          650.46;      // K
+HvapTb      62386.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2541476  2343.4509  -98.8566);
+    Trange        (400.0  670.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.922924;
+        B     2813.3269;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  650.5;
+    }
+}
+surfaceTension
+{
+    A     0.087432141;
+    B     0;
+    Tc    1000.71;
+    n     1.83025;
+    Tmin  400.0;
+    Tmax  650.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.27 0.6238 -0.00067464 2.805e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -37040.0;      // J/mol ideal-gas
+    s_298     495.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Br; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,6-tetrakis(bromanyl)phenol" "phenol,2,3,4,6-tetrabromo-" "phenol, 2,3,4,6-tetrabromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-14180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

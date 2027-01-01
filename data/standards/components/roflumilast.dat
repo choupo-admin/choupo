@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: roflumilast  (C17H14Cl2F2N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        roflumilast;
+formula     C17H14Cl2F2N2O3;
+InChIKey    MNDBXUUTURYVHR-UHFFFAOYSA-N;
+MW          403.206;      // g/mol
+Tc          912.55;      // K
+Pc          17.818;      // bar
+omega       1.1962;      // -
+Tb          728.77;      // K
+HvapTb      70564.2;      // J/mol
+Tm          432.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0811659  2393.3074  -141.521);
+    Trange        (432.4  748.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2369291  0.00086251  0);
+    Trange        (432.4  728.8);
+}
+surfaceTension
+{
+    A     0.062120173;
+    B     0;
+    Tc    1121.19;
+    n     1.99061;
+    Tmin  432.4;
+    Tmax  728.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00710"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

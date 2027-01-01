@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Glutamine, L-leucyl-  (C11H21N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lGlutamineLLeucyl;
+formula     C11H21N3O4;
+InChIKey    JYOAXOMPIXKMKK-YUMQZZPRSA-N;
+MW          259.306;      // g/mol
+Tc          803.38;      // K
+Pc          27.469;      // bar
+omega       1.6297;      // -
+Tb          645.54;      // K
+HvapTb      54806.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5992293  1879.78  -122.439);
+    Trange        (200.0  665.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.03696 1.1741306 -0.00061875801 9.4836641e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

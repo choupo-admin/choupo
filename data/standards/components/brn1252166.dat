@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 1252166  (C13H14O4, CAS 64466-50-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1252166;
+formula     C13H14O4;
+CAS         64466-50-8;
+InChIKey    VKYNEYMUAOYXPW-UHFFFAOYSA-N;
+MW          234.251;      // g/mol
+Tc          908.61;      // K
+Pc          26.272;      // bar
+omega       0.8819;      // -
+Tb          684.14;      // K
+HvapTb      66218.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.52 0.87636 -0.00040832 4.386e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 4; } { group CH3CO; count 1; } { group CH3O; count 2; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 5; } { group O; count 2; } { group O_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(7,8-dimethoxy-2h-chromen-3-yl)ethanone" "7,8-dimethoxy-2h-1-benzopyran-3-yl methyl ketone" "ketone, 7,8-dimethoxy-2h-1-benzopyran-3-yl methyl" "ethanone, 1-(7,8-dimethoxy-2h-1-benzopyran-3-yl)-" "ethanone, 1-(7,8-dimethoxy-2h-1-benzopyran-3-yl)- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -485260.0;      // J/mol ideal-gas
+    s_298     463.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-206250.0"; }
+}

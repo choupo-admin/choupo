@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 6-amino-3'-methyl-  (C5H6N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine6Amino3Methyl;
+formula     C5H6N6;
+InChIKey    BFFSYTDZBBOZFW-UHFFFAOYSA-N;
+MW          150.145;      // g/mol
+Tc          991.27;      // K
+Pc          73.806;      // bar
+omega       0.8602;      // -
+Tb          693.66;      // K
+HvapTb      57814.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7425174  2224.8944  -98.2628);
+    Trange        (200.0  713.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.566989;
+        B     3667.6348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

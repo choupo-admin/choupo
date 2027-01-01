@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-naphthyl benzoate  (C17H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthylBenzoate;
+formula     C17H12O2;
+CAS         607-55-6;
+InChIKey    KZWCTFLBFSWYHS-UHFFFAOYSA-N;
+MW          248.281;      // g/mol
+Tc          915.56;      // K
+Pc          26.218;      // bar
+omega       0.7372;      // -
+Tb          676.67;      // K
+HvapTb      64144.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0697739  2257.1586  -121.271);
+    Trange        (330.0  696.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1479.5974 -1.0775442 0.00029787276);
+    Trange        (330.0  676.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5956945  0.00123257  0);
+    Trange        (330.0  676.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.298142;
+        B     3003.5737;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  676.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1654612;
+        D     0.00061076;
+        E     0;
+        Tmin  330.0;
+        Tmax  676.7;
+    }
+}
+surfaceTension
+{
+    A     0.0599883;
+    B     0;
+    Tc    1041.02;
+    n     1.1169;
+    Tmin  330.0;
+    Tmax  676.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-81.589038 1.452881 -0.0011568167 3.7240156e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72568.5;      // J/mol ideal gas
+    s_298     538.791;      // J/(mol K) absolute
+    vaporisation { dH_298 98567.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 4; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 12; } { group dC_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalen-1-yl benzoate" "1-naphthalenol, benzoate" "1-naphthol, benzoate" "1-naphthalenol,1-benzoate" "brd-k26027170-001-01-0" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

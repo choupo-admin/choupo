@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allopurinol  (C5H4N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allopurinol;
+formula     C5H4N4O;
+InChIKey    OFCNXPDARWKPPY-UHFFFAOYSA-N;
+MW          136.114;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

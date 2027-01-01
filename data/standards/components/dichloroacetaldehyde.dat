@@ -124,6 +124,8 @@ groups
     unifacDortmund ( { group CHO; count 1; } { group CHCl2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+InChIKey    NWQWQKUXRJYXFH-UHFFFAOYSA-N;
+
 provenance
 {
     uniquac

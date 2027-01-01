@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazole, 5-amino-1-methyl-  (C3H6N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazole5Amino1Methyl;
+formula     C3H6N4;
+InChIKey    XBTDXUGMCUNQDP-UHFFFAOYSA-N;
+MW          98.109;      // g/mol
+Tb          729.64;      // K
+HvapTb      72641.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1218945  2377.265  -152.102);
+    Trange        (200.0  749.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9178576  0.00145461  0);
+    Trange        (200.0  729.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

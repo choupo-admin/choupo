@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: artemisinin  (C15H22O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        artemisinin;
+formula     C15H22O5;
+InChIKey    BLUAFEHZUWYNDE-NNWCWBAJSA-N;
+MW          282.336;      // g/mol
+Tc          915.57;      // K
+Pc          22.271;      // bar
+omega       0.7804;      // -
+Tb          689.10;      // K
+HvapTb      54803.8;      // J/mol
+Tm          425.51;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5607296  2096.4459  -99.3829);
+    Trange        (425.5  709.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8911758  0.00092409  0);
+    Trange        (425.5  689.1);
+}
+surfaceTension
+{
+    A     0.050369852;
+    B     0;
+    Tc    1060.15;
+    n     1.32694;
+    Tmin  425.5;
+    Tmax  689.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je100125x doi:10.1021/je7000039"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

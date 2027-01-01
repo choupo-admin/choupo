@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Atratone  (C9H17N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        atratone;
+formula     C9H17N5O;
+InChIKey    PXWUKZGIHQRDHL-UHFFFAOYSA-N;
+MW          211.269;      // g/mol
+Tc          899.14;      // K
+Pc          24.100;      // bar
+omega       0.8689;      // -
+Tb          680.19;      // K
+HvapTb      64448.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0331138  2229.1678  -126.684);
+    Trange        (200.0  700.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1547.1282 -1.6582492 0.00063533122);
+    Trange        (200.0  680.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6261133  0.00132123  0);
+    Trange        (200.0  680.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

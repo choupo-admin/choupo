@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl(r)-4,4,4-trifluoro-3-hydroxybutyrate  (C6H9F3O3, CAS 85571-85-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylR444Trifluoro3Hydroxybutyrate;
+formula     C6H9F3O3;
+CAS         85571-85-3;
+InChIKey    ZWEDFBKLJILTMC-SCSAIBSYSA-N;
+MW          186.129;      // g/mol
+Tc          639.08;      // K
+Pc          30.693;      // bar
+omega       0.9785;      // -
+Tb          481.42;      // K
+HvapTb      48901.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.252 0.72012 -0.0004626 1.011e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } { group CF3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl (3r)-4,4,4-tris(fluoranyl)-3-oxidanyl-butanoate" "ethyl (r)-(+)-4,4,4-trifluoro-3-hydroxybutyrate" "ethyl (r)-4,4,4-trifluoro-3-hydroxybutyrate" "ethyl-3-(r)-4,4,4-trifluoro-3-hydroxybutyrate" "ethyl ((r)-4,4,4-trifluoro-3-hydroxybutyrate" "ethyl (3r)-4,4,4-trifluoro-3-hydroxybutanoate" "ethyl 3-(r)-4,4,4-trifluoro-3-hydroxybutyrate" "(3r)-4,4,4-trifluoro-3-hydroxybutanoic acid ethyl ester" "butanoic acid,4,4,4-trifluoro-3-hydroxy-, ethyl ester, (3r)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1239040.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     538.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1031580.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

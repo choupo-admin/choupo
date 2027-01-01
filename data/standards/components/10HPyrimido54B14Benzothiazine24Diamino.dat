@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10H-Pyrimido[5,4-b][1,4]benzothiazine, 2,4-diamino-  (C10H9N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10HPyrimido54B14Benzothiazine24Diamino;
+formula     C10H9N5S;
+InChIKey    SEFPXLJFLQDGEM-UHFFFAOYSA-N;
+MW          231.277;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

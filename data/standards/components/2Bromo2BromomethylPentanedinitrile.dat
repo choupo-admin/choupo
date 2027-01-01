@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-2-(bromomethyl)-pentanedinitrile  (C6H6Br2N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2BromomethylPentanedinitrile;
+formula     C6H6Br2N2;
+InChIKey    DHVLDKHFGIVEIP-UHFFFAOYSA-N;
+MW          265.936;      // g/mol
+Tc          874.76;      // K
+Pc          35.137;      // bar
+omega       0.8116;      // -
+Tb          639.26;      // K
+HvapTb      60168.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1350697  2217.1399  -102.335);
+    Trange        (330.0  659.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.12486;
+        B     2844.3123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  639.3;
+    }
+}
+surfaceTension
+{
+    A     0.072107975;
+    B     0;
+    Tc    983.47;
+    n     1.16318;
+    Tmin  330.0;
+    Tmax  639.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

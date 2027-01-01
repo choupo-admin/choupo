@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-(-)-arabitol  (C5H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lArabitol;
+formula     C5H12O5;
+InChIKey    HEBKCHPVOIAQTA-IMJSIDKUSA-N;
+MW          152.146;      // g/mol
+Tm          369.85;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1955.0576 -2.7823889 0.0029472025);
+    Trange        (369.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7232971  0.00093316  0);
+    Trange        (369.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -27.804702;
+        B     9962.0226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  369.9;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.4694246;
+        D     -0.00122707;
+        E     0;
+        Tmin  369.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.17560272;
+    B     0;
+    Tc    1153.85;
+    n     3.01666;
+    Tmin  369.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.896872 0.59928008 -0.00024600513 6.0373364e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.08.004"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.12.020"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.08.004"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.12.020"; confidence measured; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.12.020"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

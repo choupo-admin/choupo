@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(1-thia-3-azaspiro[5.5]undec-2-en-2-yl)benzamide  (C16H20N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n1Thia3Azaspiro55Undec2En2YlBenzamide;
+formula     C16H20N2OS;
+InChIKey    SEKAWACUKSQHLY-UHFFFAOYSA-N;
+MW          288.409;      // g/mol
+Tm          403.40;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1501.7702 -1.2926024 0.00041258631);
+    Trange        (403.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9351483  0.00106425  0);
+    Trange        (403.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.522018;
+        B     4567.082;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07957644;
+    B     0;
+    Tc    1153.85;
+    n     2.29633;
+    Tmin  403.4;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.702802 1.403788 -0.00095049507 2.5223693e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.07.005"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

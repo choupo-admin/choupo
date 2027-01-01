@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (22E)-ergosta-5,7,22-trien-3.beta.-ol  (C28H44O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22EErgosta5722Trien3BetaOl;
+formula     C28H44O;
+InChIKey    DNVPQKQSNYMLRS-APGDWVJJSA-N;
+MW          396.659;      // g/mol
+Tm          431.00;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7951709  -0.00049291  0);
+    Trange        (431.0  550.0);
+}
+surfaceTension
+{
+    A     0.056948605;
+    B     0;
+    Tc    1153.85;
+    n     2.23852;
+    Tmin  431.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je800395m"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

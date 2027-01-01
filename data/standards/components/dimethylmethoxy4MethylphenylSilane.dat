@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylmethoxy(4-methylphenyl)silane  (C10H16OSi, CAS 51501-87-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylmethoxy4MethylphenylSilane;
+formula     C10H16OSi;
+CAS         51501-87-2;
+InChIKey    GIQXGMLMIZAKLB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          180.322;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methoxy-dimethyl-(4-methylphenyl)silane" "silane,methoxydimethyl(4-methylphenyl)-" "methoxydimethyl(p-tolyl)silane" "dimethyl(4-methylphenyl)methoxysilane" "silane, methoxydimethyl(4-methylphenyl)-" "benzene,1-(methoxydimethylsilyl)-4-methyl-" "silane,methoxydimethyl(4-methylphenyl)-;dimethylmethoxy(4-methylphenyl)silane;dimethyl(4-methylphenyl)methoxysilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

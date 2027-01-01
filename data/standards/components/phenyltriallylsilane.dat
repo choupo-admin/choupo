@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyltriallylsilane  (C15H20Si, CAS 2633-57-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenyltriallylsilane;
+formula     C15H20Si;
+CAS         2633-57-0;
+InChIKey    QFCLQSLLAYLBCU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          228.41;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 3; } { group ACH; count 5; } { group AC; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 3; } { group dCH2; count 3; } { group dCH; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenyl-tris(prop-2-enyl)silane" "benzene,(tri-2-propen-1-ylsilyl)-" "silane, triallylphenyl- (6ci,7ci,8ci);phenyltriallylsilane;triallylphenylsilane;silane,phenyltri-2-propenyl- (9ci);phenyl(triprop-2-en-1-yl)silane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

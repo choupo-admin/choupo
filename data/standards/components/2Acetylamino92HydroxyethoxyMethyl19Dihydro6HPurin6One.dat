@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-acetylamino-9-[(2-hydroxyethoxy)methyl]-1,9-dihydro-6H -purin-6-one  (C10H13N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Acetylamino92HydroxyethoxyMethyl19Dihydro6HPurin6One;
+formula     C10H13N5O4;
+InChIKey    DJMINGJGFGSDDB-UHFFFAOYSA-N;
+MW          267.245;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

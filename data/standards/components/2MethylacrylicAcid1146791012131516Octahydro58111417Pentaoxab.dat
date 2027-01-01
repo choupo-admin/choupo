@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylacrylic acid 11-[4-(6,7,9,10,12,13,15,16-octahydro-5,8,11,14,17-pentaoxabenzocyclopentadecen-2-ylazo)phenoxy]undecyl ester  (C35H50N2O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylacrylicAcid1146791012131516Octahydro58111417Pentaoxab;
+formula     C35H50N2O8;
+InChIKey    SUMREKXUCNYWFS-UHFFFAOYSA-N;
+MW          626.791;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0037833  0.00057193  0);
+    Trange        (380.0  550.0);
+}
+surfaceTension
+{
+    A     0.11859701;
+    B     0;
+    Tc    1153.85;
+    n     3.9137;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

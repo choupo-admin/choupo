@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(methylsulfonyl)benzaldehyde  (C8H8O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylsulfonylBenzaldehyde;
+formula     C8H8O3S;
+InChIKey    PSVPUHBSBYJSMQ-UHFFFAOYSA-N;
+MW          184.209;      // g/mol
+Tb          679.94;      // K
+HvapTb      64276.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.059175  2262.5216  -121.77);
+    Trange        (440.0  699.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1363287  0.00188395  0);
+    Trange        (440.0  679.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.419914;
+        B     3166.7207;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  679.9;
+    }
+}
+surfaceTension
+{
+    A     0.074052829;
+    B     0;
+    Tc    1046.06;
+    n     1.286;
+    Tmin  440.0;
+    Tmax  679.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.5629221 0.76291423 -0.00051692115 1.3349481e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

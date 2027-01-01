@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl hydrogen phenylphosphonate  (C12H11O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylHydrogenPhenylphosphonate;
+formula     C12H11O3P;
+InChIKey    MSVORCUEJCHPKS-UHFFFAOYSA-N;
+MW          234.191;      // g/mol
+Tb          647.09;      // K
+HvapTb      67425.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4051314  2301.1572  -124.032);
+    Trange        (200.0  667.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1681.9562 -1.5648633 0.00054299542);
+    Trange        (200.0  647.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

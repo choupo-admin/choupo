@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beta-alanine, n-(3-(triethoxysilyl)propyl)-  (C12H27NO5Si, CAS 67674-57-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaAlanineN3TriethoxysilylPropyl;
+formula     C12H27NO5Si;
+CAS         67674-57-1;
+InChIKey    YJYSBEOJEPNLSQ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          293.435;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 3; } { group CH2NH; count 1; } { group COOH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 1; } { group O; count 3; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(3-triethoxysilylpropylamino)propanoic acid" ".beta.-alanine, n-[3-(triethoxysilyl)propyl]-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

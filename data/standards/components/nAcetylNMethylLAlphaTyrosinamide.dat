@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-L-alpha-tyrosinamide  (C12H16N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylLAlphaTyrosinamide;
+formula     C12H16N2O3;
+InChIKey    KHRMBHFDICMQHO-UHFFFAOYSA-N;
+MW          236.271;      // g/mol
+Tm          199.00;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2161.9929 -3.1235395 0.0015599096);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.16331906;
+    B     0;
+    Tc    1153.85;
+    n     3.58047;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2009.12.017"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

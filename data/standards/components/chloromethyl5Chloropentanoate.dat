@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloromethyl 5-chloropentanoate  (C6H10Cl2O2, CAS 80482-35-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethyl5Chloropentanoate;
+formula     C6H10Cl2O2;
+CAS         80482-35-5;
+InChIKey    VQDRONCNGCJOGI-UHFFFAOYSA-N;
+MW          185.044;      // g/mol
+Tc          657.19;      // K
+Pc          28.812;      // bar
+omega       0.5708;      // -
+Tb          469.96;      // K
+HvapTb      45127.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.625 0.5326 -0.0002488 2.11e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2COO; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2COO; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl 5-chloranylpentanoate" "5-chloropentanoic acid, chloromethyl ester" "pentanoic acid, 5-chloro-, chloromethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -515930.0;      // J/mol ideal-gas
+    s_298     507.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-334590.0"; }
+}

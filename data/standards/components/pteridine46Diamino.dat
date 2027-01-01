@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4,6-diamino-  (C6H6N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine46Diamino;
+formula     C6H6N6;
+InChIKey    FOXVXKQOEJNTAB-UHFFFAOYSA-N;
+MW          162.156;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.377389 0.64499819 -0.00040269977 7.7028829e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

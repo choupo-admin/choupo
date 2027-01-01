@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propanone, 1-(2-pyridinyl)-, 2-(6-chloro-4-pyrimidinyl)hydrazone  (C12H12ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Propanone12Pyridinyl26Chloro4PyrimidinylHydrazone;
+formula     C12H12ClN5;
+InChIKey    ORQVDNFAGAYXEI-MFOYZWKCSA-N;
+MW          261.713;      // g/mol
+Tc          961.30;      // K
+Pc          29.409;      // bar
+omega       0.9375;      // -
+Tb          722.83;      // K
+HvapTb      65393.6;      // J/mol
+Tm          384.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.900195  2320.0145  -127.115);
+    Trange        (384.4  742.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1568.9448 -1.4930819 0.00049595174);
+    Trange        (384.4  722.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7621082  0.0011924  0);
+    Trange        (384.4  722.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.419041;
+        B     4074.9639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  384.4;
+        Tmax  722.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7902598;
+        D     -0.00031041;
+        E     0;
+        Tmin  384.4;
+        Tmax  722.8;
+    }
+}
+surfaceTension
+{
+    A     0.064701554;
+    B     0;
+    Tc    1112.05;
+    n     1.94767;
+    Tmin  384.4;
+    Tmax  722.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

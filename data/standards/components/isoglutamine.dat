@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isoglutamine  (C5H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoglutamine;
+formula     C5H10N2O3;
+InChIKey    AEFLONBTGZFSGQ-UHFFFAOYSA-N;
+MW          146.146;      // g/mol
+Tc          889.26;      // K
+Pc          49.315;      // bar
+omega       1.1901;      // -
+Tb          665.03;      // K
+HvapTb      82495.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8679872  2426.5203  -165.983);
+    Trange        (200.0  685.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

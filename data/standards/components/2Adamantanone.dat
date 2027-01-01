@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-adamantanone  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Adamantanone;
+formula     C10H14O;
+InChIKey    IYKFYARMMIESOX-UHFFFAOYSA-N;
+MW          150.221;      // g/mol
+Tc          743.36;      // K
+Pc          32.246;      // bar
+omega       0.4340;      // -
+Tb          513.34;      // K
+HvapTb      43891.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8867992  1731.3561  -67.2391);
+    Trange        (370.0  533.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8898305  0.00178239  0);
+    Trange        (370.0  513.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.875773;
+        B     2368.658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  513.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2006.08.018"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

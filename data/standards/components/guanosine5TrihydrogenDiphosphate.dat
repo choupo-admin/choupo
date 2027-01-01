@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanosine-5'-(trihydrogen diphosphate)  (C10H15N5O11P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanosine5TrihydrogenDiphosphate;
+formula     C10H15N5O11P2;
+InChIKey    QGWNDRXFNXRZMB-UUOKFMHZSA-N;
+MW          443.202;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

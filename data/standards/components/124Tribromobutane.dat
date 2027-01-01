@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-tribromobutane  (C4H7Br3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Tribromobutane;
+formula     C4H7Br3;
+CAS         38300-67-3;
+InChIKey    UKFHIKGQGFCINK-UHFFFAOYSA-N;
+MW          294.812;      // g/mol
+Tc          763.94;      // K
+Pc          51.981;      // bar
+omega       0.5500;      // -
+Tb          519.69;      // K
+HvapTb      51854.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5767524  2083.4016  -63.9035);
+    Trange        (260.0  539.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2823.3121 -2.0344807 0.0005862607);
+    Trange        (260.0  519.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.570396;
+        B     2266.9038;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  519.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0374972;
+        D     -0.00120344;
+        E     0;
+        Tmin  260.0;
+        Tmax  519.7;
+    }
+}
+surfaceTension
+{
+    A     0.084229636;
+    B     0;
+    Tc    799.52;
+    n     1.39095;
+    Tmin  260.0;
+    Tmax  519.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.081271 0.53296278 -0.00040004562 1.2474921e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -70066.5;      // J/mol ideal gas
+    s_298     460.153;      // J/(mol K) absolute
+    vaporisation { dH_298 61210.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4-tris(bromanyl)butane" "butane, 1,2,4-tribromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

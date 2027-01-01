@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetradecyl bromide  (C14H29Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromotetradecane;
+formula     C14H29Br;
+CAS         112-71-0;
+InChIKey    KOFZTCSTGIWCQG-UHFFFAOYSA-N;
+MW          277.290;      // g/mol
+Tc          756.64;      // K
+Pc          16.090;      // bar
+omega       0.7919;      // -
+Tb          584.85;      // K
+HvapTb      58636.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2454304  2007.4558  -111.361);
+    Trange        (280.0  604.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1254.2315 -0.79159311 -6.6706671e-05);
+    Trange        (280.0  584.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6073784  0.001949864  -8.726e-07);
+    Trange        (280.0  584.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.074046;
+        B     2007.2693;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  584.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7532372;
+        D     -0.00099509;
+        E     0;
+        Tmin  280.0;
+        Tmax  584.8;
+    }
+}
+surfaceTension
+{
+    A     0.051275549;
+    B     0;
+    Tc    899.77;
+    n     1.40489;
+    Tmin  280.0;
+    Tmax  584.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.985479 1.5886798 -0.00099509825 2.5261804e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -311111.0;      // J/mol ideal gas
+    s_298     759.883;      // J/(mol K) absolute
+    vaporisation { dH_298 85122.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyltetradecane" "myristyl bromide" "tetradecane, 1-bromo-" "tetradecyl bromide" "n-tetradecyl-1-bromide" "n-tetradecyl bromide" "1-tetradecyl bromide" "bromotetradecane" "1-bromo-n-tetradecane" "i869" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2064-y"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2064-y"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

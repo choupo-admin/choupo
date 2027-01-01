@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrahydroxybenzene  (C6H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrahydroxybenzene;
+formula     C6H6O4;
+InChIKey    UYQMSQMCIYSXOW-UHFFFAOYSA-N;
+MW          142.110;      // g/mol
+Tc          893.12;      // K
+Pc          137.759;      // bar
+omega       1.3608;      // -
+Tb          642.06;      // K
+HvapTb      77283.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.811535  2358.5713  -151.288);
+    Trange        (500.0  662.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1990.1034 -2.1532012 0.00078160083);
+    Trange        (500.0  642.1);
+}
+surfaceTension
+{
+    A     0.073850555;
+    B     0;
+    Tc    987.79;
+    n     0.868943;
+    Tmin  500.0;
+    Tmax  642.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

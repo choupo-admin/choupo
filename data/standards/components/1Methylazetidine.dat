@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azetidine, N-methyl-  (C4H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylazetidine;
+formula     C4H9N;
+CAS         4923-79-9;
+InChIKey    WWYVZTLIFYLZFM-UHFFFAOYSA-N;
+MW          71.123;      // g/mol
+Tc          505.22;      // K
+Pc          48.158;      // bar
+omega       0.2593;      // -
+Tb          322.91;      // K
+HvapTb      28733.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8939789  1050.3489  -52.7745);
+    Trange        (200.0  342.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1182.5456 -1.6268836 0.00085354162);
+    Trange        (200.0  322.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4233587  0.00168369  0);
+    Trange        (200.0  322.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.826271;
+        B     848.34766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2173776;
+        D     -0.00263057;
+        E     0;
+        Tmin  200.0;
+        Tmax  322.9;
+    }
+}
+surfaceTension
+{
+    A     0.096147551;
+    B     0;
+    Tc    505.22;
+    n     1.58033;
+    Tmin  200.0;
+    Tmax  322.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.62 0.68512 -0.000582 2.013e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   34780.0;      // J/mol ideal-gas
+    s_298     279.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "azetidine, 1-methyl-" "n-methylazetidine" "azetidine, n-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=162040.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

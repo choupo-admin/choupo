@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypropyl 12-hydroxyoctadecanoate  (C21H42O5, CAS 6284-43-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxypropyl12Hydroxyoctadecanoate;
+formula     C21H42O5;
+CAS         6284-43-1;
+InChIKey    RVNAQNUKCZKJCP-UHFFFAOYSA-N;
+MW          374.562;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.717 2.05782 -0.0011216 2.1e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 2; } { group OH; count 3; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 2; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH; count 2; } { group OH; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)propyl 12-oxidanyloctadecanoate" "octadecanoic acid, 12-hydroxy-, 2,3-dihydroxypropyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1261300.0;      // J/mol ideal-gas
+    s_298     1158.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-599770.0"; }
+}

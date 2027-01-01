@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyl isopropyl sulfide  (C7H16S, CAS 44657-76-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylIsopropylSulfide;
+formula     C7H16S;
+CAS         44657-76-3;
+InChIKey    OBGJHUWOEJFPJS-UHFFFAOYSA-N;
+MW          132.265;      // g/mol
+Tc          629.74;      // K
+Pc          29.345;      // bar
+omega       0.2935;      // -
+Tb          424.87;      // K
+HvapTb      36309.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.03 0.79499 -0.0004918 1.159e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group C; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group C; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-propan-2-ylsulfanyl-propane" "propane, 2-methyl-2-[(1-methylethyl)thio]-" "2-methyl-2-propan-2-ylsulfanylpropane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -159970.0;      // J/mol ideal-gas
+    s_298     441.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=41580.0"; }
+}

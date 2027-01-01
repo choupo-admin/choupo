@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-2-methyl-  (C7H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino2Methyl;
+formula     C7H7N5;
+InChIKey    GUKFSTIZUNERPL-UHFFFAOYSA-N;
+MW          161.168;      // g/mol
+Tc          907.96;      // K
+Pc          60.750;      // bar
+omega       0.8110;      // -
+Tb          638.81;      // K
+HvapTb      56406.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9887724  2197.363  -87.1373);
+    Trange        (200.0  658.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2753208  0.00148021  0);
+    Trange        (200.0  638.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.637526;
+        B     3628.5505;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  638.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

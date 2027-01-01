@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allyl formate  (C4H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylFormate;
+formula     C4H6O2;
+CAS         1838-59-1;
+InChIKey    ZHHZHHSFKCANOC-UHFFFAOYSA-N;
+MW          86.090;      // g/mol
+Tc          531.75;      // K
+Pc          43.800;      // bar
+omega       0.3719;      // -
+Tb          352.92;      // K
+HvapTb      33259.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1997166  1261.0552  -52.2353);
+    Trange        (200.0  372.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1425.1904 -1.8626112 0.00092724632);
+    Trange        (200.0  352.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7298982  0.00122984  0);
+    Trange        (200.0  352.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.107167;
+        B     1020.9645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  352.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2905556;
+        D     -0.00199902;
+        E     0;
+        Tmin  200.0;
+        Tmax  352.9;
+    }
+}
+surfaceTension
+{
+    A     0.083597662;
+    B     0;
+    Tc    542.95;
+    n     1.43832;
+    Tmin  200.0;
+    Tmax  352.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.58458337 0.4213344 -0.00027605502 7.1658591e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -271007.5;      // J/mol ideal gas
+    s_298     370.969;      // J/(mol K) absolute
+    vaporisation { dH_298 36435.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enyl methanoate" "formic acid, allyl ester" "formic acid, 2-propenyl ester" "prop-2-enyl formate" "formic acid, 2-propen-1-yl ester" "prop-2-en-1-yl formate" "allylester kyseliny mravenci" "zhhzhhsfkcanoc-uhfffaoysa-" "formic acid, allyl ester (8ci)" "formic acid,2-propen-1-yl ester" "2-propenylformate; allylester kyseliny mravenci" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

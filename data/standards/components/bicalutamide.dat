@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicalutamide  (C18H14F4N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicalutamide;
+formula     C18H14F4N2O4S;
+InChIKey    LKJPYSCBVHEWIU-UHFFFAOYSA-N;
+MW          430.372;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furo[2,3-b]pyridine, 5-cyano-2,3-dihydro-6-hydroxy-4-methyl-  (C9H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        furo23BPyridine5Cyano23Dihydro6Hydroxy4Methyl;
+formula     C9H8N2O2;
+InChIKey    LSIWYOSKRGNPKE-UHFFFAOYSA-N;
+MW          176.175;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3040353  0.00145436  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

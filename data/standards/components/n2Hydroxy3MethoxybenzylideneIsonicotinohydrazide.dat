@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N'-(2-hydroxy-3-methoxybenzylidene)isonicotinohydrazide  (C14H13N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2Hydroxy3MethoxybenzylideneIsonicotinohydrazide;
+formula     C14H13N3O3;
+InChIKey    VWLOTRPSIVIFDW-CXUHLZMHSA-N;
+MW          271.276;      // g/mol
+Tm          509.85;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.07.008"; confidence measured; }
+}

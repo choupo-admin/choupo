@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoyltyrosine  (C16H15NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoyltyrosine;
+formula     C16H15NO4;
+InChIKey    KUUUDPTUEOKITK-AWEZNQCLSA-N;
+MW          285.299;      // g/mol
+Tc          672.19;      // K
+Pc          31.919;      // bar
+omega       1.5348;      // -
+Tb          531.86;      // K
+HvapTb      33508.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.809536  1270.5376  -78.7145);
+    Trange        (200.0  551.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2104.6251 -2.7660276 0.0012953237);
+    Trange        (200.0  531.9);
+}
+surfaceTension
+{
+    A     0.12734153;
+    B     0;
+    Tc    818.25;
+    n     1.93501;
+    Tmin  200.0;
+    Tmax  531.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

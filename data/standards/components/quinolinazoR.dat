@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinolinazo R  (C19H13N3O7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinolinazoR;
+formula     C19H13N3O7S2;
+InChIKey    DUACZUDBURWDGK-UHFFFAOYSA-N;
+MW          459.447;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

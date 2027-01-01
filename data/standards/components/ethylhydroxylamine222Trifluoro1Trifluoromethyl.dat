@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylhydroxylamine, 2,2,2-trifluoro-1-trifluoromethyl-  (C3H3F6NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylhydroxylamine222Trifluoro1Trifluoromethyl;
+formula     C3H3F6NO;
+InChIKey    IFTDTUZTWQGQBD-UHFFFAOYSA-N;
+MW          183.051;      // g/mol
+Tc          568.98;      // K
+Pc          37.870;      // bar
+omega       0.9157;      // -
+Tb          419.34;      // K
+HvapTb      47531.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7475465  1592.5273  -83.491);
+    Trange        (200.0  439.3);
+}
+surfaceTension
+{
+    A     0.11609492;
+    B     0;
+    Tc    645.13;
+    n     2.52251;
+    Tmin  200.0;
+    Tmax  419.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.421535 0.6163649 -0.00054699994 1.8348343e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

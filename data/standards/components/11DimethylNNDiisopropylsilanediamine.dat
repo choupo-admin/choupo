@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethyl-n,n'-diisopropylsilanediamine  (C8H22N2Si, CAS 6026-42-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11DimethylNNDiisopropylsilanediamine;
+formula     C8H22N2Si;
+CAS         6026-42-2;
+InChIKey    UNOQITWAUFOMKI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          174.363;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CHNH; count 2; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[dimethyl-(propan-2-ylamino)silyl]propan-2-amine" "di(isopropylamino)dimethylsilane" "silanediamine, 1,1-dimethyl-n,n'-bis(1-methylethyl)-" "bis(isopropylamino)dimethylsilane" "silanediamine,1,1-dimethyl-n,n'-bis(1-methylethyl)-" "silanediamine,n,n'-diisopropyl-1,1-dimethyl- (7ci,8ci);bis(isopropylamino)dimethylsilane;dimethylbis(isopropylamino)silane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

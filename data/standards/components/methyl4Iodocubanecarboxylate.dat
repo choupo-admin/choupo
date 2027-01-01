@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl-4-iodocubanecarboxylate  (C10H9IO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl4Iodocubanecarboxylate;
+formula     C10H9IO2;
+InChIKey    YAHYLPAQBZZHKI-UHFFFAOYSA-N;
+MW          288.084;      // g/mol
+Tc          791.04;      // K
+Pc          33.451;      // bar
+omega       0.5710;      // -
+Tb          558.99;      // K
+HvapTb      42417.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.352587  1579.7699  -86.9765);
+    Trange        (400.0  579.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.084643;
+        D     -0.0002289;
+        E     0;
+        Tmin  400.0;
+        Tmax  559.0;
+    }
+}
+surfaceTension
+{
+    A     0.060220038;
+    B     0;
+    Tc    859.99;
+    n     0.920839;
+    Tmin  400.0;
+    Tmax  559.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

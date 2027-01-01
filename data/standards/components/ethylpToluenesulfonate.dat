@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethylp-toluenesulfonate  (C9H12O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylpToluenesulfonate;
+formula     C9H12O3S;
+InChIKey    VRZVPALEJCLXPR-UHFFFAOYSA-N;
+MW          200.252;      // g/mol
+Tb          572.79;      // K
+HvapTb      58221.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5189795  2197.5814  -85.8776);
+    Trange        (310.0  592.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1576.1439 -1.4181749 0.00047622498);
+    Trange        (310.0  572.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2908451  0.00149161  0);
+    Trange        (310.0  572.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.06934;
+        B     2418.5513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  572.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7434472;
+        D     -0.00066624;
+        E     0;
+        Tmin  310.0;
+        Tmax  572.8;
+    }
+}
+surfaceTension
+{
+    A     0.062145931;
+    B     0;
+    Tc    881.22;
+    n     1.24139;
+    Tmin  310.0;
+    Tmax  572.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -428189.0;      // J/mol ideal gas
+    s_298     478.316;      // J/(mol K) absolute
+    vaporisation { dH_298 81680.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

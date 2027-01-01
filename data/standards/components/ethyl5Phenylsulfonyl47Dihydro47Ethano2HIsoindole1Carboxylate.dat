@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 5-phenylsulfonyl-4,7-dihydro-4,7-ethano-2H -isoindole-1-carboxylate  (C19H19NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl5Phenylsulfonyl47Dihydro47Ethano2HIsoindole1Carboxylate;
+formula     C19H19NO4S;
+InChIKey    JAUBAGXVLAKBBW-UHFFFAOYSA-N;
+MW          357.424;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2277937  0.00068449  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.086004627;
+    B     0;
+    Tc    1153.85;
+    n     2.57083;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

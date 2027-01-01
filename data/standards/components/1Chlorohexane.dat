@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chlorohexane  (C6H13Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chlorohexane;
+formula     C6H13Cl;
+CAS         544-10-5;
+InChIKey    MLRVZFYXUZQSRU-UHFFFAOYSA-N;
+MW          120.620;      // g/mol
+Tc          595.94;      // K
+Pc          29.828;      // bar
+omega       0.3630;      // -
+Tb          408.07;      // K
+HvapTb      37674.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.060702  1391.3665  -64.9433);
+    Trange        (200.0  428.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (961.45975 0.22121522 -0.0017327199);
+    Trange        (200.0  408.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2452121  0.005962098  -7.4832e-06);
+    Trange        (200.0  408.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.802287;
+        B     1052.6379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5106422;
+        D     -0.00194804;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.1;
+    }
+}
+surfaceTension
+{
+    A     0.070896229;
+    B     0;
+    Tc    627.80;
+    n     1.52498;
+    Tmin  200.0;
+    Tmax  408.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.19105 0.699265 -0.00044747914 1.1893278e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -195094.0;      // J/mol ideal gas
+    s_298     435.294;      // J/(mol K) absolute
+    vaporisation { dH_298 43539.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylhexane" "chlorohexane" "hexane, 1-chloro-" "hexyl chloride" "n-hexyl chloride" "1-chloro-hexane" "hexane, chloro-" "normal-hexyl chloride" "triisobutenyl chloride" "1-propene, 2-methyl-, trimer, chlorinated" "mlrvzfyxuzqsru-uhfffaoysa-" "1-hexyl chloride;hexyl chloride;n-hexyl chloride;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2007.05.013 doi:10.1016/j.jct.2007.01.017 doi:10.1016/j.jct.2008.03.017"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-010-0902-x doi:10.1016/j.fluid.2007.05.013 doi:10.1016/j.jct.2005.09.003 doi:10.1016/j.jct.2007.01.017 doi:10.1016/j.jct.2008.03.017 doi:10.1016/j.jct.2013.12.024 doi:10.1016/j.tca.2004.08.001 doi:10.1016/j.tca.2008.11.009 doi:10.1021/je034002l doi:10.1021/je034013e doi:10.1021/je0503204 doi:10.1021/je700096m doi:10.1021/je7003758"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je034013e doi:10.1021/je049652j"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2004.08.001 doi:10.1021/je034002l"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-bis(fluoroformyl)-1,2-bis(fluorosulfonyl)hydrazine  (C2F4N2O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BisFluoroformyl12BisFluorosulfonylHydrazine;
+formula     C2F4N2O6S2;
+InChIKey    QGZLQPIOVBJORQ-UHFFFAOYSA-N;
+MW          288.142;      // g/mol
+Tb          430.76;      // K
+HvapTb      39413.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.016278  1449.7051  -69.2843);
+    Trange        (200.0  450.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2855.9336 -2.9656888 0.0011960828);
+    Trange        (200.0  430.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2872685  0.00125418  0);
+    Trange        (200.0  430.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

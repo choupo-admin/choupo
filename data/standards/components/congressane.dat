@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacyclo[7.3.1.1(4,12).0(2,7).0(6,11)]tetradecane  (C14H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        congressane;
+formula     C14H20;
+CAS         2292-79-7;
+InChIKey    ZICQBHNGXDOVJF-UHFFFAOYSA-N;
+MW          188.314;      // g/mol
+Tc          779.26;      // K
+Pc          24.124;      // bar
+omega       0.4573;      // -
+Tb          554.25;      // K
+HvapTb      47705.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5495265  1548.2169  -117.367);
+    Trange        (490.0  574.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3215415  0.0013534  0);
+    Trange        (490.0  554.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.509157;
+        B     3544.0276;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  554.2;
+    }
+}
+surfaceTension
+{
+    A     0.041232945;
+    B     0;
+    Tc    852.69;
+    n     0.759172;
+    Tmin  490.0;
+    Tmax  554.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-238.11 2.0184 -0.001719 5.972e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diamantane" "diadamantane" "pentacyclo[7.3.1.1(4,12).0(2,7).0(6,11)]tetradecane" "decahydro-3,5,1,7-(1,2,3,4)butanetetraylnaphthalene" "decahydro-3,5,1,7-[1,2,3,4]butanetetraylnaphthalene" "diamantine" "ambap2292-79-7" "3,5,1,7-(1,2,3,4)butanetetraylnaphthalene, decahydro-" "4,4'-methylene-1,1'-methylene-5,6'-cyclo-3,2'-bicyclohexane" "pentacyclo[7.3.1.1.(4,12).0(2,7).0(6,11)]tetradecane(diamantan)" "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecane (non-preferred name)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2018.02.016"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

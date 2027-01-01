@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2-(amino-sulfony])benzoate  (C8H9NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2AminoSulfonyBenzoate;
+formula     C8H9NO4S;
+InChIKey    VSOOBQALJVLTBH-UHFFFAOYSA-N;
+MW          215.223;      // g/mol
+Tb          668.52;      // K
+HvapTb      62149.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9743191  2168.2559  -122.164);
+    Trange        (400.0  688.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2071.2752 -2.3142111 0.00087438702);
+    Trange        (400.0  668.5);
+}
+surfaceTension
+{
+    A     0.081718322;
+    B     0;
+    Tc    1028.49;
+    n     1.72867;
+    Tmin  400.0;
+    Tmax  668.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

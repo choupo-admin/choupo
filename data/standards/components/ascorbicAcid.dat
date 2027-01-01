@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-ascorbic acid  (C6H8O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ascorbicAcid;
+formula     C6H8O6;
+CAS         50-81-7;
+InChIKey    CIWBSHSKHKDKBQ-JLAZNSOCSA-N;
+MW          176.124;      // g/mol
+Tm          463.95;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2152.7665 -2.4818431 0.00097427575);
+    Trange        (463.9  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.802309 0.51987391 -0.00025525209 2.5487713e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -991010.0;      // J/mol ideal-gas
+    s_298     495.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 4; } { group C=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group C=C; count 1; } { group COO; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group CH_ring; count 1; } { group dC_ring; count 2; } { group OH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-[(1s)-1,2-bis(oxidanyl)ethyl]-3,4-bis(oxidanyl)-2h-furan-5-one" "l-ascorbic acid" "vitamin c" "ascorbate" "ascorbicap" "ascoltin" "l(+)-ascorbic acid" "cebione" "cevalin" "hybrin" "cecon" "cevex" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2012.09.024"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-789000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

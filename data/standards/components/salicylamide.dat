@@ -1,0 +1,95 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxybenzamide  (C7H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salicylamide;
+formula     C7H7NO2;
+CAS         65-45-2;
+InChIKey    SKZKKFZAGNVIMN-UHFFFAOYSA-N;
+MW          137.138;      // g/mol
+Tc          848.90;      // K
+Pc          60.093;      // bar
+omega       0.8169;      // -
+Tb          598.23;      // K
+HvapTb      67247.0;      // J/mol
+Tm          411.85;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7613801  2304.3076  -113.694);
+    Trange        (411.9  618.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1727.8352 -1.6919121 0.00058810069);
+    Trange        (411.9  598.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9424714  0.00179885  0);
+    Trange        (411.9  598.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5729006;
+        D     -0.00038162;
+        E     0;
+        Tmin  411.9;
+        Tmax  598.2;
+    }
+}
+surfaceTension
+{
+    A     0.064767233;
+    B     0;
+    Tc    920.36;
+    n     0.801533;
+    Tmin  411.9;
+    Tmax  598.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208879.5;      // J/mol ideal gas
+    s_298     393.451;      // J/(mol K) absolute
+    vaporisation { dH_298 87335.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.45 0.7784 -0.00066926 2.3266e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylbenzamide" "2-hydroxybenzamide" "benzamide, 2-hydroxy-" "o-hydroxybenzamide" "2-carbamoylphenol" "salicylic acid amide" "algamon" "algiamida" "allevin" "amidosal" "andasol" "dolomide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je060178m"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

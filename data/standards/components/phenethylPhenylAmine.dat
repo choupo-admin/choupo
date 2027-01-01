@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenethyl-phenyl-amine  (C14H15N, CAS 1739-00-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenethylPhenylAmine;
+formula     C14H15N;
+CAS         1739-00-0;
+InChIKey    REUFZACIJMPYOK-UHFFFAOYSA-N;
+MW          197.281;      // g/mol
+Tc          861.09;      // K
+Pc          28.084;      // bar
+omega       0.6341;      // -
+Tb          623.45;      // K
+HvapTb      57746.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.858 1.2522 -0.0008488 2.169e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(2-phenylethyl)aniline" "n-phenethylaniline" "benzeneethanamine, n-phenyl-" "phenyl(2-phenylethyl)amine" "n-phenylphenethylamine" "n-phenethyl-n-phenylamine" "n-phenylbenzeneethaneamine" "benzeneethanamine,n-phenyl-" "phenethylamine,n-phenyl- (6ci,7ci,8ci);benzenamine, n-(2-phenylethyl)-;n-(2-phenylethyl)aniline;n-(phenethyl)aniline;n-(b-phenylethyl)aniline;n-phenylphenethylamine;phenyl(2-phenylethyl)amine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   194240.0;      // J/mol ideal-gas
+    s_298     529.16;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=381210.0"; }
+}

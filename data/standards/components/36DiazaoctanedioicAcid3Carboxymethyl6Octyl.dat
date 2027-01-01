@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctanedioic acid, 3-(carboxymethyl)-6-octyl-  (C16H30N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaoctanedioicAcid3Carboxymethyl6Octyl;
+formula     C16H30N2O6;
+InChIKey    URDBBGQLAWIWEU-UHFFFAOYSA-N;
+MW          346.424;      // g/mol
+Tc          898.22;      // K
+Pc          16.116;      // bar
+omega       1.3877;      // -
+Tb          732.89;      // K
+HvapTb      87953.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6125343  2481.3019  -194.277);
+    Trange        (200.0  752.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

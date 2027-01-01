@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-buten-2-yl acetate  (C6H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1MethylallylAcetate;
+formula     C6H10O2;
+CAS         6737-11-7;
+InChIKey    LYWCPTCPTWCZSZ-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          570.64;      // K
+Pc          33.067;      // bar
+omega       0.3933;      // -
+Tb          389.83;      // K
+HvapTb      37255.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1866187  1365.0113  -63.3389);
+    Trange        (200.0  409.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1296.015 -1.5315573 0.00069437873);
+    Trange        (200.0  389.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9513193  0.00151311  0);
+    Trange        (200.0  389.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.270344;
+        B     1168.1392;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4030762;
+        D     -0.00209074;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.8;
+    }
+}
+surfaceTension
+{
+    A     0.074666781;
+    B     0;
+    Tc    599.73;
+    n     1.55748;
+    Tmin  200.0;
+    Tmax  389.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.779873 0.65379748 -0.00041666865 1.0524073e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377018.0;      // J/mol ideal gas
+    s_298     424.446;      // J/(mol K) absolute
+    vaporisation { dH_298 42069.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "but-3-en-2-yl ethanoate" "3-buten-2-yl acetate" "but-3-en-2-yl acetate" "acetic acid 1-buten-3-yl ester" "3-acetoxy-1-butene" "3-buten-2-ol, 2-acetate" "acetic acid 3-buten-2-yl ester" "[(2r)-but-3-en-2-yl] acetate" "3-buten-2-ol,acetate (6ci,7ci,8ci,9ci); 1-buten-3-yl acetate; 1-methyl-2-propenyl acetate;1-methylallyl acetate; 3-acetoxy-1-butene; 3-buten-2-yl acetate; 3-butene-2-ylacetate; methylvinylcarbinol acetate; a-methylallyl acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

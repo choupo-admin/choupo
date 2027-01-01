@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .gamma.-decalactone  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gammaDecalactone;
+formula     C10H18O2;
+CAS         706-14-9;
+InChIKey    IFYYFLINQYPWGJ-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          749.73;      // K
+Pc          23.959;      // bar
+omega       0.6109;      // -
+Tb          547.75;      // K
+HvapTb      59376.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7702905  2196.0944  -86.832);
+    Trange        (270.0  567.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1247.627 -1.0305086 0.00032861258);
+    Trange        (270.0  547.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3116068  0.00153213  0);
+    Trange        (270.0  547.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.220537;
+        B     2448.7751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  547.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5677986;
+        D     -0.00112842;
+        E     0;
+        Tmin  270.0;
+        Tmax  547.8;
+    }
+}
+surfaceTension
+{
+    A     0.057140987;
+    B     0;
+    Tc    842.70;
+    n     1.33286;
+    Tmin  270.0;
+    Tmax  547.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.932947 0.96229745 -0.00060070568 1.4849871e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -512193.0;      // J/mol ideal gas
+    s_298     539.307;      // J/(mol K) absolute
+    vaporisation { dH_298 83694.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-hexyloxolan-2-one" "gamma-decanolactone" "4-decanolide" "2(3h)-furanone, 5-hexyldihydro-" ".gamma.-decalactone" "5-hexyldihydro-2(3h)-furanone" "2-decalactone" "decan-4-olide" "5-hexyldihydrofuran-2(3h)-one" "decanolide-1,4" "4-hexyl-4-butanolide" "5-hexyltetrahydro-2-furanone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

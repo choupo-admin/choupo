@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Phenyltetradecane  (C20H34)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyltetradecane;
+formula     C20H34;
+CAS         4534-59-2;
+InChIKey    GDFUGKICRHMMOT-UHFFFAOYSA-N;
+MW          274.492;      // g/mol
+Tc          779.81;      // K
+Pc          12.764;      // bar
+omega       0.7786;      // -
+Tb          613.15;      // K
+HvapTb      63058.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2920706  2097.0991  -123.9);
+    Trange        (200.0  633.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.92 -0.97282113 0.00032279373);
+    Trange        (200.0  613.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9425542  0.00120323  0);
+    Trange        (200.0  613.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.198145;
+        B     2501.5479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  613.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.670451;
+        D     -0.00093975;
+        E     0;
+        Tmin  200.0;
+        Tmax  613.1;
+    }
+}
+surfaceTension
+{
+    A     0.05453615;
+    B     0;
+    Tc    943.31;
+    n     1.60039;
+    Tmin  200.0;
+    Tmax  613.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.641286 2.0429043 -0.0013484104 3.6535392e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -225347.5;      // J/mol ideal gas
+    s_298     818.329;      // J/(mol K) absolute
+    vaporisation { dH_298 96120.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecan-2-ylbenzene" "benzene, (1-methyltridecyl)-" "tetradecane, 2-phenyl-" "benzene,(1-methyltridecyl)-" "tetradecane,2-phenyl- (6ci,7ci,8ci); (1-methyltridecyl)benzene; 2-phenyltetradecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

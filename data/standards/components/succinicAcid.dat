@@ -42,8 +42,58 @@ standardThermochemistry
     referenceState     pureSolid;
 }
 
+CAS         110-15-6;
+InChIKey    KDYFGRWQOYBRFD-UHFFFAOYSA-N;
+Tm          458.04;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1716.438 -1.5841527 0.00052404674);
+    Trange        (458.0  573.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.093601;
+        B     2570.8765;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  458.0;
+        Tmax  573.1;
+    }
+}
+surfaceTension
+{
+    A     0.050501247;
+    B     0;
+    Tc    851.00;
+    n     0.517255;
+    Tmin  458.0;
+    Tmax  573.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.451478 0.3641654 -0.00018927951 2.642323e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.12.011 doi:10.1021/acs.jced.8b01127 doi:10.1021/je500682v doi:10.1021/je900021g"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

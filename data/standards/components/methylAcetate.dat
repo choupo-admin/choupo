@@ -158,8 +158,48 @@ cosmo
     }
 }
 
+InChIKey    KXKVLQRXCPHEJC-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.114707;
+        B     962.06066;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1684868;
+        D     -0.00232001;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.0;
+    }
+}
+surfaceTension
+{
+    A     0.084368417;
+    B     0;
+    Tc    507.76;
+    n     1.37187;
+    Tmin  200.0;
+    Tmax  330.0;
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.03.014 doi:10.1016/j.jct.2007.05.004 doi:10.1016/j.tca.2004.08.001 doi:10.1021/je0340248 doi:10.1021/je034203p doi:10.1021/je0342825 doi:10.1021/je8001128 doi:10.1021/je8007217"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2018.02.010 doi:10.1021/je900962v"; confidence measured; }
     liquidHeatCapacity
     {
         origin        literature;

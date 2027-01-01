@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole-4-carboxylic acid  (C3H3N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4CarboxylicAcid;
+formula     C3H3N3O2;
+InChIKey    GTODOEDLCNTSLG-UHFFFAOYSA-N;
+MW          113.076;      // g/mol
+Tc          989.67;      // K
+Pc          79.719;      // bar
+omega       0.8353;      // -
+Tb          686.51;      // K
+HvapTb      69279.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2207364  2313.8727  -137.551);
+    Trange        (200.0  706.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8139789  0.0016866  0);
+    Trange        (200.0  686.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

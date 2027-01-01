@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[2-[4-isopropylphenyl]-isopropyl]-1,3-dioxolane  (C15H22O2, CAS 72845-85-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224IsopropylphenylIsopropyl13Dioxolane;
+formula     C15H22O2;
+CAS         72845-85-3;
+InChIKey    GOWQWVLKPNPEIG-UHFFFAOYSA-N;
+MW          234.339;      // g/mol
+Tc          867.40;      // K
+Pc          21.354;      // bar
+omega       0.6428;      // -
+Tb          642.76;      // K
+HvapTb      60423.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.559 1.42796 -0.00086236 1.89e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 2; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACCH; count 1; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[1-(4-propan-2-ylphenyl)propan-2-yl]-1,3-dioxolane" "1,3-dioxolane, 2-(1-methyl-2-(4-(1-methylethyl)phenyl)ethyl)-" "1,3-dioxolane, 2-[1-methyl-2-[4-(1-methylethyl)phenyl]ethyl]-" "2-(2-(4-isopropylphenyl)-1-methylethyl)-1,3-dioxolane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341950.0;      // J/mol ideal-gas
+    s_298     455.6;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=37630.0"; }
+}

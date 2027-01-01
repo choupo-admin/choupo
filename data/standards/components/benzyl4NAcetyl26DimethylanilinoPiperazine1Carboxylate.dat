@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzyl 4-(N-acetyl-2,6-dimethylanilino)piperazine-1-carboxylate  (C22H27N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzyl4NAcetyl26DimethylanilinoPiperazine1Carboxylate;
+formula     C22H27N3O3;
+InChIKey    XWGFROILRNROQV-UHFFFAOYSA-N;
+MW          381.476;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1450.1148 -1.2466033 0.00041719057);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2462113  0.00081137  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.086597326;
+    B     0;
+    Tc    1153.85;
+    n     2.75933;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Pentanedione, 3-(1,2,3,4-tetrahydro-2-oxopteridin-4-yl)-  (C11H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Pentanedione31234Tetrahydro2Oxopteridin4Yl;
+formula     C11H12N4O3;
+InChIKey    IEMAKXPWUUDXOV-UHFFFAOYSA-N;
+MW          248.242;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

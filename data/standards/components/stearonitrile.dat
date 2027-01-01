@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Stearonitrile  (C18H35N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        stearonitrile;
+formula     C18H35N;
+CAS         638-65-3;
+InChIKey    RHSBIGNQEIPSCT-UHFFFAOYSA-N;
+MW          265.485;      // g/mol
+Tc          795.62;      // K
+Pc          11.329;      // bar
+omega       0.8925;      // -
+Tb          639.08;      // K
+HvapTb      65034.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1809342  2095.9667  -137.083);
+    Trange        (320.0  659.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1091.1584 -0.92885131 0.00029321138);
+    Trange        (320.0  639.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9464647  0.00133657  0);
+    Trange        (320.0  639.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.215923;
+        B     2220.5747;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  639.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.481453;
+        D     -0.00122275;
+        E     0;
+        Tmin  320.0;
+        Tmax  639.1;
+    }
+}
+surfaceTension
+{
+    A     0.052788602;
+    B     0;
+    Tc    983.21;
+    n     1.63524;
+    Tmin  320.0;
+    Tmax  639.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.452605 2.0091313 -0.0012551462 3.1317894e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255182.5;      // J/mol ideal gas
+    s_298     872.712;      // J/(mol K) absolute
+    vaporisation { dH_298 105061.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 15; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 16; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecanenitrile" "heptadecyl cyanide" "1-cyanoheptadecane" "octadecanonitrile" "nitril kyseliny stearove" "octadecanoic acid, nitrile" "stearinsaeurenitril [german]" "oktadekannitril" "stearinsaeurenitril" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

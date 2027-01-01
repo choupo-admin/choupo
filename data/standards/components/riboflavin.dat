@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: riboflavin  (C17H20N4O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        riboflavin;
+formula     C17H20N4O6;
+InChIKey    AUNGANRZJHBGPY-SCRDCRAPSA-N;
+MW          376.369;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

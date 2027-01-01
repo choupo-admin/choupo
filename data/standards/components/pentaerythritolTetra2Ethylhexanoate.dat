@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetra(2-ethylhexanoate)  (C37H68O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetra2Ethylhexanoate;
+formula     C37H68O8;
+InChIKey    DRRMRHKHTQRWMB-UHFFFAOYSA-N;
+MW          640.943;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.3024 -0.59186297 -0.00016574263);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9329809  0.00058652  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8016638;
+        D     -0.00029881;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.0716162;
+    B     0;
+    Tc    1153.85;
+    n     2.88394;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.572302 3.8833776 -0.0022775945 4.9968551e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049580w"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

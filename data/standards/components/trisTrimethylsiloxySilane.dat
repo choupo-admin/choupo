@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(trimethylsiloxy)silane  (C9H27O3Si4, CAS 1873-89-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisTrimethylsiloxySilane;
+formula     C9H27O3Si4;
+CAS         1873-89-8;
+InChIKey    XAASNKQYFKTYTR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          295.652;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 9; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(trimethylsilyloxy)silicon" "1,1,5,5,5-hexamethyl-3-((trimethylsilyl)oxy)trisiloxane" "trisiloxane,1,1,1,5,5,5-hexamethyl-3-(trimethylsiloxy)- (6ci,7ci,8ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-α-cyano-3-phenoxybenzyl (1R)-cis-3-(2,2-dibromovinyl)-2,2-dimethylcyclopropanecarboxylate  (C22H19Br2NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sCyano3Phenoxybenzyl1RCis322Dibromovinyl22Dimethylcyclopropa;
+formula     C22H19Br2NO3;
+InChIKey    OWZREIFADZCYQD-NSHGMRRFSA-N;
+MW          505.206;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4023826  0.00092122  0);
+    Trange        (380.0  550.0);
+}
+surfaceTension
+{
+    A     0.0834206;
+    B     0;
+    Tc    1153.85;
+    n     2.40823;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   16229.5;      // J/mol ideal gas
+    s_298     882.281;      // J/(mol K) absolute
+    vaporisation { dH_298 140234.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

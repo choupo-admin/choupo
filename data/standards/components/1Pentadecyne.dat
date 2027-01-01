@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Pentadecyne  (C15H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentadecyne;
+formula     C15H28;
+CAS         765-13-9;
+InChIKey    DONJGKADZJEXRJ-UHFFFAOYSA-N;
+MW          208.389;      // g/mol
+Tc          715.53;      // K
+Pc          15.873;      // bar
+omega       0.6553;      // -
+Tb          544.29;      // K
+HvapTb      55339.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2860543  1877.7511  -105.599);
+    Trange        (290.0  564.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1069.1542 -1.0392179 0.00037523756);
+    Trange        (290.0  544.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6768992  0.00142945  0);
+    Trange        (290.0  544.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.865066;
+        B     1749.957;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  544.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.474962;
+        D     -0.0015699;
+        E     0;
+        Tmin  290.0;
+        Tmax  544.3;
+    }
+}
+surfaceTension
+{
+    A     0.050930502;
+    B     0;
+    Tc    837.37;
+    n     1.49037;
+    Tmin  290.0;
+    Tmax  544.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-72.932907 1.6604522 -0.0010730384 2.8426943e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -61271.0;      // J/mol ideal gas
+    s_298     718.841;      // J/(mol K) absolute
+    vaporisation { dH_298 76238.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadec-1-yne" "1-penatdecyne" "pentadec-1-in" "tridecylacetylene" "timtec-bb sbb009125;n-tridecylacetylene;1-penatdecyne;1-pentadecyne;pentadec-1-yne;1-pentadecyne,97%" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

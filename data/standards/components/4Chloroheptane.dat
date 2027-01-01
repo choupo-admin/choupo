@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Chloroheptane  (C7H15Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloroheptane;
+formula     C7H15Cl;
+CAS         998-95-8;
+InChIKey    MGSGWAXIEMEWCQ-UHFFFAOYSA-N;
+MW          134.647;      // g/mol
+Tc          600.26;      // K
+Pc          27.155;      // bar
+omega       0.3799;      // -
+Tb          416.00;      // K
+HvapTb      38449.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0571768  1414.4112  -66.8923);
+    Trange        (200.0  436.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1167.3104 -1.1726729 0.00046267245);
+    Trange        (200.0  416.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1116003  0.00135435  0);
+    Trange        (200.0  416.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.104533;
+        B     1166.7087;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  416.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5701308;
+        D     -0.00189636;
+        E     0;
+        Tmin  200.0;
+        Tmax  416.0;
+    }
+}
+surfaceTension
+{
+    A     0.063816818;
+    B     0;
+    Tc    640.01;
+    n     1.483;
+    Tmin  200.0;
+    Tmax  416.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.346871 0.80691593 -0.000512697 1.3452066e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -236585.5;      // J/mol ideal gas
+    s_298     462.442;      // J/(mol K) absolute
+    vaporisation { dH_298 41449.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylheptane" "heptane, 4-chloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

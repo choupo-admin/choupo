@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanone, phenyl-2-pyridinyl-, 2-(6-chloro-3-pyridazinyl)hydrazone  (C16H12ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanonePhenyl2Pyridinyl26Chloro3PyridazinylHydrazone;
+formula     C16H12ClN5;
+InChIKey    LSQJSBBLFRSSCA-JWGURIENSA-N;
+MW          309.757;      // g/mol
+Tm          440.30;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1614.5299 -1.5778135 0.00055045981);
+    Trange        (440.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.477699;
+        B     4304.6113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.3;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8752564;
+        D     -5.958e-05;
+        E     0;
+        Tmin  440.3;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.086953135;
+    B     0;
+    Tc    1153.85;
+    n     2.68472;
+    Tmin  440.3;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

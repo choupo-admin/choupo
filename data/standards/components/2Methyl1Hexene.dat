@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-1-hexene  (C7H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl1Hexene;
+formula     C7H14;
+CAS         6094-02-6;
+InChIKey    IRUDSQHLKGNCGF-UHFFFAOYSA-N;
+MW          98.189;      // g/mol
+Tc          541.80;      // K
+Pc          29.441;      // bar
+omega       0.2844;      // -
+Tb          364.60;      // K
+HvapTb      33004.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.943009  1195.393  -60.9919);
+    Trange        (200.0  384.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1110.6924 -1.6318783 0.00088624862);
+    Trange        (200.0  364.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8149933  0.00181058  0);
+    Trange        (200.0  364.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.815825;
+        B     846.47717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3454818;
+        D     -0.00262176;
+        E     0;
+        Tmin  200.0;
+        Tmax  364.6;
+    }
+}
+surfaceTension
+{
+    A     0.087151318;
+    B     0;
+    Tc    541.80;
+    n     1.79032;
+    Tmin  200.0;
+    Tmax  364.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.650175 0.79307301 -0.00052190079 1.4330157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -77864.5;      // J/mol ideal gas
+    s_298     421.746;      // J/(mol K) absolute
+    vaporisation { dH_298 36170.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylhex-1-ene" "1-hexene, 2-methyl-" "isohexenes" "hexene, 2-methyl-" "agn-pc-0cwspy" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

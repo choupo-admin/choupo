@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beta-artemether  (C16H26O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaArtemether;
+formula     C16H26O5;
+InChIKey    SXYIRMFQILZOAM-HVNFFKDJSA-N;
+MW          298.379;      // g/mol
+Tc          844.35;      // K
+Pc          20.127;      // bar
+omega       0.7446;      // -
+Tb          637.53;      // K
+HvapTb      54215.2;      // J/mol
+Tm          357.13;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7621428  2025.2687  -98.3842);
+    Trange        (357.1  657.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1401.6806 -0.99206906 0.00026890308);
+    Trange        (357.1  637.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9308946  0.00093283  0);
+    Trange        (357.1  637.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.634346;
+        B     4229.9263;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  357.1;
+        Tmax  637.5;
+    }
+}
+surfaceTension
+{
+    A     0.050440928;
+    B     0;
+    Tc    980.82;
+    n     1.29058;
+    Tmin  357.1;
+    Tmax  637.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je7000039"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

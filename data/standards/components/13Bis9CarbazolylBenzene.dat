@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-bis(9-carbazolyl)benzene  (C30H20N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Bis9CarbazolylBenzene;
+formula     C30H20N2;
+InChIKey    MZYDBGLUVPLRKR-UHFFFAOYSA-N;
+MW          408.504;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

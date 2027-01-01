@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine, 3,5-diamino-6-(p-chlorophenyl)-  (C9H8ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine35Diamino6PChlorophenyl;
+formula     C9H8ClN5;
+InChIKey    SKUWJDFAYIADTK-UHFFFAOYSA-N;
+MW          221.648;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.032899 0.90184334 -0.00062288998 1.5568203e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

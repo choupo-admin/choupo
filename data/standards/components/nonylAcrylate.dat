@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonyl acrylate  (C12H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonylAcrylate;
+formula     C12H22O2;
+CAS         2664-55-3;
+InChIKey    MDYPDLBFDATSCF-UHFFFAOYSA-N;
+MW          198.306;      // g/mol
+Tc          694.46;      // K
+Pc          18.531;      // bar
+omega       0.7125;      // -
+Tb          525.59;      // K
+HvapTb      53184.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4056438  1925.0419  -88.0695);
+    Trange        (240.0  545.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1168.2843 -1.0601194 0.00036918072);
+    Trange        (240.0  525.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.553763  0.00136835  0);
+    Trange        (240.0  525.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.874434;
+        B     1744.9237;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  525.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5078268;
+        D     -0.00151491;
+        E     0;
+        Tmin  240.0;
+        Tmax  525.6;
+    }
+}
+surfaceTension
+{
+    A     0.055352043;
+    B     0;
+    Tc    808.59;
+    n     1.50574;
+    Tmin  240.0;
+    Tmax  525.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.93153 1.2828329 -0.00079680792 1.9593168e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -485244.0;      // J/mol ideal gas
+    s_298     669.958;      // J/(mol K) absolute
+    vaporisation { dH_298 69547.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonyl prop-2-enoate" "n-nonyl acrylate" "acrylic acid, nonyl ester" "2-propenoic acid, nonyl ester" "2-propenoic acid, nonylester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

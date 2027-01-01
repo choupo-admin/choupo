@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-p-quaterphenyl  (C24F18, CAS 3008-32-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroPQuaterphenyl;
+formula     C24F18;
+CAS         3008-32-0;
+InChIKey    VYDAGSVBURVFDQ-UHFFFAOYSA-N;
+MW          630.228;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (241.07 0.9906 -0.000361 -2.08e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 6; } { group ACF; count 18; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group ACF; count 18; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 24; } { group F; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-[2,3,5,6-tetrakis(fluoranyl)-4-[2,3,5,6-tetrakis(fluoranyl)-4-[2,3,4,5,6-pentakis(fluoranyl)phenyl]phenyl]phenyl]benzene" "p-quaterphenyl, octadecafluoro-" "1,1'':4'',1'''-quaterphenyl, 2,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-" "1,2,3,4,5-pentafluoro-6-[2,3,5,6-tetrafluoro-4-[2,3,5,6-tetrafluoro-4-(2,3,4,5,6-pentafluorophenyl)phenyl]phenyl]benzene" "2,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-1,1':4',1'':4'',1'''-quaterphenyl" "p-quaterphenyl,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3351950.0;      // J/mol ideal-gas
+    s_298     1112.35;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3098340.0"; }
+}

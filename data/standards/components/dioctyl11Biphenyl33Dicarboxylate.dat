@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dioctyl [1,1'-biphenyl]-3,3'-dicarboxylate  (C30H42O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dioctyl11Biphenyl33Dicarboxylate;
+formula     C30H42O4;
+InChIKey    ZNUPLXOKYOKFBJ-UHFFFAOYSA-N;
+MW          466.662;      // g/mol
+Tm          302.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1301.5911 -1.0756095 0.00034036589);
+    Trange        (302.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5390607  0.00075991  0);
+    Trange        (302.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.721815;
+        B     4334.6548;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8024388;
+        D     -0.00028856;
+        E     0;
+        Tmin  302.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07451903;
+    B     0;
+    Tc    1153.85;
+    n     2.72471;
+    Tmin  302.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-106.85958 2.9749784 -0.0019736751 5.2492892e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.09.019"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

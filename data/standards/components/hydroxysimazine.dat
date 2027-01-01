@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydroxysimazine  (C7H13N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxysimazine;
+formula     C7H13N5O;
+InChIKey    YQIXRXMOJFQVBV-UHFFFAOYSA-N;
+MW          183.215;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylidene diethanoate  (C6H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Diacetoxyethane;
+formula     C6H10O4;
+CAS         542-10-9;
+InChIKey    ACKALUBLCWJVNB-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          618.20;      // K
+Pc          29.700;      // bar
+omega       0.5662;      // -
+Tb          440.65;      // K
+HvapTb      45601.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7363361  1824.3225  -55.0108);
+    Trange        (300.0  460.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1450.7123 -1.3963775 0.00051363912);
+    Trange        (300.0  440.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1564517  0.00144954  0);
+    Trange        (300.0  440.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.035131;
+        B     1735.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  440.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5203092;
+        D     -0.00133339;
+        E     0;
+        Tmin  300.0;
+        Tmax  440.7;
+    }
+}
+surfaceTension
+{
+    A     0.050763971;
+    B     0;
+    Tc    618.20;
+    n     0.805897;
+    Tmin  300.0;
+    Tmax  440.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.57 0.47016 -0.0001166 -5.45e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -807010.0;      // J/mol ideal-gas
+    s_298     482.76;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-acetyloxyethyl ethanoate" "ethylidene diacetate" "1,1-ethanediol, diacetate" "ethylidene acetate" "ethane-1,1-diyl diacetate" "1,1-ethanediol, 1,1-diacetate" "polyoxymethylenes" "delrin" "ethylidene di(acetate)" "1-acetyloxyethyl acetate" "1,1-ethanediol,1,1-diacetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je060269j"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060269j"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-623540.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

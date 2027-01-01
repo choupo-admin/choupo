@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: etidronic acid  (C2H8O7P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        etidronicAcid;
+formula     C2H8O7P2;
+InChIKey    DBVJJBKOTRCVKF-UHFFFAOYSA-N;
+MW          206.027;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2622.0015 -3.8941628 0.0018815787);
+    Trange        (380.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

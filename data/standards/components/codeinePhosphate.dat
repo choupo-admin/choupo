@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: codeine phosphate  (C18H22NO6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        codeinePhosphate;
+formula     C18H22NO6P;
+InChIKey    FYPJYESEXLMZSE-XSSYPUMDSA-N;
+MW          379.349;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -118,8 +118,22 @@ uniquac
     q   2.4704;
 }
 
+InChIKey    KMTRUDSVKNLOMY-UHFFFAOYSA-N;
+Tm          310.56;      // K
+surfaceTension
+{
+    A     0.068064786;
+    B     0;
+    Tc    786.00;
+    n     0.723253;
+    Tmin  310.6;
+    Tmax  519.5;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1016/j.tca.2016.09.007 doi:10.1021/acs.jced.7b00578 doi:10.1021/je034134e"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

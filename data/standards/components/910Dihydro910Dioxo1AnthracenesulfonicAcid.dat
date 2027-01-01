@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-Dihydro-9,10-dioxo-1-anthracenesulfonic acid  (C14H8O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        910Dihydro910Dioxo1AnthracenesulfonicAcid;
+formula     C14H8O5S;
+InChIKey    JAJIPIAHCFBEPI-UHFFFAOYSA-N;
+MW          288.273;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

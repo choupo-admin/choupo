@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5-formyl-5,6,7,8-tetrahydro-  (C7H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5Formyl5678Tetrahydro;
+formula     C7H8N4O;
+InChIKey    PTXMYZPJBDPBKH-UHFFFAOYSA-N;
+MW          164.168;      // g/mol
+Tc          1060.01;      // K
+Pc          58.094;      // bar
+omega       0.8150;      // -
+Tb          748.49;      // K
+HvapTb      64711.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.704759  2267.8716  -135.391);
+    Trange        (200.0  768.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2235494  0.00164268  0);
+    Trange        (200.0  748.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

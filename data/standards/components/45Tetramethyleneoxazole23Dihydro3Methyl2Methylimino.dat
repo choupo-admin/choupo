@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Tetramethyleneoxazole, 2,3-dihydro-3-methyl-2-methylimino-  (C9H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Tetramethyleneoxazole23Dihydro3Methyl2Methylimino;
+formula     C9H14N2O;
+InChIKey    FLCZCPYRUZKJAQ-UHFFFAOYSA-N;
+MW          166.224;      // g/mol
+Tc          826.39;      // K
+Pc          29.569;      // bar
+omega       0.5815;      // -
+Tb          590.80;      // K
+HvapTb      55199.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2527162  2183.547  -76.6651);
+    Trange        (200.0  610.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1388.9464 -1.1709052 0.00038161899);
+    Trange        (200.0  590.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2190134  0.00145873  0);
+    Trange        (200.0  590.8);
+}
+surfaceTension
+{
+    A     0.068154795;
+    B     0;
+    Tc    908.93;
+    n     1.47735;
+    Tmin  200.0;
+    Tmax  590.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-dimethyl-1-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethylhex1Ene;
+formula     C8H16;
+CAS         7116-86-1;
+InChIKey    KZJIOVQKSAOPOP-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          557.21;      // K
+Pc          26.986;      // bar
+omega       0.2864;      // -
+Tb          378.23;      // K
+HvapTb      33812.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9110962  1235.4242  -61.8915);
+    Trange        (200.0  398.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1099.8677 -1.5171237 0.00078022533);
+    Trange        (200.0  378.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8699131  0.00200751  0);
+    Trange        (200.0  378.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.964094;
+        B     984.98669;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  378.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5216584;
+        D     -0.00238053;
+        E     0;
+        Tmin  200.0;
+        Tmax  378.2;
+    }
+}
+surfaceTension
+{
+    A     0.078171497;
+    B     0;
+    Tc    581.89;
+    n     1.84462;
+    Tmin  200.0;
+    Tmax  378.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.680594 0.89844828 -0.00058569512 1.5853266e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99058.0;      // J/mol ideal gas
+    s_298     424.792;      // J/(mol K) absolute
+    vaporisation { dH_298 37667.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-hexene, 5,5-dimethyl-" "5,5-dimethyl-1-hexene" "5,5-dimethylhexene-1" "agn-pc-00kzio" "5,5-dimethyl-hex-1-ene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

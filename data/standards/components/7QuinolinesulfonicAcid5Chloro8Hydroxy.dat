@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Quinolinesulfonic acid, 5-chloro-8-hydroxy-  (C9H6ClNO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7QuinolinesulfonicAcid5Chloro8Hydroxy;
+formula     C9H6ClNO4S;
+InChIKey    AQJCWIKDHLDWIY-UHFFFAOYSA-N;
+MW          259.660;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

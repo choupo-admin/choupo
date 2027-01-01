@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-8-methyl-7-oxo-  (C7H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro8Methyl7Oxo;
+formula     C7H6N4O;
+InChIKey    AUYUOHQABGMBSA-UHFFFAOYSA-N;
+MW          162.152;      // g/mol
+Tc          916.86;      // K
+Pc          55.775;      // bar
+omega       0.7248;      // -
+Tb          640.15;      // K
+HvapTb      56585.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9437486  2150.1161  -94.1595);
+    Trange        (200.0  660.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1993511  0.00148049  0);
+    Trange        (200.0  640.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.459425;
+        B     3319.1853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

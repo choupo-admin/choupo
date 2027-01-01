@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloroacetic acid, sec-butyl ester  (C6H11ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        secButylChloroacetate;
+formula     C6H11ClO2;
+CAS         17696-64-9;
+InChIKey    MCUHSYTVMNEJFT-UHFFFAOYSA-N;
+MW          150.602;      // g/mol
+Tc          629.87;      // K
+Pc          30.256;      // bar
+omega       0.4765;      // -
+Tb          441.03;      // K
+HvapTb      43524.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4238469  1670.05  -63.0286);
+    Trange        (200.0  461.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1393.8362 -1.2078863 0.0004193468);
+    Trange        (200.0  441.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1693139  0.00119047  0);
+    Trange        (200.0  441.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.823421;
+        B     1598.1216;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5626648;
+        D     -0.00158331;
+        E     0;
+        Tmin  200.0;
+        Tmax  441.0;
+    }
+}
+surfaceTension
+{
+    A     0.061584968;
+    B     0;
+    Tc    678.50;
+    n     1.25226;
+    Tmin  200.0;
+    Tmax  441.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.4284663 0.65282954 -0.0003960633 9.277343e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509208.5;      // J/mol ideal gas
+    s_298     474.385;      // J/(mol K) absolute
+    vaporisation { dH_298 52782.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butan-2-yl 2-chloranylethanoate" "chloroacetic acid, 2-butyl ester" "acetic acid, chloro-, 1-methylpropyl ester" "butan-2-yl chloroacetate" "butan-2-yl 2-chloroacetate" "acetic acid, 2-chloro-,1-methylpropyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

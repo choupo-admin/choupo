@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentasiloxane, 1,1,3,5,7,9,9-heptamethyl-3,5,7-tris(3,3,3-trifluoropropyl)-  (C16H33F9O4Si5, CAS 64426-47-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentasiloxane1135799Heptamethyl357Tris333Trifluoropropyl;
+formula     C16H33F9O4Si5;
+CAS         64426-47-7;
+InChIKey    ZTMLUQNOIYCMDZ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          600.843;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 7; } { group CH2; count 6; } { group C; count 3; } { group F; count 9; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[[[(dimethyl-$l^{3}-silanyl)oxy-methyl-[3,3,3-tris(fluoranyl)propyl]silyl]oxy-methyl-[3,3,3-tris(fluoranyl)propyl]silyl]oxy-methyl-[3,3,3-tris(fluoranyl)propyl]silyl]oxy-dimethyl-silicon" "1,1,3,5,7,9,9-heptamethyl-3,5,7-tris(3,3,3-trifluoropropyl)pentasiloxane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

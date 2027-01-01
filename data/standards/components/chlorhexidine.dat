@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorhexidine  (C22H30Cl2N10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorhexidine;
+formula     C22H30Cl2N10;
+InChIKey    GHXZTYHSJHQHIJ-UHFFFAOYSA-N;
+MW          505.452;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

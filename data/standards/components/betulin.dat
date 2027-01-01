@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: betulin  (C30H50O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betulin;
+formula     C30H50O2;
+CAS         473-98-3;
+InChIKey    FVWJYYTZTCVBKE-ROUWMTJPSA-N;
+MW          442.728;      // g/mol
+Tc          556.60;      // K
+Pc          10.821;      // bar
+omega       1.0374;      // -
+Tb          454.53;      // K
+HvapTb      17741.7;      // J/mol
+Tm          528.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9685196  858.89755  -16.947);
+    Trange        (304.5  474.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.2506227  -0.00116832  0);
+    Trange        (304.5  454.5);
+}
+surfaceTension
+{
+    A     0.067776795;
+    B     0;
+    Tc    699.28;
+    n     1.37033;
+    Tmin  304.5;
+    Tmax  454.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-512.739 4.89922 -0.0048474 2.0225e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -570150.0;      // J/mol ideal-gas
+    s_298     1179.27;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 11; } { group CH; count 6; } { group C; count 5; } { group CH2=C; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH2=C; count 1; } { group OH_p; count 1; } { group c-CH2; count 10; } { group c-CH; count 6; } { group c-C; count 5; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 10; } { group CH_ring; count 6; } { group C_ring; count 5; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1r,3as,5ar,5br,7ar,9s,11ar,11br,13ar,13br)-3a-(hydroxymethyl)-5a,5b,8,8,11a-pentamethyl-1-prop-1-en-2-yl-1,2,3,4,5,6,7,7a,9,10,11,11b,12,13,13a,13b-hexadecahydrocyclopenta[a]chrysen-9-ol" "betulinol" "trochol" "betuline" "betulol" "lup-20(29)-ene-3b,28-diol" "lup-20(29)-ene-3beta,28-diol" "lup-20(30)-ene-3beta,28-diol" "lup-20(29)-ene-3,28-diol, (3beta)-" "betulinic alcohol" "betulin, 23" "lup-20(29)-ene-3 beta,28-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2008.02.013"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=164810.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

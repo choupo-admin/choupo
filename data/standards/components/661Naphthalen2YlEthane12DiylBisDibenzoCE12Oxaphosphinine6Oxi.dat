@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6'-(1-(naphthalen-2-yl)ethane-1,2-diyl)bis(dibenzo[c,e][1,2]oxaphosphinine 6-oxide)  (C36H26O4P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        661Naphthalen2YlEthane12DiylBisDibenzoCE12Oxaphosphinine6Oxi;
+formula     C36H26O4P2;
+InChIKey    URMOYOFYHUOXFZ-UHFFFAOYSA-N;
+MW          584.548;      // g/mol
+Tm          469.05;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.07.006"; confidence measured; }
+}

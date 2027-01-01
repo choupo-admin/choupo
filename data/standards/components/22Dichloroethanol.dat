@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dichloroethanol  (C2H4Cl2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dichloroethanol;
+formula     C2H4Cl2O;
+CAS         598-38-9;
+InChIKey    IDJOCJAIQSKSOP-UHFFFAOYSA-N;
+MW          114.953;      // g/mol
+Tc          609.19;      // K
+Pc          52.207;      // bar
+omega       0.6509;      // -
+Tb          422.07;      // K
+HvapTb      43636.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6352684  1675.0968  -60.2393);
+    Trange        (260.0  442.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1580.1725 -0.70946974 0.00013934074);
+    Trange        (260.0  422.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7367391  0.00133195  0);
+    Trange        (260.0  422.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.141121;
+        B     1959.574;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  422.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7180784;
+        D     -0.00052058;
+        E     0;
+        Tmin  260.0;
+        Tmax  422.1;
+    }
+}
+surfaceTension
+{
+    A     0.052252811;
+    B     0;
+    Tc    649.33;
+    n     0.455988;
+    Tmin  260.0;
+    Tmax  422.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.930382 0.24040067 -0.00015250117 3.9296908e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -269754.5;      // J/mol ideal gas
+    s_298     345.781;      // J/(mol K) absolute
+    vaporisation { dH_298 55018.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(chloranyl)ethanol" "dichloroethanol" "ethanol, 2,2-dichloro-" "2,2-dichloro-ethanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

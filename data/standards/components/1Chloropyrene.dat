@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloropyrene  (C16H9Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloropyrene;
+formula     C16H9Cl;
+CAS         34244-14-9;
+InChIKey    WNYHOOQHJMHHQW-UHFFFAOYSA-N;
+MW          236.698;      // g/mol
+Tc          1003.18;      // K
+Pc          29.030;      // bar
+omega       0.6860;      // -
+Tb          730.26;      // K
+HvapTb      61321.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6836423  2252.16  -117.913);
+    Trange        (400.0  750.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3776222  0.00121038  0);
+    Trange        (400.0  730.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.10247;
+        B     2497.5757;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  730.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2458158;
+        D     0.00045969;
+        E     0;
+        Tmin  400.0;
+        Tmax  730.3;
+    }
+}
+surfaceTension
+{
+    A     0.058545667;
+    B     0;
+    Tc    1123.47;
+    n     1.24885;
+    Tmin  400.0;
+    Tmax  730.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-97.14132 1.425449 -0.0012178248 4.2003134e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   193269.5;      // J/mol ideal gas
+    s_298     440.304;      // J/(mol K) absolute
+    vaporisation { dH_298 97867.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 6; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 7; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylpyrene" "pyrene, 1-chloro-" "3-chloropyrene" "chloropyrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

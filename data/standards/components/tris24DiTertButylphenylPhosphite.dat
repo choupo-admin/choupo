@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(2,4-di-tert-butylphenyl)phosphite  (C42H63O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris24DiTertButylphenylPhosphite;
+formula     C42H63O3P;
+InChIKey    JKIJEFPNVSHHEI-UHFFFAOYSA-N;
+MW          646.937;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1948856  -0.0001775  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.058323156;
+    B     0;
+    Tc    1153.85;
+    n     2.70784;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrahydro-2H-pyran-2-methanol  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydropyran2Methanol;
+formula     C6H12O2;
+CAS         100-72-1;
+InChIKey    ROTONRWJLXYJBD-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          662.86;      // K
+Pc          44.091;      // bar
+omega       0.7214;      // -
+Tb          470.33;      // K
+HvapTb      50453.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.698423  1848.4633  -76.4306);
+    Trange        (200.0  490.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1282.0864 -0.90469649 0.00026281663);
+    Trange        (200.0  470.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8455613  0.00196835  0);
+    Trange        (200.0  470.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.054926;
+        B     2768.4761;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  470.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5784686;
+        D     -0.00092822;
+        E     0;
+        Tmin  200.0;
+        Tmax  470.3;
+    }
+}
+surfaceTension
+{
+    A     0.059352181;
+    B     0;
+    Tc    723.59;
+    n     0.936252;
+    Tmin  200.0;
+    Tmax  470.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.5948755 0.61006089 -0.00036519775 8.4362169e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -416237.0;      // J/mol ideal gas
+    s_298     392.814;      // J/(mol K) absolute
+    vaporisation { dH_298 61476.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxan-2-ylmethanol" "tetrahydropyran-2-carbinol" "2-hydroxymethyltetrahydropyran" "2h-pyran-2-methanol, tetrahydro-" "2-(hydroxymethyl)tetrahydropyran" "2-methanol tetrahydropyran" "tetrahydropyranyl-2-methanol" "pyran-2-methanol, tetrahydro-" "2-tetrahydropyranilcarbinol" "2-tetrahydropyranyl methanol" "tetrahydropyran-2-ylmethanol" "2-methyloltetrahydro-1,4-pyran" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

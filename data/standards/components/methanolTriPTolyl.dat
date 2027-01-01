@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanol, tri-p-tolyl-  (C22H22O, CAS 3247-00-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanolTriPTolyl;
+formula     C22H22O;
+CAS         3247-00-5;
+InChIKey    DNWQXZDDISHGRM-UHFFFAOYSA-N;
+MW          302.417;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-95.11 1.83846 -0.00126768 3.341e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 12; } { group AC; count 3; } { group ACCH3; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 12; } { group AC; count 3; } { group ACCH3; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(4-methylphenyl)methanol" ""4,4',4""-trimethyltrityl alcohol"" "4,4',4''-trimethyltrityl alcohol" "benzenemethanol, 4-methyl-.alpha.,.alpha.-bis(4-methylphenyl)-" "tri(p-tolyl)methanol" "tris(4-methylphenyl)methan-1-ol" "4,4''-trimethyltriphenylmethanol" "benzenemethanol,.alpha.-bis(4-methylphenyl)-" "benzenemethanol,4-methyl-a,a-bis(4-methylphenyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   16790.0;      // J/mol ideal-gas
+    s_298     687.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=308720.0"; }
+}

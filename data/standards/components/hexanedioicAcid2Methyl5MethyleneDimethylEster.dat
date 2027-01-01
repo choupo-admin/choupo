@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexanedioic acid, 2-methyl-5-methylene-, dimethyl ester  (C10H16O4, CAS 4513-62-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexanedioicAcid2Methyl5MethyleneDimethylEster;
+formula     C10H16O4;
+CAS         4513-62-6;
+InChIKey    SUISJNPVANLQPB-UHFFFAOYSA-N;
+MW          200.234;      // g/mol
+Tc          725.51;      // K
+Pc          22.398;      // bar
+omega       0.7132;      // -
+Tb          540.96;      // K
+HvapTb      51690.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (40.252 0.83006 -0.0003594 1.23e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2-methyl-5-methylidene-hexanedioate" "dimethyl 2-methyl-5-methylenehexanedioate" "dimethyl ester of 2-methyl-5-methylene-1,6-hexanedioic acid" "2-diphenylphosphanyl-ethylamine" "dimethyl 2-methyl-5-methyleneadipate" "dimethyl 2-methyl-5-methylidenehexanedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -773930.0;      // J/mol ideal-gas
+    s_298     629.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-510570.0"; }
+}

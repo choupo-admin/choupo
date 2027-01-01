@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-  (C6H5N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino;
+formula     C6H5N5;
+InChIKey    HYCZDWGCJOEHBO-UHFFFAOYSA-N;
+MW          147.141;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phthalazine, 1-amino-  (C8H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phthalazine1Amino;
+formula     C8H7N3;
+InChIKey    WTYSCLHDMXBMKM-UHFFFAOYSA-N;
+MW          145.165;      // g/mol
+Tb          697.82;      // K
+HvapTb      68309.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1224035  2312.911  -135.987);
+    Trange        (200.0  717.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1490731  0.00143858  0);
+    Trange        (200.0  697.8);
+}
+surfaceTension
+{
+    A     0.089268354;
+    B     0;
+    Tc    1073.58;
+    n     1.6944;
+    Tmin  200.0;
+    Tmax  697.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.702609 0.70916244 -0.00052407391 1.4981188e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

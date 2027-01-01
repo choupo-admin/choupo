@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3,5-dimethyladamantan-1-yl)benzenesulfonamide  (C18H25NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1YlBenzenesulfonamide;
+formula     C18H25NO2S;
+InChIKey    CORZIRFJVYXBON-UHFFFAOYSA-N;
+MW          319.463;      // g/mol
+surfaceTension
+{
+    A     0.063470153;
+    B     0;
+    Tc    1153.85;
+    n     2.00826;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

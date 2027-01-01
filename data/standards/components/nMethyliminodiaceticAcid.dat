@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-methyl-  (C5H9NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyliminodiaceticAcid;
+formula     C5H9NO4;
+CAS         4408-64-4;
+InChIKey    XWSGEVNYFYKXCP-UHFFFAOYSA-N;
+MW          147.130;      // g/mol
+Tc          792.01;      // K
+Pc          43.169;      // bar
+omega       1.1592;      // -
+Tb          595.22;      // K
+HvapTb      75226.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0957043  2335.9846  -136.283);
+    Trange        (500.0  615.2);
+}
+surfaceTension
+{
+    A     0.053552228;
+    B     0;
+    Tc    915.72;
+    n     0.889407;
+    Tmin  500.0;
+    Tmax  595.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.106118 0.52488527 -0.00025438913 2.5727019e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -779540.0;      // J/mol ideal-gas
+    s_298     473.1;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3N; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-hydroxy-2-oxoethyl(methyl)amino]ethanoic acid" "methyliminodiacetic acid" "mida" "methylimidodiacetic acid" "n-methyliminodiaceticacid" "2,2'-(methylazanediyl)diacetic acid" "(methylimino)diacetic acid" "[(carboxymethyl)(methyl)amino]acetic acid" "quadrapure&reg; ida" "quadrapure(tm) ida" "quadrapure(tm) iminodiacetate" "quadrapure&reg; iminodiacetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-585820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

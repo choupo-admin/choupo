@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-diethylphenol  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Diethylphenol;
+formula     C10H14O;
+CAS         1197-34-8;
+InChIKey    LPCJHUPMQKSPDC-UHFFFAOYSA-N;
+MW          150.221;      // g/mol
+Tc          726.30;      // K
+Pc          34.079;      // bar
+omega       0.6168;      // -
+Tb          516.53;      // K
+HvapTb      57278.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7445434  2002.6044  -93.9385);
+    Trange        (200.0  536.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1267.7486 -1.1235055 0.00038885222);
+    Trange        (200.0  516.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1647999  0.00196027  0);
+    Trange        (200.0  516.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.050344;
+        B     3218.3411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5736352;
+        D     -0.00098919;
+        E     0;
+        Tmin  200.0;
+        Tmax  516.5;
+    }
+}
+surfaceTension
+{
+    A     0.052970169;
+    B     0;
+    Tc    794.67;
+    n     1.01903;
+    Tmin  200.0;
+    Tmax  516.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.393127 1.0175595 -0.00071032999 2.042148e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -195733.0;      // J/mol ideal gas
+    s_298     469.151;      // J/(mol K) absolute
+    vaporisation { dH_298 74880.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH2; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 3; } { group ACCH2; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenol, 3,5-diethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

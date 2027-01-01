@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl hexadecanoate  (C18H36O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylPalmitate;
+formula     C18H36O2;
+CAS         628-97-7;
+InChIKey    XIRNKXNNONJFQO-UHFFFAOYSA-N;
+MW          284.484;      // g/mol
+Tc          765.49;      // K
+Pc          11.561;      // bar
+omega       0.8897;      // -
+Tb          613.73;      // K
+HvapTb      63110.7;      // J/mol
+Tm          297.81;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2581909  2066.2671  -127.833);
+    Trange        (297.8  633.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1106.251 -0.924836 0.00029105892);
+    Trange        (297.8  613.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0074313  0.00119392  0);
+    Trange        (297.8  613.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.114748;
+        B     2061.3883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  297.8;
+        Tmax  613.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5369802;
+        D     -0.00122519;
+        E     0;
+        Tmin  297.8;
+        Tmax  613.7;
+    }
+}
+surfaceTension
+{
+    A     0.050699324;
+    B     0;
+    Tc    944.20;
+    n     1.62088;
+    Tmin  297.8;
+    Tmax  613.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.217861 1.9518995 -0.0011786883 2.7904457e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -727528.5;      // J/mol ideal gas
+    s_298     911.619;      // J/(mol K) absolute
+    vaporisation { dH_298 97940.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl hexadecanoate" "palmitic acid ethyl ester" "hexadecanoic acid, ethyl ester" "palmitic acid, ethyl ester" "hexadecanoic acid ethyl ester" "ethyl cetylate" "ethyl palmitate (natural)" "hexadecanoic acid,ethyl ester" "palmitic acid, ethyl ester (8ci)" "we(2:0/16:0)" "hexadecanoic acid,ethyl ester  mfc18 h36 o2" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.11.030 doi:10.1016/j.fluid.2014.09.007 doi:10.1016/j.fluid.2015.09.038 doi:10.1021/acs.jced.8b01019"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2013.03.008 doi:10.1016/j.jct.2011.01.017 doi:10.1016/j.tca.2010.10.002"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100042c"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100042c"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: repaglinide  (C27H36N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        repaglinide;
+formula     C27H36N2O4;
+InChIKey    FAEKWTJYAYMJKF-QHCPKHFHSA-N;
+MW          452.595;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0048158  -0.00044507  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.16314303;
+    B     0;
+    Tc    1153.85;
+    n     4.4606;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

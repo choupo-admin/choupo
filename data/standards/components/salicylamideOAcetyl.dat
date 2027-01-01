@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetylsalicylamide  (C9H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salicylamideOAcetyl;
+formula     C9H9NO3;
+CAS         5663-71-8;
+InChIKey    KGHXFBVYXDFJGG-UHFFFAOYSA-N;
+MW          179.175;      // g/mol
+Tc          839.70;      // K
+Pc          37.135;      // bar
+omega       0.8207;      // -
+Tb          612.00;      // K
+HvapTb      72973.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9310798  2383.7716  -128.023);
+    Trange        (420.0  632.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2392037  0.00166775  0);
+    Trange        (420.0  612.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5864682;
+        D     -0.00041174;
+        E     0;
+        Tmin  420.0;
+        Tmax  612.0;
+    }
+}
+surfaceTension
+{
+    A     0.067894497;
+    B     0;
+    Tc    941.54;
+    n     1.12671;
+    Tmin  420.0;
+    Tmax  612.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.89476 0.84395031 -0.00058032011 1.5336106e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377576.0;      // J/mol ideal gas
+    s_298     498.102;      // J/(mol K) absolute
+    vaporisation { dH_298 102335.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH3COO; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH3COO; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2-aminocarbonylphenyl) ethanoate" "influina" "2-(aminocarbonyl)phenyl acetate" "2-carbamoylphenyl acetate" "acetylsalicylamide" "benzamide, 2-(acetyloxy)-" "o-acetyl salicylamide" "benzamide,2-(acetyloxy)-" "(2-carbamoylphenyl) acetate" "salicylamide, acetate (ester)" "benzamide, 2-(acetyloxy)- (9ci)" "salicylamide, acetate (ester) (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

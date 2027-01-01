@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisooctyl maleate  (C20H36O4, CAS 1330-76-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisooctylMaleate;
+formula     C20H36O4;
+CAS         1330-76-3;
+InChIKey    QIGLLCHDIZAZFE-UHFFFAOYSA-N;
+MW          340.504;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.98 1.82608 -0.0009652 1.59e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(6-methylheptyl) but-2-enedioate" "diisooctyl fumarate" "2-butenedioic acid (2z)-, 1,4-diisooctyl ester" "maleic acid, diisooctyl ester (6ci,8ci);isooctyl alcohol, maleate (2:1) (8ci);diom;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -984030.0;      // J/mol ideal-gas
+    s_298     1011.98;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-427880.0"; }
+}

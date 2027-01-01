@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isobutyl nitrate  (C4H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isobutylNitrate;
+formula     C4H9NO3;
+InChIKey    LNNXFUZKZLXPOF-UHFFFAOYSA-N;
+MW          119.120;      // g/mol
+Tc          626.46;      // K
+Pc          39.111;      // bar
+omega       0.4965;      // -
+Tb          431.18;      // K
+HvapTb      37237.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0603272  1571.4141  -43.6197);
+    Trange        (200.0  451.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1354.4824 -1.142411 0.00038895003);
+    Trange        (200.0  431.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0488201  0.0010715  0);
+    Trange        (200.0  431.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.378687;
+        B     1423.5383;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3855702;
+        D     -0.00187699;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.2;
+    }
+}
+surfaceTension
+{
+    A     0.063602277;
+    B     0;
+    Tc    663.36;
+    n     1.30165;
+    Tmin  200.0;
+    Tmax  431.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.868966 0.48207066 -0.00022851281 2.2674456e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -198564.0;      // J/mol ideal gas
+    s_298     416.494;      // J/(mol K) absolute
+    vaporisation { dH_298 40782.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

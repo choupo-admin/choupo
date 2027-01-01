@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n,n',n'-tetramethyl-m-phenylenediamine  (C10H16N2, CAS 22440-93-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNNNTetramethylMPhenylenediamine;
+formula     C10H16N2;
+CAS         22440-93-3;
+InChIKey    LFZLVJBOEONQHV-UHFFFAOYSA-N;
+MW          164.252;      // g/mol
+Tc          685.61;      // K
+Pc          28.719;      // bar
+omega       0.5072;      // -
+Tb          484.94;      // K
+HvapTb      44878.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.19 1.06328 -0.00070956 1.832e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n1,n1,n3,n3-tetramethylbenzene-1,3-diamine" "1,3-benzenediamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethylbenzene-1,3-diamine" "1,3-benzenediamine, n1,n1,n3,n3-tetramethyl-" "1-n,1-n,3-n,3-n-tetramethylbenzene-1,3-diamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   110390.0;      // J/mol ideal-gas
+    s_298     465.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=357660.0"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5-Pyrrolidinetrione, 4,4-diphenyl-  (C16H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        235Pyrrolidinetrione44Diphenyl;
+formula     C16H11NO3;
+InChIKey    LFLJUCFQHMVTKO-UHFFFAOYSA-N;
+MW          265.268;      // g/mol
+Tc          992.33;      // K
+Pc          33.144;      // bar
+omega       0.9201;      // -
+Tb          738.47;      // K
+HvapTb      63681.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7146192  2255.2478  -130.408);
+    Trange        (200.0  758.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6247806  0.00142354  0);
+    Trange        (200.0  738.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

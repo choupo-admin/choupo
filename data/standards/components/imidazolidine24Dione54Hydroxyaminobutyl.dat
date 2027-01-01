@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2,4-dione, 5-(4-hydroxyaminobutyl)-  (C7H13N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine24Dione54Hydroxyaminobutyl;
+formula     C7H13N3O3;
+InChIKey    BEUYTYWOOMZGDC-UHFFFAOYSA-N;
+MW          187.199;      // g/mol
+Tc          941.68;      // K
+Pc          45.347;      // bar
+omega       1.4986;      // -
+Tb          728.31;      // K
+HvapTb      68481.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7704686  2101.7535  -170.038);
+    Trange        (200.0  748.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

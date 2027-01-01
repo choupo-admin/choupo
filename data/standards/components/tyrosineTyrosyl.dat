@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tyrosine, tyrosyl-  (C18H20N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosineTyrosyl;
+formula     C18H20N2O5;
+InChIKey    JAQGKXUEKGKTKX-HOTGVXAUSA-N;
+MW          344.367;      // g/mol
+surfaceTension
+{
+    A     0.33152443;
+    B     0;
+    Tc    1153.85;
+    n     5.0272;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

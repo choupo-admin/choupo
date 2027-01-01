@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethyl-7-methyl-4-oxo-1,4-dihydro-1,8-naphthyridine-3-carboxylic acid  (C12H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethyl7Methyl4Oxo14Dihydro18Naphthyridine3CarboxylicAcid;
+formula     C12H12N2O3;
+InChIKey    MHWLWQUZZRMNGJ-UHFFFAOYSA-N;
+MW          232.239;      // g/mol
+Tc          946.96;      // K
+Pc          32.210;      // bar
+omega       1.1936;      // -
+Tb          727.36;      // K
+HvapTb      72703.8;      // J/mol
+Tm          500.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1518122  2394.7971  -149.756);
+    Trange        (500.9  747.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6361087  0.00116695  0);
+    Trange        (500.9  727.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5765582;
+        D     -0.00065279;
+        E     0;
+        Tmin  500.9;
+        Tmax  727.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2019.178411"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 2-amino-5-hydroxyamino-  (C5H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentanoicAcid2Amino5Hydroxyamino;
+formula     C5H12N2O3;
+InChIKey    OZMJDTPATROLQC-UHFFFAOYSA-N;
+MW          148.162;      // g/mol
+Tc          813.42;      // K
+Pc          48.292;      // bar
+omega       1.5802;      // -
+Tb          631.08;      // K
+HvapTb      80529.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9234062  2289.7695  -165.466);
+    Trange        (200.0  651.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.601567 0.59193017 -0.0002702962 2.0186179e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -521310.5;      // J/mol ideal gas
+    s_298     496.438;      // J/(mol K) absolute
+    vaporisation { dH_298 103907.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl sulfone  (C12H10O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylSulfone;
+formula     C12H10O2S;
+InChIKey    KZTYYGOKRVBIMI-UHFFFAOYSA-N;
+MW          218.270;      // g/mol
+Tb          637.03;      // K
+HvapTb      59699.8;      // J/mol
+Tm          398.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0957682  2176.9974  -104.766);
+    Trange        (398.2  657.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1655.515 -1.4753243 0.00047441963);
+    Trange        (398.2  637.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2933419  0.00156718  0);
+    Trange        (398.2  637.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.003796;
+        B     2675.3335;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.2;
+        Tmax  637.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0376838;
+        D     0.00015494;
+        E     0;
+        Tmin  398.2;
+        Tmax  637.0;
+    }
+}
+surfaceTension
+{
+    A     0.063604628;
+    B     0;
+    Tc    980.05;
+    n     1.20071;
+    Tmin  398.2;
+    Tmax  637.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.05.003"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

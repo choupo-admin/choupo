@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Thiobis(2-tert-butyl-6-methyl-phenol) tl41 Thiocarbanilide  (C22H30O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Thiobis2TertButyl6MethylPhenolTl41Thiocarbanilide;
+formula     C22H30O2S;
+InChIKey    YFHKLSPMRRWLKI-UHFFFAOYSA-N;
+MW          358.540;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1361.7155 -1.0607387 0.00031066107);
+    Trange        (440.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5939136  -8.073e-05  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.055169033;
+    B     0;
+    Tc    1153.85;
+    n     1.85833;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

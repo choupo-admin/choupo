@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, p-(3-hydroxy-3-methylbutyl)-  (C11H16O2, CAS 4237-73-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenolP3Hydroxy3Methylbutyl;
+formula     C11H16O2;
+CAS         4237-73-4;
+InChIKey    BGHHDJUQYBAXSB-UHFFFAOYSA-N;
+MW          180.247;      // g/mol
+Tc          858.62;      // K
+Pc          35.305;      // bar
+omega       1.0724;      // -
+Tb          647.53;      // K
+HvapTb      70753.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.118 1.28434 -0.00106436 3.6e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group OH; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group ACOH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(3-methyl-3-oxidanyl-butyl)phenol" "benzenepropanol, 4-hydroxy-.alpha.,.alpha.-dimethyl-" "4-(3-hydroxy-3-methylbutyl)phenol" "phenol, p-(3-hydroxy-3-methyl-butyl)-" "2-butanol, 4-(p-hydroxyphenyl)-2-methyl-" "benzenepropanol, 4-hydroxy-alpha,alpha-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -372130.0;      // J/mol ideal-gas
+    s_298     516.54;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-134450.0"; }
+}

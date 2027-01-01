@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclo-Histidylhistidyl  (C12H14N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloHistidylhistidyl;
+formula     C12H14N6O2;
+InChIKey    DTWZALREPCVBIQ-UWVGGRQHSA-N;
+MW          274.284;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

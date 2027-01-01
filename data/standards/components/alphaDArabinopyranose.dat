@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-D-Arabinopyranose  (C5H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaDArabinopyranose;
+formula     C5H10O5;
+CAS         608-45-7;
+InChIKey    SRBFZHDQGSBBOR-MBMOQRBOSA-N;
+MW          150.130;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2005.2745 -2.1651641 0.0008164294);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.10609927;
+    B     0;
+    Tc    1153.85;
+    n     1.89135;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.96 0.6544 -0.0002707 3.8e-09);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894150.0;      // J/mol ideal-gas
+    s_298     345.41;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 4; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 4; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3s,4r,5r)-oxane-2,3,4,5-tetrol" "a-d-arabinopyranose" "arabinopyranose,a-d- (8ci); a-d-arabinose" "a03e59e2-0e3d-45ea-9eec-35666f4ae7ce" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-640860.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

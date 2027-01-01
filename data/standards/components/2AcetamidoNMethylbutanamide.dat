@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-acetamido-N-methylbutanamide  (C7H14N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AcetamidoNMethylbutanamide;
+formula     C7H14N2O2;
+InChIKey    RLEMBFQMTNKTMZ-UHFFFAOYSA-N;
+MW          158.201;      // g/mol
+Tc          845.70;      // K
+Pc          33.412;      // bar
+omega       0.9223;      // -
+Tb          629.17;      // K
+HvapTb      59444.9;      // J/mol
+Tm          434.83;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9471939  1980.5692  -126.676);
+    Trange        (434.8  649.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1562.8382 -1.5526728 0.00053864597);
+    Trange        (434.8  629.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4367319  0.00114191  0);
+    Trange        (434.8  629.2);
+}
+surfaceTension
+{
+    A     0.05760751;
+    B     0;
+    Tc    967.95;
+    n     1.29229;
+    Tmin  434.8;
+    Tmax  629.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.12.016"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

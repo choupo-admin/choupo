@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: parabanic acid  (C3H2N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        parabanicAcid;
+formula     C3H2N2O3;
+InChIKey    ZFLIKDUSUDBGCD-UHFFFAOYSA-N;
+MW          114.060;      // g/mol
+Tc          1065.19;      // K
+Pc          77.217;      // bar
+omega       0.6925;      // -
+Tb          723.20;      // K
+HvapTb      62049.9;      // J/mol
+Tm          509.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6694083  2166.0454  -131.984);
+    Trange        (509.8  743.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2152.0594 -2.5335088 0.00095708325);
+    Trange        (509.8  723.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.05.006"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

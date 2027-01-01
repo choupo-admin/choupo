@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentabromomethylbenzene  (C7H3Br5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23456Pentabromotoluene;
+formula     C7H3Br5;
+CAS         87-83-2;
+InChIKey    OZHJEQVYCBTHJT-UHFFFAOYSA-N;
+MW          486.621;      // g/mol
+Tc          912.31;      // K
+Pc          60.186;      // bar
+omega       0.9384;      // -
+Tb          654.02;      // K
+HvapTb      58556.9;      // J/mol
+Tm          559.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0493074  2286.613  -88.5327);
+    Trange        (559.0  674.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (75.07 0.48342 -0.00041 1.436e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   123020.0;      // J/mol ideal-gas
+    s_298     546.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group AC; count 5; } { group ACCH3; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 5; } { group ACCH3; count 1; } { group Br; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Br; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-methyl-benzene" "pentabromotoluene" "pentabromomethylbenzene" "benzene, pentabromomethyl-" "flammex 5bt" "1,2,3,4,5-pentabromo-6-methylbenzene" "toluene, 2,3,4,5,6-pentabromo-" "benzene, 1,2,3,4,5-pentabromo-6-methyl-" "benzene, methyl-, pentabromo deriv." "benzene,pentabromomethyl- (9ci);toluene, 2,3,4,5,6-pentabromo- (6ci,7ci,8ci);2,3,4,5,6-pentabromomethylbenzene;2,3,4,5,6-pentabromotoluene;flammex 5bt;pbt;pbt (flame retardant);pentabromomethylbenzene;pentabromotoluene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b01040"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=143920.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

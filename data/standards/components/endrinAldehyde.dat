@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: endrin aldehyde  (C12H8Cl6O, CAS 7421-93-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        endrinAldehyde;
+formula     C12H8Cl6O;
+CAS         7421-93-4;
+InChIKey    HCTWZIFNBBCVGM-UHFFFAOYSA-N;
+MW          380.895;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-370.26 3.279 -0.004417 2.1486e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 5; } { group CHO; count 1; } { group CCl2; count 1; } { group CCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CCl; count 4; } { group CCl2; count 1; } { group c-CH2; count 1; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 5; } { group C_ring; count 5; } { group Cl; count 6; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4-methenocyclopenta[cd]pentalene-5-carboxaldehyde, 2,2a,3,3,4,7-hexachlorodecahydro-, (1.alpha.,2.beta.,2a.beta.,4.beta.,4a.beta.,5.beta.,6a.beta.,6b.beta.,7r*)-" "agn-pc-03m6pc" "1,2,4-methenocyclopenta(cd)pentalene-5-carboxaldehyde, 2,2a,3,3,4,7-hexachlorodecahydro-, (1alpha,2beta,2abeta,4beta,4abeta,5beta,6abeta,6bbeta,7r*)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -107890.0;      // J/mol ideal-gas
+    s_298     447.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=165210.0"; }
+}

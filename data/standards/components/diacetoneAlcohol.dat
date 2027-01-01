@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-4-methylpentan-2-one  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diacetoneAlcohol;
+formula     C6H12O2;
+CAS         123-42-2;
+InChIKey    SWXVUIWOUIDPGS-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          603.47;      // K
+Pc          38.104;      // bar
+omega       0.7989;      // -
+Tb          437.70;      // K
+HvapTb      44488.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5146222  1676.0914  -65.9697);
+    Trange        (230.0  457.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1429.9241 -1.9441381 0.00095677799);
+    Trange        (230.0  437.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8982567  0.00217033  0);
+    Trange        (230.0  437.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -6.710081;
+        B     256.98673;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  437.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5878176;
+        D     -0.00125407;
+        E     0;
+        Tmin  230.0;
+        Tmax  437.7;
+    }
+}
+surfaceTension
+{
+    A     0.057787241;
+    B     0;
+    Tc    673.38;
+    n     1.09862;
+    Tmin  230.0;
+    Tmax  437.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.3577093 0.68062706 -0.00040744043 9.4120399e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -468536.0;      // J/mol ideal gas
+    s_298     433.929;      // J/(mol K) absolute
+    vaporisation { dH_298 60721.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group CH3CO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-4-oxidanyl-pentan-2-one" "4-hydroxy-4-methyl-2-pentanone" "4-hydroxy-4-methylpentan-2-one" "diacetonalkohol" "diketone alcohol" "acetonyldimethylcarbinol" "diacetonalcohol" "2-pentanone, 4-hydroxy-4-methyl-" "2-methyl-2-pentanol-4-one" "tyranton" "4-hydroxy-2-keto-4-methylpentane" "diacetone-alcool" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8002699"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8002699"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8002699"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

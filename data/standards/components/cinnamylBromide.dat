@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3-Bromo-1-propenyl)benzene  (C9H9Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cinnamylBromide;
+formula     C9H9Br;
+CAS         4392-24-9;
+InChIKey    RUROFEVDCUGKHD-UHFFFAOYSA-N;
+MW          197.075;      // g/mol
+Tc          773.88;      // K
+Pc          37.638;      // bar
+omega       0.4261;      // -
+Tb          526.62;      // K
+HvapTb      52922.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4795803  2008.0373  -77.7855);
+    Trange        (310.0  546.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1737.7305 -1.372386 0.00042048456);
+    Trange        (310.0  526.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0846687  0.00131872  0);
+    Trange        (310.0  526.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.714767;
+        B     1772.6494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  526.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9853586;
+        D     -0.00050092;
+        E     0;
+        Tmin  310.0;
+        Tmax  526.6;
+    }
+}
+surfaceTension
+{
+    A     0.059748955;
+    B     0;
+    Tc    810.19;
+    n     0.913187;
+    Tmin  310.0;
+    Tmax  526.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.037798 0.86515734 -0.00068612694 2.2450964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   141140.0;      // J/mol ideal gas
+    s_298     445.118;      // J/(mol K) absolute
+    vaporisation { dH_298 63019.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylprop-1-enylbenzene" "benzene, [(1z)-3-bromo-1-propenyl]-" "3-bromoprop-1-enylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

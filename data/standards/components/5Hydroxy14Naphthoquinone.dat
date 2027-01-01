@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hydroxy-1,4-naphthoquinone  (C10H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxy14Naphthoquinone;
+formula     C10H6O3;
+InChIKey    KQPYUDDGWXQXHS-UHFFFAOYSA-N;
+MW          174.155;      // g/mol
+Tc          868.51;      // K
+Pc          49.663;      // bar
+omega       0.8358;      // -
+Tb          621.69;      // K
+HvapTb      62979.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3373575  2204.4839  -112.765);
+    Trange        (430.0  641.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1379136  0.00158869  0);
+    Trange        (430.0  621.7);
+}
+surfaceTension
+{
+    A     0.063129075;
+    B     0;
+    Tc    956.45;
+    n     0.751466;
+    Tmin  430.0;
+    Tmax  621.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

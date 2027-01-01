@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,6-trihydroxy-5-(2-morpholinoethyl)-  (C10H15N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine246Trihydroxy52Morpholinoethyl;
+formula     C10H15N3O4;
+InChIKey    QZQLFGXZHCGKDK-UHFFFAOYSA-N;
+MW          241.247;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

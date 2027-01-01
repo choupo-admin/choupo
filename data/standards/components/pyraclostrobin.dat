@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyraclostrobin  (C19H18ClN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyraclostrobin;
+formula     C19H18ClN3O4;
+InChIKey    HZRSNVGNWUDEFX-UHFFFAOYSA-N;
+MW          387.820;      // g/mol
+Tm          333.73;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1624.9107 -1.495731 0.0005113274);
+    Trange        (333.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1500594  0.00106408  0);
+    Trange        (333.7  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9495546;
+        D     4.048e-05;
+        E     0;
+        Tmin  333.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.089027031;
+    B     0;
+    Tc    1153.85;
+    n     2.70851;
+    Tmin  333.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.05.005 doi:10.1016/j.jct.2018.07.025"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2,3,3,3-tetrachloropropyl) ether  (C6H6Cl8O, CAS 127-90-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2333TetrachloropropylEther;
+formula     C6H6Cl8O;
+CAS         127-90-2;
+InChIKey    LNJXZKBHJZAIKQ-UHFFFAOYSA-N;
+MW          377.713;      // g/mol
+Tc          894.56;      // K
+Pc          23.726;      // bar
+omega       0.5849;      // -
+Tb          651.40;      // K
+HvapTb      63072.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (73.752 0.8284 -0.0007048 2.202e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CHCl; count 2; } { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CHCl; count 2; } { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group Cl; count 8; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2-tetrakis(chloranyl)-3-[2,3,3,3-tetrakis(chloranyl)propoxy]propane" "octachlorodipropylether" "ether, bis(2,3,3,3-tetrachloropropyl)" "ent 25,456" "1,1'-oxybis(2,3,3,3-tetrachloropropane)" "propane, 1,1'-oxybis(2,3,3,3-tetrachloro-" "propane, 1,1'-oxybis[2,3,3,3-tetrachloro-" "1,1,1,2-tetrachloro-3-(2,3,3,3-tetrachloropropoxy)propane" "bis(2,3,3,3-tetrachloropropyl)ether" "bis-(2,3,3,3-tetrachloropropyl)ether" "i942" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -453370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     571.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200000.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

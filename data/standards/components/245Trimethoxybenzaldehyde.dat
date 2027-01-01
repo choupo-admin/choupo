@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,5-trimethoxybenzaldehyde  (C10H12O4, CAS 4460-86-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        245Trimethoxybenzaldehyde;
+formula     C10H12O4;
+CAS         4460-86-0;
+InChIKey    IAJBQAYHSQIQRE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          196.202;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "asaronaldehyde" "asaraldehyde" "benzaldehyde, 2,4,5-trimethoxy-" "asarylaldehyde" "3,4,6-trimethoxybenzaldehyde" "azarylaldehyde" "gazarin" "2,4,5-trimethoxy-benzaldehyde" "acrolein(propenal)" "s2531_selleck" "2,5-trimethoxybenzaldehyde" "3,6-trimethoxybenzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

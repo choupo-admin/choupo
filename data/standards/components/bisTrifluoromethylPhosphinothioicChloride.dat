@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl)phosphinothioic chloride  (C2ClF6PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylPhosphinothioicChloride;
+formula     C2ClF6PS;
+InChIKey    PIQWSLFFAPFBNJ-UHFFFAOYSA-N;
+MW          236.494;      // g/mol
+Tb          337.61;      // K
+HvapTb      29539.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0545441  1210.9506  -38.522);
+    Trange        (200.0  357.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2960.9495 -5.0834943 0.003148319);
+    Trange        (200.0  337.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8958166  0.00173045  0);
+    Trange        (200.0  337.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.06955;
+        B     1166.5986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8017596;
+        D     -0.00281672;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.6;
+    }
+}
+surfaceTension
+{
+    A     0.19190162;
+    B     0;
+    Tc    519.40;
+    n     2.81505;
+    Tmin  200.0;
+    Tmax  337.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

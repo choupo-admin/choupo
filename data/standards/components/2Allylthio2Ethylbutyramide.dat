@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-allylthio-2-ethylbutyramide  (C9H17NOS, CAS 64037-65-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Allylthio2Ethylbutyramide;
+formula     C9H17NOS;
+CAS         64037-65-6;
+InChIKey    DYAWASAZUYPBDU-UHFFFAOYSA-N;
+MW          187.301;      // g/mol
+Tc          812.51;      // K
+Pc          28.173;      // bar
+omega       0.7011;      // -
+Tb          594.15;      // K
+HvapTb      57866.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.693 0.99293 -0.000645 1.5956e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group CONH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group CONH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethyl-2-prop-2-enylsulfanyl-butanamide" "2-allylmercapto-2-ethylbutyramide" "acetamide, 2-(allylthio)-2,2-diethyl-" "butyramide, 2-(allylthio)-2-ethyl-" "alpha-allylmercapto-alpha,alpha-diethylacetamide" "2-ethyl-2-prop-2-enylsulfanylbutanamide" "butanamide, 2-ethyl-2-(2-propenylthio)-" "butanamide, 2-ethyl-2- (2-propenylthio)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -149330.0;      // J/mol ideal-gas
+    s_298     602.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=86230.0"; }
+}

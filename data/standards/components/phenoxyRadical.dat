@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxy radical  (C6H5O, CAS 2122-46-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxyRadical;
+formula     C6H5O;
+CAS         2122-46-5;
+InChIKey    KHUXNRRPPZOJPT-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+role        gasOnly;
+MW          93.105;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "$l^{1}-oxidanylbenzene" "phenoxy" "phenyloxidanyl" "h968" "phenoxy terminated carbonate oligomer of tetrabisphenol a" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

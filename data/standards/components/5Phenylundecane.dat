@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Phenylundecane  (C17H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Phenylundecane;
+formula     C17H28;
+CAS         4537-15-9;
+InChIKey    RRPCXIBGXYGQNC-UHFFFAOYSA-N;
+MW          232.411;      // g/mol
+Tc          741.32;      // K
+Pc          15.860;      // bar
+omega       0.6803;      // -
+Tb          565.82;      // K
+HvapTb      56989.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3741662  2052.4308  -95.9906);
+    Trange        (200.0  585.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1124.2597 -0.98991687 0.00033625283);
+    Trange        (200.0  565.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7305259  0.00131746  0);
+    Trange        (200.0  565.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.898819;
+        B     2262.8586;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  565.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6882978;
+        D     -0.00101621;
+        E     0;
+        Tmin  200.0;
+        Tmax  565.8;
+    }
+}
+surfaceTension
+{
+    A     0.052748456;
+    B     0;
+    Tc    870.49;
+    n     1.44405;
+    Tmin  200.0;
+    Tmax  565.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-81.642526 1.7076491 -0.0011442112 3.16101e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -164892.5;      // J/mol ideal gas
+    s_298     700.255;      // J/(mol K) absolute
+    vaporisation { dH_298 79395.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 8; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-5-ylbenzene" "benzene, (1-butylheptyl)-" "undecane, 5-phenyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

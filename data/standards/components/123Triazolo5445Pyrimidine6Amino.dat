@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 6-amino-  (C4H4N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine6Amino;
+formula     C4H4N6;
+InChIKey    HRYKDUPGBWLLHO-UHFFFAOYSA-N;
+MW          136.118;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

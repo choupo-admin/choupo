@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: docetaxel  (C43H53NO14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        docetaxel;
+formula     C43H53NO14;
+InChIKey    ZDZOTLJHXYCWBA-VCVYQWHSSA-N;
+MW          807.890;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-bromophenanthrene  (C14H9Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Bromophenanthrene;
+formula     C14H9Br;
+CAS         573-17-1;
+InChIKey    RSQXKVWKJVUZDG-UHFFFAOYSA-N;
+MW          257.130;      // g/mol
+Tc          952.31;      // K
+Pc          34.521;      // bar
+omega       0.6288;      // -
+Tb          677.94;      // K
+HvapTb      58829.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8366803  2195.1429  -104.945);
+    Trange        (340.0  697.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1723.0405 -1.0550249 0.00025338761);
+    Trange        (340.0  677.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3165181  0.00128707  0);
+    Trange        (340.0  677.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.138317;
+        B     2417.2056;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  677.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.322397;
+        D     0.0004584;
+        E     0;
+        Tmin  340.0;
+        Tmax  677.9;
+    }
+}
+surfaceTension
+{
+    A     0.05914549;
+    B     0;
+    Tc    1042.99;
+    n     1.0258;
+    Tmin  340.0;
+    Tmax  677.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.242522 1.2160169 -0.0010287939 3.5229597e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   228955.0;      // J/mol ideal gas
+    s_298     418.552;      // J/(mol K) absolute
+    vaporisation { dH_298 88302.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 5; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-bromanylphenanthrene" "9-bromo phenanthrene" "phenanthrene, 9-bromo-" "9-phenathryl bromide" "9-phenanthryl bromide" "9-bromo-phenanthrene" "l897" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

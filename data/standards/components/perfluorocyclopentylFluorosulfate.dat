@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorocyclopentyl fluorosulfate  (C5F10O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorocyclopentylFluorosulfate;
+formula     C5F10O3S;
+InChIKey    PYTMQZXLLOGFJV-UHFFFAOYSA-N;
+MW          330.092;      // g/mol
+Tb          371.24;      // K
+HvapTb      34611.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0400387  1240.746  -63.6959);
+    Trange        (200.0  391.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2899.4847 -3.9013292 0.001973162);
+    Trange        (200.0  371.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3423887  0.00150927  0);
+    Trange        (200.0  371.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.054646;
+        B     1865.8691;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  371.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9374762;
+        D     -0.00209684;
+        E     0;
+        Tmin  200.0;
+        Tmax  371.2;
+    }
+}
+surfaceTension
+{
+    A     0.11222904;
+    B     0;
+    Tc    571.14;
+    n     2.18112;
+    Tmin  200.0;
+    Tmax  371.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

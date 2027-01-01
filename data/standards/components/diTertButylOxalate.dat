@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-tert-butyl oxalate  (C10H18O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diTertButylOxalate;
+formula     C10H18O4;
+InChIKey    CIYGMWIAXRMHQS-UHFFFAOYSA-N;
+MW          202.250;      // g/mol
+Tc          673.34;      // K
+Pc          22.041;      // bar
+omega       0.5942;      // -
+Tb          494.02;      // K
+HvapTb      49090.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5667706  1980.0465  -59.8989);
+    Trange        (370.0  514.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1298.6232 -1.1002122 0.00035431518);
+    Trange        (370.0  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4193519  0.00167057  0);
+    Trange        (370.0  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.344347;
+        B     2414.3958;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7273914;
+        D     -0.00112288;
+        E     0;
+        Tmin  370.0;
+        Tmax  494.0;
+    }
+}
+surfaceTension
+{
+    A     0.044532352;
+    B     0;
+    Tc    760.03;
+    n     1.13341;
+    Tmin  370.0;
+    Tmax  494.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.71690384 1.0345921 -0.00059770733 1.2536117e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -908353.5;      // J/mol ideal gas
+    s_298     577.234;      // J/(mol K) absolute
+    vaporisation { dH_298 59364.2; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2011.07.007"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, tribromo-  (C2HBr3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tribromoaceticAcid;
+formula     C2HBr3O2;
+CAS         75-96-7;
+InChIKey    QIONYIKHPASLHO-UHFFFAOYSA-N;
+MW          296.740;      // g/mol
+Tc          783.37;      // K
+Pc          83.401;      // bar
+omega       0.8153;      // -
+Tb          540.13;      // K
+HvapTb      55014.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5960455  2139.2409  -74.1003);
+    Trange        (410.0  560.1);
+}
+surfaceTension
+{
+    A     0.067120623;
+    B     0;
+    Tc    830.97;
+    n     0.914344;
+    Tmin  410.0;
+    Tmax  540.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (75.278212 0.14855295 -0.00015136072 5.0736468e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -286822.0;      // J/mol ideal gas
+    s_298     425.066;      // J/(mol K) absolute
+    vaporisation { dH_298 79289.0; }
+}
+groups
+{
+    unifac ( { group C; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group Br; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-tris(bromanyl)ethanoic acid" "tribromacetic acid" "2,2,2-tribromoacetic acid" "acetic acid, tribromo-" "acetic acid, 2,2,2-tribromo-" "snpljqbkdvidtaetp@" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

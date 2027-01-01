@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypropyl dodecanoate  (C15H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monolaurin;
+formula     C15H30O4;
+CAS         142-18-7;
+InChIKey    ARIWANIATODDMH-UHFFFAOYSA-N;
+MW          274.401;      // g/mol
+Tc          790.65;      // K
+Pc          16.511;      // bar
+omega       1.4102;      // -
+Tb          645.15;      // K
+HvapTb      68344.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3872588  2238.2831  -134.302);
+    Trange        (320.0  665.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1276.2705 -1.067669 0.00033202334);
+    Trange        (320.0  645.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9733863  0.0014532  0);
+    Trange        (320.0  645.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.200502;
+        B     4128.0791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  645.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3772518;
+        D     -0.00108971;
+        E     0;
+        Tmin  320.0;
+        Tmax  645.1;
+    }
+}
+surfaceTension
+{
+    A     0.058761363;
+    B     0;
+    Tc    992.53;
+    n     1.56553;
+    Tmin  320.0;
+    Tmax  645.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.488958 1.637989 -0.00093966462 1.9893725e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -982988.5;      // J/mol ideal gas
+    s_298     878.211;      // J/(mol K) absolute
+    vaporisation { dH_298 132318.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)propyl dodecanoate" "1-monolaurin" "lauricidin" "2,3-dihydroxypropyl dodecanoate" "glyceryl monolaurate" "laurin, 1-mono-" "1-monolauroyl-rac-glycerol" "dodecanoic acid, 2,3-dihydroxypropyl ester" "1-glyceryl laurate" "glycerol 1-laurate" "glycerol monolaurate" "2,3-dihydroxypropyl laurate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

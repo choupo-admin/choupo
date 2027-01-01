@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Histidine, N-acetyl-  (C8H11N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lHistidineNAcetyl;
+formula     C8H11N3O3;
+InChIKey    KBOJOGQFRVVWBH-ZETCQYMHSA-N;
+MW          197.194;      // g/mol
+Tc          887.16;      // K
+Pc          43.454;      // bar
+omega       1.3010;      // -
+Tb          675.94;      // K
+HvapTb      44717.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9911554  1743.4001  -91.9681);
+    Trange        (200.0  695.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.2318975 0.78818066 -0.00045647217 8.3513727e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

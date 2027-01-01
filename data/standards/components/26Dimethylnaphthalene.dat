@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dimethylnaphthalene  (C12H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethylnaphthalene;
+formula     C12H12;
+CAS         581-42-0;
+InChIKey    YGYNBBAUIYTWBF-UHFFFAOYSA-N;
+MW          156.228;      // g/mol
+Tc          771.53;      // K
+Pc          30.057;      // bar
+omega       0.4415;      // -
+Tb          536.81;      // K
+HvapTb      51513.4;      // J/mol
+Tm          385.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3351075  2007.3488  -73.153);
+    Trange        (385.0  556.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1315.2973 -1.1050684 0.00034868522);
+    Trange        (385.0  536.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1026  0.00141681  0);
+    Trange        (385.0  536.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.440315;
+        B     1652.5411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  385.0;
+        Tmax  536.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8281768;
+        D     -0.00066871;
+        E     0;
+        Tmin  385.0;
+        Tmax  536.8;
+    }
+}
+surfaceTension
+{
+    A     0.050456222;
+    B     0;
+    Tc    825.86;
+    n     0.894331;
+    Tmin  385.0;
+    Tmax  536.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.77 0.94224 -0.00066284 1.884e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   113650.0;      // J/mol ideal-gas
+    s_298     395.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene, 2,6-dimethyl-" "2,6-dimethyl-naphthalene" "dimethylnaphthalene, mixture of isomers" "2,6-dmn" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b01209 doi:10.1021/je049607b doi:10.1021/je700088n"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=249960.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,102 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acenaphthylene  (C12H8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acenaphthylene;
+formula     C12H8;
+CAS         208-96-8;
+InChIKey    HXGDTGSAIMULJN-UHFFFAOYSA-N;
+MW          152.196;      // g/mol
+Tc          800.44;      // K
+Pc          36.731;      // bar
+omega       0.4649;      // -
+Tb          550.24;      // K
+HvapTb      50902.4;      // J/mol
+Tm          365.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0086096  1824.5854  -94.4238);
+    Trange        (365.1  570.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0341053  0.00130563  0);
+    Trange        (365.1  550.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.110313;
+        B     1684.623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  365.1;
+        Tmax  550.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0146572;
+        D     1.01e-06;
+        E     0;
+        Tmin  365.1;
+        Tmax  550.2;
+    }
+}
+surfaceTension
+{
+    A     0.056284156;
+    B     0;
+    Tc    846.52;
+    n     0.725441;
+    Tmin  365.1;
+    Tmax  550.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   271658.0;      // J/mol ideal gas
+    s_298     359.162;      // J/(mol K) absolute
+    vaporisation { dH_298 74815.2; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-88.05 1.0732 -0.00097212 3.5e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 6; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 6; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopenta[de]naphthalene" "acenaphthalene" "cyclopenta(de)naphthalene" "acenaphthylene-2a,3,4,5,5a,8b-13c6" "acenaphthylen" "acenapthylene" "acenaphthylene; cyclopenta[de]naphthalene; nsc 59821; acenaphthyene" "Acenaphthylene, radical ion(1-)" "acenaphthylene, 75%" "acenaphthylene [HSDB]" "CHEMBL2132328" "acenaphthylene, analytical standard" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2016.11.012"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.11.012"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

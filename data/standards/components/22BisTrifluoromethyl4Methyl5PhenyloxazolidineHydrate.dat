@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(trifluoromethyl)-4-methyl-5-phenyloxazolidine hydrate  (C12H11F6NO, CAS 30184-88-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22BisTrifluoromethyl4Methyl5PhenyloxazolidineHydrate;
+formula     C12H11F6NO;
+CAS         30184-88-4;
+InChIKey    ZNPHPNNGNBZVNM-UHFFFAOYSA-N;
+MW          299.214;      // g/mol
+Tc          775.21;      // K
+Pc          22.762;      // bar
+omega       0.6450;      // -
+Tb          571.68;      // K
+HvapTb      46844.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-118.68 1.74152 -0.0015769 5.74e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH-O; count 1; } { group CHNH; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group C; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group F; count 6; } { group O_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-5-phenyl-2,2-bis(trifluoromethyl)-1,3-oxazolidine" "oxazolidine, 2,2-bis(trifluoromethyl)-4-methyl-5-phenyl-, hydrate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1307790.0;      // J/mol ideal-gas
+    s_298     506.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-983380.0"; }
+}

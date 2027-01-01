@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dibutoxypropane  (C11H24O2, CAS 141-72-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dibutoxypropane;
+formula     C11H24O2;
+CAS         141-72-0;
+InChIKey    CXBFTMAIVDLZLG-UHFFFAOYSA-N;
+MW          188.311;      // g/mol
+Tc          663.73;      // K
+Pc          19.086;      // bar
+omega       0.5948;      // -
+Tb          492.89;      // K
+HvapTb      43604.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.416 1.04828 -0.0005244 8.2e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group C; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-butoxypropan-2-yloxy)butane" "acetone dibutyl acetal" "acetone, dibutyl acetal" "butane, 1,1'-[(1-methylethylidene)bis(oxy)]bis-" "1-[(2-butoxypropan-2-yl)oxy]butane" "1-((2-butoxypropan-2-yl)oxy)butane" "butane, 1,1'-((1-methylethylidene)bis(oxy))bis-" "acetone di-n-butylacetal" "acetone di-n-butyl acetal" "acetone, dibutyl acetal (8ci)" "cxbftmaivdlzlg-uhfffaoysa-" "1,1'-(isopropylidenebis(oxy))dibutane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -543560.0;      // J/mol ideal-gas
+    s_298     568.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-165420.0"; }
+}

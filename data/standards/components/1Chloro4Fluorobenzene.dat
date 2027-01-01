@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-4-fluorobenzene  (C6H4ClF)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro4Fluorobenzene;
+formula     C6H4ClF;
+CAS         352-33-0;
+InChIKey    RJCGZNCCVKIBHO-UHFFFAOYSA-N;
+MW          130.546;      // g/mol
+Tc          605.49;      // K
+Pc          41.091;      // bar
+omega       0.3101;      // -
+Tb          397.93;      // K
+HvapTb      36088.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2071309  1482.8249  -44.9976);
+    Trange        (250.0  417.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1777.7808 -2.0457889 0.00089109314);
+    Trange        (250.0  397.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7099684  0.00119035  0);
+    Trange        (250.0  397.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.759396;
+        B     1079.8948;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  397.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6848418;
+        D     -0.00154536;
+        E     0;
+        Tmin  250.0;
+        Tmax  397.9;
+    }
+}
+surfaceTension
+{
+    A     0.084264774;
+    B     0;
+    Tc    612.20;
+    n     1.44688;
+    Tmin  250.0;
+    Tmax  397.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.943908 0.612726 -0.00054297329 1.9391363e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -144354.0;      // J/mol ideal gas
+    s_298     329.542;      // J/(mol K) absolute
+    vaporisation { dH_298 39377.2; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-4-fluoranyl-benzene" "p-chlorofluorobenzene" "p-fluorochlorobenzene" "benzene, 1-chloro-4-fluoro-" "4-chlorofluorobenzene" "4-fluorochlorobenzene" "1-fluoro-4-chlorobenzene" "1,4-fluorochlorobenzene" "1-chloro-4-flurobenzene" "1-chloro-4-fluoro-benzene" "1-fluoro-4-chlorobenzene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2014.12.023"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

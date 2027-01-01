@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, monododecyl ester  (C16H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monolaurylSuccinate;
+formula     C16H30O4;
+CAS         21668-03-1;
+InChIKey    LWYAUHJRUCQFCX-UHFFFAOYSA-N;
+MW          286.412;      // g/mol
+Tc          790.58;      // K
+Pc          14.133;      // bar
+omega       1.1399;      // -
+Tb          638.54;      // K
+HvapTb      72518.3;      // J/mol
+Tm          318.95;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6210643  2292.9198  -141.738);
+    Trange        (318.9  658.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1270.1909 -1.0884777 0.00034550609);
+    Trange        (318.9  638.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9022301  0.0015124  0);
+    Trange        (318.9  638.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.237615;
+        B     2942.3804;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.9;
+        Tmax  638.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.432482;
+        D     -0.00121845;
+        E     0;
+        Tmin  318.9;
+        Tmax  638.5;
+    }
+}
+surfaceTension
+{
+    A     0.054496438;
+    B     0;
+    Tc    982.37;
+    n     1.50932;
+    Tmin  318.9;
+    Tmax  638.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.516746 1.6787477 -0.00098916708 2.19614e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1028437.0;      // J/mol ideal gas
+    s_298     896.519;      // J/(mol K) absolute
+    vaporisation { dH_298 122556.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-dodecoxy-4-oxidanylidene-butanoic acid" "monododecyl succinate" "4-dodecoxy-4-oxobutanoic acid" "4-(dodecyloxy)-4-oxobutanoic acid" "butanedioic acid, monododecyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.10.015"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

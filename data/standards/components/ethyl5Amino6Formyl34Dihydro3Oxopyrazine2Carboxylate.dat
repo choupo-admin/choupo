@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 5-amino-6-formyl-3,4-dihydro-3-oxopyrazine-2-carboxylate  (C8H9N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl5Amino6Formyl34Dihydro3Oxopyrazine2Carboxylate;
+formula     C8H9N3O4;
+InChIKey    CCHAYDWVAYTJDG-UHFFFAOYSA-N;
+MW          211.177;      // g/mol
+Tb          647.24;      // K
+HvapTb      33301.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4611437  1452.0214  -55.8891);
+    Trange        (200.0  667.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.752247 0.76478522 -0.00044080443 7.4731615e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

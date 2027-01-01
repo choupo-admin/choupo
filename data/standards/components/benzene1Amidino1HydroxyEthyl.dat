@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (1-amidino-1-hydroxy)ethyl-  (C9H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Amidino1HydroxyEthyl;
+formula     C9H12N2O;
+InChIKey    ZVYWQFCGNWHABY-UHFFFAOYSA-N;
+MW          164.208;      // g/mol
+Tb          625.31;      // K
+HvapTb      73904.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8186405  2346.3552  -137.801);
+    Trange        (200.0  645.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1716.1616 -1.8688233 0.00073643709);
+    Trange        (200.0  625.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.798852 0.90077027 -0.00060287695 1.5665784e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dichloro-1,1-bis(4-chloro-phenyl)ethene  (C14H8Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pPDde;
+formula     C14H8Cl4;
+CAS         72-55-9;
+InChIKey    UCNVFOCBFJOQAL-UHFFFAOYSA-N;
+MW          318.018;      // g/mol
+Tc          852.90;      // K
+Pc          24.605;      // bar
+omega       0.6211;      // -
+Tb          622.78;      // K
+HvapTb      61125.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3836021  2328.2574  -90.9612);
+    Trange        (370.0  642.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5007199  0.00119274  0);
+    Trange        (370.0  622.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.275864;
+        B     2308.2334;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  622.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1412086;
+        D     -0.00025482;
+        E     0;
+        Tmin  370.0;
+        Tmax  622.8;
+    }
+}
+surfaceTension
+{
+    A     0.059826107;
+    B     0;
+    Tc    958.13;
+    n     1.33214;
+    Tmin  370.0;
+    Tmax  622.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.736003 1.3430407 -0.0011463585 3.9414107e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   165504.5;      // J/mol ideal gas
+    s_298     569.287;      // J/(mol K) absolute
+    vaporisation { dH_298 95160.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACCl; count 2; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACCl; count 2; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2,2-bis(chloranyl)-1-(4-chlorophenyl)ethenyl]-4-chloranyl-benzene" "ddt dehydrochloride" "4,4'-dde" "dichlorodiphenyldichloroethylene" "1,1-dichloro-2,2-bis(4-chlorophenyl)ethene" "2,2-bis(4-chlorophenyl)-1,1-dichloroethylene" "dde" "para,para'-dde" "p,p'-dichlorodiphenyl dichloroethylene" "ethylene, 1,1-dichloro-2,2-bis(p-chlorophenyl)-" "1,1-dichloro-2,2-bis(p-chlorophenyl)ethylene" "p,p'-dichlorodiphenyldichloroethylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

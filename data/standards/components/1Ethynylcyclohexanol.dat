@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Ethynyl-1-cyclohexanol  (C8H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethynylcyclohexanol;
+formula     C8H12O;
+CAS         78-27-3;
+InChIKey    QYLFHLNFIHBCPR-UHFFFAOYSA-N;
+MW          124.183;      // g/mol
+Tc          645.34;      // K
+Pc          44.682;      // bar
+omega       0.6006;      // -
+Tb          448.29;      // K
+HvapTb      46854.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5324252  1682.5967  -76.5859);
+    Trange        (310.0  468.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1229.0173 -0.98433845 0.00031096319);
+    Trange        (310.0  448.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8346584  0.00220203  0);
+    Trange        (310.0  448.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.718271;
+        B     2622.6899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  448.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6624874;
+        D     -0.00119168;
+        E     0;
+        Tmin  310.0;
+        Tmax  448.3;
+    }
+}
+surfaceTension
+{
+    A     0.051350116;
+    B     0;
+    Tc    689.68;
+    n     0.856734;
+    Tmin  310.0;
+    Tmax  448.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.768075 0.79369592 -0.0005463926 1.5497332e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53072.0;      // J/mol ideal gas
+    s_298     394.467;      // J/(mol K) absolute
+    vaporisation { dH_298 64944.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 5; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethynylcyclohexan-1-ol" "1-ethynyl-1-cyclohexanol" "cyclohexanol, 1-ethynyl-" "ethynylcyclohexanol" "(1-hydroxycyclohexyl)ethyne" "1-ethynyl-1-hydroxycyclohexane" "1-ethynyl-cyclohexanol" "1-ethynyl cyclohexanol" "cyclohexanol, ethynyl-" "ethynylcyclohexan-1-ol" "1-ethynyl-cyclohexan-1-ol" "o305" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

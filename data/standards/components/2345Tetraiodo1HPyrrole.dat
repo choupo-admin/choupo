@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-Tetraiodo-1H-pyrrole  (C4HI4N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetraiodo1HPyrrole;
+formula     C4HI4N;
+InChIKey    VJOVAKSZILJDBB-UHFFFAOYSA-N;
+MW          570.675;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

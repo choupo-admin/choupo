@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-dodecanol  (C12H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Dodecanol;
+formula     C12H26O;
+CAS         10203-28-8;
+InChIKey    XSWSEQPWKOWORN-UHFFFAOYSA-N;
+MW          186.339;      // g/mol
+Tc          668.87;      // K
+Pc          19.407;      // bar
+omega       0.9959;      // -
+Tb          521.24;      // K
+HvapTb      58021.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5524462  1853.269  -113.639);
+    Trange        (300.0  541.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1097.4913 -1.0275225 0.00036165849);
+    Trange        (300.0  521.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4742105  0.00214489  0);
+    Trange        (300.0  521.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.720216;
+        B     3382.6072;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  521.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4188282;
+        D     -0.00146874;
+        E     0;
+        Tmin  300.0;
+        Tmax  521.2;
+    }
+}
+surfaceTension
+{
+    A     0.045964141;
+    B     0;
+    Tc    801.91;
+    n     1.22295;
+    Tmin  300.0;
+    Tmax  521.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.616747 1.3700879 -0.00082571863 1.9718078e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -453509.0;      // J/mol ideal gas
+    s_298     662.685;      // J/(mol K) absolute
+    vaporisation { dH_298 86767.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-2-ol" "dodecanol-2" "2-dodecanol, (r)-" "2-dodecanol, (s)-" "decyl methyl carbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

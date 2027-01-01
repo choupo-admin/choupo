@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl hexanoate  (C9H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylHexanoate;
+formula     C9H16O2;
+CAS         123-68-2;
+InChIKey    RCSBILYQLVXLJG-UHFFFAOYSA-N;
+MW          156.225;      // g/mol
+Tc          630.99;      // K
+Pc          24.147;      // bar
+omega       0.5739;      // -
+Tb          458.00;      // K
+HvapTb      45045.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3408805  1675.4988  -71.5097);
+    Trange        (210.0  478.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1224.6226 -1.2632106 0.00050091057);
+    Trange        (210.0  458.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3058526  0.00134077  0);
+    Trange        (210.0  458.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.378836;
+        B     1364.2953;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  458.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4539386;
+        D     -0.00181377;
+        E     0;
+        Tmin  210.0;
+        Tmax  458.0;
+    }
+}
+surfaceTension
+{
+    A     0.06492321;
+    B     0;
+    Tc    704.62;
+    n     1.56682;
+    Tmin  210.0;
+    Tmax  458.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.299409 0.95819882 -0.00060016582 1.4889402e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417644.5;      // J/mol ideal gas
+    s_298     555.452;      // J/(mol K) absolute
+    vaporisation { dH_298 55512.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enyl hexanoate" "allyl caproate" "hexanoic acid, 2-propenyl ester" "hexanoic acid, allyl ester" "2-propenyl n-hexanoate" "allyl n-caproate" "2-propenyl hexanoate" "allyl hexanoate (natural)" "hexanoic acid, 2-propen-1-yl ester" "allocopen" "hexanoic acid allyl ester" "allylester kyseliny kapronove" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2015.02.015"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

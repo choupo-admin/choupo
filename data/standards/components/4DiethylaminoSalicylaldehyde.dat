@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Diethylamino)-2-hydroxy-benzaldehyde  (C11H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4DiethylaminoSalicylaldehyde;
+formula     C11H15NO2;
+CAS         17754-90-4;
+InChIKey    XFVZSRRZZNLWBW-UHFFFAOYSA-N;
+MW          193.246;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          784.60;      // K
+Pc          33.144;      // bar
+omega       0.9160;      // -
+Tb          583.58;      // K
+HvapTb      59574.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4637872  2175.1571  -95.6689);
+    Trange        (340.0  603.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1381.3226 -1.0577379 0.00030992546);
+    Trange        (340.0  583.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4252841  0.00144813  0);
+    Trange        (340.0  583.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.897488;
+        B     2943.7329;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  583.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6533838;
+        D     -0.00054371;
+        E     0;
+        Tmin  340.0;
+        Tmax  583.6;
+    }
+}
+surfaceTension
+{
+    A     0.0557065;
+    B     0;
+    Tc    897.82;
+    n     0.946017;
+    Tmin  340.0;
+    Tmax  583.6;
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(diethylamino)-2-oxidanyl-benzaldehyde" "4-(diethylamino)-2-hydroxybenzaldehyde" "4-diethylaminosalicylaldehyde" "benzaldehyde, 4-(diethylamino)-2-hydroxy-" "p-(diethylamino)salicylaldehyde" "2-hydroxy-4-diethylaminobenzaldehyde" "4-diethylamino-2-hydroxybenzaldehyde" "4-n,n-diethylaminosalicylic aldehyde" "salicylaldehyde, 4-(diethylamino)- (6ci,8ci)" "4-(n,n-diethylamino)salicylaldehyde" "salicylaldehyde,4-(diethylamino)- (6ci,8ci);4-(diethylamino)-2-hydroxybenzaldehyde;4-(n,n-diethylamino)-2-hydroxybenzaldehyde;p-(diethylamino)salicylaldehyde;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl isobutyl ether  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Isobutoxybutane;
+formula     C8H18O;
+CAS         17071-47-5;
+InChIKey    VDHBXQMYKGNZRP-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          572.03;      // K
+Pc          25.125;      // bar
+omega       0.4443;      // -
+Tb          404.41;      // K
+HvapTb      36197.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8192677  1257.987  -74.5405);
+    Trange        (200.0  424.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1069.5978 -1.2119916 0.00052872455);
+    Trange        (200.0  404.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1248373  0.00165091  0);
+    Trange        (200.0  404.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.211209;
+        B     1131.9554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4258924;
+        D     -0.00228828;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+surfaceTension
+{
+    A     0.073859701;
+    B     0;
+    Tc    622.17;
+    n     1.82971;
+    Tmin  200.0;
+    Tmax  404.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.604409 0.92433142 -0.00055544544 1.3245157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -338086.5;      // J/mol ideal gas
+    s_298     492.280;      // J/(mol K) absolute
+    vaporisation { dH_298 42891.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-methylpropoxy)butane" "1-(isobutoxy)butane" "butane, 1-(2-methylpropoxy)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00838"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

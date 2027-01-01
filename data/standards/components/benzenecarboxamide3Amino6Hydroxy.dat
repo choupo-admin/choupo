@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenecarboxamide, 3-amino-6-hydroxy-  (C7H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenecarboxamide3Amino6Hydroxy;
+formula     C7H8N2O2;
+InChIKey    XLKBBIACESHASR-UHFFFAOYSA-N;
+MW          152.153;      // g/mol
+Tc          946.96;      // K
+Pc          64.205;      // bar
+omega       1.0485;      // -
+Tb          685.73;      // K
+HvapTb      75074.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4649029  2384.4044  -151.017);
+    Trange        (200.0  705.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2938975  0.00131719  0);
+    Trange        (200.0  685.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -192423.5;      // J/mol ideal gas
+    s_298     407.581;      // J/(mol K) absolute
+    vaporisation { dH_298 112656.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-diphenylthioanthraquinone  (C26H16O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Diphenylthioanthraquinone;
+formula     C26H16O2S2;
+InChIKey    CNRPDCKHCGUKDK-UHFFFAOYSA-N;
+MW          424.532;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2377297  0.00080447  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11662208;
+    B     0;
+    Tc    1153.85;
+    n     3.19498;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

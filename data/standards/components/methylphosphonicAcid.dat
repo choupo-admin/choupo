@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid  (CH5O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcid;
+formula     CH5O3P;
+InChIKey    YACKEPLHDIMKIO-UHFFFAOYSA-N;
+MW          96.022;      // g/mol
+Tb          585.88;      // K
+HvapTb      66286.4;      // J/mol
+Tm          382.11;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7553794  2236.4669  -115.007);
+    Trange        (382.1  605.9);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413557.5;      // J/mol ideal gas
+    vaporisation { dH_298 71592.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.01.009"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+}

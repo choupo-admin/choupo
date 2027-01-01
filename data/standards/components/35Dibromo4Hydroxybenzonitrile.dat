@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dibromo-4-hydroxybenzonitrile  (C7H3Br2NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dibromo4Hydroxybenzonitrile;
+formula     C7H3Br2NO;
+InChIKey    UPMXNNIRAGDFEH-UHFFFAOYSA-N;
+MW          276.915;      // g/mol
+Tc          914.32;      // K
+Pc          56.788;      // bar
+omega       0.9588;      // -
+Tb          659.69;      // K
+HvapTb      60868.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.035611  2222.9049  -108.085);
+    Trange        (470.0  679.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2539.6019 -1.9070006 0.00052706288);
+    Trange        (470.0  659.7);
+}
+surfaceTension
+{
+    A     0.069223298;
+    B     0;
+    Tc    1014.91;
+    n     1.17966;
+    Tmin  470.0;
+    Tmax  659.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

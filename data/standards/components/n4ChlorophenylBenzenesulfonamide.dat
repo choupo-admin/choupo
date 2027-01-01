@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)benzenesulfonamide  (C12H10ClNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4ChlorophenylBenzenesulfonamide;
+formula     C12H10ClNO2S;
+InChIKey    ANRCRHLXUCJAKV-UHFFFAOYSA-N;
+MW          267.727;      // g/mol
+Tb          744.87;      // K
+HvapTb      70690.8;      // J/mol
+Tm          394.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9745875  2366.9401  -148.498);
+    Trange        (394.6  764.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1853.7717 -1.8204999 0.00061448022);
+    Trange        (394.6  744.9);
+}
+surfaceTension
+{
+    A     0.074974503;
+    B     0;
+    Tc    1145.96;
+    n     1.92975;
+    Tmin  394.6;
+    Tmax  744.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104201.5;      // J/mol ideal gas
+    s_298     503.065;      // J/(mol K) absolute
+    vaporisation { dH_298 90297.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetaldehyde dibutyl acetal  (C10H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylAcetal;
+formula     C10H22O2;
+CAS         871-22-7;
+InChIKey    SWTCCCJQNPGXLQ-UHFFFAOYSA-N;
+MW          174.284;      // g/mol
+Tc          618.36;      // K
+Pc          20.586;      // bar
+omega       0.6150;      // -
+Tb          457.71;      // K
+HvapTb      43098.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.140603  1591.0795  -72.9118);
+    Trange        (200.0  477.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1144.6865 -1.178821 0.00046824062);
+    Trange        (200.0  457.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5091939  0.00121005  0);
+    Trange        (200.0  457.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.339692;
+        B     1329.3599;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4917672;
+        D     -0.00188509;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.7;
+    }
+}
+surfaceTension
+{
+    A     0.060548541;
+    B     0;
+    Tc    704.16;
+    n     1.65794;
+    Tmin  200.0;
+    Tmax  457.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.767964 1.1269843 -0.00065500066 1.4537052e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -519450.0;      // J/mol ideal-gas
+    s_298     558.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(1-butoxyethoxy)butane" "acetaldehyde, dibutyl acetal" "di-n-butyl acetal" "1,1-dibutoxyethane" "1,1-di-n-butoxyethane" "ethane, 1,1-dibutoxy-" "acetaldehyde dibutyl acetal" "6-methyl-5,7-dioxaundecane" "1,1'-(ethylidenebis(oxy))dibutane" "1,1'-(ethylidenebis(oxy))bisbutane" "butane, 1,1'-[ethylidenebis(oxy)]bis-" "1,1'-[ethylidenebis(oxy)]dibutane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-179120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

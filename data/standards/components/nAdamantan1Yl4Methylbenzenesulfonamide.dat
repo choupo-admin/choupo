@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -adamantan-1-yl-4-methylbenzenesulfonamide  (C17H23NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAdamantan1Yl4Methylbenzenesulfonamide;
+formula     C17H23NO2S;
+InChIKey    IECUQDHHXNQRJE-UHFFFAOYSA-N;
+MW          305.436;      // g/mol
+surfaceTension
+{
+    A     0.068166707;
+    B     0;
+    Tc    1153.85;
+    n     2.10284;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.54527 1.4427754 -0.00095370709 2.4766693e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

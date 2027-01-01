@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7-dihydroxy-2-(4-hydroxyphenyl)-4H-chromen-4-one  (C15H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        57Dihydroxy24Hydroxyphenyl4HChromen4One;
+formula     C15H10O5;
+InChIKey    KZNIFHPLKGYRTM-UHFFFAOYSA-N;
+MW          270.240;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

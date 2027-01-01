@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-4-sulfonic acid, 1,2,3,6-tetrahydro-2,6-dioxo-  (C4H4N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4SulfonicAcid1236Tetrahydro26Dioxo;
+formula     C4H4N2O5S;
+InChIKey    ZEIHTRKTOPAPIJ-UHFFFAOYSA-N;
+MW          192.145;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

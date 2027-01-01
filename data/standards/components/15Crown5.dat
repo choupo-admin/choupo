@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7,10,13-pentaoxacyclopentadecane  (C10H20O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Crown5;
+formula     C10H20O5;
+CAS         33100-27-5;
+InChIKey    VFTFKUDGYRBSAL-UHFFFAOYSA-N;
+MW          220.265;      // g/mol
+Tc          809.35;      // K
+Pc          32.283;      // bar
+omega       0.5465;      // -
+Tb          571.07;      // K
+HvapTb      58353.8;      // J/mol
+Tm          253.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5328105  2192.7785  -86.6996);
+    Trange        (253.0  591.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1426.4833 -0.92029962 0.0002397026);
+    Trange        (253.0  571.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5218433  0.00153289  0);
+    Trange        (253.0  571.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.80852;
+        B     3451.8706;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  253.0;
+        Tmax  571.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8335306;
+        D     -0.00016657;
+        E     0;
+        Tmin  253.0;
+        Tmax  571.1;
+    }
+}
+surfaceTension
+{
+    A     0.060640295;
+    B     0;
+    Tc    878.57;
+    n     0.901439;
+    Tmin  253.0;
+    Tmax  571.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.23 1.001 -0.0001695 -1.67e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -890510.0;      // J/mol ideal-gas
+    s_298     480.14;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group FCH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group O_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10,13-pentaoxacyclopentadecane" "15-crown-5 ether" "1,4,10,13-pentaoxacyclopentadecane" "15-crown 5-ether" "1,4,7,10,13pentaoxa-cyclopentadecane" "10caf7bc-91ec-44df-a9eb-501ea2c83e15" "15-crown-5(1,4,7,10,13-pentaoxacyclopentadecane)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300234g"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-474020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorthal monomethyl  (C9H4Cl4O4, CAS 887-54-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorthalMonomethyl;
+formula     C9H4Cl4O4;
+CAS         887-54-7;
+InChIKey    SXINVWXSZUQKSW-UHFFFAOYSA-N;
+MW          317.927;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (113.87 0.50562 -0.0002214 3.8e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group AC; count 2; } { group COOH; count 1; } { group ACCl; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group AC; count 2; } { group COOH; count 1; } { group ACCl; count 4; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Cl; count 4; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(chloranyl)-4-methoxycarbonyl-benzoic acid" "chlorthal-monomethyl" "monomethyl 2,3,5,6-tetrachloroterephthalate" "1,4-benzenedicarboxylic acid, 2,3,5,6-tetrachloro-, monomethyl ester" "monomethyl tetrachloroterephthalate" "dacthal monoacid" "chlorthal-monomethyl [iso]" "methyl 2,3,5,6-tetrachloroterephthalate" "tetrachloroterephthalic acid monomethyl ester" "2,3,5,6-tetrachloro-4-methoxycarbonylbenzoic acid" "2,3,5,6-tetrachloro-4-(methoxycarbonyl)benzoic acid" "2,3,5,6-tetrachloro-1,4-benzenedicarboxylic acid 4-methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -780420.0;      // J/mol ideal-gas
+    s_298     607.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-612840.0"; }
+}

@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Rutecarpine  (C18H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rutecarpine;
+formula     C18H13N3O;
+InChIKey    ACVGWSKVRYFWRP-UHFFFAOYSA-N;
+MW          287.322;      // g/mol
+Tm          532.20;      // K
+surfaceTension
+{
+    A     0.086182415;
+    B     0;
+    Tc    1153.85;
+    n     2.72493;
+    Tmin  532.2;
+    Tmax  562.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.12.004"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

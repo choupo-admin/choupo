@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: didodecyl 2,2'-oxydiacetate  (C28H54O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        didodecyl22Oxydiacetate;
+formula     C28H54O5;
+InChIKey    OXANPFLYLBGSQK-UHFFFAOYSA-N;
+MW          470.735;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1190.4402 -0.93282913 0.00028371735);
+    Trange        (290.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.507884  0.00114145  0);
+    Trange        (290.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.634983;
+        B     2614.9941;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6748476;
+        D     -0.00065242;
+        E     0;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069692274;
+    B     0;
+    Tc    1153.85;
+    n     2.52324;
+    Tmin  290.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1363296.5;      // J/mol ideal gas
+    s_298     1381.614;      // J/(mol K) absolute
+    vaporisation { dH_298 135247.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

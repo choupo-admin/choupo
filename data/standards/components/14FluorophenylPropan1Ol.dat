@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-fluorophenyl)propan-1-ol  (C9H11FO, CAS 701-47-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14FluorophenylPropan1Ol;
+formula     C9H11FO;
+CAS         701-47-3;
+InChIKey    CBNKDCZWGZSHNR-UHFFFAOYSA-N;
+MW          154.184;      // g/mol
+Tc          718.90;      // K
+Pc          34.159;      // bar
+omega       0.8365;      // -
+Tb          528.19;      // K
+HvapTb      54040.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.199 0.77212 -0.00047996 1.114e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group ACCH; count 1; } { group OH; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group ACCH; count 1; } { group ACF; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "alpha-ethyl-4-fluorobenzyl alcohol" "alpha-ethyl-p-fluorobenzyl alcohol" ".alpha.-ethyl-4-fluorobenzyl alcohol" "1-(4-fluorophenyl)-1-hydroxypropane" "benzenemethanol, .alpha.-ethyl-4-fluoro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -357650.0;      // J/mol ideal-gas
+    s_298     467.04;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-206390.0"; }
+}

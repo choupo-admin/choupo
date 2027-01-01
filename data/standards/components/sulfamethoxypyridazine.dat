@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfamethoxypyridazine  (C11H12N4O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfamethoxypyridazine;
+formula     C11H12N4O3S;
+InChIKey    VLYWMPOKSSWJAL-UHFFFAOYSA-N;
+MW          280.302;      // g/mol
+surfaceTension
+{
+    A     0.14957877;
+    B     0;
+    Tc    1153.85;
+    n     3.43284;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

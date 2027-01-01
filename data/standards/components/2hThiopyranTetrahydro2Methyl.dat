@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyltetrahydrothiopyran  (C6H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2hThiopyranTetrahydro2Methyl;
+formula     C6H12S;
+CAS         5161-16-0;
+InChIKey    VLBGYQISAJHVAD-UHFFFAOYSA-N;
+MW          116.222;      // g/mol
+Tc          670.63;      // K
+Pc          39.308;      // bar
+omega       0.2279;      // -
+Tb          432.67;      // K
+HvapTb      39558.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1803518  1578.8903  -54.4551);
+    Trange        (200.0  452.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1261.5355 -1.1166029 0.00039538877);
+    Trange        (200.0  432.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7574441  0.00157789  0);
+    Trange        (200.0  432.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.144699;
+        B     1343.0273;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  432.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6325022;
+        D     -0.00160519;
+        E     0;
+        Tmin  200.0;
+        Tmax  432.7;
+    }
+}
+surfaceTension
+{
+    A     0.066744255;
+    B     0;
+    Tc    670.63;
+    n     1.24465;
+    Tmin  200.0;
+    Tmax  432.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.434096 0.6184446 -0.00039364706 1.0140043e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -102995.0;      // J/mol ideal gas
+    s_298     363.767;      // J/(mol K) absolute
+    vaporisation { dH_298 45898.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylthiane" "tetrahydro-2-methyl-2h-thiopyran" "tetrahydromethyl-2h-thiopyran" "2-methyltetrahydro-2h-thiopyran" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

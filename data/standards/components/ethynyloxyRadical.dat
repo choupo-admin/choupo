@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethynyloxy radical  (C2HO, CAS 51095-15-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethynyloxyRadical;
+formula     C2HO;
+CAS         51095-15-9;
+InChIKey    QEJQAPYSVNHDJF-UHFFFAOYSA-N;
+role        gasOnly;
+MW          41.029;      // g/mol
+Tc          372.57;      // K
+Pc          75.746;      // bar
+omega       0.1965;      // -
+Tb          224.28;      // K
+HvapTb      25666.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.26 0.2226 -0.00027563 1.2179e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group tCH; count 1; } { group tC; count 1; } { group dO_oth; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "$l^{1}-oxidanylethyne" "ethynyloxy" "hcco" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15490.0;      // J/mol ideal-gas
+    s_298     262.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-9420.0"; }
+}

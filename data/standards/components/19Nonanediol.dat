@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,9-nonanediol  (C9H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        19Nonanediol;
+formula     C9H20O2;
+CAS         3937-56-2;
+InChIKey    ALVZNPYWJMLXKV-UHFFFAOYSA-N;
+MW          160.257;      // g/mol
+Tc          760.00;      // K
+Pc          24.000;      // bar
+omega       0.6420;      // -
+Tb          557.83;      // K
+HvapTb      66787.8;      // J/mol
+Tm          318.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6028865  1885.1383  -147.769);
+    Trange        (318.7  577.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1233.9962 -1.0523378 0.00033941502);
+    Trange        (318.7  557.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8926157  0.00336589  0);
+    Trange        (318.7  557.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.1961;
+        B     4933.4482;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.7;
+        Tmax  557.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1558632;
+        D     -0.00155564;
+        E     0;
+        Tmin  318.7;
+        Tmax  557.8;
+    }
+}
+surfaceTension
+{
+    A     0.05439109;
+    B     0;
+    Tc    760.00;
+    n     0.929311;
+    Tmin  318.7;
+    Tmax  557.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.589756 1.0187004 -0.00058930391 1.2962313e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -524197.0;      // J/mol ideal gas
+    s_298     601.629;      // J/(mol K) absolute
+    vaporisation { dH_298 141864.6; }
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 9; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane-1,9-diol" "nonamethylene glycol" "1,9-dihydroxynonane" ".alpha.,.omega.-nonanediol" "alpha,omega-nonanediol" "r903" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2013.06.048"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.08.019"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800356x"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

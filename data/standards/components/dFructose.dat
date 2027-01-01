@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-fructose  (C6H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dFructose;
+formula     C6H12O6;
+InChIKey    BJHIKXHVCXFQLS-UYFOZJQFSA-N;
+MW          180.156;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2320.9913 -3.1870829 0.0014466385);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2186484  0.003011234  -1.5731e-06);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.18139667;
+    B     0;
+    Tc    1153.85;
+    n     3.19079;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.05021 0.67481275 -0.00028611929 9.6398839e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.07.003"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

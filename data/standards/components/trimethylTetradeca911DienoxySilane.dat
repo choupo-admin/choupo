@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl(tetradeca-9,11-dienoxy)silane  (C17H34OSi, CAS 68516-30-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylTetradeca911DienoxySilane;
+formula     C17H34OSi;
+CAS         68516-30-3;
+InChIKey    PXNGSVGFGMWPNX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          282.543;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group CH=CH; count 2; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 9; } { group dCH; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e,z)-trimethyl(9,11-tetradecadienyloxy)silane" "silane, trimethyl[(9z,11e)-9,11-tetradecadienyloxy]-" "silane, trimethyl[(9z,11e)-9,11-tetradecadien-1-yloxy]-" "trimethyl-[(9e,11e)-tetradeca-9,11-dienoxy]silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

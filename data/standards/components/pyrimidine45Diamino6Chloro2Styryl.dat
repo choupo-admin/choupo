@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-6-chloro-2-styryl-  (C12H11ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino6Chloro2Styryl;
+formula     C12H11ClN4;
+InChIKey    DOWNAGDDLNPMQL-UHFFFAOYSA-N;
+MW          246.698;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

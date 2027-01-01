@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(2-chloro-3-pyridinyl)carbonyl]-1,2-dihydro-2-quinolinecarbonitrile  (C16H10ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Chloro3PyridinylCarbonyl12Dihydro2Quinolinecarbonitrile;
+formula     C16H10ClN3O;
+InChIKey    MKVWZMYDARPZDH-UHFFFAOYSA-N;
+MW          295.726;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7360721  0.0012535  0);
+    Trange        (490.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9130132;
+        D     -3.819e-05;
+        E     0;
+        Tmin  490.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.087077335;
+    B     0;
+    Tc    1153.85;
+    n     2.44897;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

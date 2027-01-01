@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dichloropentane  (C5H10Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dichloropentane;
+formula     C5H10Cl2;
+CAS         1674-33-5;
+InChIKey    PPLBPDUKNRCHGG-UHFFFAOYSA-N;
+MW          141.035;      // g/mol
+Tc          623.11;      // K
+Pc          32.137;      // bar
+omega       0.3404;      // -
+Tb          421.66;      // K
+HvapTb      39747.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2505855  1543.1203  -58.1358);
+    Trange        (200.0  441.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1376.8672 -1.0624586 0.00033681537);
+    Trange        (200.0  421.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.064707  0.00094514  0);
+    Trange        (200.0  421.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.264677;
+        B     1327.8044;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6516304;
+        D     -0.00160498;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+surfaceTension
+{
+    A     0.060849169;
+    B     0;
+    Tc    648.71;
+    n     1.16107;
+    Tmin  200.0;
+    Tmax  421.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.2135088 0.60029351 -0.00039569584 1.0929686e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215879.5;      // J/mol ideal gas
+    s_298     424.394;      // J/(mol K) absolute
+    vaporisation { dH_298 45587.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(chloranyl)pentane" "pentane, 1,2-dichloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

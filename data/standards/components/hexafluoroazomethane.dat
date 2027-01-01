@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexafluoroazomethane  (C2F6N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexafluoroazomethane;
+formula     C2F6N2;
+InChIKey    YDBRUXDOAMOVPN-UHFFFAOYSA-N;
+MW          166.024;      // g/mol
+Tc          323.08;      // K
+Pc          27.585;      // bar
+omega       0.3879;      // -
+Tb          223.97;      // K
+HvapTb      17678.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8046276  783.99522  -17.5997);
+    Trange        (200.0  244.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.097166;
+        B     723.25018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3155154;
+        D     -0.00459243;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.9116788 0.50370797 -0.00051379807 1.8514705e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

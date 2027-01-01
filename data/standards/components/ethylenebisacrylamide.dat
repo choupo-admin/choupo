@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylenebisacrylamide  (C8H12N2O2, CAS 2956-58-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylenebisacrylamide;
+formula     C8H12N2O2;
+CAS         2956-58-3;
+InChIKey    AYGYHGXUJBFUJU-UHFFFAOYSA-N;
+MW          168.196;      // g/mol
+Tc          780.30;      // K
+Pc          32.653;      // bar
+omega       0.9601;      // -
+Tb          584.08;      // K
+HvapTb      58426.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.932 0.8202 -0.000517 1.2172e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 2; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group CdO; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[2-(prop-2-enoylamino)ethyl]prop-2-enamide" "ethylene bis acrylamide" "n,n-ethylenebisacrylamide" "n,n'-ethylenebisacrylamide" "ethylene bisacrylamide" "n,n'-ethylenebis(acrylamide)" "n,n'-dimethylenebis(acrylamide)" "n,n'-bisacryloyl-1,2-diaminoethane" "n,n'-bis(acryloyl)-1,2-diaminoethane" "2-propenamide,n,n'-1,2-ethanediylbis-" "2-propenamide, n,n'-1,2-ethanediylbis-" "n,n'-(ethane-1,2-diyl)diacrylamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -75810.0;      // J/mol ideal-gas
+    s_298     593.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=113100.0"; }
+}

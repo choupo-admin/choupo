@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Aminocyclopentanecarboxylic acid  (C6H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1AminocyclopentanecarboxylicAcid;
+formula     C6H11NO2;
+InChIKey    NILQLFBWTXNUOE-UHFFFAOYSA-N;
+MW          129.159;      // g/mol
+Tc          758.53;      // K
+Pc          49.384;      // bar
+omega       0.7287;      // -
+Tb          534.50;      // K
+HvapTb      61616.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9765491  2193.2959  -93.2625);
+    Trange        (200.0  554.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.1676611 0.58573664 -0.00034574014 7.4039285e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429986.0;      // J/mol ideal gas
+    s_298     437.753;      // J/(mol K) absolute
+    vaporisation { dH_298 83596.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-3-pyrazoline-5-one  (C4H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl3Pyrazoline5One;
+formula     C4H6N2O;
+InChIKey    WGVHNCAJPFIFCR-UHFFFAOYSA-N;
+MW          98.105;      // g/mol
+Tc          844.37;      // K
+Pc          74.702;      // bar
+omega       0.5911;      // -
+Tb          563.81;      // K
+HvapTb      61938.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7641591  2224.7933  -96.2666);
+    Trange        (440.0  583.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7088843  0.00190509  0);
+    Trange        (440.0  563.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

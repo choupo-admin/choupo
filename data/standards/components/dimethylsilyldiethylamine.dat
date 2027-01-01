@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylsilyldiethylamine  (C6H16NSi, CAS 13686-66-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylsilyldiethylamine;
+formula     C6H16NSi;
+CAS         13686-66-3;
+InChIKey    ADTGAVILDBXARD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          130.286;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethylamino(dimethyl)silicon" "n,n-diethyl-1,1-dimethylsilylamine" "silanamine, n,n-diethyl-1,1-dimethyl-" "(diethylamino)dimethylsilyl" "n,n-diethyl-1,1-dimethylsilanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

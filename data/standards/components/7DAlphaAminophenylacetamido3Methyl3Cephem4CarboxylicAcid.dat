@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-[D-(-)-.alpha.-aminophenylacetamido]-3-methyl-3-cephem-4-carboxylic acid  (C16H17N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7DAlphaAminophenylacetamido3Methyl3Cephem4CarboxylicAcid;
+formula     C16H17N3O4S;
+InChIKey    ZAIPMKNFIOOWCQ-UEKVPHQBSA-N;
+MW          347.389;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-didecylbenzene  (C26H46)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenePDidecyl;
+formula     C26H46;
+CAS         2655-95-0;
+InChIKey    LVYZEGXWMAKHQM-UHFFFAOYSA-N;
+MW          358.654;      // g/mol
+Tc          874.24;      // K
+Pc          8.661;      // bar
+omega       0.8011;      // -
+Tb          711.65;      // K
+HvapTb      68430.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9618118  2217.5547  -151.113);
+    Trange        (200.0  731.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1121.3101 -0.98975252 0.00032415465);
+    Trange        (200.0  711.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2644989  0.0011101  0);
+    Trange        (200.0  711.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.084837;
+        B     2640.4058;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  711.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6044638;
+        D     -0.00095011;
+        E     0;
+        Tmin  200.0;
+        Tmax  711.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-121.12955 2.7265893 -0.0017646978 4.6571045e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -348347.5;      // J/mol ideal gas
+    s_298     1059.328;      // J/(mol K) absolute
+    vaporisation { dH_298 124684.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 16; } { group ACH; count 4; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group ACH; count 4; } { group ACCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group dCH_ring; count 4; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-didecylbenzene" "benzene, 1,4-didecyl-" "benzene,4-didecyl-" "1,4-di-n-decylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diheptyl adipate  (C20H38O4, CAS 14697-48-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diheptylAdipate;
+formula     C20H38O4;
+CAS         14697-48-4;
+InChIKey    SITULKFUBJXOJH-UHFFFAOYSA-N;
+MW          342.52;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.526 1.79424 -0.000875 1.126e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diheptyl hexanedioate" "hexanedioic acid, diheptyl ester" "hexanedioic acid, 1,6-diheptyl ester" "diheptyl hexane-1,6-dioate" "hexanedioic acid,1,6-diheptyl ester" "adipicacid, diheptyl ester (7ci,8ci); hexanedioic acid, diheptyl ester (9ci);di-n-heptyl adipate; diheptyl adipate; diheptyl hexanedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1090690.0;      // J/mol ideal-gas
+    s_298     1037.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-503220.0"; }
+}

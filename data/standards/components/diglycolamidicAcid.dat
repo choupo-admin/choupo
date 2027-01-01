@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diglycolamidic acid  (C4H7NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diglycolamidicAcid;
+formula     C4H7NO4;
+InChIKey    WBZVQGYKIVWFGQ-UHFFFAOYSA-N;
+MW          133.103;      // g/mol
+Tc          870.78;      // K
+Pc          50.299;      // bar
+omega       1.0425;      // -
+Tb          639.79;      // K
+HvapTb      78157.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8860248  2388.0409  -150.463);
+    Trange        (200.0  659.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0420428  0.00167371  0);
+    Trange        (200.0  639.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.724797;
+        B     3922.7712;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  639.8;
+    }
+}
+surfaceTension
+{
+    A     0.10126073;
+    B     0;
+    Tc    984.28;
+    n     1.50596;
+    Tmin  200.0;
+    Tmax  639.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

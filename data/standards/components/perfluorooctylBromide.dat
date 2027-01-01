@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromoperfluorooctane  (C8BrF17)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorooctylBromide;
+formula     C8BrF17;
+CAS         423-55-2;
+InChIKey    WTWWXOGTJWMJHI-UHFFFAOYSA-N;
+MW          498.958;      // g/mol
+Tc          544.86;      // K
+Pc          15.623;      // bar
+omega       0.6915;      // -
+Tb          417.00;      // K
+HvapTb      39273.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9309995  1306.0383  -84.2717);
+    Trange        (280.0  437.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2762.3688 -3.2943677 0.0014524933);
+    Trange        (280.0  417.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7616918  0.00134039  0);
+    Trange        (280.0  417.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.641682;
+        B     1586.3784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  417.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.270541;
+        D     -0.00164045;
+        E     0;
+        Tmin  280.0;
+        Tmax  417.0;
+    }
+}
+surfaceTension
+{
+    A     0.044247795;
+    B     0;
+    Tc    641.53;
+    n     1.50531;
+    Tmin  280.0;
+    Tmax  417.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-88.43 2.009 -0.002136 7.885e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3585990.0;      // J/mol ideal-gas
+    s_298     746.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 8; } { group F; count 17; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecakis(fluoranyl)octane" "perflubron" "1-bromoperfluorooctane" "1-bromoheptadecafluorooctane" "imagent gi" "perfluoro-n-octyl bromide" "perfluorooctylbromide" "pfob" "oxygent" "liquivent" "oxygent ca" "long's compound" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050056e"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2006.11.012 doi:10.1021/je050056e"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060199g"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3258250.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

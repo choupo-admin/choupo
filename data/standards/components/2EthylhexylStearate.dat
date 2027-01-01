@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylhexyl stearate  (C26H52O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylhexylStearate;
+formula     C26H52O2;
+CAS         22047-49-0;
+InChIKey    OPJWPPVYCOPDCM-UHFFFAOYSA-N;
+MW          396.700;      // g/mol
+Tc          862.87;      // K
+Pc          7.301;      // bar
+omega       0.6765;      // -
+Tb          704.41;      // K
+HvapTb      69379.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9720468  2154.0188  -161.336);
+    Trange        (300.0  724.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1089.8794 -0.8884305 0.00033385627);
+    Trange        (300.0  704.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.358279  0.0011609  0);
+    Trange        (300.0  704.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.044035;
+        B     2616.4169;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  704.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.590346;
+        D     -0.0009761;
+        E     0;
+        Tmin  300.0;
+        Tmax  704.4;
+    }
+}
+surfaceTension
+{
+    A     0.053162973;
+    B     0;
+    Tc    1083.71;
+    n     2.01646;
+    Tmin  300.0;
+    Tmax  704.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.619372 2.8215863 -0.0017061041 4.0537362e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894773.0;      // J/mol ideal gas
+    s_298     1213.771;      // J/(mol K) absolute
+    vaporisation { dH_298 126412.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 20; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 20; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 21; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethylhexyl octadecanoate" "octadecanoic acid, 2-ethylhexyl ester" "ethylhexyl stearate" "agn-pc-00l26c" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2018.10.012"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2018.10.012"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

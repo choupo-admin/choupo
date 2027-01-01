@@ -75,8 +75,48 @@ groups { unifac ( { group CF2; count 4; } ); joback ( { group rC; count 4; } { g
     unifacDortmund ( { group CF2; count 4; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
+InChIKey    BCCOBQSFUDVTJQ-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.137175;
+        B     999.31189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  270.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5380398;
+        D     -0.00424496;
+        E     0;
+        Tmin  240.0;
+        Tmax  270.0;
+    }
+}
+surfaceTension
+{
+    A     0.36907813;
+    B     0;
+    Tc    412.63;
+    n     3.07519;
+    Tmin  240.0;
+    Tmax  270.0;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     uniquac
     {
         origin        definition;

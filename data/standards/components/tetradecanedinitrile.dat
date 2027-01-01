@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecanedinitrile  (C14H24N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecanedinitrile;
+formula     C14H24N2;
+CAS         7735-44-6;
+InChIKey    JTOFSXGLSGTDCB-UHFFFAOYSA-N;
+MW          220.360;      // g/mol
+Tc          831.68;      // K
+Pc          14.657;      // bar
+omega       0.9559;      // -
+Tb          658.95;      // K
+HvapTb      64136.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1209503  2195.0537  -125.556);
+    Trange        (310.0  679.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1182.9003 -0.94682841 0.00028417877);
+    Trange        (310.0  659.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6987319  0.00145962  0);
+    Trange        (310.0  659.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.22814;
+        B     2388.1851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  659.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.494712;
+        D     -0.00099915;
+        E     0;
+        Tmin  310.0;
+        Tmax  659.0;
+    }
+}
+surfaceTension
+{
+    A     0.060010192;
+    B     0;
+    Tc    1013.77;
+    n     1.54047;
+    Tmin  310.0;
+    Tmax  659.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.988175 1.5811328 -0.0010168273 2.5897252e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -14011.0;      // J/mol ideal gas
+    s_298     728.330;      // J/(mol K) absolute
+    vaporisation { dH_298 100267.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,12-dicyanododecane" "tetradecandinitril" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

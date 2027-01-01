@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pentyn-1-ol  (C5H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Pentyn1Ol;
+formula     C5H8O;
+CAS         5390-04-5;
+InChIKey    CRWVOXFUXPYTRK-UHFFFAOYSA-N;
+MW          84.118;      // g/mol
+Tc          603.05;      // K
+Pc          47.042;      // bar
+omega       0.6366;      // -
+Tb          419.96;      // K
+HvapTb      46187.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6764152  1594.8275  -78.511);
+    Trange        (200.0  440.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1223.3327 -1.1595495 0.00043587651);
+    Trange        (200.0  420.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4933847  0.00253733  0);
+    Trange        (200.0  420.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.462322;
+        B     2302.377;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  420.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4426336;
+        D     -0.00113912;
+        E     0;
+        Tmin  200.0;
+        Tmax  420.0;
+    }
+}
+surfaceTension
+{
+    A     0.063356115;
+    B     0;
+    Tc    646.10;
+    n     1.08018;
+    Tmin  200.0;
+    Tmax  420.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.104821 0.56871435 -0.00039110647 1.1128421e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -7635.0;      // J/mol ideal gas
+    s_298     373.221;      // J/(mol K) absolute
+    vaporisation { dH_298 56450.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pent-4-yn-1-ol" "1-pentyn-5-ol" "4-pentyne-1-ol" "agn-pc-0cqx2t" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

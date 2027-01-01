@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Heptanamine  (C7H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminoheptane;
+formula     C7H17N;
+CAS         16751-59-0;
+InChIKey    CLJMMQGDJNYDER-UHFFFAOYSA-N;
+MW          115.220;      // g/mol
+Tc          583.67;      // K
+Pc          30.024;      // bar
+omega       0.4909;      // -
+Tb          410.06;      // K
+HvapTb      39371.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1572695  1409.2335  -70.6139);
+    Trange        (200.0  430.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1115.3009 -1.3555462 0.00062387594);
+    Trange        (200.0  410.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0549753  0.00198159  0);
+    Trange        (200.0  410.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.047322;
+        B     1510.4082;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.503693;
+        D     -0.00162805;
+        E     0;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+surfaceTension
+{
+    A     0.060287596;
+    B     0;
+    Tc    630.86;
+    n     1.39955;
+    Tmin  200.0;
+    Tmax  410.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.900988 0.85884448 -0.00051069549 1.1839828e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -169356.5;      // J/mol ideal gas
+    s_298     468.899;      // J/(mol K) absolute
+    vaporisation { dH_298 46822.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "heptan-4-amine" "4-heptylamine" "4-heptanamine" "1-propylbutylamine" "1-propylbutanamine" "butylamine, 1-propyl-" "hept-4-ylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

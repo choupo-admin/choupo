@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6,7-diethoxy-4-ethoxycarboxy-5,6,7,8-tetrahydro-  (C13H20N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine67Diethoxy4Ethoxycarboxy5678Tetrahydro;
+formula     C13H20N4O5;
+InChIKey    DVNLFUOGRLEBKU-UHFFFAOYSA-N;
+MW          312.326;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

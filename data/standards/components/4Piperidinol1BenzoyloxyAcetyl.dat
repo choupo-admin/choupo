@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Piperidinol, 1-[(benzoyloxy)acetyl]-  (C14H17NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Piperidinol1BenzoyloxyAcetyl;
+formula     C14H17NO4;
+InChIKey    YVWZWRFAFZRJGU-UHFFFAOYSA-N;
+MW          263.293;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1671.5758 -1.6623482 0.00062450844);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.985552  0.00084646  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10301364;
+    B     0;
+    Tc    1153.85;
+    n     2.64036;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

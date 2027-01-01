@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl (1,2,3,6-tetrahydro-2,6-dioxopyrimidin-4-yl)carboxylate  (C6H6N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl1236Tetrahydro26Dioxopyrimidin4YlCarboxylate;
+formula     C6H6N2O4;
+InChIKey    UUTDWTOZAWFKFW-UHFFFAOYSA-N;
+MW          170.124;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

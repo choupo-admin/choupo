@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-diphenylimidazolidine-2,4-dione  (C15H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Diphenylimidazolidine24Dione;
+formula     C15H12N2O2;
+InChIKey    CXOFVDLJLONNDW-UHFFFAOYSA-N;
+MW          252.273;      // g/mol
+Tc          1018.76;      // K
+Pc          36.686;      // bar
+omega       0.8841;      // -
+Tb          749.44;      // K
+HvapTb      69801.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8765229  2308.1592  -153.143);
+    Trange        (570.0  769.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6641946  0.0012752  0);
+    Trange        (570.0  749.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

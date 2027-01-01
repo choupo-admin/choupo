@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,4,4,4-Hexafluoro-2-butyne  (C4F6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexafluoro2Butyne;
+formula     C4F6;
+CAS         692-50-2;
+InChIKey    WBCLXFIDEDJGCC-UHFFFAOYSA-N;
+MW          162.032;      // g/mol
+Tb          243.57;      // K
+HvapTb      22023.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1495799  885.57485  -29.864);
+    Trange        (200.0  263.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3214.0565 -9.376934 0.0090665923);
+    Trange        (200.0  243.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6805518  0.00219094  0);
+    Trange        (200.0  243.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.174673;
+        B     831.37592;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  243.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4140498;
+        D     -0.00444776;
+        E     0;
+        Tmin  200.0;
+        Tmax  243.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.586352 0.78308667 -0.00085967448 3.4287706e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1047750.0;      // J/mol ideal-gas
+    s_298     396.01;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C_C; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CtripleC; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group tC; count 2; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,4,4,4-hexakis(fluoranyl)but-2-yne" "butyne 06" "bis(trifluoromethyl)acetylene" "1,1,1,4,4,4-hexafluorobut-2-yne" "2-butyne, 1,1,1,4,4,4-hexafluoro-" "perfluoro-2-butyne" "hexafluorobut-2-yne" "1,1,1,4,4,4-hexafluoro-2-butyne" "2-butyne, hexafluoro- (6ci,7ci)" "1,1,1,4,4,4-hexafluoro-but-2-yne" "2-butyne,1,1,1,4,4,4-hexafluoro-" "2-butyne,hexafluoro- (6ci,7ci);1,1,1,4,4,4-hexafluoro-2-butyne;bis(trifluoromethyl)acetylene;hexafluoro-2-butyne;perfluoro-2-butyne;1,1,1,4,4,4-hexafluorobut-2-yne;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-977580.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

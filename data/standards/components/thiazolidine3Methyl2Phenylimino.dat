@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidine, 3-methyl-2-phenylimino-  (C10H12N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidine3Methyl2Phenylimino;
+formula     C10H12N2S;
+InChIKey    GACCHRZLNADJNW-UHFFFAOYSA-N;
+MW          192.280;      // g/mol
+Tc          862.42;      // K
+Pc          31.036;      // bar
+omega       0.5236;      // -
+Tb          607.94;      // K
+HvapTb      61848.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4424112  2251.9333  -100.365);
+    Trange        (200.0  627.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1495.7397 -1.2242251 0.00038797605);
+    Trange        (200.0  607.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

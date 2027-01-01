@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-2-carboxylic acid, 5-hydroxy-4-oxo-  (C6H4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran2CarboxylicAcid5Hydroxy4Oxo;
+formula     C6H4O5;
+InChIKey    UUUICOMMFFTCHS-UHFFFAOYSA-N;
+MW          156.093;      // g/mol
+Tc          865.64;      // K
+Pc          65.564;      // bar
+omega       1.1157;      // -
+Tb          631.11;      // K
+HvapTb      72889.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6903247  2295.8566  -141.029);
+    Trange        (200.0  651.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.537246 0.47380243 -0.00031096441 7.0603685e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

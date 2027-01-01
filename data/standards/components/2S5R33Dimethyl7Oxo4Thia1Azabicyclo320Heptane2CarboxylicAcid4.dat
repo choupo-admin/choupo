@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2S,5R)-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid 4,4-dioxide  (C8H11NO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2S5R33Dimethyl7Oxo4Thia1Azabicyclo320Heptane2CarboxylicAcid4;
+formula     C8H11NO5S;
+InChIKey    FKENQMMABCRJMK-RITPCOANSA-N;
+MW          233.238;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

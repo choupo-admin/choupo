@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-diyldioxy)diethanol  (C8H14O4, CAS 1606-85-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24DiyldioxyDiethanol;
+formula     C8H14O4;
+CAS         1606-85-5;
+InChIKey    IXAWTPMDMPUGLV-UHFFFAOYSA-N;
+MW          174.196;      // g/mol
+Tc          792.69;      // K
+Pc          35.600;      // bar
+omega       1.4842;      // -
+Tb          620.84;      // K
+HvapTb      73732.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (74.756 0.5556 -0.00015806 -2.702e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group C_C; count 1; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2O; count 2; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group tC; count 2; } { group OH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[4-(2-hydroxyethyloxy)but-2-ynoxy]ethanol" "1,4-bis(2-hydroxyethoxy)-2-butyne" "2-[4-(2-hydroxyethoxy)but-2-ynoxy]ethanol" "2,2'-(but-2-yne-1,4-diylbis(oxy))diethanol" "2-[4-(2-hydroxyethoxy)but-2-ynyloxy]ethan-1-ol" "ethanol, 2,2'-(2-butyne-1,4-diylbis(oxy))bis-" "ethanol, 2,2'-[2-butyne-1,4-diylbis(oxy)]bis-" "1,4-butynediol, ethoxylated" "2,2'-but-2-ynylenedioxydiethanol" "3,8-dioxa-5-decyne-1,10-diol" "ethanol,2'-(2-butynylenedioxy)di-" "1,4-di(2-hydroxyethoxy)-2-butyne" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -505050.0;      // J/mol ideal-gas
+    s_298     563.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-264360.0"; }
+}

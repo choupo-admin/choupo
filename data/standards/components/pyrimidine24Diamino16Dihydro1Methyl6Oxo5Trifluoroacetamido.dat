@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-1,6-dihydro-1-methyl-6-oxo-5-trifluoroacetamido-  (C7H8F3N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino16Dihydro1Methyl6Oxo5Trifluoroacetamido;
+formula     C7H8F3N5O2;
+InChIKey    XXXDROUZLVYCJE-UHFFFAOYSA-N;
+MW          251.168;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.841087 0.8327709 -0.00053361234 1.0998124e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

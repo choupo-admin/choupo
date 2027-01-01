@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[tris(hydroxymethyl)methyl]-3-amino-2-hydroxypropane sulfonic acid  (C7H17NO7S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nTrisHydroxymethylMethyl3Amino2HydroxypropaneSulfonicAcid;
+formula     C7H17NO7S;
+InChIKey    RZQXOGQSPBYUKH-UHFFFAOYSA-N;
+MW          259.273;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

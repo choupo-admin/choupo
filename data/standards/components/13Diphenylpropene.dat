@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-diphenylpropene  (C15H14, CAS 5209-18-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Diphenylpropene;
+formula     C15H14;
+CAS         5209-18-7;
+InChIKey    AIMDYNJRXHEXEL-KPKJPENVSA-N;
+MW          194.277;      // g/mol
+Tc          845.82;      // K
+Pc          26.461;      // bar
+omega       0.4886;      // -
+Tb          600.32;      // K
+HvapTb      53494.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.739 1.291 -0.0009384 2.657e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(e)-3-phenylprop-1-enyl]benzene" "1,1'-prop-1-ene-1,3-diyldibenzene" "benzene, 1,1'-(1-propene-1,3-diyl)bis-" "propene,3-diphenyl-" "[(e)-3-phenyl-prop-1-enyl]-benzene" "benzene,1'-(1-propene-1,3-diyl)bis-" "benzene, 1,1'-(1-propene-1,3-diyl)bis-, (e)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   237350.0;      // J/mol ideal-gas
+    s_298     520.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=380460.0"; }
+}

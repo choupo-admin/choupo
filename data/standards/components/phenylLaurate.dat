@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl laurate  (C18H28O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylLaurate;
+formula     C18H28O2;
+CAS         4228-00-6;
+InChIKey    ZPORCTAUIXXZAI-UHFFFAOYSA-N;
+MW          276.420;      // g/mol
+Tc          780.31;      // K
+Pc          14.680;      // bar
+omega       0.8761;      // -
+Tb          613.19;      // K
+HvapTb      64972.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4974932  2235.3722  -115.532);
+    Trange        (300.0  633.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1218.5629 -1.0137137 0.00031768317);
+    Trange        (300.0  613.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8957264  0.00118094  0);
+    Trange        (300.0  613.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.826909;
+        B     2386.1506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  613.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7110996;
+        D     -0.00075332;
+        E     0;
+        Tmin  300.0;
+        Tmax  613.2;
+    }
+}
+surfaceTension
+{
+    A     0.053387408;
+    B     0;
+    Tc    943.37;
+    n     1.46304;
+    Tmin  300.0;
+    Tmax  613.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.854095 1.7862469 -0.0011728342 3.1089502e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486026.0;      // J/mol ideal gas
+    s_298     817.526;      // J/(mol K) absolute
+    vaporisation { dH_298 96789.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenyl dodecanoate" "dodecanoic acid, phenyl ester" "lauric acid, phenyl ester" "dodecanoic acid, phenylester" "lauricacid, phenyl ester (6ci,7ci,8ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

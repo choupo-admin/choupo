@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzenedisulfonic acid, 2,3-dibromo-5,6-dihydroxy-  (C6H4Br2O8S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14BenzenedisulfonicAcid23Dibromo56Dihydroxy;
+formula     C6H4Br2O8S2;
+InChIKey    KMYZXHZOKKBNKI-UHFFFAOYSA-N;
+MW          428.018;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

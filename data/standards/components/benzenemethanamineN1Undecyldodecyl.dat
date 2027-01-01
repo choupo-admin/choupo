@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenemethanamine, n-(1-undecyldodecyl)-  (C30H55N, CAS 71550-31-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenemethanamineN1Undecyldodecyl;
+formula     C30H55N;
+CAS         71550-31-7;
+InChIKey    SDIVGRTZBGCYQC-UHFFFAOYSA-N;
+MW          429.777;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.179 2.85704 -0.0016912 3.813e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 20; } { group ACH; count 5; } { group ACCH2; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 20; } { group CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 21; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(phenylmethyl)tricosan-12-amine" "n-(phenylmethyl)-1-undecyl-1-dodecanamine" "n-benzyltricosan-12-amine" "n-(phenylmethyl)-12-tricosanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377810.0;      // J/mol ideal-gas
+    s_298     1249.29;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=401080.0"; }
+}

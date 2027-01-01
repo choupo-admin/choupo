@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-tert-leucine  (C6H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlTertLeucine;
+formula     C6H13NO2;
+CAS         33105-81-6;
+InChIKey    NPDBDJFLKKQMCM-UHFFFAOYSA-N;
+MW          131.175;      // g/mol
+Tc          710.55;      // K
+Pc          38.057;      // bar
+omega       0.7327;      // -
+Tb          510.46;      // K
+HvapTb      58629.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0469352  2162.3213  -81.527);
+    Trange        (370.0  530.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.58707;
+        D     -0.0010753;
+        E     0;
+        Tmin  370.0;
+        Tmax  510.5;
+    }
+}
+surfaceTension
+{
+    A     0.044069051;
+    B     0;
+    Tc    785.32;
+    n     0.740154;
+    Tmin  370.0;
+    Tmax  510.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5069203 0.71239044 -0.00039655163 7.6349765e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -493662.5;      // J/mol ideal gas
+    s_298     461.320;      // J/(mol K) absolute
+    vaporisation { dH_298 74088.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3,3-dimethyl-butanoic acid" "2-amino-3,3-dimethylbutanoic acid" "t-butylglycine" "tert-butylglycine" "3-methyl valine" "dl-tert-butylglycine" "tert-leucine" "3-methylvaline" "dl-t-butylglycine" "2-amino-3,3-dimethyl-butyric acid" "h-dl-tle-oh" "h-tbu-dl-gly-oh" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

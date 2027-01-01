@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentachlorobenzenamine  (C6H2Cl5N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentachloroaniline;
+formula     C6H2Cl5N;
+CAS         527-20-8;
+InChIKey    KHCZSJXTDDHLGJ-UHFFFAOYSA-N;
+MW          265.339;      // g/mol
+Tc          878.21;      // K
+Pc          36.029;      // bar
+omega       0.6712;      // -
+Tb          627.45;      // K
+HvapTb      52184.1;      // J/mol
+Tm          508.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7937177  2072.4919  -80.3316);
+    Trange        (508.5  647.5);
+}
+surfaceTension
+{
+    A     0.058592665;
+    B     0;
+    Tc    965.31;
+    n     1.2171;
+    Tmin  508.5;
+    Tmax  627.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (49.270488 0.64172187 -0.00058687082 2.0533433e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43150.0;      // J/mol ideal gas
+    s_298     424.574;      // J/(mol K) absolute
+    vaporisation { dH_298 82399.0; }
+}
+groups
+{
+    unifac ( { group ACNH2; count 1; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACNH2; count 1; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group Cl; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(chloranyl)aniline" "2,3,4,5,6-pentachloroaniline" "pentachloroaminobenzene" "benzenamine, 2,3,4,5,6-pentachloro-" "pca (van)" "2,3,4,5,6-pentachlorobenzenamine" "aniline, 2,3,4,5,6-pentachloro-" "2,4,5,6-pentachloroaniline" "2,4,5,6-pentachlorobenzenamine" "aniline,3,4,5,6-pentachloro-" "2,3,4,5,6-pentachlorophenylamine" "benzenamine,3,4,5,6-pentachloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.09.023"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

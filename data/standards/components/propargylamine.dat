@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Propyn-1-amine  (C3H5N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propargylamine;
+formula     C3H5N;
+CAS         2450-71-7;
+InChIKey    JKANAVGODYYCQF-UHFFFAOYSA-N;
+MW          55.080;      // g/mol
+Tc          560.70;      // K
+Pc          59.081;      // bar
+omega       0.2602;      // -
+Tb          352.08;      // K
+HvapTb      34356.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4174931  1344.4415  -47.3389);
+    Trange        (200.0  372.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1262.3771 -1.7154475 0.00088096092);
+    Trange        (200.0  352.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4596298  0.00155893  0);
+    Trange        (200.0  352.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.46854;
+        B     1160.6564;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  352.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1843574;
+        D     -0.00153868;
+        E     0;
+        Tmin  200.0;
+        Tmax  352.1;
+    }
+}
+surfaceTension
+{
+    A     0.085333038;
+    B     0;
+    Tc    560.70;
+    n     1.31807;
+    Tmin  200.0;
+    Tmax  352.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.239566 0.42773556 -0.00030367181 8.7861222e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   222676.0;      // J/mol ideal gas
+    s_298     291.267;      // J/(mol K) absolute
+    vaporisation { dH_298 36897.0; }
+}
+groups
+{
+    unifac ( { group CH2NH2; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-yn-1-amine" "2-propynylamine" "2-propyn-1-amine" "2-propyn-1-thiol" "3-amino-1-propyne" "jkanavgodyycqf-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

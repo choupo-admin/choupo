@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl N,N'-(ethane-1,2-diyl)bis(P-phenylphosphonamidate)  (C26H26N2O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylNNEthane12DiylBisPPhenylphosphonamidate;
+formula     C26H26N2O6P2;
+InChIKey    VAEJJWFNYGDFDQ-UHFFFAOYSA-N;
+MW          524.450;      // g/mol
+Tm          412.36;      // K
+surfaceTension
+{
+    A     0.12024908;
+    B     0;
+    Tc    1153.85;
+    n     3.63827;
+    Tmin  412.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5010565"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

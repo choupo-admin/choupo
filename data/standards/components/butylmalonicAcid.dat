@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butylmalonic acid  (C7H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butylmalonicAcid;
+formula     C7H12O4;
+CAS         534-59-8;
+InChIKey    MCRZWYDXIGCFKO-UHFFFAOYSA-N;
+MW          160.169;      // g/mol
+Tc          760.74;      // K
+Pc          34.440;      // bar
+omega       1.1377;      // -
+Tb          578.61;      // K
+HvapTb      74145.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.178407  2312.9756  -131.458);
+    Trange        (380.0  598.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1494.792 -1.24818 0.00038854498);
+    Trange        (380.0  578.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1255792  0.00176445  0);
+    Trange        (380.0  578.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3463152;
+        D     -0.00143949;
+        E     0;
+        Tmin  380.0;
+        Tmax  578.6;
+    }
+}
+surfaceTension
+{
+    A     0.047817115;
+    B     0;
+    Tc    890.17;
+    n     0.83861;
+    Tmin  380.0;
+    Tmax  578.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.893627 0.70697438 -0.00039823845 7.7111862e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -870108.0;      // J/mol ideal gas
+    s_298     555.013;      // J/(mol K) absolute
+    vaporisation { dH_298 99346.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butylpropanedioic acid" "2-butylmalonic acid" "butylmalonate" "2-butylmalonate" "propanedioic acid, butyl-" "n-butylmalonic acid" "2-n-butylmalonic acid" "1,1-pentanedicarboxylic acid" "butyl malonate" "n-butyl malonate" "2-n-butylmalonate" "malonic acid, butyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

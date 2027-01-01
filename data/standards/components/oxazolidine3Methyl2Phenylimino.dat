@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazolidine, 3-methyl-2-phenylimino-  (C10H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxazolidine3Methyl2Phenylimino;
+formula     C10H12N2O;
+InChIKey    BVOCRNXSHAYCCX-UHFFFAOYSA-N;
+MW          176.219;      // g/mol
+Tc          808.90;      // K
+Pc          30.933;      // bar
+omega       0.5635;      // -
+Tb          574.43;      // K
+HvapTb      58239.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4504179  2142.8569  -92.3142);
+    Trange        (200.0  594.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1441.3832 -1.1397056 0.00035431225);
+    Trange        (200.0  574.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

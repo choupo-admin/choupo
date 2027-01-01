@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 2-hydroxy-  (C10H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid2Hydroxy;
+formula     C10H8O4S;
+InChIKey    SGBQUMZTGSQNAO-UHFFFAOYSA-N;
+MW          224.230;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Inosine-5'-(tetrahydrogen triphosphate)  (C10H15N4O14P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        inosine5TetrahydrogenTriphosphate;
+formula     C10H15N4O14P3;
+InChIKey    HAEJPQIATWHALX-KQYNXXCUSA-N;
+MW          508.166;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

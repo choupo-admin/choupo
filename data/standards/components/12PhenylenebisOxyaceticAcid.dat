@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Phenylenebis(oxyacetic acid)  (C10H10O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12PhenylenebisOxyaceticAcid;
+formula     C10H10O6;
+InChIKey    PPZYHOQWRAUWAY-UHFFFAOYSA-N;
+MW          226.184;      // g/mol
+Tc          854.64;      // K
+Pc          33.881;      // bar
+omega       1.4008;      // -
+Tb          666.73;      // K
+HvapTb      74822.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5491313  2347.9321  -149.953);
+    Trange        (200.0  686.7);
+}
+surfaceTension
+{
+    A     0.090848595;
+    B     0;
+    Tc    1025.74;
+    n     1.62696;
+    Tmin  200.0;
+    Tmax  666.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.709707 0.88716715 -0.00056068146 1.2739039e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diallyl phenyl phosphonate  (C12H15O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diallylPhenylPhosphonate;
+formula     C12H15O3P;
+InChIKey    YSRMRWIQPVDQBV-UHFFFAOYSA-N;
+MW          238.223;      // g/mol
+Tb          599.17;      // K
+HvapTb      63527.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5515985  2235.7669  -107.347);
+    Trange        (200.0  619.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1460.9379 -1.2896694 0.0004350325);
+    Trange        (200.0  599.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6440469  0.0010979  0);
+    Trange        (200.0  599.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.767691;
+        D     -0.0006761;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.2;
+    }
+}
+surfaceTension
+{
+    A     0.062228422;
+    B     0;
+    Tc    921.80;
+    n     1.4493;
+    Tmin  200.0;
+    Tmax  599.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

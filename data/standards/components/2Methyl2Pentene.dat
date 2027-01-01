@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-pentene  (C6H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Pentene;
+formula     C6H12;
+CAS         625-27-4;
+InChIKey    JMMZCWZIJXAGKW-UHFFFAOYSA-N;
+MW          84.162;      // g/mol
+Tc          509.30;      // K
+Pc          33.144;      // bar
+omega       0.2488;      // -
+Tb          335.83;      // K
+HvapTb      30538.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9083484  1076.8571  -59.898);
+    Trange        (200.0  355.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1095.9681 -1.6741415 0.0009483875);
+    Trange        (200.0  335.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7012104  0.00173074  0);
+    Trange        (200.0  335.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.843594;
+        B     767.66211;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  335.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2900994;
+        D     -0.00276438;
+        E     0;
+        Tmin  200.0;
+        Tmax  335.8;
+    }
+}
+surfaceTension
+{
+    A     0.092784984;
+    B     0;
+    Tc    509.30;
+    n     1.81446;
+    Tmin  200.0;
+    Tmax  335.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.439 0.59376 -0.0003887 1.094e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -59740.0;      // J/mol ideal-gas
+    s_298     378.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpent-2-ene" "2-pentene, 2-methyl-" "4-methyl-3-pentene" "pentene, methyl-" "trans-2-methyl-2-pentene" "butene, dimethyl-" "1,1-dimethyl-1-butene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; confidence measured; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=71310.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

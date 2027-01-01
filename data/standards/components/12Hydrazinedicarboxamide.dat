@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Hydrazinedicarboxamide  (C2H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Hydrazinedicarboxamide;
+formula     C2H6N4O2;
+InChIKey    ULUZGMIUTMRARO-UHFFFAOYSA-N;
+MW          118.096;      // g/mol
+Tc          952.92;      // K
+Pc          76.410;      // bar
+omega       1.1750;      // -
+Tb          693.21;      // K
+HvapTb      76949.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4732014  2386.1767  -159.092);
+    Trange        (530.0  713.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

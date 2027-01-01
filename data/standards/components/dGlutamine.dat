@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-glutamine  (C5H10N2O3, CAS 5959-95-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlutamine;
+formula     C5H10N2O3;
+CAS         5959-95-5;
+InChIKey    ZDXPYRJPNDTMRX-GSVOUGTGSA-N;
+MW          146.146;      // g/mol
+Tc          879.86;      // K
+Pc          49.315;      // bar
+omega       1.1901;      // -
+Tb          658.00;      // K
+HvapTb      71528.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.602 0.6313 -0.0003921 8.876e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2,5-bis(azanyl)-5-oxidanylidene-pentanoic acid" "h-d-gln-oh" "d(-)-glutamine" "d-2-aminoglutaramic acid" "l(+)-glutamine" "d-(+)-glutamine" "d-glutamic acid 5-amide" "d-glutamine; 5959-95-5" "(r)-2,5-diamino-5-oxopentanoic acid" "(2r)-2-amino-4-carbamoylbutanoic acid" "(2r)-2,5-diamino-5-oxopentanoic acid" "nutrestore" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -547080.0;      // J/mol ideal-gas
+    s_298     524.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-351150.0"; }
+}

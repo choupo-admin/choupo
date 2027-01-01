@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β-Gentiobiose  (C12H22O11)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gentiobiose_AYRXSINWFIIFAEUDKQPYHCSA;
+formula     C12H22O11;
+InChIKey    AYRXSINWFIIFAE-UDKQPYHCSA-N;
+MW          342.297;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (98.809699 1.2791357 -0.00053511345 1.0718156e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

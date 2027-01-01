@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-(1-methylethoxy)butane  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butane2Methyl21Methylethoxy;
+formula     C8H18O;
+CAS         3249-46-5;
+InChIKey    WICKZWVCTKHMNG-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          562.26;      // K
+Pc          25.611;      // bar
+omega       0.3489;      // -
+Tb          389.11;      // K
+HvapTb      34361.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8380948  1238.9929  -65.817);
+    Trange        (200.0  409.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1118.8196 -1.3682532 0.00063759192);
+    Trange        (200.0  389.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0864533  0.00173426  0);
+    Trange        (200.0  389.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.091126;
+        B     1101.9061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6080712;
+        D     -0.00210259;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.1;
+    }
+}
+surfaceTension
+{
+    A     0.068846798;
+    B     0;
+    Tc    598.64;
+    n     1.70269;
+    Tmin  200.0;
+    Tmax  389.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.54169 0.92206724 -0.00055408485 1.3212713e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -383249.0;      // J/mol ideal gas
+    s_298     457.666;      // J/(mol K) absolute
+    vaporisation { dH_298 39063.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-propan-2-yloxy-butane" "agn-pc-00m0u5" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

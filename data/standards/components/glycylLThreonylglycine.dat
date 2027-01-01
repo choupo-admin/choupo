@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-threonylglycine  (C8H15N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLThreonylglycine;
+formula     C8H15N3O5;
+InChIKey    JQFILXICXLDTRR-DRGSQQHPSA-N;
+MW          233.224;      // g/mol
+Tc          723.78;      // K
+Pc          40.058;      // bar
+omega       2.0679;      // -
+Tb          585.92;      // K
+HvapTb      29184.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3701859  1259.0545  -53.4329);
+    Trange        (460.0  605.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

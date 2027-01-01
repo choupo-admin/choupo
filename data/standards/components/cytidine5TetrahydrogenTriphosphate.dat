@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine-5'-(tetrahydrogen triphosphate)  (C9H16N3O14P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine5TetrahydrogenTriphosphate;
+formula     C9H16N3O14P3;
+InChIKey    PCDQPRRSZKQHHS-XVFCMESISA-N;
+MW          483.156;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

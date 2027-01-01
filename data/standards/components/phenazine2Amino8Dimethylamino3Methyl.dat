@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenazine, 2-amino-8-dimethylamino-3-methyl-  (C15H16N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenazine2Amino8Dimethylamino3Methyl;
+formula     C15H16N4;
+InChIKey    GLVRJEJEXGVOMJ-UHFFFAOYSA-N;
+MW          252.321;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

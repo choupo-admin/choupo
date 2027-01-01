@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-butylamino-2-mercapto-  (C8H13N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Butylamino2Mercapto;
+formula     C8H13N3S;
+InChIKey    ULHKLBLPKSMLQU-UHFFFAOYSA-N;
+MW          183.273;      // g/mol
+Tc          934.34;      // K
+Pc          33.451;      // bar
+omega       0.6543;      // -
+Tb          669.52;      // K
+HvapTb      58765.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8729269  2184.0118  -104.772);
+    Trange        (200.0  689.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1511.6552 -1.5124487 0.00055162773);
+    Trange        (200.0  669.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.414498  0.00140498  0);
+    Trange        (200.0  669.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.594315;
+        B     3661.3164;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.5;
+    }
+}
+surfaceTension
+{
+    A     0.074915243;
+    B     0;
+    Tc    1030.04;
+    n     1.75863;
+    Tmin  200.0;
+    Tmax  669.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   120439.5;      // J/mol ideal gas
+    s_298     466.396;      // J/(mol K) absolute
+    vaporisation { dH_298 74356.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

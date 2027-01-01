@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trisilane, 1,1,1,2,3,3,3-heptamethyl-2-)(1-naphthalenyl)-  (C17H28Si3, CAS 38446-43-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisilane1112333Heptamethyl21Naphthalenyl;
+formula     C17H28Si3;
+CAS         38446-43-4;
+InChIKey    UFAYQOCEKMTXFK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          316.666;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 7; } { group ACH; count 7; } { group AC; count 3; } { group Si; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-(methyl-naphthalen-1-yl-trimethylsilyl-silyl)silane" "trimethyl-(methyl-naphthalen-1-yl-trimethylsilylsilyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

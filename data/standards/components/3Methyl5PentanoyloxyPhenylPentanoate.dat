@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-5-(pentanoyloxy)phenyl pentanoate  (C17H24O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl5PentanoyloxyPhenylPentanoate;
+formula     C17H24O4;
+InChIKey    QTQUQPRPHCMOMZ-UHFFFAOYSA-N;
+MW          292.375;      // g/mol
+Tc          785.39;      // K
+Pc          15.512;      // bar
+omega       0.9719;      // -
+Tb          620.62;      // K
+HvapTb      69769.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7166543  2345.563  -122.721);
+    Trange        (290.0  640.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1290.0772 -1.0127119 0.00030331946);
+    Trange        (290.0  620.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8680601  0.00133774  0);
+    Trange        (290.0  620.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.124548;
+        B     2956.7317;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  620.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7081772;
+        D     -0.00069764;
+        E     0;
+        Tmin  290.0;
+        Tmax  620.6;
+    }
+}
+surfaceTension
+{
+    A     0.056371055;
+    B     0;
+    Tc    954.80;
+    n     1.5466;
+    Tmin  290.0;
+    Tmax  620.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.821158 1.6784622 -0.0010884051 2.7798939e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -775358.5;      // J/mol ideal gas
+    s_298     829.861;      // J/(mol K) absolute
+    vaporisation { dH_298 103447.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2014.07.001"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.07.001"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

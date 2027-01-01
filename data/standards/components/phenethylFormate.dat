@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenethyl formate  (C9H10O2, CAS 104-62-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenethylFormate;
+formula     C9H10O2;
+CAS         104-62-1;
+InChIKey    IKDIJXDZEYHZSD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          150.177;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylethyl methanoate" "2-phenylethyl formate" "phenethyl alcohol, formate" "formic acid, 2-phenylethyl ester" "phenylethyl formate" "2-phenethyl formate" "benzylcarbinyl formate" "benzeneethanol, formate" "2-phenethyl methanoate" "benzylcarbinyl methanoate" "formic acid, phenethyl ester" "phenethyl formate (natural)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

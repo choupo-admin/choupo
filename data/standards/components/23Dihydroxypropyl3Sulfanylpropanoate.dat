@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypropyl 3-sulfanylpropanoate  (C6H12O4S, CAS 67874-65-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxypropyl3Sulfanylpropanoate;
+formula     C6H12O4S;
+CAS         67874-65-1;
+InChIKey    YTARCXSUNGADNU-UHFFFAOYSA-N;
+MW          180.218;      // g/mol
+Tc          822.62;      // K
+Pc          42.552;      // bar
+omega       1.5645;      // -
+Tb          641.88;      // K
+HvapTb      76064.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.634 0.6202 -0.0002944 2.78e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2SH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)propyl 3-sulfanylpropanoate" "2,3-dihydroxypropyl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, 2,3-dihydroxypropyl ester" "3-mercaptopropanoic acid, glyceryl monoester" "glyceryl 3-mercaptopropionate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -755710.0;      // J/mol ideal-gas
+    s_298     595.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-557420.0"; }
+}

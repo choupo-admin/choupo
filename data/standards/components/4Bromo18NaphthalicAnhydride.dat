@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromo-1,8-naphthalic anhydride  (C12H5BrO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromo18NaphthalicAnhydride;
+formula     C12H5BrO3;
+InChIKey    DTUOTSLAFJCQHN-UHFFFAOYSA-N;
+MW          277.073;      // g/mol
+Tc          972.06;      // K
+Pc          38.245;      // bar
+omega       0.9350;      // -
+Tb          717.67;      // K
+HvapTb      67420.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0241821  2361.7091  -129.954);
+    Trange        (500.0  737.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3520117  0.0015907  0);
+    Trange        (500.0  717.7);
+}
+surfaceTension
+{
+    A     0.068136928;
+    B     0;
+    Tc    1104.10;
+    n     1.56857;
+    Tmin  500.0;
+    Tmax  717.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

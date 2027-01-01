@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethynylcyclopropane  (C5H6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropylacetylene;
+formula     C5H6;
+CAS         6746-94-7;
+InChIKey    NPTDXPDGUHAFKC-UHFFFAOYSA-N;
+MW          66.103;      // g/mol
+Tc          516.12;      // K
+Pc          49.593;      // bar
+omega       0.1619;      // -
+Tb          319.09;      // K
+HvapTb      29090.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1235526  1136.2327  -43.1612);
+    Trange        (200.0  339.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1278.3902 -2.0872604 0.0012541598);
+    Trange        (200.0  319.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2530653  0.00192873  0);
+    Trange        (200.0  319.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.1199;
+        B     916.98486;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  319.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1567914;
+        D     -0.00296798;
+        E     0;
+        Tmin  200.0;
+        Tmax  319.1;
+    }
+}
+surfaceTension
+{
+    A     0.12623969;
+    B     0;
+    Tc    516.12;
+    n     2.03864;
+    Tmin  200.0;
+    Tmax  319.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.155222 0.53034473 -0.00041682902 1.3757761e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   297853.0;      // J/mol ideal gas
+    s_298     301.578;      // J/(mol K) absolute
+    vaporisation { dH_298 28971.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethynylcyclopropane" "cyclopropyl acetylene" "cyclopropane,ethynyl-" "cyclopropane, ethynyl-" "ethynylcyclopropane solution" "agn-pc-01ukw1" "cyclopropylacetylene solution" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

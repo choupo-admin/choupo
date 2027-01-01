@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Bis(hydroxy-methyl)-p-cresol  (C9H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26BisHydroxymethyl4Methylphenol;
+formula     C9H12O3;
+CAS         91-04-3;
+InChIKey    KUMMBDBTERQYCG-UHFFFAOYSA-N;
+MW          168.192;      // g/mol
+Tc          859.69;      // K
+Pc          47.694;      // bar
+omega       1.6858;      // -
+Tb          672.84;      // K
+HvapTb      67847.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.190027  2236.6022  -138.319);
+    Trange        (410.0  692.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1610.9657 -1.5696569 0.00053402643);
+    Trange        (410.0  672.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7007867  0.00074936  0);
+    Trange        (410.0  672.8);
+}
+surfaceTension
+{
+    A     0.066691901;
+    B     0;
+    Tc    1035.14;
+    n     1.48017;
+    Tmin  410.0;
+    Tmax  672.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.538256 0.9044751 -0.00059568928 1.5450234e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -472614.5;      // J/mol ideal gas
+    s_298     477.949;      // J/(mol K) absolute
+    vaporisation { dH_298 114655.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACCH3; count 1; } { group ACCH2; count 2; } { group OH; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACCH3; count 1; } { group ACCH2; count 2; } { group OH_p; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(hydroxymethyl)-4-methyl-phenol" "2,6-bis(hydroxymethyl)-p-cresol" "2,6-dimethylol-p-cresol" "1,3-benzenedimethanol, 2-hydroxy-5-methyl-" "2,6-dimethylol-4-methylphenol" "2,6-di(hydroxymethyl)-p-cresol" "3,5-bis(hydroxymethyl)-p-cresol" "alpha1,alpha,2-trihydroxymesitylene" "2,6-di(hydroxymethyl)-4-methylphenol" "2-hydroxy-5-methyl-1,3-benzenedimethanol" "(2-hydroxy-5-methyl-1,3-phenylene)dimethanol" ".alpha.1,.alpha.3-mesitylenediol, 2-hydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

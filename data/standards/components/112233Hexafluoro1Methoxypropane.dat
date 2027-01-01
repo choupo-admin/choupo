@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,3,3-hexafluoro-1-methoxypropane  (C4H4F6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        112233Hexafluoro1Methoxypropane;
+formula     C4H4F6O;
+InChIKey    CMRJNALMNDBXQC-UHFFFAOYSA-N;
+MW          182.063;      // g/mol
+Tc          486.98;      // K
+Pc          30.320;      // bar
+omega       0.4697;      // -
+Tb          340.47;      // K
+HvapTb      32526.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2100406  1206.0695  -53.6069);
+    Trange        (210.0  360.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2529.1549 -4.7599315 0.0031425014);
+    Trange        (210.0  340.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8825075  0.00191975  0);
+    Trange        (210.0  340.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.573717;
+        B     1259.0372;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  340.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.722462;
+        D     -0.00287985;
+        E     0;
+        Tmin  210.0;
+        Tmax  340.5;
+    }
+}
+surfaceTension
+{
+    A     0.16110217;
+    B     0;
+    Tc    486.98;
+    n     2.45336;
+    Tmin  210.0;
+    Tmax  340.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.0975687 0.72977486 -0.00065692612 2.3025593e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1467323.5;      // J/mol ideal gas
+    s_298     456.549;      // J/(mol K) absolute
+    vaporisation { dH_298 34322.7; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0201976"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

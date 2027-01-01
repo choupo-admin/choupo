@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dienestrol  (C18H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dienestrol_NFDFQCUYFHCNBWUHFFFAOYSA;
+formula     C18H18O2;
+InChIKey    NFDFQCUYFHCNBW-UHFFFAOYSA-N;
+MW          266.340;      // g/mol
+Tc          962.63;      // K
+Pc          28.536;      // bar
+omega       1.0364;      // -
+Tb          733.44;      // K
+HvapTb      70597.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0135293  2343.1727  -148.789);
+    Trange        (200.0  753.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1571.6979 -1.4165934 0.00046886167);
+    Trange        (200.0  733.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1528802  0.00026696  0);
+    Trange        (200.0  733.4);
+}
+surfaceTension
+{
+    A     0.07034088;
+    B     0;
+    Tc    1128.37;
+    n     1.71477;
+    Tmin  200.0;
+    Tmax  733.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

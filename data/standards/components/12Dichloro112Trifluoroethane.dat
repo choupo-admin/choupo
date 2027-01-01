@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dichloro-1,1,2-trifluoroethane  (C2HCl2F3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dichloro112Trifluoroethane;
+formula     C2HCl2F3;
+CAS         354-23-4;
+InChIKey    YMRMDGSNYHCUCL-UHFFFAOYSA-N;
+MW          152.924;      // g/mol
+Tc          462.60;      // K
+Pc          39.456;      // bar
+omega       0.2704;      // -
+Tb          301.94;      // K
+HvapTb      27086.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1100165  1085.4357  -37.4751);
+    Trange        (200.0  321.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2659.9555 -4.8664825 0.003216875);
+    Trange        (200.0  301.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6552714  0.00136002  0);
+    Trange        (200.0  301.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.851696;
+        B     969.7384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  301.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6398318;
+        D     -0.00307741;
+        E     0;
+        Tmin  200.0;
+        Tmax  301.9;
+    }
+}
+surfaceTension
+{
+    A     0.20501149;
+    B     0;
+    Tc    464.52;
+    n     2.58698;
+    Tmin  200.0;
+    Tmax  301.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (22.573985 0.38015386 -0.00041309438 1.6577063e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -722631.5;      // J/mol ideal gas
+    s_298     368.563;      // J/(mol K) absolute
+    vaporisation { dH_298 27184.7; }
+}
+groups
+{
+    unifac ( { group HCClF; count 1; } { group CClF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2-trifluoro-1,2-dichloroethane" "1,2-dichloro-1,2,2-trifluoroethane" "1,2-dichlorotrifluoroethane" "CFC 123a" "ethane, 1,2-dichloro-1,1,2-trifluoro-" "f 123a" "HCFC 123a" "R 123a" "hcfc-123a" "CF2ClCHFCl" "BRN 1698496" "dichloro-1,1,2-trifluoroethane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

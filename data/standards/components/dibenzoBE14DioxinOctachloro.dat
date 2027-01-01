@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzo[b,e][1,4]dioxin, octachloro-  (C12Cl8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoBE14DioxinOctachloro;
+formula     C12Cl8O2;
+InChIKey    FOIBFBMSLDGNHL-UHFFFAOYSA-N;
+MW          459.730;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

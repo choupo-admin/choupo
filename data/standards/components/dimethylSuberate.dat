@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl octanedioate  (C10H18O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylSuberate;
+formula     C10H18O4;
+CAS         1732-09-8;
+InChIKey    LNLCRJXCNQABMV-UHFFFAOYSA-N;
+MW          202.250;      // g/mol
+Tc          723.00;      // K
+Pc          23.000;      // bar
+omega       0.5962;      // -
+Tb          528.77;      // K
+HvapTb      57902.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7447401  2076.1874  -90.6662);
+    Trange        (280.0  548.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1342.7834 -1.1482076 0.00037732163);
+    Trange        (280.0  528.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5344773  0.00132  0);
+    Trange        (280.0  528.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.476161;
+        B     2090.2366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  528.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5225622;
+        D     -0.00127124;
+        E     0;
+        Tmin  280.0;
+        Tmax  528.8;
+    }
+}
+surfaceTension
+{
+    A     0.05330325;
+    B     0;
+    Tc    723.00;
+    n     0.96597;
+    Tmin  280.0;
+    Tmax  528.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.71789885 1.036028 -0.00059853691 1.2553516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -856654.0;      // J/mol ideal gas
+    s_298     662.903;      // J/(mol K) absolute
+    vaporisation { dH_298 82076.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl octanedioate" "octanedioic acid, dimethyl ester" "suberic acid, dimethyl ester" "octanedioic acid dimethyl ester" "suberic acid dimethyl ester" "octanedioic acid, 1,8-dimethyl ester" "dimethyl octane-1,8-dioate" "octanedioic acid dimethyl" "1,8-dimethyl octanedioate" "octanedioic acid,dimethyl ester" "dimethyl 1,6-hexanedicarboxylate" "octanedioic acid,1,8-dimethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0602418"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

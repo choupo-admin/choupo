@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine-2'-(dihydrogen phosphate)  (C9H14N3O8P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine2DihydrogenPhosphate;
+formula     C9H14N3O8P;
+InChIKey    YQUAKORMLHPSLZ-XVFCMESISA-N;
+MW          323.198;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,3,3ʹ,4,5,5ʹ,6,6ʹ-Nonachlorobiphenyl  (C12HCl9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        223345566Nonachlorobiphenyl;
+formula     C12HCl9;
+CAS         52663-77-1;
+InChIKey    XIFFTDRFWYFAPO-UHFFFAOYSA-N;
+MW          464.190;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.082055;
+        D     -0.00059675;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.234428 1.1905983 -0.0012171774 4.6543725e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -62840.0;      // J/mol ideal-gas
+    s_298     655.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 2; } { group ACCl; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group ACCl; count 9; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 11; } { group Cl; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-[2,3,5,6-tetrakis(chloranyl)phenyl]benzene" "1,1'-biphenyl, 2,2',3,3',4,5,5',6,6'-nonachloro-" "2,3,4,5,6,2',3',5',6'-nonachlorobiphenyl" "2,3,4,5,6,2',3',5',6'-nonachloro-biphenyl" "1,1'-biphenyl,2,2',3,3',4,5,5',6,6'-nonachloro-" "2,2',3,3',4,5,5',6,6'-nonachloro-1,1'-biphenyl" "1,2,3,4,5-pentachloro-6-(2,3,5,6-tetrachlorophenyl)benzene" "2,2',3,3',4,5,5',6,6'-nonachlorobiphenyl;2,3,4,5,6,2',3',5',6'-nonachlorobiphenyl;pcb 208;2,2',3,3',4,5,5',6,6'-nonachloro-1,1'-biphenyl;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=80940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

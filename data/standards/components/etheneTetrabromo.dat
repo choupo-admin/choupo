@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrabromoethylene  (C2Br4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        etheneTetrabromo;
+formula     C2Br4;
+CAS         79-28-7;
+InChIKey    OVRRJBSHBOXFQE-UHFFFAOYSA-N;
+MW          343.638;      // g/mol
+Tc          744.81;      // K
+Pc          87.018;      // bar
+omega       0.5293;      // -
+Tb          485.66;      // K
+HvapTb      44769.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3104291  1869.0334  -51.4744);
+    Trange        (330.0  505.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3596.1837 -2.4251889 0.00065684666);
+    Trange        (330.0  485.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6797821  0.00136607  0);
+    Trange        (330.0  485.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.690351;
+        B     1473.851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  485.7;
+    }
+}
+surfaceTension
+{
+    A     0.092369392;
+    B     0;
+    Tc    747.17;
+    n     1.43701;
+    Tmin  330.0;
+    Tmax  485.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.27 0.3664 -0.000459 2e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   118350.0;      // J/mol ideal-gas
+    s_298     423.17;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2-tetrakis(bromanyl)ethene" "tetrabromoethylene" "ethylene, tetrabromo-" "tetrabromoethene" "ethene, 1,1,2,2-tetrabromo-" "1,1,2,2-tetrabromoethene" "ethylene, tetrabromo- (8ci)" "ethene,1,1,2,2-tetrabromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=86360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

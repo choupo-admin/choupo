@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propylresorcinol  (C9H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Propylresorcinol;
+formula     C9H12O2;
+InChIKey    XDCMHOFEBFTMNL-UHFFFAOYSA-N;
+MW          152.193;      // g/mol
+Tc          758.02;      // K
+Pc          47.366;      // bar
+omega       0.8298;      // -
+Tb          543.89;      // K
+HvapTb      62895.4;      // J/mol
+Tm          377.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8612904  2122.937  -106.675);
+    Trange        (377.9  563.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1374.9264 -1.1657863 0.00037046756);
+    Trange        (377.9  543.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2452428  0.00169757  0);
+    Trange        (377.9  543.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6071354;
+        D     -0.00065323;
+        E     0;
+        Tmin  377.9;
+        Tmax  543.9;
+    }
+}
+surfaceTension
+{
+    A     0.047323155;
+    B     0;
+    Tc    836.76;
+    n     0.684997;
+    Tmin  377.9;
+    Tmax  543.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2019.03.008"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

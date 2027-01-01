@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl phenyl ketone  (C9H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propiophenone;
+formula     C9H10O;
+CAS         93-55-0;
+InChIKey    KRIOVPPHQSLHCZ-UHFFFAOYSA-N;
+MW          134.178;      // g/mol
+Tc          705.68;      // K
+Pc          35.096;      // bar
+omega       0.4643;      // -
+Tb          486.87;      // K
+HvapTb      48668.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5574736  1931.92  -62.436);
+    Trange        (300.0  506.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1307.9258 -1.1177721 0.00036933801);
+    Trange        (300.0  486.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9787146  0.00152967  0);
+    Trange        (300.0  486.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.474844;
+        B     1525.6476;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  486.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.643243;
+        D     -0.0010147;
+        E     0;
+        Tmin  300.0;
+        Tmax  486.9;
+    }
+}
+surfaceTension
+{
+    A     0.058301217;
+    B     0;
+    Tc    749.03;
+    n     1.06149;
+    Tmin  300.0;
+    Tmax  486.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.914123 0.83018146 -0.00061819524 1.8967296e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -105140.0;      // J/mol ideal-gas
+    s_298     426.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenylpropan-1-one" "ethyl phenyl ketone" "propionylbenzene" "1-propanone, 1-phenyl-" "1-phenyl-1-propanone" "phenyl ethyl ketone" "ketone, ethyl phenyl" "1-phenyl-propan-1-one" "propionphenone" "phenylethyl ketone" "m855" "1-propanone,1-phenyl   propiophenone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2004.10.011 doi:10.1016/j.jct.2005.01.007 doi:10.1016/j.jct.2005.05.006 doi:10.1016/j.jct.2005.12.008 doi:10.1016/j.jct.2006.01.009 doi:10.1021/je040008e"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2005.05.006"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=8390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

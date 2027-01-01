@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(4-ethylphenyl)benzenesulfonamide  (C14H16N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN4EthylphenylBenzenesulfonamide;
+formula     C14H16N2O2S;
+InChIKey    JWTZQLSHXWBZJJ-UHFFFAOYSA-N;
+MW          276.354;      // g/mol
+Tm          436.20;      // K
+surfaceTension
+{
+    A     0.10857906;
+    B     0;
+    Tc    1153.85;
+    n     2.73232;
+    Tmin  436.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

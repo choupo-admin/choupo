@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenyl-1-thiaethane  (C7H8S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thioanisole;
+formula     C7H8S;
+CAS         100-68-5;
+InChIKey    HNKJADCVZUBCPG-UHFFFAOYSA-N;
+MW          124.201;      // g/mol
+Tc          705.90;      // K
+Pc          40.500;      // bar
+omega       0.3387;      // -
+Tb          467.87;      // K
+HvapTb      44020.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3451727  1792.7685  -54.7421);
+    Trange        (260.0  487.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1423.0835 -1.3298217 0.00047924276);
+    Trange        (260.0  467.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8624479  0.0013218  0);
+    Trange        (260.0  467.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.269169;
+        B     1388.2981;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  467.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7087026;
+        D     -0.00092072;
+        E     0;
+        Tmin  260.0;
+        Tmax  467.9;
+    }
+}
+surfaceTension
+{
+    A     0.063645865;
+    B     0;
+    Tc    705.90;
+    n     1.00836;
+    Tmin  260.0;
+    Tmax  467.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.02502 0.66149047 -0.00049567229 1.5260748e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   90590.0;      // J/mol ideal-gas
+    s_298     383.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methylsulfanylbenzene" "methyl phenyl sulfide" "benzene, (methylthio)-" "(methylthio)benzene" "thioanisol" "methylphenylsulfide" "phenyl methyl sulfide" "phenylthiomethane" "anisole, thio-" "(1-thiaethyl)benzene" "(methylsulfanyl)benzene" "sulfide, methyl phenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je060088h"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je060088h"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je060088h"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=153590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

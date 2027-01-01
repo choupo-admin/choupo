@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluorobutane  (C4H7F3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Trifluorobutane;
+formula     C4H7F3;
+CAS         460-34-4;
+InChIKey    LDRPULCXZDDSGE-UHFFFAOYSA-N;
+MW          112.094;      // g/mol
+Tc          438.10;      // K
+Pc          33.881;      // bar
+omega       0.2842;      // -
+Tb          291.00;      // K
+HvapTb      26643.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1475917  1043.8703  -38.9752);
+    Trange        (200.0  311.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2050.6626 -4.7341011 0.0037489016);
+    Trange        (200.0  291.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5091301  0.00222992  0);
+    Trange        (200.0  291.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.103065;
+        B     838.51855;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  291.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4576578;
+        D     -0.00351201;
+        E     0;
+        Tmin  200.0;
+        Tmax  291.0;
+    }
+}
+surfaceTension
+{
+    A     0.28946469;
+    B     0;
+    Tc    447.70;
+    n     3.05077;
+    Tmin  200.0;
+    Tmax  291.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.451996 0.60875363 -0.00047982318 1.5662895e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -782419.5;      // J/mol ideal gas
+    s_298     359.117;      // J/(mol K) absolute
+    vaporisation { dH_298 25672.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-tris(fluoranyl)butane" "1,1,1-trifluorobutane;" "butane,1,1,1-trifluoro-" "butane, 1,1,1-trifluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

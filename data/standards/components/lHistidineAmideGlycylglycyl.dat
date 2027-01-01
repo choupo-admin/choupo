@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Histidine, amide, glycylglycyl-  (C10H16N6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lHistidineAmideGlycylglycyl;
+formula     C10H16N6O3;
+InChIKey    KDFGMGWMNRUAFZ-ZETCQYMHSA-N;
+MW          268.277;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

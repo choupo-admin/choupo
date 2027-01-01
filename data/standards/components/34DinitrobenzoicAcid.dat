@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dinitrobenzoic acid  (C7H4N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DinitrobenzoicAcid;
+formula     C7H4N2O6;
+InChIKey    OMVRRHJJQILIJX-UHFFFAOYSA-N;
+MW          212.117;      // g/mol
+Tc          969.25;      // K
+Pc          45.902;      // bar
+omega       1.2416;      // -
+Tb          731.83;      // K
+HvapTb      51877.1;      // J/mol
+Tm          438.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4896594  2399.065  -43.2285);
+    Trange        (438.2  751.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2009.02.008"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2009.02.008"; confidence measured; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Omeprazole  (C17H19N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        omeprazole;
+formula     C17H19N3O3S;
+InChIKey    SUBDBMMJDZJVOS-UHFFFAOYSA-N;
+MW          345.417;      // g/mol
+Tm          429.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4070243  0.00049019  0);
+    Trange        (429.1  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.11.005"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

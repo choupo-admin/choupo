@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-trimethyl-3-ethylpentane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentane3Ethyl234Trimethyl;
+formula     C10H22;
+CAS         52897-19-5;
+InChIKey    OHZNMGSGEFVFTI-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          609.71;      // K
+Pc          21.775;      // bar
+omega       0.3425;      // -
+Tb          427.74;      // K
+HvapTb      38451.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8373078  1337.3858  -78.6983);
+    Trange        (200.0  447.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1014.0744 -0.99022592 0.0003804188);
+    Trange        (200.0  427.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2209408  0.0016107  0);
+    Trange        (200.0  427.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.812862;
+        B     1111.2089;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  427.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7968224;
+        D     -0.00155568;
+        E     0;
+        Tmin  200.0;
+        Tmax  427.7;
+    }
+}
+surfaceTension
+{
+    A     0.050498092;
+    B     0;
+    Tc    658.06;
+    n     1.32698;
+    Tmin  200.0;
+    Tmax  427.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.135285 1.1376712 -0.00070740955 1.7939747e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -257882.5;      // J/mol ideal gas
+    s_298     493.619;      // J/(mol K) absolute
+    vaporisation { dH_298 47260.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-2,3,4-trimethyl-pentane" "3-ethyl-2,3,4-trimethylpentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

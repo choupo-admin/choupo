@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Amino-5-deoxy-D-glucopyranose-  (C6H13NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Amino5DeoxyDGlucopyranose;
+formula     C6H13NO5;
+InChIKey    BGMYHTUCJVZIRP-GASJEMHNSA-N;
+MW          179.172;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

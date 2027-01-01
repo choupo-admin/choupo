@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanethiol, 2-(triethoxysilyl)-  (C8H20O3SSi, CAS 18236-15-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanethiol2Triethoxysilyl;
+formula     C8H20O3SSi;
+CAS         18236-15-2;
+InChIKey    DVNPFNZTPMWRAX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          224.39;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH2O; count 3; } { group CH2SH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group O; count 3; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-triethoxysilylethanethiol" "2-(triethoxysilyl)ethanethiol" "(2-mercaptoethyl)triethoxysilane" "2-(triethoxysilyl)ethyl mercaptan" "ethanethiol,2-(triethoxysilyl)-" ".beta.-mercaptoethyltriethoxysilane" "2-mercaptoethyltriethoxysilane" "(2-mercaptoethyl)triethoxysilane;2-(triethoxysilyl)-1-ethanethiol; 2-(triethoxysilyl)ethanethiol;2-(triethoxysilyl)ethyl mercaptan; a 1893; b-mercaptoethyltriethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

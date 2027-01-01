@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methidathion  (C6H11N2O4PS3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methidathion;
+formula     C6H11N2O4PS3;
+InChIKey    MEBQXILRKZHVCX-UHFFFAOYSA-N;
+MW          302.318;      // g/mol
+Tb          454.00;      // K
+HvapTb      32734.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4333028  1416.2082  -40.8195);
+    Trange        (200.0  474.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1959.9244 -2.2416382 0.00096867827);
+    Trange        (200.0  454.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7780448  0.00133277  0);
+    Trange        (200.0  454.0);
+}
+surfaceTension
+{
+    A     0.1046326;
+    B     0;
+    Tc    698.46;
+    n     1.42974;
+    Tmin  200.0;
+    Tmax  454.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

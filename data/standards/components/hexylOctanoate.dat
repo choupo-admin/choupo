@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexyl octanoate  (C14H28O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexylOctanoate;
+formula     C14H28O2;
+CAS         1117-55-1;
+InChIKey    PBGWNXWNCSSXCO-UHFFFAOYSA-N;
+MW          228.376;      // g/mol
+Tc          710.57;      // K
+Pc          15.295;      // bar
+omega       0.8078;      // -
+Tb          552.45;      // K
+HvapTb      55859.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2744317  1906.0568  -105.935);
+    Trange        (250.0  572.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1128.3648 -1.0068991 0.00034265909);
+    Trange        (250.0  552.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7572517  0.00124032  0);
+    Trange        (250.0  552.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.881048;
+        B     1802.9731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  552.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5132868;
+        D     -0.00143911;
+        E     0;
+        Tmin  250.0;
+        Tmax  552.5;
+    }
+}
+surfaceTension
+{
+    A     0.052924816;
+    B     0;
+    Tc    849.93;
+    n     1.55829;
+    Tmin  250.0;
+    Tmax  552.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.466779 1.5155438 -0.00091406555 2.1566234e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -642664.5;      // J/mol ideal gas
+    s_298     757.996;      // J/(mol K) absolute
+    vaporisation { dH_298 77304.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexyl caprylate" "octanoic acid, hexyl ester" "n-hexyl caprylate" "hexyl octylate" "hexyl octanoate (natural)" "octanoic acid hexyl ester" "we(6:0/8:0)" "hexylcaprylate; hexyl octanoate; n-hexyl caprylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

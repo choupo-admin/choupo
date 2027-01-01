@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoroiodoethane  (C2F5I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoroiodoethane;
+formula     C2F5I;
+CAS         354-64-3;
+InChIKey    UXPOJVLZTPGWFX-UHFFFAOYSA-N;
+MW          245.916;      // g/mol
+Tc          436.26;      // K
+Pc          38.151;      // bar
+omega       0.2515;      // -
+Tb          284.15;      // K
+HvapTb      25214.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0450057  1000.194  -36.5293);
+    Trange        (200.0  304.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6899773  0.00180612  0);
+    Trange        (200.0  284.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.798058;
+        B     899.73828;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  284.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.610861;
+        D     -0.0042455;
+        E     0;
+        Tmin  200.0;
+        Tmax  284.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.73 0.5434 -0.000592 2.243e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1005790.0;      // J/mol ideal-gas
+    s_298     370.28;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group F; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2-pentakis(fluoranyl)-2-iodanyl-ethane" "pentafluoroethyl iodide" "pentafluoroethyliodide" "ethane, pentafluoroiodo-" "c2f5i" "iodopentafluoroethane" "1,1,1,2,2-pentafluoro-2-iodoethane" "ethane, 1,1,1,2,2-pentafluoro-2-iodo-" "iodoperfluoroethane" "perfluoroiodoethane" "perfluoroethyl iodide" "nc971" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-944290.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

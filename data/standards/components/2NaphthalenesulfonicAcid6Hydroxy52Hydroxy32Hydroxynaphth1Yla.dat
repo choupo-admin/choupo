@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonic acid, 6-hydroxy-5-[2-hydroxy-3-(2-hydroxynaphth-1-ylazo)-5-sulfophenylazo]-  (C26H18N4O9S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonicAcid6Hydroxy52Hydroxy32Hydroxynaphth1Yla;
+formula     C26H18N4O9S2;
+InChIKey    UNQKGOZAZKPDEY-UHFFFAOYSA-N;
+MW          594.569;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

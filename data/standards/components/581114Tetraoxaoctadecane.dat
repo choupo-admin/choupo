@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,8,11,14-tetraoxaoctadecane  (C14H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        581114Tetraoxaoctadecane;
+formula     C14H30O4;
+CAS         63512-36-7;
+InChIKey    KTSVVTQTKRGWGU-UHFFFAOYSA-N;
+MW          262.390;      // g/mol
+Tc          721.33;      // K
+Pc          14.457;      // bar
+omega       0.9300;      // -
+Tb          570.65;      // K
+HvapTb      59603.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5027608  2115.3263  -100.27);
+    Trange        (210.0  590.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1150.2261 -0.76977571 -8.4343185e-05);
+    Trange        (210.0  570.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1417454  6.5594e-05  1.3909e-06);
+    Trange        (210.0  570.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.165445;
+        B     1957.576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  570.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6308796;
+        D     -0.00102447;
+        E     0;
+        Tmin  210.0;
+        Tmax  570.7;
+    }
+}
+surfaceTension
+{
+    A     0.052625585;
+    B     0;
+    Tc    877.92;
+    n     1.47944;
+    Tmin  210.0;
+    Tmax  570.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.942866 1.5579269 -0.00086748876 1.73411e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -816648.0;      // J/mol ideal gas
+    s_298     821.516;      // J/(mol K) absolute
+    vaporisation { dH_298 79232.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2-[2-(2-butoxyethoxy)ethoxy]ethoxy]butane" "triethylene glycol dibutyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je025606c"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je025606c"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

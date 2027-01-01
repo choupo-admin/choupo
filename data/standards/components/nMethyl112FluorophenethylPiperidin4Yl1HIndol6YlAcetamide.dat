@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl-[1-[1-(2-fluorophenethyl)piperidin-4-yl]-1H -indol-6-yl]acetamide  (C24H28FN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyl112FluorophenethylPiperidin4Yl1HIndol6YlAcetamide;
+formula     C24H28FN3O;
+InChIKey    CQEOXWCXSBFJMB-UHFFFAOYSA-N;
+MW          393.506;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6504176  4.632e-05  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.10324973;
+    B     0;
+    Tc    1153.85;
+    n     3.40727;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

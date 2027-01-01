@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (iodomethyl)trimethylsilane  (C4H11ISi, CAS 4206-67-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodomethylTrimethylsilane;
+formula     C4H11ISi;
+CAS         4206-67-1;
+InChIKey    VZNYXGQMDSRJAL-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          214.117;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group I; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "iodanylmethyl(trimethyl)silane" "(trimethylsilyl)methyl iodide" "iodomethyltrimethylsilane" "iodomethyl(trimethyl)silane" "sila-neopentyliodide" "iodomethyl-trimethylsilane" "trimethylsilylmethyl iodide" "trimethyl(iodomethyl)silane" "vznyxgqmdsrjal-uhfffaoysa-" "1-iodo-2,2-dimethyl-2-sila-propane" "(trimethylsilyl)iodomethane;trimethyl(iodomethyl)silane;trimethylsilylmethyl iodide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

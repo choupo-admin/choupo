@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-dihydroxy-2-(4-hydroxyphenyl)-4-oxo-4H-chromen-7-yl .beta.-D-glucopyranosiduronic acid  (C21H18O12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        56Dihydroxy24Hydroxyphenyl4Oxo4HChromen7YlBetaDGlucopyranosi;
+formula     C21H18O12;
+InChIKey    DJSISFGPUUYILV-ZFORQUDYSA-N;
+MW          462.363;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

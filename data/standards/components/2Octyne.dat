@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-octyne  (C8H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Octyne;
+formula     C8H14;
+CAS         2809-67-8;
+InChIKey    QCQALVMFTWRCFI-UHFFFAOYSA-N;
+MW          110.200;      // g/mol
+Tb          406.98;      // K
+HvapTb      39448.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1305795  1367.6959  -75.4072);
+    Trange        (220.0  427.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1130.543 -1.4810934 0.00071877158);
+    Trange        (220.0  407.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9113602  0.00183887  0);
+    Trange        (220.0  407.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.175037;
+        B     1121.5974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  407.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.365596;
+        D     -0.0023128;
+        E     0;
+        Tmin  220.0;
+        Tmax  407.0;
+    }
+}
+surfaceTension
+{
+    A     0.074870116;
+    B     0;
+    Tc    626.12;
+    n     1.75915;
+    Tmin  220.0;
+    Tmax  407.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.307293 0.866661 -0.00059050657 1.6822131e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   68531.5;      // J/mol ideal gas
+    s_298     450.567;      // J/(mol K) absolute
+    vaporisation { dH_298 46913.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oct-2-yne" "methylpentylacetylene" "n-c5h11c.$.cch3" "amylmethylacetylene" "agn-pc-0cjc6r" "n-c5h11c.equiv.cch3" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

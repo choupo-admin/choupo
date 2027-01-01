@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobenzoic acid  (C7H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzoicAcid;
+formula     C7H7NO2;
+CAS         150-13-0;
+InChIKey    ALYNCZNDIQEVRV-UHFFFAOYSA-N;
+MW          137.138;      // g/mol
+Tc          875.98;      // K
+Pc          49.039;      // bar
+omega       0.8304;      // -
+Tb          627.09;      // K
+HvapTb      74126.7;      // J/mol
+Tm          458.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8067287  2341.0203  -139.484);
+    Trange        (458.7  647.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1793.7163 -1.8541022 0.00065924424);
+    Trange        (458.7  627.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.962973  0.00172127  0);
+    Trange        (458.7  627.1);
+}
+surfaceTension
+{
+    A     0.067041682;
+    B     0;
+    Tc    964.76;
+    n     0.96103;
+    Tmin  458.7;
+    Tmax  627.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.374191 0.67974046 -0.00048072941 1.3259558e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -279230.0;      // J/mol ideal-gas
+    s_298     420.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-azanylbenzoic acid" "p-aminobenzoic acid" "paba" "para-aminobenzoic acid" "p-carboxyaniline" "4-carboxyaniline" "vitamin bx" "hachemina" "paraminol" "p-carboxyphenylamine" "benzoic acid, 4-amino-" "pabafilm" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.08.022"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-166620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl pentachlorophenyl sulfide  (C7H3Cl5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylPentachlorophenylSulfide;
+formula     C7H3Cl5S;
+InChIKey    LGZZJTIUEJNNKV-UHFFFAOYSA-N;
+MW          296.411;      // g/mol
+Tc          917.18;      // K
+Pc          30.796;      // bar
+omega       0.6062;      // -
+Tb          656.29;      // K
+HvapTb      56902.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9002145  2197.9625  -91.9165);
+    Trange        (370.0  676.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1950.1883 -1.2345933 0.00030419297);
+    Trange        (370.0  656.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4309071  0.00102693  0);
+    Trange        (370.0  656.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.369785;
+        B     2824.9495;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  656.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.015815;
+        D     -0.0006111;
+        E     0;
+        Tmin  370.0;
+        Tmax  656.3;
+    }
+}
+surfaceTension
+{
+    A     0.06388124;
+    B     0;
+    Tc    1009.68;
+    n     1.51898;
+    Tmin  370.0;
+    Tmax  656.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (57.473514 0.71987126 -0.00064592133 2.2536683e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -6116.0;      // J/mol ideal gas
+    s_298     483.826;      // J/(mol K) absolute
+    vaporisation { dH_298 84278.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,3,5-tetramethylhexane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexane2335Tetramethyl;
+formula     C10H22;
+CAS         52897-11-7;
+InChIKey    GCGFXFIPOBRMQT-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          600.07;      // K
+Pc          21.775;      // bar
+omega       0.3425;      // -
+Tb          420.98;      // K
+HvapTb      37608.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8023363  1300.3847  -78.4644);
+    Trange        (200.0  441.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1023.98 -1.0892643 0.00044929533);
+    Trange        (200.0  421.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.17552  0.00174949  0);
+    Trange        (200.0  421.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.901152;
+        B     1117.6901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7569198;
+        D     -0.00176366;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.0;
+    }
+}
+surfaceTension
+{
+    A     0.054572315;
+    B     0;
+    Tc    647.65;
+    n     1.47548;
+    Tmin  200.0;
+    Tmax  421.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.160729 1.1383125 -0.00070780833 1.794986e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -263190.5;      // J/mol ideal gas
+    s_298     494.926;      // J/(mol K) absolute
+    vaporisation { dH_298 45855.2; }
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,3,5-tetramethylhexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

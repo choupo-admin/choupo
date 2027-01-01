@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difloxacin  (C21H19F2N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        difloxacin;
+formula     C21H19F2N3O3;
+InChIKey    NOCJXYPHIIZEHN-UHFFFAOYSA-N;
+MW          399.397;      // g/mol
+Tm          551.15;      // K
+surfaceTension
+{
+    A     0.084721592;
+    B     0;
+    Tc    1153.85;
+    n     2.84706;
+    Tmin  551.1;
+    Tmax  581.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je800742d"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

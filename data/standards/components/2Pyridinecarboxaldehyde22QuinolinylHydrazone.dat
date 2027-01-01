@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 2-(2-quinolinyl)hydrazone  (C15H12N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde22QuinolinylHydrazone;
+formula     C15H12N4;
+InChIKey    RQKUHYQNHJJIFO-GZTJUZNOSA-N;
+MW          248.289;      // g/mol
+Tm          475.40;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7523575  0.00110443  0);
+    Trange        (475.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.841208;
+        B     4065.0933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  475.4;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.844402;
+        D     1.55e-05;
+        E     0;
+        Tmin  475.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.081899722;
+    B     0;
+    Tc    1153.85;
+    n     2.27974;
+    Tmin  475.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

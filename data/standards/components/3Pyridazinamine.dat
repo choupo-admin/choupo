@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-pyridazinamine  (C4H5N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Pyridazinamine;
+formula     C4H5N3;
+InChIKey    LETVJWLLIMJADE-UHFFFAOYSA-N;
+MW          95.105;      // g/mol
+Tb          648.23;      // K
+HvapTb      71315.0;      // J/mol
+Tm          442.62;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6043909  2385.5561  -129.479);
+    Trange        (442.6  668.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7901219  0.00166127  0);
+    Trange        (442.6  648.2);
+}
+surfaceTension
+{
+    A     0.076589991;
+    B     0;
+    Tc    997.27;
+    n     1.22341;
+    Tmin  442.6;
+    Tmax  648.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300517q"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

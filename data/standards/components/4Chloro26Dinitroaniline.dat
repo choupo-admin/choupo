@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloro-2,6-dinitroaniline  (C6H4ClN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro26Dinitroaniline;
+formula     C6H4ClN3O4;
+InChIKey    CLMQUEQFVUMDPC-UHFFFAOYSA-N;
+MW          217.565;      // g/mol
+Tc          950.71;      // K
+Pc          46.657;      // bar
+omega       1.0012;      // -
+Tb          698.40;      // K
+HvapTb      50765.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5496707  2310.3088  -46.4983);
+    Trange        (430.0  718.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+}

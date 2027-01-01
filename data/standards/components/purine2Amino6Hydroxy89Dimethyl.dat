@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-6-hydroxy-8,9-dimethyl-  (C7H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino6Hydroxy89Dimethyl;
+formula     C7H9N5O;
+InChIKey    PPWIHBHYUOPBEM-UHFFFAOYSA-N;
+MW          179.183;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

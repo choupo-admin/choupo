@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-l-alpha-serinamide  (C6H12N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylLAlphaSerinamide;
+formula     C6H12N2O3;
+InChIKey    WAZDXKZPWRIFLK-YFKPBYRVSA-N;
+MW          160.173;      // g/mol
+Tc          929.91;      // K
+Pc          42.056;      // bar
+omega       1.4374;      // -
+Tb          718.59;      // K
+HvapTb      53424.1;      // J/mol
+Tm          395.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2198683  1911.6396  -123.831);
+    Trange        (395.1  738.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1907.838 -2.2505125 0.00087435582);
+    Trange        (395.1  718.6);
+}
+surfaceTension
+{
+    A     0.087415475;
+    B     0;
+    Tc    1105.52;
+    n     2.08562;
+    Tmin  395.1;
+    Tmax  718.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2008.12.015"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7,3',4'-tetrahydroxyflavone  (C15H10O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5734Tetrahydroxyflavone;
+formula     C15H10O6;
+InChIKey    IQPNAANSBPBGFQ-UHFFFAOYSA-N;
+MW          286.239;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,91 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rel-(1R,2R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl acetate  (C12H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rel1R2R4R177Trimethylbicyclo221Heptan2YlAcetate;
+formula     C12H20O2;
+InChIKey    KGEKLUUHTZCSIP-FOGDFJRCSA-N;
+MW          196.290;      // g/mol
+Tc          705.68;      // K
+Pc          23.657;      // bar
+omega       0.4956;      // -
+Tb          506.30;      // K
+HvapTb      47014.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1056684  1754.6403  -78.3307);
+    Trange        (420.0  526.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1225.315 -0.90189938 0.00025607822);
+    Trange        (420.0  506.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3549735  0.00147107  0);
+    Trange        (420.0  506.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.378998;
+        B     2084.5974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  506.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8372384;
+        D     -0.00097568;
+        E     0;
+        Tmin  420.0;
+        Tmax  506.3;
+    }
+}
+surfaceTension
+{
+    A     0.041207744;
+    B     0;
+    Tc    778.92;
+    n     0.925301;
+    Tmin  420.0;
+    Tmax  506.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -510038.5;      // J/mol ideal gas
+    s_298     530.140;      // J/(mol K) absolute
+    vaporisation { dH_298 62383.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je400951k"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxynaphthalene  (C10H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Naphthol;
+formula     C10H8O;
+CAS         135-19-3;
+InChIKey    JWAZRIHNYRIHIV-UHFFFAOYSA-N;
+MW          144.173;      // g/mol
+Tc          815.70;      // K
+Pc          47.366;      // bar
+omega       0.5760;      // -
+Tb          561.61;      // K
+HvapTb      58415.4;      // J/mol
+Tm          394.35;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4671061  2057.4595  -100.439);
+    Trange        (394.4  581.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1480.0493 -1.0975394 0.00031140723);
+    Trange        (394.4  561.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0403395  0.00159066  0);
+    Trange        (394.4  561.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.451623;
+        B     2949.6782;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  394.4;
+        Tmax  561.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9262864;
+        D     0.00013892;
+        E     0;
+        Tmin  394.4;
+        Tmax  561.6;
+    }
+}
+surfaceTension
+{
+    A     0.052155911;
+    B     0;
+    Tc    864.01;
+    n     0.484921;
+    Tmin  394.4;
+    Tmax  561.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.034476 0.89426084 -0.00071427763 2.3288138e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   560.0;      // J/mol ideal-gas
+    s_298     356.68;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalen-2-ol" "2-naphthalenol" "beta-naphthol" "betanaphthol" "2-hydroxynaphthalene" "isonaphthol" "developer bn" "naphthol b" "azogen developer a" "beta-hydroxynaphthalene" "beta-napthol" "developer sodium" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2019.05.015 doi:10.1021/acs.jced.6b00781 doi:10.1021/je100358e"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=97760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-carbamoyl-1,2-dihydro-2-imino-1,4-dimethyl-  (C7H10N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Carbamoyl12Dihydro2Imino14Dimethyl;
+formula     C7H10N4O;
+InChIKey    VKZOJRVWQSUKMP-UHFFFAOYSA-N;
+MW          166.184;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.247674 0.77877237 -0.00046984482 9.4244082e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

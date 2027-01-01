@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-dodecanone  (C12H24O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Dodecanone;
+formula     C12H24O;
+CAS         6064-27-3;
+InChIKey    ZAQZICGOYPRHCK-UHFFFAOYSA-N;
+MW          184.323;      // g/mol
+Tc          685.35;      // K
+Pc          18.789;      // bar
+omega       0.7145;      // -
+Tb          518.26;      // K
+HvapTb      52492.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.466551  1949.2952  -81.2782);
+    Trange        (290.0  538.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1102.8174 -1.0404166 0.00036963113);
+    Trange        (290.0  518.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5310092  0.00140536  0);
+    Trange        (290.0  518.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.714916;
+        B     1645.0901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  518.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4631206;
+        D     -0.00161747;
+        E     0;
+        Tmin  290.0;
+        Tmax  518.3;
+    }
+}
+surfaceTension
+{
+    A     0.050737108;
+    B     0;
+    Tc    797.32;
+    n     1.41963;
+    Tmin  290.0;
+    Tmax  518.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.81772 1.3303917 -0.00082513366 2.053076e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -405772.5;      // J/mol ideal gas
+    s_298     646.781;      // J/(mol K) absolute
+    vaporisation { dH_298 68235.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-6-one" "amyl hexylketone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

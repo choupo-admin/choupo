@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1S,3R,4S,5R)-1,3,4,5-tetrahydroxycyclohexane-1-carboxylic acid  (C7H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1S3R4S5R1345Tetrahydroxycyclohexane1CarboxylicAcid;
+formula     C7H12O6;
+InChIKey    AAWZDTNXLSGCEK-WYWMIBKRSA-N;
+MW          192.167;      // g/mol
+Tm          440.16;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2341.4545 -3.1168276 0.0013681205);
+    Trange        (440.2  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.380493 0.70547913 -0.00034004046 3.5967404e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.04.002"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+}

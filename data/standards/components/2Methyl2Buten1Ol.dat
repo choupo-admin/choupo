@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-buten-1-ol  (C5H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Buten1Ol;
+formula     C5H10O;
+CAS         4675-87-0;
+InChIKey    NEJDKFPXHQRVMV-UHFFFAOYSA-N;
+MW          86.134;      // g/mol
+Tc          575.07;      // K
+Pc          41.677;      // bar
+omega       0.6428;      // -
+Tb          404.52;      // K
+HvapTb      45228.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4760061  1384.2129  -94.8772);
+    Trange        (200.0  424.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1171.31 -1.1142688 0.00042208792);
+    Trange        (200.0  404.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5682341  0.00244449  0);
+    Trange        (200.0  404.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.292154;
+        B     2097.5029;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4075582;
+        D     -0.00151319;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.5;
+    }
+}
+surfaceTension
+{
+    A     0.059864602;
+    B     0;
+    Tc    622.35;
+    n     1.16426;
+    Tmin  200.0;
+    Tmax  404.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.13611 0.55502152 -0.00035469516 9.2535116e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -194700.0;      // J/mol ideal gas
+    s_298     392.180;      // J/(mol K) absolute
+    vaporisation { dH_298 54051.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylbut-2-en-1-ol" "2-buten-1-ol, 2-methyl-" "(e)-2-methylbut-2-en-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

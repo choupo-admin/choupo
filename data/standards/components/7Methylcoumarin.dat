@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Methyl-2H-1-benzopyran-2-one  (C10H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Methylcoumarin;
+formula     C10H8O2;
+CAS         2445-83-2;
+InChIKey    DLHXRDUXNVEIEY-UHFFFAOYSA-N;
+MW          160.172;      // g/mol
+Tc          796.54;      // K
+Pc          34.684;      // bar
+omega       0.5630;      // -
+Tb          560.48;      // K
+HvapTb      59739.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6868096  2206.0062  -89.2214);
+    Trange        (410.0  580.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0896606  0.00147552  0);
+    Trange        (410.0  560.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.294315;
+        B     2239.4927;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  560.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8769694;
+        D     -0.00015728;
+        E     0;
+        Tmin  410.0;
+        Tmax  560.5;
+    }
+}
+surfaceTension
+{
+    A     0.056136597;
+    B     0;
+    Tc    862.28;
+    n     0.817455;
+    Tmin  410.0;
+    Tmax  560.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.170334 0.83629481 -0.00064889407 2.0368768e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -59050.0;      // J/mol ideal gas
+    s_298     366.738;      // J/(mol K) absolute
+    vaporisation { dH_298 76888.0; }
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-methylchromen-2-one" "2h-1-benzopyran-2-one, 7-methyl-" "coumarin, 7-methyl-" "7-methyl coumarin" "7-methyl-2h-chromen-2-one" "7-methyl-2h-1-benzopyran-2-one" "7-methylcumarin" "7-methyl-coumarin" "2h-1-benzopyran-2-one,7-methyl-" "7-methyl-2h-chromen-2-one; 2h-1-benzopyran-2-one, 7-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

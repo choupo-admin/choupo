@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-fluorobutyronitrile  (C4H6FN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Fluorobutyronitrile;
+formula     C4H6FN;
+InChIKey    FJJJJRAPZCRYGA-UHFFFAOYSA-N;
+MW          87.097;      // g/mol
+Tc          624.96;      // K
+Pc          35.771;      // bar
+omega       0.4268;      // -
+Tb          427.16;      // K
+HvapTb      41369.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5025666  1707.5568  -47.4417);
+    Trange        (200.0  447.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1424.478 -1.6643779 0.00073813047);
+    Trange        (200.0  427.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6652998  0.00149682  0);
+    Trange        (200.0  427.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.22765;
+        B     1315.0679;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  427.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3975204;
+        D     -0.00159778;
+        E     0;
+        Tmin  200.0;
+        Tmax  427.2;
+    }
+}
+surfaceTension
+{
+    A     0.080665121;
+    B     0;
+    Tc    657.18;
+    n     1.46146;
+    Tmin  200.0;
+    Tmax  427.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.891986 0.53301876 -0.00039522843 1.1898964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -155971.0;      // J/mol ideal gas
+    s_298     355.815;      // J/(mol K) absolute
+    vaporisation { dH_298 48984.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

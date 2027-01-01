@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxyclozanide  (C13H6Cl5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxyclozanide;
+formula     C13H6Cl5NO3;
+InChIKey    JYWIYHUXVMAGLG-UHFFFAOYSA-N;
+MW          401.445;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2239.2047 -2.5625649 0.0010735747);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.14870509;
+    B     0;
+    Tc    1153.85;
+    n     3.67476;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

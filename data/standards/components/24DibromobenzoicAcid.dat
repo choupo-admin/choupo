@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dibromobenzoic acid  (C7H4Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24DibromobenzoicAcid;
+formula     C7H4Br2O2;
+CAS         611-00-7;
+InChIKey    NAGGYODWMPFKJQ-UHFFFAOYSA-N;
+MW          279.915;      // g/mol
+Tc          883.53;      // K
+Pc          53.907;      // bar
+omega       0.9293;      // -
+Tb          637.15;      // K
+HvapTb      68483.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5650421  2359.1035  -119.725);
+    Trange        (450.0  657.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.643044;
+        B     2794.4717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  637.1;
+    }
+}
+surfaceTension
+{
+    A     0.067306888;
+    B     0;
+    Tc    980.23;
+    n     1.23465;
+    Tmin  450.0;
+    Tmax  637.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.9539259 0.64181108 -0.00054191254 1.7927998e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238754.0;      // J/mol ideal gas
+    s_298     387.753;      // J/(mol K) absolute
+    vaporisation { dH_298 90299.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-bis(bromanyl)benzoic acid" "2,4-dibromobenzoicacid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

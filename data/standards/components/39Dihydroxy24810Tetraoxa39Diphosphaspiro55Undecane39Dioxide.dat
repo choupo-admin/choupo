@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-dihydroxy-2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane-3,9-dioxide  (C5H10O8P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        39Dihydroxy24810Tetraoxa39Diphosphaspiro55Undecane39Dioxide;
+formula     C5H10O8P2;
+InChIKey    JFNUMGDTFPLKIU-UHFFFAOYSA-N;
+MW          260.075;      // g/mol
+Tm          583.68;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je060138i doi:10.1021/je100341q"; confidence measured; }
+}

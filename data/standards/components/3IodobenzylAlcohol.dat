@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-iodobenzyl alcohol  (C7H7IO, CAS 57455-06-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3IodobenzylAlcohol;
+formula     C7H7IO;
+CAS         57455-06-8;
+InChIKey    QGCCNWSXJHGUNL-UHFFFAOYSA-N;
+MW          234.032;      // g/mol
+Tc          808.24;      // K
+Pc          44.208;      // bar
+omega       0.7594;      // -
+Tb          576.74;      // K
+HvapTb      60166.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.099 0.6034 -0.00043296 1.224e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group OH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group OH_p; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3-iodanylphenyl)methanol" "(3-iodophenyl)methanol" "m-iodobenzyl alcohol" "benzyl alcohol, m-iodo-" "benzenemethanol, 3-iodo-" "3-iodo-benzyl alcohol" "(3-iodophenyl)methan-1-ol" "iob" "benzenemethanol,3-iodo-" "3-iodobenzene methanol" "57455-06-8 3-iodobenzyl alcohol" "benzylalcohol, m-iodo- (6ci);(3-iodophenyl)methanol;1-iodo-3-(hydroxymethyl)benzene;3-(hydroxymethyl)iodobenzene;3-(hydroxymethyl)phenyl iodide;3-hydroxymethyl-1-iodobenzene;3-iodobenzenemethanol;m-iodobenzyl alcohol;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -38110.0;      // J/mol ideal-gas
+    s_298     422.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=32140.0"; }
+}

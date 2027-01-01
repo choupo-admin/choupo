@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Diazaspiro[5.10]hexadecane-1,3,5-trione  (C14H22N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Diazaspiro510Hexadecane135Trione;
+formula     C14H22N2O3;
+InChIKey    COBKAOXSLALTLT-UHFFFAOYSA-N;
+MW          266.341;      // g/mol
+Tc          973.62;      // K
+Pc          30.223;      // bar
+omega       0.8819;      // -
+Tb          725.80;      // K
+HvapTb      65506.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8466226  2271.281  -134.461);
+    Trange        (200.0  745.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8703536  0.00122438  0);
+    Trange        (200.0  725.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

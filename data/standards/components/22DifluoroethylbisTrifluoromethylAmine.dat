@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-difluoroethylbis(trifluoromethyl)amine  (C4H3F8N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DifluoroethylbisTrifluoromethylAmine;
+formula     C4H3F8N;
+InChIKey    RGSHFEUKGLNKEN-UHFFFAOYSA-N;
+MW          217.059;      // g/mol
+Tc          460.20;      // K
+Pc          26.420;      // bar
+omega       0.4480;      // -
+Tb          324.17;      // K
+HvapTb      30542.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0830729  1095.1291  -55.5861);
+    Trange        (200.0  344.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2857.6351 -5.8304219 0.0041397309);
+    Trange        (200.0  324.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9996167  0.00186466  0);
+    Trange        (200.0  324.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.485645;
+        B     1203.0052;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7038572;
+        D     -0.00321324;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.712716 0.84800776 -0.00080403314 2.8820495e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je020210m"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je020210m"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je020210m"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

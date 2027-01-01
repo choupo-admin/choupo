@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Ethylcyclohexene  (C8H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethylcyclohexene;
+formula     C8H14;
+CAS         1453-24-3;
+InChIKey    IFVMAGPISVKRAR-UHFFFAOYSA-N;
+MW          110.200;      // g/mol
+Tc          611.94;      // K
+Pc          33.529;      // bar
+omega       0.2969;      // -
+Tb          408.19;      // K
+HvapTb      37240.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9749536  1349.4906  -68.2008);
+    Trange        (200.0  428.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1148.3902 -1.3246922 0.00058538316);
+    Trange        (200.0  408.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7888654  0.00183446  0);
+    Trange        (200.0  408.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.90258;
+        B     1102.3237;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4371964;
+        D     -0.00213648;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.2;
+    }
+}
+surfaceTension
+{
+    A     0.074326896;
+    B     0;
+    Tc    627.98;
+    n     1.52844;
+    Tmin  200.0;
+    Tmax  408.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.909504 0.77657269 -0.00052912416 1.5073492e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -87480.0;      // J/mol ideal-gas
+    s_298     435.94;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=C; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexene, 1-ethyl-" "1-ethyl-cyclohexene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=68970.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

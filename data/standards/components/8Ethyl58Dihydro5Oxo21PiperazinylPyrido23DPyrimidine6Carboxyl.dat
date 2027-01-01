@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-ethyl-5,8-dihydro-5-oxo-2-(1-piperazinyl)pyrido[2,3-d]pyrimidine-6-carboxylic acid  (C14H17N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Ethyl58Dihydro5Oxo21PiperazinylPyrido23DPyrimidine6Carboxyl;
+formula     C14H17N5O3;
+InChIKey    JOHZPMXAZQZXHR-UHFFFAOYSA-N;
+MW          303.322;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

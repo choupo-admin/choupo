@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexane, tridecyl-  (C19H38)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tridecylcyclohexane;
+formula     C19H38;
+CAS         6006-33-3;
+InChIKey    DKRUJKKWJGNYQN-UHFFFAOYSA-N;
+MW          266.513;      // g/mol
+Tc          793.53;      // K
+Pc          12.425;      // bar
+omega       0.7401;      // -
+Tb          622.62;      // K
+HvapTb      59112.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9473598  1950.6184  -127.746);
+    Trange        (290.0  642.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1058.3698 -0.88224542 0.00027691221);
+    Trange        (290.0  622.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9129739  0.00133364  0);
+    Trange        (290.0  622.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.732035;
+        B     2345.7864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  622.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5961548;
+        D     -0.00115931;
+        E     0;
+        Tmin  290.0;
+        Tmax  622.6;
+    }
+}
+surfaceTension
+{
+    A     0.050321656;
+    B     0;
+    Tc    957.88;
+    n     1.56557;
+    Tmin  290.0;
+    Tmax  622.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.351385 2.01456 -0.0012612451 3.1975712e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -393711.0;      // J/mol ideal gas
+    s_298     827.682;      // J/(mol K) absolute
+    vaporisation { dH_298 114322.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 17; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-cyclohexyltridecane" "cyclohexane, tridecyl-" "n-tridecylcyclohexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

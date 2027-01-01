@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylphosphinic acid  (C12H11O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylphosphinicAcid;
+formula     C12H11O2P;
+InChIKey    BEQVQKJCLJBTKZ-UHFFFAOYSA-N;
+MW          218.192;      // g/mol
+Tb          648.98;      // K
+HvapTb      70883.4;      // J/mol
+Tm          466.12;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5233806  2321.6819  -135.073);
+    Trange        (466.1  669.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je800049b"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

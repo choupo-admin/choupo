@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 3,3-dichloroacrylate  (C4H4Cl2O2, CAS 2257-46-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl33Dichloroacrylate;
+formula     C4H4Cl2O2;
+CAS         2257-46-7;
+InChIKey    YPCKXQGCSGMTIR-UHFFFAOYSA-N;
+MW          154.974;      // g/mol
+Tc          633.11;      // K
+Pc          38.388;      // bar
+omega       0.4061;      // -
+Tb          428.24;      // K
+HvapTb      40713.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.57 0.36252 -0.0002261 4.65e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group Cl_C=C_; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group Cl_C=C_; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,3-bis(chloranyl)prop-2-enoate" "methyl 3,3-dichloropropenoate" "methyl 3,3-dichloroprop-2-enoate" "2-propenoic acid, 3,3-dichloro-, methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -367220.0;      // J/mol ideal-gas
+    s_298     419.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-279760.0"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hexadecanol  (C16H34O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexadecanol;
+formula     C16H34O;
+CAS         36653-82-4;
+InChIKey    BXWNKGSJHAJOGX-UHFFFAOYSA-N;
+MW          242.447;      // g/mol
+Tc          740.12;      // K
+Pc          14.112;      // bar
+omega       1.0923;      // -
+Tb          595.45;      // K
+HvapTb      63863.5;      // J/mol
+Tm          322.81;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2995622  1959.6586  -139.062);
+    Trange        (322.8  615.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1086.5006 -0.92587941 0.00029543088);
+    Trange        (322.8  595.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7987957  0.00180961  0);
+    Trange        (322.8  595.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.720734;
+        B     3288.1421;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  322.8;
+        Tmax  595.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3493542;
+        D     -0.00141829;
+        E     0;
+        Tmin  322.8;
+        Tmax  595.4;
+    }
+}
+surfaceTension
+{
+    A     0.050114133;
+    B     0;
+    Tc    916.08;
+    n     1.45485;
+    Tmin  322.8;
+    Tmax  595.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.365 1.55782 -0.000877 1.89e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -525800.0;      // J/mol ideal-gas
+    s_298     830.12;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 15; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecan-1-ol" "cetyl alcohol" "cetanol" "hexadecanol" "palmityl alcohol" "n-cetyl alcohol" "hexadecyl alcohol" "ethal" "ethol" "n-1-hexadecanol" "cetaffine" "cetylol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2006.02.001 doi:10.1016/j.fluid.2014.01.004 doi:10.1016/j.fluid.2016.04.008 doi:10.1016/j.jct.2008.03.015 doi:10.1016/j.tca.2014.05.022 doi:10.1016/j.tca.2017.10.003 doi:10.1021/acs.jced.5b00330 doi:10.1021/acs.jced.8b01006"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.8b00168"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-52980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl jasmonate  (C13H20O3, CAS 1211-29-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylJasmonate;
+formula     C13H20O3;
+CAS         1211-29-6;
+InChIKey    GEWDNTWNSAZUDX-WQMVXFAESA-N;
+MW          224.3;      // g/mol
+Tc          846.12;      // K
+Pc          20.163;      // bar
+omega       0.7335;      // -
+Tb          637.85;      // K
+HvapTb      56092.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.817 1.14094 -0.0005006 3.21e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-[(1r,2r)-3-oxidanylidene-2-[(z)-pent-2-enyl]cyclopentyl]ethanoate" "methyl cis-jasmonate" "methyl (-)-jasmonate" "(-)-methyl jasmonate" "jasmonic acid methyl ester" "(-)-jasmonic acid, methyl ester (trans)" "methyl (2-pent-2-enyl-3-oxo-1-cyclopentyl)acetate" "methyl dl-jasmonate" "methyl 2-((1r,2r)-3-oxo-2-((z)-pent-2-en-1-yl)cyclopentyl)acetate" "methyl (1r-(1alpha,2beta(z)))-3-oxo-2-(pent-2-enyl)cyclopentaneacetate" "methyl 3-oxo-2-(2-pentenyl)cyclopentaneacetate, (1r-(1alpha,2beta(z)))-" "cyclopentaneacetic acid, 3-oxo-2-(2-pentenyl)-, methyl ester, (1theta-(1alpha,2beta(z)))-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -609270.0;      // J/mol ideal-gas
+    s_298     535.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-265320.0"; }
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 1-amino-5-phenyl-  (C7H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole1Amino5Phenyl;
+formula     C7H7N5;
+InChIKey    NWOANCZCVIUCTG-UHFFFAOYSA-N;
+MW          161.168;      // g/mol
+Tc          959.51;      // K
+Pc          63.390;      // bar
+omega       0.7685;      // -
+Tb          668.73;      // K
+HvapTb      52501.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5970401  2103.2547  -83.0819);
+    Trange        (200.0  688.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1626.7678 -1.5922417 0.00057116398);
+    Trange        (200.0  668.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.708181;
+        B     2782.5234;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  668.7;
+    }
+}
+surfaceTension
+{
+    A     0.083868198;
+    B     0;
+    Tc    1028.82;
+    n     1.69541;
+    Tmin  200.0;
+    Tmax  668.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

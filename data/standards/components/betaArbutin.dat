@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-arbutin  (C12H16O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaArbutin;
+formula     C12H16O7;
+InChIKey    BJRNKVDFDLYUGJ-RMPHRYRLSA-N;
+MW          272.253;      // g/mol
+Tm          475.25;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.145336 1.1801437 -0.00068228261 1.3342538e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00703"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

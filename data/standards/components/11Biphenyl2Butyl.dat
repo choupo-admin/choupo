@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butyl-1,1'-biphenyl  (C16H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Biphenyl2Butyl;
+formula     C16H18;
+CAS         54532-97-7;
+InChIKey    RMSGQZDGSZOJMU-UHFFFAOYSA-N;
+MW          210.320;      // g/mol
+Tc          786.93;      // K
+Pc          22.525;      // bar
+omega       0.5718;      // -
+Tb          574.29;      // K
+HvapTb      55741.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3020529  2090.8798  -87.6238);
+    Trange        (270.0  594.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.3045 -0.97661375 0.00029493578);
+    Trange        (270.0  574.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4964451  0.00129084  0);
+    Trange        (270.0  574.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.782698;
+        B     2329.3862;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  574.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9564602;
+        D     -0.00021759;
+        E     0;
+        Tmin  270.0;
+        Tmax  574.3;
+    }
+}
+surfaceTension
+{
+    A     0.052003035;
+    B     0;
+    Tc    883.52;
+    n     1.03552;
+    Tmin  270.0;
+    Tmax  574.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-88.405882 1.4728923 -0.0011003556 3.4038516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   88020.0;      // J/mol ideal-gas
+    s_298     560.23;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-butyl-2-phenyl-benzene" "2-butyl-1,1'-biphenyl" "butylphenyl" "butyl-1,1'-biphenyl" "1-butyl-2-phenylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=299030.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

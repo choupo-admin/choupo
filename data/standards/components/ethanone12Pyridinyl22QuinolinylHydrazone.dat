@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanone, 1-(2-pyridinyl)-, 2-(2-quinolinyl)hydrazone  (C16H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanone12Pyridinyl22QuinolinylHydrazone;
+formula     C16H14N4;
+InChIKey    ZHXBMYNQHKXYCJ-XDHOZWIPSA-N;
+MW          262.316;      // g/mol
+Tm          416.60;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1517.3635 -1.3759479 0.00045588447);
+    Trange        (416.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7808074  0.00110886  0);
+    Trange        (416.6  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9077074;
+        D     4.397e-05;
+        E     0;
+        Tmin  416.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076566967;
+    B     0;
+    Tc    1153.85;
+    n     2.16982;
+    Tmin  416.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

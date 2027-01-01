@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4-diamino-6-methoxy-  (C7H8N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine24Diamino6Methoxy;
+formula     C7H8N6O;
+InChIKey    FELFEWTYNCUHLG-UHFFFAOYSA-N;
+MW          192.182;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.4549917 0.72573142 -0.00042690011 7.1491559e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

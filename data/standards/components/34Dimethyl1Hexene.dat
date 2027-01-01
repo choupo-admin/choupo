@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dimethyl-1-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethyl1Hexene;
+formula     C8H16;
+CAS         16745-94-1;
+InChIKey    OWWRMMIWAOBBFK-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          555.06;      // K
+Pc          26.902;      // bar
+omega       0.3178;      // -
+Tb          379.71;      // K
+HvapTb      34759.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9326932  1224.6258  -67.863);
+    Trange        (200.0  399.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.2925 -1.3256318 0.000625651);
+    Trange        (200.0  379.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0022891  0.00157766  0);
+    Trange        (200.0  379.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.876579;
+        B     933.33069;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5104358;
+        D     -0.00228211;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.7;
+    }
+}
+surfaceTension
+{
+    A     0.069685692;
+    B     0;
+    Tc    584.17;
+    n     1.63126;
+    Tmin  200.0;
+    Tmax  379.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.257113 0.91150184 -0.00059420468 1.6083598e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -89906.0;      // J/mol ideal gas
+    s_298     439.380;      // J/(mol K) absolute
+    vaporisation { dH_298 39299.2; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-dimethylhex-1-ene" "1-hexene, 3,4-dimethyl-" "1-hexene,4-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

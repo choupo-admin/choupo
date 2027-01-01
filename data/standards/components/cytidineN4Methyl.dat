@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cytidine, N(4)-methyl-  (C10H15N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cytidineN4Methyl;
+formula     C10H15N3O5;
+InChIKey    LZCNWAXLJWBRJE-ZOQUXTDFSA-N;
+MW          257.246;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

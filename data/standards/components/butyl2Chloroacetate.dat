@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl chloroacetate  (C6H11ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyl2Chloroacetate;
+formula     C6H11ClO2;
+CAS         590-02-3;
+InChIKey    YJRGMUWRPCPLNH-UHFFFAOYSA-N;
+MW          150.602;      // g/mol
+Tc          644.00;      // K
+Pc          29.992;      // bar
+omega       0.5099;      // -
+Tb          454.10;      // K
+HvapTb      45244.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4951011  1758.5376  -62.3871);
+    Trange        (230.0  474.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1408.261 -1.2272549 0.00042307169);
+    Trange        (230.0  454.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1656135  0.00118129  0);
+    Trange        (230.0  454.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.667026;
+        B     1556.5098;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  454.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5500506;
+        D     -0.00149542;
+        E     0;
+        Tmin  230.0;
+        Tmax  454.1;
+    }
+}
+surfaceTension
+{
+    A     0.061523333;
+    B     0;
+    Tc    698.61;
+    n     1.22849;
+    Tmin  230.0;
+    Tmax  454.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.3794443 0.64693414 -0.00039248664 9.1935636e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -500190.0;      // J/mol ideal-gas
+    s_298     474.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl 2-chloranylethanoate" "butyl chloroacetate" "n-butyl chloroacetate" "acetic acid, chloro-, butyl ester" "acetic acid, 2-chloro-, butyl ester" "n-butyl-chloroacetate" "chloroacetic acid butyl ester" "2-chloroacetic acid butyl ester" "u415" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-322660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

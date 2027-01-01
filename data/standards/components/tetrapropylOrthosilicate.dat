@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrapropyl orthosilicate  (C12H28O4Si, CAS 682-01-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrapropylOrthosilicate;
+formula     C12H28O4Si;
+CAS         682-01-9;
+InChIKey    ZQZCOBSUOFHDEE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          264.437;      // g/mol
+Tc          649.00;      // K
+Pc          13.700;      // bar 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH2O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 8; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrapropyl silicate" "tetrapropoxysilane" "propyl orthosilicate" "silicic acid (h4sio4), tetrapropyl ester" "tetra-n-propoxysilane" "zqzcobsuofhdee-uhfffaoysa-" "o462" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je800086s"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je800086s"; confidence measured; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

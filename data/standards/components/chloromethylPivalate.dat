@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloromethyl pivalate  (C6H11ClO2, CAS 18997-19-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethylPivalate;
+formula     C6H11ClO2;
+CAS         18997-19-8;
+InChIKey    GGRHYQCXXYLUTL-UHFFFAOYSA-N;
+MW          150.602;      // g/mol
+Tc          622.11;      // K
+Pc          30.626;      // bar
+omega       0.4094;      // -
+Tb          429.30;      // K
+HvapTb      39446.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.261 0.65166 -0.0004002 8.4e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl 2,2-dimethylpropanoate" "pivaloylmethyl chloride" "pivaloyloxymethyl chloride" "propanoic acid, 2,2-dimethyl-, chloromethyl ester" "pivalic acid chloromethyl ester" "pomc" "pom-cl" "chloromethyl trimethylacetate" "tpc-i029" "ggrhyqcxxylutl-uhfffaoysa-" "chloromethyl 2,2-dimethylpropionate" "chloromethyl-2,2-dimethylpropionate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -508940.0;      // J/mol ideal-gas
+    s_298     435.55;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-319820.0"; }
+}

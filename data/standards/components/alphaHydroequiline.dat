@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .alpha.-hydroequiline  (C18H22O2, CAS 3563-27-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaHydroequiline;
+formula     C18H22O2;
+CAS         3563-27-7;
+InChIKey    NLLMJANWPUQQTA-UHFFFAOYSA-N;
+MW          270.372;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-219.65 2.34742 -0.00217156 8.337e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH=C; count 1; } { group ACH; count 3; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 3; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 4; } { group OH; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "13-methyl-6,9,11,12,14,15,16,17-octahydrocyclopenta[a]phenanthrene-3,17-diol" "dihydroequilin" "beta-dihydroequilin" "estra-1,3,5(10),7-tetraene-3,17-diol, (17.alpha.)-" "alpha-equilol" "alpha-dihydroequilin" "17alpha-dihydroequilin" "estra-1,3,5(10),7-tetraene-3,17alpha-diol" "estra-1,3,5(10),7-tetraene-3,17beta-diol" "dihydroequilin 17alpha-form" "agn-pc-00io98" "estra-1,3,5(10),7-tetraene-3,17-diol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272040.0;      // J/mol ideal-gas
+    s_298     574.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=77200.0"; }
+}

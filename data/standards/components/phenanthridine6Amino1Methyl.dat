@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenanthridine, 6-amino-1-methyl-  (C14H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthridine6Amino1Methyl;
+formula     C14H12N2;
+InChIKey    MZLBNLHWUHMOOM-UHFFFAOYSA-N;
+MW          208.264;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.644856  0.00086676  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.087659511;
+    B     0;
+    Tc    1153.85;
+    n     2.17971;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylcytosine  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylcytosine;
+formula     C5H7N3O;
+InChIKey    HWPZZUQOWRWFDB-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

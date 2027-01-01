@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,14-dibromotetradecane  (C14H28Br2, CAS 37688-96-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        114Dibromotetradecane;
+formula     C14H28Br2;
+CAS         37688-96-3;
+InChIKey    SDENLXLNLFKRAR-UHFFFAOYSA-N;
+MW          356.186;      // g/mol
+Tc          835.98;      // K
+Pc          17.019;      // bar
+omega       0.9147;      // -
+Tb          652.24;      // K
+HvapTb      59628.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.544 1.4102 -0.0008806 2.236e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 14; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 14; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 14; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,14-bis(bromanyl)tetradecane" "tetradecane, 1,14-dibromo-" "tetradecamethylene dibromide" "tetradecane,1,14-dibromo-" "1,14-dibromotetradecane;tetradecamethylene dibromide;tetradecane, 1,14-dibromo-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -279630.0;      // J/mol ideal-gas
+    s_298     803.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=95640.0"; }
+}

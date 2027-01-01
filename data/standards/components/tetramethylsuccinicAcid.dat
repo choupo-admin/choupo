@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylbutanedioic acid  (C8H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylsuccinicAcid;
+formula     C8H14O4;
+CAS         630-51-3;
+InChIKey    CDPPYCZVWYZBJH-UHFFFAOYSA-N;
+MW          174.196;      // g/mol
+Tc          763.62;      // K
+Pc          31.919;      // bar
+omega       0.9871;      // -
+Tb          574.27;      // K
+HvapTb      75141.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.2879895  2344.458  -130.436);
+    Trange        (430.0  594.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1448.2612 -1.0234501 0.0002766922);
+    Trange        (430.0  574.3);
+}
+surfaceTension
+{
+    A     0.041834141;
+    B     0;
+    Tc    883.49;
+    n     0.66528;
+    Tmin  430.0;
+    Tmax  574.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.3429211 0.82460651 -0.00046960221 9.4221094e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -926490.0;      // J/mol ideal-gas
+    s_298     496.13;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3-tetramethylbutanedioic acid" "tetramethylbutanedioic acid" "butanedioic acid, tetramethyl-" "2,2,3,3-tetramethylsuccinic acid" "2,2,3,3-tetramethylbutane-1,4-dioic acid" "succinic acid, tetramethyl-" "butanedioic acid,2,2,3,3-tetramethyl-" "2,2,3,3-tetramethyl-1,4-butanedioic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-665660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

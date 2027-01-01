@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-4-dimethylamino-  (C8H10N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino4Dimethylamino;
+formula     C8H10N6;
+InChIKey    DBBRQJBNKDQSOM-UHFFFAOYSA-N;
+MW          190.210;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: erythromycin, 9-[(1-methylethylidene)hydrazone]  (C40H73N3O12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        erythromycin91MethylethylideneHydrazone;
+formula     C40H73N3O12;
+InChIKey    LXWLZHPCMPLMIT-ZRYUHPERSA-N;
+MW          788.033;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

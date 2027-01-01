@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,5-trisacetamido-6-hydroxy-  (C10H13N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine245Trisacetamido6Hydroxy;
+formula     C10H13N5O4;
+InChIKey    KRVPBDWFPQOOBA-UHFFFAOYSA-N;
+MW          267.245;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 6-(phenylsulfonamido)nicotinate  (C14H14N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl6PhenylsulfonamidoNicotinate;
+formula     C14H14N2O4S;
+InChIKey    OPJMLVHGUKLBMN-UHFFFAOYSA-N;
+MW          306.336;      // g/mol
+Tm          427.90;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1799.3822 -1.8755614 0.00068910025);
+    Trange        (427.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8718233  0.00126435  0);
+    Trange        (427.9  550.0);
+}
+surfaceTension
+{
+    A     0.096111589;
+    B     0;
+    Tc    1153.85;
+    n     2.68073;
+    Tmin  427.9;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β,β,β-Trichlorolactic acid  (C3H3Cl3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333Trichloro2HydroxypropanoicAcid;
+formula     C3H3Cl3O3;
+CAS         599-01-9;
+InChIKey    PBXLMODGBAXKQR-UHFFFAOYSA-N;
+MW          193.404;      // g/mol
+Tc          703.84;      // K
+Pc          50.371;      // bar
+omega       1.1213;      // -
+Tb          521.79;      // K
+HvapTb      58871.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9186194  2137.0465  -86.8035);
+    Trange        (200.0  541.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7727446;
+        D     -0.00077452;
+        E     0;
+        Tmin  200.0;
+        Tmax  521.8;
+    }
+}
+surfaceTension
+{
+    A     0.058025024;
+    B     0;
+    Tc    802.75;
+    n     0.711861;
+    Tmin  200.0;
+    Tmax  521.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (86.40145 0.23950957 -0.00012473227 1.3683124e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -637572.0;      // J/mol ideal gas
+    s_298     457.234;      // J/(mol K) absolute
+    vaporisation { dH_298 88439.0; }
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group COOH; count 1; } { group CCl3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 1; } { group Cl; count 3; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,3-tris(chloranyl)-2-oxidanyl-propanoic acid" "3,3,3-trichlorolactic acid" "propanoic acid,3,3,3-trichloro-2-hydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

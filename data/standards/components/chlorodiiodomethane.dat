@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorodiiodomethane  (CHClI2, CAS 638-73-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorodiiodomethane;
+formula     CHClI2;
+CAS         638-73-3;
+InChIKey    RYPFDEIVUZVDCE-UHFFFAOYSA-N;
+MW          302.269;      // g/mol
+Tc          717.28;      // K
+Pc          51.981;      // bar
+omega       0.1904;      // -
+Tb          445.75;      // K
+HvapTb      40563.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.57 0.1895 -0.000217 8.9e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CHCl; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Cl; count 1; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranyl-bis(iodanyl)methane" "methane, chlorodiiodo-" "chloro(diiodo)methane" "methane, chlorodiiodo-(6ci,9ci)" "chlorodiiodomethane;diiodochloromethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   68750.0;      // J/mol ideal-gas
+    s_298     330.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=59410.0"; }
+}

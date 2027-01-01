@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, 2-amino-2-thioxo-  (C2H4N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2Amino2Thioxo;
+formula     C2H4N2OS;
+InChIKey    PJKKDRZVAVHJNB-UHFFFAOYSA-N;
+MW          104.127;      // g/mol
+Tb          580.34;      // K
+HvapTb      64579.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8367193  2330.2179  -97.9943);
+    Trange        (200.0  600.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5071676  0.00220102  0);
+    Trange        (200.0  580.3);
+}
+surfaceTension
+{
+    A     0.096671056;
+    B     0;
+    Tc    892.83;
+    n     0.896792;
+    Tmin  200.0;
+    Tmax  580.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.410341 0.25197675 -0.00010929669 -1.7527092e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -55742.0;      // J/mol ideal gas
+    s_298     322.950;      // J/(mol K) absolute
+    vaporisation { dH_298 71444.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

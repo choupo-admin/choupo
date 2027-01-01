@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(16-methylheptadecyl) 2,3-dihydroxybutanedioate  (C40H78O6, CAS 67763-17-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis16Methylheptadecyl23Dihydroxybutanedioate;
+formula     C40H78O6;
+CAS         67763-17-1;
+InChIKey    ICNJXCXEKIMXOE-UHFFFAOYSA-N;
+MW          655.058;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.2 3.78588 -0.0020366 3.682e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 30; } { group CH; count 4; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 30; } { group CH; count 4; } { group COO; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 30; } { group CH; count 4; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(16-methylheptadecyl) 2,3-bis(oxidanyl)butanedioate" "butanedioic acid, 2,3-dihydroxy- (2r,3r)-, bis(16-methylheptadecyl) ester" "butanedioic acid, 2,3-dihydroxy- (2r,3r)-, 1,4-bis(16-methylheptadecyl) ester" "diisostearyl tartrate" "bis(16-methylheptadecyl) (r(r*,r*))-tartrate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1829070.0;      // J/mol ideal-gas
+    s_298     1880.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-618220.0"; }
+}

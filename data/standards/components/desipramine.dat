@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5H-Dibenz[b,f]azepine, 10,11-dihydro-5-(methylamino)propyl-  (C18H22N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        desipramine;
+formula     C18H22N2;
+CAS         50-47-5;
+InChIKey    HCYAFALTSJYZDH-UHFFFAOYSA-N;
+MW          266.388;      // g/mol
+Tc          918.79;      // K
+Pc          21.335;      // bar
+omega       0.9147;      // -
+Tb          704.99;      // K
+HvapTb      61997.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8307665  2245.4931  -117.939);
+    Trange        (200.0  725.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1345.7739 -1.0935254 0.0003363338);
+    Trange        (200.0  705.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8006198  0.00106439  0);
+    Trange        (200.0  705.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.307356;
+        B     3578.0977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9346282;
+        D     -8.004e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.0;
+    }
+}
+surfaceTension
+{
+    A     0.064240081;
+    B     0;
+    Tc    1084.60;
+    n     1.74679;
+    Tmin  200.0;
+    Tmax  705.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   200891.0;      // J/mol ideal gas
+    s_298     619.393;      // J/(mol K) absolute
+    vaporisation { dH_298 105745.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-115.647 1.82412 -0.00136692 4.095e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 8; } { group AC; count 2; } { group ACCH2; count 2; } { group CH3NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 8; } { group AC; count 4; } { group CH3NH; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(5,6-dihydrobenzo[b][1]benzazepin-11-yl)-n-methyl-propan-1-amine" "norimipramine" "desmethylimipramine" "demethylimipramine" "desipramin" "monodemethylimipramine" "desimipramine" "dezipramine" "dimethylimipramine" "pertofran" "desipraminum" "desipramina" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

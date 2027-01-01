@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycerol trisalicylate  (C24H20O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycerolTrisalicylate;
+formula     C24H20O9;
+InChIKey    NCEYCHHUCOMFPF-UHFFFAOYSA-N;
+MW          452.415;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5432668  0.00043599  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.09820459;
+    B     0;
+    Tc    1153.85;
+    n     2.67725;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl diprop-2-yn-1-ylmalonate  (C13H16O4, CAS 2689-88-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylDiprop2Yn1Ylmalonate;
+formula     C13H16O4;
+CAS         2689-88-5;
+InChIKey    MYZCCWFBKBDURM-UHFFFAOYSA-N;
+MW          236.267;      // g/mol
+Tc          791.71;      // K
+Pc          21.816;      // bar
+omega       0.7003;      // -
+Tb          590.49;      // K
+HvapTb      57766.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.974 1.06724 -0.00065786 1.3798e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group CH_C; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group CHtripleC; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group tCH; count 2; } { group tC; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,2-bis(prop-2-ynyl)propanedioate" "diethyl, dipropargyl malonate" "diethyl diprop-2-yn-1-ylpropanedioate" "bim-0019120.p001" "diethyl 2,2-diprop-2-ynylpropane-1,3-dioate" "propanedioic acid,2,2-di-2-propyn-1-yl-, 1,3-diethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -371160.0;      // J/mol ideal-gas
+    s_298     665.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-113180.0"; }
+}

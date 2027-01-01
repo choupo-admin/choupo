@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Propanediyldiphosphonic acid  (C3H10O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13PropanediyldiphosphonicAcid;
+formula     C3H10O6P2;
+InChIKey    PUVMVPFLXCHEOY-UHFFFAOYSA-N;
+MW          204.055;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

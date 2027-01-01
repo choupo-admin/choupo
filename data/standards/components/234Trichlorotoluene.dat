@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-Trichlorotoluene  (C7H5Cl3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Trichlorotoluene;
+formula     C7H5Cl3;
+CAS         7359-72-0;
+InChIKey    LHOGNQZQKDZOBP-UHFFFAOYSA-N;
+MW          195.467;      // g/mol
+Tc          759.57;      // K
+Pc          33.999;      // bar
+omega       0.4156;      // -
+Tb          520.17;      // K
+HvapTb      48814.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3133667  1969.14  -63.045);
+    Trange        (320.0  540.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1692.6642 -1.0466819 0.00026249742);
+    Trange        (320.0  520.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0928879  0.00092697  0);
+    Trange        (320.0  520.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.18242;
+        B     1600.9977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  520.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9372546;
+        D     -0.00085667;
+        E     0;
+        Tmin  320.0;
+        Tmax  520.2;
+    }
+}
+surfaceTension
+{
+    A     0.055188208;
+    B     0;
+    Tc    800.26;
+    n     0.905012;
+    Tmin  320.0;
+    Tmax  520.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.8759236 0.73462406 -0.00062367096 2.1566926e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -35341.0;      // J/mol ideal gas
+    s_298     395.128;      // J/(mol K) absolute
+    vaporisation { dH_298 59624.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACCH3; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACCH3; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3-tris(chloranyl)-4-methyl-benzene" "1,2,3-trichloro-4-methylbenzene" "benzene, 1,2,3-trichloro-4-methyl-" "benzene,1,2,3-trichloro-4-methyl-" "toluene,2,3,4-trichloro- (7ci,8ci); 2,3,4-trichlorotoluene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

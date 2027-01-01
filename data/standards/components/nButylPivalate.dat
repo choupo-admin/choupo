@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl 2,2-dimethylpropanoate  (C9H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nButylPivalate;
+formula     C9H18O2;
+CAS         5129-37-3;
+InChIKey    FCDMDSDHBVPGGE-UHFFFAOYSA-N;
+MW          158.241;      // g/mol
+Tc          606.36;      // K
+Pc          23.611;      // bar
+omega       0.4976;      // -
+Tb          435.27;      // K
+HvapTb      41705.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1573286  1499.0136  -74.2001);
+    Trange        (230.0  455.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1180.7513 -1.2052874 0.0004745726);
+    Trange        (230.0  435.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2600385  0.00150012  0);
+    Trange        (230.0  435.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.209173;
+        B     1283.3199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  435.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5717136;
+        D     -0.00178702;
+        E     0;
+        Tmin  230.0;
+        Tmax  435.3;
+    }
+}
+surfaceTension
+{
+    A     0.059944251;
+    B     0;
+    Tc    669.64;
+    n     1.50207;
+    Tmin  230.0;
+    Tmax  435.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.757368 0.98173869 -0.00059028414 1.3807031e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -543856.0;      // J/mol ideal gas
+    s_298     536.054;      // J/(mol K) absolute
+    vaporisation { dH_298 50865.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl 2,2-dimethylpropanoate" "2,2-dimethylpropionic acid, buthyl ester" "propanoic acid, 2,2-dimethyl-, butyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

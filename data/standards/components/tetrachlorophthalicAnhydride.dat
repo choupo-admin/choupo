@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrachlorophthalic anhydride  (C8Cl4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrachlorophthalicAnhydride;
+formula     C8Cl4O3;
+InChIKey    AUHHYELHRWCWEZ-UHFFFAOYSA-N;
+MW          285.885;      // g/mol
+Tc          905.80;      // K
+Pc          33.606;      // bar
+omega       0.8765;      // -
+Tb          669.76;      // K
+HvapTb      58598.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8818382  2201.8997  -101.69);
+    Trange        (530.0  689.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2037.572 -1.351721 0.00033483868);
+    Trange        (530.0  669.8);
+}
+surfaceTension
+{
+    A     0.059626287;
+    B     0;
+    Tc    1030.40;
+    n     1.41467;
+    Tmin  530.0;
+    Tmax  669.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.30974 0.62957309 -0.00060857605 2.1519549e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

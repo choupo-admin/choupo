@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenyl-2-propanone  (C9H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylacetone;
+formula     C9H10O;
+CAS         103-79-7;
+InChIKey    QCCDLTOVEPVEJK-UHFFFAOYSA-N;
+MW          134.178;      // g/mol
+Tc          700.13;      // K
+Pc          35.096;      // bar
+omega       0.4643;      // -
+Tb          483.04;      // K
+HvapTb      48478.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6037529  1948.0968  -59.3596);
+    Trange        (260.0  503.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1327.9286 -1.2346104 0.00044124349);
+    Trange        (260.0  483.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0190592  0.00142649  0);
+    Trange        (260.0  483.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.417402;
+        B     1488.7341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  483.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6315144;
+        D     -0.00108213;
+        E     0;
+        Tmin  260.0;
+        Tmax  483.0;
+    }
+}
+surfaceTension
+{
+    A     0.060696543;
+    B     0;
+    Tc    743.14;
+    n     1.09401;
+    Tmin  260.0;
+    Tmax  483.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.867641 0.8292383 -0.00061749291 1.8945747e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -105140.0;      // J/mol ideal-gas
+    s_298     426.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenylpropan-2-one" "1-phenyl-2-propanone" "benzyl methyl ketone" "2-propanone, 1-phenyl-" "phenyl-2-propanone" "methyl benzyl ketone" "3-phenyl-2-propanone" "1-phenylacetone" "phenylmethyl methyl ketone" "phenyl acetone" "a-phenylacetone" "1-phenyl-propan-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2016.04.004"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=8390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

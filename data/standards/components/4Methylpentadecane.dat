@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylpentadecane  (C16H34)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylpentadecane;
+formula     C16H34;
+CAS         2801-87-8;
+InChIKey    ODDVOCXSLXTIIU-UHFFFAOYSA-N;
+MW          226.448;      // g/mol
+Tc          707.14;      // K
+Pc          13.262;      // bar
+omega       0.7141;      // -
+Tb          550.15;      // K
+HvapTb      54097.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1364312  1827.6456  -107.701);
+    Trange        (200.0  570.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1036.1254 -0.99967628 0.00036670193);
+    Trange        (200.0  550.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7661331  0.00143745  0);
+    Trange        (200.0  550.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.086769;
+        B     1854.191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5127186;
+        D     -0.00155582;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.2;
+    }
+}
+surfaceTension
+{
+    A     0.052630141;
+    B     0;
+    Tc    846.39;
+    n     1.62488;
+    Tmin  200.0;
+    Tmax  550.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.518175 1.7984253 -0.0011083903 2.7559608e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377637.5;      // J/mol ideal gas
+    s_298     771.604;      // J/(mol K) absolute
+    vaporisation { dH_298 78865.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadecane, 4-methyl-" "12-methylpentadecane;4-methylpentadecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tripentyl phosphate  (C15H33O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tripentylPhosphate;
+formula     C15H33O4P;
+InChIKey    QJAVUVZBMMXBRO-UHFFFAOYSA-N;
+MW          308.399;      // g/mol
+Tb          598.07;      // K
+HvapTb      60069.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3751186  2176.3989  -99.965);
+    Trange        (200.0  618.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1242.485 -1.0945319 0.00036870651);
+    Trange        (200.0  598.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0422573  0.00103904  0);
+    Trange        (200.0  598.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.146805;
+        B     2044.5413;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6310128;
+        D     -0.00108726;
+        E     0;
+        Tmin  200.0;
+        Tmax  598.1;
+    }
+}
+surfaceTension
+{
+    A     0.051545226;
+    B     0;
+    Tc    920.10;
+    n     1.7183;
+    Tmin  200.0;
+    Tmax  598.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.2500277 1.5620197 -0.00082032832 1.4217084e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin measured; source "doi:10.1016/j.tca.2010.07.032"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2010.07.032"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2017.06.026"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

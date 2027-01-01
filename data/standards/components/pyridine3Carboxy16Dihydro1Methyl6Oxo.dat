@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-carboxy-1,6-dihydro-1-methyl-6-oxo-  (C7H7NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Carboxy16Dihydro1Methyl6Oxo;
+formula     C7H7NO3;
+InChIKey    RGZCKPXTNJAWMR-UHFFFAOYSA-N;
+MW          153.137;      // g/mol
+Tc          913.87;      // K
+Pc          44.563;      // bar
+omega       0.8616;      // -
+Tb          661.39;      // K
+HvapTb      71520.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4751105  2338.9958  -138.052);
+    Trange        (200.0  681.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.1338171 0.65984134 -0.00044277065 1.1113675e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -397796.5;      // J/mol ideal gas
+    s_298     408.985;      // J/(mol K) absolute
+    vaporisation { dH_298 98515.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

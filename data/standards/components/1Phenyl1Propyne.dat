@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Propynylbenzene  (C9H8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Phenyl1Propyne;
+formula     C9H8;
+CAS         673-32-5;
+InChIKey    GHUURDQYRGVEHX-UHFFFAOYSA-N;
+MW          116.163;      // g/mol
+Tb          450.47;      // K
+HvapTb      42930.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3333742  1694.8373  -58.845);
+    Trange        (200.0  470.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1304.272 -1.4310489 0.00059917313);
+    Trange        (200.0  450.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8508935  0.00150648  0);
+    Trange        (200.0  450.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.21559;
+        B     1285.291;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6035736;
+        D     -0.00137187;
+        E     0;
+        Tmin  200.0;
+        Tmax  450.5;
+    }
+}
+surfaceTension
+{
+    A     0.072242066;
+    B     0;
+    Tc    693.04;
+    n     1.41474;
+    Tmin  200.0;
+    Tmax  450.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.676319 0.79346265 -0.00064065704 2.1350434e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   279740.0;      // J/mol ideal-gas
+    s_298     371.9;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tC; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-1-ynylbenzene" "methylphenylacetylene" "benzene, 1-propynyl-" "benzene, propynyl-" "1-phenylpropyne-1" "prop-1-ynyl-benzene" "prop-1-yn-1-ylbenzene" "1-methyl-2-phenylacetylene" "ghl.pd_mitscher_leg0.471" "propine, 1-phenyl- (3ci);1-phenyl-1-propyne;1-propynylbenzene;3-phenyl-2-propyne;methylphenylacetylene;phenylmethylacetylene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=340110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4(1H,3H)-pyrimidinedione  (C4H4N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        241H3HPyrimidinedione;
+formula     C4H4N2O2;
+InChIKey    ISAKRJDGNUQOIC-UHFFFAOYSA-N;
+MW          112.088;      // g/mol
+Tc          993.15;      // K
+Pc          109.417;      // bar
+omega       0.8188;      // -
+Tb          673.41;      // K
+HvapTb      71740.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4111598  2348.6484  -140.283);
+    Trange        (620.0  693.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1289.0416 -0.68832152 0.00014142352);
+    Trange        (620.0  673.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8199276  0.00173422  0);
+    Trange        (620.0  673.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.07972;
+        B     4459.9102;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  620.0;
+        Tmax  673.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.07.022"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.07.022"; confidence measured; }
+}

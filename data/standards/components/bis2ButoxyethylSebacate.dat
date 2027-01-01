@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-butoxyethyl) sebacoate  (C22H42O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2ButoxyethylSebacate;
+formula     C22H42O6;
+CAS         141-19-5;
+InChIKey    KZBSIGKPGIZQJQ-UHFFFAOYSA-N;
+MW          402.572;      // g/mol
+Tc          864.03;      // K
+Pc          8.889;      // bar
+omega       0.8579;      // -
+Tb          705.54;      // K
+HvapTb      70428.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1477181  2321.4567  -145.068);
+    Trange        (200.0  725.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1257.3858 -1.0171221 0.00031169099);
+    Trange        (200.0  705.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2929733  0.00120877  0);
+    Trange        (200.0  705.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.902449;
+        B     2595.3882;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7181216;
+        D     -0.00061677;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.5;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1351689.5;      // J/mol ideal gas
+    s_298     1176.908;      // J/(mol K) absolute
+    vaporisation { dH_298 116415.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (84.708 1.85784 -0.0007618 2.68e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-butoxyethyl) decanedioate" "dibutyoxyethyl sebacate" "decanedioic acid, bis(2-butoxyethyl) ester" "decanedioic acid, 1,10-bis(2-butoxyethyl) ester" "decanedioic acid,1,10-bis(2-butoxyethyl) ester" "decanedioicacid, bis(2-butoxyethyl) ester (9ci); sebacic acid, bis(2-butoxyethyl) ester(7ci,8ci); bis(2-butoxyethyl) sebacate; di(ethylene glycol butyl ether)sebacate; hallco c 504; plasthall 207; plasthall dbes; staflex dbes" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

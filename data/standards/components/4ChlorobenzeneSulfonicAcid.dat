@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobenzene sulfonic acid  (C6H5ClO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ChlorobenzeneSulfonicAcid;
+formula     C6H5ClO3S;
+InChIKey    RJWBTWIBUIGANW-UHFFFAOYSA-N;
+MW          192.613;      // g/mol
+Tb          590.62;      // K
+HvapTb      63110.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6044843  2237.9517  -103.982);
+    Trange        (350.0  610.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2065.6441 -1.9987808 0.00069999475);
+    Trange        (350.0  590.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

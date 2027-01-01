@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Troxerutin  (C33H42O19)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        troxerutin;
+formula     C33H42O19;
+InChIKey    IYVFNTXFRYQLRP-VVSTWUKXSA-N;
+MW          742.680;      // g/mol
+Tm          441.83;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.09.015"; confidence measured; }
+}

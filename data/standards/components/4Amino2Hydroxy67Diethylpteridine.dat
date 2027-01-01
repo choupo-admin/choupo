@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-2-hydroxy-6,7-diethylpteridine  (C10H13N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino2Hydroxy67Diethylpteridine;
+formula     C10H13N5O;
+InChIKey    UNOWZWFKTDNJLH-UHFFFAOYSA-N;
+MW          219.248;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

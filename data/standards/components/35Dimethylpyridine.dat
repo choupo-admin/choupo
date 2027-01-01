@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethylpyridine  (C7H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethylpyridine;
+formula     C7H9N;
+CAS         591-22-0;
+InChIKey    HWWYDZCSSYKIAD-UHFFFAOYSA-N;
+MW          107.156;      // g/mol
+Tc          669.25;      // K
+Pc          40.415;      // bar
+omega       0.3372;      // -
+Tb          443.49;      // K
+HvapTb      42958.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4479146  1729.6961  -54.1133);
+    Trange        (270.0  463.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1306.4999 -1.3959171 0.00056182277);
+    Trange        (270.0  443.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8466302  0.00147936  0);
+    Trange        (270.0  443.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.374655;
+        B     1377.8727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  443.5;
+    }
+}
+surfaceTension
+{
+    A     0.06191701;
+    B     0;
+    Tc    682.29;
+    n     1.10471;
+    Tmin  270.0;
+    Tmax  443.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.111307 0.68738117 -0.00049912768 1.481226e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   70040.0;      // J/mol ideal-gas
+    s_298     328.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACCH3; count 2; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-lutidine" "pyridine, 3,5-dimethyl-" "3,5-dimethyl-pyridine" "EC 209-708-6" "3,5-dimethylpyridine; nsc 60736" "3,5-lutdcine" "3,5lutidine" "3,5 lutidine" "NSC60736" "pyridine, 3,5dimethyl" "nciopen2_004681" "3,5-lutidine, analytical standard" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2005.11.016 doi:10.1016/j.fluid.2014.04.004"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=187890.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

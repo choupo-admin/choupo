@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydroxyl-d  (DO, CAS 13587-54-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxylD;
+formula     DO;
+CAS         13587-54-7;
+InChIKey    TUJKJAMUKRIRHC-MICDWDOJSA-N;
+MW          18.013;      // g/mol
+aliases     ( "od" );
+// formation datum unavailable (element entropy missing): dHf_298=None dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

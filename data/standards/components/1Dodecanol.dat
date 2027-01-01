@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecan-1-ol  (C12H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Dodecanol;
+formula     C12H26O;
+CAS         112-53-8;
+InChIKey    LQZZUXJYWNFBMV-UHFFFAOYSA-N;
+MW          186.339;      // g/mol
+Tc          680.89;      // K
+Pc          19.270;      // bar
+omega       1.0263;      // -
+Tb          532.50;      // K
+HvapTb      58371.3;      // J/mol
+Tm          297.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4936202  1873.1666  -115.119);
+    Trange        (297.1  552.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1058.498 -0.84670924 0.000262496);
+    Trange        (297.1  532.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6588841  0.006579634  -5.9936e-06);
+    Trange        (297.1  532.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.725316;
+        B     3470.3854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  297.1;
+        Tmax  532.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.382193;
+        D     -0.00145475;
+        E     0;
+        Tmin  297.1;
+        Tmax  532.5;
+    }
+}
+surfaceTension
+{
+    A     0.048416482;
+    B     0;
+    Tc    819.23;
+    n     1.24838;
+    Tmin  297.1;
+    Tmax  532.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.729 1.17782 -0.0006594 1.414e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -443240.0;      // J/mol ideal-gas
+    s_298     674.31;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-1-ol" "dodecyl alcohol" "lauryl alcohol" "dodecanol" "lauric alcohol" "laurinic alcohol" "undecyl carbinol" "n-dodecyl alcohol" "n-dodecan-1-ol" "pisol" "duodecyl alcohol" "1-hydroxydodecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2006.05.001"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2010.12.008 doi:10.1016/j.fluid.2015.06.015 doi:10.1016/j.fluid.2019.05.020 doi:10.1016/j.jct.2008.03.015 doi:10.1016/j.jct.2013.01.019 doi:10.1016/j.tca.2014.05.022 doi:10.1016/j.tca.2017.10.003 doi:10.1021/acs.jced.5b00330 doi:10.1021/acs.jced.8b01006 doi:10.1021/je025524o doi:10.1021/je100725a doi:10.1021/je101199g doi:10.1021/je400606c doi:10.1021/je800789b"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2006.05.001"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.01.002 doi:10.1016/j.fluid.2013.01.027 doi:10.1016/j.jct.2005.07.025 doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.tca.2013.02.006 doi:10.1021/acs.jced.8b00992 doi:10.1021/je049663c doi:10.1021/je060025z doi:10.1021/je400606c"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je025524o"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00992"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-86660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

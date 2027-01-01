@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylhydrazine  (C2H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylhydrazine;
+formula     C2H8N2;
+InChIKey    RHUYHJGZWVXEHW-UHFFFAOYSA-N;
+MW          60.100;      // g/mol
+Tc          521.77;      // K
+Pc          54.465;      // bar
+omega       0.3380;      // -
+Tb          337.14;      // K
+HvapTb      32597.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3341841  1250.7202  -48.1887);
+    Trange        (220.0  357.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1191.5246 -1.6017297 0.00081429816);
+    Trange        (220.0  337.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5575592  0.00172572  0);
+    Trange        (220.0  337.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

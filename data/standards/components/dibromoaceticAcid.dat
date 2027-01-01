@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, dibromo-  (C2H2Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibromoaceticAcid;
+formula     C2H2Br2O2;
+CAS         631-64-1;
+InChIKey    SIEILFNCEFEENQ-UHFFFAOYSA-N;
+MW          217.844;      // g/mol
+Tc          757.97;      // K
+Pc          72.431;      // bar
+omega       0.7350;      // -
+Tb          520.66;      // K
+HvapTb      53513.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6546622  2096.0576  -69.7935);
+    Trange        (320.0  540.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.025262;
+        B     2016.9199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  520.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8005548;
+        D     -0.00125386;
+        E     0;
+        Tmin  320.0;
+        Tmax  520.7;
+    }
+}
+surfaceTension
+{
+    A     0.069078233;
+    B     0;
+    Tc    801.02;
+    n     0.841012;
+    Tmin  320.0;
+    Tmax  520.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.125916 0.18481908 -0.00014401093 4.1009514e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -346332.0;      // J/mol ideal gas
+    s_298     392.267;      // J/(mol K) absolute
+    vaporisation { dH_298 73872.0; }
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(bromanyl)ethanoic acid" "acetic acid, dibromo-" "2,2-dibromoacetic acid" "dibromoacetate" "acetic acid, 2,2-dibromo-" "dbaa" "2,2-dibromoethanoic acid" "water disinfection byproducts(dibromoacetic acid)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

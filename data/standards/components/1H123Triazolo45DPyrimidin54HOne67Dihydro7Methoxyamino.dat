@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-1,2,3-Triazolo[4,5-d]pyrimidin-5(4H)-one, 6,7-dihydro-7-methoxyamino-  (C5H8N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1H123Triazolo45DPyrimidin54HOne67Dihydro7Methoxyamino;
+formula     C5H8N6O2;
+InChIKey    KCJCECDGLKDZRB-UHFFFAOYSA-N;
+MW          184.159;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

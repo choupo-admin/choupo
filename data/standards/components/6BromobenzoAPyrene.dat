@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Bromobenzo[a]pyrene  (C20H11Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6BromobenzoAPyrene;
+formula     C20H11Br;
+CAS         21248-00-0;
+InChIKey    MJSYSGSEEADMTK-UHFFFAOYSA-N;
+MW          331.212;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3360104;
+        D     0.00072462;
+        E     0;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.071141873;
+    B     0;
+    Tc    1153.85;
+    n     1.81294;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-123.20664 1.7584058 -0.0015060054 5.1890801e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   330832.5;      // J/mol ideal gas
+    s_298     487.492;      // J/(mol K) absolute
+    vaporisation { dH_298 121993.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 11; } { group AC; count 9; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 9; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 11; } { group dC_ring; count 9; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-bromanylbenzo[a]pyrene" "benzo(a)pyrene, 6-bromo-" "6-bromobenzo[a]pyrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

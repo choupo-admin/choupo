@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-2,4,6-trimethyl-  (C11H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy246Trimethyl;
+formula     C11H14N2O;
+InChIKey    ZKAKSZLMXAFOPY-UHFFFAOYSA-N;
+MW          190.246;      // g/mol
+Tc          823.65;      // K
+Pc          37.454;      // bar
+omega       1.0563;      // -
+Tb          617.68;      // K
+HvapTb      61721.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3466132  2229.9758  -103.969);
+    Trange        (200.0  637.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1400.1208 -1.157399 0.00036879491);
+    Trange        (200.0  617.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

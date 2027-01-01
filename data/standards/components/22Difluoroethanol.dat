@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-difluoroethanol  (C2H4F2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Difluoroethanol;
+formula     C2H4F2O;
+InChIKey    VOGSDFLJZPNWHY-UHFFFAOYSA-N;
+MW          82.049;      // g/mol
+Tc          526.54;      // K
+Pc          51.020;      // bar
+omega       0.6483;      // -
+Tb          365.25;      // K
+HvapTb      39682.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6245078  1373.0521  -67.9733);
+    Trange        (200.0  385.2);
+}
+surfaceTension
+{
+    A     0.093613103;
+    B     0;
+    Tc    561.92;
+    n     1.59078;
+    Tmin  200.0;
+    Tmax  365.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.3255279 0.34265056 -0.00026477494 8.3722989e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

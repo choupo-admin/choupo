@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenedisulfonic acid, 4-amino-6-(4-aminophenylazo)-5-hydroxy-  (C16H14N4O7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27NaphthalenedisulfonicAcid4Amino64Aminophenylazo5Hydroxy;
+formula     C16H14N4O7S2;
+InChIKey    ZLUIHYXQKFYJHK-UHFFFAOYSA-N;
+MW          438.429;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

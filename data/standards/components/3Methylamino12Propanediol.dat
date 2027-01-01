@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylamino-1,2-propanediol  (C4H11NO2, CAS 40137-22-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylamino12Propanediol;
+formula     C4H11NO2;
+CAS         40137-22-2;
+InChIKey    WOMTYMDHLQTCHY-UHFFFAOYSA-N;
+MW          105.137;      // g/mol
+Tc          690.27;      // K
+Pc          51.240;      // bar
+omega       1.3897;      // -
+Tb          525.21;      // K
+HvapTb      63904.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.942 0.53392 -0.0003064 6.6e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CH3NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(methylamino)propane-1,2-diol" "3-methylaminopropane-1,2-diol" "womtymdhlqtchy-uhfffaoysa-" "(2,3-dihydroxypropyl)methylamine;1-(methylamino)-2,3-propanediol;1-(n-methylamino)propane-2,3-diol;2,3-dihydroxy-n-methylpropylamine;3-(methylamino)-1,2-propanediol;methyl(2,3-dihydroxypropyl)amine;n-methyl-2,3-dihydroxy-1-propanamine;n-methyl-2,3-dihydroxypropylamine;n-methyl-n-(2,3-dihydroxypropyl)amine;n-methyl-b,g-dihydroxypropylamine;n-methylglycerylamine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382160.0;      // J/mol ideal-gas
+    s_298     444.72;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-203890.0"; }
+}

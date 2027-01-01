@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Esculin  (C15H16O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        esculin;
+formula     C15H16O9;
+InChIKey    XHCADAYNFIFUHF-TVKJYDDYSA-N;
+MW          340.284;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.883054 1.3766271 -0.00082982772 1.7155484e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

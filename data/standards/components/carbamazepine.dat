@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbamazepine  (C15H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbamazepine;
+formula     C15H12N2O;
+InChIKey    FFGPTBGBLSHEPO-UHFFFAOYSA-N;
+MW          236.274;      // g/mol
+Tc          946.59;      // K
+Pc          33.258;      // bar
+omega       0.9541;      // -
+Tb          707.16;      // K
+HvapTb      65410.9;      // J/mol
+Tm          466.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.966497  2296.1226  -127.444);
+    Trange        (466.1  727.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4787297  0.00139026  0);
+    Trange        (466.1  707.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9811238;
+        D     0.00023509;
+        E     0;
+        Tmin  466.1;
+        Tmax  707.2;
+    }
+}
+surfaceTension
+{
+    A     0.062863279;
+    B     0;
+    Tc    1087.94;
+    n     1.37523;
+    Tmin  466.1;
+    Tmax  707.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.715535 1.3023927 -0.00099369746 3.019716e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je8002157"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

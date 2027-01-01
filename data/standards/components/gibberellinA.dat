@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Gibberellin A  (C19H24O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gibberellinA;
+formula     C19H24O5;
+InChIKey    RSQSQJNRHICNNH-NFMPGMCNSA-N;
+MW          332.396;      // g/mol
+Tm          476.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5678788  -0.00037565  0);
+    Trange        (476.1  550.0);
+}
+surfaceTension
+{
+    A     0.077884997;
+    B     0;
+    Tc    1153.85;
+    n     2.41482;
+    Tmin  476.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00190"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -66,8 +66,48 @@ standardThermochemistry
     s_298     307.86;        // J/(mol.K) third-law absolute [NASA-TM4513]
 }
 
+InChIKey    VXNZUUAINFGPBY-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.077168;
+        B     667.2384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  268.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1779256;
+        D     -0.00341702;
+        E     0;
+        Tmin  200.0;
+        Tmax  268.1;
+    }
+}
+surfaceTension
+{
+    A     0.14323739;
+    B     0;
+    Tc    420.25;
+    n     2.1539;
+    Tmin  200.0;
+    Tmax  268.1;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

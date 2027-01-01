@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl glycolate  (C5H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylGlycolate;
+formula     C5H10O3;
+CAS         90357-58-7;
+InChIKey    NORCOOJYTVHQCR-UHFFFAOYSA-N;
+MW          118.132;      // g/mol
+Tc          606.57;      // K
+Pc          39.014;      // bar
+omega       0.8890;      // -
+Tb          444.61;      // K
+HvapTb      46955.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4844427  1616.7256  -83.6326);
+    Trange        (200.0  464.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1338.4977 -1.1038577 0.00036754387);
+    Trange        (200.0  444.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9209684  0.0018559  0);
+    Trange        (200.0  444.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.805315;
+        B     2060.2935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4585334;
+        D     -0.00114953;
+        E     0;
+        Tmin  200.0;
+        Tmax  444.6;
+    }
+}
+surfaceTension
+{
+    A     0.061788914;
+    B     0;
+    Tc    684.02;
+    n     1.12135;
+    Tmin  200.0;
+    Tmax  444.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.245535 0.53264337 -0.00029329489 5.53446e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -606765.0;      // J/mol ideal gas
+    s_298     457.096;      // J/(mol K) absolute
+    vaporisation { dH_298 59790.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group OH_p; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyl 2-oxidanylethanoate" "acetic acid, hydroxy-, propyl ester" "propyl 2-hydroxyacetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

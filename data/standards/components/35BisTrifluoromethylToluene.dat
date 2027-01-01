@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-bis(trifluoromethyl)toluene  (C9H6F6, CAS 75462-61-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35BisTrifluoromethylToluene;
+formula     C9H6F6;
+CAS         75462-61-2;
+InChIKey    WGUXTQDCAZNJIF-UHFFFAOYSA-N;
+MW          228.135;      // g/mol
+Tc          604.23;      // K
+Pc          24.678;      // bar
+omega       0.4875;      // -
+Tb          431.32;      // K
+HvapTb      31734.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.0 0.98332 -0.00080492 2.49e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-3,5-bis(trifluoromethyl)benzene" "3,5-bis(trifluoromethyl)-toluene" "3,5-ditrifluoromethylbenzyl" "dtfmbzbr" "3,5-bis-(trifluoromethyl)-toluene" "3,5-ditrifluoromethylbenzyl bromide" "1,3-bis(trifluoromethyl)-5-methylbenzene" "1-methyl-3,5-bis-trifluoromethyl-benzene" "benzene,1-methyl-3,5-bis(trifluoromethyl)-" "benzene, 1-methyl-3,5-bis(trifluoromethyl)-" "1-methyl-3,5-bis(trifluoromethyl)benzene;3,5-bis(trifluoromethyl)toluene;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1209660.0;      // J/mol ideal-gas
+    s_298     500.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1045130.0"; }
+}

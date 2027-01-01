@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-iminodibutan-2-ol  (C8H19NO2, CAS 6959-06-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Iminodibutan2Ol;
+formula     C8H19NO2;
+CAS         6959-06-4;
+InChIKey    BVXKSRVXGSQWLE-UHFFFAOYSA-N;
+MW          161.245;      // g/mol
+Tc          785.57;      // K
+Pc          32.393;      // bar
+omega       1.4190;      // -
+Tb          615.41;      // K
+HvapTb      71644.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.74 0.93168 -0.0005336 1.121e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 3; } { group OH; count 2; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 3; } { group CHNH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 4; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(3-oxidanylbutan-2-ylamino)butan-2-ol" "3-(3-hydroxybutan-2-ylamino)butan-2-ol" "2-butanol, 3,3'-iminodi-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -480560.0;      // J/mol ideal-gas
+    s_298     571.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-177530.0"; }
+}

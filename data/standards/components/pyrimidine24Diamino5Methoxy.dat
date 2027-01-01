@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-methoxy-  (C5H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Methoxy;
+formula     C5H8N4O;
+InChIKey    POKOCGWGFMPTIL-UHFFFAOYSA-N;
+MW          140.146;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.83984921 0.49368632 -0.00027614365 4.3425406e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   92576.5;      // J/mol ideal gas
+    s_298     350.240;      // J/(mol K) absolute
+    vaporisation { dH_298 28849.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

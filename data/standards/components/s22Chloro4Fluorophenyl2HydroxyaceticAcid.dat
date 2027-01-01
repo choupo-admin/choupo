@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-(2-chloro-4-fluorophenyl)-2-hydroxyacetic acid  (C8H6ClFO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s22Chloro4Fluorophenyl2HydroxyaceticAcid;
+formula     C8H6ClFO3;
+InChIKey    GSYDQXPFWGJBQG-ZETCQYMHSA-N;
+MW          204.581;      // g/mol
+Tc          771.19;      // K
+Pc          40.159;      // bar
+omega       1.3182;      // -
+Tb          591.29;      // K
+HvapTb      66358.7;      // J/mol
+Tm          405.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.75374  2273.9137  -112.369);
+    Trange        (405.9  611.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1869.5454 -1.5462534 0.00047365516);
+    Trange        (405.9  591.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2291455  0.00155491  0);
+    Trange        (405.9  591.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.796723;
+        D     -0.0003903;
+        E     0;
+        Tmin  405.9;
+        Tmax  591.3;
+    }
+}
+surfaceTension
+{
+    A     0.058906201;
+    B     0;
+    Tc    909.67;
+    n     0.901597;
+    Tmin  405.9;
+    Tmax  591.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.7048523 0.77389138 -0.00059316758 1.7899962e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -697903.0;      // J/mol ideal gas
+    s_298     496.520;      // J/(mol K) absolute
+    vaporisation { dH_298 104672.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500845d"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

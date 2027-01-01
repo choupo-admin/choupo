@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfonmethane  (C7H16O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfonmethane;
+formula     C7H16O4S2;
+InChIKey    CESKLHVYGRFMFP-UHFFFAOYSA-N;
+MW          228.321;      // g/mol
+Tb          655.87;      // K
+HvapTb      53776.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6354447  2017.596  -100.013);
+    Trange        (400.0  675.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1641.3092 -1.5426189 0.00051401518);
+    Trange        (400.0  655.9);
+}
+surfaceTension
+{
+    A     0.064391951;
+    B     0;
+    Tc    1009.02;
+    n     1.44676;
+    Tmin  400.0;
+    Tmax  655.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

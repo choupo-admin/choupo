@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Chlorobenzenesulfonamide  (C6H6ClNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mChlorobenzenesulfonamide;
+formula     C6H6ClNO2S;
+InChIKey    WSYQJNPRQUFCGL-UHFFFAOYSA-N;
+MW          191.629;      // g/mol
+Tb          660.55;      // K
+HvapTb      65484.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2158498  2261.0762  -123.495);
+    Trange        (200.0  680.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2234.5765 -2.5541739 0.001033039);
+    Trange        (200.0  660.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

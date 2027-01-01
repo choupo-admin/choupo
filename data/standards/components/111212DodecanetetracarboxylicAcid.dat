@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,12,12-dodecanetetracarboxylic acid  (C16H26O8, CAS 68025-28-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111212DodecanetetracarboxylicAcid;
+formula     C16H26O8;
+CAS         68025-28-5;
+InChIKey    UTCXESIWEYTBMM-UHFFFAOYSA-N;
+MW          346.376;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.38 1.7388 -0.0011434 2.902e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 2; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH; count 2; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group CH; count 2; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecane-1,1,12,12-tetracarboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1785210.0;      // J/mol ideal-gas
+    s_298     972.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1296680.0"; }
+}

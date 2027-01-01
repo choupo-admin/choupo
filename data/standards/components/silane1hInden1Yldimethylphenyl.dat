@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane,1h-inden-1-yldimethylphenyl-  (C17H18Si, CAS 27490-90-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silane1hInden1Yldimethylphenyl;
+formula     C17H18Si;
+CAS         27490-90-0;
+InChIKey    BXSAORNZHGKCPO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          250.416;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACCH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1h-inden-1-yl-dimethyl-phenyl-silane" "1h-inden-1-yl-dimethyl-phenylsilane" "silane, 1h-inden-1-yldimethylphenyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

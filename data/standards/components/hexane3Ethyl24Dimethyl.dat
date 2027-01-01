@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dimethyl-3-ethylhexane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexane3Ethyl24Dimethyl;
+formula     C10H22;
+CAS         7220-26-0;
+InChIKey    OSKIMJMPFNLVOU-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          597.28;      // K
+Pc          21.553;      // bar
+omega       0.4046;      // -
+Tb          424.77;      // K
+HvapTb      38464.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8490525  1326.5592  -79.6159);
+    Trange        (200.0  444.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1028.3107 -1.0975432 0.00045336134);
+    Trange        (200.0  424.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.270943  0.00153084  0);
+    Trange        (200.0  424.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.873207;
+        B     1063.9021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  424.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6461524;
+        D     -0.00183268;
+        E     0;
+        Tmin  200.0;
+        Tmax  424.8;
+    }
+}
+surfaceTension
+{
+    A     0.055693199;
+    B     0;
+    Tc    653.50;
+    n     1.47798;
+    Tmin  200.0;
+    Tmax  424.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.836082 1.1301295 -0.00070272011 1.7820823e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256991.0;      // J/mol ideal gas
+    s_298     509.595;      // J/(mol K) absolute
+    vaporisation { dH_298 47272.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-2,4-dimethyl-hexane" "3-ethyl-2,4-dimethylhexane" "agn-pc-0cpr2m" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

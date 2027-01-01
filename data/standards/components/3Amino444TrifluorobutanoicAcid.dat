@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Aminobutyric acid, 4,4,4-trifluoro-  (C4H6F3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino444TrifluorobutanoicAcid;
+formula     C4H6F3NO2;
+CAS         584-20-3;
+InChIKey    XRXQOEWWPPJVII-UHFFFAOYSA-N;
+MW          157.091;      // g/mol
+Tc          651.68;      // K
+Pc          40.881;      // bar
+omega       0.8265;      // -
+Tb          472.15;      // K
+HvapTb      54306.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0766579  2020.8195  -73.638);
+    Trange        (200.0  492.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.038139;
+        B     2521.3633;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7155682;
+        D     -0.00118324;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.1;
+    }
+}
+surfaceTension
+{
+    A     0.071524202;
+    B     0;
+    Tc    726.38;
+    n     1.51688;
+    Tmin  200.0;
+    Tmax  472.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.491673 0.60331841 -0.00042479769 1.1302873e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1093404.5;      // J/mol ideal gas
+    s_298     462.966;      // J/(mol K) absolute
+    vaporisation { dH_298 69799.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azanyl-4,4,4-tris(fluoranyl)butanoic acid" "3-amino-4,4,4-trifluorobutyric acid" "4,4,4-trifluoro-beta-homoalanine" "butanoic acid, 3-amino-4,4,4-trifluoro-, (3r)-" "butanoic acid,3-amino-4,4,4-trifluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

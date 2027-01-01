@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbonyl sulfide  (COS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbonylSulfide_JJWKPURADFRFRBUHFFFAOYSA;
+formula     COS;
+InChIKey    JJWKPURADFRFRB-UHFFFAOYSA-N;
+MW          60.070;      // g/mol
+Tb          223.38;      // K
+HvapTb      19315.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.308982  915.88879  -10.5468);
+    Trange        (200.0  243.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1849.4168 -3.3572053 0.0022855124);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.324236;
+        B     498.68341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1969756;
+        D     -0.00226197;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+surfaceTension
+{
+    A     0.065271456;
+    B     0;
+    Tc    343.67;
+    n     1.09097;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je400885z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

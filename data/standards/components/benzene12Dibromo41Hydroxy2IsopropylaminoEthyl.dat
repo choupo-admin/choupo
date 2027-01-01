@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2-dibromo-4-(1-hydroxy-2-isopropylamino)ethyl-  (C11H15Br2NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dibromo41Hydroxy2IsopropylaminoEthyl;
+formula     C11H15Br2NO;
+InChIKey    FDGQBIIJOSWJKJ-UHFFFAOYSA-N;
+MW          337.055;      // g/mol
+Tc          842.79;      // K
+Pc          34.039;      // bar
+omega       1.3247;      // -
+Tb          653.01;      // K
+HvapTb      68712.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4565701  2353.6519  -124.202);
+    Trange        (200.0  673.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0422614;
+        D     -0.00013473;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.0;
+    }
+}
+surfaceTension
+{
+    A     0.070184276;
+    B     0;
+    Tc    1004.63;
+    n     1.62211;
+    Tmin  200.0;
+    Tmax  653.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.326645 1.1081964 -0.00076554269 2.1108823e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,91 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobenzylidene-4 -ethylaniline  (C15H14ClN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chlorobenzylidene4Ethylaniline;
+formula     C15H14ClN;
+InChIKey    LHRNPAGCGAKBQK-UHFFFAOYSA-N;
+MW          243.734;      // g/mol
+Tc          901.04;      // K
+Pc          21.276;      // bar
+omega       0.6281;      // -
+Tb          666.44;      // K
+HvapTb      65800.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2762884  2356.7253  -114.585);
+    Trange        (360.0  686.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1476.5006 -1.1809761 0.00034995124);
+    Trange        (360.0  666.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5218494  0.00126014  0);
+    Trange        (360.0  666.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.907444;
+        B     2545.7397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  666.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9771092;
+        D     -0.00014114;
+        E     0;
+        Tmin  360.0;
+        Tmax  666.4;
+    }
+}
+surfaceTension
+{
+    A     0.058648328;
+    B     0;
+    Tc    1025.29;
+    n     1.3057;
+    Tmin  360.0;
+    Tmax  666.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196078.0;      // J/mol ideal gas
+    s_298     553.222;      // J/(mol K) absolute
+    vaporisation { dH_298 92568.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

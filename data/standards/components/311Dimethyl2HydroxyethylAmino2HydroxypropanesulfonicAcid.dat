@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(1,1-dimethyl-2-hydroxyethyl)amino]-2-hydroxypropanesulfonic acid  (C7H17NO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        311Dimethyl2HydroxyethylAmino2HydroxypropanesulfonicAcid;
+formula     C7H17NO5S;
+InChIKey    ACERFIHBIWMFOR-UHFFFAOYSA-N;
+MW          227.275;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

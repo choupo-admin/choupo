@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-dimethyl-1,1-bis(trimethylsilyl)-1-butene  (C12H28Si2, CAS 26608-69-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dimethyl11BisTrimethylsilyl1Butene;
+formula     C12H28Si2;
+CAS         26608-69-5;
+InChIKey    CLHGWWUIDFQPPX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          228.526;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group C; count 1; } { group CH=C; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3,3-dimethyl-1-trimethylsilyl-but-1-enyl)-trimethyl-silane" "(3,3-dimethyl-1-trimethylsilylbut-1-enyl)-trimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

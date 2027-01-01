@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorobiphenyl  (C12F10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decafluorobiphenyl;
+formula     C12F10;
+CAS         434-90-2;
+InChIKey    ONUFSRWQCKNVSL-UHFFFAOYSA-N;
+MW          334.112;      // g/mol
+Tc          622.77;      // K
+Pc          18.773;      // bar
+omega       0.9425;      // -
+Tb          483.80;      // K
+HvapTb      44937.9;      // J/mol
+Tm          339.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.066822  1644.5877  -78.839);
+    Trange        (339.6  503.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (128.07 0.509 -0.000185 -1.04e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1893750.0;      // J/mol ideal-gas
+    s_298     665.88;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group AC; count 2; } { group ACF; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACF; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 12; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-[2,3,4,5,6-pentakis(fluoranyl)phenyl]benzene" "perfluorobiphenyl" "biphenyl, decafluoro-" "1,1'-biphenyl, 2,2',3,3',4,4',5,5',6,6'-decafluoro-" "perfluorodiphenyl" "1,2,3,4,5-pentafluoro-6-(pentafluorophenyl)benzene" "1, 2,2',3,3',4,4',5,5',6,6'-decafluoro-" "1,2,3,4,5-pentafluoro-6-(2,3,4,5,6-pentafluorophenyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300504f"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1769420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

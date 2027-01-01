@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylcholanthrene  (C21H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylcholanthrene;
+formula     C21H16;
+CAS         56-49-5;
+InChIKey    PPQNQXQZIWHJRB-UHFFFAOYSA-N;
+MW          268.359;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8209782  0.00076236  0);
+    Trange        (460.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1652378;
+        D     0.00056949;
+        E     0;
+        Tmin  460.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.06364912;
+    B     0;
+    Tc    1153.85;
+    n     1.75875;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-140.64798 2.0162421 -0.001626642 5.3627354e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   374920.0;      // J/mol ideal-gas
+    s_298     442.22;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 1; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 8; } { group ACCH3; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1,2-dihydrobenzo[j]aceanthrylene" "methylcholanthrene" "20-methylcholanthrene" "3-methylchloanthrene" "3-mca" "3-methoxycholanthrene" "cholanthrene, 3-methyl-" "benz[j]aceanthrylene, 1,2-dihydro-3-methyl-" "1,2-dihydro-3-methylbenz(j)aceanthrylene" "3-methyl-1,2-dihydrocyclopenta[ij]tetraphene" "3-meca" "3-methylbenz(j)aceanthrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=590710.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4(1H,3H)-dione, 6-mesyl-  (C5H6N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine241H3HDione6Mesyl;
+formula     C5H6N2O4S;
+InChIKey    IBABLMOBNCGAMS-UHFFFAOYSA-N;
+MW          190.173;      // g/mol
+surfaceTension
+{
+    A     0.16823884;
+    B     0;
+    Tc    1153.85;
+    n     3.28929;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

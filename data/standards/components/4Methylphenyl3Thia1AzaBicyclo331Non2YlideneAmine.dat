@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-methylphenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C14H18N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylphenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C14H18N2S;
+InChIKey    NEARVLGCMUZNOO-UHFFFAOYSA-N;
+MW          246.372;      // g/mol
+Tc          949.99;      // K
+Pc          24.053;      // bar
+omega       0.6513;      // -
+Tb          698.14;      // K
+HvapTb      69261.5;      // J/mol
+Tm          347.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.211106  2382.6468  -131.574);
+    Trange        (347.6  718.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1431.9328 -1.1284033 0.00032905101);
+    Trange        (347.6  698.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.06.014"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Deferasirox  (C21H15N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        deferasirox;
+formula     C21H15N3O4;
+InChIKey    BOFQWVMAQOTZIW-UHFFFAOYSA-N;
+MW          373.368;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2137.6644 -2.8780356 0.001363796);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.2001539;
+    B     0;
+    Tc    1153.85;
+    n     4.24905;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

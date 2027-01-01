@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: camellianin A  (C29H32O15)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        camellianinA;
+formula     C29H32O15;
+InChIKey    RHJULGLSOARXMO-YXRGHUGASA-N;
+MW          620.560;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

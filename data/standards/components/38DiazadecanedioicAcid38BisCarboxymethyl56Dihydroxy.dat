@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,8-Diazadecanedioic acid, 3,8-bis(carboxymethyl)-5,6-dihydroxy-  (C12H20N2O10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        38DiazadecanedioicAcid38BisCarboxymethyl56Dihydroxy;
+formula     C12H20N2O10;
+InChIKey    GFXPCSLTOBGQHS-UHFFFAOYSA-N;
+MW          352.296;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

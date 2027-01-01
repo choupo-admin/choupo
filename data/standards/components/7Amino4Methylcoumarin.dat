@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-7-aminocoumarin  (C10H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Amino4Methylcoumarin;
+formula     C10H9NO2;
+CAS         26093-31-2;
+InChIKey    GLNDAGDHSLMOKX-UHFFFAOYSA-N;
+MW          175.187;      // g/mol
+Tc          936.92;      // K
+Pc          36.465;      // bar
+omega       0.7564;      // -
+Tb          677.55;      // K
+HvapTb      66252.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1990651  2332.6669  -121.273);
+    Trange        (500.0  697.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3075573  0.00142992  0);
+    Trange        (500.0  677.6);
+}
+surfaceTension
+{
+    A     0.062442054;
+    B     0;
+    Tc    1042.39;
+    n     1.09503;
+    Tmin  500.0;
+    Tmax  677.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.59 0.83452 -0.00060836 1.741e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -174020.0;      // J/mol ideal-gas
+    s_298     418.28;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 4; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-azanyl-4-methyl-chromen-2-one" "4-methyl-7-aminocoumarin" "7-amino-4-methyl-2h-chromen-2-one" "2h-1-benzopyran-2-one, 7-amino-4-methyl-" "coumarin, 7-amino-4-methyl-" "7-amino-4-methylchromen-2-one" "mcm" "7-amino-4-methylcoumarin (amc)" "sdccgmls-0028516.p002" "7-amino-4-methyl-chromen-2-one" "l872" "7-amino-4-methyl-2h-chromen-2-one; 2h-1-benzopyran-2-one, 7-amino-4-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-16560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

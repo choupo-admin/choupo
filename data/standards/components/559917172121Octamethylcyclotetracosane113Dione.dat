@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5,9,9,17,17,21,21-octamethylcyclotetracosane-1,13-dione  (C32H60O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        559917172121Octamethylcyclotetracosane113Dione;
+formula     C32H60O2;
+InChIKey    SCSKYBAKJQAUBF-UHFFFAOYSA-N;
+MW          476.830;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8251684  0.00021712  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension
+{
+    A     0.05973196;
+    B     0;
+    Tc    1153.85;
+    n     2.4362;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

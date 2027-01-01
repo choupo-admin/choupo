@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-bromo-  (C3H3BrN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4Bromo;
+formula     C3H3BrN2;
+InChIKey    FHZALEJIENDROK-UHFFFAOYSA-N;
+MW          146.975;      // g/mol
+Tc          853.96;      // K
+Pc          76.812;      // bar
+omega       0.4276;      // -
+Tb          549.03;      // K
+HvapTb      53908.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4538379  2118.022  -72.8658);
+    Trange        (200.0  569.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.475006;
+        B     2363.2776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.0;
+    }
+}
+surfaceTension
+{
+    A     0.084762608;
+    B     0;
+    Tc    853.96;
+    n     1.11145;
+    Tmin  200.0;
+    Tmax  549.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5044008 0.35051301 -0.00026534283 7.5581485e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

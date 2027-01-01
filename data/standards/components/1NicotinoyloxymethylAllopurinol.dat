@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Nicotinoyloxymethyl allopurinol  (C12H9N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NicotinoyloxymethylAllopurinol;
+formula     C12H9N5O3;
+InChIKey    HCHRSYLSCJROCA-UHFFFAOYSA-N;
+MW          271.236;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.304737;
+        B     4940.7085;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

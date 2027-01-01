@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (z)-4-(2-methylpropoxy)-4-oxo-but-2-enoic acid  (C8H12O4, CAS 67906-92-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        z42Methylpropoxy4OxoBut2EnoicAcid;
+formula     C8H12O4;
+CAS         67906-92-7;
+InChIKey    UKXDHEBARGMWMO-UHFFFAOYSA-N;
+MW          172.18;      // g/mol
+Tc          790.95;      // K
+Pc          29.795;      // bar
+omega       0.8801;      // -
+Tb          590.09;      // K
+HvapTb      57543.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.761 0.78574 -0.0004764 1.018e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(2-methylpropoxy)-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, 1-(2-methylpropyl) ester" "2-butenedioic acid (2z)-, mono(2-methylpropyl) ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -764060.0;      // J/mol ideal-gas
+    s_298     555.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-560020.0"; }
+}

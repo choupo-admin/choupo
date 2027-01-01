@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-Diethyl-2-thiobarbituric acid  (C8H12N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Diethyl2ThiobarbituricAcid;
+formula     C8H12N2O2S;
+InChIKey    QGVNJRROSLYGKF-UHFFFAOYSA-N;
+MW          200.256;      // g/mol
+Tb          703.21;      // K
+HvapTb      72719.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2574356  2353.3983  -149.691);
+    Trange        (200.0  723.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1730.3989 -1.7853866 0.00066032632);
+    Trange        (200.0  703.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4295169  0.00147007  0);
+    Trange        (200.0  703.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4,4,6,6-hexakis(iodanyl)-3-phenyl-cyclohexane-1,1-diol  (C12H10I6O2, CAS 20033-08-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224466HexakisIodanyl3PhenylCyclohexane11Diol;
+formula     C12H10I6O2;
+CAS         20033-08-3;
+InChIKey    PZYVSDRQCPCDFD-UHFFFAOYSA-N;
+MW          947.61;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-203.01 2.5506 -0.0031992 1.5049e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group C; count 4; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 2; } { group I; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group I; count 6; } { group c-CH2; count 1; } { group c-CH; count 1; } { group c-C; count 4; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group I; count 6; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   136200.0;      // J/mol ideal-gas
+    s_298     1030.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=209300.0"; }
+}

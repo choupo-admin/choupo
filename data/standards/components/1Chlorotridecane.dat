@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chlorotridecane  (C13H27Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chlorotridecane;
+formula     C13H27Cl;
+CAS         822-13-9;
+InChIKey    ASZMYJSJEOGSBR-UHFFFAOYSA-N;
+MW          218.809;      // g/mol
+Tc          726.17;      // K
+Pc          15.962;      // bar
+omega       0.6857;      // -
+Tb          554.36;      // K
+HvapTb      55386.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2744899  1935.7065  -100.903);
+    Trange        (200.0  574.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1120.8414 -0.96258021 0.00032150377);
+    Trange        (200.0  554.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6779055  0.00129437  0);
+    Trange        (200.0  554.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.93959;
+        B     1859.7639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5754386;
+        D     -0.00131922;
+        E     0;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+surfaceTension
+{
+    A     0.054747995;
+    B     0;
+    Tc    852.86;
+    n     1.47395;
+    Tmin  200.0;
+    Tmax  554.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.631168 1.4659138 -0.00091235854 2.3025705e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -335326.5;      // J/mol ideal gas
+    s_298     706.767;      // J/(mol K) absolute
+    vaporisation { dH_298 84671.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyltridecane" "tridecylchloride" "tridecyl chloride" "tridecane, 1-chloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

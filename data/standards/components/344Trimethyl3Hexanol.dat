@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylethyl-tert.-amyl carbinol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        344Trimethyl3Hexanol;
+formula     C9H20O;
+CAS         66793-74-6;
+InChIKey    QWJDXMFJOMPTCV-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          611.31;      // K
+Pc          26.245;      // bar
+omega       0.6951;      // -
+Tb          449.07;      // K
+HvapTb      44415.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1992371  1528.6345  -84.5495);
+    Trange        (200.0  469.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1085.6581 -0.93290545 0.00032091022);
+    Trange        (200.0  449.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2077461  0.00224675  0);
+    Trange        (200.0  449.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8491136;
+        D     -0.00094847;
+        E     0;
+        Tmin  200.0;
+        Tmax  449.1;
+    }
+}
+surfaceTension
+{
+    A     0.04231672;
+    B     0;
+    Tc    690.88;
+    n     0.955112;
+    Tmin  200.0;
+    Tmax  449.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.654249 1.0289792 -0.00061892487 1.4765794e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425234.0;      // J/mol ideal gas
+    s_298     495.343;      // J/(mol K) absolute
+    vaporisation { dH_298 62662.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4,4-trimethylhexan-3-ol" "3-hexanol, 3,4,4-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

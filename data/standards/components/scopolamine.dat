@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Scopolamine  (C17H21NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        scopolamine;
+formula     C17H21NO4;
+InChIKey    STECJAGHUSJQJN-FWXGHANASA-N;
+MW          303.358;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1564.7236 -1.2282407 0.0003819448);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2421563  0.0003057  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.084371048;
+    B     0;
+    Tc    1153.85;
+    n     2.28592;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

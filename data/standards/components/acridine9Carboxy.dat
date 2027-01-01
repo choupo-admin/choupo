@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-carboxy-  (C14H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Carboxy;
+formula     C14H9NO2;
+InChIKey    IYRYQBAAHMBIFT-UHFFFAOYSA-N;
+MW          223.231;      // g/mol
+Tc          968.82;      // K
+Pc          35.389;      // bar
+omega       1.0280;      // -
+Tb          726.95;      // K
+HvapTb      69329.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0192842  2350.7546  -141.251);
+    Trange        (200.0  747.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.498225  0.00120824  0);
+    Trange        (200.0  727.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9323538;
+        D     6.744e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  727.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

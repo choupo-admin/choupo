@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cholesterol propionate  (C30H50O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholesterolPropionate_CCORPVHYPHHRKBNXUCFJMCSA;
+formula     C30H50O2;
+InChIKey    CCORPVHYPHHRKB-NXUCFJMCSA-N;
+MW          442.728;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1228.2235 -0.85316463 0.00023100869);
+    Trange        (380.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6058709  0.00026962  0);
+    Trange        (380.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.736488;
+        B     5550.4175;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.055507463;
+    B     0;
+    Tc    1153.85;
+    n     2.2243;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-114.27145 2.9498004 -0.0018978735 4.9144044e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

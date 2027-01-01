@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2-pentafluoropropane  (C3H3F5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11122Pentafluoropropane;
+formula     C3H3F5;
+CAS         1814-88-6;
+InChIKey    FDOPVENYMZRARC-UHFFFAOYSA-N;
+MW          134.047;      // g/mol
+Tc          388.71;      // K
+Pc          34.889;      // bar
+omega       0.2542;      // -
+Tb          255.46;      // K
+HvapTb      23058.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.189624  948.49851  -28.7612);
+    Trange        (200.0  275.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4825834  0.00231714  0);
+    Trange        (200.0  255.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.14085;
+        B     823.85657;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  255.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5500852;
+        D     -0.00416639;
+        E     0;
+        Tmin  200.0;
+        Tmax  255.5;
+    }
+}
+surfaceTension
+{
+    A     0.52569771;
+    B     0;
+    Tc    393.02;
+    n     3.34931;
+    Tmin  200.0;
+    Tmax  255.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.904977 0.60505425 -0.00057596272 2.134938e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1136810.5;      // J/mol ideal gas
+    s_298     353.654;      // J/(mol K) absolute
+    vaporisation { dH_298 20172.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 2; } { group F; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2-pentakis(fluoranyl)propane" "propane, pentafluoro-" "propane, 1,1,1,2,2-pentafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2016.07.031"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

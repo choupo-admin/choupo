@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1-propene-1,2,3-tricarboxylic acid  (C6H6O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans1Propene123TricarboxylicAcid;
+formula     C6H6O6;
+InChIKey    GTZCVFVGUGFEME-HNQUOIGGSA-N;
+MW          174.108;      // g/mol
+Tc          853.84;      // K
+Pc          46.277;      // bar
+omega       1.5554;      // -
+Tb          662.68;      // K
+HvapTb      84239.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9037084  2394.3342  -173.844);
+    Trange        (490.0  682.7);
+}
+surfaceTension
+{
+    A     0.067582952;
+    B     0;
+    Tc    1019.51;
+    n     1.20861;
+    Tmin  490.0;
+    Tmax  662.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.858716 0.49037243 -0.00026298739 3.5564818e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

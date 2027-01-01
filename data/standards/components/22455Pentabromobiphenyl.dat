@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,4,5,5ʹ-Pentabromobiphenyl  (C12H5Br5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22455Pentabromobiphenyl;
+formula     C12H5Br5;
+InChIKey    OELBLPCWLAWABI-UHFFFAOYSA-N;
+MW          548.692;      // g/mol
+Tc          959.02;      // K
+Pc          48.360;      // bar
+omega       1.0974;      // -
+Tb          710.86;      // K
+HvapTb      66505.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.111464  2452.1286  -113.614);
+    Trange        (200.0  730.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.265201;
+        B     3038.396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  710.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

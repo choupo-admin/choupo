@@ -124,6 +124,8 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+InChIKey    CXOWYJMDMMMMJO-UHFFFAOYSA-N;
+
 provenance
 {
     uniquac

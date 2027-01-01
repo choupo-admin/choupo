@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,12-tetraazacyclopentadecane  (C11H26N4, CAS 15439-16-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14812Tetraazacyclopentadecane;
+formula     C11H26N4;
+CAS         15439-16-4;
+InChIKey    KUFDRRWNPNXBRF-UHFFFAOYSA-N;
+MW          214.357;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.06 1.0574 -5.1e-05 -2.432e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 11; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,8,12-tetrazacyclopentadecane" "cyclal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99910.0;      // J/mol ideal-gas
+    s_298     750.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=315840.0"; }
+}

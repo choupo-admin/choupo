@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-[(2-hydroxyethoxyl)methyl]guanine  (C8H11N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        92HydroxyethoxylMethylGuanine;
+formula     C8H11N5O3;
+InChIKey    MKUXAQIIEYXACX-UHFFFAOYSA-N;
+MW          225.208;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

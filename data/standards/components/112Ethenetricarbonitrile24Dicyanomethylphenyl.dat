@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2-Ethenetricarbonitrile, 2-(4-dicyanomethylphenyl)-  (C14H5N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        112Ethenetricarbonitrile24Dicyanomethylphenyl;
+formula     C14H5N5;
+InChIKey    ZIYCFZSFBPTCEF-UHFFFAOYSA-N;
+MW          243.229;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

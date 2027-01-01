@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-methylthio- Butanohydroxamic acid  (C5H12N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4MethylthioButanohydroxamicAcid;
+formula     C5H12N2O2S;
+InChIKey    HUPYBBFSQOFVSZ-UHFFFAOYSA-N;
+MW          164.223;      // g/mol
+Tc          831.94;      // K
+Pc          47.694;      // bar
+omega       1.3456;      // -
+Tb          633.04;      // K
+HvapTb      71098.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.671079  2348.6705  -129.61);
+    Trange        (200.0  653.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4333444  0.00138588  0);
+    Trange        (200.0  633.0);
+}
+surfaceTension
+{
+    A     0.088201527;
+    B     0;
+    Tc    973.90;
+    n     1.66402;
+    Tmin  200.0;
+    Tmax  633.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.840638 0.59215753 -0.00027103566 1.9766503e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -319782.5;      // J/mol ideal gas
+    s_298     483.826;      // J/(mol K) absolute
+    vaporisation { dH_298 96938.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

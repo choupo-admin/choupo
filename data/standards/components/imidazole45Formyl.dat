@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-formyl-  (C4H4N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole45Formyl;
+formula     C4H4N2O;
+InChIKey    ZQEXIXXJFSQPNA-UHFFFAOYSA-N;
+MW          96.089;      // g/mol
+Tc          917.68;      // K
+Pc          65.884;      // bar
+omega       0.5103;      // -
+Tb          608.26;      // K
+HvapTb      61988.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.450192  2257.1788  -100.403);
+    Trange        (200.0  628.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6752162  0.00180137  0);
+    Trange        (200.0  608.3);
+}
+surfaceTension
+{
+    A     0.091800174;
+    B     0;
+    Tc    935.79;
+    n     1.21546;
+    Tmin  200.0;
+    Tmax  608.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

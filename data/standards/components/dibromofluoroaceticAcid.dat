@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibromofluoroacetic acid  (C2HBr2FO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibromofluoroaceticAcid;
+formula     C2HBr2FO2;
+CAS         353-99-1;
+InChIKey    NWIYDZBYJAJLNC-UHFFFAOYSA-N;
+MW          235.834;      // g/mol
+Tc          702.80;      // K
+Pc          68.414;      // bar
+omega       0.7206;      // -
+Tb          483.47;      // K
+HvapTb      48733.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6128119  1949.0377  -60.4192);
+    Trange        (200.0  503.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3038.5215 -2.2488914 0.00067764176);
+    Trange        (200.0  483.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.257598;
+        B     1976.1459;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.849045;
+        D     -0.00159525;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.5;
+    }
+}
+surfaceTension
+{
+    A     0.081896336;
+    B     0;
+    Tc    743.80;
+    n     1.38505;
+    Tmin  200.0;
+    Tmax  483.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.204193 0.21361751 -0.00020900393 7.1908025e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528408.0;      // J/mol ideal gas
+    s_298     407.184;      // J/(mol K) absolute
+    vaporisation { dH_298 66711.0; }
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group Br; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group Br; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group F; count 1; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(bromanyl)-2-fluoranyl-ethanoic acid" "dibromo(fluoro)acetic acid" "2,2-dibromo-2-fluoroacetic acid" "snpljqbkdtadtaetp@" "acetic acid,2,2-dibromo-2-fluoro-" "aceticacid, dibromofluoro- (7ci,8ci,9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

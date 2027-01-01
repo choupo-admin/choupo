@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2':5',2''-terthiophene  (C12H8S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2252Terthiophene;
+formula     C12H8S3;
+CAS         1081-34-1;
+InChIKey    KXSFECAJUBPPFE-UHFFFAOYSA-N;
+MW          248.376;      // g/mol
+Tc          1036.31;      // K
+Pc          39.407;      // bar
+omega       0.5235;      // -
+Tb          716.60;      // K
+HvapTb      56926.5;      // J/mol
+Tm          365.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5512472  2170.9499  -104.293);
+    Trange        (365.3  736.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1721.3447 -1.4157357 0.00042339882);
+    Trange        (365.3  716.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4682414  0.0013636  0);
+    Trange        (365.3  716.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.929458;
+        B     2779.9199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  365.3;
+        Tmax  716.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1414456;
+        D     0.00047558;
+        E     0;
+        Tmin  365.3;
+        Tmax  716.6;
+    }
+}
+surfaceTension
+{
+    A     0.069251309;
+    B     0;
+    Tc    1102.46;
+    n     1.40766;
+    Tmin  365.3;
+    Tmax  716.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.95 1.08763 -0.00088902 2.867e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   388030.0;      // J/mol ideal-gas
+    s_298     500.83;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C4H3S; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC2HS; count 2; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-dithiophen-2-ylthiophene" "alpha-terthienyl" "alpha-terthiophene" "2,5-di(2-thienyl)thiophene" "2,2',5',2''-terthienyl" "terthienyl" "a-terthienyl" "a-terthienyl" ".a.-terthienyl" ".alpha.-terthienyl" ".alpha.-terthiophene" "2,2':5',2-terthienyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2010.08.007"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=443760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

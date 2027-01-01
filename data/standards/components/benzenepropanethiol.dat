@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzenepropanethiol  (C9H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenepropanethiol;
+formula     C9H12S;
+CAS         24734-68-7;
+InChIKey    IUSDGVJFDZRIBR-UHFFFAOYSA-N;
+MW          152.255;      // g/mol
+Tc          743.99;      // K
+Pc          35.137;      // bar
+omega       0.4083;      // -
+Tb          507.27;      // K
+HvapTb      50627.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5020589  1967.2552  -69.7469);
+    Trange        (200.0  527.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1333.3767 -1.2056584 0.00042519162);
+    Trange        (200.0  507.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1099963  0.00141071  0);
+    Trange        (200.0  507.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.711172;
+        B     1660.5692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7566946;
+        D     -0.00082782;
+        E     0;
+        Tmin  200.0;
+        Tmax  507.3;
+    }
+}
+surfaceTension
+{
+    A     0.062902928;
+    B     0;
+    Tc    780.42;
+    n     1.13983;
+    Tmin  200.0;
+    Tmax  507.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.568861 0.8847372 -0.00063042434 1.8465598e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   43661.0;      // J/mol ideal gas
+    s_298     464.131;      // J/(mol K) absolute
+    vaporisation { dH_298 60667.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-phenylpropane-1-thiol" "3-phenylpropanethiol" "1-propanethiol,3-phenyl- (6ci,7ci); 3-phenyl-1-propanethiol; 3-phenylpropanethiol;3-phenylpropyl mercaptan; 3-phenylpropylthiol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorotrifluoromethane  (CClF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methaneChlorotrifluoro;
+formula     CClF3;
+CAS         75-72-9;
+InChIKey    AFYPFACVUDMOHA-UHFFFAOYSA-N;
+MW          104.455;      // g/mol
+Tc          315.47;      // K
+Pc          46.466;      // bar
+omega       0.2016;      // -
+Tb          198.80;      // K
+HvapTb      17492.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3290677  808.48668  -11.7979);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.886187;
+        B     598.64844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.67 0.2668 -0.000272 9.84e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -676790.0;      // J/mol ideal-gas
+    s_298     284.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CClF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 1; } { group F; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranyl-tris(fluoranyl)methane" "trifluoromethyl chloride" "monochlorotrifluoromethane" "chlorotrifluoromethane" "trifluorochloromethane" "fluorocarbon 13" "arcton 3" "genetron 13" "frigen 13" "cfc-13" "freon 13" "trifluoromonochlorocarbon" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-635980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2,3-tetrabromopropane  (C3H4Br4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1223Tetrabromopropane;
+formula     C3H4Br4;
+CAS         54268-02-9;
+InChIKey    SNLFZAHVOKOBOP-UHFFFAOYSA-N;
+MW          359.681;      // g/mol
+Tc          800.62;      // K
+Pc          68.189;      // bar
+omega       0.5655;      // -
+Tb          535.40;      // K
+HvapTb      51112.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4046002  2077.6489  -63.0907);
+    Trange        (290.0  555.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.174613;
+        B     2251.8838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  535.4;
+    }
+}
+surfaceTension
+{
+    A     0.09016613;
+    B     0;
+    Tc    823.70;
+    n     1.44986;
+    Tmin  290.0;
+    Tmax  535.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.357855 0.39320199 -0.00034939636 1.2364411e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   33205.5;      // J/mol ideal gas
+    s_298     461.876;      // J/(mol K) absolute
+    vaporisation { dH_298 64244.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,2,3-tetrakis(bromanyl)propane" "1,2,2,3-tetrabromopropane;" "propane,1,2,2,3-tetrabromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

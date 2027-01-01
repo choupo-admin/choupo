@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole, 4-amino-5-C-imino-C-(methylthio)methyl-3-methyl-  (C5H9N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4Amino5CIminoCMethylthioMethyl3Methyl;
+formula     C5H9N5S;
+InChIKey    GGFRJHOPDAAAJA-UHFFFAOYSA-N;
+MW          171.222;      // g/mol
+surfaceTension
+{
+    A     0.14424257;
+    B     0;
+    Tc    1153.85;
+    n     3.29306;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

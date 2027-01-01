@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11.alpha.,17-dihydroxyprogesterone  (C21H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Alpha17Dihydroxyprogesterone;
+formula     C21H30O4;
+InChIKey    LCZBQMKVFQNSJR-CZUPSRJTSA-N;
+MW          346.467;      // g/mol
+Tc          575.05;      // K
+Pc          19.753;      // bar
+omega       1.4944;      // -
+Tb          466.75;      // K
+HvapTb      17186.1;      // J/mol
+Tm          495.81;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.8850716  857.14516  -10.6624);
+    Trange        (316.7  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8459353  -0.00077075  0);
+    Trange        (316.7  466.7);
+}
+surfaceTension
+{
+    A     0.07437289;
+    B     0;
+    Tc    718.07;
+    n     1.16329;
+    Tmin  316.7;
+    Tmax  466.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.046"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

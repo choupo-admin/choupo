@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lansoprazole  (C16H14F3N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lansoprazole;
+formula     C16H14F3N3O2S;
+InChIKey    MJIHNNLFOKEZEW-UHFFFAOYSA-N;
+MW          369.361;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

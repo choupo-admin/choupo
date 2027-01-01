@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-diethoxy-1,4-benzoquinone  (C10H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Diethoxy14Benzoquinone;
+formula     C10H12O4;
+InChIKey    XMTVIMLHAWZAAB-UHFFFAOYSA-N;
+MW          196.202;      // g/mol
+Tc          785.56;      // K
+Pc          28.843;      // bar
+omega       0.7765;      // -
+Tb          579.58;      // K
+HvapTb      56687.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2042037  1999.7145  -103.283);
+    Trange        (460.0  599.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3948551  0.00152482  0);
+    Trange        (460.0  579.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.941944;
+        B     2513.6426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  579.6;
+    }
+}
+surfaceTension
+{
+    A     0.052168495;
+    B     0;
+    Tc    891.66;
+    n     0.869445;
+    Tmin  460.0;
+    Tmax  579.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2,5-dicarboxy-4-hydroxyphenyl)-  (C12H11NO9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid325Dicarboxy4Hydroxyphenyl;
+formula     C12H11NO9;
+InChIKey    GMHQELFIXQBGGB-UHFFFAOYSA-N;
+MW          313.218;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

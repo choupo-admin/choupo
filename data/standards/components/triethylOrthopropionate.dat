@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethyl orthopropionate  (C9H20O3, CAS 115-80-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylOrthopropionate;
+formula     C9H20O3;
+CAS         115-80-0;
+InChIKey    FGWYWKIOMUZSQF-UHFFFAOYSA-N;
+MW          176.256;      // g/mol
+Tc          642.58;      // K
+Pc          22.376;      // bar
+omega       0.5764;      // -
+Tb          469.55;      // K
+HvapTb      41562.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.734 0.79508 -0.0003046 3.4e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-triethoxypropane" "ethyl orthopropionate" "propane, 1,1,1-triethoxy-" "1,1,1-triethoxypropan" "orthopropionic acid, triethyl ester" "triethyl o-propionate" "orthopropionic acid ethyl ester" "triethylorthopropionate" "propane,1,1-triethoxy-" "orthopropionic acid triethyl ester" "i882" "orthopropionic acid, triethyl ester (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -634500.0;      // J/mol ideal-gas
+    s_298     501.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-287260.0"; }
+}

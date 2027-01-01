@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[1,2-d]imidazole, 2-carboxymethylthio-6,7,8,9-tetrahydro-  (C13H14N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth12DImidazole2Carboxymethylthio6789Tetrahydro;
+formula     C13H14N2O2S;
+InChIKey    SKYNMICIVNEGCX-UHFFFAOYSA-N;
+MW          262.327;      // g/mol
+surfaceTension
+{
+    A     0.11511026;
+    B     0;
+    Tc    1153.85;
+    n     3.12119;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

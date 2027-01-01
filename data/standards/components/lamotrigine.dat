@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lamotrigine  (C9H7Cl2N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lamotrigine;
+formula     C9H7Cl2N5;
+InChIKey    PYZRQGJRPPTADH-UHFFFAOYSA-N;
+MW          256.090;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.4220005 0.92790538 -0.00065198052 1.6491325e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyloxy radical  (C2H3O, CAS 4400-01-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinyloxyRadical;
+formula     C2H3O;
+CAS         4400-01-5;
+InChIKey    FATAVLOOLIRUNA-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+role        gasOnly;
+MW          43.045;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "$l^{1}-oxidanylethene" "formylmethyl" "vinyloxy" "ethenyloxidanyl" "2-oxoethyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

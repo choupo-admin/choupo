@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,3-trimethyl-2-oxabicyclo[2.2.2]octane  (C10H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        133Trimethyl2Oxabicyclo222Octane;
+formula     C10H18O;
+InChIKey    WEEGYLXZBRQIMU-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          660.81;      // K
+Pc          30.190;      // bar
+omega       0.3376;      // -
+Tb          449.20;      // K
+HvapTb      40039.2;      // J/mol
+Tm          274.25;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9550229  1506.3227  -67.9755);
+    Trange        (274.2  469.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1215.6691 -1.1068106 0.00039121449);
+    Trange        (274.2  449.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1410798  0.001052924  1.6164e-06);
+    Trange        (274.2  449.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.826561;
+        B     1712.5031;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  274.2;
+        Tmax  449.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7983894;
+        D     -0.00137918;
+        E     0;
+        Tmin  274.2;
+        Tmax  449.2;
+    }
+}
+surfaceTension
+{
+    A     0.052774299;
+    B     0;
+    Tc    691.08;
+    n     1.16491;
+    Tmin  274.2;
+    Tmax  449.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2016.01.008"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.04.022 doi:10.1021/je900653p"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2011.07.002 doi:10.1016/j.jct.2016.01.008 doi:10.1021/je100577v"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2009.08.016 doi:10.1016/j.jct.2015.09.012 doi:10.1016/j.jct.2016.01.008 doi:10.1016/j.jct.2016.06.010 doi:10.1016/j.jct.2016.12.018 doi:10.1021/je800024u"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.04.022 doi:10.1016/j.jct.2015.09.012"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

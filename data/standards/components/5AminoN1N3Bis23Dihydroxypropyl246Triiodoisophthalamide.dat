@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-amino-N1,N3-bis(2,3-dihydroxypropyl)-2,4,6-triiodoisophthalamide  (C14H18I3N3O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5AminoN1N3Bis23Dihydroxypropyl246Triiodoisophthalamide;
+formula     C14H18I3N3O6;
+InChIKey    KAEGSAWWVYMWIQ-UHFFFAOYSA-N;
+MW          705.025;      // g/mol
+Tm          466.15;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je9008156"; confidence measured; }
+}

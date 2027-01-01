@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: famotidine  (C8H15N7O2S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        famotidine;
+formula     C8H15N7O2S3;
+InChIKey    XUFQPHANEAPEMJ-UHFFFAOYSA-N;
+MW          337.435;      // g/mol
+Tm          441.20;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.07.032 doi:10.1016/j.tca.2004.12.009"; confidence measured; }
+}

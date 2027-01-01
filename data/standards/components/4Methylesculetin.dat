@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-6,7-dihydroxycoumarin  (C10H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylesculetin;
+formula     C10H8O4;
+CAS         529-84-0;
+InChIKey    KVOJTUXGYQVLAJ-UHFFFAOYSA-N;
+MW          192.170;      // g/mol
+Tc          953.70;      // K
+Pc          51.020;      // bar
+omega       1.1184;      // -
+Tb          706.23;      // K
+HvapTb      65879.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9887259  2299.4039  -128.929);
+    Trange        (490.0  726.2);
+}
+surfaceTension
+{
+    A     0.064063935;
+    B     0;
+    Tc    1086.51;
+    n     1.20894;
+    Tmin  490.0;
+    Tmax  706.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.971012 0.92164151 -0.00066862722 1.9013124e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -550960.0;      // J/mol ideal-gas
+    s_298     425.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 5; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-6,7-bis(oxidanyl)chromen-2-one" "6,7-dihydroxy-4-methylcoumarin" "methylesculetin" "4-methylesculetol" "4-methylaesculetin" "4-methyl-6,7-dihydroxycoumarin" "6,7-dihydroxy-4-methyl-2h-chromen-2-one" "6,7-dihydroxy-4-methylchromen-2-one" "6,7-dihydroxy-4-methyl-2h-benzopyran-2-one" "2h-1-benzopyran-2-one, 6,7-dihydroxy-4-methyl-" "coumarin, 6,7-dihydroxy-4-methyl-" "6,7-dihydroxy-4-methyl-2h-1-benzopyran-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-382620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

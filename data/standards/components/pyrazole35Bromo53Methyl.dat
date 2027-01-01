@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-bromo-5(3)-methyl-  (C4H5BrN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Bromo53Methyl;
+formula     C4H5BrN2;
+InChIKey    SVRPUGWCOWUQOY-UHFFFAOYSA-N;
+MW          161.002;      // g/mol
+Tc          800.49;      // K
+Pc          63.796;      // bar
+omega       0.4749;      // -
+Tb          527.81;      // K
+HvapTb      52138.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4744417  2042.7435  -70.6889);
+    Trange        (200.0  547.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8248719  0.00153618  0);
+    Trange        (200.0  527.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.932592;
+        B     2372.4944;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.8;
+    }
+}
+surfaceTension
+{
+    A     0.075864741;
+    B     0;
+    Tc    812.01;
+    n     1.1725;
+    Tmin  200.0;
+    Tmax  527.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

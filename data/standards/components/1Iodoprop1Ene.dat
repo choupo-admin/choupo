@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-iodoprop-1-ene  (C3H5I, CAS 7796-54-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodoprop1Ene;
+formula     C3H5I;
+CAS         7796-54-5;
+InChIKey    QYQQTZFOFMPYCA-UHFFFAOYSA-N;
+MW          167.973;      // g/mol
+Tc          583.11;      // K
+Pc          45.902;      // bar
+omega       0.1816;      // -
+Tb          365.54;      // K
+HvapTb      31603.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.33 0.34782 -0.0003046 1.118e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanylprop-1-ene" "1-propene, 1-iodo-,(1e)- (9ci)" "1-propene,1-iodo-, (e)-; propene, 1-iodo-, (e)- (8ci); trans-1-iodopropene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   88840.0;      // J/mol ideal-gas
+    s_298     321.9;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=112720.0"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzopyrone  (C9H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        coumarin;
+formula     C9H6O2;
+CAS         91-64-5;
+InChIKey    ZYGHJZDHTFUPRJ-UHFFFAOYSA-N;
+MW          146.145;      // g/mol
+Tc          782.92;      // K
+Pc          39.705;      // bar
+omega       0.5127;      // -
+Tb          539.94;      // K
+HvapTb      57086.1;      // J/mol
+Tm          344.44;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6672633  2124.5525  -84.177);
+    Trange        (344.4  559.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1567.5022 -1.2322175 0.00037203377);
+    Trange        (344.4  539.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9751304  0.00147428  0);
+    Trange        (344.4  539.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.906787;
+        B     2068.1912;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.4;
+        Tmax  539.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9403194;
+        D     6.902e-05;
+        E     0;
+        Tmin  344.4;
+        Tmax  539.9;
+    }
+}
+surfaceTension
+{
+    A     0.060829681;
+    B     0;
+    Tc    830.67;
+    n     0.760399;
+    Tmin  344.4;
+    Tmax  539.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.831505 0.70101937 -0.00056275233 1.8165708e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -164230.0;      // J/mol ideal-gas
+    s_298     340.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chromen-2-one" "2h-1-benzopyran-2-one" "cumarin" "1,2-benzopyrone" "2h-chromen-2-one" "rattex" "coumarine" "tonka bean camphor" "coumarinic anhydride" "benzo-alpha-pyrone" "cis-o-coumarinic acid lactone" "o-hydroxycinnamic acid lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.03.022"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-72170.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

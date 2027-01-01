@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-hydroxysuccinic acid  (C4H6O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lMalicAcid;
+formula     C4H6O5;
+CAS         97-67-6;
+InChIKey    BJEPYKJPYRNKOW-REOHCLBHSA-N;
+MW          134.087;      // g/mol
+Tc          803.10;      // K
+Pc          57.046;      // bar
+omega       1.6081;      // -
+Tb          618.89;      // K
+HvapTb      77982.4;      // J/mol
+Tm          372.65;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9884735  2334.6352  -150.347);
+    Trange        (372.6  638.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1963.816 -1.9291911 0.00067491654);
+    Trange        (372.6  618.9);
+}
+surfaceTension
+{
+    A     0.066669741;
+    B     0;
+    Tc    952.14;
+    n     0.863322;
+    Tmin  372.6;
+    Tmax  618.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.655962 0.36052152 -0.00015655034 3.9557526e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -983940.0;      // J/mol ideal-gas
+    s_298     459.43;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-oxidanylbutanedioic acid" "l-(-)-malic acid" "(-)-malic acid" "(2s)-2-hydroxybutanedioic acid" "(s)-2-hydroxysuccinic acid" "apple acid" "l-apple acid" "s-(-)-malic acid" "l-hydroxybutanedioic acid" "(-)-hydroxysuccinic acid" "s-2-hydroxybutanedioic acid" "(s)-malic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.10.011"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-844280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

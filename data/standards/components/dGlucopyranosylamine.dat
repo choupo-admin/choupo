@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β-D-Glucopyranosylamine  (C6H13NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucopyranosylamine;
+formula     C6H13NO5;
+InChIKey    WCWOEQFAYSXBRK-VFUOTHLCSA-N;
+MW          179.172;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.628375 0.68671056 -0.00029721027 1.3089197e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-3-pentenoic acid  (C6H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3PentenoicAcid2Methyl;
+formula     C6H10O2;
+CAS         37674-63-8;
+InChIKey    NFRJJFMXYKSRPK-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          663.27;      // K
+Pc          36.955;      // bar
+omega       0.6098;      // -
+Tb          468.21;      // K
+HvapTb      51848.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9427871  1973.0749  -68.5685);
+    Trange        (200.0  488.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1295.9279 -1.2164737 0.00044715721);
+    Trange        (200.0  468.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7773245  0.00215835  0);
+    Trange        (200.0  468.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.155235;
+        B     1804.2822;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  468.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.536556;
+        D     -0.00141935;
+        E     0;
+        Tmin  200.0;
+        Tmax  468.2;
+    }
+}
+surfaceTension
+{
+    A     0.055823048;
+    B     0;
+    Tc    720.33;
+    n     1.17877;
+    Tmin  200.0;
+    Tmax  468.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.5986634 0.64168338 -0.00040894827 1.0329074e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -401093.0;      // J/mol ideal gas
+    s_298     439.029;      // J/(mol K) absolute
+    vaporisation { dH_298 65662.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpent-3-enoic acid" "2-methyl-3-pentenoic acid" "3-pentenoic acid, 2-methyl-, (e)-" "3-pentenoic acid, 2-methyl-, (3z)-" "agn-pc-00m85f" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

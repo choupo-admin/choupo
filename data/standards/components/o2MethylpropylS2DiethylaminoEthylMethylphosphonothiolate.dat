@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(2-methylpropyl) S-[2-(diethylamino)ethyl] methylphosphonothiolate  (C11H26NO2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        o2MethylpropylS2DiethylaminoEthylMethylphosphonothiolate;
+formula     C11H26NO2PS;
+InChIKey    MNLAVFKVRUQAKW-UHFFFAOYSA-N;
+MW          267.368;      // g/mol
+Tb          575.07;      // K
+HvapTb      60483.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5857184  2195.7581  -95.648);
+    Trange        (200.0  595.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1324.2376 -1.1809272 0.00040419496);
+    Trange        (200.0  575.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -21.044227;
+        B     4874.1158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  575.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7058362;
+        D     -0.00084794;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.1;
+    }
+}
+surfaceTension
+{
+    A     0.055655969;
+    B     0;
+    Tc    884.72;
+    n     1.76785;
+    Tmin  200.0;
+    Tmax  575.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je200891j"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200891j"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200891j"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200891j"; confidence measured; }
+}

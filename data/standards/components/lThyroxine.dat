@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Thyroxine  (C15H11I4NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lThyroxine;
+formula     C15H11I4NO4;
+InChIKey    XUIIKFGFIJCVMT-LBPRGKRZSA-N;
+MW          776.872;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

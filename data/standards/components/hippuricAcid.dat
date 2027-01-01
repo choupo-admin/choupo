@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzamidoacetic acid  (C9H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hippuricAcid;
+formula     C9H9NO3;
+CAS         495-69-2;
+InChIKey    QIAFMBKCNZACKA-UHFFFAOYSA-N;
+MW          179.175;      // g/mol
+Tc          616.63;      // K
+Pc          39.755;      // bar
+omega       1.0716;      // -
+Tb          461.44;      // K
+HvapTb      32177.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0811894  1198.2318  -71.8267);
+    Trange        (320.0  481.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1820.4039 -2.0176365 0.00081914519);
+    Trange        (320.0  461.4);
+}
+surfaceTension
+{
+    A     0.080406519;
+    B     0;
+    Tc    709.90;
+    n     1.03773;
+    Tmin  320.0;
+    Tmax  461.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.792271 0.77179343 -0.00053070334 1.4024885e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -383640.5;      // J/mol ideal gas
+    s_298     497.238;      // J/(mol K) absolute
+    vaporisation { dH_298 120896.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-benzamidoethanoic acid" "n-benzoylglycine" "benzoylglycine" "glycine, n-benzoyl-" "2-benzamidoacetic acid" "benzamidoacetic acid" "hippursaeure" "phenylcarbonylaminoacetic acid" "benzamidoessigsaeure" "(benzoylamino)acetic acid" "hippurate" "benzoylaminoessigsaeure" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

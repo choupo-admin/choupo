@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 3,3-diphenyl-  (C17H16O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid33Diphenyl;
+formula     C17H16O4;
+InChIKey    CGHBVRWSJVKOPI-UHFFFAOYSA-N;
+MW          284.311;      // g/mol
+Tc          889.70;      // K
+Pc          25.227;      // bar
+omega       1.3087;      // -
+Tb          701.24;      // K
+HvapTb      81950.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5965566  2421.1232  -173.858);
+    Trange        (200.0  721.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1730.5428 -1.7860264 0.00066106443);
+    Trange        (200.0  701.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0561656  0.00058054  0);
+    Trange        (200.0  701.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.296907 1.4472818 -0.0010455996 3.0213897e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

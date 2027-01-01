@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-6-hydroxy-8-trifluoromethyl-  (C6H4F3N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino6Hydroxy8Trifluoromethyl;
+formula     C6H4F3N5O;
+InChIKey    PMBTXEBVBFFXHF-UHFFFAOYSA-N;
+MW          219.126;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

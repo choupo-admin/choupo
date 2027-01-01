@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanedisulfonic acid  (CH4O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanedisulfonicAcid;
+formula     CH4O6S2;
+InChIKey    OPUAWDUYWRUIIL-UHFFFAOYSA-N;
+MW          176.157;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

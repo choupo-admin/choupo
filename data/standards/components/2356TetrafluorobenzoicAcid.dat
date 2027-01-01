@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2,3,5,6-tetrafluoro-  (C7H2F4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2356TetrafluorobenzoicAcid;
+formula     C7H2F4O2;
+CAS         652-18-6;
+InChIKey    KVLBXIOFJUWSJQ-UHFFFAOYSA-N;
+MW          194.083;      // g/mol
+Tc          719.61;      // K
+Pc          34.199;      // bar
+omega       0.8795;      // -
+Tb          531.65;      // K
+HvapTb      60764.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6860278  1950.7365  -114.853);
+    Trange        (200.0  551.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2006.6448 -1.5424583 0.00047372378);
+    Trange        (200.0  531.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.050945  0.00162193  0);
+    Trange        (200.0  531.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.650126;
+        B     2990.8936;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  531.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8872012;
+        D     -0.00062919;
+        E     0;
+        Tmin  200.0;
+        Tmax  531.6;
+    }
+}
+surfaceTension
+{
+    A     0.068676622;
+    B     0;
+    Tc    817.92;
+    n     1.2238;
+    Tmin  200.0;
+    Tmax  531.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.78 0.4499 -0.00025824 4.84e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1131870.0;      // J/mol ideal-gas
+    s_298     477.49;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(fluoranyl)benzoic acid" "2,3,5,6-tetrafluorobenzoicacid;" "benzoic acid,2,3,5,6-tetrafluoro-" "benzoic acid, 2,3,5,6-tetrafluoro-" "r419" "t179" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1041200.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

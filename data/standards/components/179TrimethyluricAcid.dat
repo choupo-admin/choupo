@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7,9-Trimethyluric acid  (C8H10N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        179TrimethyluricAcid;
+formula     C8H10N4O3;
+InChIKey    WENNWBPPPFVXBU-UHFFFAOYSA-N;
+MW          210.193;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

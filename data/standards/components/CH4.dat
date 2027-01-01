@@ -106,3 +106,16 @@ pcsaft
 // dissolved methane is a NEUTRAL master (no aqueous
 // equilibria beyond dissolution); role solute carries the Henry route.
 aqueousSpeciation  none;
+
+InChIKey    VNWKTOKETHGBQD-UHFFFAOYSA-N;
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0346967  -0.00374677  0);
+    Trange        (200.0  230.0);
+}
+
+provenance
+{
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

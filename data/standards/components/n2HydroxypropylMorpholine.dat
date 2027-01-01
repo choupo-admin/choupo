@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Methyl-4-morpholineethanol  (C7H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxypropylMorpholine;
+formula     C7H15NO2;
+CAS         2109-66-2;
+InChIKey    YAXQOLYGKLGQKA-UHFFFAOYSA-N;
+MW          145.202;      // g/mol
+Tc          660.66;      // K
+Pc          39.655;      // bar
+omega       0.8805;      // -
+Tb          483.18;      // K
+HvapTb      49969.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5710145  1864.2604  -74.8282);
+    Trange        (200.0  503.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1315.801 -1.0538875 0.00033900698);
+    Trange        (200.0  483.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1406368  0.00189929  0);
+    Trange        (200.0  483.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.284451;
+        B     3696.9053;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.567051;
+        D     -0.00092455;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.2;
+    }
+}
+surfaceTension
+{
+    A     0.0609371;
+    B     0;
+    Tc    743.36;
+    n     1.0609;
+    Tmin  200.0;
+    Tmax  483.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.5577165 0.77453176 -0.00043652329 8.7124965e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328970.0;      // J/mol ideal-gas
+    s_298     426.74;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group OH; count 1; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-morpholin-4-ylpropan-2-ol" "1-(morpholin-4-yl)propan-2-ol" "4-morphlineethanol;" "1-morpholino-2-propanol" "4-(2-hydroxypropyl)morpholine" "4-morpholineethanol, a-methyl-" "alpha-methyl-4-morpholineethanol" "n-(beta-hydroxypropyl)morpholine" "4-morpholineethanol, alpha-methyl-" "4-morpholineethanol, .alpha.-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-62280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (.alpha.Z)-2-amino-.alpha.-(methoxyimino)-4-thiazoleethanethioic acid S-2-benzothiazolyl ester  (C13H10N4O2S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaZ2AminoAlphaMethoxyimino4ThiazoleethanethioicAcidS2Benz;
+formula     C13H10N4O2S3;
+InChIKey    COFDRZLHVALCDU-YVLHZVERSA-N;
+MW          350.429;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

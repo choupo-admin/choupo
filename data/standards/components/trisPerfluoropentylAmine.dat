@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(perfluoropentyl)amine  (C15F33N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisPerfluoropentylAmine;
+formula     C15F33N;
+InChIKey    AQZYBQIAUSKCCS-UHFFFAOYSA-N;
+MW          821.106;      // g/mol
+Tc          598.09;      // K
+Pc          6.712;      // bar
+omega       0.6054;      // -
+Tb          488.52;      // K
+HvapTb      46399.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8290006  1439.3715  -112.044);
+    Trange        (200.0  508.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.887796;
+        B     1950.5708;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

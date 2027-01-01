@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ergostine  (C34H37N5O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ergostine;
+formula     C34H37N5O5;
+InChIKey    BOLCFGMGGWCOOE-CTTKVJGISA-N;
+MW          595.700;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

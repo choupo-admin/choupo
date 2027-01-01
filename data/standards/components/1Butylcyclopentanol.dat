@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-butylcyclopentanol  (C9H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Butylcyclopentanol;
+formula     C9H18O;
+CAS         1462-97-1;
+InChIKey    GQTUSXZITATQAM-UHFFFAOYSA-N;
+MW          142.242;      // g/mol
+Tc          641.94;      // K
+Pc          32.100;      // bar
+omega       0.7640;      // -
+Tb          469.08;      // K
+HvapTb      48641.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3428587  1629.0952  -93.4685);
+    Trange        (200.0  489.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.5915 -0.97487782 0.00032988743);
+    Trange        (200.0  469.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0718886  0.0022476  0);
+    Trange        (200.0  469.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.285113;
+        B     3230.6836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6161982;
+        D     -0.00125874;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+surfaceTension
+{
+    A     0.051162717;
+    B     0;
+    Tc    721.67;
+    n     1.05549;
+    Tmin  200.0;
+    Tmax  469.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.24741 0.87877873 -0.00054901951 1.3823624e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -353428.5;      // J/mol ideal gas
+    s_298     479.645;      // J/(mol K) absolute
+    vaporisation { dH_298 68437.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group c-CH2; count 4; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-butylcyclopentan-1-ol" "1-butyl-1-cyclopentanol" "cyclopentanol, 1-butyl-" "1-n-butylcyclopentanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

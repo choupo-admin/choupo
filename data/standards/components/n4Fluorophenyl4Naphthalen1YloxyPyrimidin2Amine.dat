@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-fluorophenyl)-4-(naphthalen-1-yloxy)pyrimidin-2-amine  (C20H14FN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Fluorophenyl4Naphthalen1YloxyPyrimidin2Amine;
+formula     C20H14FN3O;
+InChIKey    XVJSOYQGAGIGCH-UHFFFAOYSA-N;
+MW          331.350;      // g/mol
+Tm          565.33;      // K
+surfaceTension
+{
+    A     0.074535773;
+    B     0;
+    Tc    1153.85;
+    n     2.25536;
+    Tmin  565.3;
+    Tmax  595.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5003626"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

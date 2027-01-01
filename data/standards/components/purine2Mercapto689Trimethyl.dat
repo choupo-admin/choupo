@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-mercapto-6,8,9-trimethyl-  (C8H10N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Mercapto689Trimethyl;
+formula     C8H10N4S;
+InChIKey    YBQIQTUAAJPELX-UHFFFAOYSA-N;
+MW          194.256;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.10145;
+        B     4779.3521;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

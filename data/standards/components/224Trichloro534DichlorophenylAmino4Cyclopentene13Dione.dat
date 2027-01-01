@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-[(3,4-dichlorophenyl)amino]-4-cyclopentene-1,3-dione  (C11H4Cl5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro534DichlorophenylAmino4Cyclopentene13Dione;
+formula     C11H4Cl5NO2;
+InChIKey    AZTPEIXWTQDSIW-UHFFFAOYSA-N;
+MW          359.408;      // g/mol
+Tc          927.41;      // K
+Pc          29.409;      // bar
+omega       1.0027;      // -
+Tb          702.57;      // K
+HvapTb      67814.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1604607  2405.4553  -123.607);
+    Trange        (200.0  722.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9597324;
+        D     -0.00047258;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

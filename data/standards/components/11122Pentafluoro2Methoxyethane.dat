@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl pentafluoroethyl ether  (C3H3F5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11122Pentafluoro2Methoxyethane;
+formula     C3H3F5O;
+CAS         22410-44-2;
+InChIKey    GCDWNCOAODIANN-UHFFFAOYSA-N;
+MW          150.046;      // g/mol
+Tc          406.82;      // K
+Pc          28.850;      // bar
+omega       0.3561;      // -
+Tb          278.97;      // K
+HvapTb      25762.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1902494  1012.6494  -36.9676);
+    Trange        (200.0  299.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (865.74294 6.1800681 -0.016197029);
+    Trange        (200.0  279.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.66384  0.00205923  0);
+    Trange        (200.0  279.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.206356;
+        B     910.84143;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  279.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4983414;
+        D     -0.00387118;
+        E     0;
+        Tmin  200.0;
+        Tmax  279.0;
+    }
+}
+surfaceTension
+{
+    A     0.35349604;
+    B     0;
+    Tc    406.82;
+    n     2.8685;
+    Tmin  200.0;
+    Tmax  279.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.51901796 0.5883366 -0.00053956477 1.9168052e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1288793.0;      // J/mol ideal gas
+    s_298     375.274;      // J/(mol K) absolute
+    vaporisation { dH_298 23165.0; }
+}
+groups
+{
+    unifac ( { group CH3O; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 2; } { group F; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentafluoroethyl methyl ether" "pentafluoromethoxyethane" "methyl pentafluoroethyl ether" "SY326931" "DB-225820" "NS00115455" "ethane, 1,1,1,2,2-pentafluoro-2-methoxy-" "1,1,1,2,2-pentafluoro-3-oxabutane, 2-methoxy-1,1,1,2,2-pentafluoroethane, pentafluoroethyl methyl ether" "methyl-pentafluoroethyl-ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0499420"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0499420"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je025657+"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

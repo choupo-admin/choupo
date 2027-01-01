@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexyl succinate  (C16H26O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylSuccinate;
+formula     C16H26O4;
+InChIKey    WWQSMJYMCWMODI-UHFFFAOYSA-N;
+MW          282.380;      // g/mol
+Tc          818.44;      // K
+Pc          18.357;      // bar
+omega       0.8089;      // -
+Tb          627.40;      // K
+HvapTb      62455.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2468662  2170.406  -115.653);
+    Trange        (200.0  647.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1306.6744 -0.91469764 0.00025433991);
+    Trange        (200.0  627.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7711384  0.0014264  0);
+    Trange        (200.0  627.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.994023;
+        B     3071.3032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  627.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8215858;
+        D     -0.00046236;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.4;
+    }
+}
+surfaceTension
+{
+    A     0.061976949;
+    B     0;
+    Tc    965.23;
+    n     1.47603;
+    Tmin  200.0;
+    Tmax  627.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

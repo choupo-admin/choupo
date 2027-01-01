@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-docosanol  (C22H46O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Docosanol;
+formula     C22H46O;
+CAS         661-19-8;
+InChIKey    NOPFSRXAKWQILS-UHFFFAOYSA-N;
+MW          326.609;      // g/mol
+Tc          857.18;      // K
+Pc          9.538;      // bar
+omega       0.9252;      // -
+Tb          700.14;      // K
+HvapTb      63411.9;      // J/mol
+Tm          344.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6629885  1979.5596  -158.878);
+    Trange        (344.5  720.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1093.8912 -0.91801303 0.00028106896);
+    Trange        (344.5  700.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1872037  0.00147544  0);
+    Trange        (344.5  700.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.197906;
+        B     3282.125;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.5;
+        Tmax  700.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3138192;
+        D     -0.00142159;
+        E     0;
+        Tmin  344.5;
+        Tmax  700.1;
+    }
+}
+surfaceTension
+{
+    A     0.054979377;
+    B     0;
+    Tc    1077.15;
+    n     1.99137;
+    Tmin  344.5;
+    Tmax  700.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-83.743194 2.4392427 -0.0014741401 3.5249393e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -646436.0;      // J/mol ideal gas
+    s_298     1063.128;      // J/(mol K) absolute
+    vaporisation { dH_298 173683.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 21; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "docosan-1-ol" "behenyl alcohol" "docosanol" "behenic alcohol" "abreva" "docosyl alcohol" "n-docosanol" "lidakol" "lidavol" "tadenan" "erazaban" "healip" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je0503857"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

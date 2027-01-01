@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopropyl 2-hydroxybenzoate  (C10H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylSalicylate;
+formula     C10H12O3;
+CAS         607-85-2;
+InChIKey    YEULQIJMIOWCHB-UHFFFAOYSA-N;
+MW          180.203;      // g/mol
+Tc          703.73;      // K
+Pc          35.221;      // bar
+omega       0.7484;      // -
+Tb          509.60;      // K
+HvapTb      52007.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.573341  1994.4648  -72.9489);
+    Trange        (200.0  529.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1409.4627 -1.1693448 0.00038441128);
+    Trange        (200.0  509.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2252017  0.0016701  0);
+    Trange        (200.0  509.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.833104;
+        B     2234.3735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  509.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7918424;
+        D     -0.00062698;
+        E     0;
+        Tmin  200.0;
+        Tmax  509.6;
+    }
+}
+surfaceTension
+{
+    A     0.058247885;
+    B     0;
+    Tc    784.00;
+    n     1.09271;
+    Tmin  200.0;
+    Tmax  509.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -528839.5;      // J/mol ideal gas
+    s_298     482.066;      // J/(mol K) absolute
+    vaporisation { dH_298 68452.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.3 0.98064 -0.00071636 2.088e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propan-2-yl 2-oxidanylbenzoate" "isopropyl 2-hydroxybenzoate" "salicylic acid isopropyl ester" "salicylic acid, isopropyl ester" "propan-2-yl 2-hydroxybenzoate" "iso-propyl salicylate" "benzoic acid, 2-hydroxy-, 1-methylethyl ester" "isopropyl o-hydroxybenzoate" "1-methylethyl 2-hydroxybenzoate" "methylethyl 2-hydroxybenzoate" "opropyl salicylate" "2-hydroxybenzoic acid isopropyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

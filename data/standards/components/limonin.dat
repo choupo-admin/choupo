@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: limonin  (C26H30O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        limonin;
+formula     C26H30O8;
+InChIKey    KBDSLGBFQAGHBE-MSGMIQHVSA-N;
+MW          470.518;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

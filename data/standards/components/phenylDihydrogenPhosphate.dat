@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl dihydrogen phosphate  (C6H7O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylDihydrogenPhosphate;
+formula     C6H7O4P;
+InChIKey    CMPQUABWPXYYSH-UHFFFAOYSA-N;
+MW          174.092;      // g/mol
+Tb          612.42;      // K
+HvapTb      65727.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5233511  2229.5392  -118.897);
+    Trange        (200.0  632.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1853.4997 -1.8098429 0.00065830714);
+    Trange        (200.0  612.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

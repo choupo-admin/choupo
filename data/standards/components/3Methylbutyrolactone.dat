@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dihydro-4-methyl-2(3H)-furanone  (C5H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylbutyrolactone;
+formula     C5H8O2;
+CAS         1679-49-8;
+InChIKey    ALZLTHLQMAFAPA-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          704.14;      // K
+Pc          40.934;      // bar
+omega       0.3635;      // -
+Tb          469.08;      // K
+HvapTb      46916.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.677791  1959.9689  -49.5774);
+    Trange        (200.0  489.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1367.4097 -1.1005372 0.00035676393);
+    Trange        (200.0  469.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7369368  0.00145342  0);
+    Trange        (200.0  469.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.354161;
+        B     1479.0037;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4311692;
+        D     -0.00129819;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.1;
+    }
+}
+surfaceTension
+{
+    A     0.064985733;
+    B     0;
+    Tc    721.67;
+    n     1.03745;
+    Tmin  200.0;
+    Tmax  469.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.0310168 0.41568482 -0.0002678007 6.8379734e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -405165.0;      // J/mol ideal gas
+    s_298     349.683;      // J/(mol K) absolute
+    vaporisation { dH_298 51288.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyloxolan-2-one" "4-methyldihydro-2(3h)-furanone" "2(3h)-furanone, dihydro-4-methyl-" "(s)-dihydro-4-methylfuran-2(3h)-one" "dihydro-4-methyl-2(3h)-furanone" "s-beta-methyl-gamma-butyrolactone" "2(3h)-furanone,dihydro-4-methyl-" "s-.beta.-methyl-.gamma.-butyrolactone" "(s)-(-)-3-methyl-gamma-butyrolactone" "(s)-(-)-3-methyl-.gamma.-butyrolactone" "2(3h)-furanone, dihydro-4-methyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

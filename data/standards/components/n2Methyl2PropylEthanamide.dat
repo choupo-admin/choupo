@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-Methyl-2-propyl)ethanamide  (C6H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2Methyl2PropylEthanamide;
+formula     C6H13NO;
+InChIKey    ACYFWRHALJTSCF-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          673.96;      // K
+Pc          34.643;      // bar
+omega       0.4810;      // -
+Tb          467.04;      // K
+HvapTb      51382.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6992838  1790.3459  -85.5884);
+    Trange        (400.0  487.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1180.3872 -0.97507038 0.00030761411);
+    Trange        (400.0  467.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9244751  0.00208125  0);
+    Trange        (400.0  467.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.914135;
+        B     2713.7373;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  467.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5521622;
+        D     -0.00127074;
+        E     0;
+        Tmin  400.0;
+        Tmax  467.0;
+    }
+}
+surfaceTension
+{
+    A     0.040641301;
+    B     0;
+    Tc    718.52;
+    n     0.773196;
+    Tmin  400.0;
+    Tmax  467.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

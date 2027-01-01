@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Rivaroxaban  (C19H18ClN3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rivaroxaban;
+formula     C19H18ClN3O5S;
+InChIKey    KGFYHTZWPPHNLQ-AWEZNQCLSA-N;
+MW          435.879;      // g/mol
+Tc          552.60;      // K
+Pc          22.828;      // bar
+omega       1.5152;      // -
+Tb          445.28;      // K
+HvapTb      15229.6;      // J/mol
+Tm          508.55;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.7481329  756.70878  -10.9911);
+    Trange        (295.3  465.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9927748 1.6160964 -0.0010677977 2.5784512e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.10.016 doi:10.1016/j.jct.2016.09.036 doi:10.1021/acs.jced.5b00667"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

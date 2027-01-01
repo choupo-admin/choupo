@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydroxamic acid, 2-methoxy-  (C8H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydroxamicAcid2Methoxy;
+formula     C8H9NO3;
+InChIKey    DGUKREATIVIORF-UHFFFAOYSA-N;
+MW          167.164;      // g/mol
+Tc          879.50;      // K
+Pc          43.340;      // bar
+omega       1.2063;      // -
+Tb          664.03;      // K
+HvapTb      67755.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.290065  2286.9154  -130.245);
+    Trange        (200.0  684.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1667.0724 -1.6200928 0.00057872942);
+    Trange        (200.0  664.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3542527  0.00130527  0);
+    Trange        (200.0  664.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5250294;
+        D     -0.00048473;
+        E     0;
+        Tmin  200.0;
+        Tmax  664.0;
+    }
+}
+surfaceTension
+{
+    A     0.082027308;
+    B     0;
+    Tc    1021.58;
+    n     1.61204;
+    Tmin  200.0;
+    Tmax  664.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -260277.0;      // J/mol ideal gas
+    s_298     446.748;      // J/(mol K) absolute
+    vaporisation { dH_298 103419.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

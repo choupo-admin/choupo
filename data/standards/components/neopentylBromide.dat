@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-2,2-dimethylpropane  (C5H11Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        neopentylBromide;
+formula     C5H11Br;
+CAS         630-17-1;
+InChIKey    CQWYAXCOVZKLHY-UHFFFAOYSA-N;
+MW          151.047;      // g/mol
+Tc          573.75;      // K
+Pc          38.579;      // bar
+omega       0.2803;      // -
+Tb          376.24;      // K
+HvapTb      33493.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.951562  1259.8328  -56.9636);
+    Trange        (200.0  396.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1602.1963 -1.5472863 0.00059864272);
+    Trange        (200.0  376.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8351704  0.00126307  0);
+    Trange        (200.0  376.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.733189;
+        B     1071.4722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.878195;
+        D     -0.00181235;
+        E     0;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+surfaceTension
+{
+    A     0.071783587;
+    B     0;
+    Tc    578.84;
+    n     1.45142;
+    Tmin  200.0;
+    Tmax  376.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.238633 0.60956249 -0.00040199408 1.1086077e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -143131.0;      // J/mol ideal gas
+    s_298     371.385;      // J/(mol K) absolute
+    vaporisation { dH_298 36749.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-2,2-dimethyl-propane" "1-bromo-2,2-dimethylpropane" "propane, 1-bromo-2,2-dimethyl-" "neopentylbromide" "1-bromo-2,2-dimethylpropane;2,2-dimethyl-1-bromopropane;2,2-dimethylpropyl bromide;neopentyl bromide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

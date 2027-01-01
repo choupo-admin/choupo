@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Cyclohexanedione, 2-(3,4-dihydro-2-methylpteridin-4-yl)-5,5-dimethyl-  (C15H18N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Cyclohexanedione234Dihydro2Methylpteridin4Yl55Dimethyl;
+formula     C15H18N4O2;
+InChIKey    WJJBEHFSKAIDHS-UHFFFAOYSA-N;
+MW          286.335;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

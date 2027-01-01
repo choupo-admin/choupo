@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxytoluene-6-sulfonic acid  (C7H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxytoluene6SulfonicAcid;
+formula     C7H8O4S;
+InChIKey    BZOVBIIWPDQIHF-UHFFFAOYSA-N;
+MW          188.197;      // g/mol
+Tb          671.10;      // K
+HvapTb      73763.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4968192  2357.6904  -146.131);
+    Trange        (400.0  691.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1996.9963 -2.1178616 0.00076949942);
+    Trange        (400.0  671.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

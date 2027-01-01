@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraethoxymethane  (C9H20O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethylOrthocarbonate;
+formula     C9H20O4;
+CAS         78-09-1;
+InChIKey    CWLNAJYDRSIKJS-UHFFFAOYSA-N;
+MW          192.255;      // g/mol
+Tc          606.86;      // K
+Pc          22.021;      // bar
+omega       0.6531;      // -
+Tb          449.25;      // K
+HvapTb      42004.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2338743  1644.5117  -60.3114);
+    Trange        (270.0  469.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1258.034 -1.2533677 0.00047655619);
+    Trange        (270.0  449.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6455857  0.00079118  0);
+    Trange        (270.0  449.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.269851;
+        B     1284.0336;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  449.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.562544;
+        D     -0.0017859;
+        E     0;
+        Tmin  270.0;
+        Tmax  449.3;
+    }
+}
+surfaceTension
+{
+    A     0.052505881;
+    B     0;
+    Tc    691.16;
+    n     1.44744;
+    Tmin  270.0;
+    Tmax  449.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.7497162 1.0039539 -0.00053081286 9.244839e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -766720.0;      // J/mol ideal-gas
+    s_298     512.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethoxymethoxyethane" "tetraethoxymethane" "ethane, 1,1',1'',1'''-[methanetetrayltetrakis(oxy)]tetrakis-" "ethane, 1,1',1'',1'''-(methanetetrayltetrakis(oxy))tetrakis-" "(triethoxymethoxy)ethane" "1-(triethoxymethoxy)ethane" "cwlnajydrsikjs-uhfffaoysa-" "orthocarbonic acid, tetraethyl ester" "ethane,1',1'',1'''-[methanetetrayltetrakis(oxy)]tetrakis-" "ethane, 1,1',1'',1'''-[methanetetrayltetrakis( oxy)]tetrakis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-392260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

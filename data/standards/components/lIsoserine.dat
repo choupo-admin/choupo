@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-isoserine  (C3H7NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lIsoserine;
+formula     C3H7NO3;
+InChIKey    BMYNFMYTOJXKLE-REOHCLBHSA-N;
+MW          105.093;      // g/mol
+Tc          756.90;      // K
+Pc          62.988;      // bar
+omega       1.2806;      // -
+Tb          563.18;      // K
+HvapTb      69032.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0730902  2258.7255  -117.446);
+    Trange        (200.0  583.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.025186 0.37883694 -0.00016243897 5.1063443e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -574203.5;      // J/mol ideal gas
+    s_298     422.807;      // J/(mol K) absolute
+    vaporisation { dH_298 92834.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

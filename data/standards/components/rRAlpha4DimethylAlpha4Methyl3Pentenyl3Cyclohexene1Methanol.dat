@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R*,R*)-.alpha.,4-dimethyl-.alpha.-(4-methyl-3-pentenyl)-3-cyclohexene-1-methanol  (C15H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rRAlpha4DimethylAlpha4Methyl3Pentenyl3Cyclohexene1Methanol;
+formula     C15H26O;
+InChIKey    RGZSQWQPBWRIAQ-LSDHHAIUSA-N;
+MW          222.372;      // g/mol
+Tc          747.27;      // K
+Pc          19.510;      // bar
+omega       0.8780;      // -
+Tb          574.80;      // K
+HvapTb      64236.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5877817  2067.3963  -123.607);
+    Trange        (320.0  594.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1181.7368 -0.94741264 0.00028974706);
+    Trange        (320.0  574.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7894078  0.00133968  0);
+    Trange        (320.0  574.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.070448;
+        B     4533.2734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  574.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6294552;
+        D     -0.00089004;
+        E     0;
+        Tmin  320.0;
+        Tmax  574.8;
+    }
+}
+surfaceTension
+{
+    A     0.044305867;
+    B     0;
+    Tc    884.31;
+    n     1.0896;
+    Tmin  320.0;
+    Tmax  574.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.850315 1.5770939 -0.0010222453 2.6923393e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -288351.0;      // J/mol ideal gas
+    s_298     670.852;      // J/(mol K) absolute
+    vaporisation { dH_298 115488.2; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2016.11.027"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

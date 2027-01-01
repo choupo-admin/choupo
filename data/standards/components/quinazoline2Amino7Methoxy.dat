@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-amino-7-methoxy-  (C9H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Amino7Methoxy;
+formula     C9H9N3O;
+InChIKey    XZJRPNSAGRIIHL-UHFFFAOYSA-N;
+MW          175.191;      // g/mol
+Tb          741.59;      // K
+HvapTb      71465.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0184464  2372.2598  -150.406);
+    Trange        (200.0  761.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3730501  0.00134612  0);
+    Trange        (200.0  741.6);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   112179.0;      // J/mol ideal gas
+    s_298     432.772;      // J/(mol K) absolute
+    vaporisation { dH_298 58382.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

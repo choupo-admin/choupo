@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4,4,6,8,8-heptamethylnonane  (C16H34)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2244688Heptamethylnonane;
+formula     C16H34;
+CAS         4390-04-9;
+InChIKey    VCLJODPNBNEBKW-UHFFFAOYSA-N;
+MW          226.448;      // g/mol
+Tc          693.14;      // K
+Pc          13.830;      // bar
+omega       0.4580;      // -
+Tb          518.44;      // K
+HvapTb      48666.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1050135  1776.7615  -85.0053);
+    Trange        (350.0  538.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (986.29206 -0.68663405 4.3067842e-07);
+    Trange        (350.0  518.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7254721  0.0014434  0);
+    Trange        (350.0  518.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.788403;
+        B     2126.2501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  518.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.992809;
+        D     -0.0008168;
+        E     0;
+        Tmin  350.0;
+        Tmax  518.4;
+    }
+}
+surfaceTension
+{
+    A     0.035387107;
+    B     0;
+    Tc    797.59;
+    n     0.936041;
+    Tmin  350.0;
+    Tmax  518.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.597458 1.8004472 -0.0011096364 2.7590593e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -395146.0;      // J/mol ideal gas
+    s_298     667.399;      // J/(mol K) absolute
+    vaporisation { dH_298 62814.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isocetane" "nonane, 2,2,4,4,6,8,8-heptamethyl-" "isohexadecane" "2,4,4,6,8,8-heptamethylnonane" "nonane,2,4,4,6,8,8-heptamethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00387 doi:10.1021/acs.jced.8b01233 doi:10.1021/je5000132 doi:10.1021/je501141e"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00387 doi:10.1021/acs.jced.8b01233 doi:10.1021/je5000132 doi:10.1021/je501141e"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00387 doi:10.1021/acs.jced.8b01233 doi:10.1021/je5000132"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

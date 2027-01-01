@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl propyl sulfoxide  (C4H10OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylPropylSulfoxide;
+formula     C4H10OS;
+InChIKey    WOBARLJSXVAEGX-UHFFFAOYSA-N;
+MW          106.183;      // g/mol
+Tb          475.24;      // K
+HvapTb      48368.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7037371  1973.0439  -55.2619);
+    Trange        (200.0  495.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1332.205 -1.1284037 0.00038082142);
+    Trange        (200.0  475.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8318277  0.00158575  0);
+    Trange        (200.0  475.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.260447;
+        B     1879.251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  475.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.445248;
+        D     -0.0012417;
+        E     0;
+        Tmin  200.0;
+        Tmax  475.2;
+    }
+}
+surfaceTension
+{
+    A     0.061572315;
+    B     0;
+    Tc    731.13;
+    n     1.05846;
+    Tmin  200.0;
+    Tmax  475.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.7268805 0.50348335 -0.00027625493 5.3645725e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -213869.5;      // J/mol ideal gas
+    s_298     386.589;      // J/(mol K) absolute
+    vaporisation { dH_298 57348.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

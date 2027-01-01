@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentadecanoic acid  (C15H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentadecanoicAcid;
+formula     C15H30O2;
+CAS         1002-84-2;
+InChIKey    WQEPLUUGTLDZJY-UHFFFAOYSA-N;
+MW          242.403;      // g/mol
+Tc          765.26;      // K
+Pc          15.152;      // bar
+omega       1.0330;      // -
+Tb          609.29;      // K
+HvapTb      73099.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7583244  2196.0724  -147.21);
+    Trange        (330.0  629.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1162.9855 -1.0212157 0.00033187522);
+    Trange        (330.0  609.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7445968  0.00167863  0);
+    Trange        (330.0  609.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.100461;
+        B     2763.1001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  609.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3562254;
+        D     -0.00150478;
+        E     0;
+        Tmin  330.0;
+        Tmax  609.3;
+    }
+}
+surfaceTension
+{
+    A     0.049372319;
+    B     0;
+    Tc    937.37;
+    n     1.42087;
+    Tmin  330.0;
+    Tmax  609.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.698924 1.6262402 -0.00098119118 2.3173701e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -703200.0;      // J/mol ideal-gas
+    s_298     793.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadecylic acid" "n-pentadecanoic acid" "pentadecyclic acid" "n-pentadecylic acid" "c15:0" "f15" "pentadecyclate" "n-pentadecylate" "n-pentadecanoate" "pentadecans&#xe4;ure" "9b1c70c0-ef6e-4fcf-a3d3-daccdccf791c" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300902c"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-268490.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

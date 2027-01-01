@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: β-ionone  (C13H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betaIonone;
+formula     C13H20O;
+CAS         14901-07-6;
+InChIKey    PSQYTAPXSHCGMF-BQYQJAHWSA-N;
+MW          192.302;      // g/mol
+Tc          730.64;      // K
+Pc          22.784;      // bar
+omega       0.5551;      // -
+Tb          531.25;      // K
+HvapTb      55016.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6822894  2147.9158  -71.9592);
+    Trange        (200.0  551.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1191.4413 -0.92055548 0.00028394475);
+    Trange        (200.0  531.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4050394  0.00152352  0);
+    Trange        (200.0  531.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.54121;
+        B     2170.1011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  531.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6686386;
+        D     -0.00106652;
+        E     0;
+        Tmin  200.0;
+        Tmax  531.3;
+    }
+}
+surfaceTension
+{
+    A     0.053450666;
+    B     0;
+    Tc    817.31;
+    n     1.16204;
+    Tmin  200.0;
+    Tmax  531.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179419.5;      // J/mol ideal gas
+    s_298     582.159;      // J/(mol K) absolute
+    vaporisation { dH_298 69358.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.97 1.46988 -0.0012153 4.4386e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH=CH; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=CH; count 1; } { group CH3CO; count 1; } { group C=C; count 1; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH; count 2; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-one" ".beta.-ionone" "trans-.beta.-ionone" "3-buten-2-one, 4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-" "(3e)-4-(2,6,6-trimethylcyclohex-1-en-1-yl)but-3-en-2-one" "beta-cyclocitrylideneacetone" ".beta.-ionone isomer # 1" ".beta.-ionone isomer # 2" "4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-3-buten-2-one" ".beta.-ionene" "ionone, .beta.-" ".beta.-cyclocitrylideneacetone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

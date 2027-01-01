@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyrimidino[1,2-a]pyrimidine, 2,3,6,7,8,9-hexahydro-  (C7H13N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyrimidino12APyrimidine236789Hexahydro;
+formula     C7H13N3;
+InChIKey    FVKFHMNJTHKMRX-UHFFFAOYSA-N;
+MW          139.202;      // g/mol
+Tc          833.97;      // K
+Pc          47.959;      // bar
+omega       0.5171;      // -
+Tb          567.14;      // K
+HvapTb      58818.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5618543  2173.3063  -90.1384);
+    Trange        (200.0  587.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1371.7235 -1.0556585 0.00032165015);
+    Trange        (200.0  567.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N',N''-tris(tert-butyl)-1,3,5-benzenetricarboxamide  (C21H33N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNNTrisTertButyl135Benzenetricarboxamide;
+formula     C21H33N3O3;
+InChIKey    QCHZUINRDLKKJX-UHFFFAOYSA-N;
+MW          375.513;      // g/mol
+Tc          652.38;      // K
+Pc          14.261;      // bar
+omega       1.2220;      // -
+Tb          530.07;      // K
+HvapTb      12845.2;      // J/mol
+Tm          577.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.2671023  666.30947  -1.83591);
+    Trange        (380.1  550.1);
+}
+surfaceTension
+{
+    A     0.083290103;
+    B     0;
+    Tc    815.50;
+    n     1.7674;
+    Tmin  380.1;
+    Tmax  530.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.07.003"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

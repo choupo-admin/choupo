@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7H-Pyrano[2,3-g]pteridine, 2-amino-octahydro-8,9-dihydroxy-7-hydroxymethyl-3-methyl-4-oxo-  (C11H19N5O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7HPyrano23GPteridine2AminoOctahydro89Dihydroxy7Hydroxymethyl;
+formula     C11H19N5O5;
+InChIKey    ZQQLESCVJZULFS-UHFFFAOYSA-N;
+MW          301.303;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

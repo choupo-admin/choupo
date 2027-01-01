@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Methylbenz[a]anthracene  (C19H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7MethylbenzAAnthracene;
+formula     C19H14;
+CAS         2541-69-7;
+InChIKey    DIIFUCUPDHMNIV-UHFFFAOYSA-N;
+MW          242.321;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6554186  0.00091407  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.371752;
+        B     3184.4177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2614074;
+        D     0.00079867;
+        E     0;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.059334955;
+    B     0;
+    Tc    1153.85;
+    n     1.33033;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-117.87809 1.6647918 -0.0013548939 4.5018788e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   247765.5;      // J/mol ideal gas
+    s_298     486.067;      // J/(mol K) absolute
+    vaporisation { dH_298 107736.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 11; } { group AC; count 6; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 6; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-methylbenzo[a]anthracene" "7-methylbenzanthracene" "10-methyl-1,2-benzanthracene" "7-methylbenz(a)anthracene" "3,4-benz-9-methylanthracene" "benz[a]anthracene, 7-methyl-" "7-mba" "methylbenz(a)anthracene" "7-methylbenzo(a)anthracene" "7-monomethylbenz(a)anthracene" "10-methyl-1,2-benzanthracen" "benz(a)anthracene, 7-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

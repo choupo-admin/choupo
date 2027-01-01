@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl heneicosanoate  (C22H44O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylHenicosanoate;
+formula     C22H44O2;
+CAS         6064-90-0;
+InChIKey    AJRICDSAJQHDSD-UHFFFAOYSA-N;
+MW          340.592;      // g/mol
+Tc          826.45;      // K
+Pc          9.045;      // bar
+omega       0.8473;      // -
+Tb          673.21;      // K
+HvapTb      67751.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1172549  2164.9533  -146.658);
+    Trange        (330.0  693.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1116.9809 -0.93040154 0.0002858628);
+    Trange        (330.0  673.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2036338  0.00118686  0);
+    Trange        (330.0  673.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.159114;
+        B     2243.5769;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  673.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5481026;
+        D     -0.00107817;
+        E     0;
+        Tmin  330.0;
+        Tmax  673.2;
+    }
+}
+surfaceTension
+{
+    A     0.051976541;
+    B     0;
+    Tc    1035.71;
+    n     1.78123;
+    Tmin  330.0;
+    Tmax  673.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.19288 2.3955304 -0.0014477074 3.4346957e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -802270.5;      // J/mol ideal gas
+    s_298     1072.415;      // J/(mol K) absolute
+    vaporisation { dH_298 160542.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl heneicosanoate" "heneicosanoic acid methyl ester" "heneicosanoic acid, methyl ester" "methyl henicosaneate" "heneicosanoic acid methylester" "heneicosanoic acid,methyl ester" "paragraph signthorne(r)o>>ea(1/4)xo yen" "dd756147-0a3c-49ea-824f-44c57adee745" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

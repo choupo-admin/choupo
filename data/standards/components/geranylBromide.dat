@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: geranyl bromide  (C10H17Br, CAS 6138-90-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        geranylBromide;
+formula     C10H17Br;
+CAS         6138-90-5;
+InChIKey    JSCUZAYKVZXKQE-JXMROGBWSA-N;
+MW          217.15;      // g/mol
+Tc          704.21;      // K
+Pc          25.125;      // bar
+omega       0.4955;      // -
+Tb          502.64;      // K
+HvapTb      44365.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.757 1.03186 -0.0007638 2.403e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH; count 2; } { group dC; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2e)-1-bromanyl-3,7-dimethyl-octa-2,6-diene" "(e)-1-bromo-3,7-dimethylocta-2,6-diene" "trans-1-bromo-3,7-dimethyl-2,6-octadiene" "2,6-octadiene, 1-bromo-3,7-dimethyl-, (e)-" "2,6-octadiene, 1-bromo-3,7-dimethyl-, (2e)-" "(2e)-1-bromo-3,7-dimethylocta-2,6-diene" "(2e)-1-bromo-3,7-dimethyl-2,6-octadiene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -8540.0;      // J/mol ideal-gas
+    s_298     575.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=190980.0"; }
+}

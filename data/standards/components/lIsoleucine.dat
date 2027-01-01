@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-3-methylpentanoic acid  (C6H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lIsoleucine;
+formula     C6H13NO2;
+CAS         73-32-5;
+InChIKey    AGPKZVBTJJNPAG-WHFBIAKZSA-N;
+MW          131.175;      // g/mol
+Tc          709.84;      // K
+Pc          37.546;      // bar
+omega       0.8110;      // -
+Tb          516.26;      // K
+HvapTb      60548.9;      // J/mol
+Tm          595.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0907043  2178.9742  -87.7439);
+    Trange        (366.3  536.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1354.6747 -1.1431537 0.00036532641);
+    Trange        (366.3  516.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0329414  0.00180488  0);
+    Trange        (366.3  516.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.183077;
+        B     2968.3071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  366.3;
+        Tmax  516.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5440794;
+        D     -0.00107183;
+        E     0;
+        Tmin  366.3;
+        Tmax  516.3;
+    }
+}
+surfaceTension
+{
+    A     0.046069636;
+    B     0;
+    Tc    794.24;
+    n     0.786669;
+    Tmin  366.3;
+    Tmax  516.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5096175 0.71366554 -0.00039726141 7.6486422e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486994.0;      // J/mol ideal gas
+    s_298     481.376;      // J/(mol K) absolute
+    vaporisation { dH_298 76805.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3s)-2-azanyl-3-methyl-pentanoic acid" "isoleucine" "(s)-isoleucine" "(2s,3s)-2-amino-3-methylpentanoic acid" "(s,s)-isoleucine" "2s,3s-isoleucine" "erythro-l-isoleucine" "2-amino-3-methylvaleric acid" "l-(+)-isoleucine" "l-ile" "dl-isoleucine" "alpha-amino-beta-methylvaleric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1039/d0ra08947h"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2,5-dicarboxy-N-ethyl-4-ethylamino-  (C12H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline25DicarboxyNEthyl4Ethylamino;
+formula     C12H16N2O4;
+InChIKey    ZFMDJLDHXQNOEF-UHFFFAOYSA-N;
+MW          252.270;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1984.1898 -2.5802314 0.0011912297);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12844552;
+    B     0;
+    Tc    1153.85;
+    n     3.23175;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

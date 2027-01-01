@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-ethyl-5,8-dihydro-8-oxo-1,3-dioxolo[4,5-g]quinoline-7-carboxylic acid  (C13H11NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl58Dihydro8Oxo13Dioxolo45GQuinoline7CarboxylicAcid;
+formula     C13H11NO5;
+InChIKey    KYGZCKSPAKDVKC-UHFFFAOYSA-N;
+MW          261.233;      // g/mol
+Tm          592.20;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.646356 1.276331 -0.00088259599 2.3144978e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2019.178411"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2,4-dihydroxy-3,6-dimethylbenzoate  (C10H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl24Dihydroxy36Dimethylbenzoate;
+formula     C10H12O4;
+CAS         4707-47-5;
+InChIKey    UUQHKWMIDYRWHH-UHFFFAOYSA-N;
+MW          196.202;      // g/mol
+Tc          903.49;      // K
+Pc          40.364;      // bar
+omega       1.0633;      // -
+Tb          674.82;      // K
+HvapTb      67483.8;      // J/mol
+Tm          419.77;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2475033  2324.4607  -126.828);
+    Trange        (419.8  694.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1589.0824 -1.3611066 0.00041907044);
+    Trange        (419.8  674.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6109235  0.0010384  0);
+    Trange        (419.8  674.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5484944;
+        D     -0.00051258;
+        E     0;
+        Tmin  419.8;
+        Tmax  674.8;
+    }
+}
+surfaceTension
+{
+    A     0.055911959;
+    B     0;
+    Tc    1038.18;
+    n     1.09504;
+    Tmin  419.8;
+    Tmax  674.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.94 1.01036 -0.00083544 2.926e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -708040.0;      // J/mol ideal-gas
+    s_298     530.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 1; } { group AC; count 1; } { group ACCH3; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 1; } { group AC; count 1; } { group ACCH3; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,6-dimethyl-2,4-bis(oxidanyl)benzoate" "benzoic acid, 2,4-dihydroxy-3,6-dimethyl-, methyl ester" ".beta.-resorcylic acid, 3,6-dimethyl-, methyl ester" "methyl2,4-dihydroxy-3,6-dimethylbenzoate" "methyl beta-orcinolcarboxylate" "methyl atratate" "atraric acid" "methyl-beta-orcinol carboxylate" "methyl 3,6-dimethylresorcylate" "methyl beta-resorcinolcarboxylate" "beta-resorcyclic acid, 3,6-dimethyl-, methyl ester" "beta-resorcylic acid, 3,6-dimethyl-, methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00646"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-493140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

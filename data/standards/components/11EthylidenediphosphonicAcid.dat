@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Ethylidenediphosphonic acid  (C2H8O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11EthylidenediphosphonicAcid;
+formula     C2H8O6P2;
+InChIKey    MXYOPVWZZKEAGX-UHFFFAOYSA-N;
+MW          190.028;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

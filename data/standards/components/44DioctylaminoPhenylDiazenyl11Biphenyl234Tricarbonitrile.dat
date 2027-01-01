@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-((4-(dioctylamino)phenyl)diazenyl)-[1,1'-biphenyl]-2,3',4'-tricarbonitrile  (C37H44N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44DioctylaminoPhenylDiazenyl11Biphenyl234Tricarbonitrile;
+formula     C37H44N6;
+InChIKey    ACRAJZDZDCQWMB-UHFFFAOYSA-N;
+MW          572.801;      // g/mol
+Tm          366.70;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1485.8235 -1.552409 0.00058020332);
+    Trange        (366.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8109173  0.00068854  0);
+    Trange        (366.7  550.0);
+}
+surfaceTension
+{
+    A     0.13389226;
+    B     0;
+    Tc    1153.85;
+    n     4.36901;
+    Tmin  366.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2018.08.022"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

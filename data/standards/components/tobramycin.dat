@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tobramycin  (C18H37N5O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tobramycin;
+formula     C18H37N5O9;
+InChIKey    NLVFBUXFDBBNBW-PBSUHMDJSA-N;
+MW          467.520;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,12-dihydroquino[2,3-b]acridine-7,14-dione  (C20H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        512Dihydroquino23BAcridine714Dione;
+formula     C20H12N2O2;
+InChIKey    NRCMAYZCPIVABH-UHFFFAOYSA-N;
+MW          312.328;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

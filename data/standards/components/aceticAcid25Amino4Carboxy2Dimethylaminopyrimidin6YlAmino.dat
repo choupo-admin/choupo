@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(5-amino-4-carboxy-2-dimethylaminopyrimidin-6-yl)amino-  (C9H13N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid25Amino4Carboxy2Dimethylaminopyrimidin6YlAmino;
+formula     C9H13N5O4;
+InChIKey    CNJKDZPIACAEJQ-UHFFFAOYSA-N;
+MW          255.234;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

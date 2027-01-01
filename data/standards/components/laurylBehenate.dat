@@ -1,0 +1,81 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Lauryl behenate  (C34H68O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        laurylBehenate;
+formula     C34H68O2;
+InChIKey    IFLDFHHUUCVKNJ-UHFFFAOYSA-N;
+MW          508.916;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1101.7908 -0.92220036 0.00029288759);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6570399  0.00113159  0);
+    Trange        (330.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.012613;
+        B     2455.8447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5198728;
+        D     -0.00101296;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.078905087;
+    B     0;
+    Tc    1153.85;
+    n     3.07541;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-124.10175 3.6940037 -0.002235169 5.3209323e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1054446.0;      // J/mol ideal gas
+    s_298     1533.079;      // J/(mol K) absolute
+    vaporisation { dH_298 171681.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diamino-2,3-dichloro-9,10-antracenedione  (C14H8Cl2N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diamino23Dichloro910Antracenedione;
+formula     C14H8Cl2N2O2;
+InChIKey    KZYAYVSWIPZDKL-UHFFFAOYSA-N;
+MW          307.130;      // g/mol
+Tc          447.72;      // K
+Pc          32.954;      // bar
+omega       1.2789;      // -
+Tb          346.17;      // K
+HvapTb      19277.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8474469  960.99858  -7.99133);
+    Trange        (200.0  366.2);
+}
+surfaceTension
+{
+    A     0.14562917;
+    B     0;
+    Tc    532.56;
+    n     1.19266;
+    Tmin  200.0;
+    Tmax  346.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

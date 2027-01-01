@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1h,1h,10h,10h-perfluoro-1,10-decanediol  (C10H6F16O2, CAS 754-96-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1h1h10h10hPerfluoro110Decanediol;
+formula     C10H6F16O2;
+CAS         754-96-1;
+InChIKey    NSKCTPBWPZPFHW-UHFFFAOYSA-N;
+MW          462.124;      // g/mol
+Tc          707.95;      // K
+Pc          15.235;      // bar
+omega       1.2807;      // -
+Tb          575.24;      // K
+HvapTb      47772.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-93.948 2.217 -0.0022178 7.922e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 2; } { group CF2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 8; } { group F; count 16; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-hexadecakis(fluoranyl)decane-1,10-diol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-hexadecafluoro-1,10-decanediol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-hexadecafluorodecane-1,10-diol" "1h,1h,10h,10h-perfluorodecane-1,10-diol" "1h,1h,10h,10h-hexadecafluoro-1,10-decanediol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3761950.0;      // J/mol ideal-gas
+    s_298     843.51;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3334560.0"; }
+}

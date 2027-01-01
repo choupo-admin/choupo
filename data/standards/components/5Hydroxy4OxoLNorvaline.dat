@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hydroxy-4-oxo-l-norvaline  (C5H9NO4, CAS 4439-84-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Hydroxy4OxoLNorvaline;
+formula     C5H9NO4;
+CAS         4439-84-3;
+InChIKey    FRTKOPTWTJLHNO-BYPYZUCNSA-N;
+MW          147.13;      // g/mol
+Tc          878.33;      // K
+Pc          51.832;      // bar
+omega       1.5586;      // -
+Tb          677.65;      // K
+HvapTb      77566.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.402 0.6034 -0.0003791 8.756e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH2CO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2CO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-5-oxidanyl-4-oxidanylidene-pentanoic acid" "5-hydroxy-4-oxo-norvaline" "norvaline, 5-hydroxy-4-oxo-" "2-amino-5-hydroxylevulinic acid" "l-norvaline, 5-hydroxy-4-oxo-" "delta-hydroxy-gamma-oxo-l-norvaline" "levulinic acid, 2-amino-5-hydroxy-" "2-amino-5-hydroxy-4-oxopentanoic acid" "pentanoic acid, 2-amino-5-hydroxy-4-oxo-" "(s)-2-amino-5-hydroxy-4-oxopentanoic acid" "hon" "5-hydroxy-4-oxonorvaline" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -733100.0;      // J/mol ideal-gas
+    s_298     523.54;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-554420.0"; }
+}

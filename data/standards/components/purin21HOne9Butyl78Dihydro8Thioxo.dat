@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purin-2(1H)-one, 9-butyl-7,8-dihydro-8-thioxo-  (C9H12N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purin21HOne9Butyl78Dihydro8Thioxo;
+formula     C9H12N4OS;
+InChIKey    ZFOYBIHWSRAMCX-UHFFFAOYSA-N;
+MW          224.282;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.60528;
+        B     5198.0728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

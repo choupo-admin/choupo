@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-binaphthalene, 8,8'-dimethyl-  (C22H18, CAS 32693-05-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Binaphthalene88Dimethyl;
+formula     C22H18;
+CAS         32693-05-3;
+InChIKey    SMWBLXLBHDDWCQ-UHFFFAOYSA-N;
+MW          282.386;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.61 1.69064 -0.00124068 3.642e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 6; } { group ACCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 6; } { group ACCH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-8-(8-methylnaphthalen-1-yl)naphthalene" "1,1'-binaphthyl, 8,8'-dimethyl-" "8,8'-dimethyl-1,1'-binaphthalene" "8-methyl-1-(8-methylnaphthalen-1-yl)naphthalene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   311910.0;      // J/mol ideal-gas
+    s_298     557.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=533960.0"; }
+}

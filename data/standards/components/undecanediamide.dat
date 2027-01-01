@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecanediamide  (C11H22N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecanediamide;
+formula     C11H22N2O2;
+InChIKey    QVIOSFDCRBBCBW-UHFFFAOYSA-N;
+MW          214.309;      // g/mol
+Tc          851.17;      // K
+Pc          24.171;      // bar
+omega       1.1813;      // -
+Tb          665.22;      // K
+HvapTb      77405.9;      // J/mol
+Tm          451.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6258211  2336.2221  -159.559);
+    Trange        (451.2  685.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7681256  0.0012525  0);
+    Trange        (451.2  665.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.365794;
+        B     4579.7065;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  451.2;
+        Tmax  665.2;
+    }
+}
+surfaceTension
+{
+    A     0.071659083;
+    B     0;
+    Tc    1023.42;
+    n     1.71306;
+    Tmin  451.2;
+    Tmax  665.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.04.004"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

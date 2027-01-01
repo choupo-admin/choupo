@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Iodobenzamide  (C7H6INO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mIodobenzamide;
+formula     C7H6INO;
+InChIKey    HEMYUAPEXJWFCP-UHFFFAOYSA-N;
+MW          247.035;      // g/mol
+Tc          990.57;      // K
+Pc          45.902;      // bar
+omega       0.5978;      // -
+Tb          686.37;      // K
+HvapTb      65575.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1117029  2318.7839  -121.635);
+    Trange        (460.0  706.4);
+}
+surfaceTension
+{
+    A     0.075363597;
+    B     0;
+    Tc    1055.95;
+    n     1.30133;
+    Tmin  460.0;
+    Tmax  686.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.48132 0.72256155 -0.00056501782 1.7548431e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73567.0;      // J/mol ideal gas
+    s_298     409.070;      // J/(mol K) absolute
+    vaporisation { dH_298 96601.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

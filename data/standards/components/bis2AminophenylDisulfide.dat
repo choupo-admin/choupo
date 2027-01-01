@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(2-aminophenyl) disulfide  (C12H12N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2AminophenylDisulfide;
+formula     C12H12N2S2;
+InChIKey    YYYOQURZQWIILK-UHFFFAOYSA-N;
+MW          248.362;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1711.2338 -1.6590839 0.00058517553);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7234169  0.00122646  0);
+    Trange        (370.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8904454;
+        D     0.00030072;
+        E     0;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.089979623;
+    B     0;
+    Tc    1153.85;
+    n     1.97856;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   248838.5;      // J/mol ideal gas
+    s_298     486.607;      // J/(mol K) absolute
+    vaporisation { dH_298 123371.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

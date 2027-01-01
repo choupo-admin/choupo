@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Isobutylacetamide  (C6H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nIsobutylacetamide;
+formula     C6H13NO;
+CAS         1540-94-9;
+InChIKey    VDQMVRFHUYAKJL-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          721.80;      // K
+Pc          34.199;      // bar
+omega       0.5515;      // -
+Tb          507.41;      // K
+HvapTb      56891.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8877012  2064.921  -84.4378);
+    Trange        (200.0  527.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1240.289 -1.0851217 0.00037263924);
+    Trange        (200.0  507.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9241821  0.0019447  0);
+    Trange        (200.0  507.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.783273;
+        B     2688.9792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4330242;
+        D     -0.00130974;
+        E     0;
+        Tmin  200.0;
+        Tmax  507.4;
+    }
+}
+surfaceTension
+{
+    A     0.054684189;
+    B     0;
+    Tc    780.62;
+    n     1.13143;
+    Tmin  200.0;
+    Tmax  507.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314638.5;      // J/mol ideal gas
+    s_298     412.327;      // J/(mol K) absolute
+    vaporisation { dH_298 67491.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.901 0.62796 -0.0003357 6.116e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-(2-methylpropyl)ethanamide" "acetamide, n-isobutyl-" "acetamide, n-(2-methylpropyl)-" "n-(2-methylpropyl)acetamide" "agn-pc-0cli65" "acetamide,n-(2-methylpropyl)-" "n-(2-methyl-2-propyl)ethanamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4,7,8-tetrahydro-2-hydroxy-8-(2-hydroxyethyl)-3,6,7-trimethyl-4-oxo-  (C11H16N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine3478Tetrahydro2Hydroxy82Hydroxyethyl367Trimethyl4Ox;
+formula     C11H16N4O3;
+InChIKey    MZTSGBMTRLFIKX-UHFFFAOYSA-N;
+MW          252.274;      // g/mol
+surfaceTension
+{
+    A     0.13859919;
+    B     0;
+    Tc    1153.85;
+    n     3.47833;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

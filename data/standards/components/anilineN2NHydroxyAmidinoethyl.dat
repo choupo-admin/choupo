@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-[2-(N-hydroxy)amidinoethyl]-  (C9H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anilineN2NHydroxyAmidinoethyl;
+formula     C9H13N3O;
+InChIKey    HHLIUUYYYZDKEU-UHFFFAOYSA-N;
+MW          179.223;      // g/mol
+Tb          667.41;      // K
+HvapTb      75712.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5451683  2321.0224  -156.114);
+    Trange        (200.0  687.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1750.9358 -2.0612728 0.00085048845);
+    Trange        (200.0  667.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6123638  0.00106304  0);
+    Trange        (200.0  667.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.97331;
+        B     5744.4102;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2099196;
+        D     -0.00100057;
+        E     0;
+        Tmin  200.0;
+        Tmax  667.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

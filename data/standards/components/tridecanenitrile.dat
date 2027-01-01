@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecanecarbonitrile  (C13H25N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tridecanenitrile;
+formula     C13H25N;
+CAS         629-60-7;
+InChIKey    WKJHMKQSIBMURP-UHFFFAOYSA-N;
+MW          195.350;      // g/mol
+Tc          723.71;      // K
+Pc          16.116;      // bar
+omega       0.7860;      // -
+Tb          558.94;      // K
+HvapTb      58532.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4894344  2054.2856  -100.776);
+    Trange        (290.0  578.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1094.1024 -0.97416129 0.00032716918);
+    Trange        (290.0  558.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5948591  0.00144362  0);
+    Trange        (290.0  558.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.030685;
+        B     1938.4292;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  558.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4701146;
+        D     -0.00140577;
+        E     0;
+        Tmin  290.0;
+        Tmax  558.9;
+    }
+}
+surfaceTension
+{
+    A     0.052404318;
+    B     0;
+    Tc    859.91;
+    n     1.40782;
+    Tmin  290.0;
+    Tmax  558.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.489253 1.4627156 -0.00092390615 2.338845e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153421.5;      // J/mol ideal gas
+    s_298     678.297;      // J/(mol K) absolute
+    vaporisation { dH_298 89742.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecyl cyanide" "1-cyanododecane" "nitriles, c10-16" "tridecannitril" "lauryl cyanide" "n-tridecanonitrile" "n-dodecyl cyanide" "(c10-c16) alkylnitrile" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

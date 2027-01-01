@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecamethyloctasilane  (C18H54Si8, CAS 3704-48-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecamethyloctasilane;
+formula     C18H54Si8;
+CAS         3704-48-1;
+InChIKey    VIUXNBMIWZHBFF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          495.31;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 18; } { group Si; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[dimethyl(trimethylsilyl)silyl]-[[[[dimethyl(trimethylsilyl)silyl]-dimethyl-silyl]-dimethyl-silyl]-dimethyl-silyl]-dimethyl-silane" "[dimethyl(trimethylsilyl)silyl]-[[[[dimethyl(trimethylsilyl)silyl]-dimethylsilyl]-dimethylsilyl]-dimethylsilyl]-dimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

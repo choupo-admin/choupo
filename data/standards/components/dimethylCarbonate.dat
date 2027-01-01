@@ -88,8 +88,34 @@ groups
     unifac ( { group CH3; count 2; } { group OCOO; count 1; } );   // derived from structure COC(=O)OC by bin/curate/unifac_groups.py
 }
 
+InChIKey    IEJIGPNLZYLLBP-UHFFFAOYSA-N;
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1960682;
+        D     -0.00221399;
+        E     0;
+        Tmin  280.0;
+        Tmax  363.2;
+    }
+}
+surfaceTension
+{
+    A     0.067373534;
+    B     0;
+    Tc    556.30;
+    n     1.14418;
+    Tmin  280.0;
+    Tmax  363.2;
+}
+
 provenance
 {
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je301282p doi:10.1021/je800594e"; confidence measured; }
     uniquac
     {
         origin        definition;

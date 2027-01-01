@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxybenzylidene-4'-methyloxyaniline  (C22H29NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Octyloxybenzylidene4Methyloxyaniline;
+formula     C22H29NO2;
+InChIKey    UTIMOQVPMZCBQB-UHFFFAOYSA-N;
+MW          339.479;      // g/mol
+Tm          378.65;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1341.5133 -1.0927087 0.00033593553);
+    Trange        (378.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1307388  0.0009889  0);
+    Trange        (378.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.289935;
+        B     3682.0874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  378.6;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.855622;
+        D     -0.00013795;
+        E     0;
+        Tmin  378.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069637249;
+    B     0;
+    Tc    1153.85;
+    n     2.18954;
+    Tmin  378.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2009.03.004"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-cyanomethylamino-4-hydroxy-6-methylamino-  (C7H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Cyanomethylamino4Hydroxy6Methylamino;
+formula     C7H9N5O;
+InChIKey    GYQBAXNMFZOBNG-UHFFFAOYSA-N;
+MW          179.183;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

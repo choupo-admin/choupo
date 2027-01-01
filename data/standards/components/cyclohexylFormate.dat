@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexyl methanoate  (C7H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylFormate;
+formula     C7H12O2;
+CAS         4351-54-6;
+InChIKey    VUXKVKAHWOVIDN-UHFFFAOYSA-N;
+MW          128.171;      // g/mol
+Tc          643.54;      // K
+Pc          37.362;      // bar
+omega       0.4082;      // -
+Tb          436.50;      // K
+HvapTb      41311.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2789984  1612.3882  -59.179);
+    Trange        (210.0  456.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1307.9721 -1.1645056 0.00041274652);
+    Trange        (210.0  436.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.914047  0.0015568  0);
+    Trange        (210.0  436.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.498461;
+        B     1521.2869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  436.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5508292;
+        D     -0.00157139;
+        E     0;
+        Tmin  210.0;
+        Tmax  436.5;
+    }
+}
+surfaceTension
+{
+    A     0.067284575;
+    B     0;
+    Tc    671.53;
+    n     1.22879;
+    Tmin  210.0;
+    Tmax  436.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.367277 0.66530602 -0.00042081977 1.0547247e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429359.0;      // J/mol ideal gas
+    s_298     418.352;      // J/(mol K) absolute
+    vaporisation { dH_298 48050.6; }
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexyl methanoate" "formic acid, cyclohexyl ester" "cyclohexanol, formate" "formic acid cyclohexyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

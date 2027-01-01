@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl tetrahydrogen triphosphate  (CH7O10P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylTetrahydrogenTriphosphate;
+formula     CH7O10P3;
+InChIKey    WUMYBFXWUJTWTB-UHFFFAOYSA-N;
+MW          271.979;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

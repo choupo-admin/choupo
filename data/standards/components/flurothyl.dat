@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoro-2-(2,2,2-trifluoroethoxy)ethane  (C4H4F6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        flurothyl;
+formula     C4H4F6O;
+CAS         333-36-8;
+InChIKey    KGPPDNUWZNWPSI-UHFFFAOYSA-N;
+MW          182.063;      // g/mol
+Tc          476.31;      // K
+Pc          27.830;      // bar
+omega       0.4807;      // -
+Tb          336.13;      // K
+HvapTb      32028.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1983316  1187.1024  -52.9856);
+    Trange        (210.0  356.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2603.0124 -5.2843967 0.0036993954);
+    Trange        (210.0  336.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9138645  0.00185035  0);
+    Trange        (210.0  336.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.380246;
+        B     1133.9276;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  336.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6223734;
+        D     -0.00308168;
+        E     0;
+        Tmin  210.0;
+        Tmax  336.1;
+    }
+}
+surfaceTension
+{
+    A     0.18436426;
+    B     0;
+    Tc    476.31;
+    n     2.55245;
+    Tmin  210.0;
+    Tmax  336.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.2122227 0.74618889 -0.00067170164 2.3543482e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1452270.0;      // J/mol ideal-gas
+    s_298     435.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 2; } { group F; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-tris(fluoranyl)-2-[2,2,2-tris(fluoranyl)ethoxy]ethane" "flurotyl" "indoklon" "bis(2,2,2-trifluoroethyl) ether" "2,2,2-trifluoroethyl ether" "hexafluorodiethyl ether" "bis(trifluoroethyl) ether" "bis(2,2,2-trifluoroethyl)ether" "bis(trifluoroethyl)ether" "flurotylum [inn-latin]" "1,1,1-trifluoro-2-(2,2,2-trifluoroethoxy)ethane" "ethane, 1,1'-oxybis(2,2,2-trifluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0201976"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1285380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

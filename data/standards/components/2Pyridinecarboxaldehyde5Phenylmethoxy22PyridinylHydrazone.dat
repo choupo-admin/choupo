@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 5-(phenylmethoxy)-, 2-(2-pyridinyl)hydrazone  (C18H16N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde5Phenylmethoxy22PyridinylHydrazone;
+formula     C18H16N4O;
+InChIKey    JJTLQCNYVISQEN-CIAFOILYSA-N;
+MW          304.353;      // g/mol
+Tm          433.70;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1576.9485 -1.5497566 0.0005438378);
+    Trange        (433.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0253991  0.00099824  0);
+    Trange        (433.7  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.82535;
+        D     1.545e-05;
+        E     0;
+        Tmin  433.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.089261154;
+    B     0;
+    Tc    1153.85;
+    n     2.5243;
+    Tmin  433.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

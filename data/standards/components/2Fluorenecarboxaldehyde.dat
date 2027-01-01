@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9H-fluorene-2-carbaldehyde  (C14H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorenecarboxaldehyde;
+formula     C14H10O;
+CAS         30084-90-3;
+InChIKey    MNQGEQSXFDKAPY-UHFFFAOYSA-N;
+MW          194.233;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          903.92;      // K
+Pc          32.357;      // bar
+omega       0.6987;      // -
+Tb          653.85;      // K
+HvapTb      61318.5;      // J/mol
+Tm          357.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.08178  2217.6951  -109.776);
+    Trange        (357.6  673.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1450.0713 -0.94921231 0.00024091409);
+    Trange        (357.6  653.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2799116  0.00135693  0);
+    Trange        (357.6  653.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.168622;
+        B     2467.259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  357.6;
+        Tmax  653.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.050133;
+        D     0.00026625;
+        E     0;
+        Tmin  357.6;
+        Tmax  653.9;
+    }
+}
+surfaceTension
+{
+    A     0.058761415;
+    B     0;
+    Tc    1005.93;
+    n     0.900947;
+    Tmin  357.6;
+    Tmax  653.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-85.166101 1.3518501 -0.0010955981 3.6087441e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACCH2; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 5; } { group CHO; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9h-fluorene-2-carbaldehyde" "fluorene-2-carboxaldehyde" "fluorene-2-carbaldehyde" "9h-fluorene-2-carboxaldehyde" "fluorene-2-carboxaldehyde;2-fluorenecarboxaldehyde;2-formyl-9h-fluorene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.03.021"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

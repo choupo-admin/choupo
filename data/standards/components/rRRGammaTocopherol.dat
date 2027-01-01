@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R,R,R)-.gamma.-tocopherol  (C28H48O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rRRGammaTocopherol;
+formula     C28H48O2;
+InChIKey    QUEDXNHFTDJVIY-DQCZWYHMSA-N;
+MW          416.690;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1268.1662 -1.0572216 0.00033165549);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8074289  -0.00014488  0);
+    Trange        (370.0  550.0);
+}
+surfaceTension
+{
+    A     0.06290342;
+    B     0;
+    Tc    1153.85;
+    n     2.58946;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

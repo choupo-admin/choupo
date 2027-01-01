@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dimethyl-6-tert-butylphenol  (C12H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButyl45Xylenol;
+formula     C12H18O;
+CAS         1445-23-4;
+InChIKey    GDGFDAKCWRGGHW-UHFFFAOYSA-N;
+MW          178.275;      // g/mol
+Tc          732.92;      // K
+Pc          27.672;      // bar
+omega       0.6103;      // -
+Tb          529.26;      // K
+HvapTb      56175.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7296749  2130.3518  -78.2928);
+    Trange        (200.0  549.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1201.9121 -0.89920504 0.0002702626);
+    Trange        (200.0  529.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4554562  0.00144384  0);
+    Trange        (200.0  529.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8365376;
+        D     -0.00055382;
+        E     0;
+        Tmin  200.0;
+        Tmax  529.3;
+    }
+}
+surfaceTension
+{
+    A     0.044054454;
+    B     0;
+    Tc    814.25;
+    n     0.80275;
+    Tmin  200.0;
+    Tmax  529.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.515193 1.2545006 -0.0008545136 2.3892973e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -250319.0;      // J/mol ideal gas
+    s_298     525.660;      // J/(mol K) absolute
+    vaporisation { dH_298 74123.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 2; } { group AC; count 1; } { group ACCH3; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 2; } { group AC; count 1; } { group ACCH3; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group C; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-tert-butyl-4,5-dimethyl-phenol" "3,4-xylenol, 6-tert-butyl-" "6-tert-butyl-3,4-xylenol" "2-tert-butyl-4,5-dimethylphenol" "phenol,2-(1,1-dimethylethyl)-4,5-dimethyl-" "phenol, 2-(1,1-dimethylethyl)-4,5-dimethyl-" "3,4-xylenol,6-tert-butyl- (6ci,7ci,8ci); 2-tert-butyl-4,5-dimethylphenol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

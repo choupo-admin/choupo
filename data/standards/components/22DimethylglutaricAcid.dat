@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dimethylglutaric acid  (C7H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DimethylglutaricAcid;
+formula     C7H12O4;
+CAS         681-57-2;
+InChIKey    BTUDGPVTCYNYLK-UHFFFAOYSA-N;
+MW          160.169;      // g/mol
+Tc          769.99;      // K
+Pc          34.889;      // bar
+omega       1.0573;      // -
+Tb          580.19;      // K
+HvapTb      76992.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.290148  2337.4179  -137.866);
+    Trange        (400.0  600.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1513.2967 -1.2227501 0.00036921775);
+    Trange        (400.0  580.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.211572  0.00156816  0);
+    Trange        (400.0  580.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2980756;
+        D     -0.00149112;
+        E     0;
+        Tmin  400.0;
+        Tmax  580.2;
+    }
+}
+surfaceTension
+{
+    A     0.047662327;
+    B     0;
+    Tc    892.60;
+    n     0.781816;
+    Tmin  400.0;
+    Tmax  580.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.936782 0.70934061 -0.00039957134 7.7369953e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -877494.0;      // J/mol ideal gas
+    s_298     528.272;      // J/(mol K) absolute
+    vaporisation { dH_298 100352.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylpentanedioic acid" "2,2-dimethylglutaricacid" ".alpha.,.alpha.-dimethylglutaric acid" "2,2-dimethyl glutaric acid" "pentanedioic acid, dimethyl-" "pentanedioic acid,2-dimethyl-" "2,2-dimethyl-pentanedioic acid" "glutaric acid, 2,2-dimethyl-" "btudgpvtcynylk-uhfffaoysa-" "2,2-dimethylpentane-1,5-dioic acid" "alpha,alpha-dimethylglutaric acid (2,2)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

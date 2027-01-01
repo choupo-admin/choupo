@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Palmitic anilide  (C22H37NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        palmiticAnilide;
+formula     C22H37NO;
+InChIKey    VENJCACPSJGPCM-UHFFFAOYSA-N;
+MW          331.544;      // g/mol
+Tc          900.61;      // K
+Pc          11.704;      // bar
+omega       1.0149;      // -
+Tb          729.72;      // K
+HvapTb      71566.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9994925  2272.043  -160.822);
+    Trange        (370.0  749.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1212.4465 -1.0028298 0.00030004759);
+    Trange        (370.0  729.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1912217  0.00106503  0);
+    Trange        (370.0  729.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.582454;
+        B     3465.0547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  729.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5498516;
+        D     -0.00087157;
+        E     0;
+        Tmin  370.0;
+        Tmax  729.7;
+    }
+}
+surfaceTension
+{
+    A     0.054130961;
+    B     0;
+    Tc    1122.64;
+    n     1.87538;
+    Tmin  370.0;
+    Tmax  729.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-87.38546 2.223006 -0.0014300483 3.682941e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413122.0;      // J/mol ideal gas
+    s_298     932.291;      // J/(mol K) absolute
+    vaporisation { dH_298 143880.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

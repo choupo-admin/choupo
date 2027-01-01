@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-phenethyl-  (C9H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOPhenethyl;
+formula     C9H12N2O;
+InChIKey    KRDJEDYHEZANIE-UHFFFAOYSA-N;
+MW          164.208;      // g/mol
+Tb          567.75;      // K
+HvapTb      61981.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6884377  2183.1945  -101.522);
+    Trange        (200.0  587.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1561.2544 -1.5080982 0.00055091188);
+    Trange        (200.0  567.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.336039 0.91700855 -0.00061374508 1.5948193e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

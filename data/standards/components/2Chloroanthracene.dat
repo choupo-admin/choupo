@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroanthracene  (C14H9Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroanthracene;
+formula     C14H9Cl;
+CAS         17135-78-3;
+InChIKey    OWFINXQLBMJDJQ-UHFFFAOYSA-N;
+MW          212.676;      // g/mol
+Tc          901.37;      // K
+Pc          30.592;      // bar
+omega       0.5579;      // -
+Tb          640.04;      // K
+HvapTb      59243.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0937105  2212.2668  -98.8748);
+    Trange        (500.0  660.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2461156  0.0013098  0);
+    Trange        (500.0  640.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.563047;
+        B     2063.3127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  640.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1606768;
+        D     0.00019904;
+        E     0;
+        Tmin  500.0;
+        Tmax  640.0;
+    }
+}
+surfaceTension
+{
+    A     0.05205452;
+    B     0;
+    Tc    984.67;
+    n     0.87533;
+    Tmin  500.0;
+    Tmax  640.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.818763 1.2490995 -0.001049236 3.5787356e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   190686.5;      // J/mol ideal gas
+    s_298     429.365;      // J/(mol K) absolute
+    vaporisation { dH_298 88775.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylanthracene" "anthracene, 2-chloro-" "owfinxqlbmjdjq-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

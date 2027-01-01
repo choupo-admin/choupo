@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 6-bromo-  (C3H2BrN3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione6Bromo;
+formula     C3H2BrN3O2;
+InChIKey    VNTFEWXYAOATFA-UHFFFAOYSA-N;
+MW          191.972;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

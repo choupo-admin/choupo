@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21H,23H-Porphine  (C20H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21H23HPorphine;
+formula     C20H14N4;
+InChIKey    RKCAIXNGYQCCAL-UHFFFAOYSA-N;
+MW          310.360;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

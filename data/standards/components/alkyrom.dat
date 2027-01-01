@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alkyrom  (C12H15Cl2NO2, CAS 5977-35-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alkyrom;
+formula     C12H15Cl2NO2;
+CAS         5977-35-5;
+InChIKey    DKROWFJGHDLNFQ-UHFFFAOYSA-N;
+MW          276.157;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.364 1.13422 -0.00075212 1.907e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CH2N; count 1; } { group COOH; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CH2N; count 1; } { group COOH; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[bis(2-chloroethyl)amino]-4-methyl-benzoic acid" "iob 82" "3-bis(2-chloroethyl)amino-p-toluic acid" "p-toluic acid, 3-bis(2-chloroethyl)amino-" "3-bis(2-chloroethyl)amino-4-methylbenzoic acid" "4-methyl-3-bis(2-chloroethyl)aminobenzoic acid" "3-(bis(2-chloroethyl)amino)-4-methylbenzoic acid" "3-[bis(2-chloroethyl)amino]-4-methylbenzoic acid" "benzoic acid, 3-bis(2-chloroethyl)amino-4-methyl-" "benzoic acid, 3-(bis(2-chloroethyl)amino)-4-methyl-" "benzoic acid, 3-[bis(2-chloroethyl)amino]-4-methyl-" "52616-25-8 (hydrochloride salt)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -391640.0;      // J/mol ideal-gas
+    s_298     640.72;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-113680.0"; }
+}

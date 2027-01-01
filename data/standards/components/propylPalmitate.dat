@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl palmitate  (C19H38O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylPalmitate;
+formula     C19H38O2;
+CAS         2239-78-3;
+InChIKey    BEKZXQKGTDVSKX-UHFFFAOYSA-N;
+MW          298.511;      // g/mol
+Tc          777.19;      // K
+Pc          10.842;      // bar
+omega       0.8920;      // -
+Tb          626.44;      // K
+HvapTb      63358.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1817798  2067.9394  -131.253);
+    Trange        (200.0  646.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1116.3831 -0.96473511 0.00031769142);
+    Trange        (200.0  626.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0579699  0.00119198  0);
+    Trange        (200.0  626.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.17963;
+        B     2112.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  626.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5461094;
+        D     -0.00118573;
+        E     0;
+        Tmin  200.0;
+        Tmax  626.4;
+    }
+}
+surfaceTension
+{
+    A     0.05677774;
+    B     0;
+    Tc    963.76;
+    n     1.80522;
+    Tmin  200.0;
+    Tmax  626.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.378989 2.0601026 -0.001244309 2.9476333e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -746712.0;      // J/mol ideal gas
+    s_298     951.996;      // J/(mol K) absolute
+    vaporisation { dH_298 100182.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyl hexadecanoate" "hexadecanoic acid, propyl ester" "palmitic acid propyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

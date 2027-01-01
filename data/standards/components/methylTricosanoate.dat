@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl tricosanoate  (C24H48O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylTricosanoate;
+formula     C24H48O2;
+CAS         2433-97-8;
+InChIKey    VORKGRIRMPBCCZ-UHFFFAOYSA-N;
+MW          368.646;      // g/mol
+Tc          860.03;      // K
+Pc          8.085;      // bar
+omega       0.7737;      // -
+Tb          702.40;      // K
+HvapTb      69017.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0030546  2186.7698  -155.344);
+    Trange        (200.0  722.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.5093 -0.94066152 0.00029719573);
+    Trange        (200.0  702.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2888036  0.00118785  0);
+    Trange        (200.0  702.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.143295;
+        B     2300.6245;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5520142;
+        D     -0.00103614;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.578807 2.6139256 -0.0015801512 3.7519277e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -842324.0;      // J/mol ideal gas
+    s_298     1150.170;      // J/(mol K) absolute
+    vaporisation { dH_298 131169.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 20; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 20; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 21; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricosanoic acid, methyl ester" "tricosanoic acid methyl ester" "methyltricosanoate;" "tricosanoic acid,methyl ester" "tricosanoic acid methyl ester, n-" "ffdf5aad-7f50-410b-ae3f-fafbe527e4bc" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

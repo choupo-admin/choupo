@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-amino-  (C6H5N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Amino;
+formula     C6H5N5;
+InChIKey    YJYIDNNTUMEKSG-UHFFFAOYSA-N;
+MW          147.141;      // g/mol
+Tc          924.60;      // K
+Pc          72.802;      // bar
+omega       0.7603;      // -
+Tb          637.58;      // K
+HvapTb      55564.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9478427  2176.611  -85.4345);
+    Trange        (200.0  657.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.208693  0.0014686  0);
+    Trange        (200.0  637.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.394144;
+        B     3694.803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo(4.2.1)non-3-en-9-ol, anti-  (C9H14O, CAS 64725-58-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo421Non3En9OlAnti;
+formula     C9H14O;
+CAS         64725-58-2;
+InChIKey    KHYZIYIOGSVEHF-UHFFFAOYSA-N;
+MW          138.21;      // g/mol
+Tc          722.79;      // K
+Pc          36.642;      // bar
+omega       0.7047;      // -
+Tb          518.48;      // K
+HvapTb      52632.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-102.13 1.0833 -0.00072928 1.906e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 3; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[4.2.1]non-3-en-9-ol" "bicyclo[4.2.1]non-3-en-9-ol, anti-" "bicyclo[4.2.1]non-3-en-9-ol(syn-" "bicyclo(4.2.1)non-3-en-9-ol, syn-" "bicyclo[4.2.1]non-3-en-9-ol(anti-)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -216760.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     356.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4470.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

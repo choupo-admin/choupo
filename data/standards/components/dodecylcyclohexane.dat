@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecylcyclohexane  (C18H36)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecylcyclohexane;
+formula     C18H36;
+CAS         1795-17-1;
+InChIKey    BLRBGKYYWDBAQQ-UHFFFAOYSA-N;
+MW          252.486;      // g/mol
+Tc          781.69;      // K
+Pc          13.310;      // bar
+omega       0.7112;      // -
+Tb          607.75;      // K
+HvapTb      57591.0;      // J/mol
+Tm          286.78;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9627755  1922.6  -121.883);
+    Trange        (286.8  627.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1026.0112 -0.71632465 7.4980433e-05);
+    Trange        (286.8  607.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8443321  0.00136072  0);
+    Trange        (286.8  607.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.728381;
+        B     2298.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  286.8;
+        Tmax  607.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6012104;
+        D     -0.00119128;
+        E     0;
+        Tmin  286.8;
+        Tmax  607.7;
+    }
+}
+surfaceTension
+{
+    A     0.049909736;
+    B     0;
+    Tc    935.00;
+    n     1.50988;
+    Tmin  286.8;
+    Tmax  607.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.118539 1.9046717 -0.0011944843 3.0371295e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -360530.0;      // J/mol ideal-gas
+    s_298     826.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-dodecyl cyclohexane" "1-cyclohexyldodecane" "cyclohexane, dodecyl-" "laurylcyclohexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.09.038"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00692 doi:10.1021/acs.jced.8b01135"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00692 doi:10.1021/acs.jced.8b01135"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=125130.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dienogest  (C20H25NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dienogest;
+formula     C20H25NO2;
+InChIKey    AZFLJNIPTRTECV-FUMNGEBKSA-N;
+MW          311.425;      // g/mol
+Tm          485.01;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3323657  0.00023893  0);
+    Trange        (485.0  550.0);
+}
+surfaceTension
+{
+    A     0.073717386;
+    B     0;
+    Tc    1153.85;
+    n     2.21435;
+    Tmin  485.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00696"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11.beta.,17.alpha.,21-trihydroxypregn-4-ene-3,20-dione  (C21H30O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Beta17Alpha21Trihydroxypregn4Ene320Dione;
+formula     C21H30O5;
+InChIKey    JYGXADMDTFJGBT-VWUMJDOOSA-N;
+MW          362.466;      // g/mol
+Tc          720.64;      // K
+Pc          21.473;      // bar
+omega       1.6630;      // -
+Tb          588.58;      // K
+HvapTb      17282.2;      // J/mol
+Tm          494.75;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5146076  873.74759  -9.51883);
+    Trange        (494.8  608.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.13571  -0.00118843  0);
+    Trange        (494.8  588.6);
+}
+surfaceTension
+{
+    A     0.06982217;
+    B     0;
+    Tc    905.52;
+    n     1.67742;
+    Tmin  494.8;
+    Tmax  588.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2017.09.007"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

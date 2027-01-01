@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-ethylsulphonyl-  (C8H11NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Ethylsulphonyl;
+formula     C8H11NO2S;
+InChIKey    CBJKYWQOFCTMLG-UHFFFAOYSA-N;
+MW          185.241;      // g/mol
+Tb          691.68;      // K
+HvapTb      66754.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1183659  2320.751  -127.386);
+    Trange        (200.0  711.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1777.2466 -1.9224985 0.00073923589);
+    Trange        (200.0  691.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.331922  0.00160452  0);
+    Trange        (200.0  691.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -263714.5;      // J/mol ideal gas
+    s_298     440.243;      // J/(mol K) absolute
+    vaporisation { dH_298 107140.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

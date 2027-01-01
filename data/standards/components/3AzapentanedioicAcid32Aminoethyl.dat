@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2-aminoethyl)-  (C6H12N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid32Aminoethyl;
+formula     C6H12N2O4;
+InChIKey    SJBOEHIKNDEHHO-UHFFFAOYSA-N;
+MW          176.172;      // g/mol
+Tc          834.41;      // K
+Pc          41.039;      // bar
+omega       1.4361;      // -
+Tb          645.62;      // K
+HvapTb      80988.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.940431  2399.4274  -159.389);
+    Trange        (200.0  665.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.788193 0.68766354 -0.00032034364 2.5029266e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

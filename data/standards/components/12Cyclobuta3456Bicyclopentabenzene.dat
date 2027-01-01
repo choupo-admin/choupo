@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-cyclobuta-3,4:5,6 bicyclopentabenzene  (C14H16, CAS 54922-12-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Cyclobuta3456Bicyclopentabenzene;
+formula     C14H16;
+CAS         54922-12-2;
+InChIKey    LWTCAZSEGNGWRU-UHFFFAOYSA-N;
+MW          184.282;      // g/mol
+Tc          839.43;      // K
+Pc          29.473;      // bar
+omega       0.5932;      // -
+Tb          601.46;      // K
+HvapTb      52838.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-135.67 1.4992 -0.001307 4.688e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-cyclobuta-3,4:5,6-bi(cyclopenta)benzene" "1,2-cyclobuteno-3,4:5,6-bi(cyclopenteno)benzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   132470.0;      // J/mol ideal-gas
+    s_298     400.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=348740.0"; }
+}

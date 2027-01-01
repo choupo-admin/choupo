@@ -1,0 +1,105 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl hexadecanoate  (C17H34O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylHexadecanoate;
+formula     C17H34O2;
+InChIKey    FLIACVVOZYBSBS-UHFFFAOYSA-N;
+MW          270.457;      // g/mol
+Tc          760.00;      // K
+Pc          11.700;      // bar
+omega       0.7862;      // -
+Tb          602.36;      // K
+HvapTb      62315.9;      // J/mol
+Tm          302.71;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3155095  2070.5134  -121.941);
+    Trange        (302.7  622.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1072.0636 -0.63138595 -0.00022832375);
+    Trange        (302.7  602.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.985305  0.00116279  0);
+    Trange        (302.7  602.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.270324;
+        B     2087.2864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.7;
+        Tmax  602.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5260666;
+        D     -0.00125642;
+        E     0;
+        Tmin  302.7;
+        Tmax  602.4;
+    }
+}
+surfaceTension
+{
+    A     0.043507461;
+    B     0;
+    Tc    760.00;
+    n     0.961191;
+    Tmin  302.7;
+    Tmax  602.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.232874 1.8498514 -0.0011167834 2.6420467e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -697976.0;      // J/mol ideal gas
+    s_298     878.153;      // J/(mol K) absolute
+    vaporisation { dH_298 113485.2; }
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; confidence measured; }
+    Pc { origin measured; source "doi:10.1016/j.fluid.2014.07.038"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je0499364"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2016.07.024 doi:10.1016/j.tca.2010.10.002 doi:10.1021/acs.jced.7b00099 doi:10.1021/je3003699"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100042c doi:10.1021/je400122k doi:10.1021/je8003854"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0499364"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100042c doi:10.1021/je600552b"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

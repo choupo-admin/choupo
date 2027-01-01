@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-bromouracil  (C4H3BrN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromouracil;
+formula     C4H3BrN2O2;
+InChIKey    LQLQRFGHAALLLE-UHFFFAOYSA-N;
+MW          190.984;      // g/mol
+Tc          1066.02;      // K
+Pc          122.910;      // bar
+omega       1.0006;      // -
+Tb          737.82;      // K
+HvapTb      67719.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8910279  2323.2121  -139.871);
+    Trange        (590.0  757.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

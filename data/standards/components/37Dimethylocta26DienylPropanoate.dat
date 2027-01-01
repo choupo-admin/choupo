@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-dimethylocta-2,6-dienyl propanoate  (C13H22O2, CAS 105-90-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dimethylocta26DienylPropanoate;
+formula     C13H22O2;
+CAS         105-90-8;
+InChIKey    BYCHQEILESTMQU-UHFFFAOYSA-N;
+MW          210.317;      // g/mol
+Tc          748.43;      // K
+Pc          18.154;      // bar
+omega       0.6595;      // -
+Tb          563.34;      // K
+HvapTb      52015.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.266 1.22388 -0.000761 1.848e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-octadien-1-ol, 3,7-dimethyl-, propanoate, (e)-" "3,7-dimethylocta-2,6-dien-1-yl propanoate" "2,6-octadien-1-ol, 3,7-dimethyl-, propanoate" "2,6-octadien-1-ol, 3,7-dimethyl-, 1-propanoate" "2,6-octadien-1-ol, 3,7-dimethyl-, 1-propanoate, (2e)-" "2,6-octadien-1-ol, 3,7-dimethyl-, 1-propanoate, (2z)-" "2,6-octadien-1-ol,3,7-dimethyl-, 1-propanoate" "2,6-octadien-1-ol,3,7-dimethyl-, 1-propanoate, (2e)-" "2,6-octadien-1-ol,3,7-dimethyl-, 1-propanoate, (2z)-" "2,6-octadien-1-ol,3,7-dimethyl-, propanoate, (2e)- (9ci);2,6-octadien-1-ol, 3,7-dimethyl-,propanoate, (e)-;2,6-octadien-1-ol, 3,7-dimethyl-, propionate, (e)- (8ci);propionic acid, geranyl ester (6ci);(e)-3,7-dimethyl-2,6-octadien-1-olpropanoate;geraniol propanoate;geraniol propionate;geranyl propanoate;trans-3,7-dimethyl-2,6-octadienyl propionate;" "2,6-octadien-1-ol,3,7-dimethyl-, propanoate, (2z)- (9ci); 2,6-octadien-1-ol, 3,7-dimethyl-,propanoate, (z)-; 2,6-octadien-1-ol, 3,7-dimethyl-, propionate, (z)- (8ci);2,6-octadien-1-ol, 3,7-dimethyl-, propionate, cis- (7ci);(z)-3,7-dimethyl-2,6-octadien-1-ol propanoate; nerol propionate; nerylpropanoate; neryl propionate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -414070.0;      // J/mol ideal-gas
+    s_298     692.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-108450.0"; }
+}

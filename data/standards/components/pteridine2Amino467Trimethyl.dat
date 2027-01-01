@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-4,6,7-trimethyl-  (C9H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino467Trimethyl;
+formula     C9H11N5;
+InChIKey    PIKGILGQDLQKPD-UHFFFAOYSA-N;
+MW          189.222;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.299087 0.94811026 -0.00061643451 1.4364053e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

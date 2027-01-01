@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipropyl hydrogen phosphate  (C6H15O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipropylHydrogenPhosphate;
+formula     C6H15O4P;
+InChIKey    QVKQJEWZVQFGIY-UHFFFAOYSA-N;
+MW          182.156;      // g/mol
+Tb          521.89;      // K
+HvapTb      58395.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.880392  2121.8895  -86.605);
+    Trange        (200.0  541.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1432.8191 -1.2460223 0.00042411375);
+    Trange        (200.0  521.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (33.337326 0.58336693 -0.00023117927 2.9172664e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -665282.0;      // J/mol ideal gas
+    s_298     492.102;      // J/(mol K) absolute
+    vaporisation { dH_298 72964.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

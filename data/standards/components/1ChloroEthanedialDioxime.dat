@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro- Ethanedial dioxime  (C2H3ClN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1ChloroEthanedialDioxime;
+formula     C2H3ClN2O2;
+InChIKey    HQAAPHTVVUGCKK-UHFFFAOYSA-N;
+MW          122.508;      // g/mol
+Tc          615.85;      // K
+Pc          46.403;      // bar
+omega       1.2501;      // -
+Tb          465.09;      // K
+HvapTb      52904.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0335168  1978.7335  -71.5316);
+    Trange        (200.0  485.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7469353  0.00196084  0);
+    Trange        (200.0  465.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.322074 0.20061939 -8.3249034e-05 -5.7144956e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

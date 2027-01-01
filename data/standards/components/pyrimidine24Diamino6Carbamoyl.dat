@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-carbamoyl-  (C5H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Carbamoyl;
+formula     C5H7N5O;
+InChIKey    AUPGCSRHUPOJDP-UHFFFAOYSA-N;
+MW          153.145;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.1564989 0.49098833 -0.00026921105 3.5558319e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

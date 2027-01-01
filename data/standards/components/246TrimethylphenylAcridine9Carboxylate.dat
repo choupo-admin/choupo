@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trimethylphenyl acridine-9-carboxylate  (C23H19NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246TrimethylphenylAcridine9Carboxylate;
+formula     C23H19NO2;
+InChIKey    NZKONVPOHXGDAL-UHFFFAOYSA-N;
+MW          341.410;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1441.3058 -1.087952 0.00031282173);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.142058  0.00070244  0);
+    Trange        (410.0  550.0);
+}
+surfaceTension
+{
+    A     0.069217227;
+    B     0;
+    Tc    1153.85;
+    n     2.15574;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

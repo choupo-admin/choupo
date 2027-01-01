@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-hydroxy-6-mercapto-  (C6H4N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Hydroxy6Mercapto;
+formula     C6H4N4OS;
+InChIKey    CMXOMHRPJPJWOA-UHFFFAOYSA-N;
+MW          180.185;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Simazine  (C7H12ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        simazine;
+formula     C7H12ClN5;
+InChIKey    ODCWYMIRDDJXKW-UHFFFAOYSA-N;
+MW          201.658;      // g/mol
+Tc          884.51;      // K
+Pc          28.505;      // bar
+omega       0.7896;      // -
+Tb          654.31;      // K
+HvapTb      57287.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8265278  2088.6547  -107.658);
+    Trange        (200.0  674.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5367359  0.0013583  0);
+    Trange        (200.0  654.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.098246;
+        B     4356.7603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

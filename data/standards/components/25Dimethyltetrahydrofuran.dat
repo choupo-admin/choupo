@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethyltetrahydrofuran  (C6H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyltetrahydrofuran;
+formula     C6H12O;
+CAS         1003-38-9;
+InChIKey    OXMIDRBAFOEOQT-UHFFFAOYSA-N;
+MW          100.161;      // g/mol
+Tc          564.67;      // K
+Pc          36.465;      // bar
+omega       0.2666;      // -
+Tb          370.84;      // K
+HvapTb      34331.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0206917  1236.215  -62.9357);
+    Trange        (200.0  390.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1226.3251 -1.5740255 0.00076721649);
+    Trange        (200.0  370.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7036246  0.00184715  0);
+    Trange        (200.0  370.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.384934;
+        B     1196.5693;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  370.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3472104;
+        D     -0.00246748;
+        E     0;
+        Tmin  200.0;
+        Tmax  370.8;
+    }
+}
+surfaceTension
+{
+    A     0.086137903;
+    B     0;
+    Tc    570.52;
+    n     1.73075;
+    Tmin  200.0;
+    Tmax  370.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.793117 0.57734828 -0.00036588474 9.4231575e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -257723.5;      // J/mol ideal gas
+    s_298     356.879;      // J/(mol K) absolute
+    vaporisation { dH_298 35085.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-dimethyloxolane" "tetrahydro-2,5-dimethylfuran" "furan, tetrahydro-2,5-dimethyl-" "cis-tetrahydro-2,5-dimethylfuran" "furan, tetrahydro-2,5-dimethyl-, cis-" "2,5-dimethyltetrahydrofuran, mixture of cis and trans" "trans-2,5-dimethyloxolane" "2,5-dimethyl-tetrahydro-furan" "(2r,5s)-2,5-dimethyltetrahydrofuran" "furan, tetrahydro-2,5-dimethyl-, trans-" "trans-(.+/-.)-2,5-dimethyltetrahydrofuran" "furan, tetrahydro-2,5-dimethyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

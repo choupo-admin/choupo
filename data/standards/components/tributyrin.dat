@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-propanetriyl tributanoate  (C15H26O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tributyrin;
+formula     C15H26O6;
+CAS         60-01-5;
+InChIKey    UYXTWWCETRIEDR-UHFFFAOYSA-N;
+MW          302.367;      // g/mol
+Tc          736.16;      // K
+Pc          14.403;      // bar
+omega       1.0497;      // -
+Tb          589.18;      // K
+HvapTb      66315.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7528697  2258.4055  -113.443);
+    Trange        (200.0  609.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1378.2419 -1.2350702 0.00042272886);
+    Trange        (200.0  589.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9241384  0.00133254  0);
+    Trange        (200.0  589.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.712569;
+        B     2718.2871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6571966;
+        D     -0.00088792;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.2;
+    }
+}
+surfaceTension
+{
+    A     0.05938648;
+    B     0;
+    Tc    906.43;
+    n     1.57303;
+    Tmin  200.0;
+    Tmax  589.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1281923.5;      // J/mol ideal gas
+    s_298     885.142;      // J/(mol K) absolute
+    vaporisation { dH_298 112656.5; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.798 1.27036 -0.0005116 -4.5e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-di(butanoyloxy)propyl butanoate" "glyceryl tributyrate" "glycerol tributyrate" "tributyrinine" "tributin" "butanoic acid, 1,2,3-propanetriyl ester" "butyryl triglyceride" "1,2,3-tributyrylglycerol" "tributyroin" "butyrin" "tri-n-butyrin" "glyceroltributyrin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.8b00168"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

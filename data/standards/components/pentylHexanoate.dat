@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pentyl hexanoate  (C11H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentylHexanoate;
+formula     C11H22O2;
+CAS         540-07-8;
+InChIKey    WRFZKAGPPQGDDQ-UHFFFAOYSA-N;
+MW          186.295;      // g/mol
+Tc          663.23;      // K
+Pc          19.424;      // bar
+omega       0.6907;      // -
+Tb          498.61;      // K
+HvapTb      49612.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2944896  1764.5904  -87.1619);
+    Trange        (230.0  518.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1156.6844 -1.103954 0.00040428858);
+    Trange        (230.0  498.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5122074  0.00133114  0);
+    Trange        (230.0  498.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.600515;
+        B     1557.7959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  498.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4878442;
+        D     -0.00164844;
+        E     0;
+        Tmin  230.0;
+        Tmax  498.6;
+    }
+}
+surfaceTension
+{
+    A     0.057063341;
+    B     0;
+    Tc    767.09;
+    n     1.54993;
+    Tmin  230.0;
+    Tmax  498.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.939528 1.1898906 -0.00071656969 1.6835351e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -581056.0;      // J/mol ideal gas
+    s_298     641.661;      // J/(mol K) absolute
+    vaporisation { dH_298 64449.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "amyl hexanoate" "hexanoic acid, pentyl ester" "n-amyl caproate" "amyl caproate" "pentyl caproate" "amyl capronate" "amyl hexoate" "amyl hexanoate (natural)" "hexanoic acid pentyl ester" "valeryl hexanoate" "hexanoic acid amyl ester" "we(5:0/6:0)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

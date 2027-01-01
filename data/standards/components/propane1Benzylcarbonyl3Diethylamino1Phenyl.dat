@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-benzylcarbonyl-3-diethylamino-1-phenyl-  (C21H27NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Benzylcarbonyl3Diethylamino1Phenyl;
+formula     C21H27NO;
+InChIKey    NTEKBMJZHRGNCK-UHFFFAOYSA-N;
+MW          309.453;      // g/mol
+Tc          886.91;      // K
+Pc          15.962;      // bar
+omega       0.9292;      // -
+Tb          696.36;      // K
+HvapTb      64748.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9892167  2275.2211  -125.201);
+    Trange        (200.0  716.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1319.7615 -1.0860944 0.0003381081);
+    Trange        (200.0  696.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9796149  0.0010398  0);
+    Trange        (200.0  696.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.409059;
+        B     3575.0754;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9181142;
+        D     -0.00016174;
+        E     0;
+        Tmin  200.0;
+        Tmax  696.4;
+    }
+}
+surfaceTension
+{
+    A     0.059379151;
+    B     0;
+    Tc    1071.33;
+    n     1.71404;
+    Tmin  200.0;
+    Tmax  696.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

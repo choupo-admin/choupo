@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromotrifluoromethane  (CBrF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromofluoroform;
+formula     CBrF3;
+CAS         75-63-8;
+InChIKey    RJCQBQGAPKAMLL-UHFFFAOYSA-N;
+MW          148.909;      // g/mol
+Tc          346.64;      // K
+Pc          53.986;      // bar
+omega       0.2586;      // -
+Tb          219.28;      // K
+HvapTb      19117.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2167657  853.90465  -16.5072);
+    Trange        (200.0  239.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (4150.398 -12.195883 0.011955354);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.697893;
+        B     655.95227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+surfaceTension
+{
+    A     0.71604603;
+    B     0;
+    Tc    346.64;
+    n     3.07257;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.97 0.2982 -0.000323 1.235e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -634720.0;      // J/mol ideal-gas
+    s_298     302.22;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group F; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanyl-tris(fluoranyl)methane" "bromotrifluoromethane" "methane, bromotrifluoro-" "trifluorobromomethane" "trifluoromethyl bromide" "bromo(trifluoro)methane" "monobromotrifluoromethane" "halocarbon 13b1" "carbon monobromide trifluoride" "refrigerant 13b1" "daiflon 13b1" "khladon 13b1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-609730.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

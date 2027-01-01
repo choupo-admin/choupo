@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-anilino-2-hydroxy-  (C12H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Anilino2Hydroxy;
+formula     C12H9N5O;
+InChIKey    LSVYWBOAWABZHS-UHFFFAOYSA-N;
+MW          239.238;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Iodo-1,1'-biphenyl  (C12H9I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Iodobiphenyl;
+formula     C12H9I;
+CAS         1591-31-7;
+InChIKey    NXYICUMSYKIABQ-UHFFFAOYSA-N;
+MW          280.108;      // g/mol
+Tc          890.29;      // K
+Pc          32.840;      // bar
+omega       0.4231;      // -
+Tb          612.45;      // K
+HvapTb      56945.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1535576  2169.577  -89.3881);
+    Trange        (390.0  632.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2008.3565 -1.4651409 0.00040624285);
+    Trange        (390.0  612.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1584452  0.00152824  0);
+    Trange        (390.0  612.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.518009;
+        B     1970.9342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  612.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3202738;
+        D     0.00013979;
+        E     0;
+        Tmin  390.0;
+        Tmax  612.4;
+    }
+}
+surfaceTension
+{
+    A     0.060598395;
+    B     0;
+    Tc    942.23;
+    n     0.949154;
+    Tmin  390.0;
+    Tmax  612.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.641577 1.1131763 -0.00092887129 3.1564046e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   247450.0;      // J/mol ideal-gas
+    s_298     460.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyl-4-phenyl-benzene" "p-iodobiphenyl" "1,1'-biphenyl, 4-iodo-" "4-iododiphenyl" "p-phenyliodobenzene" "4-biphenyl iodide" "biphenyl, 4-iodo-" "1-iodo-4-phenylbenzene" "4-iodo-1,1'-biphenyl" "4-iodo-1-phenylbenzene" "monoiodobiphenyl" "4-iodo-biphenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=323470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

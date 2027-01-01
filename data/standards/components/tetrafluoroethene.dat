@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrafluoroethene  (C2F4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrafluoroethene;
+formula     C2F4;
+InChIKey    BFKJFAAPBSQJPD-UHFFFAOYSA-N;
+MW          100.014;      // g/mol
+Tc          308.19;      // K
+Pc          42.831;      // bar
+omega       0.2535;      // -
+Tb          198.73;      // K
+HvapTb      17585.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2716075  782.41406  -15.3181);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3302.323 -10.614424 0.011107359);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.155636;
+        B     671.08935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

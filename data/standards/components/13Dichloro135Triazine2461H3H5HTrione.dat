@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Dichloro-1,3,5-triazine-2,4,6(1H,3H,5H)-trione  (C3HCl2N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Dichloro135Triazine2461H3H5HTrione;
+formula     C3HCl2N3O3;
+InChIKey    CEJLBZWIKQJOAT-UHFFFAOYSA-N;
+MW          197.959;      // g/mol
+Tc          1026.58;      // K
+Pc          76.947;      // bar
+omega       1.0004;      // -
+Tb          730.68;      // K
+HvapTb      42190.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7359283  1805.8719  -69.2408);
+    Trange        (500.0  750.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

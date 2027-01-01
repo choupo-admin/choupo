@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-3-furazancarboxamidoxime  (C3H5N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino3Furazancarboxamidoxime;
+formula     C3H5N5O2;
+InChIKey    DNFUTAVRGAVUKE-UHFFFAOYSA-N;
+MW          143.106;      // g/mol
+Tb          722.03;      // K
+HvapTb      74820.7;      // J/mol
+Tm          453.56;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2111433  2359.1695  -161.048);
+    Trange        (453.6  742.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2015.06.020"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, N,N'-diethyl-  (C4H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine12Diethyl;
+formula     C4H12N2;
+CAS         1615-80-1;
+InChIKey    YCBOYOYVDOUXLH-UHFFFAOYSA-N;
+MW          88.154;      // g/mol
+Tc          528.30;      // K
+Pc          40.261;      // bar
+omega       0.5136;      // -
+Tb          364.00;      // K
+HvapTb      35794.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0561106  1162.6068  -76.9644);
+    Trange        (200.0  384.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1185.4636 -1.6331157 0.0008437502);
+    Trange        (200.0  364.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9008276  0.00184872  0);
+    Trange        (200.0  364.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.168 0.53624 -0.000291 5.74e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18950.0;      // J/mol ideal-gas
+    s_298     393.14;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-diethyldiazane" "n,n'-diethylhydrazine" "hydrazoethane" "1,2-diethylhydrazine" "hydroazoethane" "sym-diethylhydrazine" "sdeh" "n-n'-diethylhydrazine" "symmetrical-diethylhydrazine" "1,2-diaethylhydrazin [german]" "1,2-diaethylhydrazin" "1,2-diethyl-hydrazine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=161580.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

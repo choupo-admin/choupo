@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorophenol  (C6H5ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chlorophenol;
+formula     C6H5ClO;
+CAS         106-48-9;
+InChIKey    WXNZTHHGJRFXKQ-UHFFFAOYSA-N;
+MW          128.555;      // g/mol
+Tc          744.14;      // K
+Pc          54.788;      // bar
+omega       0.4762;      // -
+Tb          496.60;      // K
+HvapTb      52467.6;      // J/mol
+Tm          316.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7567127  2031.1262  -69.0814);
+    Trange        (316.1  516.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1609.9644 -1.206654 0.00035647168);
+    Trange        (316.1  496.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7426043  0.00188266  0);
+    Trange        (316.1  496.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.765293;
+        B     2467.8735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.1;
+        Tmax  496.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8442336;
+        D     -0.00027807;
+        E     0;
+        Tmin  316.1;
+        Tmax  496.6;
+    }
+}
+surfaceTension
+{
+    A     0.055285778;
+    B     0;
+    Tc    764.00;
+    n     0.56989;
+    Tmin  316.1;
+    Tmax  496.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.166821 0.57959448 -0.00046408768 1.5168023e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -123690.0;      // J/mol ideal-gas
+    s_298     343.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylphenol" "p-chlorophenol" "parachlorophenol" "phenol, 4-chloro-" "4-hydroxychlorobenzene" "4-monochlorophenol" "phenol, p-chloro-" "applied 3-78" "p-chlorophenic acid" "4-chloro-1-hydroxybenzene" "p-chlorfenol" "parachlorophenol [usp]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.08.021 doi:10.1016/j.fluid.2017.05.009 doi:10.1016/j.jct.2013.05.047"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-54500.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

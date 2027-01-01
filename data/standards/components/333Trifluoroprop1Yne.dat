@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,3-trifluoropropyne  (C3HF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333Trifluoroprop1Yne;
+formula     C3HF3;
+CAS         661-54-1;
+InChIKey    PRDFNJUWGIQQBW-UHFFFAOYSA-N;
+MW          94.035;      // g/mol
+Tc          328.48;      // K
+Pc          46.026;      // bar
+omega       0.1739;      // -
+Tb          205.35;      // K
+HvapTb      18290.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3322494  826.17941  -14.3897);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2627.1801 -8.0290882 0.0080997295);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3397538  0.00210555  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.228528;
+        B     703.71796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2481294;
+        D     -0.00456358;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.570576 0.54668748 -0.00056833357 2.2343476e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -457641.0;      // J/mol ideal gas
+    s_298     297.877;      // J/(mol K) absolute
+    vaporisation { dH_298 18395.0; }
+}
+groups
+{
+    unifac ( { group CH_C; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,3-tris(fluoranyl)prop-1-yne" "3,3,3-trifluoropropyne" "(trifluoromethyl)acetylene" "3,3,3-trifluoro-1-propyne" "1-propyne, 3,3,3-trifluoro-" "trifluoromethylacetylene" "3,3,3-trifluoro-prop-1-yne" "1-propyne,3,3,3-trifluoro-" "propyne,3,3,3-trifluoro- (6ci,7ci,8ci); (trifluoromethyl)acetylene;1,1,1-trifluoro-2-propyne; 1,1,1-trifluoropropyne; 3,3,3-trifluoro-1-propyne;3,3,3-trifluoropropyne; trifluoromethylethyne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

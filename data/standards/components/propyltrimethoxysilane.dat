@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyltrimethoxysilane  (C6H16O3Si, CAS 1067-25-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propyltrimethoxysilane;
+formula     C6H16O3Si;
+CAS         1067-25-0;
+InChIKey    HQYALQRYBUJWDH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          164.276;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(propyl)silane" "silane, trimethoxypropyl-" "trimethoxypropylsilane" "trimethoxysilylpropane" "n-propyltrimethoxysilane" "ay 43-203m;dynasylan bsm;dynasylan ptmo;jh-n 313;kbm 3033;n 313;p 810;propyltrimethoxysilane;silan 103;z 6265;n-propyltrimethoxysilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

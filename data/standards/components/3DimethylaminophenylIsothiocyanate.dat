@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Dimethylaminophenyl isothiocyanate  (C9H10N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3DimethylaminophenylIsothiocyanate;
+formula     C9H10N2S;
+InChIKey    ZFQQVIBKRUHFMF-UHFFFAOYSA-N;
+MW          178.253;      // g/mol
+Tb          589.39;      // K
+HvapTb      60823.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5069669  2215.3548  -97.2223);
+    Trange        (200.0  609.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1476.6507 -1.2650974 0.00041781247);
+    Trange        (200.0  589.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.239723  0.00135433  0);
+    Trange        (200.0  589.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.285673;
+        B     2092.8066;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.691168;
+        D     -0.0007262;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.4;
+    }
+}
+surfaceTension
+{
+    A     0.071958181;
+    B     0;
+    Tc    906.75;
+    n     1.33685;
+    Tmin  200.0;
+    Tmax  589.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   261814.5;      // J/mol ideal gas
+    s_298     475.086;      // J/(mol K) absolute
+    vaporisation { dH_298 74193.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

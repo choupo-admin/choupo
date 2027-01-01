@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexane, 1,2,3,4,5,6-hexamethyl  (C12H24, CAS 1795-13-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexane123456Hexamethyl;
+formula     C12H24;
+CAS         1795-13-7;
+InChIKey    CRZVDNMIWUHMQA-UHFFFAOYSA-N;
+MW          168.324;      // g/mol
+Tc          661.20;      // K
+Pc          18.420;      // bar
+omega       0.3331;      // -
+Tb          470.36;      // K
+HvapTb      41190.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.93 1.13352 -0.000433 2e-10);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexamethylcyclohexane" "cyclohexane, 1,2,3,4,5,6-hexamethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -338390.0;      // J/mol ideal-gas
+    s_298     381.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=36060.0"; }
+}

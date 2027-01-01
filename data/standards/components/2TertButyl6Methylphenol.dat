@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-tert-butyl-6-methyl-  (C11H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButyl6Methylphenol;
+formula     C11H16O;
+CAS         2219-82-1;
+InChIKey    BKZXZGWHTRCFPX-UHFFFAOYSA-N;
+MW          164.248;      // g/mol
+Tc          708.49;      // K
+Pc          31.210;      // bar
+omega       0.5607;      // -
+Tb          502.52;      // K
+HvapTb      51989.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6635839  2017.5014  -69.3818);
+    Trange        (310.0  522.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1214.9894 -0.96856702 0.000300754);
+    Trange        (310.0  502.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2730196  0.00168103  0);
+    Trange        (310.0  502.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8510192;
+        D     -0.00064739;
+        E     0;
+        Tmin  310.0;
+        Tmax  502.5;
+    }
+}
+surfaceTension
+{
+    A     0.043381938;
+    B     0;
+    Tc    773.11;
+    n     0.788783;
+    Tmin  310.0;
+    Tmax  502.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.978256 1.1133505 -0.00076682626 2.1716373e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226415.0;      // J/mol ideal gas
+    s_298     489.632;      // J/(mol K) absolute
+    vaporisation { dH_298 65605.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-tert-butyl-6-methyl-phenol" "6-tert-butyl-o-cresol" "o-cresol, 6-tert-butyl-" "6-tert-butyl-2-methylphenol" "phenol, 2-(1,1-dimethylethyl)-6-methyl-" "o-tert-butyl-o-cresol" "2-methyl-6-tert-butylphenol" "2-(tert-butyl)-6-methylphenol" "phenol, 2-tert-butyl-6-methyl-" "o-cresol, 6-tert-butyl- (8ci)" "phenol,1-dimethylethyl)-6-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

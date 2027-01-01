@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-phenyl-1-thia-3-azaspiro[5.5]undec-2-en-2-amine  (C15H20N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenyl1Thia3Azaspiro55Undec2En2Amine;
+formula     C15H20N2S;
+InChIKey    URBPSMFJFUSEAQ-UHFFFAOYSA-N;
+MW          260.399;      // g/mol
+Tc          1027.83;      // K
+Pc          29.698;      // bar
+omega       0.6937;      // -
+Tb          747.77;      // K
+HvapTb      64043.3;      // J/mol
+Tm          386.50;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6910579  2270.2271  -131.756);
+    Trange        (386.5  767.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1424.217 -1.1307641 0.00032555605);
+    Trange        (386.5  747.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7737164  0.00122677  0);
+    Trange        (386.5  747.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.651138;
+        B     4019.6572;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  386.5;
+        Tmax  747.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8155754;
+        D     -0.00021033;
+        E     0;
+        Tmin  386.5;
+        Tmax  747.8;
+    }
+}
+surfaceTension
+{
+    A     0.061182485;
+    B     0;
+    Tc    1150.42;
+    n     1.63609;
+    Tmin  386.5;
+    Tmax  747.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.546111 1.3628109 -0.00092507034 2.4859696e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   209238.0;      // J/mol ideal gas
+    s_298     550.115;      // J/(mol K) absolute
+    vaporisation { dH_298 139544.3; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300143a"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

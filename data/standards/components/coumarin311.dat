@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-7-dimethylaminocoumarin  (C12H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        coumarin311;
+formula     C12H13NO2;
+CAS         87-01-4;
+InChIKey    GZEYLLPOQRZUDF-UHFFFAOYSA-N;
+MW          203.241;      // g/mol
+Tc          913.90;      // K
+Pc          27.498;      // bar
+omega       0.7281;      // -
+Tb          672.14;      // K
+HvapTb      68406.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3227718  2356.4212  -126.305);
+    Trange        (420.0  692.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4356214  0.00133489  0);
+    Trange        (420.0  672.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8350864;
+        D     -9.493e-05;
+        E     0;
+        Tmin  420.0;
+        Tmax  672.1;
+    }
+}
+surfaceTension
+{
+    A     0.057048719;
+    B     0;
+    Tc    1034.07;
+    n     1.18636;
+    Tmin  420.0;
+    Tmax  672.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.822282 1.1429537 -0.00080960084 2.2852867e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -63164.5;      // J/mol ideal gas
+    s_298     479.185;      // J/(mol K) absolute
+    vaporisation { dH_298 99189.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 4; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-(dimethylamino)-4-methyl-chromen-2-one" "7-(dimethylamino)-4-methylcoumarin" "2h-1-benzopyran-2-one, 7-(dimethylamino)-4-methyl-" "7-dimethylamino-4-methylcoumarin" "4-methyl-7-dimethylaminocoumarin" "coumarin, 7-(dimethylamino)-4-methyl-" "fba 52" "4-methyl-7-dimethylaminocoumarine" "7-(dimethylamino)-4-methylchromen-2-one" "7-(dimethylamino)-4-methyl-2-benzopyrone" "coumarin, 7-dimethylamino-4-methyl-" "7-(dimethylamino)-4-methyl-2h-1-benzopyran-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-vinyl-  (C7H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Vinylpyridine;
+formula     C7H7N;
+CAS         100-43-6;
+InChIKey    KFDVPJUYSDEJTH-UHFFFAOYSA-N;
+MW          105.140;      // g/mol
+Tc          678.32;      // K
+Pc          43.511;      // bar
+omega       0.3143;      // -
+Tb          444.05;      // K
+HvapTb      42586.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3255539  1654.1792  -61.1269);
+    Trange        (200.0  464.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1387.1041 -1.4720324 0.000601491);
+    Trange        (200.0  444.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7734759  0.00142993  0);
+    Trange        (200.0  444.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.218689;
+        B     1336.9603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.1;
+    }
+}
+surfaceTension
+{
+    A     0.071769239;
+    B     0;
+    Tc    683.16;
+    n     1.1437;
+    Tmin  200.0;
+    Tmax  444.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.088139 0.65857039 -0.00050766071 1.5930214e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   207501.5;      // J/mol ideal gas
+    s_298     362.520;      // J/(mol K) absolute
+    vaporisation { dH_298 50317.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethenylpyridine" "pyridine, 4-ethenyl-" "pyridine, 4-vinyl-" "gamma-vinylpyridine" "poly(4-vinylpyridine)" "4vp" "4-vinylpyridine homopolymer" "pyridine, 4-ethenyl-, homopolymer" "4-ethenylpyridine, homopolymer" "u040" "poly(4-vinylpyridine-co-ethylvinylbenzene), cross-linked" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

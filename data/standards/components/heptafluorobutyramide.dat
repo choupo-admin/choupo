@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptafluorobutyramide  (C4H2F7NO, CAS 662-50-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptafluorobutyramide;
+formula     C4H2F7NO;
+CAS         662-50-0;
+InChIKey    FOBJABJCODOMEO-UHFFFAOYSA-N;
+MW          213.052;      // g/mol
+Tc          564.93;      // K
+Pc          33.029;      // bar
+omega       0.6165;      // -
+Tb          402.72;      // K
+HvapTb      32278.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.68 0.8777 -0.0008487 2.9326e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CF3; count 1; } { group CF2; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CF2; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 3; } { group F; count 7; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,4-heptakis(fluoranyl)butanamide" "perfluorobutyramide" "heptafluorobutyroamide" "2,2,3,3,4,4,4-heptafluorobutanamide" "heptafluoro-n-butyramide" "butanamide, 2,2,3,3,4,4,4-heptafluoro-" "2,2,3,3,4,4,4-heptafluorobutyramide" "butyramide, alpha,alpha,beta,beta,gamma,gamma,gamma-heptafluoro-" "heptafluorobutanamide" "butanamide,2,3,3,4,4,4-heptafluoro-" "butyramide,2,3,3,4,4,4-heptafluoro-" "2,2,3,3,4,4,4-heptafluoro-butyramide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1603700.0;      // J/mol ideal-gas
+    s_298     495.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1434820.0"; }
+}

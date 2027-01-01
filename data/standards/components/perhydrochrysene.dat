@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perhydrochrysene  (C18H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perhydrochrysene;
+formula     C18H30;
+CAS         2090-14-4;
+InChIKey    ZEMKTMFBYLHVNN-UHFFFAOYSA-N;
+MW          246.438;      // g/mol
+Tc          860.20;      // K
+Pc          18.232;      // bar
+omega       0.4891;      // -
+Tb          630.62;      // K
+HvapTb      56325.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8316255  1978.5992  -113.467);
+    Trange        (390.0  650.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6497348  0.00129512  0);
+    Trange        (390.0  630.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.535106;
+        B     3612.4863;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  630.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9737552;
+        D     -0.00034694;
+        E     0;
+        Tmin  390.0;
+        Tmax  630.6;
+    }
+}
+surfaceTension
+{
+    A     0.045310889;
+    B     0;
+    Tc    970.19;
+    n     1.1995;
+    Tmin  390.0;
+    Tmax  630.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-233.29 2.2068 -0.001447 3.644e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -201290.0;      // J/mol ideal-gas
+    s_298     530.9;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 12; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 12; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,4a,4b,5,6,6a,7,8,9,10,10a,10b,11,12,12a-octadecahydrochrysene" "chrysene, octadecahydro-" "d-homo-18-norestrane" "octadecahydrochrysene" "chrysitane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=255660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

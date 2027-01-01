@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[2-[[[4-(aminosulfonyl)phenyl]amino]carbonyl]phenyl]-2-furancarboxamide  (C18H15N3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n24AminosulfonylPhenylAminoCarbonylPhenyl2Furancarboxamide;
+formula     C18H15N3O5S;
+InChIKey    FFTSFVUSBPOJKD-UHFFFAOYSA-N;
+MW          385.394;      // g/mol
+Tm          189.00;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.09.013"; confidence measured; }
+}

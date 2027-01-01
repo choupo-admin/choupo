@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-2-fluoro-4-iodobenzene  (C6H3BrFI, CAS 136434-77-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo2Fluoro4Iodobenzene;
+formula     C6H3BrFI;
+CAS         136434-77-0;
+InChIKey    OCODJNASCDFXSR-UHFFFAOYSA-N;
+MW          300.892;      // g/mol
+Tc          794.75;      // K
+Pc          44.983;      // bar
+omega       0.4192;      // -
+Tb          532.09;      // K
+HvapTb      47541.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.1 0.4649 -0.00036892 1.155e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group I; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group I; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-2-fluoranyl-4-iodanyl-benzene" "4-bromo-3-fluoroiodobenzene" "3-fluoro-4-bromo iodobenzene" "3-fluoro-4-bromo-iodobenzene" "benzene, 1-bromo-2-fluoro-4-iodo-" "n688" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -46490.0;      // J/mol ideal-gas
+    s_298     409.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-29580.0"; }
+}

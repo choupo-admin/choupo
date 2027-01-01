@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Cyclohexyleicosane  (C26H52)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        eicosane3Cyclohexyl;
+formula     C26H52;
+CAS         4443-57-6;
+InChIKey    PANSPXWYXYRKGU-UHFFFAOYSA-N;
+MW          364.702;      // g/mol
+Tc          872.11;      // K
+Pc          8.159;      // bar
+omega       0.7456;      // -
+Tb          709.77;      // K
+HvapTb      66985.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7973276  2069.8789  -163.856);
+    Trange        (320.0  729.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1079.0633 -0.90330166 0.00027683951);
+    Trange        (320.0  709.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2979167  0.00116078  0);
+    Trange        (320.0  709.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.020578;
+        B     3039.21;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  709.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5828934;
+        D     -0.00101578;
+        E     0;
+        Tmin  320.0;
+        Tmax  709.8;
+    }
+}
+surfaceTension
+{
+    A     0.051634221;
+    B     0;
+    Tc    1091.95;
+    n     2.01748;
+    Tmin  320.0;
+    Tmax  709.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-111.85137 2.781358 -0.0017268116 4.3151497e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -530930.0;      // J/mol ideal-gas
+    s_298     1128.74;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 22; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosan-3-ylcyclohexane" "3-cyclohexyleicosane" "(1-ethyloctadecyl)cyclohexane" "cyclohexane,(1-ethyloctadecyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=190050.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

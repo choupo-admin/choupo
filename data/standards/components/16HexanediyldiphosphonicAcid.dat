@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Hexanediyldiphosphonic acid  (C6H16O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16HexanediyldiphosphonicAcid;
+formula     C6H16O6P2;
+InChIKey    WDYVUKGVKRZQNM-UHFFFAOYSA-N;
+MW          246.136;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

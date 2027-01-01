@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorosebacic acid  (C10H2F16O4, CAS 307-78-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorosebacicAcid;
+formula     C10H2F16O4;
+CAS         307-78-8;
+InChIKey    YPCSMEGZIYWAAZ-UHFFFAOYSA-N;
+MW          490.09;      // g/mol
+Tc          843.79;      // K
+Pc          15.164;      // bar
+omega       1.2069;      // -
+Tb          681.90;      // K
+HvapTb      48742.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-95.33 2.2506 -0.0023022 8.286e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group COOH; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group CF2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 8; } { group F; count 16; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-hexadecakis(fluoranyl)decanedioic acid" "hexadecafluorodecanedioic acid" "hexadecafluorosebacic acid" "perfluorodecanedioic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-hexadecafluorodecanedioic acid" "decanedioic acid, hexadecafluoro-" "hexadecafluorosebacic acid; perfluorodecanedioic acid; perfluorosebacic acid" "decanedioicacid, hexadecafluoro- (6ci,7ci,8ci,9ci); hexadecafluorosebacic acid;perfluorodecanedioic acid; perfluorosebacic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -4158030.0;      // J/mol ideal-gas
+    s_298     847.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-3748740.0"; }
+}

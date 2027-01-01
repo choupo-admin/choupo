@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydrothiophen-3-one  (C4H6OS, CAS 1003-04-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrothiophen3One;
+formula     C4H6OS;
+CAS         1003-04-9;
+InChIKey    DSXFPRKPFJRPIB-UHFFFAOYSA-N;
+MW          102.151;      // g/mol
+Tc          668.26;      // K
+Pc          54.066;      // bar
+omega       0.2918;      // -
+Tb          426.72;      // K
+HvapTb      35123.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.92 0.38811 -0.0001513 -1e-10);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiolan-3-one" "3-thiophanone" "dihydrothiophen-3(2h)-one" "3-oxotetrahydrothiophene" "3-thiacyclopentanone" "dihydro-3(2h)-thiophenone" "3(2h)-thiophenone, dihydro-" "3-tetrahydrothiophenone" "4,5-dihydro-3(2h)-thiophenone" "tetrahydrothiophene-3-one" "dihydro-3-(2h)-thiophenone" "4,5-dihydro-3(2h)thiophenone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

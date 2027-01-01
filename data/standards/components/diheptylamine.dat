@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-heptyl-1-heptanamine  (C14H31N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diheptylamine;
+formula     C14H31N;
+CAS         2470-68-0;
+InChIKey    NJWMENBYMFZACG-UHFFFAOYSA-N;
+MW          213.409;      // g/mol
+Tc          706.88;      // K
+Pc          15.391;      // bar
+omega       0.8135;      // -
+Tb          549.67;      // K
+HvapTb      52976.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0502394  1786.1162  -108.057);
+    Trange        (310.0  569.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.2623 -1.0281098 0.00036519965);
+    Trange        (310.0  549.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7618652  0.0013731  0);
+    Trange        (310.0  549.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.408051;
+        B     1991.5056;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  549.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5427616;
+        D     -0.00127207;
+        E     0;
+        Tmin  310.0;
+        Tmax  549.7;
+    }
+}
+surfaceTension
+{
+    A     0.045830565;
+    B     0;
+    Tc    845.65;
+    n     1.28959;
+    Tmin  310.0;
+    Tmax  549.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -281101.5;      // J/mol ideal gas
+    s_298     744.122;      // J/(mol K) absolute
+    vaporisation { dH_298 84119.7; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.048 1.41004 -0.0007864 1.659e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-heptylheptan-1-amine" "1-heptanamine, n-heptyl-" "di-n-heptylamine" "diheptylamine (8ci)" "1-heptanamine,n-heptyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

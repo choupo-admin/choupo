@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine-1,4-bis(2-ethanesulfonic acid)  (C8H18N2O6S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine14Bis2EthanesulfonicAcid;
+formula     C8H18N2O6S2;
+InChIKey    IHPYMWDTONKSCO-UHFFFAOYSA-N;
+MW          302.360;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

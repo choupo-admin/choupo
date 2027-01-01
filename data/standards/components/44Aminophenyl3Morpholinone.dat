@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-aminophenyl)-3-morpholinone  (C10H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Aminophenyl3Morpholinone;
+formula     C10H12N2O2;
+InChIKey    MHCRLDZZHOVFEE-UHFFFAOYSA-N;
+MW          192.218;      // g/mol
+Tc          961.70;      // K
+Pc          40.673;      // bar
+omega       0.7767;      // -
+Tb          692.09;      // K
+HvapTb      66114.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0992282  2324.156  -124.32);
+    Trange        (440.0  712.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3837817  0.00148431  0);
+    Trange        (440.0  692.1);
+}
+surfaceTension
+{
+    A     0.073541202;
+    B     0;
+    Tc    1064.75;
+    n     1.45491;
+    Tmin  440.0;
+    Tmax  692.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

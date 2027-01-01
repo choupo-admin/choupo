@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-hydroxyphthalimide  (C8H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nHydroxyphthalimide;
+formula     C8H5NO3;
+InChIKey    CFMZSMGAMPBRBE-UHFFFAOYSA-N;
+MW          163.132;      // g/mol
+Tc          813.72;      // K
+Pc          53.124;      // bar
+omega       1.1603;      // -
+Tb          603.87;      // K
+HvapTb      59066.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3072366  2186.9507  -95.4558);
+    Trange        (510.0  623.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0001726  0.00161484  0);
+    Trange        (510.0  603.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.6056849 0.55359275 -0.0004147593 1.1905492e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -150417.5;      // J/mol ideal gas
+    s_298     353.014;      // J/(mol K) absolute
+    vaporisation { dH_298 112783.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

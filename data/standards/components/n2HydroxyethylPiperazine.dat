@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-hydroxyethyl)piperazine  (C6H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxyethylPiperazine;
+formula     C6H14N2O;
+CAS         103-76-4;
+InChIKey    WFCSWCVEJLETKA-UHFFFAOYSA-N;
+MW          130.191;      // g/mol
+Tc          760.00;      // K
+Pc          39.800;      // bar
+omega       0.4922;      // -
+Tb          521.91;      // K
+HvapTb      54592.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5644901  1985.2004  -86.4434);
+    Trange        (380.0  541.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1356.7932 -1.1532967 0.00036898685);
+    Trange        (380.0  521.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0615615  0.00200244  0);
+    Trange        (380.0  521.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.701498;
+        B     4591.7188;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  521.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4277844;
+        D     -0.00083788;
+        E     0;
+        Tmin  380.0;
+        Tmax  521.9;
+    }
+}
+surfaceTension
+{
+    A     0.054176865;
+    B     0;
+    Tc    760.00;
+    n     0.715945;
+    Tmin  380.0;
+    Tmax  521.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.468 0.8765 -0.0005678 1.422e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -133240.0;      // J/mol ideal-gas
+    s_298     442.4;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group OH; count 1; } { group CH2NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2NH; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group OH; count 1; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-piperazin-1-ylethanol" "1-piperazineethanol" "1-(2-hydroxyethyl)piperazine" "2-piperazinoethanol" "2-hydroxyethylpiperazine" "1-piperazinethanol" "2-(1-piperazinyl)ethanol" "hydroxyethylpiperazine" "2-piperazin-1-yl-ethanol" "usaf do-22" "4-(2-hydroxyethyl)piperazine" "ethanol, 2-(1-piperazinyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400178k"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=105570.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

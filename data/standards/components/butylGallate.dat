@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl gallate  (C11H14O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butylGallate;
+formula     C11H14O5;
+InChIKey    XOPOEBVTQYAOSV-UHFFFAOYSA-N;
+MW          226.228;      // g/mol
+Tc          914.75;      // K
+Pc          44.983;      // bar
+omega       1.4298;      // -
+Tb          703.70;      // K
+HvapTb      73896.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2779361  2341.567  -155.606);
+    Trange        (450.0  723.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1750.9319 -1.8239695 0.00064164459);
+    Trange        (450.0  703.7);
+}
+surfaceTension
+{
+    A     0.066368874;
+    B     0;
+    Tc    1082.61;
+    n     1.58511;
+    Tmin  450.0;
+    Tmax  703.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

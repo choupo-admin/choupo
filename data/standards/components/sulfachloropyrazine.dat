@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sulfachloropyrazine  (C10H9ClN4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfachloropyrazine;
+formula     C10H9ClN4O2S;
+InChIKey    GDANWVKBBCWCIJ-UHFFFAOYSA-N;
+MW          284.718;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 4-aminomethyl-  (C7H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol4Aminomethyl;
+formula     C7H9NO2;
+InChIKey    YFMPSMITLLBENU-UHFFFAOYSA-N;
+MW          139.154;      // g/mol
+Tc          837.01;      // K
+Pc          68.984;      // bar
+omega       0.9516;      // -
+Tb          595.92;      // K
+HvapTb      69152.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8483293  2305.5598  -119.822);
+    Trange        (200.0  615.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2218236  0.00145602  0);
+    Trange        (200.0  595.9);
+}
+surfaceTension
+{
+    A     0.077211459;
+    B     0;
+    Tc    916.80;
+    n     1.06387;
+    Tmin  200.0;
+    Tmax  595.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

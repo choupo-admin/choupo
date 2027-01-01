@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxycyclopentyl cyclohexanecarboxylate  (C12H20O3, CAS 16508-97-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HydroxycyclopentylCyclohexanecarboxylate;
+formula     C12H20O3;
+CAS         16508-97-7;
+InChIKey    WJQYROTXDHVIDL-UHFFFAOYSA-N;
+MW          212.289;      // g/mol
+Tc          876.77;      // K
+Pc          29.441;      // bar
+omega       0.9427;      // -
+Tb          659.63;      // K
+HvapTb      65927.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-153.4 1.6687 -0.0013058 4.314e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 1; } { group c-CH2; count 9; } { group c-CH; count 1; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1-oxidanylcyclopentyl) cyclohexanecarboxylate" "cyclohexanecarboxylic acid, 1-hydroxycyclopentyl ester" "(1-hydroxycyclopentyl) cyclohexanecarboxylate" "cyclohexanecarboxylicacid, 1-hydroxycyclopentyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630480.0;      // J/mol ideal-gas
+    s_298     714.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-341520.0"; }
+}

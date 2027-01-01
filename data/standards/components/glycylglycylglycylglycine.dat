@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycylglycylglycylglycine  (C8H14N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylglycylglycylglycine;
+formula     C8H14N4O5;
+InChIKey    QMOQBVOBWVNSNO-UHFFFAOYSA-N;
+MW          246.223;      // g/mol
+Tc          470.40;      // K
+Pc          38.483;      // bar
+omega       1.9716;      // -
+Tb          379.43;      // K
+HvapTb      18948.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4190523  847.17483  -28.3881);
+    Trange        (230.0  399.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

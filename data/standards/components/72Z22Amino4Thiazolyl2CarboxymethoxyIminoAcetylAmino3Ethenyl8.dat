@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-[[(2Z)-2-(2-amino-4-thiazolyl)-2-[(carboxymethoxy)imino]acetyl]amino]-3-ethenyl-8-oxo-5-thia-1-azabicyclo[4.2.0]oct-2-ene-2-carboxylic acid  (C16H15N5O7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        72Z22Amino4Thiazolyl2CarboxymethoxyIminoAcetylAmino3Ethenyl8;
+formula     C16H15N5O7S2;
+InChIKey    OKBVVJOGVLARMR-QSWIMTSFSA-N;
+MW          453.444;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexanoic acid, 2-amino-6-hydroxyamino-  (C6H14N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexanoicAcid2Amino6Hydroxyamino;
+formula     C6H14N2O3;
+InChIKey    FZQOIMPLZAYIKU-UHFFFAOYSA-N;
+MW          162.189;      // g/mol
+Tc          808.77;      // K
+Pc          42.441;      // bar
+omega       1.6099;      // -
+Tb          633.37;      // K
+HvapTb      81697.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9210141  2271.2185  -171.301);
+    Trange        (200.0  653.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.114508 0.70014543 -0.00033658958 3.6400072e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -543342.0;      // J/mol ideal gas
+    s_298     537.211;      // J/(mol K) absolute
+    vaporisation { dH_298 108620.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

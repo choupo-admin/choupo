@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-histidylglycine  (C10H15N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLHistidylglycine;
+formula     C10H15N5O4;
+InChIKey    ADZGCWWDPFDHCY-ZETCQYMHSA-N;
+MW          269.261;      // g/mol
+Tc          556.26;      // K
+Pc          40.261;      // bar
+omega       1.9294;      // -
+Tb          446.51;      // K
+HvapTb      20002.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1943827  914.05258  -28.8766);
+    Trange        (370.0  466.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

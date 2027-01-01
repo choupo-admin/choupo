@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4-diamino-7,8-dihydro-7-oxo-  (C6H6N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine24Diamino78Dihydro7Oxo;
+formula     C6H6N6O;
+InChIKey    PFMYLQADLSWTID-UHFFFAOYSA-N;
+MW          178.155;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

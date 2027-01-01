@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N‘-Bis(salicylidene)-  1,6-hexanediamine  (C20H24N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisSalicylidene16Hexanediamine;
+formula     C20H24N2O2;
+InChIKey    DXVHKINVBJRBGQ-UHFFFAOYSA-N;
+MW          324.424;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1473.6236 -1.3453815 0.00045521407);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1630652  0.00082079  0);
+    Trange        (350.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6994018;
+        D     -0.00032351;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.082731924;
+    B     0;
+    Tc    1153.85;
+    n     2.40837;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Triethyl aconitate  (C12H18O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylAconitate;
+formula     C12H18O6;
+CAS         5349-99-5;
+InChIKey    IDDWGDKSBYYEPL-UHFFFAOYSA-N;
+MW          258.270;      // g/mol
+Tc          726.69;      // K
+Pc          18.937;      // bar
+omega       0.9689;      // -
+Tb          565.74;      // K
+HvapTb      64459.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8985642  2275.6961  -100.63);
+    Trange        (390.0  585.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1475.9677 -1.3310347 0.00044017182);
+    Trange        (390.0  565.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6969429  0.00149032  0);
+    Trange        (390.0  565.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.101158;
+        B     2872.3491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  565.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6100966;
+        D     -0.00093382;
+        E     0;
+        Tmin  390.0;
+        Tmax  565.7;
+    }
+}
+surfaceTension
+{
+    A     0.05096748;
+    B     0;
+    Tc    870.36;
+    n     1.21163;
+    Tmin  390.0;
+    Tmax  565.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1114591.5;      // J/mol ideal gas
+    s_298     768.225;      // J/(mol K) absolute
+    vaporisation { dH_298 90694.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.334 0.99936 -0.0004313 9.5e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 1; } { group CH2COO; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 1; } { group CH2COO; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl prop-1-ene-1,2,3-tricarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dibromo-1-ethoxyethane  (C4H8Br2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dibromo1Ethoxyethane;
+formula     C4H8Br2O;
+CAS         105431-36-5;
+InChIKey    YNQUMIFEHUKSMO-UHFFFAOYSA-N;
+MW          231.915;      // g/mol
+Tc          674.61;      // K
+Pc          46.089;      // bar
+omega       0.4963;      // -
+Tb          458.27;      // K
+HvapTb      44694.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5190008  1832.4084  -52.2674);
+    Trange        (200.0  478.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2230.7975 -1.7558705 0.00056043649);
+    Trange        (200.0  458.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1123292  0.00091577  0);
+    Trange        (200.0  458.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.777855;
+        B     1697.6991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9357276;
+        D     -0.00121002;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.3;
+    }
+}
+surfaceTension
+{
+    A     0.070032733;
+    B     0;
+    Tc    705.03;
+    n     1.19739;
+    Tmin  200.0;
+    Tmax  458.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.366291 0.49620679 -0.00032645129 8.6630871e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -225314.5;      // J/mol ideal gas
+    s_298     423.029;      // J/(mol K) absolute
+    vaporisation { dH_298 53606.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(bromanyl)-1-ethoxy-ethane" "ethane, 1,2-dibromo-1-ethoxy-" "1,2-dibromo-1-ethoxy-ethane" "ethane,1,2-dibromo-1-ethoxy-" "ether,1,2-dibromoethyl ethyl (6ci,7ci,8ci);1,2-dibromo-1-ethoxyethane;1,2-dibromo-2-ethoxyethane;1,2-dibromodiethyl ether;1,2-dibromoethyl ethylether;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromopropyne  (C3H3Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromopropyne;
+formula     C3H3Br;
+CAS         106-96-7;
+InChIKey    YORCIIVHUBAYBQ-UHFFFAOYSA-N;
+MW          118.961;      // g/mol
+Tc          575.68;      // K
+Pc          60.186;      // bar
+omega       0.2154;      // -
+Tb          355.91;      // K
+HvapTb      32589.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2051075  1312.284  -43.4193);
+    Trange        (200.0  375.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2148.3734 -2.4594419 0.0011002525);
+    Trange        (200.0  355.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5577698  0.00085178  0);
+    Trange        (200.0  355.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.717747;
+        B     1003.0176;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6338068;
+        D     -0.00179016;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.9;
+    }
+}
+surfaceTension
+{
+    A     0.096464937;
+    B     0;
+    Tc    575.68;
+    n     1.52035;
+    Tmin  200.0;
+    Tmax  355.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.222637 0.38495586 -0.00034099833 1.2377789e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   212885.0;      // J/mol ideal gas
+    s_298     304.594;      // J/(mol K) absolute
+    vaporisation { dH_298 33578.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group Br; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group Br; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylprop-1-yne" "propargyl bromide" "1-propyne, 3-bromo-" "3-bromo-1-propyne" "propynyl bromide" "propyne, 3-bromo-" "2-propynyl bromide" "1-bromo-2-propyne" "gamma-bromoallylene" "3-bromoprop-1-yne" "g-bromoallylene" "propargyl bromide solution" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

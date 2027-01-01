@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapenta-1,4-diene-1,1,2,4,5,5-hexacarbonitrile  (C10HN7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Azapenta14Diene112455Hexacarbonitrile;
+formula     C10HN7;
+InChIKey    MMEUMYCZLRMNRC-UHFFFAOYSA-N;
+MW          219.167;      // g/mol
+Tc          686.93;      // K
+Pc          20.831;      // bar
+omega       1.4252;      // -
+Tb          552.99;      // K
+HvapTb      24228.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1789313  1141.1814  -27.8731);
+    Trange        (200.0  573.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

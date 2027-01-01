@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4'-dihydroxydiphenyl sulfone  (C12H10O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24DihydroxydiphenylSulfone;
+formula     C12H10O4S;
+InChIKey    LROZSPADHSXFJA-UHFFFAOYSA-N;
+MW          250.268;      // g/mol
+Tb          723.12;      // K
+HvapTb      66553.9;      // J/mol
+Tm          455.35;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9067524  2289.0771  -136.336);
+    Trange        (455.4  743.1);
+}
+surfaceTension
+{
+    A     0.077406151;
+    B     0;
+    Tc    1112.50;
+    n     1.59415;
+    Tmin  455.4;
+    Tmax  723.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -459708.5;      // J/mol ideal gas
+    s_298     516.815;      // J/(mol K) absolute
+    vaporisation { dH_298 144827.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.07.001"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

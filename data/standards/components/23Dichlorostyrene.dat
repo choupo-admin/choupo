@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dichlorostyrene  (C8H6Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dichlorostyrene;
+formula     C8H6Cl2;
+CAS         2123-28-6;
+InChIKey    GZJCDQYVIXPMAW-UHFFFAOYSA-N;
+MW          173.036;      // g/mol
+Tc          733.08;      // K
+Pc          33.920;      // bar
+omega       0.3827;      // -
+Tb          498.54;      // K
+HvapTb      47064.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.330338  1890.8028  -61.317);
+    Trange        (200.0  518.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1591.4047 -1.1403229 0.00033323162);
+    Trange        (200.0  498.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.040225  0.00104087  0);
+    Trange        (200.0  498.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.011032;
+        B     1426.3306;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  498.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8601406;
+        D     -0.00093347;
+        E     0;
+        Tmin  200.0;
+        Tmax  498.5;
+    }
+}
+surfaceTension
+{
+    A     0.062838684;
+    B     0;
+    Tc    766.98;
+    n     1.06207;
+    Tmin  200.0;
+    Tmax  498.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.18064 0.80965291 -0.00067691738 2.3140761e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   92559.0;      // J/mol ideal gas
+    s_298     404.362;      // J/(mol K) absolute
+    vaporisation { dH_298 55715.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(chloranyl)-3-ethenyl-benzene" "1,2-dichloro-3-vinylbenzene" "1,2-dichloro-3-ethenylbenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

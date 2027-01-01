@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyltris(tri-sec-butoxysilyloxy)silane  (C37H84O12Si4, CAS 60711-47-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyltrisTriSecButoxysilyloxySilane;
+formula     C37H84O12Si4;
+CAS         60711-47-9;
+InChIKey    JTMGSJWZRADOSX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          833.407;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 19; } { group CH2; count 9; } { group CH-O; count 9; } { group Si; count 1; } { group SiO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 19; } { group CH2; count 9; } { group CH; count 9; } { group O; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tributan-2-yl [methyl-bis[tri(butan-2-yloxy)silyloxy]silyl] silicate" "tri-sec-butyl 1,1,1,5,5,5-hexa-sec-butoxy-3-methyltrisiloxan-3-yl orthosilicate" "trisiloxane, 3-methyl-1,1,1,5,5,5-hexakis(1-methylpropoxy)-3-((tris(1-methylpropoxy)silyl)oxy)-" "trisiloxane, 3-methyl-1,1,1,5,5,5-hexakis(1-methylpropoxy)-3-[[tris(1-methylpropoxy)silyl]oxy]-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

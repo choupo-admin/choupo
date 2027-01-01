@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (phosphonomethyl)glycine  (C3H8NO5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphonomethylGlycine;
+formula     C3H8NO5P;
+InChIKey    XDDAORKBJWWYJS-UHFFFAOYSA-N;
+MW          169.073;      // g/mol
+Tm          487.80;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.05.003"; confidence measured; }
+}

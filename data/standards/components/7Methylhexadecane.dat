@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-methylhexadecane  (C17H36)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Methylhexadecane;
+formula     C17H36;
+CAS         26730-20-1;
+InChIKey    HZRSSYSIMDTFLT-UHFFFAOYSA-N;
+MW          240.475;      // g/mol
+Tc          720.52;      // K
+Pc          12.381;      // bar
+omega       0.7427;      // -
+Tb          565.67;      // K
+HvapTb      55695.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1133385  1855.8595  -113.865);
+    Trange        (280.0  585.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (985.78398 -0.70316631 1.3684538e-05);
+    Trange        (280.0  565.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8370829  0.00140505  0);
+    Trange        (280.0  565.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.554521;
+        B     2059.6807;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  565.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5103642;
+        D     -0.00151089;
+        E     0;
+        Tmin  280.0;
+        Tmax  565.7;
+    }
+}
+surfaceTension
+{
+    A     0.047938966;
+    B     0;
+    Tc    870.27;
+    n     1.53929;
+    Tmin  280.0;
+    Tmax  565.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.732768 1.9081841 -0.0011749764 2.915585e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -398703.5;      // J/mol ideal gas
+    s_298     809.788;      // J/(mol K) absolute
+    vaporisation { dH_298 83570.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 13; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 13; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 13; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecane, 7-methyl-" "7-methyl hexadecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400274f"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400274f"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

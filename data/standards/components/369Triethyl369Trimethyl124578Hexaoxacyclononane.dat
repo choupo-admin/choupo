@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,9-triethyl-3,6,9-trimethyl-1,2,4,5,7,8-hexaoxacyclononane  (C12H24O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        369Triethyl369Trimethyl124578Hexaoxacyclononane;
+formula     C12H24O6;
+InChIKey    KVWLLOIEGKLBPA-UHFFFAOYSA-N;
+MW          264.318;      // g/mol
+Tc          689.46;      // K
+Pc          23.225;      // bar
+omega       0.7180;      // -
+Tb          512.96;      // K
+HvapTb      50887.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3901308  1903.0106  -78.9247);
+    Trange        (200.0  533.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1365.1491 -1.187839 0.0004054887);
+    Trange        (200.0  513.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7411728  0.00122429  0);
+    Trange        (200.0  513.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

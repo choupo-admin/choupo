@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-dimethyl-1-β-D-ribopyranosyl, - Benzimidazole-  (C14H18N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        56Dimethyl1DRibopyranosylBenzimidazole;
+formula     C14H18N2O4;
+InChIKey    SOHRDGIOWKKMRT-AAVRWANBSA-N;
+MW          278.308;      // g/mol
+surfaceTension
+{
+    A     0.18008216;
+    B     0;
+    Tc    1153.85;
+    n     4.02683;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.751733 1.4388927 -0.0009093347 2.1271639e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

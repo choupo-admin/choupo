@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethyl-2-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dimethyl2Hexene;
+formula     C8H16;
+CAS         7145-20-2;
+InChIKey    RGYAVZGBAJFMIZ-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          574.65;      // K
+Pc          27.014;      // bar
+omega       0.3167;      // -
+Tb          392.86;      // K
+HvapTb      36161.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9903784  1297.4052  -67.2637);
+    Trange        (200.0  412.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1078.1349 -1.2923113 0.00059191332);
+    Trange        (200.0  392.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0290593  0.00144905  0);
+    Trange        (200.0  392.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.647491;
+        B     869.34656;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  392.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4231426;
+        D     -0.00226392;
+        E     0;
+        Tmin  200.0;
+        Tmax  392.9;
+    }
+}
+surfaceTension
+{
+    A     0.069673771;
+    B     0;
+    Tc    604.41;
+    n     1.61941;
+    Tmin  200.0;
+    Tmax  392.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112336.5;      // J/mol ideal gas
+    s_298     452.305;      // J/(mol K) absolute
+    vaporisation { dH_298 41418.9; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.948 0.78368 -0.0004998 1.35e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group dC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-dimethylhex-2-ene" "2-hexene, 2,3-dimethyl-" "trimethylpentene" "2-hexene,3-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4(1H,3H)-dione, 5-allyl-6-hydroxy-  (C7H8N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine241H3HDione5Allyl6Hydroxy;
+formula     C7H8N2O3;
+InChIKey    UFZSUPLFVJWTCC-UHFFFAOYSA-N;
+MW          168.152;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

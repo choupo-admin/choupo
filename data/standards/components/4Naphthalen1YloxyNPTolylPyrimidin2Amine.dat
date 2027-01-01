@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(naphthalen-1-yloxy)-N-(p-tolyl)pyrimidin-2-amine  (C21H17N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Naphthalen1YloxyNPTolylPyrimidin2Amine;
+formula     C21H17N3O;
+InChIKey    GDHIOWYIHJIUMH-UHFFFAOYSA-N;
+MW          327.387;      // g/mol
+Tm          567.75;      // K
+surfaceTension
+{
+    A     0.071071208;
+    B     0;
+    Tc    1153.85;
+    n     2.25409;
+    Tmin  567.8;
+    Tmax  597.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5003626"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

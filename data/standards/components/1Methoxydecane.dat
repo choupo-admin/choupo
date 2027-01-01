@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methoxydecane  (C11H24O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methoxydecane;
+formula     C11H24O;
+CAS         7289-52-3;
+InChIKey    JPEWDCTZJFUITH-UHFFFAOYSA-N;
+MW          172.312;      // g/mol
+Tc          654.24;      // K
+Pc          19.052;      // bar
+omega       0.6182;      // -
+Tb          487.61;      // K
+HvapTb      47354.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2107937  1699.7163  -83.3995);
+    Trange        (250.0  507.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1102.875 -1.1438214 0.00044629331);
+    Trange        (250.0  487.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4602891  0.00142142  0);
+    Trange        (250.0  487.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.504377;
+        B     1462.0901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  487.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4488646;
+        D     -0.00183197;
+        E     0;
+        Tmin  250.0;
+        Tmax  487.6;
+    }
+}
+surfaceTension
+{
+    A     0.05673288;
+    B     0;
+    Tc    750.16;
+    n     1.57339;
+    Tmin  250.0;
+    Tmax  487.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.114349 1.250672 -0.00075334229 1.7985025e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402590.0;      // J/mol ideal-gas
+    s_298     595.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decane, 1-methoxy-" "decyl methyl ether" "methyl decyl ether" "methyl n-decyl ether" "ether, decyl methyl" "hydrocarbons, c10, methoxylated" "hydrocarbons, c1o, methoxylated" "(c10) hydrocarbons, methoxylated" "ether,decyl methyl (7ci,8ci); 1-methoxydecane; decyl methyl ether; methyl decylether; methyl n-decyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-63260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

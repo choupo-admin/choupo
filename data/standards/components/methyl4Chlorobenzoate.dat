@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 4-chlorobenzoate  (C8H7ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl4Chlorobenzoate;
+formula     C8H7ClO2;
+CAS         1126-46-1;
+InChIKey    LXNFVVDCCWUUKC-UHFFFAOYSA-N;
+MW          170.592;      // g/mol
+Tc          718.38;      // K
+Pc          34.521;      // bar
+omega       0.4976;      // -
+Tb          499.58;      // K
+HvapTb      49406.0;      // J/mol
+Tm          315.13;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5222163  1972.7784  -62.783);
+    Trange        (315.1  519.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1627.846 -1.3892246 0.00045533174);
+    Trange        (315.1  499.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0667425  0.0013386  0);
+    Trange        (315.1  499.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.798491;
+        B     1782.9598;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  315.1;
+        Tmax  499.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7388422;
+        D     -0.00088719;
+        E     0;
+        Tmin  315.1;
+        Tmax  499.6;
+    }
+}
+surfaceTension
+{
+    A     0.063010656;
+    B     0;
+    Tc    768.58;
+    n     1.04374;
+    Tmin  315.1;
+    Tmax  499.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.626179 0.75716076 -0.00057230486 1.7449861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -310721.0;      // J/mol ideal gas
+    s_298     414.587;      // J/(mol K) absolute
+    vaporisation { dH_298 60604.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 4-chloranylbenzoate" "methyl p-chlorobenzoate" "4-chlorobenzoic acid methyl ester" "benzoic acid, 4-chloro-, methyl ester" "benzoic acid, p-chloro-, methyl ester" "p-chlorobenzoic acid methyl ester" "methyl-p-chlorobenzoate" "methyl-4-chlorobenzoate" "4-chloro-benzoic acid methyl ester" "benzoic acid, p-chloro-, methyl ester (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.07.027"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

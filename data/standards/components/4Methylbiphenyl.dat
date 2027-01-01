@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylbiphenyl  (C13H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylbiphenyl;
+formula     C13H12;
+CAS         644-08-6;
+InChIKey    ZZLCFHIKESPLTH-UHFFFAOYSA-N;
+MW          168.239;      // g/mol
+Tc          789.91;      // K
+Pc          30.223;      // bar
+omega       0.4250;      // -
+Tb          547.50;      // K
+HvapTb      53309.2;      // J/mol
+Tm          320.33;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3346862  2017.3674  -81.4844);
+    Trange        (320.3  567.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1328.2554 -1.0623881 0.00032640123);
+    Trange        (320.3  547.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1168707  0.00172253  0);
+    Trange        (320.3  547.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.592073;
+        B     1784.5774;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.3;
+        Tmax  547.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.977026;
+        D     -0.0002144;
+        E     0;
+        Tmin  320.3;
+        Tmax  547.5;
+    }
+}
+surfaceTension
+{
+    A     0.052921259;
+    B     0;
+    Tc    842.31;
+    n     0.847989;
+    Tmin  320.3;
+    Tmax  547.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.179875 1.1190809 -0.00088158891 2.8642804e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   149940.0;      // J/mol ideal-gas
+    s_298     443.37;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-4-phenyl-benzene" "4-phenyltoluene" "1-methyl-4-phenylbenzene" "biphenyl, 4-methyl-" "4-methyl-1,1'-biphenyl" "1,1'-biphenyl, 4-methyl-" "p-methylbiphenyl" "p-methyldiphenyl" "4-methyldiphenyl" "phenyltoluene, p-" "methylphenylbenzene, p-" "(4-methylphenyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2012.08.020"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2010.05.002"; confidence measured; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2012.08.020"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2010.05.002"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=273770.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

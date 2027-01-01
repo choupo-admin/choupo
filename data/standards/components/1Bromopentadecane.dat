@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromopentadecane  (C15H31Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromopentadecane;
+formula     C15H31Br;
+CAS         629-72-1;
+InChIKey    JKOTZBXSNOGCIF-UHFFFAOYSA-N;
+MW          291.317;      // g/mol
+Tc          768.53;      // K
+Pc          14.919;      // bar
+omega       0.8250;      // -
+Tb          599.85;      // K
+HvapTb      60370.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2315556  2037.6667  -117.657);
+    Trange        (300.0  619.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1244.2462 -1.0033192 0.00030779037);
+    Trange        (300.0  599.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8744065  0.00117081  0);
+    Trange        (300.0  599.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.156318;
+        B     2079.0083;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  599.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7430944;
+        D     -0.00095888;
+        E     0;
+        Tmin  300.0;
+        Tmax  599.8;
+    }
+}
+surfaceTension
+{
+    A     0.050626769;
+    B     0;
+    Tc    922.84;
+    n     1.43146;
+    Tmin  300.0;
+    Tmax  599.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.186407 1.6980339 -0.0010613989 2.6849114e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -331584.0;      // J/mol ideal gas
+    s_298     798.792;      // J/(mol K) absolute
+    vaporisation { dH_298 90153.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylpentadecane" "pentadecyl bromide" "pentadecane, 1-bromo-" "pentadecane,1-bromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

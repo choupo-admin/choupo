@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-[propane-1,2-diylbis(oxy)]bis(3-chloropropan-2-ol)  (C9H18Cl2O4, CAS 18796-04-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Propane12DiylbisOxyBis3Chloropropan2Ol;
+formula     C9H18Cl2O4;
+CAS         18796-04-8;
+InChIKey    DOCLYKIGBJGQFA-UHFFFAOYSA-N;
+MW          261.139;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (77.025 0.83172 -0.000355 2.24e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2Cl; count 2; } { group C2H4O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group CH2O; count 2; } { group CH2Cl; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 3; } { group Cl; count 2; } { group OH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3-[2-(3-chloranyl-2-oxidanyl-propoxy)propoxy]propan-2-ol" "u 27,874" "1,1'-(propylenedioxy)bis(3-chloro-2-propanol)" "2-propanol, 1,1'-(propylenedioxy)bis(3-chloro-" "1-chloro-3-[2-(3-chloro-2-hydroxypropoxy)propoxy]propan-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -845310.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     669.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-489920.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

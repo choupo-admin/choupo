@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2-hydroxyethyl)-1-piperazine-2-hydroxypropanesulfonic acid  (C9H20N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        42Hydroxyethyl1Piperazine2HydroxypropanesulfonicAcid;
+formula     C9H20N2O5S;
+InChIKey    GIZQLVPDAOBAFN-UHFFFAOYSA-N;
+MW          268.328;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

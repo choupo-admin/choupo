@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyldodecane  (C18H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Methylundecyl;
+formula     C18H30;
+CAS         2719-61-1;
+InChIKey    VRPRIAVYSREHAN-UHFFFAOYSA-N;
+MW          246.438;      // g/mol
+Tc          756.09;      // K
+Pc          14.714;      // bar
+omega       0.7176;      // -
+Tb          583.44;      // K
+HvapTb      59707.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.361933  2071.231  -107.971);
+    Trange        (300.0  603.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1118.6294 -0.96842437 0.00031542904);
+    Trange        (300.0  583.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8048566  0.00126413  0);
+    Trange        (300.0  583.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.898712;
+        B     2308.5405;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  583.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6820258;
+        D     -0.00099216;
+        E     0;
+        Tmin  300.0;
+        Tmax  583.4;
+    }
+}
+surfaceTension
+{
+    A     0.048422031;
+    B     0;
+    Tc    897.59;
+    n     1.35991;
+    Tmin  300.0;
+    Tmax  583.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-86.269494 1.8255142 -0.0012163858 3.3365775e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -184182.5;      // J/mol ideal gas
+    s_298     740.456;      // J/(mol K) absolute
+    vaporisation { dH_298 86685.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dodecan-2-ylbenzene" "2-phenyldodecane" "dodecane, 2-phenyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

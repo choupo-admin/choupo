@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alpha-l-methyl-fucose  (C7H14O5, CAS 14687-15-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaLMethylFucose;
+formula     C7H14O5;
+CAS         14687-15-1;
+InChIKey    OHWCAVRRXKJCRB-CXNFULCWSA-N;
+MW          178.184;      // g/mol
+Tc          862.54;      // K
+Pc          40.725;      // bar
+omega       1.8072;      // -
+Tb          686.54;      // K
+HvapTb      87326.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.37 0.72074 -0.0001827 -6.52e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 4; } { group OH; count 3; } { group CH3O; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH_ring; count 5; } { group OH; count 3; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3s,4r,5s,6s)-2-methoxy-6-methyl-oxane-3,4,5-triol" "methyl a-l-fucopyranoside" "mfu" "alpha-l-1-methyl-fucose" "methyl alpha-l-fucopyranoside" "(2r,3s,4r,5s,6s)-2-methoxy-6-methyloxane-3,4,5-triol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -935760.0;      // J/mol ideal-gas
+    s_298     341.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-599910.0"; }
+}

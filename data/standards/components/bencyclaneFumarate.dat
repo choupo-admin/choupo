@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bencyclane fumarate  (C23H35NO5, CAS 14286-84-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bencyclaneFumarate;
+formula     C23H35NO5;
+CAS         14286-84-1;
+InChIKey    LSTKNZAMFRGXCG-WLHGVMLRSA-N;
+MW          405.535;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-121.996 2.49044 -0.0016416 4.345e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group C; count 1; } { group CH=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group COOH; count 2; } { group c-CH2; count 6; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group dCH; count 2; } { group CH2_ring; count 6; } { group C_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group COOH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-but-2-enedioic acid;n,n-dimethyl-3-[1-(phenylmethyl)cycloheptyl]oxy-propan-1-amine" "angiociclan" "angiodel" "diacyclan" "dilangio" "fludilat" "halidor" "hemoflux" "ludilat" "bencyclane fumarate (jan)" "bencyclane fumarate [jan]" "1-benzyl-1-(3'-dimethylaminopropoxy)cycloheptane fumarate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -977750.0;      // J/mol ideal-gas
+    s_298     1239.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-444530.0"; }
+}

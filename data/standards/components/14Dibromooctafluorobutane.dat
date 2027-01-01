@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dibromooctafluorobutane  (C4Br2F8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dibromooctafluorobutane;
+formula     C4Br2F8;
+CAS         335-48-8;
+InChIKey    RWWUGYJWSVESJC-UHFFFAOYSA-N;
+MW          359.836;      // g/mol
+Tc          530.72;      // K
+Pc          32.728;      // bar
+omega       0.5169;      // -
+Tb          372.04;      // K
+HvapTb      33488.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9804035  1250.0658  -57.5305);
+    Trange        (230.0  392.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3374.8473 -4.9552175 0.0026516915);
+    Trange        (230.0  372.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0781621  0.00180285  0);
+    Trange        (230.0  372.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.353795;
+        B     1384.5836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  372.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9642614;
+        D     -0.00283833;
+        E     0;
+        Tmin  230.0;
+        Tmax  372.0;
+    }
+}
+surfaceTension
+{
+    A     0.15675397;
+    B     0;
+    Tc    572.36;
+    n     2.86532;
+    Tmin  230.0;
+    Tmax  372.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.658876 0.84957321 -0.00097217297 3.9050034e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1677110.0;      // J/mol ideal-gas
+    s_298     512.0;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 4; } { group F; count 8; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(bromanyl)-1,1,2,2,3,3,4,4-octakis(fluoranyl)butane" "1,4-dibromoperfluorobutane" "1,4-dibromo-1,1,2,2,3,3,4,4-octafluorobutane" "butane,1,4-dibromo-1,1,2,2,3,3,4,4-octafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1535680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,6,7-tetrachlorophthalide  (C8H2Cl4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fthalide;
+formula     C8H2Cl4O2;
+CAS         27355-22-2;
+InChIKey    NMWKWBPNKPGATC-UHFFFAOYSA-N;
+MW          271.902;      // g/mol
+Tc          946.26;      // K
+Pc          32.283;      // bar
+omega       0.7488;      // -
+Tb          689.67;      // K
+HvapTb      62941.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0054588  2314.5145  -111.005);
+    Trange        (200.0  709.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9437064;
+        D     -0.00046063;
+        E     0;
+        Tmin  200.0;
+        Tmax  689.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.802411 0.68489415 -0.00062110208 2.1598169e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -296528.0;      // J/mol ideal gas
+    s_298     404.678;      // J/(mol K) absolute
+    vaporisation { dH_298 81122.0; }
+}
+groups
+{
+    unifac ( { group AC; count 1; } { group ACCH2; count 1; } { group ACCl; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACCl; count 4; } { group COO; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group dC_ring; count 6; } { group Cl; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,5,6,7-tetrakis(chloranyl)-3h-2-benzofuran-1-one" "rabcide" "4,5,6,7-tetrachlorophthalide" "phthalide, 4,5,6,7-tetrachloro-" "kf-32" "4,5,6,7-tetrachlorophthalidefthalide" "4,5,6,7-tetrachloro-phthalide" "1(3h)-isobenzofuranone, 4,5,6,7-tetrachloro-" "phh" "4,5,6,7-tetrachloro-3h-isobenzofuran-1-one" "tetrachlorophthalide" "4,5,6,7-tetrachloro-1(3h)-isobenzofuranone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

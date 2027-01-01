@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: docosafluorodecane  (C10F22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorodecane;
+formula     C10F22;
+CAS         307-45-9;
+InChIKey    BPHQIXJDBIHMLT-UHFFFAOYSA-N;
+MW          538.066;      // g/mol
+Tc          526.58;      // K
+Pc          11.276;      // bar
+omega       0.7001;      // -
+Tb          414.66;      // K
+HvapTb      39196.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8724023  1255.613  -89.9323);
+    Trange        (320.0  434.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0034386  0.00110907  0);
+    Trange        (320.0  414.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.561133;
+        B     1563.8311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  414.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3661236;
+        D     -0.00125457;
+        E     0;
+        Tmin  320.0;
+        Tmax  414.7;
+    }
+}
+surfaceTension
+{
+    A     0.040736604;
+    B     0;
+    Tc    637.94;
+    n     1.44729;
+    Tmin  320.0;
+    Tmax  414.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-116.93 2.4714 -0.002599 9.5e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -4651650.0;      // J/mol ideal-gas
+    s_298     854.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 10; } { group F; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluorodecane" "decane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluoro-" "decane, docosafluoro-" "docosafluorodecane" "perfluoro-n-decane" "BRN 1810507" "n-perfluorodecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosakis(fluoranyl)decane" "perfluorooctylethane" "perfluorodecane 95%" "dsstox_cid_9059" "dsstox_rid_78664" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-4224100.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis[(3-methoxyphenyl)methyl]thiourea  (C17H20N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis3MethoxyphenylMethylThiourea;
+formula     C17H20N2O2S;
+InChIKey    YPDJMBXXYNDGDO-UHFFFAOYSA-N;
+MW          316.419;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1634.3631 -1.6060629 0.00057377513);
+    Trange        (360.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

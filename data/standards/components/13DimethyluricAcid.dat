@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Dimethyluric acid  (C7H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13DimethyluricAcid;
+formula     C7H8N4O3;
+InChIKey    OTSBKHHWSQYEHK-UHFFFAOYSA-N;
+MW          196.166;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

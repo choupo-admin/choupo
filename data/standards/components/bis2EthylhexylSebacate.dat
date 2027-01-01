@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-ethylhexyl) decanedioate  (C26H50O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2EthylhexylSebacate;
+formula     C26H50O4;
+CAS         122-62-3;
+InChIKey    VJHINFRRDQUWOJ-UHFFFAOYSA-N;
+MW          426.682;      // g/mol
+Tc          856.05;      // K
+Pc          7.352;      // bar
+omega       0.6659;      // -
+Tb          697.64;      // K
+HvapTb      72111.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1918689  2264.3262  -156.732);
+    Trange        (220.0  717.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1137.5105 -0.80041542 0.00012663996);
+    Trange        (220.0  697.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1311995  0.00193866  0);
+    Trange        (220.0  697.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.463717;
+        B     2799.1401;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  697.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6920898;
+        D     -0.00073191;
+        E     0;
+        Tmin  220.0;
+        Tmax  697.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.790783 2.7694341 -0.0016509134 3.7830201e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1207436.0;      // J/mol ideal gas
+    s_298     1253.471;      // J/(mol K) absolute
+    vaporisation { dH_298 122594.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 16; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 16; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 18; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-ethylhexyl) decanedioate" "bisoflex" "di(2-ethylhexyl) sebacate" "plexol" "bisoflex dos" "monoplex dos" "octoil s" "reolube dos" "staflex dos" "decanedioic acid, bis(2-ethylhexyl) ester" "2-ethylhexyl sebacate" "plexol 201j" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2011.07.005"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.01.011"; confidence measured; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2011.07.005 doi:10.1021/je4005245"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

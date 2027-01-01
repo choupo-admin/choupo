@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Bi-p-benzoquinone, 5,5'-dihydroxy-3,3-dimethyl-  (C14H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22BiPBenzoquinone55Dihydroxy33Dimethyl;
+formula     C14H12O6;
+InChIKey    AAQNOOXHZISOGT-UHFFFAOYSA-N;
+MW          276.244;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

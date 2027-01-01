@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 2,2-dimethyl-  (C7H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DimethylpentanoicAcid;
+formula     C7H14O2;
+CAS         1185-39-3;
+InChIKey    ZRYCZAWRXHAAPZ-UHFFFAOYSA-N;
+MW          130.187;      // g/mol
+Tc          671.13;      // K
+Pc          31.491;      // bar
+omega       0.6254;      // -
+Tb          480.91;      // K
+HvapTb      54790.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0319925  2041.5679  -74.7303);
+    Trange        (200.0  500.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1233.6317 -1.0937108 0.00038247682);
+    Trange        (200.0  480.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.908266  0.00228658  0);
+    Trange        (200.0  480.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6156786;
+        D     -0.00139647;
+        E     0;
+        Tmin  200.0;
+        Tmax  480.9;
+    }
+}
+surfaceTension
+{
+    A     0.051022752;
+    B     0;
+    Tc    739.86;
+    n     1.21275;
+    Tmin  200.0;
+    Tmax  480.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.316259 0.76369636 -0.00045803488 1.0638099e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -545869.5;      // J/mol ideal gas
+    s_298     470.746;      // J/(mol K) absolute
+    vaporisation { dH_298 66361.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylvaleric acid" "pentanoic acid, 2,2-dimethyl-" "valeric acid, 2,2-dimethyl-" "α,α-dimethylvaleric acid" "alpha,alpha-dimethyl valeric acid" ".alpha.,.alpha.-dimethylvaleric acid" "2,2-dimethyl pentanoic acid" "2,2-dimethyl-pentanoic acid" "2,2-dimethylpentanoic acid, pract." "alpha,alpha-dimethylvaleric acid" "BRN 1747703" "2,2-dimethylpentanoicacid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

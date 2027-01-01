@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethylaminobenzoic acid  (C9H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylaminoBenzoicAcid;
+formula     C9H11NO2;
+CAS         89-50-9;
+InChIKey    SPEGUNZOHLFGCL-UHFFFAOYSA-N;
+MW          165.192;      // g/mol
+Tc          813.39;      // K
+Pc          36.115;      // bar
+omega       0.9081;      // -
+Tb          600.84;      // K
+HvapTb      71867.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8275092  2235.8765  -137.135);
+    Trange        (200.0  620.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1503.323 -1.3358114 0.00045273462);
+    Trange        (200.0  600.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2277214  0.00153294  0);
+    Trange        (200.0  600.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.803022;
+        B     3619.5022;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5823334;
+        D     -0.00069528;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.8;
+    }
+}
+surfaceTension
+{
+    A     0.063389539;
+    B     0;
+    Tc    924.36;
+    n     1.14731;
+    Tmin  200.0;
+    Tmax  600.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -308358.0;      // J/mol ideal gas
+    s_298     458.537;      // J/(mol K) absolute
+    vaporisation { dH_298 95628.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.509 0.84742 -0.00055116 1.35e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethylanthranilic acid" "benzoic acid, 2-(ethylamino)-" "2-ethylamino-benzoic acid" "anthranilic acid, n-ethyl-" "benzoic acid,2-(ethylamino)-" "anthranilic acid, n-ethyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

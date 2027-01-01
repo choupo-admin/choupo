@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminobenzoic acid, N-(2-hydroxyethyl)-  (C9H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminobenzoicAcidN2Hydroxyethyl;
+formula     C9H11NO3;
+InChIKey    KULNOANNPOGHQK-UHFFFAOYSA-N;
+MW          181.191;      // g/mol
+Tc          894.69;      // K
+Pc          40.466;      // bar
+omega       1.4699;      // -
+Tb          694.79;      // K
+HvapTb      72316.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2132757  2262.4499  -157.078);
+    Trange        (200.0  714.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1742.5765 -1.8145649 0.00067739834);
+    Trange        (200.0  694.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5908502  0.00096631  0);
+    Trange        (200.0  694.8);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -460349.5;      // J/mol ideal gas
+    s_298     504.148;      // J/(mol K) absolute
+    vaporisation { dH_298 120999.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

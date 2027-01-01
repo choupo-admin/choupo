@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(hydroxymethyl)piperidine  (C6H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Piperidinemethanol;
+formula     C6H13NO;
+CAS         3433-37-2;
+InChIKey    PRAYXGYYVXRDDW-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          674.30;      // K
+Pc          46.151;      // bar
+omega       0.7615;      // -
+Tb          479.86;      // K
+HvapTb      54297.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7251426  1808.2936  -96.6973);
+    Trange        (350.0  499.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1308.7491 -1.0798762 0.00034336224);
+    Trange        (350.0  479.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9124053  0.00212514  0);
+    Trange        (350.0  479.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.604666;
+        B     4487.2261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  479.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.507136;
+        D     -0.0009019;
+        E     0;
+        Tmin  350.0;
+        Tmax  479.9;
+    }
+}
+surfaceTension
+{
+    A     0.051157621;
+    B     0;
+    Tc    738.24;
+    n     0.675171;
+    Tmin  350.0;
+    Tmax  479.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238304.5;      // J/mol ideal gas
+    s_298     403.141;      // J/(mol K) absolute
+    vaporisation { dH_298 68712.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.959 0.7165 -0.0003534 4.67e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidin-2-ylmethanol" "2-piperidinylmethanol" "2-hydroxymethylpiperidine" "piperidin-2-yl-methanol" "2-(hydroxymethyl)piperidine" "2-piperidylmethan-1-ol" "2- piperidinemethanol" "prayxgyyvxrddw-uhfffaoysa-" "l338" "2-piperidine-methanol (2-(hydroxymethyl)-piperidine)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

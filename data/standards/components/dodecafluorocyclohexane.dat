@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecafluorocyclohexane  (C6F12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecafluorocyclohexane;
+formula     C6F12;
+CAS         355-68-0;
+InChIKey    RKIMETXDACNTIE-UHFFFAOYSA-N;
+MW          300.042;      // g/mol
+Tc          456.15;      // K
+Pc          24.411;      // bar
+omega       0.4667;      // -
+Tb          324.67;      // K
+HvapTb      29685.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9401027  1052.3214  -57.2012);
+    Trange        (200.0  344.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3316.5569 -6.4415046 0.0044067549);
+    Trange        (200.0  324.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1213592  0.0019236  0);
+    Trange        (200.0  324.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.441043;
+        B     1365.9786;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.843505;
+        D     -0.00312635;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.7;
+    }
+}
+surfaceTension
+{
+    A     0.21735307;
+    B     0;
+    Tc    499.49;
+    n     3.04624;
+    Tmin  200.0;
+    Tmax  324.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-265.33 2.4564 -0.003499 1.784e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2476430.0;      // J/mol ideal-gas
+    s_298     944.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C_ring; count 6; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4,5,5,6,6-dodecakis(fluoranyl)cyclohexane" "perfluorocyclohexane" "cyclohexane, dodecafluoro-" "1,1,2,2,3,3,4,4,5,5,6,6-dodecafluorocyclohexane" "cyclohexane, dodecafluoro- (8ci)(9ci)" "cyclohexane,1,1,2,2,3,3,4,4,5,5,6,6-dodecafluoro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2385120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

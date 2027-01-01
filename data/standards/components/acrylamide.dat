@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenamide  (C3H5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acrylamide;
+formula     C3H5NO;
+CAS         79-06-1;
+InChIKey    HRPVXLWXLXDGHG-UHFFFAOYSA-N;
+MW          71.079;      // g/mol
+Tc          774.81;      // K
+Pc          55.361;      // bar
+omega       0.4301;      // -
+Tb          511.37;      // K
+HvapTb      56146.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9225854  2155.5929  -72.9596);
+    Trange        (360.0  531.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1487.7766 -1.3765357 0.00047412302);
+    Trange        (360.0  511.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3339293  0.00209897  0);
+    Trange        (360.0  511.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.476728;
+        B     1887.3983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  511.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3026736;
+        D     -0.00101427;
+        E     0;
+        Tmin  360.0;
+        Tmax  511.4;
+    }
+}
+surfaceTension
+{
+    A     0.057136001;
+    B     0;
+    Tc    786.72;
+    n     0.655782;
+    Tmin  360.0;
+    Tmax  511.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.02 0.3027 -0.000187 4.386e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -58610.0;      // J/mol ideal-gas
+    s_298     346.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enamide" "propenamide" "acrylic amide" "ethylenecarboxamide" "acrylic acid amide" "akrylamid" "vinyl amide" "propeneamide" "acrylagel" "optimum" "2-propeneamide" "acrylamide solution" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-250.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

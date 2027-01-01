@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-methoxy-1-tetralone  (C11H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Methoxy1Tetralone;
+formula     C11H12O2;
+CAS         6836-19-7;
+InChIKey    GABLTKRIYDNDIN-UHFFFAOYSA-N;
+MW          176.215;      // g/mol
+Tc          825.68;      // K
+Pc          32.028;      // bar
+omega       0.5843;      // -
+Tb          586.84;      // K
+HvapTb      60950.0;      // J/mol
+Tm          334.79;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.582578  2265.9217  -91.7536);
+    Trange        (334.8  606.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1419.4397 -1.0407575 0.00029470038);
+    Trange        (334.8  586.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2178718  0.00150164  0);
+    Trange        (334.8  586.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.803034;
+        B     2513.2273;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.8;
+        Tmax  586.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.796871;
+        D     -0.00036215;
+        E     0;
+        Tmin  334.8;
+        Tmax  586.8;
+    }
+}
+surfaceTension
+{
+    A     0.05983355;
+    B     0;
+    Tc    902.82;
+    n     1.0011;
+    Tmin  334.8;
+    Tmax  586.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.677725 1.0293296 -0.00074494873 2.1925895e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -239720.0;      // J/mol ideal-gas
+    s_298     370.22;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group CH2CO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH2CO; count 1; } { group CH3O; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-methoxy-3,4-dihydro-2h-naphthalen-1-one" "7-methoxyl-1-tetralone" "1(2h)-naphthalenone, 3,4-dihydro-7-methoxy-" "7-methoxy-2,3,4-trihydronaphthalen-1-one" "3,4-dihydro-7-methoxy-1(2h)-naphthalenone" "3,4-dihydro-7-methoxynaphthalen-1(2h)-one" "7-methoxy-1,2,3,4-tetrahydronaphthalen-1-one" "7-methoxy-3,4-dihydronaphthalen-1(2h)-one" "7-methoxy 1-tetralone" "agn-pc-0d5cfo" "gabltkriydndin-uhfffaoysa-" "7-methoxy-1-oxo-tetralin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.07.021"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-36340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-methyl-6-methylamino-  (C7H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Methyl6Methylamino;
+formula     C7H9N5;
+InChIKey    GRDLXXJSRHDATN-UHFFFAOYSA-N;
+MW          163.184;      // g/mol
+Tc          1016.80;      // K
+Pc          50.948;      // bar
+omega       0.8149;      // -
+Tb          724.38;      // K
+HvapTb      56532.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5048029  2175.6858  -102.595);
+    Trange        (200.0  744.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3310325  0.00137558  0);
+    Trange        (200.0  724.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.392385;
+        B     3973.9653;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

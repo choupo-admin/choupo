@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl bis(hydroxy-methyl)malonate  (C9H16O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylBisHydroxymethylMalonate;
+formula     C9H16O6;
+CAS         20605-01-0;
+InChIKey    WIOHBOKEUIHYIC-UHFFFAOYSA-N;
+MW          220.221;      // g/mol
+Tc          732.15;      // K
+Pc          28.627;      // bar
+omega       1.6095;      // -
+Tb          586.10;      // K
+HvapTb      66598.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7981288  2268.0033  -112.855);
+    Trange        (330.0  606.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1548.8271 -1.2839759 0.00040119364);
+    Trange        (330.0  586.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6857463  0.00144265  0);
+    Trange        (330.0  586.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5137192;
+        D     -0.00055254;
+        E     0;
+        Tmin  330.0;
+        Tmax  586.1;
+    }
+}
+surfaceTension
+{
+    A     0.063778294;
+    B     0;
+    Tc    901.70;
+    n     1.17405;
+    Tmin  330.0;
+    Tmax  586.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.900368 0.91578214 -0.00047182291 6.9731712e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1176860.0;      // J/mol ideal-gas
+    s_298     672.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH_p; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,2-bis(hydroxymethyl)propanedioate" "diethyl 2,2-bis(hydroxymethyl)malonate" "2,2-bis(hydroxymethyl) malonic acid diethyl ester" "diethyl 2,2-bis(hydroxymethyl)propane-1,3-dioate" "diethyl bis(hydroxymetyl)malonate" "wiohbokeuihyic-uhfffaoysa-" "o511" "bis(hydroxymethyl)malonic acid diethyl ester" "1,3-diethyl 2,2-bis(hydroxymethyl)propanedioate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-866640.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Butoxyphenol  (C10H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenolButoxy;
+formula     C10H14O2;
+CAS         132790-71-7;
+InChIKey    KKOWXJFINYUXEE-UHFFFAOYSA-N;
+MW          166.220;      // g/mol
+Tc          712.99;      // K
+Pc          33.999;      // bar
+omega       0.7018;      // -
+Tb          514.08;      // K
+HvapTb      50853.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3981214  1919.5078  -77.0715);
+    Trange        (200.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1315.9438 -1.1411656 0.00038837634);
+    Trange        (200.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2546651  0.00170159  0);
+    Trange        (200.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.481718;
+        B     2441.2913;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.731326;
+        D     -0.00066515;
+        E     0;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension
+{
+    A     0.056866925;
+    B     0;
+    Tc    790.89;
+    n     1.10868;
+    Tmin  200.0;
+    Tmax  514.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -326605.0;      // J/mol ideal gas
+    s_298     521.720;      // J/(mol K) absolute
+    vaporisation { dH_298 69832.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.527 0.96632 -0.00069676 2.116e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butoxyphenol" "o-butoxyphenol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-hydroxy-  (C7H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Hydroxy;
+formula     C7H6N2O;
+InChIKey    SILNNFMWIMZVEQ-UHFFFAOYSA-N;
+MW          134.138;      // g/mol
+Tc          948.18;      // K
+Pc          69.444;      // bar
+omega       0.7125;      // -
+Tb          650.70;      // K
+HvapTb      70956.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5166191  2324.6163  -135.371);
+    Trange        (200.0  670.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0108464  0.00155167  0);
+    Trange        (200.0  650.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.017909;
+        B     3656.5933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

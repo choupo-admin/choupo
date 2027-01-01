@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobiphenyl  (C12H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminobiphenyl;
+formula     C12H11N;
+CAS         92-67-1;
+InChIKey    DMVOXQPQNTYEKQ-UHFFFAOYSA-N;
+MW          169.227;      // g/mol
+Tc          839.13;      // K
+Pc          36.029;      // bar
+omega       0.5524;      // -
+Tb          587.55;      // K
+HvapTb      56588.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2315856  2085.6638  -94.0015);
+    Trange        (330.0  607.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1470.3721 -1.2457497 0.00039580798);
+    Trange        (330.0  587.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2531997  0.0014141  0);
+    Trange        (330.0  587.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.054684;
+        B     2713.9978;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  587.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9809672;
+        D     0.00030811;
+        E     0;
+        Tmin  330.0;
+        Tmax  587.5;
+    }
+}
+surfaceTension
+{
+    A     0.059657265;
+    B     0;
+    Tc    903.92;
+    n     0.722754;
+    Tmin  330.0;
+    Tmax  587.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.872408 1.0790695 -0.00083533231 2.6333766e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   204370.0;      // J/mol ideal-gas
+    s_298     456.02;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-phenylaniline" "4-biphenylamine" "4-aminodiphenyl" "biphenyl-4-ylamine" "xenylamine" "biphenyl-4-amine" "4-biphenylylamine" "[1,1'-biphenyl]-4-amine" "p-aminodiphenyl" "p-biphenylamine" "p-phenylaniline" "p-xenylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=331800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

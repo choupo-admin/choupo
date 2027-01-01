@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydroxycitronellal dimethyl acetal  (C12H26O3, CAS 141-92-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxycitronellalDimethylAcetal;
+formula     C12H26O3;
+CAS         141-92-4;
+InChIKey    QCJVKUULZGKQDG-UHFFFAOYSA-N;
+MW          218.337;      // g/mol
+Tc          777.29;      // K
+Pc          19.287;      // bar
+omega       1.0134;      // -
+Tb          607.07;      // K
+HvapTb      61733.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.434 1.1891 -0.0006156 1.027e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH3O; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "8,8-dimethoxy-2,6-dimethyl-octan-2-ol" "8,8-dimethoxy-2,6-dimethyloctan-2-ol" "laurine dimethyl acetal" "2-octanol, 8,8-dimethoxy-2,6-dimethyl-" "8,8-dimethoxy-2,6-dimethyl-2-octanol" "hydroxycitronellal dma" "octanal, 7-hydroxy-3,7-dimethyl-, dimethyl acetal" "1,1-dimethoxy-3,7-dimethyl-7-octanol" "7-hydroxy-3,7-dimethyloctanal dimethyl acetal" "7-hydroxy-3, dimethyl acetal" "hydroxycitronella dimethyl acetal" "citronellal hydrate dimethylacetal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -726990.0;      // J/mol ideal-gas
+    s_298     638.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-298700.0"; }
+}

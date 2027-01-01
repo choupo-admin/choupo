@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Coproporphyrin I  (C36H38N4O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        coproporphyrinI;
+formula     C36H38N4O8;
+InChIKey    VCCUOZSDXVZCSK-UHFFFAOYSA-N;
+MW          654.720;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

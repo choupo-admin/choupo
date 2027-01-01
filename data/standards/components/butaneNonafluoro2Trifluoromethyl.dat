@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-2-methylbutane  (C5F12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butaneNonafluoro2Trifluoromethyl;
+formula     C5F12;
+CAS         594-91-2;
+InChIKey    MPEFSWGYIJNMCW-UHFFFAOYSA-N;
+MW          288.031;      // g/mol
+Tc          419.94;      // K
+Pc          21.775;      // bar
+omega       0.4529;      // -
+Tb          301.13;      // K
+HvapTb      27694.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9413861  970.94144  -54.4254);
+    Trange        (200.0  321.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3243.1568 -7.0602032 0.0053234747);
+    Trange        (200.0  301.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1137616  0.00204951  0);
+    Trange        (200.0  301.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.259014;
+        B     1080.5712;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  301.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.827514;
+        D     -0.00348115;
+        E     0;
+        Tmin  200.0;
+        Tmax  301.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.566995 1.1716536 -0.0012857058 5.0673424e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2543600.0;      // J/mol ideal-gas
+    s_298     536.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CF3; count 3; } { group CF2; count 1; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 3; } { group CF2; count 1; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,4,4,4-nonakis(fluoranyl)-3-(trifluoromethyl)butane" "perflisopent" "1,1,1,2,2,3,4,4,4-nonafluoro-3-(trifluoromethyl)butane" "butane, 1,1,1,2,3,3,4,4,4-nonafluoro-2-(trifluoromethyl)-" "perflisopent (usan/inn)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2332300.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

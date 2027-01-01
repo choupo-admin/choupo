@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,20-Pregnanedione  (C21H32O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        320Pregnanedione_XMRPGKVKISIQBVCVHNGYJVSA;
+formula     C21H32O2;
+InChIKey    XMRPGKVKISIQBV-CVHNGYJVSA-N;
+MW          316.485;      // g/mol
+Tc          888.72;      // K
+Pc          16.000;      // bar
+omega       0.7650;      // -
+Tb          685.06;      // K
+HvapTb      43986.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8783643  1685.6052  -98.2827);
+    Trange        (200.0  705.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1363802  0.00057682  0);
+    Trange        (200.0  685.1);
+}
+surfaceTension
+{
+    A     0.056355727;
+    B     0;
+    Tc    1053.94;
+    n     1.53139;
+    Tmin  200.0;
+    Tmax  685.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

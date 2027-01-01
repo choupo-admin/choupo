@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl octylamine  (C9H21N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyloctylamine;
+formula     C9H21N;
+CAS         2439-54-5;
+InChIKey    SEGJNMCIMOLEDM-UHFFFAOYSA-N;
+MW          143.274;      // g/mol
+Tc          629.82;      // K
+Pc          23.360;      // bar
+omega       0.6034;      // -
+Tb          460.55;      // K
+HvapTb      44191.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1038912  1543.3011  -83.9711);
+    Trange        (200.0  480.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1103.0367 -1.229271 0.00051933777);
+    Trange        (200.0  460.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.306426  0.00164063  0);
+    Trange        (200.0  460.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.814528;
+        B     1534.7026;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  460.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.513808;
+        D     -0.0015295;
+        E     0;
+        Tmin  200.0;
+        Tmax  460.6;
+    }
+}
+surfaceTension
+{
+    A     0.056882393;
+    B     0;
+    Tc    708.54;
+    n     1.40409;
+    Tmin  200.0;
+    Tmax  460.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172634.5;      // J/mol ideal gas
+    s_298     551.384;      // J/(mol K) absolute
+    vaporisation { dH_298 59085.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.503 0.93504 -0.0005144 1.064e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyloctan-1-amine" "1-octanamine, n-methyl-" "methyl(octyl)amine" "n-methyl-octylamine" "n-methyl-n-octylamine" "n-methyl octylamine" "methyl-n-octylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

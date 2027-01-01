@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adenosine 5'-methylenedi-phosphonate  (C11H17N5O9P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine5MethylenediPhosphonate;
+formula     C11H17N5O9P2;
+InChIKey    OLCWZBFDIYXLAA-IOSLPCCCSA-N;
+MW          425.231;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

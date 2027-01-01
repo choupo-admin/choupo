@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,20-eicosanediol  (C20H42O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        120Eicosanediol;
+formula     C20H42O2;
+CAS         7735-43-5;
+InChIKey    PGMMMHFNKZSYEP-UHFFFAOYSA-N;
+MW          314.554;      // g/mol
+Tc          831.09;      // K
+Pc          11.460;      // bar
+omega       1.0638;      // -
+Tb          677.25;      // K
+HvapTb      60578.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6238586  1897.5942  -152.788);
+    Trange        (380.0  697.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1184.9168 -1.0066825 0.00031043602);
+    Trange        (380.0  677.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2326493  0.00135056  0);
+    Trange        (380.0  677.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.819874;
+        B     4655.3833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  677.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.039797;
+        D     -0.00180515;
+        E     0;
+        Tmin  380.0;
+        Tmax  677.3;
+    }
+}
+surfaceTension
+{
+    A     0.062974074;
+    B     0;
+    Tc    1041.93;
+    n     1.96822;
+    Tmin  380.0;
+    Tmax  677.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.692382 2.2189873 -0.0013172482 3.0399695e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -750920.0;      // J/mol ideal gas
+    s_298     1029.339;      // J/(mol K) absolute
+    vaporisation { dH_298 166528.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 20; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 20; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 20; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosane-1,20-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

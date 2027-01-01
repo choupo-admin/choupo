@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-aminopropyltriethoxysilane  (C9H23NO3Si, CAS 919-30-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Aminopropyltriethoxysilane;
+formula     C9H23NO3Si;
+CAS         919-30-2;
+InChIKey    WYTZZXDRDKSJID-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          221.372;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2O; count 3; } { group CH2NH2; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group O; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-triethoxysilylpropan-1-amine" "(3-aminopropyl)triethoxysilane" "aptes" "1-propanamine, 3-(triethoxysilyl)-" "propylamine, 3-(triethoxysilyl)-" "3-(triethoxysilyl)propan-1-amine" "3-triethoxysilylpropylamine" "silane amg-9" "agm-9" "triethoxy(3-aminopropyl)silane" "gamma-aminopropyltriethoxysilane" "3-(triethoxysilyl)-1-propanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

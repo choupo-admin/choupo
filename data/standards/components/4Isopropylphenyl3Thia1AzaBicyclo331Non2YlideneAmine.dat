@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-isopropylphenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C16H22N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Isopropylphenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C16H22N2S;
+InChIKey    CEVLTMNTRPSLGO-UHFFFAOYSA-N;
+MW          274.426;      // g/mol
+Tc          944.11;      // K
+Pc          20.236;      // bar
+omega       0.7114;      // -
+Tb          709.43;      // K
+HvapTb      71614.0;      // J/mol
+Tm          333.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2351316  2406.7341  -140.381);
+    Trange        (333.6  729.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1390.2302 -1.0881971 0.00031578638);
+    Trange        (333.6  709.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.06.014"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

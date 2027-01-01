@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(2H)-one, 6-methyl-3-methylamino-  (C5H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin52HOne6Methyl3Methylamino;
+formula     C5H8N4O;
+InChIKey    HAJJPXKPVXAQBR-UHFFFAOYSA-N;
+MW          140.146;      // g/mol
+Tc          1041.21;      // K
+Pc          54.465;      // bar
+omega       0.7910;      // -
+Tb          735.77;      // K
+HvapTb      72179.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0575021  2357.2917  -153.98);
+    Trange        (200.0  755.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3597347  0.00118984  0);
+    Trange        (200.0  735.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

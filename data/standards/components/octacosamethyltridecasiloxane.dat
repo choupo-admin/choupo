@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octacosamethyltridecasiloxane  (C28H84O12Si13)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octacosamethyltridecasiloxane;
+formula     C28H84O12Si13;
+InChIKey    XULNCTUGIFTRQN-UHFFFAOYSA-N;
+MW          978.073;      // g/mol
+Tb          710.50;      // K
+HvapTb      74240.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8692532  3079.1865  -77.379);
+    Trange        (200.0  730.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.23157  0.00074405  0);
+    Trange        (200.0  710.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

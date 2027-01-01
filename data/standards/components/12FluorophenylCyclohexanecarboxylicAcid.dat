@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-fluorophenyl)cyclohexanecarboxylic acid  (C13H15FO2, CAS 106795-66-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12FluorophenylCyclohexanecarboxylicAcid;
+formula     C13H15FO2;
+CAS         106795-66-8;
+InChIKey    ODLLDVJLQPBPPC-UHFFFAOYSA-N;
+MW          222.259;      // g/mol
+Tc          936.54;      // K
+Pc          29.030;      // bar
+omega       0.8047;      // -
+Tb          693.27;      // K
+HvapTb      63095.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-133.44 1.577 -0.00135016 4.853e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group C; count 1; } { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group C_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-fluorophenyl)cyclohexane-1-carboxylic acid" "cyclohexanecarboxylicacid, 1-(2-fluorophenyl)-" "2-fluorophenylcyclohexyl carboxylic acid" "1-(2-fluorophenyl)cyclohexanecarboxylicacid" "1-(2-fluorophenyl)cyclohexanecarboxylic acid, 98%" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -563410.0;      // J/mol ideal-gas
+    s_298     673.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-358400.0"; }
+}

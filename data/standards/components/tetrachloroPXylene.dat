@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrachloro-3,6-dimethylbenzene  (C8H6Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrachloroPXylene;
+formula     C8H6Cl4;
+CAS         877-10-1;
+InChIKey    CTSQZGJZQUVGBQ-UHFFFAOYSA-N;
+MW          243.936;      // g/mol
+Tc          787.90;      // K
+Pc          28.354;      // bar
+omega       0.5239;      // -
+Tb          559.57;      // K
+HvapTb      48931.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0026642  1957.1298  -69.9107);
+    Trange        (440.0  579.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.208577;
+        B     2188.1724;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  559.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.03206;
+        D     -0.0006103;
+        E     0;
+        Tmin  440.0;
+        Tmax  559.6;
+    }
+}
+surfaceTension
+{
+    A     0.047809955;
+    B     0;
+    Tc    860.87;
+    n     0.789809;
+    Tmin  440.0;
+    Tmax  559.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.0630734 0.88578314 -0.00073680201 2.4991106e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -77448.0;      // J/mol ideal gas
+    s_298     445.095;      // J/(mol K) absolute
+    vaporisation { dH_298 70619.0; }
+}
+groups
+{
+    unifac ( { group ACCH3; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4,5-tetrakis(chloranyl)-3,6-dimethyl-benzene" "1,2,4,5-tetrachloro-3,6-dimethylbenzene" "2,3,5,6-tetrachloro-p-xylene" "1,2,4,5-tetrachlorodimethylbenzene" "1,2,4,5-tetrachloroxylene" "2,5,6-tetrachloro-p-xylene" "p-xylene,3,5,6-tetrachloro-" "1,4,5-tetrachlorodimethylbenzene" "p-xylene, 2,3,5,6-tetrachloro" "1,4,5-tetrachloro-3,6-dimethylbenzene" "benzene,2,4,5-tetrachloro-3,6-dimethyl-" "p-xylene, 2,3,5,6-tetrachloro- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

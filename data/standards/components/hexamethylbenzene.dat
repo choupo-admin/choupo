@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexamethylbenzene  (C12H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexamethylbenzene;
+formula     C12H18;
+CAS         87-85-4;
+InChIKey    YUWFEBAXEOLKSG-UHFFFAOYSA-N;
+MW          162.276;      // g/mol
+Tc          750.59;      // K
+Pc          22.376;      // bar
+omega       0.4839;      // -
+Tb          539.98;      // K
+HvapTb      52319.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2601804  1931.2015  -86.054);
+    Trange        (440.0  560.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1160.9636 -0.69556853 0.00016544341);
+    Trange        (440.0  540.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3276695  0.00132599  0);
+    Trange        (440.0  540.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.834653;
+        B     2352.7407;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  540.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9162454;
+        D     -0.00035288;
+        E     0;
+        Tmin  440.0;
+        Tmax  540.0;
+    }
+}
+surfaceTension
+{
+    A     0.037064335;
+    B     0;
+    Tc    830.73;
+    n     0.486148;
+    Tmin  440.0;
+    Tmax  540.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.57 0.76752 -0.000325 3.26e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -111830.0;      // J/mol ideal-gas
+    s_298     486.15;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACCH3; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexamethylbenzene" "mellitene" "benzene, hexamethyl-" "1,2,3,4,5,6-hexamethyl-benzene" "benzene, 1,2,3,4,5,6-hexamethyl-" "hexamethylbenzol" "benzene,hexamethyl" "agn-pc-0cozl2" "1,2,3,4,5,6-hexamethylcyclohexane-1,2,3,4,5,6-hexaide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800091s"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=114420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

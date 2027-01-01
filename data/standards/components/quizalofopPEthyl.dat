@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quizalofop-p-ethyl  (C19H17ClN2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quizalofopPEthyl;
+formula     C19H17ClN2O4;
+InChIKey    OSUHJPCHFDQAIT-GFCCVEGCSA-N;
+MW          372.805;      // g/mol
+Tc          899.18;      // K
+Pc          20.001;      // bar
+omega       1.1857;      // -
+Tb          711.89;      // K
+HvapTb      73229.0;      // J/mol
+Tm          348.76;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3286287  2475.9868  -139.133);
+    Trange        (348.8  731.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1585.8849 -1.3706291 0.00042765691);
+    Trange        (348.8  711.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.149092  0.00098526  0);
+    Trange        (348.8  711.9);
+}
+surfaceTension
+{
+    A     0.06600408;
+    B     0;
+    Tc    1095.22;
+    n     1.9036;
+    Tmin  348.8;
+    Tmax  711.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b01181"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

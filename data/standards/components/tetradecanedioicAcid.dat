@@ -1,0 +1,109 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,12-dodecanedicarboxylic acid  (C14H26O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecanedioicAcid;
+formula     C14H26O4;
+CAS         821-38-5;
+InChIKey    HQHCYKULIHKCEB-UHFFFAOYSA-N;
+MW          258.358;      // g/mol
+Tc          862.00;      // K
+Pc          19.000;      // bar
+omega       0.7048;      // -
+Tb          650.42;      // K
+HvapTb      85897.8;      // J/mol
+Tm          397.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0453861  2394.7558  -175.24);
+    Trange        (397.3  670.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1411.814 -1.3302792 0.00044495336);
+    Trange        (397.3  650.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8615347  0.00131616  0);
+    Trange        (397.3  650.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.110274;
+        B     3974.6519;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  397.3;
+        Tmax  650.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.053378;
+        D     -0.0019768;
+        E     0;
+        Tmin  397.3;
+        Tmax  650.4;
+    }
+}
+surfaceTension
+{
+    A     0.050303097;
+    B     0;
+    Tc    862.00;
+    n     1.04888;
+    Tmin  397.3;
+    Tmax  650.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.015988 1.4630929 -0.00085821565 1.8814674e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1022002.0;      // J/mol ideal gas
+    s_298     825.301;      // J/(mol K) absolute
+    vaporisation { dH_298 269778.8; }
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 12; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,12-dodecanedicarboxylic acid" "tetradecane-1,14-dioic acid" "1,14-tetradecanedioic acid" "dodecanedicarboxylic acid" "1,12-dodecanedicarboxylicacid" "dodecamethylenedicarboxylic acid" "tetradecanedicarboxylate" "1,14-tetradecanedioate" "tetradecane-1,14-dioate" "dodecamethylenedicarboxylate" "tetradecanedicarboxylic acid" "1,12-dodecanedicarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0498356"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.12.011"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

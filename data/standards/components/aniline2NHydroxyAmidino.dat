@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-(N-hydroxy)amidino-  (C7H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2NHydroxyAmidino;
+formula     C7H9N3O;
+InChIKey    CFZHYRNQLHEHJS-UHFFFAOYSA-N;
+MW          151.169;      // g/mol
+Tb          675.09;      // K
+HvapTb      69190.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.275716  2299.2192  -136.631);
+    Trange        (200.0  695.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1932.556 -2.3587134 0.00099728062);
+    Trange        (200.0  675.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3357849  0.00127061  0);
+    Trange        (200.0  675.1);
+}
+surfaceTension
+{
+    A     0.10456487;
+    B     0;
+    Tc    1038.60;
+    n     1.77166;
+    Tmin  200.0;
+    Tmax  675.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

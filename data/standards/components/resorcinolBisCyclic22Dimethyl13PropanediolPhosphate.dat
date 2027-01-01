@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: resorcinol bis(cyclic 2,2-dimethyl-1,3-propanediol phosphate)  (C16H24O8P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        resorcinolBisCyclic22Dimethyl13PropanediolPhosphate;
+formula     C16H24O8P2;
+InChIKey    HYLOAGAAKOBFIC-UHFFFAOYSA-N;
+MW          406.308;      // g/mol
+Tm          438.53;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4042558  0.00080557  0);
+    Trange        (438.5  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00695"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-carboxy-  (C6H4N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Carboxy;
+formula     C6H4N4O2;
+InChIKey    QAJJXAGDCARCHD-UHFFFAOYSA-N;
+MW          164.124;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

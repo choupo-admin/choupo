@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, amide, carbobenzoxy-L-prolyl-L-histidyl-  (C21H26N6O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineAmideCarbobenzoxyLProlylLHistidyl;
+formula     C21H26N6O5;
+InChIKey    ZPTWIIJWPCVZNH-IRXDYDNUSA-N;
+MW          442.476;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

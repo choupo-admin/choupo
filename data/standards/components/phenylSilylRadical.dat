@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl silyl radical  (C6H7Si, CAS 72975-30-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylSilylRadical;
+formula     C6H7Si;
+CAS         72975-30-5;
+InChIKey    JAZKZOWBOMBYIX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+role        gasOnly;
+MW          107.207;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenyl-$l^{3}-silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

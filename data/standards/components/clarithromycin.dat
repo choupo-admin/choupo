@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Clarithromycin  (C38H69NO13)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        clarithromycin;
+formula     C38H69NO13;
+InChIKey    AGOYDEPGAOXOCK-KCBOHYOISA-N;
+MW          747.964;      // g/mol
+Tb          743.40;      // K
+HvapTb      14313.9;      // J/mol
+Tm          498.85;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.0089259  743.91528  -1.86798);
+    Trange        (498.9  763.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.01.018"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

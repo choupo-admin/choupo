@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-piperidinecarboxamide  (C6H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isonipecotamide;
+formula     C6H12N2O;
+CAS         39546-32-2;
+InChIKey    DPBWFNDFMCCGGJ-UHFFFAOYSA-N;
+MW          128.175;      // g/mol
+Tc          850.71;      // K
+Pc          47.959;      // bar
+omega       0.5991;      // -
+Tb          587.65;      // K
+HvapTb      66286.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8016713  2294.1067  -109.31);
+    Trange        (420.0  607.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1492.2341 -1.2638194 0.00039343198);
+    Trange        (420.0  587.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.014841  0.00161516  0);
+    Trange        (420.0  587.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.467209;
+        B     3660.2551;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  587.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.476507;
+        D     -0.00076565;
+        E     0;
+        Tmin  420.0;
+        Tmax  587.7;
+    }
+}
+surfaceTension
+{
+    A     0.056636809;
+    B     0;
+    Tc    904.08;
+    n     0.722716;
+    Tmin  420.0;
+    Tmax  587.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.3117626 0.61447477 -0.00035881834 7.4431452e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -225898.5;      // J/mol ideal gas
+    s_298     392.166;      // J/(mol K) absolute
+    vaporisation { dH_298 89804.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidine-4-carboxamide" "4-piperidinecarboxamide" "hexahydroisonicotinamide" "piperidin-4-carboxamid" "piperidine-4-carboxylicacidamide" "piperidine-4-carboxylic acid amide" "iso nipecotamide" "isonipectoamide" "hexahydroisonicotinamide; isonipecotamide" "i360" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

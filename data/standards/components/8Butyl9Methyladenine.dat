@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-butyl-9-methyladenine  (C10H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Butyl9Methyladenine;
+formula     C10H15N5;
+InChIKey    JFCYCQASEVVDPD-UHFFFAOYSA-N;
+MW          205.265;      // g/mol
+Tc          926.13;      // K
+Pc          36.290;      // bar
+omega       0.9956;      // -
+Tb          691.19;      // K
+HvapTb      58606.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7431802  2179.9844  -107.909);
+    Trange        (200.0  711.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6256359  0.00127573  0);
+    Trange        (200.0  691.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.25345;
+        B     4349.5845;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  691.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

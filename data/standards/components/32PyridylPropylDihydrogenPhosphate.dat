@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-Pyridyl)propyl dihydrogen phosphate  (C8H12NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        32PyridylPropylDihydrogenPhosphate;
+formula     C8H12NO4P;
+InChIKey    JTTIHXDWUSOZQU-UHFFFAOYSA-N;
+MW          217.161;      // g/mol
+Tb          649.24;      // K
+HvapTb      72781.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.579749  2319.7276  -142.088);
+    Trange        (200.0  669.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1729.19 -1.7986317 0.00067965717);
+    Trange        (200.0  649.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.589253 0.65220312 -0.00033325141 4.4321e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

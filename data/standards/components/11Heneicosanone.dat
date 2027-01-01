@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-heneicosanone  (C21H42O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Heneicosanone;
+formula     C21H42O;
+CAS         19781-72-7;
+InChIKey    DOACSXJVHDTDSG-UHFFFAOYSA-N;
+MW          310.566;      // g/mol
+Tc          808.20;      // K
+Pc          9.945;      // bar
+omega       0.8837;      // -
+Tb          655.46;      // K
+HvapTb      66462.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1553191  2130.9855  -141.921);
+    Trange        (340.0  675.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1093.2904 -0.95051727 0.00030246012);
+    Trange        (340.0  655.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1193278  0.00125067  0);
+    Trange        (340.0  655.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.441061;
+        B     2301.2332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  655.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4907182;
+        D     -0.00123414;
+        E     0;
+        Tmin  340.0;
+        Tmax  655.5;
+    }
+}
+surfaceTension
+{
+    A     0.050131389;
+    B     0;
+    Tc    1008.40;
+    n     1.73163;
+    Tmin  340.0;
+    Tmax  655.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.588607 2.3142324 -0.0014217371 3.4819025e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -591983.5;      // J/mol ideal gas
+    s_298     998.113;      // J/(mol K) absolute
+    vaporisation { dH_298 113830.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "henicosan-11-one" "di-n-decyl ketone" "didecyl ketone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

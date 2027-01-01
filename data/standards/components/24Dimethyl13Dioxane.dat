@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dimethyl-1,3-dioxane  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dimethyl13Dioxane;
+formula     C6H12O2;
+CAS         766-20-1;
+InChIKey    VREPYGYMOSZTKJ-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          592.94;      // K
+Pc          37.180;      // bar
+omega       0.3186;      // -
+Tb          393.99;      // K
+HvapTb      36926.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1434689  1377.9058  -60.9843);
+    Trange        (200.0  414.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1323.4247 -1.490579 0.00064945285);
+    Trange        (200.0  394.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9251851  0.00148316  0);
+    Trange        (200.0  394.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.591022;
+        B     1374.1235;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  394.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3770694;
+        D     -0.00214593;
+        E     0;
+        Tmin  200.0;
+        Tmax  394.0;
+    }
+}
+surfaceTension
+{
+    A     0.078961697;
+    B     0;
+    Tc    606.14;
+    n     1.56315;
+    Tmin  200.0;
+    Tmax  394.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.6052405 0.61101972 -0.00036577173 8.449476e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH-O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3-dioxane, 2,4-dimethyl-" "2,4-dimethyl-m-dioxane" "m-dioxane, 2,4-dimethyl-" "cis-2,4-dimethyl-1,3-dioxane" "2,4-dimethyl-[1,3]dioxane" "1,3-dioxane,2,4-dimethyl-" "trans-2,4-dimethyl-1,3-dioxane" "m-dioxane, 2,4-dimethyl- (8ci)" "m-dioxane, 2,4-dimethyl-, trans-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

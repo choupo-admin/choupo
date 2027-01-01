@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-butanetricarboxylic acid  (C7H10O6, CAS 923-42-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124ButanetricarboxylicAcid;
+formula     C7H10O6;
+CAS         923-42-2;
+InChIKey    LOGBRYZYTBQBTB-UHFFFAOYSA-N;
+MW          190.151;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.643 0.8271 -0.000578 1.556e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,2,4-tricarboxylic acid" "1,4-butanetricarboxylic acid" "carboxylate, 42" "1,2,4-tricarboxybutane" "3-carboxyhexanedioic acid" "3-carboxy-hexanedioic acid" "1,2,4-butanetricarboxylicacid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1243900.0;      // J/mol ideal-gas
+    s_298     578.53;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1026110.0"; }
+}

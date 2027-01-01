@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formic acid-d2  (CD2O2, CAS 920-42-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        formicAcidD2;
+formula     CD2O2;
+CAS         920-42-3;
+InChIKey    BDAGIHXWWSANSR-PFUFQJKNSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          48.037;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "deuterio deuteriomethanoate" "deuterio deuterioformate" "(2h)formic (2)acid" "de490" "formic acid-d2 >99.0 atom % d (95% in d2o)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

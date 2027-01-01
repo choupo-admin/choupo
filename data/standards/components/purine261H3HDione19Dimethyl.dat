@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine-2,6(1H,3H)-dione, 1,9-dimethyl-  (C7H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine261H3HDione19Dimethyl;
+formula     C7H8N4O2;
+InChIKey    XKZALMBJTMJPFU-UHFFFAOYSA-N;
+MW          180.167;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

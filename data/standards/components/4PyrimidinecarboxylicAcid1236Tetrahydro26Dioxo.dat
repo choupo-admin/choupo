@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyrimidinecarboxylic acid, 1,2,3,6-tetrahydro-2,6-dioxo-  (C5H4N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4PyrimidinecarboxylicAcid1236Tetrahydro26Dioxo;
+formula     C5H4N2O4;
+InChIKey    PXQPEWDEAKTCGB-UHFFFAOYSA-N;
+MW          156.097;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

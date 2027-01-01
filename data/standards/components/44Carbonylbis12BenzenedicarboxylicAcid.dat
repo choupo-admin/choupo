@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Carbonylbis(1,2-benzenedicarboxylic acid)  (C17H10O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44Carbonylbis12BenzenedicarboxylicAcid;
+formula     C17H10O9;
+InChIKey    UITKHKNFVCYWNG-UHFFFAOYSA-N;
+MW          358.258;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

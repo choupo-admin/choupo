@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, (chloromethyl)ethoxydimethyl-  (C5H13ClOSi, CAS 13508-53-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneChloromethylEthoxydimethyl;
+formula     C5H13ClOSi;
+CAS         13508-53-7;
+InChIKey    IGMQAYXTTRYCPZ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          152.693;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl-ethoxy-dimethyl-silane" "(chloromethyl)dimethylethoxysilane" "(chloromethyl)ethoxydimethylsilane" "chloromethyl-ethoxy-dimethylsilane" "silane, dimethylchloromethylethoxy-" "dimethyl-chlormethyl-ethoxysilan" "silane, (dimethyl(chloromethyl)ethoxy)-" "silane, [dimethyl(chloromethyl)ethoxy]-" "silane,(chloromethyl)ethoxydimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

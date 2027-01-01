@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylmethanol  (C19H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylmethanol;
+formula     C19H16O;
+CAS         76-84-6;
+InChIKey    LZTRCELOJRDYMQ-UHFFFAOYSA-N;
+MW          260.336;      // g/mol
+Tc          870.50;      // K
+Pc          26.625;      // bar
+omega       0.9844;      // -
+Tb          662.63;      // K
+HvapTb      63010.3;      // J/mol
+Tm          435.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1025232  2239.0917  -116.085);
+    Trange        (435.2  682.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7172986  0.00107911  0);
+    Trange        (435.2  662.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.256026;
+        B     3301.1816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.2;
+        Tmax  662.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1817906;
+        D     0.00056503;
+        E     0;
+        Tmin  435.2;
+        Tmax  662.6;
+    }
+}
+surfaceTension
+{
+    A     0.050968683;
+    B     0;
+    Tc    1019.43;
+    n     0.999476;
+    Tmin  435.2;
+    Tmax  662.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-135.28 1.7319 -0.0013056 3.731e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   113120.0;      // J/mol ideal-gas
+    s_298     588.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 15; } { group AC; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 15; } { group AC; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group dCH_ring; count 15; } { group dC_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trityl alcohol" "triphenylcarbinol" "tritanol" "methanol, triphenyl-" "triphenyl-methanol" "triphenylmethyl alcohol" "benzenemethanol, .alpha.,.alpha.-diphenyl-" "triphenylmethan-1-ol" "triphenyl methanol" "tri(phenyl)methanol" "methanol, triphenyl- (8ci)" "lztrcelojrdymq-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.02.010"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=312350.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

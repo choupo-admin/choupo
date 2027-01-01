@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2-trimethylcyclopropene  (C6H10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        133Trimethylcyclopropene;
+formula     C6H10;
+CAS         3664-56-0;
+InChIKey    MRLAULBRWNYTDV-UHFFFAOYSA-N;
+MW          82.146;      // g/mol
+Tc          496.61;      // K
+Pc          39.160;      // bar
+omega       0.2302;      // -
+Tb          320.72;      // K
+HvapTb      28874.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9121155  1040.771  -54.2955);
+    Trange        (200.0  340.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1151.9185 -1.6700509 0.00091402816);
+    Trange        (200.0  320.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5657659  0.00162245  0);
+    Trange        (200.0  320.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.587757;
+        B     729.09247;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  320.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3487602;
+        D     -0.00278079;
+        E     0;
+        Tmin  200.0;
+        Tmax  320.7;
+    }
+}
+surfaceTension
+{
+    A     0.093073669;
+    B     0;
+    Tc    496.61;
+    n     1.72264;
+    Tmin  200.0;
+    Tmax  320.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.570412 0.64144288 -0.00045325838 1.350726e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   88843.0;      // J/mol ideal gas
+    s_298     335.475;      // J/(mol K) absolute
+    vaporisation { dH_298 29786.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopropene-1,3,3-trimethyl" "cyclopropene, 1,3,3-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloroform-d  (CDCl3, CAS 865-49-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloroformD;
+formula     CDCl3;
+CAS         865-49-6;
+InChIKey    HEDRZPFGACZZDS-MICDWDOJSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          120.375;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CHCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(chloranyl)-deuterio-methane" "deuterochloroform" "methane-d, trichloro-" "chloroform, deutero-" "chloroform- d" "trichloromethane-d" "(2h)chloroform" "deuterated chloroform" "trichloro(deuterio)methane" "de38a" "chloroform, deuterated, 99%" ""chloroform-d ""100%"" >99.96 atom % d"" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

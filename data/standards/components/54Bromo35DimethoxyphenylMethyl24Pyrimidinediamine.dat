@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-[(4-bromo-3,5-dimethoxyphenyl)methyl]-2,4-pyrimidinediamine  (C13H15BrN4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        54Bromo35DimethoxyphenylMethyl24Pyrimidinediamine;
+formula     C13H15BrN4O2;
+InChIKey    BFCRRLMMHNLSCP-UHFFFAOYSA-N;
+MW          339.193;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

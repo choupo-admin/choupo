@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiirane, 2-(trimethylsilyl)-  (C5H12SSi, CAS 114693-68-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiirane2Trimethylsilyl;
+formula     C5H12SSi;
+CAS         114693-68-4;
+InChIKey    KNMJTOGLWMTLIV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          132.296;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 1; } { group Si; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(thiiran-2-yl)silane" "thiirane,2-(trimethylsilyl)-" "silane,trimethylthiiranyl- (9ci); silane, trimethylthiiranyl-, (?a'a a'a currency)-; thiirane, silane deriv." );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

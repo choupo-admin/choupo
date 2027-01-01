@@ -1,0 +1,105 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-1,1-difluoroethane  (C2H3ClF2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro11Difluoroethane;
+formula     C2H3ClF2;
+CAS         75-68-3;
+InChIKey    BHNZEZWIUMJCGF-UHFFFAOYSA-N;
+MW          100.492;      // g/mol
+Tc          410.30;      // K
+Pc          40.540;      // bar
+omega       0.2117;      // -
+Tb          262.69;      // K
+HvapTb      23602.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1761852  973.51805  -29.2564);
+    Trange        (200.0  282.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2322.5889 -5.0508422 0.0038838156);
+    Trange        (200.0  262.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.314899  0.00170989  0);
+    Trange        (200.0  262.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.792294;
+        B     769.71558;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  262.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.555256;
+        D     -0.0034748;
+        E     0;
+        Tmin  200.0;
+        Tmax  262.7;
+    }
+}
+surfaceTension
+{
+    A     0.27498066;
+    B     0;
+    Tc    410.30;
+    n     2.6883;
+    Tmin  200.0;
+    Tmax  262.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.67 0.35002 -0.00031 1.047e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501320.0;      // J/mol ideal-gas
+    s_298     291.86;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CClF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group C; count 1; } { group F; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-1,1-bis(fluoranyl)ethane" "chlorodifluoroethane" "hcfc-142b" "ethane, 1-chloro-1,1-difluoro-" "propellant 142b" "freon 142b" "fluorocarbon 142b" "genetron 142b" "isotron 142b" "gentron 142b" "fluorocarbon fc142b" "monochlorodifluoroethane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    Pc { origin measured; source "doi:10.1021/je0201976"; confidence measured; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-432750.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

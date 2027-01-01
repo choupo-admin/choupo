@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyltrimethoxysilane  (C6H14O3Si, CAS 2551-83-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyltrimethoxysilane;
+formula     C6H14O3Si;
+CAS         2551-83-9;
+InChIKey    LFRDHGNFBLIJIY-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          162.26;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(prop-2-enyl)silane" "allyl(trimethoxy)silane" "silane, trimethoxy-2-propenyl-" "silane, trimethoxy-2-propen-1-yl-" "silane, allyltrimethoxy-" "z 6825;silane,allyltrimethoxy- (7ci,8ci);silane, trimethoxy-2-propenyl- (9ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

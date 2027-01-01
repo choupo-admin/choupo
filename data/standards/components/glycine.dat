@@ -32,8 +32,39 @@ standardThermochemistry
     referenceState     pureSolid;
 }
 
+CAS         56-40-6;
+InChIKey    DHMQDGOQFOQNFH-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.347574;
+        B     2031.9686;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  503.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.452572 0.26916663 -0.00012508967 9.9248808e-09);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
     dHf_298
     {
         origin        literature;

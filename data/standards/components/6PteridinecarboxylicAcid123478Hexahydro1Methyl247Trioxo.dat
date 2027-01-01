@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Pteridinecarboxylic acid, 1,2,3,4,7,8-hexahydro-1-methyl-2,4,7-trioxo-  (C8H6N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6PteridinecarboxylicAcid123478Hexahydro1Methyl247Trioxo;
+formula     C8H6N4O5;
+InChIKey    YOUXYGIGRNSIPM-UHFFFAOYSA-N;
+MW          238.159;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

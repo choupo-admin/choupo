@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethylphenyl acridine-9-carboxylate  (C22H17NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DimethylphenylAcridine9Carboxylate;
+formula     C22H17NO2;
+InChIKey    WMOATSCHGBISPU-UHFFFAOYSA-N;
+MW          327.383;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0505179  0.00083288  0);
+    Trange        (470.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.881094;
+        B     4180.8848;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.067856815;
+    B     0;
+    Tc    1153.85;
+    n     2.0674;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.72302 1.9825844 -0.0015322169 4.7648273e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

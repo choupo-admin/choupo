@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tri-tert-butylmethane  (C13H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triTButylmethane;
+formula     C13H28;
+CAS         35660-96-9;
+InChIKey    LVLOQIPOJWLAEB-UHFFFAOYSA-N;
+MW          184.367;      // g/mol
+Tc          654.35;      // K
+Pc          17.347;      // bar
+omega       0.3295;      // -
+Tb          467.85;      // K
+HvapTb      42590.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8795669  1476.4954  -86.7036);
+    Trange        (360.0  487.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (982.43366 -0.81336388 0.00025946416);
+    Trange        (360.0  467.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4695995  0.00172043  0);
+    Trange        (360.0  467.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.634353;
+        B     1633.4731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  467.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0187494;
+        D     -0.00103348;
+        E     0;
+        Tmin  360.0;
+        Tmax  467.8;
+    }
+}
+surfaceTension
+{
+    A     0.035043391;
+    B     0;
+    Tc    719.77;
+    n     0.936093;
+    Tmin  360.0;
+    Tmax  467.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.634 1.4630915 -0.00090486435 2.2675285e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -323573.0;      // J/mol ideal gas
+    s_298     545.996;      // J/(mol K) absolute
+    vaporisation { dH_298 51079.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 9; } { group CH; count 1; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group CH; count 1; } { group C; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 9; } { group CH; count 1; } { group C; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-tert-butyl-2,2,4,4-tetramethyl-pentane" "3-tert-butyl-2,2,4,4-tetramethylpentane" "pentane, 3-(1,1-dimethylethyl)-2,2,4,4-tetramethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

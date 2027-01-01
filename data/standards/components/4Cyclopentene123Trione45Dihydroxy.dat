@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Cyclopentene-1,2,3-trione, 4,5-dihydroxy-  (C5H2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyclopentene123Trione45Dihydroxy;
+formula     C5H2O5;
+InChIKey    RBSLJAJQOVYTRQ-UHFFFAOYSA-N;
+MW          142.066;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-ethylpentylamine  (C7H17N, CAS 17839-26-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylpentylamine;
+formula     C7H17N;
+CAS         17839-26-8;
+InChIKey    ICVFPLUSMYSIFO-UHFFFAOYSA-N;
+MW          115.22;      // g/mol
+Tc          579.24;      // K
+Pc          28.384;      // bar
+omega       0.5050;      // -
+Tb          409.93;      // K
+HvapTb      37612.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.685 0.74504 -0.0004056 8.26e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethylpentan-1-amine" "1-pentanamine, n-ethyl-" "pentylamine, n-ethyl-" "ethyl ((pentyl)amine" "pentylamine,n-ethyl- (6ci,8ci); ethylamylamine; n-ethylpentylamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -134340.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     469.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97450.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaether  (C16H34O5, CAS 112-98-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaether;
+formula     C16H34O5;
+CAS         112-98-1;
+InChIKey    MQGIBEAIDUOVOH-UHFFFAOYSA-N;
+MW          306.443;      // g/mol
+Tc          841.30;      // K
+Pc          12.407;      // bar
+omega       1.0001;      // -
+Tb          677.78;      // K
+HvapTb      63260.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (115.844 1.20784 -0.0002916 -9.48e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 14; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2-[2-[2-(2-butoxyethoxy)ethoxy]ethoxy]ethoxy]butane" "dibutoxy tetraglycol" "5,8,11,14,17-pentaoxaheneicosane" "tetraethylene glycol dibutyl ether" "dibutylether tetraethylenglykolu" "ether,bis[2-(2-butoxyethoxy)ethyl]; pentaether; tetraethylene glycol dibutyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1034670.0;      // J/mol ideal-gas
+    s_298     835.61;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-441160.0"; }
+}

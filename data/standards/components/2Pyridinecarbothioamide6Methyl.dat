@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarbothioamide, 6-methyl-  (C7H8N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarbothioamide6Methyl;
+formula     C7H8N2S;
+InChIKey    USBNVICEAWQVGN-UHFFFAOYSA-N;
+MW          152.215;      // g/mol
+Tb          541.47;      // K
+HvapTb      53898.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4228358  2031.879  -81.4689);
+    Trange        (200.0  561.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1588.1457 -1.3664522 0.00045867513);
+    Trange        (200.0  541.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0337115  0.00157126  0);
+    Trange        (200.0  541.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.289347;
+        B     2609.6897;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.5;
+    }
+}
+surfaceTension
+{
+    A     0.065958602;
+    B     0;
+    Tc    833.03;
+    n     0.925554;
+    Tmin  200.0;
+    Tmax  541.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

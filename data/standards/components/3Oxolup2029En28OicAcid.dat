@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-oxolup-20(29)-en-28-oic acid  (C30H46O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Oxolup2029En28OicAcid;
+formula     C30H46O3;
+InChIKey    SLJTWDNVZKIDAU-KZLQVGROSA-N;
+MW          454.695;      // g/mol
+Tm          530.49;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9207752  -0.00052878  0);
+    Trange        (530.5  560.5);
+}
+surfaceTension
+{
+    A     0.05673849;
+    B     0;
+    Tc    1153.85;
+    n     2.41028;
+    Tmin  530.5;
+    Tmax  560.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.5b00122"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

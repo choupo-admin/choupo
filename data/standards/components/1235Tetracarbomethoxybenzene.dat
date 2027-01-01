@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,5-tetracarbomethoxybenzene  (C14H14O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1235Tetracarbomethoxybenzene;
+formula     C14H14O8;
+InChIKey    RVSRYSJPDKQMMZ-UHFFFAOYSA-N;
+MW          310.258;      // g/mol
+Tc          851.99;      // K
+Pc          19.648;      // bar
+omega       1.1644;      // -
+Tb          674.07;      // K
+HvapTb      70627.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3766056  2353.0506  -135.728);
+    Trange        (390.0  694.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1761.739 -1.7460846 0.00060418126);
+    Trange        (390.0  674.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9097535  0.00123737  0);
+    Trange        (390.0  674.1);
+}
+surfaceTension
+{
+    A     0.06748975;
+    B     0;
+    Tc    1037.04;
+    n     1.66733;
+    Tmin  390.0;
+    Tmax  674.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

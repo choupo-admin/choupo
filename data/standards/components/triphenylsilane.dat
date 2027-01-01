@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylsilane  (C18H15Si, CAS 789-25-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylsilane;
+formula     C18H15Si;
+CAS         789-25-3;
+InChIKey    BZLZKLMROPIZSR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          259.403;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group dCH_ring; count 15; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triphenylsilicon" "silane, triphenyl-" "benzene, 1,1',1''-silylidynetris-" "triphenyl silane" "tri(phenyl)silane" "tri(phenyl)silicon" "akqnyqdsidkvjz-uhfffaoysa-" "m998" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

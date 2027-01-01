@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisobutyl oxalate  (C10H18O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisobutylOxalate;
+formula     C10H18O4;
+CAS         2050-61-5;
+InChIKey    GJRRTUSXQPXVES-UHFFFAOYSA-N;
+MW          202.250;      // g/mol
+Tc          675.05;      // K
+Pc          21.593;      // bar
+omega       0.7310;      // -
+Tb          506.00;      // K
+HvapTb      52902.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7029071  2044.3471  -70.7732);
+    Trange        (200.0  526.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1300.8547 -1.1523447 0.0003998701);
+    Trange        (200.0  506.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4939519  0.00147492  0);
+    Trange        (200.0  506.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.856528;
+        B     2153.804;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5918848;
+        D     -0.00131331;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.0;
+    }
+}
+surfaceTension
+{
+    A     0.056975031;
+    B     0;
+    Tc    778.46;
+    n     1.43073;
+    Tmin  200.0;
+    Tmax  506.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.71573928 1.0329115 -0.0005967364 1.2515753e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -859351.0;      // J/mol ideal gas
+    s_298     632.589;      // J/(mol K) absolute
+    vaporisation { dH_298 64114.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-methylpropyl) ethanedioate" "bis(2-methylpropyl) oxalate" "bis(2-methylpropyl)oxalate" "oxalic acid, bis(isobutyl) ester" "ethanedioic acid,1,2-bis(2-methylpropyl) ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

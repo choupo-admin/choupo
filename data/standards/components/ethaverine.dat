@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethaverine  (C24H29NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethaverine;
+formula     C24H29NO4;
+InChIKey    ZOWYFYXTIWQBEP-UHFFFAOYSA-N;
+MW          395.499;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1385.6676 -1.0692442 0.00031488217);
+    Trange        (380.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4109972  0.00062254  0);
+    Trange        (380.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.97934;
+        B     4900.7593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07066834;
+    B     0;
+    Tc    1153.85;
+    n     2.34336;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1-heptanol  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1Heptanol;
+formula     C8H18O;
+CAS         1070-32-2;
+InChIKey    MUPPEBVXFKNMCI-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          616.25;      // K
+Pc          28.114;      // bar
+omega       0.8284;      // -
+Tb          458.66;      // K
+HvapTb      50582.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5790659  1665.336  -94.5227);
+    Trange        (200.0  478.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1106.0311 -1.0462517 0.00038808565);
+    Trange        (200.0  458.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9946647  0.00241084  0);
+    Trange        (200.0  458.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.707975;
+        B     2814.8445;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4876024;
+        D     -0.00149848;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.7;
+    }
+}
+surfaceTension
+{
+    A     0.05326334;
+    B     0;
+    Tc    705.63;
+    n     1.2959;
+    Tmin  200.0;
+    Tmax  458.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.540435 0.92202195 -0.00055405764 1.3212064e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -362433.0;      // J/mol ideal gas
+    s_298     513.645;      // J/(mol K) absolute
+    vaporisation { dH_298 68404.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylheptan-1-ol" "1-heptanol, 3-methyl-" "muppebvxfknmci-uhfffaoysa-" "(?a'a a'a currency)-3-methyl-1-heptanol;3-methyl-1-heptanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

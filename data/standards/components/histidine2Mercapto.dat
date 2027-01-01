@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: histidine, 2-mercapto-  (C6H9N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        histidine2Mercapto;
+formula     C6H9N3O2S;
+InChIKey    FVNKWWBXNSNIAR-BYPYZUCNSA-N;
+MW          187.217;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

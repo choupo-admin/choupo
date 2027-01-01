@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tosylcyclopentylurea  (C13H18N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tosylcyclopentylurea;
+formula     C13H18N2O3S;
+InChIKey    QYEZFSKZXLRMRY-UHFFFAOYSA-N;
+MW          282.358;      // g/mol
+Tb          704.13;      // K
+HvapTb      49649.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1610071  1903.3694  -100.9);
+    Trange        (200.0  724.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

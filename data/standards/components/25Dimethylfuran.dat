@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethylfuran  (C6H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethylfuran;
+formula     C6H8O;
+InChIKey    GSNUFIFRDBKVIE-UHFFFAOYSA-N;
+MW          96.129;      // g/mol
+Tc          558.11;      // K
+Pc          41.731;      // bar
+omega       0.3154;      // -
+Tb          366.83;      // K
+HvapTb      34051.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.155439  1302.4933  -52.9188);
+    Trange        (220.0  386.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1123.3852 -0.45332721 -0.0010360372);
+    Trange        (220.0  366.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7993766  0.00121961  0);
+    Trange        (220.0  366.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.121008;
+        B     1095.145;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  366.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4491084;
+        D     -0.00188198;
+        E     0;
+        Tmin  220.0;
+        Tmax  366.8;
+    }
+}
+surfaceTension
+{
+    A     0.067869168;
+    B     0;
+    Tc    558.11;
+    n     1.32405;
+    Tmin  220.0;
+    Tmax  366.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.591701 0.60495022 -0.0004353015 1.2961393e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1021/je300631s"; confidence measured; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2013.02.005 doi:10.1016/j.jct.2013.10.039 doi:10.1016/j.tca.2015.08.013 doi:10.1021/je300631s doi:10.1021/je400683g"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.02.005 doi:10.1016/j.tca.2015.08.013 doi:10.1021/je300631s doi:10.1021/je400683g"; confidence measured; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b01026"; confidence measured; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2013.02.005 doi:10.1016/j.tca.2015.08.013 doi:10.1021/je300631s doi:10.1021/je400683g"; confidence measured; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

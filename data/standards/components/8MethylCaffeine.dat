@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-Methyl caffeine  (C9H12N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8MethylCaffeine;
+formula     C9H12N4O2;
+InChIKey    LFHHOHMIVKIHMG-UHFFFAOYSA-N;
+MW          208.221;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

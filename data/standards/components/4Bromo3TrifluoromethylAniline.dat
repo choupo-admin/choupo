@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromo-3-(trifluoromethyl)aniline  (C7H5BrF3N, CAS 393-36-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromo3TrifluoromethylAniline;
+formula     C7H5BrF3N;
+CAS         393-36-2;
+InChIKey    YGNISOAUPSJDJE-UHFFFAOYSA-N;
+MW          240.022;      // g/mol
+Tc          753.48;      // K
+Pc          40.108;      // bar
+omega       0.6219;      // -
+Tb          529.67;      // K
+HvapTb      48105.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.3 0.7322 -0.00058992 1.816e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-bromanyl-3-(trifluoromethyl)aniline" "5-amino-2-bromobenzotrifluoride" "4-bromo-3-trifluoromethyl-phenylamine" "4-bromo-3-trifluoromethylaniline" "4-amino-1-bromo-2-(trifluoromethyl)benzene" "4-bromo-3-(trifluoromethyl) aniline" "3-trifluoromethyl-4-bromoaniline" "benzenamine, 4-bromo-3-(trifluoromethyl)-" "4-bromo-alpha,alpha,alpha-trifluoro-m-toluidine" "4-bromo-3-(trifluoromethyl)phenylamine" "zr de cxfff" "5-amino-2-bromo benzotrifluoride" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -511180.0;      // J/mol ideal-gas
+    s_298     468.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-399610.0"; }
+}

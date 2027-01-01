@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-trihydroxybenzophenone  (C13H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Trihydroxybenzophenone;
+formula     C13H10O4;
+InChIKey    HTQNYBBTZSBWKL-UHFFFAOYSA-N;
+MW          230.219;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1932.5652 -2.2224057 0.00086730732);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.092974954;
+    B     0;
+    Tc    1153.85;
+    n     2.28652;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

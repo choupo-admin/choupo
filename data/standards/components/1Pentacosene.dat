@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentacosene  (C25H50)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentacosene;
+formula     C25H50;
+CAS         16980-85-1;
+InChIKey    BDWBGSCECOPTTH-UHFFFAOYSA-N;
+MW          350.675;      // g/mol
+Tc          853.54;      // K
+Pc          7.820;      // bar
+omega       0.7344;      // -
+Tb          696.49;      // K
+HvapTb      66911.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8063709  2004.8921  -168.976);
+    Trange        (200.0  716.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1064.38 -0.96376027 0.00032318699);
+    Trange        (200.0  696.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2752016  0.00124365  0);
+    Trange        (200.0  696.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.114987;
+        B     2234.0933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4652574;
+        D     -0.00130083;
+        E     0;
+        Tmin  200.0;
+        Tmax  696.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-110.73768 2.7487189 -0.0017081102 4.2752362e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -432749.0;      // J/mol ideal gas
+    s_298     1123.225;      // J/(mol K) absolute
+    vaporisation { dH_298 124913.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 22; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 22; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 22; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacos-1-ene" "pentacosene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

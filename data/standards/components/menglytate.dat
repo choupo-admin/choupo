@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: menglytate  (C14H26O3, CAS 579-94-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        menglytate;
+formula     C14H26O3;
+CAS         579-94-2;
+InChIKey    DXGZIMYAPNIRHS-FRRDWIJNSA-N;
+MW          242.359;      // g/mol
+Tc          804.11;      // K
+Pc          16.977;      // bar
+omega       0.6806;      // -
+Tb          610.33;      // K
+HvapTb      55998.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.338 1.29088 -0.0005056 -3.8e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 4; } { group CH2COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(1r,2s,5r)-5-methyl-2-propan-2-yl-cyclohexyl] 2-ethoxyethanoate" "acetic acid, ethoxy-,(1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "menglitato" "menglytatum" "menglytatum [inn-latin]" "o-ethylglykolsaeurementhylester" "acetic acid, 2-ethoxy-, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "acetic acid, ethoxy-, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "1alpha,4beta-4-menthan-3alpha-yl ethoxyacetat" "[(1r,2s,5r)-5-methyl-2-propan-2-ylcyclohexyl] 2-ethoxyacetate" "acetic acid, ethoxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1?,2ss,5?)-" "acetic acid, ethoxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1alpha,2beta,5alpha)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -773430.0;      // J/mol ideal-gas
+    s_298     639.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-341780.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentamethylvinyldisiloxane  (C7H18OSi2, CAS 1438-79-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentamethylvinyldisiloxane;
+formula     C7H18OSi2;
+CAS         1438-79-5;
+InChIKey    MRRXLWNSVYPSRB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          174.39;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2=CH; count 1; } { group Si; count 1; } { group SiO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl-dimethyl-trimethylsilyloxy-silane" "disiloxane, ethenylpentamethyl-" "vinylpentamethyldisiloxane" "disiloxane, 1-ethenyl-1,1,3,3,3-pentamethyl-" "ethenyl-dimethyl-trimethylsilyloxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

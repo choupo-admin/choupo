@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethoxy-p-cymene  (C12H18O2, CAS 14753-08-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25DimethoxyPCymene;
+formula     C12H18O2;
+CAS         14753-08-3;
+InChIKey    VTRMVHBUTNPBTP-UHFFFAOYSA-N;
+MW          194.274;      // g/mol
+Tc          763.57;      // K
+Pc          22.461;      // bar
+omega       0.6037;      // -
+Tb          560.18;      // K
+HvapTb      51000.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (50.29 0.766 -0.00024028 -2.77e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACCH; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACCH; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dimethoxy-2-methyl-5-propan-2-yl-benzene" "p-2,5-dimethoxycymene" "thymoquinol dimethylether" "1,4-dimethoxy-2-methyl-5-propan-2-ylbenzene" "benzene, 1,4-dimethoxy-2-methyl-5-(1-methylethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -358610.0;      // J/mol ideal-gas
+    s_298     511.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-78760.0"; }
+}

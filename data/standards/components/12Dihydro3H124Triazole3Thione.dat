@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dihydro-3H-1,2,4-triazole-3-thione  (C2H3N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dihydro3H124Triazole3Thione;
+formula     C2H3N3S;
+InChIKey    AFBBKYQYNPNMAT-UHFFFAOYSA-N;
+MW          101.127;      // g/mol
+Tc          945.37;      // K
+Pc          90.876;      // bar
+omega       0.4264;      // -
+Tb          599.90;      // K
+HvapTb      53981.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0895252  2128.5634  -78.6775);
+    Trange        (500.0  619.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7610223  0.00153573  0);
+    Trange        (500.0  599.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.462947;
+        B     2657.7422;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  599.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-t-butyl-N-methyl-  (C11H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anilineNTertButylNMethyl;
+formula     C11H17N;
+CAS         2243-30-3;
+InChIKey    WIZSMOISUQQDDU-UHFFFAOYSA-N;
+MW          163.264;      // g/mol
+Tc          724.75;      // K
+Pc          26.958;      // bar
+omega       0.3988;      // -
+Tb          504.61;      // K
+HvapTb      49860.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4912654  1967.1822  -66.0547);
+    Trange        (200.0  524.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1158.5696 -0.8967478 0.00027889457);
+    Trange        (200.0  504.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.278758  0.00138966  0);
+    Trange        (200.0  504.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.956703;
+        B     1816.856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8124202;
+        D     -0.00082834;
+        E     0;
+        Tmin  200.0;
+        Tmax  504.6;
+    }
+}
+surfaceTension
+{
+    A     0.050653744;
+    B     0;
+    Tc    776.33;
+    n     0.977372;
+    Tmin  200.0;
+    Tmax  504.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -32473.0;      // J/mol ideal gas
+    s_298     492.131;      // J/(mol K) absolute
+    vaporisation { dH_298 62283.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-76.18 1.21968 -0.0008902 2.545e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-tert-butyl-n-methyl-aniline" "pentamethylaminobenzene" "n-tert-butyl-n-methylaniline" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

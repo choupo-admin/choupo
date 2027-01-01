@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3,5-dimethyladamantan-1-yl)-4-methylbenzenesulfonamide  (C19H27NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl4Methylbenzenesulfonamide;
+formula     C19H27NO2S;
+InChIKey    BYHLJPUGIAHJKD-UHFFFAOYSA-N;
+MW          333.490;      // g/mol
+surfaceTension
+{
+    A     0.062213135;
+    B     0;
+    Tc    1153.85;
+    n     2.07147;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.891604 1.664626 -0.0010892035 2.8035467e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

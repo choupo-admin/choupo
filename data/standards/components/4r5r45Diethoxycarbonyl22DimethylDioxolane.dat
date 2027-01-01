@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4r,5r)-4,5-diethoxycarbonyl-2,2-dimethyl dioxolane  (C11H18O6, CAS 59779-75-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4r5r45Diethoxycarbonyl22DimethylDioxolane;
+formula     C11H18O6;
+CAS         59779-75-8;
+InChIKey    MCNKHXZIPATURB-UHFFFAOYSA-N;
+MW          246.259;      // g/mol
+Tc          828.98;      // K
+Pc          22.187;      // bar
+omega       0.8275;      // -
+Tb          627.80;      // K
+HvapTb      62402.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.248 1.30388 -0.0009068 2.692e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group CH-O; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group O_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,2-dimethyl-1,3-dioxolane-4,5-dicarboxylate" "l-tartaric acid, [2,3-(o)-isopropylidene)-, diethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1133890.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     518.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-735600.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-propanamine  (C4H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Propanamine;
+formula     C4H11N;
+InChIKey    YBRBMKDOPFTVDT-UHFFFAOYSA-N;
+MW          73.139;      // g/mol
+Tc          489.16;      // K
+Pc          42.943;      // bar
+omega       0.2795;      // -
+Tb          317.64;      // K
+HvapTb      30212.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1539124  1100.1422  -52.4293);
+    Trange        (210.0  337.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1267.7045 -2.4179419 0.0016299194);
+    Trange        (210.0  317.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6261979  0.00217408  0);
+    Trange        (210.0  317.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.522716;
+        B     1130.6327;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5577128;
+        D     -0.00175096;
+        E     0;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
+surfaceTension
+{
+    A     0.061748236;
+    B     0;
+    Tc    489.16;
+    n     1.25004;
+    Tmin  210.0;
+    Tmax  317.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je201349k"; confidence measured; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-010-0752-6 doi:10.1016/j.jct.2015.09.002"; confidence measured; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-010-0752-6"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

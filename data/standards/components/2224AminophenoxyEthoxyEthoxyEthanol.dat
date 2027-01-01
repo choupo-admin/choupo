@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-{2-[2-(4-aminophenoxy)ethoxy]ethoxy}ethanol  (C12H19NO4, CAS 18790-97-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2224AminophenoxyEthoxyEthoxyEthanol;
+formula     C12H19NO4;
+CAS         18790-97-1;
+InChIKey    LQGLNHNBYCRXIT-UHFFFAOYSA-N;
+MW          241.287;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (60.656 0.9117 -0.00033396 -1.14e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group CH2O; count 2; } { group ACNH2; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group ACH; count 4; } { group AC; count 1; } { group OH_p; count 1; } { group CH2O; count 3; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group O; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-(4-azanylphenoxy)ethoxy]ethoxy]ethanol" "2-[2-[2-(4-aminophenoxy)ethoxy]ethoxy]ethanol" "ethanol, 2-(2-(2-(4-aminophenoxy)ethoxy)ethoxy)-" "ethanol, 2-[2-[2-(4-aminophenoxy)ethoxy]ethoxy]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -581050.0;      // J/mol ideal-gas
+    s_298     647.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-232430.0"; }
+}

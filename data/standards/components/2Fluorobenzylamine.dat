@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorobenzylamine  (C7H8FN, CAS 89-99-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorobenzylamine;
+formula     C7H8FN;
+CAS         89-99-6;
+InChIKey    LRFWYBZWRQWZIM-UHFFFAOYSA-N;
+MW          125.146;      // g/mol
+Tc          678.95;      // K
+Pc          40.986;      // bar
+omega       0.4717;      // -
+Tb          463.22;      // K
+HvapTb      43938.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.499 0.6041 -0.00038096 8.93e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2-fluorophenyl)methanamine" "benzylamine, o-fluoro-" "benzenemethanamine, 2-fluoro-" "o-fluorobenzylamine" "1-(2-fluorophenyl)methanamine" "o-fluorobenzyl amine" "2-fluoro-benzylamine" "(2-fluorophenyl)methylamine" "benzylamine, o-fluoro- (8ci)" "(2-fluorophenyl)methanamine;2-fluorobenzenemethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -125070.0;      // J/mol ideal-gas
+    s_298     399.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-17520.0"; }
+}

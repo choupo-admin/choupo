@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trimethylsilyl)methane  (C7H20Si2, CAS 2117-28-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrimethylsilylMethane;
+formula     C7H20Si2;
+CAS         2117-28-4;
+InChIKey    GYIODRUWWNNGPI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          160.407;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(trimethylsilylmethyl)silane" "methylenebis(trimethylsilane)" "silane, methylenebis[trimethyl-" "2,4-disilapentane, 2,2,4,4-tetramethyl-" "silane, methylenebis(trimethyl-" "silane, 1,1'-methylenebis(1,1,1-trimethyl-" "silane, 1,1'-methylenebis[1,1,1-trimethyl-" "silane,1,1'-methylenebis[1,1,1-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

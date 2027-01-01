@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylidenecyclopentane  (C7H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylidenecyclopentane;
+formula     C7H12;
+CAS         2146-37-4;
+InChIKey    VONKRKBGTZDZNV-UHFFFAOYSA-N;
+MW          96.173;      // g/mol
+Tc          578.01;      // K
+Pc          36.820;      // bar
+omega       0.2649;      // -
+Tb          379.08;      // K
+HvapTb      33955.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8637546  1205.9879  -66.4928);
+    Trange        (200.0  399.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1162.4895 -1.4356502 0.00067667623);
+    Trange        (200.0  379.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6379698  0.00181098  0);
+    Trange        (200.0  379.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.706872;
+        B     936.94354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.37537;
+        D     -0.0024269;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.1;
+    }
+}
+surfaceTension
+{
+    A     0.082093515;
+    B     0;
+    Tc    583.21;
+    n     1.59161;
+    Tmin  200.0;
+    Tmax  379.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.814409 0.61234206 -0.0004238436 1.2317327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -30960.0;      // J/mol ideal-gas
+    s_298     392.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 1; } { group CH2_ring; count 4; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopentane, ethylidene-" "ethyl idenecyclopentane" "ethylidene-cyclopentane" "cyclopentane,ethylidene-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=97780.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

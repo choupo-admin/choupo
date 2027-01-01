@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dihydroxy-6,7-diethylpteridine  (C10H12N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihydroxy67Diethylpteridine;
+formula     C10H12N4O2;
+InChIKey    PNLRJGYHLCFMLM-UHFFFAOYSA-N;
+MW          220.232;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

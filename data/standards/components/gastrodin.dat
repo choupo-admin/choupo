@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gastrodin  (C13H18O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gastrodin;
+formula     C13H18O7;
+InChIKey    PUQSUZTXKPLAPR-UJPOAAIJSA-N;
+MW          286.280;      // g/mol
+Tm          429.75;      // K
+surfaceTension
+{
+    A     0.1896975;
+    B     0;
+    Tc    1153.85;
+    n     3.71483;
+    Tmin  429.8;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.357196 1.2678562 -0.00073659119 1.4743587e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00286"; confidence measured; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

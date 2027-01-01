@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-undecanol, acetate  (C13H26O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecylAcetate;
+formula     C13H26O2;
+CAS         1731-81-3;
+InChIKey    CKQGCFFDQIFZFA-UHFFFAOYSA-N;
+MW          214.349;      // g/mol
+Tc          701.68;      // K
+Pc          16.511;      // bar
+omega       0.7727;      // -
+Tb          540.03;      // K
+HvapTb      54580.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2969095  1883.6849  -101.069);
+    Trange        (270.0  560.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1132.3832 -1.0032412 0.00033892369);
+    Trange        (270.0  540.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6767828  0.00130077  0);
+    Trange        (270.0  540.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.873119;
+        B     1786.3903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  540.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5177332;
+        D     -0.00144314;
+        E     0;
+        Tmin  270.0;
+        Tmax  540.0;
+    }
+}
+surfaceTension
+{
+    A     0.051709164;
+    B     0;
+    Tc    830.82;
+    n     1.46129;
+    Tmin  270.0;
+    Tmax  540.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.321978 1.4081349 -0.00084892263 2.0005539e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -623950.0;      // J/mol ideal gas
+    s_298     717.795;      // J/(mol K) absolute
+    vaporisation { dH_298 82535.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecyl ethanoate" "1-undecanol, acetate" "n-undecyl acetate" "1-undecanol, 1-acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

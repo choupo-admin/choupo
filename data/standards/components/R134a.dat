@@ -85,8 +85,38 @@ uniquac
     q   2.3959;
 }
 
+InChIKey    LVGUZGTVOIAKKC-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.787123;
+        B     973.29142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  247.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3292098;
+        D     -0.00423096;
+        E     0;
+        Tmin  200.0;
+        Tmax  247.0;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.03.013 doi:10.1021/je200854k"; confidence measured; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     uniquac
     {
         origin        predicted;

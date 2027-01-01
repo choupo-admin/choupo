@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylbutyl isovalerate  (C10H20O2, CAS 2445-77-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylbutylIsovalerate;
+formula     C10H20O2;
+CAS         2445-77-4;
+InChIKey    CYGPPWVXOWCHJB-UHFFFAOYSA-N;
+MW          172.268;      // g/mol
+Tc          662.16;      // K
+Pc          21.493;      // bar
+omega       0.5799;      // -
+Tb          485.74;      // K
+HvapTb      44485.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.843 0.91088 -0.000432 4.97e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylbutyl 3-methylbutanoate" "isovaleric acid, 2-methylbutyl ester" "butanoic acid, 3-methyl-, 2-methylbutyl ester" "2-methylbutyl-3-methylbutyrate" "2-methylbutyl isopentanoate" "2-methylbutyl isovalerianate" "3-methylbutanoic acid, 2-methylbutyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -577570.0;      // J/mol ideal-gas
+    s_298     577.76;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-281930.0"; }
+}

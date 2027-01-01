@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylthio-4-ethylamino-6-isopropylamino-1,3,5-triazine  (C9H17N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylthio4Ethylamino6Isopropylamino135Triazine;
+formula     C9H17N5S;
+InChIKey    RQVYBGPQFYCBGX-UHFFFAOYSA-N;
+MW          227.330;      // g/mol
+Tc          934.11;      // K
+Pc          24.925;      // bar
+omega       0.8626;      // -
+Tb          704.37;      // K
+HvapTb      55083.5;      // J/mol
+Tm          356.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.46674  2065.5673  -107.562);
+    Trange        (356.7  724.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1554.1045 -1.6354476 0.00059169175);
+    Trange        (356.7  704.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.744926  0.00119407  0);
+    Trange        (356.7  704.4);
+}
+surfaceTension
+{
+    A     0.067337724;
+    B     0;
+    Tc    1083.65;
+    n     1.99963;
+    Tmin  356.7;
+    Tmax  704.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je600580r"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

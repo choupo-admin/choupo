@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: but-1-ene, 3-dimethylamino-1,1-dithienyl-  (C14H17NS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylthiambutene;
+formula     C14H17NS2;
+CAS         524-84-5;
+InChIKey    CANBGVXYBPOLRR-UHFFFAOYSA-N;
+MW          263.417;      // g/mol
+Tc          915.24;      // K
+Pc          25.741;      // bar
+omega       0.6109;      // -
+Tb          664.81;      // K
+HvapTb      59872.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9642808  2214.6169  -105.365);
+    Trange        (200.0  684.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1451.2623 -1.1502284 0.00035030311);
+    Trange        (200.0  664.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7192058  0.00113036  0);
+    Trange        (200.0  664.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.034928;
+        B     3449.8745;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9759398;
+        D     -1.181e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  664.8;
+    }
+}
+surfaceTension
+{
+    A     0.063012366;
+    B     0;
+    Tc    1022.79;
+    n     1.45758;
+    Tmin  200.0;
+    Tmax  664.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.133251 1.4310616 -0.00099364019 2.7420071e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   297730.0;      // J/mol ideal-gas
+    s_298     619.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group CH3N; count 1; } { group C4H3S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group ACH; count 4; } { group CH3N; count 1; } { group AC2HS; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 2; } { group N; count 1; } { group S_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-4,4-dithiophen-2-yl-but-3-en-2-amine" "dimethibutin" "ohton" "dimetiltiambuteno" "dimethylthiambutenum" "dimetiltiambutene [dcit]" "3-buten-2-amine, n,n-dimethyl-4,4-di-2-thienyl-" "n,n,1-trimethyl-3,3-di-2-thienylallylamine" "3-dimethylamino-1,1-bis(2-thienyl)-1-butene" "dimethylthiambutenum [inn-latin]" "3-dimethylamino-1,1-di-(2'-thienyl)-1-butene" "n,n,1-trimethyl-3,3-di(2-thienyl)-2-propenylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=515830.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

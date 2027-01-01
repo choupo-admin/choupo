@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-azido-4-nitrobenzene  (C6H4N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Azido4Nitrobenzene;
+formula     C6H4N4O2;
+InChIKey    CZZVSJPFJBUBDK-UHFFFAOYSA-N;
+MW          164.124;      // g/mol
+Tb          584.82;      // K
+HvapTb      47611.2;      // J/mol
+Tm          341.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9324943  2120.5836  -44.7867);
+    Trange        (341.4  604.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.929792  0.001608  0);
+    Trange        (341.4  584.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4961952;
+        D     -0.00118199;
+        E     0;
+        Tmin  341.4;
+        Tmax  584.8;
+    }
+}
+surfaceTension
+{
+    A     0.07086909;
+    B     0;
+    Tc    899.72;
+    n     1.01424;
+    Tmin  341.4;
+    Tmax  584.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.10.015"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

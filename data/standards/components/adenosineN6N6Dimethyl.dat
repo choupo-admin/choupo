@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adenosine, N(6),N(6)-dimethyl-  (C12H17N5O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adenosineN6N6Dimethyl;
+formula     C12H17N5O4;
+InChIKey    WVGPGNPCZPYCLK-WOUKDFQISA-N;
+MW          295.299;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

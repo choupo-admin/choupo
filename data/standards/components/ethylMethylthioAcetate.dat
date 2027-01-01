@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl (methylthio)acetate  (C5H10O2S, CAS 4455-13-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylMethylthioAcetate;
+formula     C5H10O2S;
+CAS         4455-13-4;
+InChIKey    MDIAKIHKBBNYHF-UHFFFAOYSA-N;
+MW          134.193;      // g/mol
+Tc          639.40;      // K
+Pc          35.600;      // bar
+omega       0.4686;      // -
+Tb          441.00;      // K
+HvapTb      40948.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.352 0.41843 -0.0001134 -3.64e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-methylsulfanylethanoate" "ethyl 2-(methylthio)-acetate" "ethyl 2-(methylthio)acetate" "ethyl 2-methylsulfanylacetate" "ethyl alpha-(methylthio)acetate" "ethyl .alpha.(methylthio)acetate" "(methylthio)acetic acid ethyl ester" "acetic acid, (methylthio)-, ethyl ester" "ethyl 2-methylthioacetate" "ethyl ((methylthio)acetate" "ethyl 2-(methylsulfanyl)acetate" "mdiakihkbbnyhf-uhfffaoysa-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -421940.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     463.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286030.0
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

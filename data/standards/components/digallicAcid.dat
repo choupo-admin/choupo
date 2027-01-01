@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: digallic acid  (C14H10O9, CAS 536-08-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        digallicAcid;
+formula     C14H10O9;
+CAS         536-08-3;
+InChIKey    COVFEVWNJUOYRL-UHFFFAOYSA-N;
+MW          322.225;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-77.94 1.8855 -0.00199296 8.179e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 3; } { group ACOH; count 5; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 3; } { group ACOH; count 5; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 8; } { group OH_phenol; count 5; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-bis(oxidanyl)-5-[3,4,5-tris(oxidanyl)phenyl]carbonyloxy-benzoic acid" "m-digallic acid" "gallic acid 3-monogallate" "m-galloylgallic acid" "gallic acid, 3-gallate" "5,6-dihydroxy-3-carboxyphenyl ester of gallic acid" "3,4-dihydroxy-5-[(3,4,5-trihydroxybenzoyl)oxy]benzoic acid" "3,4-dihydroxy-5-((3,4,5-trihydroxybenzoyl)oxy)benzoic acid" "digallic acid, meta" "3,4-dihydroxy-5-(3,4,5-trihydroxybenzoyl)oxybenzoic acid" "3,4-dihydroxy-5-(3,4,5-trihydroxybenzoyloxy)benzoic acid" "benzoic acid,4-dihydroxy-5-[(3,4,5-trihydroxybenzoyl)oxy]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1424800.0;      // J/mol ideal-gas
+    s_298     719.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1145190.0"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, 2-sulphamoyl-  (C7H10N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamine2Sulphamoyl;
+formula     C7H10N2O2S;
+InChIKey    NDRZWXBIKCFBSU-UHFFFAOYSA-N;
+MW          186.229;      // g/mol
+Tb          674.05;      // K
+HvapTb      71368.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3982899  2351.6088  -138.691);
+    Trange        (200.0  694.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

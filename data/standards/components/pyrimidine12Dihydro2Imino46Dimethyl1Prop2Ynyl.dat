@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-4,6-dimethyl-1-(prop-2-ynyl)-  (C9H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino46Dimethyl1Prop2Ynyl;
+formula     C9H11N3;
+InChIKey    FWJGLCAFBJXEJV-UHFFFAOYSA-N;
+MW          161.208;      // g/mol
+Tb          667.84;      // K
+HvapTb      63222.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1180814  2284.0573  -112.43);
+    Trange        (200.0  687.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2686114  0.00150349  0);
+    Trange        (200.0  667.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.356736;
+        B     3484.9121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.8;
+    }
+}
+surfaceTension
+{
+    A     0.072713879;
+    B     0;
+    Tc    1027.45;
+    n     1.70232;
+    Tmin  200.0;
+    Tmax  667.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   378907.5;      // J/mol ideal gas
+    s_298     489.608;      // J/(mol K) absolute
+    vaporisation { dH_298 29800.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

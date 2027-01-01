@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-iodononane  (C9H19I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodononane;
+formula     C9H19I;
+CAS         4282-42-2;
+InChIKey    OGSJMFCWOUHXHN-UHFFFAOYSA-N;
+MW          254.155;      // g/mol
+Tc          721.08;      // K
+Pc          22.590;      // bar
+omega       0.4968;      // -
+Tb          519.51;      // K
+HvapTb      50678.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3433842  1918.3252  -77.2581);
+    Trange        (260.0  539.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1587.3828 -1.2947248 0.00041262892);
+    Trange        (260.0  519.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4022738  0.00119746  0);
+    Trange        (260.0  519.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.592682;
+        B     1676.7814;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  519.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9433748;
+        D     -0.00107341;
+        E     0;
+        Tmin  260.0;
+        Tmax  519.5;
+    }
+}
+surfaceTension
+{
+    A     0.0561136;
+    B     0;
+    Tc    799.24;
+    n     1.29417;
+    Tmin  260.0;
+    Tmax  519.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.160731 1.0519884 -0.00067590217 1.7875477e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -155113.0;      // J/mol ideal gas
+    s_298     570.802;      // J/(mol K) absolute
+    vaporisation { dH_298 66908.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanylnonane" "nonyl iodide" "n-nonyl iodide" "nonane, 1-iodo-" "1-n-nonyl iodide" "nonane, iodo-" "nonane,1-iodo-" "iodononane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-benzyl-1H-1,2,3-triazol-4-yl)methanol  (C10H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzyl1H123Triazol4YlMethanol;
+formula     C10H11N3O;
+InChIKey    SXNXKULRKDCYLM-UHFFFAOYSA-N;
+MW          189.218;      // g/mol
+Tm          351.85;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1573.8027 -1.5786969 0.00057412475);
+    Trange        (351.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5737453  0.00121016  0);
+    Trange        (351.9  550.0);
+}
+surfaceTension
+{
+    A     0.087636189;
+    B     0;
+    Tc    1153.85;
+    n     2.33828;
+    Tmin  351.9;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.01.009"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

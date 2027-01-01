@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexylphosphonic acid  (C6H15O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexylphosphonicAcid;
+formula     C6H15O3P;
+InChIKey    GJWAEWLHSDGBGG-UHFFFAOYSA-N;
+MW          166.157;      // g/mol
+Tb          613.22;      // K
+HvapTb      72208.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8008262  2292.4374  -135.146);
+    Trange        (200.0  633.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1435.3361 -1.3361593 0.00046814594);
+    Trange        (200.0  613.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

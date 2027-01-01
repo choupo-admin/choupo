@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rofecoxib  (C17H14O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rofecoxib;
+formula     C17H14O4S;
+InChIKey    RZJQGNCSTQAWON-UHFFFAOYSA-N;
+MW          314.355;      // g/mol
+Tm          403.20;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1815.6039 -1.9176428 0.00071599868);
+    Trange        (403.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9862832  0.00103812  0);
+    Trange        (403.2  550.0);
+}
+surfaceTension
+{
+    A     0.1105171;
+    B     0;
+    Tc    1153.85;
+    n     2.80551;
+    Tmin  403.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.2684 1.4427618 -0.0010546847 3.0431776e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2018.03.012"; confidence measured; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

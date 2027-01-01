@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-acetamido-  (C8H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Acetamido;
+formula     C8H7N5O;
+InChIKey    JQIAQQPCXOVULG-UHFFFAOYSA-N;
+MW          189.178;      // g/mol
+Tc          1019.20;      // K
+Pc          55.278;      // bar
+omega       1.0066;      // -
+Tb          741.13;      // K
+HvapTb      55410.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3361581  2104.9762  -109.087);
+    Trange        (200.0  761.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.33593;
+        B     4724.4248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  741.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.222169 0.72824955 -0.00048172258 1.0879794e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2,3-dichlorophenyl)benzenesulfonamide  (C12H9Cl2NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n23DichlorophenylBenzenesulfonamide;
+formula     C12H9Cl2NO2S;
+InChIKey    VAIYLVSTCHKPAY-UHFFFAOYSA-N;
+MW          302.169;      // g/mol
+Tb          738.40;      // K
+HvapTb      68851.6;      // J/mol
+Tm          387.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9472907  2355.3637  -140.83);
+    Trange        (387.2  758.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1906.5718 -1.8012904 0.0005925797);
+    Trange        (387.2  738.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9409848;
+        D     -0.00010376;
+        E     0;
+        Tmin  387.2;
+        Tmax  738.4;
+    }
+}
+surfaceTension
+{
+    A     0.074577439;
+    B     0;
+    Tc    1136.00;
+    n     2.04853;
+    Tmin  387.2;
+    Tmax  738.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; confidence measured; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

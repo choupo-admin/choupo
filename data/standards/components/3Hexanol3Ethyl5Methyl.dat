@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylisobutyl carbinol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Hexanol3Ethyl5Methyl;
+formula     C9H20O;
+CAS         597-77-3;
+InChIKey    RMBUNHOAKTUXTC-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          595.18;      // K
+Pc          25.951;      // bar
+omega       0.7675;      // -
+Tb          442.05;      // K
+HvapTb      44704.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1740876  1454.0088  -93.2287);
+    Trange        (200.0  462.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1094.6431 -1.0701388 0.00040969157);
+    Trange        (200.0  442.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1877219  0.00230351  0);
+    Trange        (200.0  442.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.210786;
+        B     2940.4045;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6822742;
+        D     -0.00128964;
+        E     0;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+surfaceTension
+{
+    A     0.04822319;
+    B     0;
+    Tc    680.07;
+    n     1.18305;
+    Tmin  200.0;
+    Tmax  442.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.27575 1.0158455 -0.00061102508 1.4577327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -421329.5;      // J/mol ideal gas
+    s_298     508.155;      // J/(mol K) absolute
+    vaporisation { dH_298 65766.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-5-methyl-hexan-3-ol" "3-ethyl-5-methylhexan-3-ol" "3-hexanol,3-ethyl-5-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

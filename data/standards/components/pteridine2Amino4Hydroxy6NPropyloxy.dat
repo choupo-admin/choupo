@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-4-hydroxy-6-n-propyloxy-  (C9H11N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino4Hydroxy6NPropyloxy;
+formula     C9H11N5O2;
+InChIKey    ODZIACTWBNVCGD-UHFFFAOYSA-N;
+MW          221.220;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

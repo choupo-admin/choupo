@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glucose 6-(dihydrogen phosphate)  (C6H13O9P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glucose6DihydrogenPhosphate;
+formula     C6H13O9P;
+InChIKey    VFRROHXSMXFLSN-SLPGGIOYSA-N;
+MW          260.135;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3044.5249 -5.3582048 0.0030900046);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (114.23049 0.52647919 -5.3589977e-05 -1.0865504e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

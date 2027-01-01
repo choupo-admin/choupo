@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 1,4-dihydro-1-methyl-4-thio-  (C9H8N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline14Dihydro1Methyl4Thio;
+formula     C9H8N2S;
+InChIKey    ZSCRNISFVVBALE-UHFFFAOYSA-N;
+MW          176.237;      // g/mol
+Tb          679.73;      // K
+HvapTb      60988.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9222819  2224.7659  -111.688);
+    Trange        (200.0  699.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1896048  0.00144723  0);
+    Trange        (200.0  679.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.732488;
+        B     2959.8511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.7;
+    }
+}
+surfaceTension
+{
+    A     0.080733555;
+    B     0;
+    Tc    1045.74;
+    n     1.69405;
+    Tmin  200.0;
+    Tmax  679.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

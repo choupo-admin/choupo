@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-carboxyphenylphenylphosphinic acid  (C13H11O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4CarboxyphenylphenylphosphinicAcid;
+formula     C13H11O4P;
+InChIKey    BFSMULOSYIQCGJ-UHFFFAOYSA-N;
+MW          262.201;      // g/mol
+Tb          719.76;      // K
+HvapTb      82979.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5496437  2467.8328  -176.652);
+    Trange        (200.0  739.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

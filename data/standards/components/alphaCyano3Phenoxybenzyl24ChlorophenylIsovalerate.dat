@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .alpha.-cyano-3-phenoxybenzyl 2-(4-chlorophenyl)isovalerate  (C25H22ClNO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaCyano3Phenoxybenzyl24ChlorophenylIsovalerate;
+formula     C25H22ClNO3;
+InChIKey    NYPJDWWKZLNGGM-UHFFFAOYSA-N;
+MW          419.905;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1522.8591 -1.2936905 0.00041282304);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3252068  0.00079867  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.075043084;
+    B     0;
+    Tc    1153.85;
+    n     2.20806;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-96.294939 2.3128447 -0.0017182018 5.1223727e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -171812.5;      // J/mol ideal gas
+    s_298     882.610;      // J/(mol K) absolute
+    vaporisation { dH_298 140453.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

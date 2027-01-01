@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl decyl sulfide  (C11H24S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decylMethylSulfide;
+formula     C11H24S;
+CAS         22438-39-7;
+InChIKey    HKGUUZAACYBIID-UHFFFAOYSA-N;
+MW          188.373;      // g/mol
+Tc          707.93;      // K
+Pc          19.631;      // bar
+omega       0.6110;      // -
+Tb          525.75;      // K
+HvapTb      52107.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3570941  1922.9506  -83.8356);
+    Trange        (200.0  545.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1121.1128 -1.0420435 0.00037371178);
+    Trange        (200.0  525.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5314538  0.00132595  0);
+    Trange        (200.0  525.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.840462;
+        B     1715.3688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5498474;
+        D     -0.00145113;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.8;
+    }
+}
+surfaceTension
+{
+    A     0.056591473;
+    B     0;
+    Tc    808.85;
+    n     1.50229;
+    Tmin  200.0;
+    Tmax  525.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.013513 1.2694357 -0.00076628314 1.8291102e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224061.5;      // J/mol ideal gas
+    s_298     645.417;      // J/(mol K) absolute
+    vaporisation { dH_298 70135.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylsulfanyldecane" "n-decyl methyl sulfide" "decyl methyl sulphide" "1-(methylsulfanyl)decane" "decane, 1-(methylthio)-" "sulfide,decyl methyl (6ci,7ci,8ci); 1-(methylthio)decane; 2-thiadodecane; decyl methylsulfide; methyl decyl sulfide; n-decyl methyl sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

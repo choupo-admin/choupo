@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 1,3-diamino-  (C4H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Butanediamine;
+formula     C4H12N2;
+CAS         590-88-5;
+InChIKey    RGTXVXDNHPWPHH-UHFFFAOYSA-N;
+MW          88.154;      // g/mol
+Tc          607.09;      // K
+Pc          45.654;      // bar
+omega       0.5206;      // -
+Tb          414.73;      // K
+HvapTb      43411.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6297037  1621.8368  -63.9854);
+    Trange        (200.0  434.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.5531 -1.5329806 0.00070689298);
+    Trange        (200.0  414.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8902692  0.00196039  0);
+    Trange        (200.0  414.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.035676;
+        B     2005.4689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3751726;
+        D     -0.00091542;
+        E     0;
+        Tmin  200.0;
+        Tmax  414.7;
+    }
+}
+surfaceTension
+{
+    A     0.061146206;
+    B     0;
+    Tc    638.05;
+    n     0.983336;
+    Tmin  200.0;
+    Tmax  414.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.838284 0.60126422 -0.00032465422 5.8896989e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -71028.0;      // J/mol ideal gas
+    s_298     395.527;      // J/(mol K) absolute
+    vaporisation { dH_298 48918.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2NH2; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2NH2; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,3-diamine" "1,3-diaminobutane" "1-methyltrimethylenediamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

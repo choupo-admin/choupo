@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylphenyl acridine-9-carboxylate  (C21H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3MethylphenylAcridine9Carboxylate;
+formula     C21H15NO2;
+InChIKey    WTZNNXBOVVVNPC-UHFFFAOYSA-N;
+MW          313.356;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9494376  0.00092845  0);
+    Trange        (430.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.097754;
+        B     3859.771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07090665;
+    B     0;
+    Tc    1153.85;
+    n     2.04643;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

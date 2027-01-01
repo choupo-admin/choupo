@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thymidine-5'-(tetrahydrogen triphosphate)  (C10H17N2O14P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thymidine5TetrahydrogenTriphosphate;
+formula     C10H17N2O14P3;
+InChIKey    NHVNXKFIZYSCEB-XLPZGREQSA-N;
+MW          482.168;      // g/mol
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+}

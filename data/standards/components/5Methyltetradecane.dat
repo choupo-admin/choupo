@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyltetradecane  (C15H32)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyltetradecane;
+formula     C15H32;
+CAS         25117-32-2;
+InChIKey    SQKZZFHVQCSUHZ-UHFFFAOYSA-N;
+MW          212.421;      // g/mol
+Tc          691.09;      // K
+Pc          14.240;      // bar
+omega       0.6807;      // -
+Tb          532.27;      // K
+HvapTb      51849.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1324387  1781.4789  -100.578);
+    Trange        (200.0  552.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1036.1492 -1.0222261 0.00038362277);
+    Trange        (200.0  532.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6861909  0.0014881  0);
+    Trange        (200.0  532.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.920912;
+        B     1741.6301;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5124742;
+        D     -0.00162369;
+        E     0;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+surfaceTension
+{
+    A     0.053087659;
+    B     0;
+    Tc    818.88;
+    n     1.60988;
+    Tmin  200.0;
+    Tmax  532.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.354926 1.6899807 -0.0010426118 2.5983323e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -357259.0;      // J/mol ideal gas
+    s_298     732.067;      // J/(mol K) absolute
+    vaporisation { dH_298 73867.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecane, 5-methyl-" "tetradecane, 5-methyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

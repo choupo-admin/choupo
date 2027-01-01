@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethyl tetrachloroterephthalate  (C10H6Cl4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorthalDimethyl;
+formula     C10H6Cl4O4;
+CAS         1861-32-1;
+InChIKey    NPOJQCVWMSKXDN-UHFFFAOYSA-N;
+MW          331.954;      // g/mol
+Tc          894.34;      // K
+Pc          23.565;      // bar
+omega       0.9375;      // -
+Tb          683.07;      // K
+HvapTb      65801.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1447631  2325.644  -121.192);
+    Trange        (200.0  703.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7728201  0.0010744  0);
+    Trange        (200.0  683.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8700684;
+        D     -0.00053293;
+        E     0;
+        Tmin  200.0;
+        Tmax  683.1;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701088.5;      // J/mol ideal gas
+    s_298     574.716;      // J/(mol K) absolute
+    vaporisation { dH_298 99215.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (133.77 0.49504 -0.0001086 -6.94e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group AC; count 2; } { group ACCl; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group AC; count 2; } { group ACCl; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Cl; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2,3,5,6-tetrakis(chloranyl)benzene-1,4-dicarboxylate" "dacthal" "dcpa" "dacthalor" "fatal" "chlorthal-methyl" "tetral" "tetrachloroterephthalic acid dimethyl ester" "dac 4" "dimethyl 2,3,5,6-tetrachloroterephthalate" "chlorthal dimethyl ester" "dcpa (van)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}
