@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""component_index -- the light index of data/standards/components (about 42 000 records, one per compound).
+
+    bin/curate/component_index.py            write data/standards/componentIndex.tsv
+    bin/curate/component_index.py --check    exit 1 when it is stale, or when two records are one compound
+
+Nothing that needs to FIND a compound opens every record: the engine, the searches and the browser read this
+file, one line per record:
+
+    name  formula  CAS  InChIKey  has  title  aliases
+
+has      which of solidPhases, hansen the record carries, joined by `|` (what a run has to look for by content)
+aliases  the record's other names, joined by `|`
+
+ONE COMPOUND, ONE RECORD.  Two records with the same InChIKey or the same CAS number are refused, except the
+pairs in TWINS, each with its reason.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+COMP = ROOT / "data/standards/components"
+OUT = ROOT / "data/standards/componentIndex.tsv"
+SCAN_ROOTS = ("data/standards/components/*.dat",)
+BLOCKS = ("solidPhases", "hansen")
+#  Two records of one structure that are two substances in a process.
+TWINS = {}
+
+
+def first(pattern, text):
+    m = re.search(pattern, text, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def row(path):
+    t = path.read_text(encoding="utf-8", errors="replace")
+    title = first(r"^\s*Component:\s*(.*?)\s*\(", t)
+    al = re.search(r"^\s*aliases\s*\(\s*([^;]*)\)\s*;", t, re.M)
+    names = [a or b for a, b in re.findall(r'"([^"]*)"|([^\s"]+)', al.group(1))] if al else []
+    has = [b for b in BLOCKS if re.search(r"^%s\b" % b, t, re.M)]
+    return [path.stem, first(r"^formula\s+([^;]+);", t), first(r'^CAS\s+"?([^";]+)', t),
+            first(r'^InChIKey\s+"?([^";]+)', t), "|".join(has), "" if title == path.stem else title,
+            "|".join(n.replace("\t", " ").replace("|", "/") for n in names)]
+
+
+def build():
+    return [row(p) for p in sorted(COMP.glob("*.dat"))]
+
+
+def repeats(rows):
+    out = []
+    for col, what in ((3, "InChIKey"), (2, "CAS")):
+        seen = {}
+        for r in rows:
+            if r[col] and re.search(r"[A-Z]{14}-|[1-9]\d*-\d\d-\d", r[col]):     # a teaching record states no real number
+                seen.setdefault(r[col], []).append(r[0])
+        out += ["%s %s: %s" % (what, k, ", ".join(v)) for k, v in seen.items()
+                if len(v) > 1 and tuple(sorted(v)) not in TWINS]
+    return out
+
+
+def main():
+    rows = build()
+    text = "name\tformula\tCAS\tInChIKey\thas\ttitle\taliases\n" + "".join("\t".join(r) + "\n" for r in rows)
+    bad = repeats(rows)
+    for b in bad[:60]:
+        print("component_index: ONE COMPOUND, TWO RECORDS: " + b)
+    if "--check" in sys.argv[1:]:
+        stale = not OUT.exists() or OUT.read_text(encoding="utf-8") != text
+        if stale:
+            print("component_index: data/standards/componentIndex.tsv is stale -- run bin/curate/component_index.py")
+        if stale or bad:
+            return 1
+        print("component_index: OK -- %d records, one per compound" % len(rows))
+        return 0
+    OUT.write_text(text, encoding="utf-8")
+    print("component_index: %d records, %d repeated identities" % (len(rows), len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

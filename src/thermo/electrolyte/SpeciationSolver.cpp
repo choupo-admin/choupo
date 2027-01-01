@@ -36,6 +36,8 @@ License
 #include <memory>
 #include <set>
 #include "solver/NewtonND.H"
+#include "thermo/ComponentIndex.H"
+#include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoAnnounce.H"
 #include "thermo/electrolyte/AqueousActivity.H"
@@ -1302,8 +1304,17 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
             if (!cdir.empty() && fs::exists(cdir))
             {
                 std::vector<fs::path> cfiles;
-                for (const auto& f : fs::directory_iterator(cdir))
-                    if (f.path().extension() == ".dat") cfiles.push_back(f.path());
+                //  The catalogue's solids are named by its index; a case's own
+                //  folder holds a handful of records and is read whole.
+                if (cdir == fs::path(Database::currentRoot()) / "standards" / "components"
+                    && !componentIndex(Database::currentRoot()).empty())
+                {
+                    for (const auto& r : componentIndex(Database::currentRoot()))
+                        if (r.carries("solidPhases")) cfiles.push_back(cdir / (r.name + ".dat"));
+                }
+                else
+                    for (const auto& f : fs::directory_iterator(cdir))
+                        if (f.path().extension() == ".dat") cfiles.push_back(f.path());
                 std::sort(cfiles.begin(), cfiles.end());
                 for (const auto& f : cfiles)
                 {
