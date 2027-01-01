@@ -30,9 +30,9 @@ License
   Standard-component catalogue — a build-time manifest for the Property Explorer
   compound browser.
 
-  Vite's import.meta.glob inlines every data/standards/components/*.dat as a raw
-  string (the IDENTICAL mechanism cases/tutorials.ts uses to reach the tutorials
-  at the ../../../ depth).  Each is run through the dict parse->toJson port purely
+  scripts/componentRecordsPlugin.ts inlines, as raw strings, the records of
+  data/standards/components that hold a measured or fitted value; the others of
+  the same folder are read one at a time (case/componentPackages.ts).  Each is run through the dict parse->toJson port purely
   to harvest display metadata (name, formula) and the role flags the plot-type
   gating needs -- NO physics, NO new dependency.  The engine still resolves the
   FROZEN catalogue on disk / in MEMFS; this manifest is for the browser UI only.
@@ -46,6 +46,8 @@ License
 
 import type { JsonDict } from "../dict/index.js";
 import { parse, toJson } from "../dict/index.js";
+import { isPredictedRecord } from "./predictionErrors.js";
+import componentRecords from "virtual:component-records";
 import dataLocalRaw from "virtual:local-component-catalogue";
 
 export type ComponentKind = "volatile" | "nonvolatile" | "fragment";
@@ -144,11 +146,7 @@ export interface ComponentMeta {
   condForms?: string[];
 }
 
-const RAW = import.meta.glob("../../../data/standards/components/*.dat", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
+const RAW: readonly string[] = componentRecords;
 
 // The RAW body behind each catalogue name, so the Component Inspector can show
 // the record verbatim ("[view raw record]") instead of re-rendering a parse of
@@ -298,7 +296,7 @@ function metaFromDat(body: string, origin: ComponentMeta["origin"] = "standard")
 }
 
 /** Every standard component, sorted by name. Computed once at module load. */
-export const CATALOGUE: ComponentMeta[] = Object.values(RAW)
+export const CATALOGUE: ComponentMeta[] = RAW
   .map((body) => { rememberRaw(body); return metaFromDat(body); })
   .filter((m): m is ComponentMeta => m !== null)
   .sort((a, b) => a.name.localeCompare(b.name));
@@ -347,7 +345,7 @@ export function caseComponents(rawFiles?: { [relPath: string]: string }): Compon
     const stem = caseDatStem(path);
     if (!stem) continue;
     //  A copy of a predicted record says so in its own header, wherever it is.
-    const base = metaFromDat(body, /^\s*(PREDICTED TIER|GROUP-ESTIMATE TIER)/m.test(body) ? "predicted"
+    const base = metaFromDat(body, isPredictedRecord(body) ? "predicted"
       : stdNames.has(stem) ? "caseShadow" : "caseLocal");
     if (!base) continue;
     const meta = { ...base, name: stem };   // canonical key = filename stem, not the in-file name

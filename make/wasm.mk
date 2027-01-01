@@ -25,7 +25,9 @@
 #      gui/public/wasm/choupoData.json      {files:[{filename,start,end}], package_uuid}
 #  and the worker (gui/public/workers/solverWorker.js) fetches the package once,
 #  then writes each file into the MODULE's MEMFS in preRun, at the same path
-#  /data/standards/ the engine already looks in.  The stamp below depends on
+#  /data/standards/ the engine already looks in.  The component records made by
+#  the prediction methods stay out of it (90 MB): the worker fetches the ones a
+#  case names, one at a time (gui/scripts/componentPackages.mjs).  The stamp below depends on
 #  every FILE under data/standards, so editing a .dat repacks the one package
 #  and relinks NOTHING.  Case dicts are written into MEMFS by JS at runtime.
 #
@@ -289,8 +291,9 @@ $(WASM_PROPS_JS) $(WASM_PROPS_JS:.js=.wasm) &: $(WASM_LIB_OBJS) $(WASM_PROPS_OBJ
 $(WASM_DATA) $(WASM_DATA_META) &: $(WASM_STANDARDS_STAMP) | $(WASM_DIR)
 	@printf "  PACK  %s  (data/standards)\n" $(WASM_DATA)
 	@mkdir -p $(WASM_BUILD)
+	@node gui/scripts/componentPackages.mjs --stage $(WASM_BUILD)/standards-stage
 	@python3 $(EM_FILE_PACKAGER) $(WASM_DATA) \
-		--preload data/standards@/data/standards \
+		--preload $(WASM_BUILD)/standards-stage@/data/standards \
 		--js-output=$(WASM_BUILD)/choupoData.js --separate-metadata --no-node >/dev/null
 	@mv $(WASM_BUILD)/choupoData.js.metadata $(WASM_DATA_META)
 	@printf "  -->   data: %s (%s bytes)\n" $(WASM_DATA) $$(stat -c%s $(WASM_DATA))

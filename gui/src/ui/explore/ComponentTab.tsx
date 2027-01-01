@@ -58,7 +58,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { rawRecordFor } from "../../case/catalogue.js";
 import { readComponentRecord } from "../../case/componentRecord.js";
-import { predictedRecord } from "../../case/predictedCatalogue.js";
+import { packagedRecord } from "../../case/componentPackages.js";
 import { ComponentInspector } from "./ComponentInspector.js";
 
 /** The component name carried by the tab's URL, or "" when absent. */
@@ -71,14 +71,13 @@ export function ComponentTab() {
     () => (typeof window === "undefined" ? "" : componentTabName(window.location.search)),
     [],
   );
-  //  A name the reviewed catalogue does not hold may be in the predicted one,
-  //  which is fetched one record at a time.
+  //  A record the page does not carry is fetched, one at a time.
   const [predicted, setPredicted] = useState<string | null>(null);
   const [looking, setLooking] = useState(() => !!name && !rawRecordFor(name));
   useEffect(() => {
     if (!looking) return;
     let live = true;
-    predictedRecord(name).then((raw) => { if (live) setPredicted(raw); }, () => { /* refused below */ })
+    packagedRecord(name).then((raw) => { if (live) setPredicted(raw); }, () => { /* refused below */ })
       .finally(() => { if (live) setLooking(false); });
     return () => { live = false; };
   }, [name, looking]);
@@ -96,8 +95,7 @@ export function ComponentTab() {
           <Text size="sm" c="dimmed">
             {name
               ? <>No component named <Code>{name}</Code> is in the shared catalogue
-                  (<Code>data/standards/</Code> or the local <Code>data/local/</Code>) or in the
-                  predicted one.
+                  (<Code>data/standards/</Code> or the local <Code>data/local/</Code>).
                   A name resolves to <Code>{name}.dat</Code>, or to the record that
                   declares it in its own <Code>aliases</Code> line (as the engine
                   does); CAS numbers are not resolved here.</>

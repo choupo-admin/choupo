@@ -218,10 +218,11 @@ export function ComponentInspector({ record, onClose }: {
                     <Table.Tr key={t.field}>
                       <Table.Td w={170}><Text size="xs" ff="monospace">{t.field}</Text></Table.Td>
                       <Table.Td w={90}>
-                        <Badge size="xs" variant="light" color={t.kind === "measured" ? "green" : "yellow"}>{t.kind}</Badge>
+                        <Badge size="xs" variant="light" color={t.kind === "measured" || t.kind === "fitted" ? "green" : "yellow"}>{t.kind}</Badge>
                       </Table.Td>
+                      <Table.Td w={90}><Text size="xs">{t.confidence || "not assessed"}</Text></Table.Td>
                       <Table.Td>
-                        {t.kind !== "measured" && <Text size="xs" c="dimmed">{checkText(t)}</Text>}
+                        {t.kind !== "measured" && t.kind !== "fitted" && <Text size="xs" c="dimmed">{checkText(t)}</Text>}
                         {t.sources.slice(0, 3).map((d) => (
                           <Anchor key={d} size="xs" display="block" href={`https://doi.org/${d}`} target="_blank" rel="noopener">{d}</Anchor>
                         ))}
