@@ -171,7 +171,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Petroleum fraction, TBP curve, pseudo-components (crude cuts, API gravity, Watson ...)
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid ...
-- A compound that is not in the standard catalogue (predicted ...)
+- A compound with predicted properties (predicted component, estimated properties of ...)
 - An activity coefficient with parameters predicted by a neural network ...
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC ...)
 - A UNIQUAC pair with no fitted record (predicted pairs, UNIFAC ...)

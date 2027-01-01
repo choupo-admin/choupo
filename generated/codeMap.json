@@ -593,6 +593,9 @@
   "ComponentId": [
    "src/core/Identifiers.H"
   ],
+  "ComponentIndexRow": [
+   "src/thermo/ComponentIndex.H"
+  ],
   "ComponentLookup": [
    "src/propertyOps/CatalogueLookup.H"
   ],
@@ -9416,6 +9419,7 @@
    "src/solver/NewtonRaphson.H",
    "src/thermo/AqueousCaloric.H",
    "src/thermo/Component.H",
+   "src/thermo/ComponentIndex.H",
    "src/thermo/Database.H",
    "src/thermo/DedicatedFormulation.H",
    "src/thermo/PackageAudit.H",
@@ -11888,6 +11892,7 @@
    "src/thermo/ApproximationAuthorisation.H",
    "src/thermo/AqueousCaloric.H",
    "src/thermo/Component.H",
+   "src/thermo/ComponentIndex.H",
    "src/thermo/Database.H",
    "src/thermo/DedicatedFormulation.H",
    "src/thermo/PackageAudit.H",
@@ -15484,6 +15489,7 @@
    "src/core/Types.H",
    "src/solver/NewtonND.H",
    "src/thermo/Component.H",
+   "src/thermo/ComponentIndex.H",
    "src/thermo/Database.H",
    "src/thermo/FitGrade.H",
    "src/thermo/PairAudit.H",
@@ -35538,6 +35544,11 @@
    "src/unitOperations/solids/Thickener.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
    "src/unitOperations/valve/Valve.cpp"
+  ],
+  "src/thermo/ComponentIndex.H": [
+   "src/propertyOps/CatalogueLookup.cpp",
+   "src/propertyOps/SolventScreen.cpp",
+   "src/thermo/electrolyte/SpeciationSolver.cpp"
   ],
   "src/thermo/Database.H": [
    "src/applications/choupoBatch/main.cpp",

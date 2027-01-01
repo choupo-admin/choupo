@@ -37,8 +37,8 @@ A lookup page: search it, do not read it end to end.  It lists NAMES; you never 
 - X: Xe* (Xe1)
 - Z: zabuyelite* (Li2CO3)
 
-### Aliases (21)
+### Aliases (23)
 
 Accepted in a case and resolved to the name on the right.
 
-C2H2 = acetylene, C2H4 = ethylene, C2H6 = ethane, C3H6 = propylene, C4H10 = nButane, C8H18 = nOctane, butane = nButane, carbon = graphite, carbonDioxide = CO2, carbonMonoxide = CO, chlorine = Cl2, ethene = ethylene, ethyne = acetylene, hydrogen = H2, hydrogenPeroxide = H2O2, methane = CH4, nitrogen = N2, octane = nOctane, oxygen = O2, propene = propylene, solidCarbon = graphite
+C2H2 = acetylene, C2H4 = ethylene, C2H6 = ethane, C3H6 = propylene, C4H10 = nButane, C8H18 = nOctane, butane = nButane, carbon = graphite, carbonDioxide = CO2, carbonMonoxide = CO, chlorine = Cl2, ethene = ethylene, ethyne = acetylene, hmimNTf2 = C6mimNTf2, hmimTf2N = C6mimNTf2, hydrogen = H2, hydrogenPeroxide = H2O2, methane = CH4, nitrogen = N2, octane = nOctane, oxygen = O2, propene = propylene, solidCarbon = graphite
