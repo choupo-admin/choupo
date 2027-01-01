@@ -7,7 +7,7 @@ name        heptafluoro2Naphthol;
 formula     C10HF7O;
 CAS         727-49-1;
 InChIKey    RWEQEWKAJFTONV-UHFFFAOYSA-N;
-MW          270.103;      // g/mol
+MW          270.1058;      // g/mol
 Tc          768.73;      // K
 Pc          28.505;      // bar
 omega       1.0157;      // -

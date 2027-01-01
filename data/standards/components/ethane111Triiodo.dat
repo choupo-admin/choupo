@@ -7,7 +7,7 @@ name        ethane111Triiodo;
 formula     C2H3I3;
 CAS         594-21-8;
 InChIKey    BASDZFQDZBHCAV-UHFFFAOYSA-N;
-MW          407.746;      // g/mol
+MW          407.7594;      // g/mol
 Tc          838.42;      // K
 Pc          47.107;      // bar
 omega       0.1657;      // -

@@ -8,7 +8,7 @@ formula     HI3Si;
 CAS         13465-72-0;
 InChIKey    DNAPJAGHXMPFLD-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          409.793;      // g/mol 
+MW          409.8064;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

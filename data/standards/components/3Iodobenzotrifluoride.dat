@@ -7,7 +7,7 @@ name        3Iodobenzotrifluoride;
 formula     C7H4F3I;
 CAS         401-81-0;
 InChIKey    IGISPMBUGPHLBY-UHFFFAOYSA-N;
-MW          272.003;      // g/mol
+MW          272.0087;      // g/mol
 Tc          708.05;      // K
 Pc          34.119;      // bar
 omega       0.3632;      // -

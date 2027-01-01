@@ -40,6 +40,7 @@
 
 name        lysine;
 formula     C6H14N2O2;
+InChIKey    KDXKERNSBIXSRK-YFKPBYRVSA-N;
 MW          146.190;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

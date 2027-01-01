@@ -6,7 +6,7 @@
 name        334566Hexafluoro36Dihydro2Trifluoromethyl2H12Oxazine;
 formula     C5F9NO;
 InChIKey    AYVZGUCPTYVLTG-UHFFFAOYSA-N;
-MW          261.043;      // g/mol
+MW          261.0466;      // g/mol
 Tc          453.85;      // K
 Pc          29.155;      // bar
 omega       0.6120;      // -

@@ -6,7 +6,7 @@
 name        1Chloro122Trifluroethene;
 formula     C2ClF3;
 InChIKey    UUAGAQFQZIEFAH-UHFFFAOYSA-N;
-MW          116.466;      // g/mol
+MW          116.4672;      // g/mol
 Tc          380.06;      // K
 Pc          43.283;      // bar
 omega       0.2541;      // -

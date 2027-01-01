@@ -7,7 +7,7 @@ name        chlorodiiodomethane;
 formula     CHClI2;
 CAS         638-73-3;
 InChIKey    RYPFDEIVUZVDCE-UHFFFAOYSA-N;
-MW          302.269;      // g/mol
+MW          302.2779;      // g/mol
 Tc          717.28;      // K
 Pc          51.981;      // bar
 omega       0.1904;      // -

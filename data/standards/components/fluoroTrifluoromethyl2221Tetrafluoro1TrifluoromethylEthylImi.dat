@@ -6,7 +6,7 @@
 name        fluoroTrifluoromethyl2221Tetrafluoro1TrifluoromethylEthylImi;
 formula     C4F11NS;
 InChIKey    UEHQMEKAZUICAF-UHFFFAOYSA-N;
-MW          303.089;      // g/mol
+MW          303.0934;      // g/mol
 Tb          332.33;      // K
 HvapTb      29394.3;      // J/mol
 vaporPressure

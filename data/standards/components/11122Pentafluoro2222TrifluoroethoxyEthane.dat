@@ -7,7 +7,7 @@ name        11122Pentafluoro2222TrifluoroethoxyEthane;
 formula     C4H2F8O;
 CAS         156053-88-2;
 InChIKey    ZOMISZRVOJQGOT-UHFFFAOYSA-N;
-MW          218.043;      // g/mol
+MW          218.0462;      // g/mol
 Tc          427.37;      // K
 Pc          27.070;      // bar
 omega       0.4457;      // -

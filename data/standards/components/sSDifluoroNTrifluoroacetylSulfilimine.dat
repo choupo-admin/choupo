@@ -6,7 +6,7 @@
 name        sSDifluoroNTrifluoroacetylSulfilimine;
 formula     C2F5NOS;
 InChIKey    FRVLJNINIOCCCC-UHFFFAOYSA-N;
-MW          181.078;      // g/mol
+MW          181.0800;      // g/mol
 Tb          280.53;      // K
 HvapTb      22523.9;      // J/mol
 vaporPressure

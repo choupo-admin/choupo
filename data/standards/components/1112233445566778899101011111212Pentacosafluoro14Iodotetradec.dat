@@ -7,7 +7,7 @@ name        1112233445566778899101011111212Pentacosafluoro14Iodotetradec;
 formula     C14H4F25I;
 CAS         30046-31-2;
 InChIKey    DBXLDZXWSFMBRB-UHFFFAOYSA-N;
-MW          774.036;      // g/mol
+MW          774.0505;      // g/mol
 Tc          686.14;      // K
 Pc          8.253;      // bar
 omega       0.7134;      // -

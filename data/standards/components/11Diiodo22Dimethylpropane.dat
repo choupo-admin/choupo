@@ -7,7 +7,7 @@ name        11Diiodo22Dimethylpropane;
 formula     C5H10I2;
 CAS         2443-89-2;
 InChIKey    WETJKCOBPFKLBI-UHFFFAOYSA-N;
-MW          323.935;      // g/mol
+MW          323.9439;      // g/mol
 Tc          759.35;      // K
 Pc          33.999;      // bar
 omega       0.2278;      // -

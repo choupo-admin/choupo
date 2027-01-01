@@ -7,7 +7,7 @@ name        2Butene2Iodo3Methyl;
 formula     C5H9I;
 CAS         66702-99-6;
 InChIKey    LZJDPXGFTKZILT-UHFFFAOYSA-N;
-MW          196.027;      // g/mol
+MW          196.0315;      // g/mol
 Tc          633.66;      // K
 Pc          36.377;      // bar
 omega       0.2217;      // -

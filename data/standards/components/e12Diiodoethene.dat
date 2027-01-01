@@ -7,7 +7,7 @@ name        e12Diiodoethene;
 formula     C2H2I2;
 CAS         20244-70-6;
 InChIKey    CVOGMKGEVNGRSK-UHFFFAOYSA-N;
-MW          279.838;      // g/mol
+MW          279.8469;      // g/mol
 Tc          702.37;      // K
 Pc          50.875;      // bar
 omega       0.1796;      // -

@@ -7,7 +7,7 @@ name        2PropenoicAcid33445666Octafluoro5TrifluoromethylHexylEster;
 formula     C10H7F11O2;
 CAS         86217-01-8;
 InChIKey    UXVXKXDSDYDRTQ-UHFFFAOYSA-N;
-MW          368.142;      // g/mol
+MW          368.1464;      // g/mol
 Tc          596.41;      // K
 Pc          15.610;      // bar
 omega       0.7375;      // -

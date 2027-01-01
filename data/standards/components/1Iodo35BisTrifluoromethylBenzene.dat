@@ -7,7 +7,7 @@ name        1Iodo35BisTrifluoromethylBenzene;
 formula     C8H3F6I;
 CAS         328-73-4;
 InChIKey    VDPIZIZDKPFXLI-UHFFFAOYSA-N;
-MW          340.0;      // g/mol
+MW          340.0069;      // g/mol
 Tc          707.36;      // K
 Pc          26.598;      // bar
 omega       0.4859;      // -

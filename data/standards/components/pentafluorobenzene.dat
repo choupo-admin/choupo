@@ -7,7 +7,7 @@ name        pentafluorobenzene;
 formula     C6HF5;
 CAS         363-72-4;
 InChIKey    WACNXHCZHTVBJM-UHFFFAOYSA-N;
-MW          168.064;      // g/mol
+MW          168.0660;      // g/mol
 Tc          531.04;      // K
 Pc          32.728;      // bar
 omega       0.3152;      // -

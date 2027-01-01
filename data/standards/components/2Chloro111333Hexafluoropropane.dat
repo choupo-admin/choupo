@@ -7,7 +7,7 @@ name        2Chloro111333Hexafluoropropane;
 formula     C3HClF6;
 CAS         431-87-8;
 InChIKey    BKWAVXQSZLEURV-UHFFFAOYSA-N;
-MW          186.479;      // g/mol
+MW          186.4814;      // g/mol
 Tc          423.65;      // K
 Pc          32.028;      // bar
 omega       0.3330;      // -

@@ -6,7 +6,7 @@
 name        1Ethoxy11223444Octafluoro3TrifluoromethylButane;
 formula     C7H5F11O;
 InChIKey    CDLTUUFOYMHWOG-UHFFFAOYSA-N;
-MW          314.094;      // g/mol
+MW          314.0984;      // g/mol
 Tc          499.44;      // K
 Pc          18.789;      // bar
 omega       0.5633;      // -

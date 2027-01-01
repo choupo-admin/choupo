@@ -6,7 +6,7 @@
 name        pentafluorobenzonitrile;
 formula     C7F5N;
 InChIKey    YXWJGZQOGXGSSC-UHFFFAOYSA-N;
-MW          193.074;      // g/mol
+MW          193.0760;      // g/mol
 Tc          578.55;      // K
 Pc          28.173;      // bar
 omega       0.7060;      // -

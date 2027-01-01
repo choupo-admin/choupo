@@ -6,7 +6,7 @@
 name        perfluoroN4MethylcyclohexylPiperidine;
 formula     C12F23N;
 InChIKey    WDWGWHKCNGASHA-UHFFFAOYSA-N;
-MW          595.093;      // g/mol
+MW          595.1023;      // g/mol
 Tc          585.13;      // K
 Pc          12.710;      // bar
 omega       0.8431;      // -

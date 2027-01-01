@@ -6,7 +6,7 @@
 name        trans333TrifluoroNNBisTrifluoromethylPropenylamine;
 formula     C5H2F9N;
 InChIKey    BIMPTYCGXOLOIC-OWOJBTEDSA-N;
-MW          247.060;      // g/mol
+MW          247.0636;      // g/mol
 Tc          471.63;      // K
 Pc          25.100;      // bar
 omega       0.5010;      // -

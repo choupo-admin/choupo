@@ -7,7 +7,7 @@ name        14BisTrifluoromethylBenzene;
 formula     C8H4F6;
 CAS         433-19-2;
 InChIKey    PDCBZHHORLHNCZ-UHFFFAOYSA-N;
-MW          214.108;      // g/mol
+MW          214.1104;      // g/mol
 Tc          557.02;      // K
 Pc          27.643;      // bar
 omega       0.4392;      // -

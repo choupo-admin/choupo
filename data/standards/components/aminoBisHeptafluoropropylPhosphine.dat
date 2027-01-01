@@ -6,7 +6,7 @@
 name        aminoBisHeptafluoropropylPhosphine;
 formula     C6H2F14NP;
 InChIKey    REDUILJCLDATFU-UHFFFAOYSA-N;
-MW          385.035;      // g/mol
+MW          385.0404;      // g/mol
 Tb          394.55;      // K
 HvapTb      38130.5;      // J/mol
 vaporPressure

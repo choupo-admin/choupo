@@ -6,7 +6,7 @@
 name        111233Hexafluoro3222TrifluoroethoxyPropane;
 formula     C5H3F9O;
 InChIKey    LMRGTZDDPWGCGL-UHFFFAOYSA-N;
-MW          250.060;      // g/mol
+MW          250.0636;      // g/mol
 Tc          475.74;      // K
 Pc          22.330;      // bar
 omega       0.5271;      // -

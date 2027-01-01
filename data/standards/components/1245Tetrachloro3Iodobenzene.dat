@@ -7,7 +7,7 @@ name        1245Tetrachloro3Iodobenzene;
 formula     C6HCl4I;
 CAS         32770-82-4;
 InChIKey    OUOGYOBZKZJEQN-UHFFFAOYSA-N;
-MW          341.774;      // g/mol
+MW          341.7785;      // g/mol
 Tc          905.78;      // K
 Pc          34.889;      // bar
 omega       0.4731;      // -

@@ -7,7 +7,7 @@ name        246Trimethyliodobenzene;
 formula     C9H11I;
 CAS         4028-63-1;
 InChIKey    GTPNXFKONRIHRW-UHFFFAOYSA-N;
-MW          246.087;      // g/mol
+MW          246.0915;      // g/mol
 Tc          786.03;      // K
 Pc          30.256;      // bar
 omega       0.3860;      // -

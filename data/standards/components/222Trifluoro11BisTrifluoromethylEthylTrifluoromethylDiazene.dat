@@ -6,7 +6,7 @@
 name        222Trifluoro11BisTrifluoromethylEthylTrifluoromethylDiazene;
 formula     C5F12N2;
 InChIKey    YTKARCYTTOVCRC-UHFFFAOYSA-N;
-MW          316.045;      // g/mol
+MW          316.0498;      // g/mol
 Tc          424.42;      // K
 Pc          17.289;      // bar
 omega       0.5754;      // -

@@ -6,7 +6,7 @@
 name        2Difluoromethoxy111333Hexafluoropropane;
 formula     C4H2F8O;
 InChIKey    UNIYHTKWMKXESF-UHFFFAOYSA-N;
-MW          218.043;      // g/mol
+MW          218.0462;      // g/mol
 Tc          440.81;      // K
 Pc          26.986;      // bar
 omega       0.4800;      // -

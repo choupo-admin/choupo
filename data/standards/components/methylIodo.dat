@@ -7,7 +7,7 @@ name        methylIodo;
 formula     CH2I;
 CAS         16519-98-5;
 InChIKey    KPJPHPFMCOKUMW-UHFFFAOYSA-N;
-MW          140.927;      // g/mol
+MW          140.9315;      // g/mol
 Tc          516.05;      // K
 Pc          57.392;      // bar
 omega       0.1225;      // -

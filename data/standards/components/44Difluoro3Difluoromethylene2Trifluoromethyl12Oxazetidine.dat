@@ -6,7 +6,7 @@
 name        44Difluoro3Difluoromethylene2Trifluoromethyl12Oxazetidine;
 formula     C4F7NO;
 InChIKey    KVIITGCCTZSKBX-UHFFFAOYSA-N;
-MW          211.036;      // g/mol
+MW          211.0388;      // g/mol
 Tc          434.01;      // K
 Pc          34.602;      // bar
 omega       0.5364;      // -

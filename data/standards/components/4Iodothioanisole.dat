@@ -7,7 +7,7 @@ name        4Iodothioanisole;
 formula     C7H7IS;
 CAS         35371-03-0;
 InChIKey    VGQFOKHFPSTYJY-UHFFFAOYSA-N;
-MW          250.093;      // g/mol
+MW          250.0975;      // g/mol
 Tc          830.80;      // K
 Pc          40.108;      // bar
 omega       0.3552;      // -

@@ -6,7 +6,7 @@
 name        111223344Nonafluorononane;
 formula     C9H11F9;
 InChIKey    GYDMBTYTWYNRGO-UHFFFAOYSA-N;
-MW          290.169;      // g/mol
+MW          290.1726;      // g/mol
 Tc          547.69;      // K
 Pc          17.203;      // bar
 omega       0.5664;      // -

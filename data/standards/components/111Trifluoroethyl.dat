@@ -8,7 +8,7 @@ formula     C2H2F3;
 CAS         3248-58-6;
 InChIKey    COLOHWPRNRVWPI-UHFFFAOYSA-N;
 role        gasOnly;
-MW          83.032;      // g/mol
+MW          83.0332;      // g/mol
 Tc          371.77;      // K
 Pc          43.858;      // bar
 omega       0.1880;      // -

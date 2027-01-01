@@ -6,7 +6,7 @@
 name        heptafluorobutanoylChloride;
 formula     C4ClF7O;
 InChIKey    WFELVFKXQJYPSL-UHFFFAOYSA-N;
-MW          232.479;      // g/mol
+MW          232.4818;      // g/mol
 Tc          443.01;      // K
 Pc          29.730;      // bar
 omega       0.4957;      // -

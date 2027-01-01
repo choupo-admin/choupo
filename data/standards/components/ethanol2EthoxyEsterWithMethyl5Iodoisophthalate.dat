@@ -7,7 +7,7 @@ name        ethanol2EthoxyEsterWithMethyl5Iodoisophthalate;
 formula     C13H15IO5;
 CAS         4842-11-9;
 InChIKey    HYUJYKKPSXRILQ-UHFFFAOYSA-N;
-MW          378.158;      // g/mol 
+MW          378.1625;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

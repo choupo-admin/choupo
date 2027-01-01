@@ -7,7 +7,7 @@ name        22335566Octafluorobiphenyl;
 formula     C12H2F8;
 CAS         3883-86-1;
 InChIKey    QWCHHUZAAGRHDB-UHFFFAOYSA-N;
-MW          298.132;      // g/mol
+MW          298.1352;      // g/mol
 Tc          736.99;      // K
 Pc          20.888;      // bar
 omega       0.8401;      // -

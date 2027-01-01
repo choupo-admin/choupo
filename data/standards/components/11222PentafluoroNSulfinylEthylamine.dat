@@ -6,7 +6,7 @@
 name        11222PentafluoroNSulfinylEthylamine;
 formula     C2F5NOS;
 InChIKey    HNFUTQXRSVOKKO-UHFFFAOYSA-N;
-MW          181.078;      // g/mol
+MW          181.0800;      // g/mol
 Tc          435.32;      // K
 Pc          39.160;      // bar
 omega       0.4792;      // -

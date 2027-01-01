@@ -6,7 +6,7 @@
 name        1122Tetrafluoro2BromoNNBisTrifluoromethylEthylamine;
 formula     C4BrF10N;
 InChIKey    IYBBIFZQZJBBNI-UHFFFAOYSA-N;
-MW          331.935;      // g/mol
+MW          331.9390;      // g/mol
 Tc          474.86;      // K
 Pc          27.440;      // bar
 omega       0.5705;      // -

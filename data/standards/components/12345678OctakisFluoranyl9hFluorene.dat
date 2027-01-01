@@ -7,7 +7,7 @@ name        12345678OctakisFluoranyl9hFluorene;
 formula     C13H2F8;
 CAS         27053-34-5;
 InChIKey    HGNCDJPIGYRCMI-UHFFFAOYSA-N;
-MW          310.143;      // g/mol
+MW          310.1462;      // g/mol
 Tc          773.79;      // K
 Pc          20.642;      // bar
 omega       0.9464;      // -

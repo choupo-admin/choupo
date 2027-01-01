@@ -7,7 +7,7 @@ name        perfluoropropylIodide;
 formula     C3F7I;
 CAS         754-34-7;
 InChIKey    XTGYEAXBNRVNQU-UHFFFAOYSA-N;
-MW          295.923;      // g/mol
+MW          295.9263;      // g/mol
 Tc          467.20;      // K
 Pc          31.350;      // bar
 omega       0.3142;      // -

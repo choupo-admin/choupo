@@ -21,6 +21,7 @@
 
 name        glutamicAcid;
 formula     C5H9NO4;
+InChIKey    WHUUTDBJXJRKMK-VKHMYHEASA-N;
 MW          147.130;            // kg/kmol
 
 role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)

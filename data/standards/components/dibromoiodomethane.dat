@@ -7,7 +7,7 @@ name        dibromoiodomethane;
 formula     CHBr2I;
 CAS         593-94-2;
 InChIKey    SZVSEQHMMFKGEI-UHFFFAOYSA-N;
-MW          299.727;      // g/mol
+MW          299.7315;      // g/mol
 Tc          710.79;      // K
 Pc          70.616;      // bar
 omega       0.3215;      // -

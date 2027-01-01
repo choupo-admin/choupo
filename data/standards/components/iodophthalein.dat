@@ -7,7 +7,7 @@ name        iodophthalein;
 formula     C20H10I4O4;
 CAS         386-17-4;
 InChIKey    FWQKRBDABCRWKV-UHFFFAOYSA-N;
-MW          821.896;      // g/mol 
+MW          821.9139;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

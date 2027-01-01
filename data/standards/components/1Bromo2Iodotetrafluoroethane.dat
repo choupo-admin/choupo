@@ -7,7 +7,7 @@ name        1Bromo2Iodotetrafluoroethane;
 formula     C2BrF4I;
 CAS         421-70-5;
 InChIKey    ZYNPYKGTNSXKPI-UHFFFAOYSA-N;
-MW          306.818;      // g/mol
+MW          306.8241;      // g/mol
 Tc          605.23;      // K
 Pc          44.150;      // bar
 omega       0.3102;      // -

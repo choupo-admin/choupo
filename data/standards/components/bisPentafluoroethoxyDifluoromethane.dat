@@ -6,7 +6,7 @@
 name        bisPentafluoroethoxyDifluoromethane;
 formula     C5F12O2;
 InChIKey    NUZDQWIMOXZDHW-UHFFFAOYSA-N;
-MW          320.029;      // g/mol
+MW          320.0338;      // g/mol
 Tc          425.34;      // K
 Pc          21.100;      // bar
 omega       0.6015;      // -

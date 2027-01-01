@@ -6,7 +6,7 @@
 name        nTrifluoromethylBisPentafluoroethylAmine;
 formula     C5F13N;
 InChIKey    KMPITNDOTGKQSE-UHFFFAOYSA-N;
-MW          321.036;      // g/mol
+MW          321.0412;      // g/mol
 Tc          434.29;      // K
 Pc          20.850;      // bar
 omega       0.5673;      // -

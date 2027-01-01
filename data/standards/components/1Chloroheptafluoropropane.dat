@@ -7,7 +7,7 @@ name        1Chloroheptafluoropropane;
 formula     C3ClF7;
 CAS         422-86-6;
 InChIKey    XXSZLFRJEKKBDJ-UHFFFAOYSA-N;
-MW          204.469;      // g/mol
+MW          204.4718;      // g/mol
 Tc          429.78;      // K
 Pc          30.830;      // bar
 omega       0.3251;      // -

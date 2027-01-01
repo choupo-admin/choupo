@@ -7,7 +7,7 @@ name        iodononafluoroTButane;
 formula     C4F9I;
 CAS         4459-18-1;
 InChIKey    WIKBZUXHNPONPP-UHFFFAOYSA-N;
-MW          345.926;      // g/mol
+MW          345.9341;      // g/mol
 Tc          524.84;      // K
 Pc          26.218;      // bar
 omega       0.3784;      // -

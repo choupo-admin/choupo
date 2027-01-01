@@ -7,7 +7,7 @@ name        octafluoronaphthalene;
 formula     C10F8;
 CAS         313-72-4;
 InChIKey    JDCMOHAFGDQQJX-UHFFFAOYSA-N;
-MW          272.094;      // g/mol
+MW          272.0972;      // g/mol
 Tc          583.05;      // K
 Pc          23.070;      // bar
 omega       0.8152;      // -

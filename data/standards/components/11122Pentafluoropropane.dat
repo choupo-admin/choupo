@@ -7,7 +7,7 @@ name        11122Pentafluoropropane;
 formula     C3H3F5;
 CAS         1814-88-6;
 InChIKey    FDOPVENYMZRARC-UHFFFAOYSA-N;
-MW          134.047;      // g/mol
+MW          134.0490;      // g/mol
 Tc          388.71;      // K
 Pc          34.889;      // bar
 omega       0.2542;      // -

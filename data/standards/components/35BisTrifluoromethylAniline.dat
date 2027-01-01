@@ -7,7 +7,7 @@ name        35BisTrifluoromethylAniline;
 formula     C8H5F6N;
 CAS         328-74-5;
 InChIKey    CDIDGWDGQGVCIB-UHFFFAOYSA-N;
-MW          229.123;      // g/mol
+MW          229.1254;      // g/mol
 Tc          649.31;      // K
 Pc          28.905;      // bar
 omega       0.6158;      // -

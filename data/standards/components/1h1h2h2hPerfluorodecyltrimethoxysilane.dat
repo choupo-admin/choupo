@@ -8,7 +8,7 @@ formula     C13H13F17O3Si;
 CAS         83048-65-1;
 InChIKey    HJIMAFKWSKZMBK-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          568.295;      // g/mol 
+MW          568.3019;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

@@ -7,7 +7,7 @@ name        hexadecafluoroheptane;
 formula     C7F16;
 CAS         335-57-9;
 InChIKey    LGUZHRODIJCVOC-UHFFFAOYSA-N;
-MW          388.045;      // g/mol
+MW          388.0515;      // g/mol
 Tc          473.18;      // K
 Pc          16.299;      // bar
 omega       0.5731;      // -

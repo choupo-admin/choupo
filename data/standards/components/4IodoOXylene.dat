@@ -7,7 +7,7 @@ name        4IodoOXylene;
 formula     C8H9I;
 CAS         31599-61-8;
 InChIKey    CSFRCLYFVINMBZ-UHFFFAOYSA-N;
-MW          232.06;      // g/mol
+MW          232.0645;      // g/mol
 Tc          762.07;      // K
 Pc          34.319;      // bar
 omega       0.3382;      // -

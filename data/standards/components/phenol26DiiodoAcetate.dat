@@ -7,7 +7,7 @@ name        phenol26DiiodoAcetate;
 formula     C8H6I2O2;
 CAS         28165-73-3;
 InChIKey    JCSYMLVRRUYACV-UHFFFAOYSA-N;
-MW          387.934;      // g/mol
+MW          387.9429;      // g/mol
 Tc          945.89;      // K
 Pc          33.645;      // bar
 omega       0.5347;      // -

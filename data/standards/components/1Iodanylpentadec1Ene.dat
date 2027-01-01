@@ -7,7 +7,7 @@ name        1Iodanylpentadec1Ene;
 formula     C15H29I;
 CAS         66291-45-0;
 InChIKey    XVMZXLFZKSGXNT-UHFFFAOYSA-N;
-MW          336.297;      // g/mol
+MW          336.3015;      // g/mol
 Tc          827.94;      // K
 Pc          14.479;      // bar
 omega       0.7225;      // -

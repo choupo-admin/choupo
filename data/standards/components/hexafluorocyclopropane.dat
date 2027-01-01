@@ -7,7 +7,7 @@ name        hexafluorocyclopropane;
 formula     C3F6;
 CAS         931-91-9;
 InChIKey    GQUXQQYWQKRCPL-UHFFFAOYSA-N;
-MW          150.021;      // g/mol
+MW          150.0234;      // g/mol
 Tc          400.49;      // K
 Pc          40.210;      // bar
 omega       0.2850;      // -

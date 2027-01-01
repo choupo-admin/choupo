@@ -7,7 +7,7 @@ name        pentane2Iodo;
 formula     C5H11I;
 CAS         637-97-8;
 InChIKey    JUPBFIYJUCWJCT-UHFFFAOYSA-N;
-MW          198.043;      // g/mol
+MW          198.0475;      // g/mol
 Tc          614.24;      // K
 Pc          34.119;      // bar
 omega       0.2744;      // -

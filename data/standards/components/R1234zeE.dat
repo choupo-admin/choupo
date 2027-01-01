@@ -15,6 +15,7 @@ name        R1234zeE;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C3F4H2;
+InChIKey    CDOOAUSHHFGWSA-OWOJBTEDSA-N;
 CAS         29118-24-9;
 
 MW          114.0416;        // kg/kmol  [CoolProp]
@@ -75,8 +76,39 @@ uniquac
     q   2.6897;
 }
 
+Tm          168.80;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.917079;
+        B     997.27407;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  253.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6631293;
+        D     -0.001657268;
+        E     -4.9558e-06;
+        Tmin  200.0;
+        Tmax  253.8;
+    }
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.06.019"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.03.013"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200811n"; }
     uniquac
     {
         origin        predicted;

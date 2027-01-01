@@ -7,7 +7,7 @@ name        pentaiodobenzene;
 formula     C6HI5;
 CAS         608-96-8;
 InChIKey    GGMXRUAPRJCPMY-UHFFFAOYSA-N;
-MW          707.574;      // g/mol 
+MW          707.5963;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

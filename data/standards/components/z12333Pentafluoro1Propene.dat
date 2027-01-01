@@ -6,7 +6,7 @@
 name        z12333Pentafluoro1Propene;
 formula     C3HF5;
 InChIKey    DMUPYMORYHFFCT-UPHRSURJSA-N;
-MW          132.031;      // g/mol
+MW          132.0330;      // g/mol
 Tc          379.60;      // K
 Pc          36.509;      // bar
 omega       0.2871;      // -

@@ -6,7 +6,7 @@
 name        11DifluoroNTrifluoromethoxyNNNTrisTrifluoromethylMethanediam;
 formula     C5F14N2O;
 InChIKey    JITNTNQSNWNBFW-UHFFFAOYSA-N;
-MW          370.040;      // g/mol
+MW          370.0456;      // g/mol
 Tc          455.70;      // K
 Pc          19.683;      // bar
 omega       0.7588;      // -

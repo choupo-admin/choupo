@@ -7,7 +7,7 @@ name        4Amino4Iodobiphenyl;
 formula     C12H10IN;
 CAS         7285-77-0;
 InChIKey    MSHUACKEOWOIGP-UHFFFAOYSA-N;
-MW          295.119;      // g/mol 
+MW          295.1235;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

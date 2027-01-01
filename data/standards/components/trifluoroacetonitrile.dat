@@ -6,7 +6,7 @@
 name        trifluoroacetonitrile;
 formula     C2F3N;
 InChIKey    SFFUEHODRAXXIA-UHFFFAOYSA-N;
-MW          95.023;      // g/mol
+MW          95.0242;      // g/mol
 Tc          314.23;      // K
 Pc          41.570;      // bar
 omega       0.3456;      // -

@@ -7,7 +7,7 @@ name        2233Tetrafluorocyclobutylmethanol;
 formula     C5H6F4O;
 CAS         378-17-6;
 InChIKey    DIXNZPIYNXRZEQ-UHFFFAOYSA-N;
-MW          158.094;      // g/mol
+MW          158.0956;      // g/mol
 Tc          564.72;      // K
 Pc          38.723;      // bar
 omega       0.7365;      // -

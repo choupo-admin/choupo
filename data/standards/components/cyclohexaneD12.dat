@@ -8,7 +8,7 @@ formula     C6D12;
 CAS         1735-17-7;
 InChIKey    XDTMQSROBMDMFD-LBTWDOQPSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          96.234;      // g/mol 
+MW          96.2352;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

@@ -6,7 +6,7 @@
 name        perfluoroNNDiethylpropylamine;
 formula     C7F17N;
 InChIKey    DMCQAUFFUCJXEL-UHFFFAOYSA-N;
-MW          421.050;      // g/mol
+MW          421.0569;      // g/mol
 Tc          476.93;      // K
 Pc          15.697;      // bar
 omega       0.6802;      // -

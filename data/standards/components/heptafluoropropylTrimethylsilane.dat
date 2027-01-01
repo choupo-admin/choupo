@@ -8,7 +8,7 @@ formula     C6H9F7Si;
 CAS         3834-42-2;
 InChIKey    PKLASFRWKXWKII-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          242.209;      // g/mol 
+MW          242.2118;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

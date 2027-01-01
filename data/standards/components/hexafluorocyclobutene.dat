@@ -6,7 +6,7 @@
 name        hexafluorocyclobutene;
 formula     C4F6;
 InChIKey    QVHWOZCZUNPZPW-UHFFFAOYSA-N;
-MW          162.032;      // g/mol
+MW          162.0344;      // g/mol
 Tc          400.41;      // K
 Pc          36.554;      // bar
 omega       0.3669;      // -

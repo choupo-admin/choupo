@@ -6,7 +6,7 @@
 name        bisTrifluoromethylThiophosphinicAnhydride;
 formula     C4F12OP2S2;
 InChIKey    HWCSKQQRKYKHSR-UHFFFAOYSA-N;
-MW          418.087;      // g/mol
+MW          418.0914;      // g/mol
 Tb          397.74;      // K
 HvapTb      34592.7;      // J/mol
 vaporPressure

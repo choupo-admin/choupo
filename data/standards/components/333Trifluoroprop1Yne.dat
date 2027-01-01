@@ -7,7 +7,7 @@ name        333Trifluoroprop1Yne;
 formula     C3HF3;
 CAS         661-54-1;
 InChIKey    PRDFNJUWGIQQBW-UHFFFAOYSA-N;
-MW          94.035;      // g/mol
+MW          94.0362;      // g/mol
 Tc          328.48;      // K
 Pc          46.026;      // bar
 omega       0.1739;      // -

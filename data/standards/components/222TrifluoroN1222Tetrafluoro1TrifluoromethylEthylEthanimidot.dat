@@ -6,7 +6,7 @@
 name        222TrifluoroN1222Tetrafluoro1TrifluoromethylEthylEthanimidot;
 formula     C7H5F10NS;
 InChIKey    ATIFIDOLUYVFAI-UHFFFAOYSA-N;
-MW          325.164;      // g/mol
+MW          325.1680;      // g/mol
 Tc          526.52;      // K
 Pc          18.154;      // bar
 omega       0.6140;      // -

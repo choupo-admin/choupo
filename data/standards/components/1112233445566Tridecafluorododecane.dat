@@ -6,7 +6,7 @@
 name        1112233445566Tridecafluorododecane;
 formula     C12H13F13;
 InChIKey    UXOMJEKWJPXIKA-UHFFFAOYSA-N;
-MW          404.210;      // g/mol
+MW          404.2152;      // g/mol
 Tc          594.70;      // K
 Pc          12.390;      // bar
 omega       0.6977;      // -

@@ -7,7 +7,7 @@ name        135TrisIodanyl2MethylBenzene;
 formula     C7H5I3;
 CAS         36994-79-3;
 InChIKey    NYCTYFCAZRQRGO-UHFFFAOYSA-N;
-MW          469.817;      // g/mol
+MW          469.8304;      // g/mol
 Tc          1006.16;      // K
 Pc          35.856;      // bar
 omega       0.3816;      // -

@@ -14,6 +14,7 @@
 
 name        1HPerfluorooctane;
 CAS         335-65-9;
+InChIKey    KBHBUUBXEQUIMV-UHFFFAOYSA-N;
 formula     C8HF17;
 reviewStatus autoPromoted;
 humanReviewed false;
@@ -98,8 +99,49 @@ uniquac
     q   6.6627;
 }
 
+Tm          254.30;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.77434;
+        B     1584.0723;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  254.3;
+        Tmax  389.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2200226;
+        D     -0.00170332;
+        E     0;
+        Tmin  254.3;
+        Tmax  389.5;
+    }
+}
+surfaceTension
+{
+    A     0.065003475;
+    B     0;
+    Tc    599.29;
+    n     1.93487;
+    Tmin  254.3;
+    Tmax  389.5;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b01026"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

@@ -6,7 +6,7 @@
 name        33444Pentafluoro1Butyne;
 formula     C4HF5;
 InChIKey    ABZMZXICVVVZFV-UHFFFAOYSA-N;
-MW          144.042;      // g/mol
+MW          144.0440;      // g/mol
 Tc          371.39;      // K
 Pc          37.135;      // bar
 omega       0.2333;      // -

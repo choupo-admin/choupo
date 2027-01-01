@@ -7,7 +7,7 @@ name        4Methylheptafluorotoluene;
 formula     C8H3F7;
 CAS         778-35-8;
 InChIKey    JBZHWNXMZYBXDQ-UHFFFAOYSA-N;
-MW          232.098;      // g/mol
+MW          232.1008;      // g/mol
 Tc          585.09;      // K
 Pc          24.362;      // bar
 omega       0.5958;      // -

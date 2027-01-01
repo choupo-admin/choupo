@@ -6,7 +6,7 @@
 name        difluoromethoxyTrifluoromethane;
 formula     C2HF5O;
 InChIKey    ACYQYBAHTSKBLM-UHFFFAOYSA-N;
-MW          136.019;      // g/mol
+MW          136.0210;      // g/mol
 Tc          357.66;      // K
 Pc          37.870;      // bar
 omega       0.3404;      // -

@@ -7,7 +7,7 @@ name        pentafluoropropionamide;
 formula     C3H2F5NO;
 CAS         354-76-7;
 InChIKey    KQTOYEUYHXUEDB-UHFFFAOYSA-N;
-MW          163.045;      // g/mol
+MW          163.0470;      // g/mol
 Tc          554.56;      // K
 Pc          40.415;      // bar
 omega       0.5485;      // -

@@ -6,7 +6,7 @@
 name        2HHexadecafluoro2DecenoicAcid;
 formula     C10H2F16O2;
 InChIKey    WHZXTVOEGZRRJM-UHFFFAOYSA-N;
-MW          458.092;      // g/mol
+MW          458.0985;      // g/mol
 Tc          624.70;      // K
 Pc          14.579;      // bar
 omega       0.9607;      // -

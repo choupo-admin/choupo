@@ -6,7 +6,7 @@
 name        111TrifluoroNNitrosooxyNTrifluoromethylMethanamine;
 formula     C2F6N2O2;
 InChIKey    OZAKSEWYUHBZET-UHFFFAOYSA-N;
-MW          198.022;      // g/mol
+MW          198.0244;      // g/mol
 Tc          430.23;      // K
 Pc          35.473;      // bar
 omega       0.6133;      // -

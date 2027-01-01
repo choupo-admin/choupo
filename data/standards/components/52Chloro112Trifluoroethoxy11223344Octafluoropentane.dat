@@ -6,7 +6,7 @@
 name        52Chloro112Trifluoroethoxy11223344Octafluoropentane;
 formula     C7H4ClF11O;
 InChIKey    OTKAYRTUWWTDJN-UHFFFAOYSA-N;
-MW          348.536;      // g/mol
+MW          348.5404;      // g/mol
 Tc          570.53;      // K
 Pc          18.154;      // bar
 omega       0.6527;      // -

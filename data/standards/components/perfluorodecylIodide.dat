@@ -7,7 +7,7 @@ name        perfluorodecylIodide;
 formula     C10F21I;
 CAS         423-62-1;
 InChIKey    UDWBMXSQHOHKOI-UHFFFAOYSA-N;
-MW          645.968;      // g/mol
+MW          645.9809;      // g/mol
 Tc          602.96;      // K
 Pc          11.452;      // bar
 omega       0.6953;      // -

@@ -7,7 +7,7 @@ name        111233445566778899101011111212Tetracosafluoro12Iodo2Trifluor;
 formula     C13F27I;
 CAS         3248-61-1;
 InChIKey    UHFPYSDLCDSLDC-UHFFFAOYSA-N;
-MW          795.989;      // g/mol
+MW          796.0044;      // g/mol
 Tc          653.33;      // K
 Pc          8.372;      // bar
 omega       0.7079;      // -

@@ -6,7 +6,7 @@
 name        trisTrifluoromethylPhosphine;
 formula     C3F9P;
 InChIKey    MXLDRFIVBLWESA-UHFFFAOYSA-N;
-MW          237.989;      // g/mol
+MW          237.9924;      // g/mol
 Tb          281.52;      // K
 HvapTb      24872.5;      // J/mol
 vaporPressure

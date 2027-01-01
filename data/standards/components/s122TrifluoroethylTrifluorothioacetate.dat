@@ -6,7 +6,7 @@
 name        s122TrifluoroethylTrifluorothioacetate;
 formula     C4H2F6OS;
 InChIKey    SDOAIEWGOUWXJW-UHFFFAOYSA-N;
-MW          212.107;      // g/mol
+MW          212.1094;      // g/mol
 Tc          496.06;      // K
 Pc          32.393;      // bar
 omega       0.5853;      // -

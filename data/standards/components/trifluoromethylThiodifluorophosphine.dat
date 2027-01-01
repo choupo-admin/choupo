@@ -6,7 +6,7 @@
 name        trifluoromethylThiodifluorophosphine;
 formula     CF5PS;
 InChIKey    ULNPRYDTQSTCEW-UHFFFAOYSA-N;
-MW          170.035;      // g/mol
+MW          170.0368;      // g/mol
 Tb          283.18;      // K
 HvapTb      24740.7;      // J/mol
 vaporPressure

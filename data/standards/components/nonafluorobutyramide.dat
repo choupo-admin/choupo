@@ -6,7 +6,7 @@
 name        nonafluorobutyramide;
 formula     C4F9NO;
 InChIKey    PDPZTYMYBDHOSK-UHFFFAOYSA-N;
-MW          249.032;      // g/mol
+MW          249.0356;      // g/mol
 Tc          429.47;      // K
 Pc          28.024;      // bar
 omega       0.6171;      // -

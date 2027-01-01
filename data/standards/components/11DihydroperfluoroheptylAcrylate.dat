@@ -7,7 +7,7 @@ name        11DihydroperfluoroheptylAcrylate;
 formula     C10H5F13O2;
 CAS         559-11-5;
 InChIKey    XJAVADKMAMZXPW-UHFFFAOYSA-N;
-MW          404.122;      // g/mol
+MW          404.1272;      // g/mol
 Tc          587.09;      // K
 Pc          14.770;      // bar
 omega       0.7457;      // -

@@ -7,7 +7,7 @@ name        oXyleneDecafluoro;
 formula     C8F10;
 CAS         1978-04-7;
 InChIKey    UWTFGHPTJQPZQP-UHFFFAOYSA-N;
-MW          286.068;      // g/mol
+MW          286.0720;      // g/mol
 Tc          566.15;      // K
 Pc          21.795;      // bar
 omega       0.6694;      // -

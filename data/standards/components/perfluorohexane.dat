@@ -7,7 +7,7 @@ name        perfluorohexane;
 formula     C6F14;
 CAS         355-42-0;
 InChIKey    ZJIJAJXFLBMLCK-UHFFFAOYSA-N;
-MW          338.038;      // g/mol
+MW          338.0436;      // g/mol
 Tc          449.61;      // K
 Pc          18.740;      // bar
 omega       0.5150;      // -

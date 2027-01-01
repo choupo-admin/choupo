@@ -7,7 +7,7 @@ name        22334455Octafluoro16Hexanediol;
 formula     C6H6F8O2;
 CAS         355-74-8;
 InChIKey    NHEKBXPLFJSSBZ-UHFFFAOYSA-N;
-MW          262.096;      // g/mol
+MW          262.0992;      // g/mol
 Tc          647.05;      // K
 Pc          27.877;      // bar
 omega       1.3207;      // -

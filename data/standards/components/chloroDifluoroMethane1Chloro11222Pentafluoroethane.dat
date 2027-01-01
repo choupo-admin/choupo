@@ -7,7 +7,7 @@ name        chloroDifluoroMethane1Chloro11222Pentafluoroethane;
 formula     C3HCl2F7;
 CAS         39432-81-0;
 InChIKey    SGVQWMHGPNLWSW-UHFFFAOYSA-N;
-MW          240.927;      // g/mol
+MW          240.9298;      // g/mol
 Tc          480.83;      // K
 Pc          26.653;      // bar
 omega       0.3617;      // -

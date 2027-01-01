@@ -6,7 +6,7 @@
 name        trifluoromethylIsocyanate;
 formula     C2F3NO;
 InChIKey    VYPHMDCIYPHFKS-UHFFFAOYSA-N;
-MW          111.022;      // g/mol
+MW          111.0232;      // g/mol
 Tc          366.57;      // K
 Pc          47.431;      // bar
 omega       0.3561;      // -

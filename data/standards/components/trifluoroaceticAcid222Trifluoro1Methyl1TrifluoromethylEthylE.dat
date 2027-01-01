@@ -6,7 +6,7 @@
 name        trifluoroaceticAcid222Trifluoro1Methyl1TrifluoromethylEthylE;
 formula     C6H3F9O2;
 InChIKey    QKFTWDCMJRDXJG-UHFFFAOYSA-N;
-MW          278.070;      // g/mol
+MW          278.0736;      // g/mol
 Tc          479.16;      // K
 Pc          22.292;      // bar
 omega       0.5735;      // -

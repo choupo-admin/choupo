@@ -6,7 +6,7 @@
 name        perfluoro2Methyl3Methylenecyclobutene;
 formula     C6F8;
 InChIKey    IUXLZGVMGNFAJA-UHFFFAOYSA-N;
-MW          224.050;      // g/mol
+MW          224.0532;      // g/mol
 Tc          425.13;      // K
 Pc          27.847;      // bar
 omega       0.5070;      // -

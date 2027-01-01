@@ -6,7 +6,7 @@
 name        2Bromo2FluoroNNBisTrifluoromethylEthylamine;
 formula     C4H3BrF7N;
 InChIKey    DHYWGFAGNCVLAQ-UHFFFAOYSA-N;
-MW          277.965;      // g/mol
+MW          277.9678;      // g/mol
 Tc          499.77;      // K
 Pc          30.727;      // bar
 omega       0.5641;      // -

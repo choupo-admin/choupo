@@ -6,7 +6,7 @@
 name        tetradecafluoro1Heptene;
 formula     C7F14;
 InChIKey    CDAVUOSPHHTNBU-UHFFFAOYSA-N;
-MW          350.049;      // g/mol
+MW          350.0546;      // g/mol
 Tc          472.47;      // K
 Pc          17.909;      // bar
 omega       0.5697;      // -

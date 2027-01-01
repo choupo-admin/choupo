@@ -7,7 +7,7 @@ name        111333Hexafluoropropane;
 formula     C3H2F6;
 CAS         690-39-1;
 InChIKey    NSGXIBWMJZWTPY-UHFFFAOYSA-N;
-MW          152.037;      // g/mol
+MW          152.0394;      // g/mol
 Tc          405.67;      // K
 Pc          33.106;      // bar
 omega       0.3080;      // -

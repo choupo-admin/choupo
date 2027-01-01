@@ -7,7 +7,7 @@ name        bibenzyl4Iodo;
 formula     C14H13I;
 CAS         14310-25-9;
 InChIKey    CTNREHGTRZZBQM-UHFFFAOYSA-N;
-MW          308.158;      // g/mol
+MW          308.1625;      // g/mol
 Tc          940.81;      // K
 Pc          26.653;      // bar
 omega       0.5222;      // -

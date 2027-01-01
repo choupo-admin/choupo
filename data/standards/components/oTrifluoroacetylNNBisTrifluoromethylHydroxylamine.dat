@@ -6,7 +6,7 @@
 name        oTrifluoroacetylNNBisTrifluoromethylHydroxylamine;
 formula     C4F9NO2;
 InChIKey    YMKYSGNRLODJID-UHFFFAOYSA-N;
-MW          265.031;      // g/mol
+MW          265.0346;      // g/mol
 Tc          433.26;      // K
 Pc          26.380;      // bar
 omega       0.6402;      // -

@@ -7,7 +7,7 @@ name        3344556677888TridecafluorooctylAcrylate;
 formula     C11H7F13O2;
 CAS         17527-29-6;
 InChIKey    VPKQPPJQTZJZDB-UHFFFAOYSA-N;
-MW          418.149;      // g/mol
+MW          418.1542;      // g/mol
 Tc          610.76;      // K
 Pc          13.738;      // bar
 omega       0.7775;      // -

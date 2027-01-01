@@ -6,7 +6,7 @@
 name        nCyanoSSBisTrifluoromethylSulfoximine;
 formula     C3F6N2OS;
 InChIKey    UOBOLBBUJAZABH-UHFFFAOYSA-N;
-MW          226.094;      // g/mol
+MW          226.0964;      // g/mol
 Tb          365.12;      // K
 HvapTb      32725.6;      // J/mol
 vaporPressure

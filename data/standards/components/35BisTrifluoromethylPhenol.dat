@@ -7,7 +7,7 @@ name        35BisTrifluoromethylPhenol;
 formula     C8H4F6O;
 CAS         349-58-6;
 InChIKey    ODSXJQYJADZFJX-UHFFFAOYSA-N;
-MW          230.107;      // g/mol
+MW          230.1094;      // g/mol
 Tc          672.25;      // K
 Pc          32.541;      // bar
 omega       0.6720;      // -

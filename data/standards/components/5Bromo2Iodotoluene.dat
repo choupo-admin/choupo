@@ -7,7 +7,7 @@ name        5Bromo2Iodotoluene;
 formula     C7H6BrI;
 CAS         116632-39-4;
 InChIKey    GHTUADBHTFHMNI-UHFFFAOYSA-N;
-MW          296.929;      // g/mol
+MW          296.9335;      // g/mol
 Tc          827.18;      // K
 Pc          42.056;      // bar
 omega       0.4097;      // -

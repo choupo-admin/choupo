@@ -6,7 +6,7 @@
 name        tetrafluoropropyne;
 formula     C3F4;
 InChIKey    JOZGZOAPSZHDKX-UHFFFAOYSA-N;
-MW          112.025;      // g/mol
+MW          112.0266;      // g/mol
 Tb          205.27;      // K
 HvapTb      18537.0;      // J/mol
 vaporPressure

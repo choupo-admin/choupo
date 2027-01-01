@@ -7,7 +7,7 @@ name        nonadecafluoro9Iodononane;
 formula     C9F19I;
 CAS         558-97-4;
 InChIKey    YYCFEDCTRHSPLB-UHFFFAOYSA-N;
-MW          595.961;      // g/mol
+MW          595.9731;      // g/mol
 Tc          588.04;      // K
 Pc          12.865;      // bar
 omega       0.6615;      // -

@@ -6,7 +6,7 @@
 name        undecafluorocyclohexane;
 formula     C6HF11;
 InChIKey    AWQSRASHARXGAH-UHFFFAOYSA-N;
-MW          282.052;      // g/mol
+MW          282.0564;      // g/mol
 Tc          484.27;      // K
 Pc          24.411;      // bar
 omega       0.4515;      // -

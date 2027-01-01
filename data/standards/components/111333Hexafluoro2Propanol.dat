@@ -7,7 +7,7 @@ name        111333Hexafluoro2Propanol;
 formula     C3H2F6O;
 CAS         920-66-1;
 InChIKey    BYEAHWXPCBROCE-UHFFFAOYSA-N;
-MW          168.036;      // g/mol
+MW          168.0384;      // g/mol
 Tc          462.96;      // K
 Pc          37.271;      // bar
 omega       0.7324;      // -

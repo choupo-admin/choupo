@@ -7,7 +7,7 @@ name        trifluoroacetamide;
 formula     C2H2F3NO;
 CAS         354-38-1;
 InChIKey    NRKYWOKHZRQRJR-UHFFFAOYSA-N;
-MW          113.038;      // g/mol
+MW          113.0392;      // g/mol
 Tc          621.19;      // K
 Pc          50.586;      // bar
 omega       0.4812;      // -

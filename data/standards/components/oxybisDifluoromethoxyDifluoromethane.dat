@@ -6,7 +6,7 @@
 name        oxybisDifluoromethoxyDifluoromethane;
 formula     C4H2F8O3;
 InChIKey    MHYWSTJHJAVPAD-UHFFFAOYSA-N;
-MW          250.041;      // g/mol
+MW          250.0442;      // g/mol
 Tc          466.68;      // K
 Pc          26.057;      // bar
 omega       0.6360;      // -

@@ -7,7 +7,7 @@ name        perfluoroethane;
 formula     C2F6;
 CAS         76-16-4;
 InChIKey    WMIYKQLTONQJES-UHFFFAOYSA-N;
-MW          138.010;      // g/mol
+MW          138.0124;      // g/mol
 Tc          297.94;      // K
 Pc          37.090;      // bar
 omega       0.2615;      // -

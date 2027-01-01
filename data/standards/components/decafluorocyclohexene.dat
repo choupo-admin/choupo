@@ -6,7 +6,7 @@
 name        decafluorocyclohexene;
 formula     C6F10;
 InChIKey    ZFFLXJVVPHACEG-UHFFFAOYSA-N;
-MW          262.046;      // g/mol
+MW          262.0500;      // g/mol
 Tc          461.19;      // K
 Pc          26.245;      // bar
 omega       0.4903;      // -

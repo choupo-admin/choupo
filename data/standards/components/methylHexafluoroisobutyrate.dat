@@ -7,7 +7,7 @@ name        methylHexafluoroisobutyrate;
 formula     C5H4F6O2;
 CAS         360-54-3;
 InChIKey    JGGBVFLRNNDHCM-UHFFFAOYSA-N;
-MW          210.073;      // g/mol
+MW          210.0754;      // g/mol
 Tc          507.01;      // K
 Pc          27.212;      // bar
 omega       0.5182;      // -

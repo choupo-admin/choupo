@@ -7,7 +7,7 @@ name        methanolIodo;
 formula     CH3IO;
 CAS         50398-30-6;
 InChIKey    ADDQUOLYROTOKS-UHFFFAOYSA-N;
-MW          157.934;      // g/mol
+MW          157.9385;      // g/mol
 Tc          608.34;      // K
 Pc          64.619;      // bar
 omega       0.5579;      // -

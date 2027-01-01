@@ -7,7 +7,7 @@ name        1Iodo3Phenylpropane;
 formula     C9H11I;
 CAS         4119-41-9;
 InChIKey    RGCKJSPKMTWLLX-UHFFFAOYSA-N;
-MW          246.087;      // g/mol
+MW          246.0915;      // g/mol
 Tc          767.45;      // K
 Pc          31.811;      // bar
 omega       0.3872;      // -

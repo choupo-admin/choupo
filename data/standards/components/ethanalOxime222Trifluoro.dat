@@ -6,7 +6,7 @@
 name        ethanalOxime222Trifluoro;
 formula     C2H2F3NO;
 InChIKey    AGXIAHLLNDREAE-UHFFFAOYSA-N;
-MW          113.038;      // g/mol
+MW          113.0392;      // g/mol
 Tc          514.48;      // K
 Pc          42.220;      // bar
 omega       0.6870;      // -

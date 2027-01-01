@@ -7,7 +7,7 @@ name        3Iodo4Methoxytoluene;
 formula     C8H9IO;
 CAS         50597-88-1;
 InChIKey    OASGOCIPNQWXLR-UHFFFAOYSA-N;
-MW          248.059;      // g/mol
+MW          248.0635;      // g/mol
 Tc          780.91;      // K
 Pc          33.645;      // bar
 omega       0.4120;      // -

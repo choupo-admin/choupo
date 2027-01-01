@@ -7,7 +7,7 @@ name        perfluoro27Dimethyloctane;
 formula     C10F22;
 CAS         3021-63-4;
 InChIKey    OBAVAMUHCSFDSY-UHFFFAOYSA-N;
-MW          538.066;      // g/mol
+MW          538.0749;      // g/mol
 Tc          482.61;      // K
 Pc          11.276;      // bar
 omega       0.7001;      // -

@@ -7,7 +7,7 @@ name        decane1112334455667788991010Eicosafluoro10Iodo2Trifluorometh;
 formula     C11F23I;
 CAS         677-93-0;
 InChIKey    ZBAGFGHCDOIBDJ-UHFFFAOYSA-N;
-MW          695.975;      // g/mol
+MW          695.9887;      // g/mol
 Tc          618.77;      // K
 Pc          10.260;      // bar
 omega       0.7157;      // -

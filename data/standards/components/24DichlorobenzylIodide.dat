@@ -7,7 +7,7 @@ name        24DichlorobenzylIodide;
 formula     C7H5Cl2I;
 CAS         116529-35-2;
 InChIKey    JASQNLDZUCSGKV-UHFFFAOYSA-N;
-MW          286.917;      // g/mol
+MW          286.9215;      // g/mol
 Tc          828.58;      // K
 Pc          35.221;      // bar
 omega       0.4048;      // -

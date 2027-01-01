@@ -7,7 +7,7 @@ name        docosafluorobicyclohexyl;
 formula     C12F22;
 CAS         558-64-5;
 InChIKey    GMCSXODATYPNOW-UHFFFAOYSA-N;
-MW          562.088;      // g/mol
+MW          562.0969;      // g/mol
 Tc          580.14;      // K
 Pc          13.320;      // bar
 omega       0.7555;      // -

@@ -7,7 +7,7 @@ name        benzene1Ethoxy2Iodo;
 formula     C8H9IO;
 CAS         614-73-3;
 InChIKey    JUJREUXKABNEFA-UHFFFAOYSA-N;
-MW          248.059;      // g/mol
+MW          248.0635;      // g/mol
 Tc          774.71;      // K
 Pc          34.239;      // bar
 omega       0.4125;      // -

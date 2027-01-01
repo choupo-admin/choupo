@@ -7,7 +7,7 @@ name        1PentynylIodide;
 formula     C5H7I;
 CAS         14752-61-5;
 InChIKey    UWPKZGBPLFRGAH-UHFFFAOYSA-N;
-MW          194.011;      // g/mol
+MW          194.0155;      // g/mol
 Tc          649.64;      // K
 Pc          41.091;      // bar
 omega       0.2177;      // -

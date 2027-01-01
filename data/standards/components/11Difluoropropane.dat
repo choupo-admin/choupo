@@ -6,7 +6,7 @@
 name        11Difluoropropane;
 formula     C3H6F2;
 InChIKey    CTJAKAQLCQKBTC-UHFFFAOYSA-N;
-MW          80.077;      // g/mol
+MW          80.0778;      // g/mol
 Tc          425.72;      // K
 Pc          39.655;      // bar
 omega       0.2458;      // -

@@ -6,7 +6,7 @@
 name        nMethylPerfluorooctaneSulfonamide;
 formula     C9H4F17NO2S;
 InChIKey    SRMWNTGHXHOWBT-UHFFFAOYSA-N;
-MW          513.162;      // g/mol
+MW          513.1689;      // g/mol
 Tb          506.01;      // K
 HvapTb      53795.1;      // J/mol
 vaporPressure

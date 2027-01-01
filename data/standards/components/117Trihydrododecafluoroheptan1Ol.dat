@@ -6,7 +6,7 @@
 name        117Trihydrododecafluoroheptan1Ol;
 formula     C7H4F12O;
 InChIKey    BYKNGMLDSIEFFG-UHFFFAOYSA-N;
-MW          332.084;      // g/mol
+MW          332.0888;      // g/mol
 Tc          577.94;      // K
 Pc          20.019;      // bar
 omega       0.9545;      // -

@@ -7,7 +7,7 @@ name        perfluoroMethylcyclohexane;
 formula     C7F14;
 CAS         355-02-2;
 InChIKey    QIROQPWSJUXOJC-UHFFFAOYSA-N;
-MW          350.049;      // g/mol
+MW          350.0546;      // g/mol
 Tc          477.44;      // K
 Pc          20.831;      // bar
 omega       0.5304;      // -

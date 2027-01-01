@@ -7,7 +7,7 @@ name        3Perfluorobutyl2HydroxypropylAcrylate;
 formula     C10H9F9O3;
 CAS         98573-25-2;
 InChIKey    MMZXPRQMECEMRJ-UHFFFAOYSA-N;
-MW          348.161;      // g/mol
+MW          348.1646;      // g/mol
 Tc          700.82;      // K
 Pc          17.955;      // bar
 omega       1.1172;      // -

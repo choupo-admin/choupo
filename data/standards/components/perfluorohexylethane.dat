@@ -6,7 +6,7 @@
 name        perfluorohexylethane;
 formula     C8H5F13;
 InChIKey    SKRWRXWNQFQGRU-UHFFFAOYSA-N;
-MW          348.102;      // g/mol
+MW          348.1072;      // g/mol
 Tc          503.72;      // K
 Pc          16.565;      // bar
 omega       0.5500;      // -

@@ -6,7 +6,7 @@
 name        1Chloro1122Tetrafluoroethane;
 formula     C2HClF4;
 InChIKey    JQZFYIGAYWLRCC-UHFFFAOYSA-N;
-MW          136.472;      // g/mol
+MW          136.4736;      // g/mol
 Tc          402.86;      // K
 Pc          39.062;      // bar
 omega       0.2698;      // -

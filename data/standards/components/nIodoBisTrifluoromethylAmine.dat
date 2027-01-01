@@ -6,7 +6,7 @@
 name        nIodoBisTrifluoromethylAmine;
 formula     C2F6IN;
 InChIKey    JCWSVTPOXATFHL-UHFFFAOYSA-N;
-MW          278.921;      // g/mol
+MW          278.9239;      // g/mol
 Tc          466.09;      // K
 Pc          36.029;      // bar
 omega       0.3620;      // -

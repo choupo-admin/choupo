@@ -7,7 +7,7 @@ name        2PerfluorodecylEthylAcrylate;
 formula     C15H7F21O2;
 CAS         17741-60-5;
 InChIKey    FIAHOPQKBBASOY-UHFFFAOYSA-N;
-MW          618.177;      // g/mol
+MW          618.1855;      // g/mol
 Tc          677.78;      // K
 Pc          8.826;      // bar
 omega       0.7866;      // -

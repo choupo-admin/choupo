@@ -7,7 +7,7 @@ name        12BisTrifluoromethylHexafluorocyclobutane;
 formula     C6F12;
 CAS         2994-71-0;
 InChIKey    RBTROQHBNLSUTL-UHFFFAOYSA-N;
-MW          300.042;      // g/mol
+MW          300.0468;      // g/mol
 Tc          446.92;      // K
 Pc          23.565;      // bar
 omega       0.4746;      // -

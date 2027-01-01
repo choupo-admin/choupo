@@ -6,7 +6,7 @@
 name        1Chloro112Trifluoroethane;
 formula     C2H2ClF3;
 InChIKey    HILNUELUDBMBJQ-UHFFFAOYSA-N;
-MW          118.482;      // g/mol
+MW          118.4832;      // g/mol
 Tc          439.07;      // K
 Pc          40.934;      // bar
 omega       0.2462;      // -

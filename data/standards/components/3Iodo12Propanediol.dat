@@ -7,7 +7,7 @@ name        3Iodo12Propanediol;
 formula     C3H7IO2;
 CAS         554-10-9;
 InChIKey    GLJRUXJFSCIQFV-UHFFFAOYSA-N;
-MW          201.987;      // g/mol
+MW          201.9915;      // g/mol
 Tc          734.79;      // K
 Pc          56.026;      // bar
 omega       1.1899;      // -

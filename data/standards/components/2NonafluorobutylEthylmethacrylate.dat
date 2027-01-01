@@ -7,7 +7,7 @@ name        2NonafluorobutylEthylmethacrylate;
 formula     C10H9F9O2;
 CAS         1799-84-4;
 InChIKey    TYNRPOFACABVSI-UHFFFAOYSA-N;
-MW          332.162;      // g/mol
+MW          332.1656;      // g/mol
 Tc          608.03;      // K
 Pc          16.592;      // bar
 omega       0.7023;      // -

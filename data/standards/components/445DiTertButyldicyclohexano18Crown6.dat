@@ -20,7 +20,7 @@ groups
     unifac ( { group CH3; count 6; } { group CH2; count 8; } { group CH; count 6; } { group C; count 2; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 6; } { group C; count 2; } { group CH2_ring; count 14; } { group CH_ring; count 6; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
-aliases     ( ""4',4""(5"")-di-tert-butyldicyclohexano-18-crown-6"" "4 inverted exclamation marka,4 inverted exclamation marka(5 inverted exclamation marka)-di-tert-butyldicyclohexano-18-crown-6" );
+aliases     ( "4',4(5)-di-tert-butyldicyclohexano-18-crown-6" "4 inverted exclamation marka,4 inverted exclamation marka(5 inverted exclamation marka)-di-tert-butyldicyclohexano-18-crown-6" );
 standardThermochemistry
 {
     origin    predictive;

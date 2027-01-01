@@ -6,7 +6,7 @@
 name        nNDifluoromethylamine;
 formula     CH3F2N;
 InChIKey    KTNJOGGUCNTDHY-UHFFFAOYSA-N;
-MW          67.038;      // g/mol
+MW          67.0388;      // g/mol
 Tc          376.65;      // K
 Pc          50.586;      // bar
 omega       0.2388;      // -

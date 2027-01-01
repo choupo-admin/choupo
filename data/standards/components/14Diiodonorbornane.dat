@@ -7,7 +7,7 @@ name        14Diiodonorbornane;
 formula     C7H10I2;
 CAS         40950-21-8;
 InChIKey    IGAAVEUUOLFPOR-UHFFFAOYSA-N;
-MW          347.957;      // g/mol
+MW          347.9659;      // g/mol
 Tc          870.39;      // K
 Pc          41.144;      // bar
 omega       0.2596;      // -

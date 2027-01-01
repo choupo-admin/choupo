@@ -7,7 +7,7 @@ name        34Dichloro12Diiodobenzene;
 formula     C6H2Cl2I2;
 CAS         73513-57-2;
 InChIKey    WZRLOFPIVPRCJI-UHFFFAOYSA-N;
-MW          398.782;      // g/mol
+MW          398.7909;      // g/mol
 Tc          945.23;      // K
 Pc          37.823;      // bar
 omega       0.4024;      // -

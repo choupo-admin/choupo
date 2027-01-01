@@ -6,7 +6,7 @@
 name        trans111444Hexafluoro2Butene;
 formula     C4H2F6;
 InChIKey    NLOLSXYRJFEOTA-OWOJBTEDSA-N;
-MW          164.048;      // g/mol
+MW          164.0504;      // g/mol
 Tc          454.33;      // K
 Pc          31.491;      // bar
 omega       0.3215;      // -

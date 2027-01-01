@@ -6,7 +6,7 @@
 name        methylNonafluoroisobutylEther;
 formula     C5H3F9O;
 InChIKey    DJXNLVJQMJNEMN-UHFFFAOYSA-N;
-MW          250.060;      // g/mol
+MW          250.0636;      // g/mol
 Tc          470.06;      // K
 Pc          23.935;      // bar
 omega       0.4536;      // -

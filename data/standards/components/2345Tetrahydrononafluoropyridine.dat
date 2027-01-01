@@ -6,7 +6,7 @@
 name        2345Tetrahydrononafluoropyridine;
 formula     C5F9N;
 InChIKey    KKDUBJRAIPBPLA-UHFFFAOYSA-N;
-MW          245.044;      // g/mol
+MW          245.0476;      // g/mol
 Tc          456.83;      // K
 Pc          31.036;      // bar
 omega       0.4799;      // -

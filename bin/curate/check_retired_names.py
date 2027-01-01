@@ -28,6 +28,10 @@ Exit 1 listing offenders."""
 import re
 import sys
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -174,8 +178,6 @@ def tutorial_snapshot_scan_files(tutorials_root):
 # numbered transient instant must NOT be.  Without this the gate can claim
 # coverage its own filter silently skips.
 import tempfile
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import catalogue  # noqa: E402
 with tempfile.TemporaryDirectory(prefix="choupo-retgate-") as _tmp:
     _t = Path(_tmp) / "tutorials"
     (_t / "case" / "0" / "internalStates").mkdir(parents=True)

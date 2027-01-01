@@ -7,7 +7,7 @@ name        perfluorobicyclo440Dec16Ene;
 formula     C10F16;
 CAS         54939-04-7;
 InChIKey    LSBZKGFVMTVTCT-UHFFFAOYSA-N;
-MW          424.078;      // g/mol
+MW          424.0845;      // g/mol
 Tc          541.02;      // K
 Pc          17.803;      // bar
 omega       0.6988;      // -

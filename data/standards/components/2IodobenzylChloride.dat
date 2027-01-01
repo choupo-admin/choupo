@@ -7,7 +7,7 @@ name        2IodobenzylChloride;
 formula     C7H6ClI;
 CAS         59473-45-9;
 InChIKey    FTMNWZHKQGKKAU-UHFFFAOYSA-N;
-MW          252.475;      // g/mol
+MW          252.4795;      // g/mol
 Tc          780.65;      // K
 Pc          37.500;      // bar
 omega       0.3474;      // -

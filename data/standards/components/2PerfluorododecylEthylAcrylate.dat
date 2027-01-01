@@ -7,7 +7,7 @@ name        2PerfluorododecylEthylAcrylate;
 formula     C17H7F25O2;
 CAS         34395-24-9;
 InChIKey    SWTZSHBOMGAQKX-UHFFFAOYSA-N;
-MW          718.191;      // g/mol
+MW          718.2011;      // g/mol
 Tc          718.16;      // K
 Pc          7.305;      // bar
 omega       0.6799;      // -

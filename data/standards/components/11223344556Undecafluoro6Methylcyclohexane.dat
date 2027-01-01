@@ -6,7 +6,7 @@
 name        11223344556Undecafluoro6Methylcyclohexane;
 formula     C7H3F11;
 InChIKey    VWTBFPMOWRXGBE-UHFFFAOYSA-N;
-MW          296.079;      // g/mol
+MW          296.0834;      // g/mol
 Tc          500.63;      // K
 Pc          23.225;      // bar
 omega       0.4580;      // -

@@ -6,7 +6,7 @@
 name        hexafluoro2Propanone;
 formula     C3F6O;
 InChIKey    VBZWSGALLODQNC-UHFFFAOYSA-N;
-MW          166.020;      // g/mol
+MW          166.0224;      // g/mol
 Tc          359.62;      // K
 Pc          35.643;      // bar
 omega       0.4284;      // -

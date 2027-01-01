@@ -7,7 +7,7 @@ name        dodecafluorocyclohexane;
 formula     C6F12;
 CAS         355-68-0;
 InChIKey    RKIMETXDACNTIE-UHFFFAOYSA-N;
-MW          300.042;      // g/mol
+MW          300.0468;      // g/mol
 Tc          456.15;      // K
 Pc          24.411;      // bar
 omega       0.4667;      // -

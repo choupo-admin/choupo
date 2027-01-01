@@ -15,9 +15,6 @@ place.  The source the records were imported from,
 `thirdParty/chemsep/chemsep1.xml` (Artistic License 2.0), carries a
 STRUCTURE formula for each compound ("CHCl2CH2Cl", "(CH3)2CHOH"), from which
 the elemental formula follows by counting -- a derivation, not a new datum,
-import sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-import catalogue  # noqa: E402
 from the same licensed source the rest of the record came from.
 
 WHAT IT DOES, and what it refuses.  For each standards record with a CAS and
@@ -44,6 +41,10 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards" / "components"

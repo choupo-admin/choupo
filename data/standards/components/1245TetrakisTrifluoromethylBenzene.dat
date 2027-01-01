@@ -7,7 +7,7 @@ name        1245TetrakisTrifluoromethylBenzene;
 formula     C10H2F12;
 CAS         320-23-0;
 InChIKey    GSZSSHONEMLEPL-UHFFFAOYSA-N;
-MW          350.102;      // g/mol
+MW          350.1068;      // g/mol
 Tc          593.94;      // K
 Pc          18.016;      // bar
 omega       0.6759;      // -

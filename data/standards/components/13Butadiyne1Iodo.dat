@@ -7,7 +7,7 @@ name        13Butadiyne1Iodo;
 formula     C4HI;
 CAS         6088-91-1;
 InChIKey    IUUUVWLBOCMKOY-UHFFFAOYSA-N;
-MW          175.952;      // g/mol
+MW          175.9565;      // g/mol
 Tc          640.34;      // K
 Pc          57.742;      // bar
 omega       0.1135;      // -

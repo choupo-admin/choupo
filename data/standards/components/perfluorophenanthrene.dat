@@ -7,7 +7,7 @@ name        perfluorophenanthrene;
 formula     C14F24;
 CAS         306-91-2;
 InChIKey    QKENRHXGDUPTEM-UHFFFAOYSA-N;
-MW          624.106;      // g/mol
+MW          624.1157;      // g/mol
 Tc          621.97;      // K
 Pc          12.226;      // bar
 omega       0.8138;      // -

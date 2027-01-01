@@ -7,7 +7,7 @@ name        pentaerythritylTetraiodide;
 formula     C5H8I4;
 CAS         1522-88-9;
 InChIKey    HPMGSGCDKVCZHC-UHFFFAOYSA-N;
-MW          575.719;      // g/mol
+MW          575.7369;      // g/mol
 Tc          1008.34;      // K
 Pc          32.028;      // bar
 omega       0.3453;      // -

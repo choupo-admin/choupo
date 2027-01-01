@@ -7,7 +7,7 @@ name        acenaphthyleneOctafluoro;
 formula     C12F8;
 CAS         1554-93-4;
 InChIKey    DOVATEMCZVQLKW-UHFFFAOYSA-N;
-MW          296.116;      // g/mol
+MW          296.1192;      // g/mol
 Tc          742.80;      // K
 Pc          22.041;      // bar
 omega       0.9380;      // -

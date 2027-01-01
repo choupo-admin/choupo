@@ -7,7 +7,7 @@ name        nNBis2IodoethylAniline;
 formula     C10H13I2N;
 CAS         1669-84-7;
 InChIKey    JQLBXLQMDUHDGG-UHFFFAOYSA-N;
-MW          401.021;      // g/mol
+MW          401.0299;      // g/mol
 Tc          916.07;      // K
 Pc          27.906;      // bar
 omega       0.5443;      // -

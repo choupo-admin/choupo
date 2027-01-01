@@ -7,7 +7,7 @@ name        pentafluorophenol;
 formula     C6HF5O;
 CAS         771-61-9;
 InChIKey    XBNGYFFABRKICK-UHFFFAOYSA-N;
-MW          184.063;      // g/mol
+MW          184.0650;      // g/mol
 Tc          581.43;      // K
 Pc          39.111;      // bar
 omega       0.7256;      // -

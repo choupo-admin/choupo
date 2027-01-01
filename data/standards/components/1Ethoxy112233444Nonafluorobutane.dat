@@ -6,7 +6,7 @@
 name        1Ethoxy112233444Nonafluorobutane;
 formula     C6H5F9O;
 InChIKey    DFUYAWQUODQGFF-UHFFFAOYSA-N;
-MW          264.087;      // g/mol
+MW          264.0906;      // g/mol
 Tc          482.02;      // K
 Pc          19.760;      // bar
 omega       0.4653;      // -

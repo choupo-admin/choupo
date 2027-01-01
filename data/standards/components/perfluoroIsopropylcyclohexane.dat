@@ -6,7 +6,7 @@
 name        perfluoroIsopropylcyclohexane;
 formula     C9F18;
 InChIKey    OXQHQHZMHCGTFY-UHFFFAOYSA-N;
-MW          450.063;      // g/mol
+MW          450.0703;      // g/mol
 Tc          521.66;      // K
 Pc          15.685;      // bar
 omega       0.6455;      // -

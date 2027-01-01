@@ -6,7 +6,7 @@
 name        4BiphenylcarboxylicAcidPerfluoro;
 formula     C13HF9O2;
 InChIKey    RMPNRFOZSAGLQT-UHFFFAOYSA-N;
-MW          360.131;      // g/mol
+MW          360.1346;      // g/mol
 Tc          758.28;      // K
 Pc          19.407;      // bar
 omega       1.2768;      // -

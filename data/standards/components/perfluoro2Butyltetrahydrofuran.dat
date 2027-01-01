@@ -6,7 +6,7 @@
 name        perfluoro2Butyltetrahydrofuran;
 formula     C8F16O;
 InChIKey    FYJQJMIEZVMYSD-UHFFFAOYSA-N;
-MW          416.055;      // g/mol
+MW          416.0615;      // g/mol
 Tc          495.24;      // K
 Pc          17.684;      // bar
 omega       0.6521;      // -

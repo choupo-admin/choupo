@@ -7,7 +7,7 @@ name        perfluorodecane;
 formula     C10F22;
 CAS         307-45-9;
 InChIKey    BPHQIXJDBIHMLT-UHFFFAOYSA-N;
-MW          538.066;      // g/mol
+MW          538.0749;      // g/mol
 Tc          526.58;      // K
 Pc          11.276;      // bar
 omega       0.7001;      // -

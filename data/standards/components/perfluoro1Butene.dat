@@ -6,7 +6,7 @@
 name        perfluoro1Butene;
 formula     C4F8;
 InChIKey    ZVJOQYFQSQJDDX-UHFFFAOYSA-N;
-MW          200.028;      // g/mol
+MW          200.0312;      // g/mol
 Tc          398.26;      // K
 Pc          28.843;      // bar
 omega       0.3805;      // -

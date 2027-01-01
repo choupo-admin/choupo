@@ -6,7 +6,7 @@
 name        1122Tetrafluoro3Methoxypropane;
 formula     C4H6F4O;
 InChIKey    CTXZHYNQHNBVKL-UHFFFAOYSA-N;
-MW          146.083;      // g/mol
+MW          146.0846;      // g/mol
 Tc          505.35;      // K
 Pc          32.790;      // bar
 omega       0.4201;      // -

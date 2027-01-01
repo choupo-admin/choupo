@@ -6,7 +6,7 @@
 name        perfluorocyclopentylFluorosulfate;
 formula     C5F10O3S;
 InChIKey    PYTMQZXLLOGFJV-UHFFFAOYSA-N;
-MW          330.092;      // g/mol
+MW          330.0960;      // g/mol
 Tb          371.24;      // K
 HvapTb      34611.9;      // J/mol
 vaporPressure

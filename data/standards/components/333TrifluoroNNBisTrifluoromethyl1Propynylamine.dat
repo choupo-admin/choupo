@@ -6,7 +6,7 @@
 name        333TrifluoroNNBisTrifluoromethyl1Propynylamine;
 formula     C5F9N;
 InChIKey    RFERWBRPWZDWQQ-UHFFFAOYSA-N;
-MW          245.044;      // g/mol
+MW          245.0476;      // g/mol
 Tb          297.78;      // K
 HvapTb      26756.0;      // J/mol
 vaporPressure

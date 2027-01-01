@@ -7,7 +7,7 @@ name        octadecafluoro9TrifluoromethylDecanoicAcid;
 formula     C11HF21O2;
 CAS         16486-94-5;
 InChIKey    FTUYMACVNWCLNM-UHFFFAOYSA-N;
-MW          564.085;      // g/mol
+MW          564.0935;      // g/mol
 Tc          681.23;      // K
 Pc          11.569;      // bar
 omega       0.9481;      // -

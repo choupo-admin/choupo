@@ -6,7 +6,7 @@
 name        1122Tetrafluoro1FluoromethoxyEthane;
 formula     C3H3F5O;
 InChIKey    YLLYZRFNJHNIGY-UHFFFAOYSA-N;
-MW          150.046;      // g/mol
+MW          150.0480;      // g/mol
 Tc          468.71;      // K
 Pc          33.763;      // bar
 omega       0.3887;      // -

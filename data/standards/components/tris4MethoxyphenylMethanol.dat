@@ -21,7 +21,7 @@ groups
     unifacDortmund ( { group C; count 1; } { group ACH; count 12; } { group AC; count 6; } { group CH3O; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
-aliases     ( "4,4',4''-trimethoxytrityl alcohol" ""4,4',4""-trimethoxytrityl alcohol"" "benzenemethanol, 4-methoxy-.alpha.,.alpha.-bis(4-methoxyphenyl)-" "tris(4-methoxyphenyl) carbinol" "tris(4-methoxyphenyl)methan-1-ol" "benzenemethanol,4-methoxy-a,a-bis(4-methoxyphenyl)-" "methanol,tris(p-methoxyphenyl)- (6ci,7ci,8ci); 1,1,1-tris(4-methoxyphenyl)methanol;4,4',4''-trimethoxytriphenylmethanol; 4,4',4''-trimethoxytrityl alcohol;tris(4-methoxyphenyl)methanol; tris(p-methoxyphenyl)methanol" );
+aliases     ( "4,4',4''-trimethoxytrityl alcohol" "4,4',4-trimethoxytrityl alcohol" "benzenemethanol, 4-methoxy-.alpha.,.alpha.-bis(4-methoxyphenyl)-" "tris(4-methoxyphenyl) carbinol" "tris(4-methoxyphenyl)methan-1-ol" "benzenemethanol,4-methoxy-a,a-bis(4-methoxyphenyl)-" "methanol,tris(p-methoxyphenyl)- (6ci,7ci,8ci); 1,1,1-tris(4-methoxyphenyl)methanol;4,4',4''-trimethoxytriphenylmethanol; 4,4',4''-trimethoxytrityl alcohol;tris(4-methoxyphenyl)methanol; tris(p-methoxyphenyl)methanol" );
 standardThermochemistry
 {
     origin    predictive;

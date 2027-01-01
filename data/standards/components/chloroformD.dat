@@ -16,7 +16,7 @@ groups
     unifacDortmund ( { group CHCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
-aliases     ( "tris(chloranyl)-deuterio-methane" "deuterochloroform" "methane-d, trichloro-" "chloroform, deutero-" "chloroform- d" "trichloromethane-d" "(2h)chloroform" "deuterated chloroform" "trichloro(deuterio)methane" "de38a" "chloroform, deuterated, 99%" ""chloroform-d ""100%"" >99.96 atom % d"" );
+aliases     ( "tris(chloranyl)-deuterio-methane" "deuterochloroform" "methane-d, trichloro-" "chloroform, deutero-" "chloroform- d" "trichloromethane-d" "(2h)chloroform" "deuterated chloroform" "trichloro(deuterio)methane" "de38a" "chloroform, deuterated, 99%" "chloroform-d 100% >99.96 atom % d" );
 provenance
 {
     MW { origin calculated; method "formula-sum"; }

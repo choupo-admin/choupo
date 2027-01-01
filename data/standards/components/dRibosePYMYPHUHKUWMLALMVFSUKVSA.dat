@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-ribose  (C5H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dRibosePYMYPHUHKUWMLALMVFSUKVSA;
+formula     C5H10O5;
+InChIKey    PYMYPHUHKUWMLA-LMVFSUKVSA-N;
+MW          150.130;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2208.5055 -2.8752765 0.0012655739);
+    Trange        (370.0  550.0);
+}
+surfaceTension
+{
+    A     0.15530017;
+    B     0;
+    Tc    1153.85;
+    n     2.64831;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.099302 0.57678766 -0.00025484895 1.5350908e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

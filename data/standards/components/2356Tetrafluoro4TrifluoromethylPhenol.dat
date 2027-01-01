@@ -7,7 +7,7 @@ name        2356Tetrafluoro4TrifluoromethylPhenol;
 formula     C7HF7O;
 CAS         2787-79-3;
 InChIKey    HZQGKHUTYHEFBT-UHFFFAOYSA-N;
-MW          234.07;      // g/mol
+MW          234.0728;      // g/mol
 Tc          652.37;      // K
 Pc          32.064;      // bar
 omega       0.7925;      // -

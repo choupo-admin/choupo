@@ -7,7 +7,7 @@ name        22333Pentafluoro1Propanol;
 formula     C3H3F5O;
 CAS         422-05-9;
 InChIKey    PSQZJKGXDGNDFP-UHFFFAOYSA-N;
-MW          150.046;      // g/mol
+MW          150.0480;      // g/mol
 Tc          499.07;      // K
 Pc          39.014;      // bar
 omega       0.7047;      // -

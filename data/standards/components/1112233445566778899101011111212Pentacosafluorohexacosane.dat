@@ -6,7 +6,7 @@
 name        1112233445566778899101011111212Pentacosafluorohexacosane;
 formula     C26H29F25;
 InChIKey    OUASUHCMZXPMCH-UHFFFAOYSA-N;
-MW          816.468;      // g/mol
+MW          816.4781;      // g/mol
 Tb          627.00;      // K
 HvapTb      61910.9;      // J/mol
 vaporPressure

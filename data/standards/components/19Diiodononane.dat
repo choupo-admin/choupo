@@ -7,7 +7,7 @@ name        19Diiodononane;
 formula     C9H18I2;
 CAS         24613-65-8;
 InChIKey    QVXLFUVDXDMDFE-UHFFFAOYSA-N;
-MW          380.043;      // g/mol
+MW          380.0519;      // g/mol
 Tc          813.44;      // K
 Pc          22.125;      // bar
 omega       0.5436;      // -

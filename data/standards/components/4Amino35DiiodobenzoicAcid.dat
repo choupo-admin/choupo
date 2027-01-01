@@ -7,7 +7,7 @@ name        4Amino35DiiodobenzoicAcid;
 formula     C7H5I2NO2;
 CAS         2122-61-4;
 InChIKey    WXTVPMWCUMEVSZ-UHFFFAOYSA-N;
-MW          388.922;      // g/mol 
+MW          388.9309;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

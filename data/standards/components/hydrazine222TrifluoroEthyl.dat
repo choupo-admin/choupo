@@ -6,7 +6,7 @@
 name        hydrazine222TrifluoroEthyl;
 formula     C2H5F3N2;
 InChIKey    OPMFFAOEPFATTG-UHFFFAOYSA-N;
-MW          114.070;      // g/mol
+MW          114.0712;      // g/mol
 Tc          555.71;      // K
 Pc          47.171;      // bar
 omega       0.5106;      // -

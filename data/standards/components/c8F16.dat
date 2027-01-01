@@ -6,7 +6,7 @@
 name        c8F16;
 formula     C8F16;
 InChIKey    HWJPHQNEWARZLH-UHFFFAOYSA-N;
-MW          400.056;      // g/mol
+MW          400.0625;      // g/mol
 Tc          495.61;      // K
 Pc          17.985;      // bar
 omega       0.5908;      // -

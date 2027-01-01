@@ -6,7 +6,7 @@
 name        445566777Nonafluoro1Heptanol;
 formula     C7H7F9O;
 InChIKey    OVBNEUIFHDEQHD-UHFFFAOYSA-N;
-MW          278.114;      // g/mol
+MW          278.1176;      // g/mol
 Tc          572.68;      // K
 Pc          22.104;      // bar
 omega       0.9246;      // -

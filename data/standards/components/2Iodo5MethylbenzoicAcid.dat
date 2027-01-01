@@ -7,7 +7,7 @@ name        2Iodo5MethylbenzoicAcid;
 formula     C8H7IO2;
 CAS         52548-14-8;
 InChIKey    INGWGCDYAJKXKP-UHFFFAOYSA-N;
-MW          262.042;      // g/mol
+MW          262.0465;      // g/mol
 Tc          916.87;      // K
 Pc          38.198;      // bar
 omega       0.7270;      // -

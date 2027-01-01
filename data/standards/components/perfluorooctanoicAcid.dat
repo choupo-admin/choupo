@@ -7,7 +7,7 @@ name        perfluorooctanoicAcid;
 formula     C8HF15O2;
 CAS         335-67-1;
 InChIKey    SNGREZUHAYWORS-UHFFFAOYSA-N;
-MW          414.064;      // g/mol
+MW          414.0700;      // g/mol
 Tc          597.16;      // K
 Pc          16.810;      // bar
 omega       0.9119;      // -

@@ -7,7 +7,7 @@ name        bromopentafluoroethane;
 formula     C2BrF5;
 CAS         354-55-2;
 InChIKey    USYVEDJTMCGMKN-UHFFFAOYSA-N;
-MW          198.916;      // g/mol
+MW          198.9180;      // g/mol
 Tc          388.76;      // K
 Pc          42.831;      // bar
 omega       0.3204;      // -

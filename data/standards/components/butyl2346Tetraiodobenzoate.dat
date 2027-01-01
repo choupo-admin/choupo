@@ -7,7 +7,7 @@ name        butyl2346Tetraiodobenzoate;
 formula     C11H10I4O2;
 CAS         34869-32-4;
 InChIKey    DMTBZBBVYHFVLH-UHFFFAOYSA-N;
-MW          681.799;      // g/mol 
+MW          681.8169;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

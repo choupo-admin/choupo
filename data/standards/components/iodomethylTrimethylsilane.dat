@@ -8,7 +8,7 @@ formula     C4H11ISi;
 CAS         4206-67-1;
 InChIKey    VZNYXGQMDSRJAL-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          214.117;      // g/mol 
+MW          214.1215;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

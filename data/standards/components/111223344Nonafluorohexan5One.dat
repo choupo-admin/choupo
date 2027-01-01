@@ -6,7 +6,7 @@
 name        111223344Nonafluorohexan5One;
 formula     C6H3F9O;
 InChIKey    LPPFRPMJUNOKRS-UHFFFAOYSA-N;
-MW          262.071;      // g/mol
+MW          262.0746;      // g/mol
 Tc          498.97;      // K
 Pc          21.980;      // bar
 omega       0.4757;      // -

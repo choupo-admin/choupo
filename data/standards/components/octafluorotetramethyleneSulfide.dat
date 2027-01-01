@@ -6,7 +6,7 @@
 name        octafluorotetramethyleneSulfide;
 formula     C4F8S;
 InChIKey    JUTLAXFVSZJSHM-UHFFFAOYSA-N;
-MW          232.088;      // g/mol
+MW          232.0912;      // g/mol
 Tc          467.48;      // K
 Pc          34.319;      // bar
 omega       0.3620;      // -

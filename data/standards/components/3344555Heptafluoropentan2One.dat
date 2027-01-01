@@ -7,7 +7,7 @@ name        3344555Heptafluoropentan2One;
 formula     C5H3F7O;
 CAS         355-17-9;
 InChIKey    XJYXROGTQYHLTH-UHFFFAOYSA-N;
-MW          212.064;      // g/mol
+MW          212.0668;      // g/mol
 Tc          476.55;      // K
 Pc          25.780;      // bar
 omega       0.4665;      // -

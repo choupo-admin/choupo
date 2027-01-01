@@ -7,7 +7,7 @@ name        223344Hexafluoro15Pentanediol;
 formula     C5H6F6O2;
 CAS         376-90-9;
 InChIKey    IELVMUPSWDZWSD-UHFFFAOYSA-N;
-MW          212.089;      // g/mol
+MW          212.0914;      // g/mol
 Tc          626.68;      // K
 Pc          33.529;      // bar
 omega       1.2852;      // -

@@ -8,7 +8,7 @@ formula     C6D14;
 CAS         21666-38-6;
 InChIKey    VLKZOEOYAKHREP-ZLKPZJALSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          100.262;      // g/mol 
+MW          100.2634;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

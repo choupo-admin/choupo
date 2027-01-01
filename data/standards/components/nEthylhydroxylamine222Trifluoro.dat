@@ -6,7 +6,7 @@
 name        nEthylhydroxylamine222Trifluoro;
 formula     C2H4F3NO;
 InChIKey    BOONQKDIECLPKH-UHFFFAOYSA-N;
-MW          115.054;      // g/mol
+MW          115.0552;      // g/mol
 Tc          586.24;      // K
 Pc          49.524;      // bar
 omega       0.8208;      // -

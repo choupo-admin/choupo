@@ -7,7 +7,7 @@ name        1Iodanyldodec1Ene;
 formula     C12H23I;
 CAS         66553-45-5;
 InChIKey    CLEAYYZTUNNTKM-UHFFFAOYSA-N;
-MW          294.216;      // g/mol
+MW          294.2205;      // g/mol
 Tc          765.82;      // K
 Pc          18.263;      // bar
 omega       0.6024;      // -

@@ -7,7 +7,7 @@ name        2233444Heptafluorobutylamine;
 formula     C4H4F7N;
 CAS         374-99-2;
 InChIKey    WBGBQSRNXPVFDB-UHFFFAOYSA-N;
-MW          199.069;      // g/mol
+MW          199.0718;      // g/mol
 Tc          498.23;      // K
 Pc          30.762;      // bar
 omega       0.4837;      // -

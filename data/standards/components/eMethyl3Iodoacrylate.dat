@@ -7,7 +7,7 @@ name        eMethyl3Iodoacrylate;
 formula     C4H5IO2;
 CAS         6213-88-3;
 InChIKey    SUQXOFVGKSUSSM-NSCUHMNNSA-N;
-MW          211.982;      // g/mol
+MW          211.9865;      // g/mol
 Tc          670.13;      // K
 Pc          40.725;      // bar
 omega       0.3636;      // -

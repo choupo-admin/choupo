@@ -6,7 +6,7 @@
 name        hypochlorousAcid2Chloro112333HexafluoropropylEster;
 formula     C3Cl2F6O;
 InChIKey    PZSPFXPBTUMFEE-UHFFFAOYSA-N;
-MW          236.920;      // g/mol
+MW          236.9224;      // g/mol
 Tc          474.57;      // K
 Pc          30.524;      // bar
 omega       0.3983;      // -

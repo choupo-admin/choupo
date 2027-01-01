@@ -6,7 +6,7 @@
 name        heptafluorobutanoicAnhydride;
 formula     C8F14O3;
 InChIKey    UFFSXJKVKBQEHC-UHFFFAOYSA-N;
-MW          410.057;      // g/mol
+MW          410.0626;      // g/mol
 Tc          518.56;      // K
 Pc          16.879;      // bar
 omega       0.8647;      // -

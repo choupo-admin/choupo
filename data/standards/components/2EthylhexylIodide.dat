@@ -7,7 +7,7 @@ name        2EthylhexylIodide;
 formula     C8H17I;
 CAS         1653-16-3;
 InChIKey    WNPGSEJRPYSCDQ-UHFFFAOYSA-N;
-MW          240.124;      // g/mol
+MW          240.1285;      // g/mol
 Tc          675.67;      // K
 Pc          25.000;      // bar
 omega       0.4169;      // -

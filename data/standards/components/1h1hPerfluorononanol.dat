@@ -7,7 +7,7 @@ name        1h1hPerfluorononanol;
 formula     C9H3F17O;
 CAS         423-56-3;
 InChIKey    BSXJTDJJVULBTQ-UHFFFAOYSA-N;
-MW          450.088;      // g/mol
+MW          450.0949;      // g/mol
 Tc          575.73;      // K
 Pc          14.759;      // bar
 omega       0.9983;      // -

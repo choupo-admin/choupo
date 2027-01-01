@@ -7,7 +7,7 @@ name        4IodoNNDimethylaniline;
 formula     C8H10IN;
 CAS         698-70-4;
 InChIKey    QYOPPZJZMFMBDN-UHFFFAOYSA-N;
-MW          247.075;      // g/mol
+MW          247.0795;      // g/mol
 Tc          763.97;      // K
 Pc          34.848;      // bar
 omega       0.3962;      // -

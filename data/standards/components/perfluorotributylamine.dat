@@ -6,7 +6,7 @@
 name        perfluorotributylamine;
 formula     C12F27N;
 InChIKey    RVZRBWKZFJCCIB-UHFFFAOYSA-N;
-MW          671.085;      // g/mol
+MW          671.0959;      // g/mol
 Tc          555.14;      // K
 Pc          8.863;      // bar
 omega       0.7642;      // -

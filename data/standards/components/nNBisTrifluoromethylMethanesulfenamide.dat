@@ -6,7 +6,7 @@
 name        nNBisTrifluoromethylMethanesulfenamide;
 formula     C3H3F6NS;
 InChIKey    WPSCBKWLGMWNLM-UHFFFAOYSA-N;
-MW          199.112;      // g/mol
+MW          199.1144;      // g/mol
 Tc          487.51;      // K
 Pc          33.684;      // bar
 omega       0.4304;      // -

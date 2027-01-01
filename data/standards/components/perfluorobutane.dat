@@ -7,7 +7,7 @@ name        perfluorobutane;
 formula     C4F10;
 CAS         355-25-9;
 InChIKey    KAVGMUDTWQVPDF-UHFFFAOYSA-N;
-MW          238.024;      // g/mol
+MW          238.0280;      // g/mol
 Tc          388.47;      // K
 Pc          25.611;      // bar
 omega       0.3888;      // -

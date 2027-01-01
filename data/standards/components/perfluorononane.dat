@@ -7,7 +7,7 @@ name        perfluorononane;
 formula     C9F20;
 CAS         375-96-2;
 InChIKey    UVWPNDVAQBNQBG-UHFFFAOYSA-N;
-MW          488.059;      // g/mol
+MW          488.0671;      // g/mol
 Tc          515.88;      // K
 Pc          12.655;      // bar
 omega       0.6682;      // -

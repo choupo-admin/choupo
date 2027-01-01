@@ -7,7 +7,7 @@ name        2Chloro111444Hexafluoro2Butene;
 formula     C4HClF6;
 CAS         400-44-2;
 InChIKey    JRENXZBKMHPULY-UHFFFAOYSA-N;
-MW          198.49;      // g/mol
+MW          198.4924;      // g/mol
 Tc          471.90;      // K
 Pc          30.390;      // bar
 omega       0.3514;      // -

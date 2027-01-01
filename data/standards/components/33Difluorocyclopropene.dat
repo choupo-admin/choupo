@@ -6,7 +6,7 @@
 name        33Difluorocyclopropene;
 formula     C3H2F2;
 InChIKey    XPQHBPQNFWBFNK-UHFFFAOYSA-N;
-MW          76.045;      // g/mol
+MW          76.0458;      // g/mol
 Tc          429.64;      // K
 Pc          52.132;      // bar
 omega       0.2012;      // -

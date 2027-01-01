@@ -7,7 +7,7 @@ name        bromodiiodomethane;
 formula     CHBrI2;
 CAS         557-95-9;
 InChIKey    PTGIGXMFLYACDM-UHFFFAOYSA-N;
-MW          346.723;      // g/mol
+MW          346.7319;      // g/mol
 Tc          760.49;      // K
 Pc          60.940;      // bar
 omega       0.2479;      // -

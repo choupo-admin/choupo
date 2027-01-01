@@ -7,7 +7,7 @@ name        heptafluoropropylBromide;
 formula     C3BrF7;
 CAS         422-85-5;
 InChIKey    LANNRYWUUQMNPF-UHFFFAOYSA-N;
-MW          248.923;      // g/mol
+MW          248.9258;      // g/mol
 Tc          470.78;      // K
 Pc          34.807;      // bar
 omega       0.3849;      // -

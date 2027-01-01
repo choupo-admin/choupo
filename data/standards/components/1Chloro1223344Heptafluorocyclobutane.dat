@@ -6,7 +6,7 @@
 name        1Chloro1223344Heptafluorocyclobutane;
 formula     C4ClF7;
 InChIKey    KPEMHIJREABZQQ-UHFFFAOYSA-N;
-MW          216.480;      // g/mol
+MW          216.4828;      // g/mol
 Tc          439.38;      // K
 Pc          33.881;      // bar
 omega       0.3452;      // -

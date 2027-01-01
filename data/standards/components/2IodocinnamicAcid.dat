@@ -7,7 +7,7 @@ name        2IodocinnamicAcid;
 formula     C9H7IO2;
 CAS         1643-34-1;
 InChIKey    SBCFNNJYIXFMFS-UHFFFAOYSA-N;
-MW          274.053;      // g/mol
+MW          274.0575;      // g/mol
 Tc          943.02;      // K
 Pc          36.865;      // bar
 omega       0.7421;      // -

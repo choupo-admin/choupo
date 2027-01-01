@@ -7,7 +7,7 @@ name        methylTrifluoromethylSulfide;
 formula     C2H3F3S;
 CAS         421-16-9;
 InChIKey    VRSDIWXVAUOVEA-UHFFFAOYSA-N;
-MW          116.1;      // g/mol
+MW          116.1012;      // g/mol
 Tc          479.88;      // K
 Pc          43.916;      // bar
 omega       0.2533;      // -

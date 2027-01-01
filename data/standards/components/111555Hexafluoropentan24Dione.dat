@@ -6,7 +6,7 @@
 name        111555Hexafluoropentan24Dione;
 formula     C5H2F6O2;
 InChIKey    QAMFBRUWYYMMGJ-UHFFFAOYSA-N;
-MW          208.057;      // g/mol
+MW          208.0594;      // g/mol
 Tc          482.84;      // K
 Pc          30.727;      // bar
 omega       0.6626;      // -

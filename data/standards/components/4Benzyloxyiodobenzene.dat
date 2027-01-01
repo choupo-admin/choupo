@@ -7,7 +7,7 @@ name        4Benzyloxyiodobenzene;
 formula     C13H11IO;
 CAS         19578-68-8;
 InChIKey    MPWFGAWFTAZWKZ-UHFFFAOYSA-N;
-MW          310.13;      // g/mol
+MW          310.1345;      // g/mol
 Tc          941.96;      // K
 Pc          28.967;      // bar
 omega       0.5504;      // -

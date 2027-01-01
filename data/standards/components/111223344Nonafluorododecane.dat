@@ -6,7 +6,7 @@
 name        111223344Nonafluorododecane;
 formula     C12H17F9;
 InChIKey    XUFPCAMLAPZMPS-UHFFFAOYSA-N;
-MW          332.250;      // g/mol
+MW          332.2536;      // g/mol
 Tc          612.89;      // K
 Pc          13.728;      // bar
 omega       0.6847;      // -

@@ -6,7 +6,7 @@
 name        trifluoromethanesulfonicAcidTrifluoromethylEster;
 formula     C2F6O3S;
 InChIKey    GVZFDPPAJXHNGL-UHFFFAOYSA-N;
-MW          218.067;      // g/mol
+MW          218.0694;      // g/mol
 Tb          295.07;      // K
 HvapTb      26842.8;      // J/mol
 vaporPressure

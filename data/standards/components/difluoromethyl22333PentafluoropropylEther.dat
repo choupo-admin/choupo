@@ -6,7 +6,7 @@
 name        difluoromethyl22333PentafluoropropylEther;
 formula     C4H3F7O;
 InChIKey    NKEBKUGEYSHGKA-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          455.10;      // K
 Pc          27.730;      // bar
 omega       0.4552;      // -

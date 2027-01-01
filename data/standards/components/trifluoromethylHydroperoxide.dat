@@ -6,7 +6,7 @@
 name        trifluoromethylHydroperoxide;
 formula     CHF3O2;
 InChIKey    UANXSGVNVXTETO-UHFFFAOYSA-N;
-MW          102.011;      // g/mol
+MW          102.0122;      // g/mol
 Tc          409.95;      // K
 Pc          54.465;      // bar
 omega       0.6716;      // -

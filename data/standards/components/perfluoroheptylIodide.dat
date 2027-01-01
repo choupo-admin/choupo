@@ -7,7 +7,7 @@ name        perfluoroheptylIodide;
 formula     C7F15I;
 CAS         335-58-0;
 InChIKey    AHUMDLIBMIYQMU-UHFFFAOYSA-N;
-MW          495.947;      // g/mol
+MW          495.9575;      // g/mol
 Tc          560.61;      // K
 Pc          16.605;      // bar
 omega       0.5640;      // -

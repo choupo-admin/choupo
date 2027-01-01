@@ -6,7 +6,7 @@
 name        bisDifluoromethoxyDifluoromethane;
 formula     C3H2F6O2;
 InChIKey    AENINUZHGRRKOE-UHFFFAOYSA-N;
-MW          184.035;      // g/mol
+MW          184.0374;      // g/mol
 Tc          443.45;      // K
 Pc          31.740;      // bar
 omega       0.4906;      // -

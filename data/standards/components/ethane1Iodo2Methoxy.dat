@@ -7,7 +7,7 @@ name        ethane1Iodo2Methoxy;
 formula     C3H7IO;
 CAS         4296-15-5;
 InChIKey    SZCAORBAQHOJQI-UHFFFAOYSA-N;
-MW          185.988;      // g/mol
+MW          185.9925;      // g/mol
 Tc          589.41;      // K
 Pc          41.893;      // bar
 omega       0.2816;      // -

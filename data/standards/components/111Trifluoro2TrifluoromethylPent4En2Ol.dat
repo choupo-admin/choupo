@@ -7,7 +7,7 @@ name        111Trifluoro2TrifluoromethylPent4En2Ol;
 formula     C6H6F6O;
 CAS         646-97-9;
 InChIKey    VHSCQANAKTXZTG-UHFFFAOYSA-N;
-MW          208.101;      // g/mol
+MW          208.1034;      // g/mol
 Tc          556.92;      // K
 Pc          28.505;      // bar
 omega       0.7841;      // -

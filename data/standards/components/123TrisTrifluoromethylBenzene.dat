@@ -7,7 +7,7 @@ name        123TrisTrifluoromethylBenzene;
 formula     C9H3F9;
 CAS         42175-48-4;
 InChIKey    RXJLQXXWAYTRIW-UHFFFAOYSA-N;
-MW          282.105;      // g/mol
+MW          282.1086;      // g/mol
 Tc          583.60;      // K
 Pc          22.062;      // bar
 omega       0.5611;      // -

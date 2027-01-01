@@ -6,7 +6,7 @@
 name        112Trifluoro1Methoxyethane;
 formula     C3H5F3O;
 InChIKey    DGVQGDJEGZBBBK-UHFFFAOYSA-N;
-MW          114.066;      // g/mol
+MW          114.0672;      // g/mol
 Tc          483.47;      // K
 Pc          37.226;      // bar
 omega       0.3078;      // -

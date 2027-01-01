@@ -6,7 +6,7 @@
 name        nNDichloro1222Tetrafluoro1TrifluoromethylEthylamine;
 formula     C3Cl2F7N;
 InChIKey    QVDOHAKQIXBFFT-UHFFFAOYSA-N;
-MW          253.926;      // g/mol
+MW          253.9288;      // g/mol
 Tc          487.17;      // K
 Pc          29.537;      // bar
 omega       0.4396;      // -

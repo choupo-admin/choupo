@@ -6,7 +6,7 @@
 name        1112233445566778899101011111212Pentacosafluoroeicosane;
 formula     C20H17F25;
 InChIKey    QELQLGDYULEYAR-UHFFFAOYSA-N;
-MW          732.306;      // g/mol
+MW          732.3161;      // g/mol
 Tc          689.19;      // K
 Pc          6.142;      // bar
 omega       0.5194;      // -

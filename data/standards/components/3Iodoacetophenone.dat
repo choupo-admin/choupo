@@ -7,7 +7,7 @@ name        3Iodoacetophenone;
 formula     C8H7IO;
 CAS         14452-30-3;
 InChIKey    IWLHOUBDKCKJJQ-UHFFFAOYSA-N;
-MW          246.043;      // g/mol
+MW          246.0475;      // g/mol
 Tc          818.69;      // K
 Pc          37.684;      // bar
 omega       0.4623;      // -

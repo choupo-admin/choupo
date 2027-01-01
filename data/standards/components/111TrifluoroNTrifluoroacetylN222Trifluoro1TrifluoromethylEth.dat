@@ -6,7 +6,7 @@
 name        111TrifluoroNTrifluoroacetylN222Trifluoro1TrifluoromethylEth;
 formula     C6F12N2O2S;
 InChIKey    WPXSZRGOHNAGIA-UHFFFAOYSA-N;
-MW          392.114;      // g/mol
+MW          392.1188;      // g/mol
 Tb          404.86;      // K
 HvapTb      33793.9;      // J/mol
 vaporPressure

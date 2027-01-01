@@ -7,7 +7,7 @@ name        flutecPp9;
 formula     C11F20;
 CAS         306-92-3;
 InChIKey    LWRNQOBXRHWPGE-UHFFFAOYSA-N;
-MW          512.081;      // g/mol
+MW          512.0891;      // g/mol
 Tc          555.80;      // K
 Pc          14.691;      // bar
 omega       0.7198;      // -

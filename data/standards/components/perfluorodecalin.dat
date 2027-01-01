@@ -7,7 +7,7 @@ name        perfluorodecalin;
 formula     C10F18;
 CAS         306-94-5;
 InChIKey    UWEYRJFJVCLAGH-UHFFFAOYSA-N;
-MW          462.074;      // g/mol
+MW          462.0813;      // g/mol
 Tc          545.98;      // K
 Pc          16.769;      // bar
 omega       0.6715;      // -

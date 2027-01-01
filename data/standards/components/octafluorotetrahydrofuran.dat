@@ -6,7 +6,7 @@
 name        octafluorotetrahydrofuran;
 formula     C4F8O;
 InChIKey    UEOZRAZSBQVQKG-UHFFFAOYSA-N;
-MW          216.027;      // g/mol
+MW          216.0302;      // g/mol
 Tc          407.85;      // K
 Pc          34.199;      // bar
 omega       0.3992;      // -

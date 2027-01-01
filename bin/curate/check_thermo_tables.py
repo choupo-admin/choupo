@@ -16,9 +16,6 @@ condensed-phase rule stopped compB and silica from blocking their gases).
 Every record carries a role decided from its formula (`gasOnly` for a radical,
 atom or listed biradical, `gasData` for a closed-shell molecule; retag --check).  A home of that size is outside
 every golden: a record edited by hand, a species silently added to or dropped
-import sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-import catalogue  # noqa: E402
 from the folder, a duplicate of a curated component, or an engine that starts
 reading the home without being asked would each leave the suite green, because
 a golden pins what a run PRINTS and no case but one reads the home.
@@ -74,6 +71,9 @@ import sys
 import case_records
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -166,6 +166,10 @@ def comp_index():
         if nm:
             by_name[nm.group(1)] = ent
         f = FORMULA_RE.search(t)
+        #  a record whose formation enthalpy is predicted (or absent) is no second home of the evaluated table
+        e = catalogue.entries(t)
+        if "confidence" in e.get("dHf_298", {}) or ("dHf_298" not in t and "confidence" in str(e)):
+            continue
         if f and not T_not_a_gas_home(t):
             by_formula.setdefault(f.group(1), []).append((p.stem, ent))
     return by_name, by_formula

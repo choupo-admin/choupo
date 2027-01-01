@@ -6,7 +6,7 @@
 name        trifluoromethylTrifluorovinylEther;
 formula     C3F6O;
 InChIKey    BLTXWCKMNMYXEA-UHFFFAOYSA-N;
-MW          166.020;      // g/mol
+MW          166.0224;      // g/mol
 Tc          362.92;      // K
 Pc          34.119;      // bar
 omega       0.3889;      // -

@@ -7,7 +7,7 @@ name        1Iodanylhex1Ene;
 formula     C6H11I;
 CAS         16644-98-7;
 InChIKey    TUAPXMNNQGXDDV-UHFFFAOYSA-N;
-MW          210.054;      // g/mol
+MW          210.0585;      // g/mol
 Tc          645.06;      // K
 Pc          32.137;      // bar
 omega       0.3179;      // -

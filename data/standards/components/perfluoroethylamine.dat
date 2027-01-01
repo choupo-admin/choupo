@@ -6,7 +6,7 @@
 name        perfluoroethylamine;
 formula     C2F7N;
 InChIKey    XEIJMVGQZDKEPZ-UHFFFAOYSA-N;
-MW          171.015;      // g/mol
+MW          171.0178;      // g/mol
 Tc          352.32;      // K
 Pc          35.054;      // bar
 omega       0.3725;      // -

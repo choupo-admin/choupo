@@ -6,7 +6,7 @@
 name        35BisTrifluoromethyl124Triazole;
 formula     C4HF6N3;
 InChIKey    NIGUTEXYIRYTPY-UHFFFAOYSA-N;
-MW          205.061;      // g/mol
+MW          205.0634;      // g/mol
 Tc          594.46;      // K
 Pc          41.516;      // bar
 omega       0.6006;      // -

@@ -7,7 +7,7 @@ name        135Trichloro2Iodobenzene;
 formula     C6H2Cl3I;
 CAS         6324-50-1;
 InChIKey    XXFFSBRDPQFIPO-UHFFFAOYSA-N;
-MW          307.332;      // g/mol
+MW          307.3365;      // g/mol
 Tc          859.40;      // K
 Pc          37.135;      // bar
 omega       0.4139;      // -

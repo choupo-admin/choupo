@@ -7,7 +7,7 @@ name        pentafluoroanisole;
 formula     C7H3F5O;
 CAS         389-40-2;
 InChIKey    ZRQUIRABLIQJRI-UHFFFAOYSA-N;
-MW          198.09;      // g/mol
+MW          198.0920;      // g/mol
 Tc          596.94;      // K
 Pc          28.414;      // bar
 omega       0.6095;      // -

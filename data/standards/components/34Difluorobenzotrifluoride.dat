@@ -7,7 +7,7 @@ name        34Difluorobenzotrifluoride;
 formula     C7H3F5;
 CAS         32137-19-2;
 InChIKey    MVCGQTYWLZSKSB-UHFFFAOYSA-N;
-MW          182.091;      // g/mol
+MW          182.0930;      // g/mol
 Tc          562.62;      // K
 Pc          31.036;      // bar
 omega       0.4307;      // -

@@ -6,7 +6,7 @@
 name        pentafluorophenoxydifluorophosphine;
 formula     C6F7OP;
 InChIKey    PQSJNIHCVVXNDA-UHFFFAOYSA-N;
-MW          252.025;      // g/mol
+MW          252.0276;      // g/mol
 Tb          379.05;      // K
 HvapTb      35641.0;      // J/mol
 vaporPressure

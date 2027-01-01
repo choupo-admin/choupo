@@ -7,7 +7,7 @@ name        11122334455667788Heptadecafluoro10Iododecane;
 formula     C10H4F17I;
 CAS         2043-53-0;
 InChIKey    XVKJSLBVVRCOIT-UHFFFAOYSA-N;
-MW          574.008;      // g/mol
+MW          574.0193;      // g/mol
 Tc          620.76;      // K
 Pc          12.637;      // bar
 omega       0.6863;      // -

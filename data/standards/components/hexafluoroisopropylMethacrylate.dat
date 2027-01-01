@@ -7,7 +7,7 @@ name        hexafluoroisopropylMethacrylate;
 formula     C7H6F6O2;
 CAS         3063-94-3;
 InChIKey    FMQPBWHSNCRVQJ-UHFFFAOYSA-N;
-MW          236.111;      // g/mol
+MW          236.1134;      // g/mol
 Tc          555.25;      // K
 Pc          23.519;      // bar
 omega       0.5641;      // -

@@ -6,7 +6,7 @@
 name        111223344Nonafluorobutane;
 formula     C4HF9;
 InChIKey    ZQTIKDIHRRLSRV-UHFFFAOYSA-N;
-MW          220.034;      // g/mol
+MW          220.0376;      // g/mol
 Tc          413.98;      // K
 Pc          26.516;      // bar
 omega       0.3970;      // -

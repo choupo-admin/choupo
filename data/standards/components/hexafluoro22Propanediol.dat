@@ -7,7 +7,7 @@ name        hexafluoro22Propanediol;
 formula     C3H2F6O2;
 CAS         677-71-4;
 InChIKey    AKVXSYUWYXOLMY-UHFFFAOYSA-N;
-MW          184.035;      // g/mol
+MW          184.0374;      // g/mol
 Tc          580.45;      // K
 Pc          42.441;      // bar
 omega       1.2001;      // -

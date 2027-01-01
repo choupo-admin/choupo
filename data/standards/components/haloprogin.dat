@@ -7,7 +7,7 @@ name        haloprogin;
 formula     C9H4Cl3IO;
 CAS         777-11-7;
 InChIKey    CTETYYAZBPJBHE-UHFFFAOYSA-N;
-MW          361.38;      // g/mol
+MW          361.3845;      // g/mol
 Tc          967.03;      // K
 Pc          31.350;      // bar
 omega       0.5469;      // -

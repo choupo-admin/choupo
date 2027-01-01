@@ -7,7 +7,7 @@ name        12Diiodotetrafluorobenzene;
 formula     C6F4I2;
 CAS         2708-97-6;
 InChIKey    JQBYIZAYQMMVTO-UHFFFAOYSA-N;
-MW          401.858;      // g/mol
+MW          401.8686;      // g/mol
 Tc          814.46;      // K
 Pc          32.210;      // bar
 omega       0.5182;      // -

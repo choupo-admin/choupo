@@ -6,7 +6,7 @@
 name        nEthylPerfluorooctaneSulfonamidoEthanol;
 formula     C12H10F17NO3S;
 InChIKey    HUFHNYZNTFSKCT-UHFFFAOYSA-N;
-MW          571.242;      // g/mol
+MW          571.2489;      // g/mol
 Tb          553.29;      // K
 HvapTb      58712.8;      // J/mol
 vaporPressure

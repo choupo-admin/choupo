@@ -6,7 +6,7 @@
 name        1223Tetrafluoro1Propanol;
 formula     C3H4F4O;
 InChIKey    AOWVOSYMBLPOKE-UHFFFAOYSA-N;
-MW          132.056;      // g/mol
+MW          132.0576;      // g/mol
 Tc          538.56;      // K
 Pc          40.725;      // bar
 omega       0.7168;      // -

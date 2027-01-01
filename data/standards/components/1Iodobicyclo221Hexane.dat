@@ -7,7 +7,7 @@ name        1Iodobicyclo221Hexane;
 formula     C6H9I;
 CAS         74725-75-0;
 InChIKey    OMMNMGTXQRHKPX-UHFFFAOYSA-N;
-MW          208.038;      // g/mol
+MW          208.0425;      // g/mol
 Tc          692.27;      // K
 Pc          43.800;      // bar
 omega       0.2398;      // -

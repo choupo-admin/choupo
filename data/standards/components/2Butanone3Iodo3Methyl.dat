@@ -7,7 +7,7 @@ name        2Butanone3Iodo3Methyl;
 formula     C5H9IO;
 CAS         113613-35-7;
 InChIKey    AMAJPSBXXMYTFM-UHFFFAOYSA-N;
-MW          212.026;      // g/mol
+MW          212.0305;      // g/mol
 Tc          687.65;      // K
 Pc          37.271;      // bar
 omega       0.3270;      // -

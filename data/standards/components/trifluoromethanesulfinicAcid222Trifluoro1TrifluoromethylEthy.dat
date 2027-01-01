@@ -6,7 +6,7 @@
 name        trifluoromethanesulfinicAcid222Trifluoro1TrifluoromethylEthy;
 formula     C4HF9O2S;
 InChIKey    YPTVOYWEOFMOGD-UHFFFAOYSA-N;
-MW          284.092;      // g/mol
+MW          284.0956;      // g/mol
 Tb          349.67;      // K
 HvapTb      33110.8;      // J/mol
 vaporPressure

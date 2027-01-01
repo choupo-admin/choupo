@@ -7,7 +7,7 @@ name        222TrifluoroethylTrifluoroacetate;
 formula     C4H2F6O2;
 CAS         407-38-5;
 InChIKey    ZKUJOCJJXCPCFS-UHFFFAOYSA-N;
-MW          196.046;      // g/mol
+MW          196.0484;      // g/mol
 Tc          455.56;      // K
 Pc          29.893;      // bar
 omega       0.5017;      // -

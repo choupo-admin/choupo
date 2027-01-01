@@ -7,7 +7,7 @@ name        2Iodo6Methylphenol;
 formula     C7H7IO;
 CAS         24885-45-8;
 InChIKey    GZZUGNNHSZONTO-UHFFFAOYSA-N;
-MW          234.032;      // g/mol
+MW          234.0365;      // g/mol
 Tc          831.35;      // K
 Pc          47.760;      // bar
 omega       0.5138;      // -

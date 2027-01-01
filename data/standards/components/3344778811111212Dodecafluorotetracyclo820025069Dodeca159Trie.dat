@@ -7,7 +7,7 @@ name        3344778811111212Dodecafluorotetracyclo820025069Dodeca159Trie;
 formula     C12F12;
 CAS         32937-02-3;
 InChIKey    GMVSDMDRUWGWQU-UHFFFAOYSA-N;
-MW          372.108;      // g/mol
+MW          372.1128;      // g/mol
 Tc          673.43;      // K
 Pc          21.276;      // bar
 omega       0.8309;      // -

@@ -6,7 +6,7 @@
 name        22Difluoro21122Tetrafluoro2TrifluoromethoxyEthoxyAceticAcid;
 formula     C5HF9O4;
 InChIKey    PPWRLPJIHGWGFH-UHFFFAOYSA-N;
-MW          296.041;      // g/mol
+MW          296.0446;      // g/mol
 Tc          558.02;      // K
 Pc          25.715;      // bar
 omega       0.9222;      // -

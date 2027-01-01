@@ -7,7 +7,7 @@ name        heptafluoroisopropylMethylEther;
 formula     C4H3F7O;
 CAS         22052-84-2;
 InChIKey    HRXXERHTOVVTQF-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          442.04;      // K
 Pc          28.384;      // bar
 omega       0.3887;      // -

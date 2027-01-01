@@ -6,7 +6,7 @@
 name        1112233555Decafluoro4Methoxy4TrifluoromethylPentane;
 formula     C7H3F13O;
 InChIKey    WEUIEBOFCJRKBX-UHFFFAOYSA-N;
-MW          350.074;      // g/mol
+MW          350.0792;      // g/mol
 Tc          489.76;      // K
 Pc          17.684;      // bar
 omega       0.5774;      // -

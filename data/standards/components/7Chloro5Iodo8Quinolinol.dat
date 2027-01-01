@@ -7,7 +7,7 @@ name        7Chloro5Iodo8Quinolinol;
 formula     C9H5ClINO;
 CAS         35048-13-6;
 InChIKey    JBTWPGVHNYETNF-UHFFFAOYSA-N;
-MW          305.495;      // g/mol 
+MW          305.4995;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

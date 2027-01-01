@@ -32,6 +32,7 @@
 
 name        methionine;
 formula     C5H11NO2S;
+InChIKey    FFEARJCKVFRZRR-BYPYZUCNSA-N;
 MW          149.208;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

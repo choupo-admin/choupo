@@ -6,7 +6,7 @@
 name        oChloroformylNNBisTrifluoromethylHydroxylamine;
 formula     C3ClF6NO2;
 InChIKey    ADPIJPFGLVDJEK-UHFFFAOYSA-N;
-MW          231.476;      // g/mol
+MW          231.4784;      // g/mol
 Tc          470.10;      // K
 Pc          31.847;      // bar
 omega       0.5748;      // -

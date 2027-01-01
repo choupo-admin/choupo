@@ -7,7 +7,7 @@ name        2PerfluorohexylEthanol;
 formula     C8H5F13O;
 CAS         647-42-7;
 InChIKey    GRJRKPMIRMSBNK-UHFFFAOYSA-N;
-MW          364.101;      // g/mol
+MW          364.1062;      // g/mol
 Tc          571.94;      // K
 Pc          17.879;      // bar
 omega       0.9740;      // -

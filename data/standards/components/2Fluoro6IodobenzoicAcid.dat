@@ -7,7 +7,7 @@ name        2Fluoro6IodobenzoicAcid;
 formula     C7H4FIO2;
 CAS         111771-08-5;
 InChIKey    CYCXAPWOBWWNRK-UHFFFAOYSA-N;
-MW          266.005;      // g/mol
+MW          266.0099;      // g/mol
 Tc          886.32;      // K
 Pc          40.725;      // bar
 omega       0.7401;      // -

@@ -6,7 +6,7 @@
 name        benzylamine23456Pentafluoro;
 formula     C7H4F5N;
 InChIKey    BHRRPEQUXZLXBW-UHFFFAOYSA-N;
-MW          197.106;      // g/mol
+MW          197.1080;      // g/mol
 Tc          591.25;      // K
 Pc          30.796;      // bar
 omega       0.7167;      // -

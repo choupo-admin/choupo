@@ -6,7 +6,7 @@
 name        perfluoromethylVinylEther;
 formula     C3H3F3O;
 InChIKey    FPDZOFFZSWSOSL-UHFFFAOYSA-N;
-MW          112.050;      // g/mol
+MW          112.0512;      // g/mol
 Tc          378.23;      // K
 Pc          39.209;      // bar
 omega       0.2848;      // -

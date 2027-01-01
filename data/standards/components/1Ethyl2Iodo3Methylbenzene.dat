@@ -7,7 +7,7 @@ name        1Ethyl2Iodo3Methylbenzene;
 formula     C9H11I;
 CAS         175277-95-9;
 InChIKey    PCSPENCTMKMGFE-UHFFFAOYSA-N;
-MW          246.087;      // g/mol
+MW          246.0915;      // g/mol
 Tc          779.85;      // K
 Pc          30.762;      // bar
 omega       0.3864;      // -

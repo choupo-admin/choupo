@@ -7,7 +7,7 @@ name        33444Pentafluorobutane1Thiol;
 formula     C4H5F5S;
 CAS         68140-18-1;
 InChIKey    WEILNYJKAUGBAU-UHFFFAOYSA-N;
-MW          180.134;      // g/mol
+MW          180.1360;      // g/mol
 Tc          507.26;      // K
 Pc          33.606;      // bar
 omega       0.3651;      // -

@@ -6,7 +6,7 @@
 name        nonafluoro1ButanesulfonylIsocyanate;
 formula     C5F9NO3S;
 InChIKey    YQSOEHKPDCICSE-UHFFFAOYSA-N;
-MW          325.101;      // g/mol
+MW          325.1046;      // g/mol
 Tb          411.94;      // K
 HvapTb      40583.3;      // J/mol
 vaporPressure

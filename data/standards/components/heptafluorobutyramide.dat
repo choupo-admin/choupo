@@ -7,7 +7,7 @@ name        heptafluorobutyramide;
 formula     C4H2F7NO;
 CAS         662-50-0;
 InChIKey    FOBJABJCODOMEO-UHFFFAOYSA-N;
-MW          213.052;      // g/mol
+MW          213.0548;      // g/mol
 Tc          564.93;      // K
 Pc          33.029;      // bar
 omega       0.6165;      // -

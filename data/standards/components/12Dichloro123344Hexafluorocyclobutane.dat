@@ -6,7 +6,7 @@
 name        12Dichloro123344Hexafluorocyclobutane;
 formula     C4Cl2F6;
 InChIKey    LMHAGAHDHRQIMB-UHFFFAOYSA-N;
-MW          232.932;      // g/mol
+MW          232.9344;      // g/mol
 Tc          486.04;      // K
 Pc          34.199;      // bar
 omega       0.3459;      // -

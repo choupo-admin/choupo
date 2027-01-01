@@ -6,7 +6,7 @@
 name        fluoromethane;
 formula     CH3F;
 InChIKey    NBVXSUQYWXRMNV-UHFFFAOYSA-N;
-MW          34.033;      // g/mol
+MW          34.0334;      // g/mol
 Tc          325.24;      // K
 Pc          54.145;      // bar
 omega       0.1367;      // -

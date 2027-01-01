@@ -7,7 +7,7 @@ name        1122TetrahydroperfluorohexadecylAcrylate;
 formula     C19H7F29O2;
 CAS         34362-49-7;
 InChIKey    KLOHTAIHCCMZIL-UHFFFAOYSA-N;
-MW          818.205;      // g/mol
+MW          818.2167;      // g/mol
 Tc          764.27;      // K
 Pc          6.145;      // bar
 omega       0.5047;      // -

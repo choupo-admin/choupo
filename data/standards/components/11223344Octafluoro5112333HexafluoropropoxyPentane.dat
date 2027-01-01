@@ -6,7 +6,7 @@
 name        11223344Octafluoro5112333HexafluoropropoxyPentane;
 formula     C8H4F14O;
 InChIKey    JQADALFAZGYJDX-UHFFFAOYSA-N;
-MW          382.091;      // g/mol
+MW          382.0966;      // g/mol
 Tc          547.71;      // K
 Pc          15.722;      // bar
 omega       0.7039;      // -

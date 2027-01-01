@@ -7,7 +7,7 @@ name        2Perfluoro5MethylhexylEthylAcrylate;
 formula     C12H7F15O2;
 CAS         50836-65-2;
 InChIKey    UZNPGWWLKHTVQQ-UHFFFAOYSA-N;
-MW          468.156;      // g/mol
+MW          468.1620;      // g/mol
 Tc          626.01;      // K
 Pc          12.183;      // bar
 omega       0.8047;      // -

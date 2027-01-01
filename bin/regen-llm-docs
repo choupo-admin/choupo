@@ -29,9 +29,6 @@
 
 """
 bin/regen-llm-docs --- regenerate the machine-derivable LLM-facing docs
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
-import catalogue  # noqa: E402
 from the canonical sources, to prevent drift.
 
 Two outputs:
@@ -69,6 +66,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "curate"))
+import catalogue  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
 from ai_links import GITHUB_AI  # noqa: E402
 import records_reference  # noqa: E402

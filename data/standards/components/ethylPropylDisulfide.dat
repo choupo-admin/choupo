@@ -8,6 +8,7 @@
 
 name        ethylPropylDisulfide;
 CAS         30453-31-7;
+InChIKey    SNGRPWPVGSSZGV-UHFFFAOYSA-N;
 formula     C5H12S2;      // counted from the ChemSep v8.3 structure formula "CH3(CH2)2SSCH2CH3" (derived 2026-09-03; reproduces MW to 0.006 %)
 reviewStatus interim;
 MW          136.2788;      // kg/kmol [origin=ChemSep v8.3]
@@ -95,8 +96,26 @@ uniquac
     q   4.4653;
 }
 
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0859487  0.00124048  0);
+    Trange        (200.0  443.9);
+}
+surfaceTension
+{
+    A     0.064379293;
+    B     0;
+    Tc    682.86;
+    n     1.30208;
+    Tmin  200.0;
+    Tmax  443.9;
+}
+
 provenance
 {
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

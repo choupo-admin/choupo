@@ -7,7 +7,7 @@ name        111223344556677Pentadecafluoro9Iodononane;
 formula     C9H4F15I;
 CAS         2043-52-9;
 InChIKey    QVTHRDRXTVTNEK-UHFFFAOYSA-N;
-MW          524.001;      // g/mol
+MW          524.0115;      // g/mol
 Tc          606.86;      // K
 Pc          14.283;      // bar
 omega       0.6445;      // -

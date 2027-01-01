@@ -7,7 +7,7 @@ name        3Iodothiophene;
 formula     C4H3IS;
 CAS         10486-61-0;
 InChIKey    WGKRMQIQXMJVFZ-UHFFFAOYSA-N;
-MW          210.028;      // g/mol
+MW          210.0325;      // g/mol
 Tc          725.45;      // K
 Pc          54.066;      // bar
 omega       0.2331;      // -

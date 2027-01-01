@@ -7,7 +7,7 @@ name        octanoicAcid22334455667888Tetradecafluoro7Trifluoromethyl;
 formula     C9HF17O2;
 CAS         15899-31-7;
 InChIKey    WIXVASFEKZIRFM-UHFFFAOYSA-N;
-MW          464.071;      // g/mol
+MW          464.0779;      // g/mol
 Tc          648.39;      // K
 Pc          14.725;      // bar
 omega       0.9407;      // -

@@ -6,7 +6,7 @@
 name        bisTrifluoromethylMercaptoPhosphine;
 formula     C2HF6PS;
 InChIKey    QMXFFKQXQLCIOH-UHFFFAOYSA-N;
-MW          202.052;      // g/mol
+MW          202.0542;      // g/mol
 Tb          328.14;      // K
 HvapTb      30747.2;      // J/mol
 vaporPressure

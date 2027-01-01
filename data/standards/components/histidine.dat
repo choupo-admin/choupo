@@ -33,6 +33,7 @@
 
 name        histidine;
 formula     C6H9N3O2;
+InChIKey    HNDVDQJCIGZPNO-YFKPBYRVSA-N;
 MW          155.157;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

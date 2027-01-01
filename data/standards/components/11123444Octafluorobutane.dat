@@ -6,7 +6,7 @@
 name        11123444Octafluorobutane;
 formula     C4H2F8;
 InChIKey    CFSHSCBNZAKMAT-UHFFFAOYSA-N;
-MW          202.044;      // g/mol
+MW          202.0472;      // g/mol
 Tc          429.96;      // K
 Pc          27.469;      // bar
 omega       0.4053;      // -

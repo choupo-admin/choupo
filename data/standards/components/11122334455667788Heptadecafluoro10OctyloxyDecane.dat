@@ -6,7 +6,7 @@
 name        11122334455667788Heptadecafluoro10OctyloxyDecane;
 formula     C18H21F17O;
 InChIKey    HKKYYGROONRNOR-UHFFFAOYSA-N;
-MW          576.331;      // g/mol
+MW          576.3379;      // g/mol
 Tc          684.61;      // K
 Pc          7.820;      // bar
 omega       0.7253;      // -

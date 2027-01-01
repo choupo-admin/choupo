@@ -7,7 +7,7 @@ name        1122TetrahydroperfluorooctadecylAcrylate;
 formula     C21H7F33O2;
 CAS         65150-93-8;
 InChIKey    UNWCENHMZWUSOR-UHFFFAOYSA-N;
-MW          918.219;      // g/mol
+MW          918.2323;      // g/mol
 Tc          817.29;      // K
 Pc          5.241;      // bar
 omega       0.2841;      // -

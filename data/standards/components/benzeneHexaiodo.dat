@@ -7,7 +7,7 @@ name        benzeneHexaiodo;
 formula     C6I6;
 CAS         608-74-2;
 InChIKey    QNMKKFHJKJJOMZ-UHFFFAOYSA-N;
-MW          833.466;      // g/mol 
+MW          833.4928;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

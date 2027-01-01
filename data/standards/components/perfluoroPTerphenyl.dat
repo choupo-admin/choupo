@@ -7,7 +7,7 @@ name        perfluoroPTerphenyl;
 formula     C18F14;
 CAS         3008-31-9;
 InChIKey    OZQSEPKJIUMPRU-UHFFFAOYSA-N;
-MW          482.17;      // g/mol 
+MW          482.1756;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

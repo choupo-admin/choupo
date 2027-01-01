@@ -7,7 +7,7 @@ name        pentafluorobenzaldehyde;
 formula     C7HF5O;
 CAS         653-37-2;
 InChIKey    QJXCFMJTJYCLFG-UHFFFAOYSA-N;
-MW          196.074;      // g/mol 
+MW          196.0760;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 Tc          587.02;      // K
 Pc          31.385;      // bar

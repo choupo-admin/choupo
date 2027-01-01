@@ -7,7 +7,7 @@ name        3Perfluoro7Methyloctyl2HydroxypropylMethacrylate;
 formula     C16H11F19O3;
 CAS         88752-37-8;
 InChIKey    WNVNMSONKCMAPU-UHFFFAOYSA-N;
-MW          612.223;      // g/mol
+MW          612.2307;      // g/mol
 Tc          819.37;      // K
 Pc          9.261;      // bar
 omega       0.8984;      // -

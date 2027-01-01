@@ -6,7 +6,7 @@
 name        hexafluorooxetane;
 formula     C3F6O;
 InChIKey    ILIKFPWSIPNAPS-UHFFFAOYSA-N;
-MW          166.020;      // g/mol
+MW          166.0224;      // g/mol
 Tc          370.88;      // K
 Pc          41.039;      // bar
 omega       0.3382;      // -

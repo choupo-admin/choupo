@@ -6,7 +6,7 @@
 name        11Difluoroethane;
 formula     C2H4F2;
 InChIKey    NPNPZTNLOVBDOC-UHFFFAOYSA-N;
-MW          66.050;      // g/mol
+MW          66.0508;      // g/mol
 Tc          394.63;      // K
 Pc          44.922;      // bar
 omega       0.2012;      // -

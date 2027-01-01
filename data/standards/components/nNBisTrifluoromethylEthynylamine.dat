@@ -6,7 +6,7 @@
 name        nNBisTrifluoromethylEthynylamine;
 formula     C4HF6N;
 InChIKey    AWASLFXUOWTIOQ-UHFFFAOYSA-N;
-MW          177.047;      // g/mol
+MW          177.0494;      // g/mol
 Tc          423.84;      // K
 Pc          35.096;      // bar
 omega       0.3422;      // -

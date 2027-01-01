@@ -7,7 +7,7 @@ name        1112233445566778899Nonadecafluoro11Iodoundecane;
 formula     C11H4F19I;
 CAS         65510-56-7;
 InChIKey    UXFIGGWFHDAMOO-UHFFFAOYSA-N;
-MW          624.015;      // g/mol
+MW          624.0271;      // g/mol
 Tc          635.58;      // K
 Pc          11.261;      // bar
 omega       0.7163;      // -

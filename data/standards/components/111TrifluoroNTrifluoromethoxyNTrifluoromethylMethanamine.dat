@@ -6,7 +6,7 @@
 name        111TrifluoroNTrifluoromethoxyNTrifluoromethylMethanamine;
 formula     C3F9NO;
 InChIKey    IIXDRHTUYAXPEC-UHFFFAOYSA-N;
-MW          237.021;      // g/mol
+MW          237.0246;      // g/mol
 Tc          382.32;      // K
 Pc          28.505;      // bar
 omega       0.5146;      // -

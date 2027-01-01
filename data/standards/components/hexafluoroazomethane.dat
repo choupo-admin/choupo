@@ -6,7 +6,7 @@
 name        hexafluoroazomethane;
 formula     C2F6N2;
 InChIKey    YDBRUXDOAMOVPN-UHFFFAOYSA-N;
-MW          166.024;      // g/mol
+MW          166.0264;      // g/mol
 Tc          323.08;      // K
 Pc          27.585;      // bar
 omega       0.3879;      // -

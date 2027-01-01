@@ -7,7 +7,7 @@ name        perfluorohexylEthylene;
 formula     C8H3F13;
 CAS         25291-17-2;
 InChIKey    FYQFWFHDPNXORA-UHFFFAOYSA-N;
-MW          346.086;      // g/mol
+MW          346.0912;      // g/mol
 Tc          508.58;      // K
 Pc          17.146;      // bar
 omega       0.5284;      // -

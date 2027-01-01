@@ -7,7 +7,7 @@ name        9hFluorene12345678Octafluoro9Pentafluorophenyl;
 formula     C19HF13;
 CAS         63264-80-2;
 InChIKey    GLQWBYAOHPDZJH-UHFFFAOYSA-N;
-MW          476.191;      // g/mol 
+MW          476.1962;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

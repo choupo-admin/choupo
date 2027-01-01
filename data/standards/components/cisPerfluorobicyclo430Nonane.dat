@@ -7,7 +7,7 @@ name        cisPerfluorobicyclo430Nonane;
 formula     C9F16;
 CAS         374-80-1;
 InChIKey    NLQOEOVORMKOIY-UHFFFAOYSA-N;
-MW          412.067;      // g/mol
+MW          412.0735;      // g/mol
 Tc          522.63;      // K
 Pc          19.019;      // bar
 omega       0.6187;      // -

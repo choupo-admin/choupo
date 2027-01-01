@@ -8,7 +8,7 @@ formula     CD4O;
 CAS         811-98-3;
 InChIKey    OKKJLVBELUTLKV-MZCSYVLQSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          36.066;      // g/mol 
+MW          36.0664;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

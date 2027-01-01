@@ -6,7 +6,7 @@
 name        trifluoronitrosoethylene;
 formula     C2F3NO;
 InChIKey    HRMDAUDAMZQMNA-UHFFFAOYSA-N;
-MW          111.022;      // g/mol
+MW          111.0232;      // g/mol
 Tc          404.90;      // K
 Pc          44.385;      // bar
 omega       0.4031;      // -

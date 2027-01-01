@@ -7,7 +7,7 @@ name        nsc24546;
 formula     C6H12I2O4;
 CAS         15430-91-8;
 InChIKey    VSJYBSKARROHOH-UHFFFAOYSA-N;
-MW          401.958;      // g/mol 
+MW          401.9669;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

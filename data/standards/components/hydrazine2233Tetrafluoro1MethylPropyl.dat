@@ -6,7 +6,7 @@
 name        hydrazine2233Tetrafluoro1MethylPropyl;
 formula     C4H8F4N2;
 InChIKey    WBKCSQBLCLDPSF-UHFFFAOYSA-N;
-MW          160.114;      // g/mol
+MW          160.1156;      // g/mol
 Tc          614.65;      // K
 Pc          35.558;      // bar
 omega       0.6051;      // -

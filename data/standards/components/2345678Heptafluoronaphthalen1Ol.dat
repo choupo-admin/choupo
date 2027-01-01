@@ -7,7 +7,7 @@ name        2345678Heptafluoronaphthalen1Ol;
 formula     C10HF7O;
 CAS         5386-30-1;
 InChIKey    ODAJDDMWMREWGL-UHFFFAOYSA-N;
-MW          270.103;      // g/mol
+MW          270.1058;      // g/mol
 Tc          768.73;      // K
 Pc          28.505;      // bar
 omega       1.0157;      // -

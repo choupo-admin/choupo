@@ -6,7 +6,7 @@
 name        sSBisTrifluoromethylNTrifluoromethylSulfinylSulfoximine;
 formula     C3F9NO2S2;
 InChIKey    PTEILRLZJCMPBO-UHFFFAOYSA-N;
-MW          317.140;      // g/mol
+MW          317.1436;      // g/mol
 Tb          381.29;      // K
 HvapTb      33346.8;      // J/mol
 vaporPressure

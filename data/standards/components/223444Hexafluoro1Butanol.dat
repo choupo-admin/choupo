@@ -6,7 +6,7 @@
 name        223444Hexafluoro1Butanol;
 formula     C4H4F6O;
 InChIKey    LVFXLZRISXUAIL-UHFFFAOYSA-N;
-MW          182.063;      // g/mol
+MW          182.0654;      // g/mol
 Tc          537.36;      // K
 Pc          33.258;      // bar
 omega       0.7841;      // -

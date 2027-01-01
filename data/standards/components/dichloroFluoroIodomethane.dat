@@ -7,7 +7,7 @@ name        dichloroFluoroIodomethane;
 formula     CCl2FI;
 CAS         420-48-4;
 InChIKey    GOKDNAMGHVQFQQ-UHFFFAOYSA-N;
-MW          228.809;      // g/mol
+MW          228.8139;      // g/mol
 Tc          617.52;      // K
 Pc          48.494;      // bar
 omega       0.1927;      // -

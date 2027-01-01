@@ -7,7 +7,7 @@ name        perfluorohexamethylDewarBenzene;
 formula     C12F18;
 CAS         23174-55-2;
 InChIKey    UHFLOEPBRVWBKP-UHFFFAOYSA-N;
-MW          486.096;      // g/mol
+MW          486.1033;      // g/mol
 Tc          499.14;      // K
 Pc          13.677;      // bar
 omega       0.8204;      // -

@@ -6,7 +6,7 @@
 name        trifluoromethylHypochlorite;
 formula     CClF3O;
 InChIKey    RLMUBIZOFHUHBI-UHFFFAOYSA-N;
-MW          120.454;      // g/mol
+MW          120.4552;      // g/mol
 Tc          359.06;      // K
 Pc          45.408;      // bar
 omega       0.2698;      // -

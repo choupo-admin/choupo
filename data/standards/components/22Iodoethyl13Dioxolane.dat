@@ -7,7 +7,7 @@ name        22Iodoethyl13Dioxolane;
 formula     C5H9IO2;
 CAS         83665-55-8;
 InChIKey    QFGHSJVNOHRSNT-UHFFFAOYSA-N;
-MW          228.025;      // g/mol
+MW          228.0295;      // g/mol
 Tc          713.34;      // K
 Pc          41.197;      // bar
 omega       0.3757;      // -

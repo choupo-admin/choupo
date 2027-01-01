@@ -7,7 +7,7 @@ name        2Iodo5Methylthiophene;
 formula     C5H5IS;
 CAS         16494-36-3;
 InChIKey    NAZNQEXKAPLVKC-UHFFFAOYSA-N;
-MW          224.055;      // g/mol
+MW          224.0595;      // g/mol
 Tc          749.34;      // K
 Pc          46.214;      // bar
 omega       0.2778;      // -

@@ -6,7 +6,7 @@
 name        bisTrifluoromethylDisulfide;
 formula     C2F6S2;
 InChIKey    CGMFFOXAQVRUAZ-UHFFFAOYSA-N;
-MW          202.130;      // g/mol
+MW          202.1324;      // g/mol
 Tc          440.39;      // K
 Pc          38.675;      // bar
 omega       0.3890;      // -

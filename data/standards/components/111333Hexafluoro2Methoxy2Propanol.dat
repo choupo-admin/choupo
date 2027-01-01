@@ -7,7 +7,7 @@ name        111333Hexafluoro2Methoxy2Propanol;
 formula     C4H4F6O2;
 CAS         662-16-8;
 InChIKey    FEKJGFZZVNCSRO-UHFFFAOYSA-N;
-MW          198.062;      // g/mol
+MW          198.0644;      // g/mol
 Tc          534.86;      // K
 Pc          33.029;      // bar
 omega       0.7938;      // -

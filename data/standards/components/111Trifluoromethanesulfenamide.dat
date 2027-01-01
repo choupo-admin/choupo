@@ -6,7 +6,7 @@
 name        111Trifluoromethanesulfenamide;
 formula     CH2F3NS;
 InChIKey    FPFPUKNGEDUVLA-UHFFFAOYSA-N;
-MW          117.088;      // g/mol
+MW          117.0892;      // g/mol
 Tc          465.93;      // K
 Pc          54.385;      // bar
 omega       0.3713;      // -

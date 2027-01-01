@@ -7,7 +7,7 @@ name        1Propyne333Trifluoro1Iodo;
 formula     C3F3I;
 CAS         39130-85-3;
 InChIKey    VMCRDCDQTZUCQZ-UHFFFAOYSA-N;
-MW          219.927;      // g/mol
+MW          219.9327;      // g/mol
 Tc          578.90;      // K
 Pc          45.408;      // bar
 omega       0.1961;      // -

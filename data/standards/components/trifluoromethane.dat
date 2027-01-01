@@ -6,7 +6,7 @@
 name        trifluoromethane;
 formula     CHF3;
 InChIKey    XPDWGBQVDMORPB-UHFFFAOYSA-N;
-MW          70.013;      // g/mol
+MW          70.0142;      // g/mol
 Tc          303.77;      // K
 Pc          48.158;      // bar
 omega       0.2086;      // -

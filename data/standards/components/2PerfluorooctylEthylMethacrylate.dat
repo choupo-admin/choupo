@@ -7,7 +7,7 @@ name        2PerfluorooctylEthylMethacrylate;
 formula     C14H9F17O2;
 CAS         1996-88-9;
 InChIKey    HBZFBSFGXQBQTB-UHFFFAOYSA-N;
-MW          532.19;      // g/mol
+MW          532.1969;      // g/mol
 Tc          668.00;      // K
 Pc          10.253;      // bar
 omega       0.8076;      // -

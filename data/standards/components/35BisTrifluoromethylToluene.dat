@@ -7,7 +7,7 @@ name        35BisTrifluoromethylToluene;
 formula     C9H6F6;
 CAS         75462-61-2;
 InChIKey    WGUXTQDCAZNJIF-UHFFFAOYSA-N;
-MW          228.135;      // g/mol
+MW          228.1374;      // g/mol
 Tc          604.23;      // K
 Pc          24.678;      // bar
 omega       0.4875;      // -

@@ -7,7 +7,7 @@ name        112334Hexafluoro24BisTrifluoromethylCyclobutane;
 formula     C6F12;
 CAS         13221-71-1;
 InChIKey    WEQNAYAFSPIONP-UHFFFAOYSA-N;
-MW          300.042;      // g/mol
+MW          300.0468;      // g/mol
 Tc          447.03;      // K
 Pc          23.565;      // bar
 omega       0.4746;      // -

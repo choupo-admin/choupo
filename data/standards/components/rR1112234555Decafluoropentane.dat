@@ -6,7 +6,7 @@
 name        rR1112234555Decafluoropentane;
 formula     C5H2F10;
 InChIKey    RIQRGMUSBYGDBL-JCYAYHJZSA-N;
-MW          252.051;      // g/mol
+MW          252.0550;      // g/mol
 Tc          457.22;      // K
 Pc          23.225;      // bar
 omega       0.4701;      // -

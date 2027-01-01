@@ -6,7 +6,7 @@
 name        1122334455667788Hexadecafluorooctane;
 formula     C8H2F16;
 InChIKey    JCRVQXKRULILSR-UHFFFAOYSA-N;
-MW          402.072;      // g/mol
+MW          402.0785;      // g/mol
 Tc          531.27;      // K
 Pc          15.070;      // bar
 omega       0.6456;      // -

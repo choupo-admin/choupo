@@ -6,7 +6,7 @@
 name        1122Tetrafluoropropane;
 formula     C3H4F4;
 InChIKey    XWUSALIIUZARQE-UHFFFAOYSA-N;
-MW          116.057;      // g/mol
+MW          116.0586;      // g/mol
 Tc          433.41;      // K
 Pc          36.333;      // bar
 omega       0.2617;      // -

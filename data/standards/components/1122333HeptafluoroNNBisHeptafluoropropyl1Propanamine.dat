@@ -6,7 +6,7 @@
 name        1122333HeptafluoroNNBisHeptafluoropropyl1Propanamine;
 formula     C9F21N;
 InChIKey    JAJLKEVKNDUJBG-UHFFFAOYSA-N;
-MW          521.064;      // g/mol
+MW          521.0725;      // g/mol
 Tc          511.34;      // K
 Pc          12.243;      // bar
 omega       0.7577;      // -

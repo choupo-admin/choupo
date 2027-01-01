@@ -7,7 +7,7 @@ name        3Iodobenzylamine;
 formula     C7H8IN;
 CAS         696-40-2;
 InChIKey    LQLOGZQVKUNBRX-UHFFFAOYSA-N;
-MW          233.048;      // g/mol
+MW          233.0525;      // g/mol
 Tc          820.35;      // K
 Pc          42.220;      // bar
 omega       0.4609;      // -

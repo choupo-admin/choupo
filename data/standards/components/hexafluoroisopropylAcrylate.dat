@@ -7,7 +7,7 @@ name        hexafluoroisopropylAcrylate;
 formula     C6H4F6O2;
 CAS         2160-89-6;
 InChIKey    MNSWITGNWZSAMC-UHFFFAOYSA-N;
-MW          222.084;      // g/mol
+MW          222.0864;      // g/mol
 Tc          529.70;      // K
 Pc          25.741;      // bar
 omega       0.5433;      // -

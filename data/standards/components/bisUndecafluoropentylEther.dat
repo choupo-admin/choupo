@@ -6,7 +6,7 @@
 name        bisUndecafluoropentylEther;
 formula     C10F22O;
 InChIKey    LATSTSCBAMMVLW-UHFFFAOYSA-N;
-MW          554.065;      // g/mol
+MW          554.0739;      // g/mol
 Tc          518.90;      // K
 Pc          11.148;      // bar
 omega       0.7532;      // -

@@ -6,7 +6,7 @@
 name        fluorosulfuricAcidPerfluoro1MethylpropylEster;
 formula     C4F10O3S;
 InChIKey    IOVDDSRJIGBVCQ-UHFFFAOYSA-N;
-MW          318.081;      // g/mol
+MW          318.0850;      // g/mol
 Tb          344.88;      // K
 HvapTb      32575.6;      // J/mol
 vaporPressure

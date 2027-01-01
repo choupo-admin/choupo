@@ -6,7 +6,7 @@
 name        bis222Trifluoro1TrifluoromethylEthylideneSulfoxylicDiamide;
 formula     C6F12N2S;
 InChIKey    ZDHFYJKOVQMQAA-UHFFFAOYSA-N;
-MW          360.116;      // g/mol
+MW          360.1208;      // g/mol
 Tc          547.48;      // K
 Pc          16.783;      // bar
 omega       0.6934;      // -

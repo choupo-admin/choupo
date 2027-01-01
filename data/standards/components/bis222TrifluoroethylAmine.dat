@@ -7,7 +7,7 @@ name        bis222TrifluoroethylAmine;
 formula     C4H5F6N;
 CAS         407-01-2;
 InChIKey    GTJGHXLFPMOKCE-UHFFFAOYSA-N;
-MW          181.079;      // g/mol
+MW          181.0814;      // g/mol
 Tc          469.09;      // K
 Pc          30.156;      // bar
 omega       0.5072;      // -

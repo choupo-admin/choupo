@@ -6,7 +6,7 @@
 name        nNitrosoONBisTrifluoromethylHydroxylamine;
 formula     C2F6N2O2;
 InChIKey    TXDVZEPNSNPVGJ-UHFFFAOYSA-N;
-MW          198.022;      // g/mol
+MW          198.0244;      // g/mol
 Tc          402.46;      // K
 Pc          35.473;      // bar
 omega       0.6133;      // -

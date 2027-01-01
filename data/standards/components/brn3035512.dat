@@ -7,7 +7,7 @@ name        brn3035512;
 formula     C11H12I3NO2;
 CAS         23217-86-9;
 InChIKey    QTPSBMKJBKPOTM-UHFFFAOYSA-N;
-MW          570.922;      // g/mol 
+MW          570.9354;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

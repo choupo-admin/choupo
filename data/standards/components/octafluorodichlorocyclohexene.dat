@@ -7,7 +7,7 @@ name        octafluorodichlorocyclohexene;
 formula     C6Cl2F8;
 CAS         336-19-6;
 InChIKey    BICOGOBTBGYGFA-UHFFFAOYSA-N;
-MW          294.95;      // g/mol
+MW          294.9532;      // g/mol
 Tc          593.96;      // K
 Pc          26.680;      // bar
 omega       0.4919;      // -

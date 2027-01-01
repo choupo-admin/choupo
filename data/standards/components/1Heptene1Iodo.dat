@@ -7,7 +7,7 @@ name        1Heptene1Iodo;
 formula     C7H13I;
 CAS         60595-37-1;
 InChIKey    XULQQNDHGTXWAD-UHFFFAOYSA-N;
-MW          224.081;      // g/mol
+MW          224.0855;      // g/mol
 Tc          665.24;      // K
 Pc          28.905;      // bar
 omega       0.3656;      // -

@@ -8,7 +8,7 @@ formula     C2D6O;
 CAS         17222-37-6;
 InChIKey    LCGLNKUTAGEVQW-WFGJKAKNSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          52.105;      // g/mol 
+MW          52.1056;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

@@ -34,6 +34,7 @@
 
 name        serine;
 formula     C3H7NO3;
+InChIKey    MTCFGRXMJLQNBG-REOHCLBHSA-N;
 MW          105.093;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

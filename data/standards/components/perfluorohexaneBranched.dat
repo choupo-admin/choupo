@@ -7,7 +7,7 @@ name        perfluorohexaneBranched;
 formula     C6F14;
 CAS         354-96-1;
 InChIKey    NBQYGIPVNCVJJP-UHFFFAOYSA-N;
-MW          338.038;      // g/mol
+MW          338.0436;      // g/mol
 Tc          445.73;      // K
 Pc          18.740;      // bar
 omega       0.5150;      // -

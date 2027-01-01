@@ -7,7 +7,7 @@ name        22333Pentafluoro1Methoxypropan1Ol;
 formula     C4H5F5O2;
 CAS         59872-84-3;
 InChIKey    FHGKXFQZUUSHPB-UHFFFAOYSA-N;
-MW          180.072;      // g/mol
+MW          180.0740;      // g/mol
 Tc          540.27;      // K
 Pc          34.359;      // bar
 omega       0.8063;      // -

@@ -6,7 +6,7 @@
 name        perfluorohexylethylAcrylate;
 formula     C11H7F13O2;
 InChIKey    JVXACQQTDWJRNI-UHFFFAOYSA-N;
-MW          418.149;      // g/mol
+MW          418.1542;      // g/mol
 Tc          590.58;      // K
 Pc          13.820;      // bar
 omega       0.7506;      // -

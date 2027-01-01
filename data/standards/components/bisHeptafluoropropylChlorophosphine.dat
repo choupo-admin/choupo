@@ -6,7 +6,7 @@
 name        bisHeptafluoropropylChlorophosphine;
 formula     C6ClF14P;
 InChIKey    SXTFXSOYPYUASV-UHFFFAOYSA-N;
-MW          404.462;      // g/mol
+MW          404.4674;      // g/mol
 Tb          389.36;      // K
 HvapTb      37174.7;      // J/mol
 vaporPressure

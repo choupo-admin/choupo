@@ -6,7 +6,7 @@
 name        perfluoropentadecane;
 formula     C15F32;
 InChIKey    QKYNDPROJKKCEU-UHFFFAOYSA-N;
-MW          788.101;      // g/mol
+MW          788.1139;      // g/mol
 Tc          601.29;      // K
 Pc          6.878;      // bar
 omega       0.6193;      // -

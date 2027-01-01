@@ -7,7 +7,7 @@ name        agnPc001ubx;
 formula     C5H9I;
 CAS         64245-25-6;
 InChIKey    SESUMRHCXRFUHX-UHFFFAOYSA-N;
-MW          196.027;      // g/mol
+MW          196.0315;      // g/mol
 Tc          629.63;      // K
 Pc          36.290;      // bar
 omega       0.2416;      // -

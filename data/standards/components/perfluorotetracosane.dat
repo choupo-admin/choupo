@@ -7,7 +7,7 @@ name        perfluorotetracosane;
 formula     C24F50;
 CAS         1766-41-2;
 InChIKey    AXFFGMPNSZVEDX-UHFFFAOYSA-N;
-MW          1238.164;      // g/mol
+MW          1238.1842;      // g/mol
 Tm          461.10;      // K
 Tc          832.53;      // K
 Pc          3.539;      // bar

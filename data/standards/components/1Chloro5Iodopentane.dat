@@ -7,7 +7,7 @@ name        1Chloro5Iodopentane;
 formula     C5H10ClI;
 CAS         60274-60-4;
 InChIKey    GUUHKOCYWBEGGX-UHFFFAOYSA-N;
-MW          232.485;      // g/mol
+MW          232.4895;      // g/mol
 Tc          654.37;      // K
 Pc          32.393;      // bar
 omega       0.3606;      // -

@@ -7,7 +7,7 @@ name        1Iodohept1Yne;
 formula     C7H11I;
 CAS         54573-13-6;
 InChIKey    XKDOBNOMGNPNHO-UHFFFAOYSA-N;
-MW          222.065;      // g/mol
+MW          222.0695;      // g/mol
 Tc          688.50;      // K
 Pc          32.579;      // bar
 omega       0.3095;      // -

@@ -6,7 +6,7 @@
 name        perfluorooctylsulfonylFluoride;
 formula     C8F18O2S;
 InChIKey    BHFJBHMTEDLICO-UHFFFAOYSA-N;
-MW          502.110;      // g/mol
+MW          502.1173;      // g/mol
 Tb          434.35;      // K
 HvapTb      42014.1;      // J/mol
 vaporPressure

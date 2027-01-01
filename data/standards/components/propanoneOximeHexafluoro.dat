@@ -6,7 +6,7 @@
 name        propanoneOximeHexafluoro;
 formula     C3HF6NO;
 InChIKey    YVQTYCGUGOVSCD-UHFFFAOYSA-N;
-MW          181.035;      // g/mol
+MW          181.0374;      // g/mol
 Tc          466.37;      // K
 Pc          32.803;      // bar
 omega       0.7879;      // -

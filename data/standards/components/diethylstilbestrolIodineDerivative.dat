@@ -7,7 +7,7 @@ name        diethylstilbestrolIodineDerivative;
 formula     C18H16I4O2;
 CAS         64043-55-6;
 InChIKey    AQLCZGKUZPLMFY-NXVVXOECSA-N;
-MW          771.924;      // g/mol 
+MW          771.9419;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

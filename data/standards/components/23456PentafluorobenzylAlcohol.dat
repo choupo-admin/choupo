@@ -7,7 +7,7 @@ name        23456PentafluorobenzylAlcohol;
 formula     C7H3F5O;
 CAS         440-60-8;
 InChIKey    PGJYYCIOYBZTPU-UHFFFAOYSA-N;
-MW          198.09;      // g/mol
+MW          198.0920;      // g/mol
 Tc          661.90;      // K
 Pc          32.028;      // bar
 omega       1.0264;      // -

@@ -7,7 +7,7 @@ name        bromochloroiodomethane;
 formula     CHBrClI;
 CAS         34970-00-8;
 InChIKey    WUHPSARYLVYQOT-UHFFFAOYSA-N;
-MW          255.273;      // g/mol
+MW          255.2775;      // g/mol
 Tc          667.74;      // K
 Pc          59.537;      // bar
 omega       0.2583;      // -

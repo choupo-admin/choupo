@@ -6,7 +6,7 @@
 name        heptafluoropropionamide;
 formula     C3F7NO;
 InChIKey    POWTWMJUPAQIGI-UHFFFAOYSA-N;
-MW          199.025;      // g/mol
+MW          199.0278;      // g/mol
 Tc          394.95;      // K
 Pc          33.724;      // bar
 omega       0.5501;      // -

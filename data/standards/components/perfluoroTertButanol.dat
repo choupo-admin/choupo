@@ -7,7 +7,7 @@ name        perfluoroTertButanol;
 formula     C4HF9O;
 CAS         2378-02-1;
 InChIKey    XZNOAVNRSFURIR-UHFFFAOYSA-N;
-MW          236.033;      // g/mol
+MW          236.0366;      // g/mol
 Tc          435.16;      // K
 Pc          29.569;      // bar
 omega       0.7866;      // -

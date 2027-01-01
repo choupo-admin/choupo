@@ -6,7 +6,7 @@
 name        z1Chloro2333Tetrafluoropropene;
 formula     C3HClF4;
 InChIKey    GDPWRLVSJWKGPJ-UPHRSURJSA-N;
-MW          148.483;      // g/mol
+MW          148.4846;      // g/mol
 Tc          428.69;      // K
 Pc          36.865;      // bar
 omega       0.3548;      // -

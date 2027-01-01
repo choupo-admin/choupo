@@ -20,9 +20,6 @@ SOURCE.  Stefanis, E. and Panayiotou, C., Prediction of Hansen Solubility
 Parameters with a New Group-Contribution Method, Int. J. Thermophys. 29 (2008)
 568-585: Table 3 (first-order contributions, Eqs. 24-26) and Table 5 (the
 low-value contributions, Eqs. 27-28).  The numbers are cited facts transcribed
-import sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-import catalogue  # noqa: E402
 from the page: each table was extracted twice (the text layer in `-layout` and
 in `-raw` mode, parsed by two separate routines) and the two readings diffed
 (0 disagreements over 76 + 43 rows); the paper's own worked examples (1-hexanal,
@@ -52,6 +49,9 @@ USAGE
     bin/curate/hansen_from_groups.py --write      # data/groupEstimative/hansenEstimates.csv
 """
 import csv, math, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 T3 = {   # Table 3, first-order groups: name -> (dD, dP, dH) in MPa^0.5; None = '***' (not available)
     'CH3': (-0.9714, -1.6448, -0.7813),

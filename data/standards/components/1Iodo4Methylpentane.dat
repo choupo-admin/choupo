@@ -7,7 +7,7 @@ name        1Iodo4Methylpentane;
 formula     C6H13I;
 CAS         6196-80-1;
 InChIKey    KHNRCDHEOHOYFY-UHFFFAOYSA-N;
-MW          212.07;      // g/mol
+MW          212.0745;      // g/mol
 Tc          634.88;      // K
 Pc          30.592;      // bar
 omega       0.3212;      // -

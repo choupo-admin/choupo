@@ -7,7 +7,7 @@ name        2Iodohexane;
 formula     C6H13I;
 CAS         18589-27-0;
 InChIKey    XCEDNORUDUKWGK-UHFFFAOYSA-N;
-MW          212.07;      // g/mol
+MW          212.0745;      // g/mol
 Tc          634.88;      // K
 Pc          30.592;      // bar
 omega       0.3212;      // -

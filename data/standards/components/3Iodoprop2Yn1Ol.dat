@@ -7,7 +7,7 @@ name        3Iodoprop2Yn1Ol;
 formula     C3H3IO;
 CAS         1725-82-2;
 InChIKey    JYQJMGROXSSXDR-UHFFFAOYSA-N;
-MW          181.956;      // g/mol
+MW          181.9605;      // g/mol
 Tc          686.91;      // K
 Pc          61.418;      // bar
 omega       0.5618;      // -

@@ -6,7 +6,7 @@
 name        aceticAcid222Trifluoro11BisTrifluoromethylEthylEster;
 formula     C6H3F9O2;
 InChIKey    FGXMSHHEWAZQQV-UHFFFAOYSA-N;
-MW          278.070;      // g/mol
+MW          278.0736;      // g/mol
 Tc          506.90;      // K
 Pc          22.292;      // bar
 omega       0.5735;      // -

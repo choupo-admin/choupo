@@ -6,7 +6,7 @@
 name        112Trifluoroethane;
 formula     C2H3F3;
 InChIKey    WGZYQOSEVSXDNI-UHFFFAOYSA-N;
-MW          84.040;      // g/mol
+MW          84.0412;      // g/mol
 Tc          412.24;      // K
 Pc          42.330;      // bar
 omega       0.2534;      // -

@@ -6,7 +6,7 @@
 name        72Chloro112Trifluoroethoxy112233445566Dodecafluoroheptane;
 formula     C9H4ClF15O;
 InChIKey    CDHQAYFPWVKCKJ-UHFFFAOYSA-N;
-MW          448.550;      // g/mol
+MW          448.5560;      // g/mol
 Tc          588.70;      // K
 Pc          13.913;      // bar
 omega       0.7484;      // -

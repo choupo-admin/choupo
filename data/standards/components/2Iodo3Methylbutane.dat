@@ -7,7 +7,7 @@ name        2Iodo3Methylbutane;
 formula     C5H11I;
 CAS         18295-27-7;
 InChIKey    PYXUFKGRYMMOIK-UHFFFAOYSA-N;
-MW          198.043;      // g/mol
+MW          198.0475;      // g/mol
 Tc          618.99;      // K
 Pc          34.440;      // bar
 omega       0.2449;      // -

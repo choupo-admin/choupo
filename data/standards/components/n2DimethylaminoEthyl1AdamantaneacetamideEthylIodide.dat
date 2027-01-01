@@ -7,7 +7,7 @@ name        n2DimethylaminoEthyl1AdamantaneacetamideEthylIodide;
 formula     C18H33IN2O;
 CAS         54099-13-7;
 InChIKey    PGOKHCGKMLHFFS-UHFFFAOYSA-N;
-MW          420.375;      // g/mol 
+MW          420.3795;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

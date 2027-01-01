@@ -7,7 +7,7 @@ name        1Iodo4Isopropylbenzene;
 formula     C9H11I;
 CAS         17356-09-1;
 InChIKey    PQJOSEVTIKYWLH-UHFFFAOYSA-N;
-MW          246.087;      // g/mol
+MW          246.0915;      // g/mol
 Tc          779.09;      // K
 Pc          31.562;      // bar
 omega       0.3553;      // -

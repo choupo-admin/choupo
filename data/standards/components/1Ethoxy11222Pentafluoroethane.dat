@@ -7,7 +7,7 @@ name        1Ethoxy11222Pentafluoroethane;
 formula     C4H5F5O;
 CAS         22052-81-9;
 InChIKey    CRJVPUWOURIOCW-UHFFFAOYSA-N;
-MW          164.073;      // g/mol
+MW          164.0750;      // g/mol
 Tc          436.45;      // K
 Pc          30.659;      // bar
 omega       0.3720;      // -

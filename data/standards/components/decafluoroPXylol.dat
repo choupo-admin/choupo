@@ -7,7 +7,7 @@ name        decafluoroPXylol;
 formula     C8F10;
 CAS         651-89-8;
 InChIKey    WWZNHODBHBVRID-UHFFFAOYSA-N;
-MW          286.068;      // g/mol
+MW          286.0720;      // g/mol
 Tc          566.15;      // K
 Pc          21.795;      // bar
 omega       0.6694;      // -

@@ -6,7 +6,7 @@
 name        35BisTrifluoromethylPyrazole;
 formula     C5H2F6N2;
 InChIKey    NGDDUAYSWPUSLX-UHFFFAOYSA-N;
-MW          204.073;      // g/mol
+MW          204.0754;      // g/mol
 Tc          608.07;      // K
 Pc          36.776;      // bar
 omega       0.5468;      // -

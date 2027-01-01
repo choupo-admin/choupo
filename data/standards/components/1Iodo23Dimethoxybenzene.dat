@@ -7,7 +7,7 @@ name        1Iodo23Dimethoxybenzene;
 formula     C8H9IO2;
 CAS         25245-33-4;
 InChIKey    CAVUOSIEYKUTNJ-UHFFFAOYSA-N;
-MW          264.058;      // g/mol
+MW          264.0625;      // g/mol
 Tc          799.73;      // K
 Pc          32.992;      // bar
 omega       0.4887;      // -

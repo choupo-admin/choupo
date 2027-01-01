@@ -7,7 +7,7 @@ name        4HeptafluoroisopropylToluene;
 formula     C10H7F7;
 CAS         2396-26-1;
 InChIKey    XEFRSBQTXVJYKZ-UHFFFAOYSA-N;
-MW          260.152;      // g/mol
+MW          260.1548;      // g/mol
 Tc          617.39;      // K
 Pc          22.250;      // bar
 omega       0.4952;      // -

@@ -7,7 +7,7 @@ name        perfluorooctylIodide;
 formula     C8F17I;
 CAS         507-63-1;
 InChIKey    KWXGJTSJUKTDQU-UHFFFAOYSA-N;
-MW          545.954;      // g/mol
+MW          545.9653;      // g/mol
 Tc          573.94;      // K
 Pc          14.557;      // bar
 omega       0.6169;      // -

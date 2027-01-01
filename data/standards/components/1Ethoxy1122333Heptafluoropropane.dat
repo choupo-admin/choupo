@@ -6,7 +6,7 @@
 name        1Ethoxy1122333Heptafluoropropane;
 formula     C5H5F7O;
 InChIKey    HNQMKNFMSPECFD-UHFFFAOYSA-N;
-MW          214.080;      // g/mol
+MW          214.0828;      // g/mol
 Tc          462.24;      // K
 Pc          25.689;      // bar
 omega       0.4372;      // -

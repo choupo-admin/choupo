@@ -6,7 +6,7 @@
 name        bisHeptafluoropropylIodophosphine;
 formula     C6F14IP;
 InChIKey    RXEMQGDBPBZIPU-UHFFFAOYSA-N;
-MW          495.916;      // g/mol
+MW          495.9219;      // g/mol
 Tb          413.20;      // K
 HvapTb      39243.1;      // J/mol
 vaporPressure

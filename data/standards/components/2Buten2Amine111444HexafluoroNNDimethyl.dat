@@ -7,7 +7,7 @@ name        2Buten2Amine111444HexafluoroNNDimethyl;
 formula     C6H7F6N;
 CAS         35186-00-6;
 InChIKey    JMEOONFZWPEJCO-ARJAWSKDSA-N;
-MW          207.117;      // g/mol
+MW          207.1194;      // g/mol
 Tc          485.12;      // K
 Pc          25.741;      // bar
 omega       0.4483;      // -

@@ -7,7 +7,7 @@ name        222TrifluoroethylMethylEther;
 formula     C3H5F3O;
 CAS         460-43-5;
 InChIKey    OHLVGBXMHDWRRX-UHFFFAOYSA-N;
-MW          114.066;      // g/mol
+MW          114.0672;      // g/mol
 Tc          453.58;      // K
 Pc          37.226;      // bar
 omega       0.3078;      // -

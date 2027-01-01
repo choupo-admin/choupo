@@ -7,7 +7,7 @@ name        1Iodo33Dimethylbut1Yne;
 formula     C6H9I;
 CAS         23700-63-2;
 InChIKey    ICXZUQNBHRVDHZ-UHFFFAOYSA-N;
-MW          208.038;      // g/mol
+MW          208.0425;      // g/mol
 Tc          682.92;      // K
 Pc          37.317;      // bar
 omega       0.1754;      // -

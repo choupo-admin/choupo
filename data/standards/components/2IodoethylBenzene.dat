@@ -7,7 +7,7 @@ name        2IodoethylBenzene;
 formula     C8H9I;
 CAS         17376-04-4;
 InChIKey    KVTHPKXDLVYNCH-UHFFFAOYSA-N;
-MW          232.06;      // g/mol
+MW          232.0645;      // g/mol
 Tc          749.47;      // K
 Pc          35.558;      // bar
 omega       0.3389;      // -

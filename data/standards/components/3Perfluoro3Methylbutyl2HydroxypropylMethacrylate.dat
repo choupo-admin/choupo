@@ -7,7 +7,7 @@ name        3Perfluoro3Methylbutyl2HydroxypropylMethacrylate;
 formula     C12H11F11O3;
 CAS         16083-79-7;
 InChIKey    LZKRGSPBGVICLV-UHFFFAOYSA-N;
-MW          412.195;      // g/mol
+MW          412.1994;      // g/mol
 Tc          741.96;      // K
 Pc          14.590;      // bar
 omega       1.1116;      // -

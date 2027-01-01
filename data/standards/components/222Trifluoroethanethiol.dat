@@ -7,7 +7,7 @@ name        222Trifluoroethanethiol;
 formula     C2H3F3S;
 CAS         1544-53-2;
 InChIKey    RYRLLAOLJVDVNN-UHFFFAOYSA-N;
-MW          116.1;      // g/mol
+MW          116.1012;      // g/mol
 Tc          473.14;      // K
 Pc          46.785;      // bar
 omega       0.2549;      // -

@@ -6,7 +6,7 @@
 name        1112234555Decafluoro31222Tetrafluoro1TrifluoromethylEthyl4Tr;
 formula     C9F20;
 InChIKey    GEXSLRJJTOFEMA-UHFFFAOYSA-N;
-MW          488.059;      // g/mol
+MW          488.0671;      // g/mol
 Tc          511.98;      // K
 Pc          12.655;      // bar
 omega       0.6682;      // -

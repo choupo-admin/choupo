@@ -7,7 +7,7 @@ name        2Perfluoro5MethylhexylEthylmethacrylate;
 formula     C13H9F15O2;
 CAS         50836-66-3;
 InChIKey    SAIYGCOTLRCBJP-UHFFFAOYSA-N;
-MW          482.183;      // g/mol
+MW          482.1890;      // g/mol
 Tc          651.52;      // K
 Pc          11.444;      // bar
 omega       0.8033;      // -

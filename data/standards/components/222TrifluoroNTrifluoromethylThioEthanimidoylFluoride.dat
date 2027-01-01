@@ -6,7 +6,7 @@
 name        222TrifluoroNTrifluoromethylThioEthanimidoylFluoride;
 formula     C3F7NS;
 InChIKey    LUIQMYHCJNBOAO-UHFFFAOYSA-N;
-MW          215.086;      // g/mol
+MW          215.0888;      // g/mol
 Tc          433.36;      // K
 Pc          28.719;      // bar
 omega       0.4498;      // -

@@ -6,7 +6,7 @@
 name        22333PentafluoroN222Trifluoro1TrifluoromethylEthylidenePropa;
 formula     C6F11NO;
 InChIKey    NKJOVQUAWKRWDW-UHFFFAOYSA-N;
-MW          311.050;      // g/mol
+MW          311.0544;      // g/mol
 Tc          461.59;      // K
 Pc          19.753;      // bar
 omega       0.6836;      // -

@@ -7,7 +7,7 @@ name        2Iodo23Dimethylbutane;
 formula     C6H13I;
 CAS         594-59-2;
 InChIKey    PRNFUXYRTWHXNG-UHFFFAOYSA-N;
-MW          212.07;      // g/mol
+MW          212.0745;      // g/mol
 Tc          646.15;      // K
 Pc          31.245;      // bar
 omega       0.2308;      // -

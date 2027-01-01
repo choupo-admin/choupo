@@ -6,7 +6,7 @@
 name        trifluoromethanethiol;
 formula     CHF3S;
 InChIKey    MFLLMKMFWIUACU-UHFFFAOYSA-N;
-MW          102.073;      // g/mol
+MW          102.0742;      // g/mol
 Tc          371.81;      // K
 Pc          53.592;      // bar
 omega       0.2104;      // -

@@ -7,7 +7,7 @@ name        perfluoropentane;
 formula     C5F12;
 CAS         678-26-2;
 InChIKey    NJCBUSHGCBERSK-UHFFFAOYSA-N;
-MW          288.031;      // g/mol
+MW          288.0358;      // g/mol
 Tc          420.21;      // K
 Pc          21.775;      // bar
 omega       0.4529;      // -

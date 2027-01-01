@@ -6,7 +6,7 @@
 name        1H1HPerfluoro1Dodecanol;
 formula     C12H3F23O;
 InChIKey    SHTZQFTXUMCALC-UHFFFAOYSA-N;
-MW          600.109;      // g/mol
+MW          600.1183;      // g/mol
 Tc          611.81;      // K
 Pc          10.379;      // bar
 omega       0.9503;      // -

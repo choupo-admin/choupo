@@ -7,7 +7,7 @@ name        5IodoisophthalicAcid;
 formula     C8H5IO4;
 CAS         51839-16-8;
 InChIKey    QMDFYAWUWIIQFM-UHFFFAOYSA-N;
-MW          292.024;      // g/mol 
+MW          292.0285;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

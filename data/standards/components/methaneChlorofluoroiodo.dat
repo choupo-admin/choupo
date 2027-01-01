@@ -7,7 +7,7 @@ name        methaneChlorofluoroiodo;
 formula     CHClFI;
 CAS         1512-28-3;
 InChIKey    HLSRAOHMHGINPN-UHFFFAOYSA-N;
-MW          194.367;      // g/mol
+MW          194.3719;      // g/mol
 Tc          562.81;      // K
 Pc          50.299;      // bar
 omega       0.1998;      // -

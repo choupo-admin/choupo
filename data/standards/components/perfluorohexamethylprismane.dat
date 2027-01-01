@@ -7,7 +7,7 @@ name        perfluorohexamethylprismane;
 formula     C12F18;
 CAS         22736-20-5;
 InChIKey    JFELTPAOLMOQHL-UHFFFAOYSA-N;
-MW          486.096;      // g/mol
+MW          486.1033;      // g/mol
 Tc          565.34;      // K
 Pc          16.103;      // bar
 omega       0.7557;      // -

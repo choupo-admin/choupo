@@ -6,7 +6,7 @@
 name        trisTrifluoromethylHydrazine;
 formula     C3HF9N2;
 InChIKey    GIYJGHKLJGJFKE-UHFFFAOYSA-N;
-MW          236.037;      // g/mol
+MW          236.0406;      // g/mol
 Tc          405.46;      // K
 Pc          29.441;      // bar
 omega       0.5959;      // -

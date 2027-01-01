@@ -7,7 +7,7 @@ name        benzene111Methylidynetris23456Pentafluoro;
 formula     C19HF15;
 CAS         4780-60-3;
 InChIKey    BUNRVRQQXIMBBK-UHFFFAOYSA-N;
-MW          514.187;      // g/mol 
+MW          514.1930;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

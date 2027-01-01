@@ -7,7 +7,7 @@ name        111333Hexafluoro2Methylpropan2Ol;
 formula     C4H4F6O;
 CAS         1515-14-6;
 InChIKey    FQDXJYBXPOMIBX-UHFFFAOYSA-N;
-MW          182.063;      // g/mol
+MW          182.0654;      // g/mol
 Tc          511.27;      // K
 Pc          33.684;      // bar
 omega       0.7080;      // -

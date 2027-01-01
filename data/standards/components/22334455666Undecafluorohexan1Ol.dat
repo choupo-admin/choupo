@@ -6,7 +6,7 @@
 name        22334455666Undecafluorohexan1Ol;
 formula     C6H3F11O;
 InChIKey    QZFZPVVDBGXQTB-UHFFFAOYSA-N;
-MW          300.067;      // g/mol
+MW          300.0714;      // g/mol
 Tc          536.68;      // K
 Pc          22.633;      // bar
 omega       0.8927;      // -

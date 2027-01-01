@@ -7,7 +7,7 @@ name        methylPentafluoropropionate;
 formula     C4H3F5O2;
 CAS         378-75-6;
 InChIKey    JMKJCPUVEMZGEC-UHFFFAOYSA-N;
-MW          178.056;      // g/mol
+MW          178.0580;      // g/mol
 Tc          481.86;      // K
 Pc          31.420;      // bar
 omega       0.4428;      // -

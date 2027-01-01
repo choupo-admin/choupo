@@ -7,7 +7,7 @@ name        1PerfluoroNOctylDecane;
 formula     C18H21F17;
 CAS         138472-76-1;
 InChIKey    QHOQQFYKDKRESO-UHFFFAOYSA-N;
-MW          560.332;      // g/mol
+MW          560.3389;      // g/mol
 Tc          704.45;      // K
 Pc          7.895;      // bar
 omega       0.7141;      // -

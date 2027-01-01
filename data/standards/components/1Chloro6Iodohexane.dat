@@ -7,7 +7,7 @@ name        1Chloro6Iodohexane;
 formula     C6H12ClI;
 CAS         34683-73-3;
 InChIKey    QTJHNJCILMMRIQ-UHFFFAOYSA-N;
-MW          246.512;      // g/mol
+MW          246.5165;      // g/mol
 Tc          674.49;      // K
 Pc          29.124;      // bar
 omega       0.4091;      // -

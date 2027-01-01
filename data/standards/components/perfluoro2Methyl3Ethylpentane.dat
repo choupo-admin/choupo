@@ -6,7 +6,7 @@
 name        perfluoro2Methyl3Ethylpentane;
 formula     C8F18;
 InChIKey    BJHXOADCFUOTIA-UHFFFAOYSA-N;
-MW          438.052;      // g/mol
+MW          438.0593;      // g/mol
 Tc          507.12;      // K
 Pc          16.850;      // bar
 omega       0.5017;      // -

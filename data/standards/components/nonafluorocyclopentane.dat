@@ -6,7 +6,7 @@
 name        nonafluorocyclopentane;
 formula     C5HF9;
 InChIKey    SOJZMJXWEOBDIC-UHFFFAOYSA-N;
-MW          232.045;      // g/mol
+MW          232.0486;      // g/mol
 Tc          459.51;      // K
 Pc          28.444;      // bar
 omega       0.3906;      // -

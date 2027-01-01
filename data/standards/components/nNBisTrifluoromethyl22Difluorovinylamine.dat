@@ -6,7 +6,7 @@
 name        nNBisTrifluoromethyl22Difluorovinylamine;
 formula     C4HF8N;
 InChIKey    ZFWBIKGXWIWJST-UHFFFAOYSA-N;
-MW          215.043;      // g/mol
+MW          215.0462;      // g/mol
 Tc          400.67;      // K
 Pc          28.627;      // bar
 omega       0.4659;      // -

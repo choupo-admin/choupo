@@ -6,7 +6,7 @@
 name        perfluorotrimethylamine;
 formula     C3F9N;
 InChIKey    YPJHKJFGSWJFTM-UHFFFAOYSA-N;
-MW          221.022;      // g/mol
+MW          221.0256;      // g/mol
 Tc          375.81;      // K
 Pc          29.030;      // bar
 omega       0.4381;      // -

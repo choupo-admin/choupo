@@ -7,7 +7,7 @@ name        1Iodanyloct1Ene;
 formula     C8H15I;
 CAS         42599-17-7;
 InChIKey    SJZDDNSUIVLYIN-UHFFFAOYSA-N;
-MW          238.108;      // g/mol
+MW          238.1125;      // g/mol
 Tc          685.31;      // K
 Pc          26.137;      // bar
 omega       0.4138;      // -

@@ -7,7 +7,7 @@ name        undecafluorohexanoicAcid;
 formula     C6HF11O2;
 CAS         307-24-4;
 InChIKey    PXUULQAPEKKVAH-UHFFFAOYSA-N;
-MW          314.050;      // g/mol
+MW          314.0544;      // g/mol
 Tc          572.55;      // K
 Pc          22.568;      // bar
 omega       0.8173;      // -

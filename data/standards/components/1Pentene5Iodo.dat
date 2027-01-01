@@ -7,7 +7,7 @@ name        1Pentene5Iodo;
 formula     C5H9I;
 CAS         7766-48-5;
 InChIKey    GTEUBQCAVFVWBL-UHFFFAOYSA-N;
-MW          196.027;      // g/mol
+MW          196.0315;      // g/mol
 Tc          610.98;      // K
 Pc          35.515;      // bar
 omega       0.2816;      // -

@@ -6,7 +6,7 @@
 name        pentafluoroethane;
 formula     C2HF5;
 InChIKey    GTLACDSXYULKMZ-UHFFFAOYSA-N;
-MW          120.020;      // g/mol
+MW          120.0220;      // g/mol
 Tc          339.20;      // K
 Pc          36.170;      // bar
 omega       0.2920;      // -

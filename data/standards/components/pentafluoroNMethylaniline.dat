@@ -7,7 +7,7 @@ name        pentafluoroNMethylaniline;
 formula     C7H4F5N;
 CAS         1201-02-1;
 InChIKey    ZWWAUEAPYBCUMT-UHFFFAOYSA-N;
-MW          197.106;      // g/mol
+MW          197.1080;      // g/mol
 Tc          628.72;      // K
 Pc          29.345;      // bar
 omega       0.6942;      // -

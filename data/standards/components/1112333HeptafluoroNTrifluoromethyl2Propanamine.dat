@@ -6,7 +6,7 @@
 name        1112333HeptafluoroNTrifluoromethyl2Propanamine;
 formula     C4HF10N;
 InChIKey    BXPIEDFZVJBDNY-UHFFFAOYSA-N;
-MW          253.039;      // g/mol
+MW          253.0430;      // g/mol
 Tc          436.31;      // K
 Pc          25.951;      // bar
 omega       0.5401;      // -

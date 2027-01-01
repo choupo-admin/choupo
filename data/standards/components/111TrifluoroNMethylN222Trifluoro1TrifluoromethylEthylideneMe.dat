@@ -6,7 +6,7 @@
 name        111TrifluoroNMethylN222Trifluoro1TrifluoromethylEthylideneMe;
 formula     C5H3F9N2OS;
 InChIKey    NMORJWXLTPVBNZ-UHFFFAOYSA-N;
-MW          310.134;      // g/mol
+MW          310.1376;      // g/mol
 Tb          405.40;      // K
 HvapTb      35049.2;      // J/mol
 vaporPressure

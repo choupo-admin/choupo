@@ -6,7 +6,7 @@
 name        1112233445566Tridecafluorotetradecane;
 formula     C14H17F13;
 InChIKey    WRYIIOKOQSICTB-UHFFFAOYSA-N;
-MW          432.264;      // g/mol
+MW          432.2692;      // g/mol
 Tc          626.82;      // K
 Pc          10.871;      // bar
 omega       0.7440;      // -

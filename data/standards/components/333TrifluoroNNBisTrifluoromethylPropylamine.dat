@@ -6,7 +6,7 @@
 name        333TrifluoroNNBisTrifluoromethylPropylamine;
 formula     C5H4F9N;
 InChIKey    RWQWIZRXXYZXTM-UHFFFAOYSA-N;
-MW          249.076;      // g/mol
+MW          249.0796;      // g/mol
 Tc          475.72;      // K
 Pc          23.842;      // bar
 omega       0.5362;      // -

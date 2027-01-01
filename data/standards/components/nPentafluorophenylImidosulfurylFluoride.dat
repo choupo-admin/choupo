@@ -6,7 +6,7 @@
 name        nPentafluorophenylImidosulfurylFluoride;
 formula     C6F7NOS;
 InChIKey    JCMLIFFPERVCNN-UHFFFAOYSA-N;
-MW          267.118;      // g/mol
+MW          267.1208;      // g/mol
 Tb          405.71;      // K
 HvapTb      36759.3;      // J/mol
 vaporPressure

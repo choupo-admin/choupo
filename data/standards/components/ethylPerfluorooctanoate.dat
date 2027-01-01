@@ -7,7 +7,7 @@ name        ethylPerfluorooctanoate;
 formula     C10H5F15O2;
 CAS         3108-24-5;
 InChIKey    JTOFFHFAQBLPTM-UHFFFAOYSA-N;
-MW          442.118;      // g/mol
+MW          442.1240;      // g/mol
 Tc          563.77;      // K
 Pc          13.566;      // bar
 omega       0.7682;      // -

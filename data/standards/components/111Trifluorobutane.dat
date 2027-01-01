@@ -7,7 +7,7 @@ name        111Trifluorobutane;
 formula     C4H7F3;
 CAS         460-34-4;
 InChIKey    LDRPULCXZDDSGE-UHFFFAOYSA-N;
-MW          112.094;      // g/mol
+MW          112.0952;      // g/mol
 Tc          438.10;      // K
 Pc          33.881;      // bar
 omega       0.2842;      // -

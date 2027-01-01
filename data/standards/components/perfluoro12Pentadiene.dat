@@ -6,7 +6,7 @@
 name        perfluoro12Pentadiene;
 formula     C5F8;
 InChIKey    ZVIJXDAYNJSFBU-UHFFFAOYSA-N;
-MW          212.039;      // g/mol
+MW          212.0422;      // g/mol
 Tc          417.12;      // K
 Pc          28.719;      // bar
 omega       0.3912;      // -

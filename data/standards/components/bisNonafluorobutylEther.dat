@@ -6,7 +6,7 @@
 name        bisNonafluorobutylEther;
 formula     C8F18O;
 InChIKey    LOJJTTDNNWYSGX-UHFFFAOYSA-N;
-MW          454.051;      // g/mol
+MW          454.0583;      // g/mol
 Tc          484.09;      // K
 Pc          14.122;      // bar
 omega       0.6911;      // -

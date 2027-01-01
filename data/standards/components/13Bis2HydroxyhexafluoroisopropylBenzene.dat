@@ -7,7 +7,7 @@ name        13Bis2HydroxyhexafluoroisopropylBenzene;
 formula     C12H6F12O2;
 CAS         802-93-7;
 InChIKey    PGUIOHNOYADLMU-UHFFFAOYSA-N;
-MW          410.154;      // g/mol
+MW          410.1588;      // g/mol
 Tc          820.47;      // K
 Pc          18.970;      // bar
 omega       1.3779;      // -

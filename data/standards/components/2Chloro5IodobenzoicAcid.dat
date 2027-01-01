@@ -7,7 +7,7 @@ name        2Chloro5IodobenzoicAcid;
 formula     C7H4ClIO2;
 CAS         19094-56-5;
 InChIKey    GEBYSTBEDVQOTK-UHFFFAOYSA-N;
-MW          282.457;      // g/mol
+MW          282.4615;      // g/mol
 Tc          940.14;      // K
 Pc          41.144;      // bar
 omega       0.7415;      // -

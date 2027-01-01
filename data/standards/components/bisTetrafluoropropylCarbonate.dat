@@ -6,7 +6,7 @@
 name        bisTetrafluoropropylCarbonate;
 formula     C7H6F8O3;
 InChIKey    WSHQNEUBYUWAAQ-UHFFFAOYSA-N;
-MW          290.106;      // g/mol
+MW          290.1092;      // g/mol
 Tc          605.51;      // K
 Pc          20.512;      // bar
 omega       0.7749;      // -

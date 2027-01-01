@@ -6,7 +6,7 @@
 name        sSBisPentafluoroethylSulfoximine;
 formula     C4HF10NOS;
 InChIKey    LVXCWDIEHXUMHE-UHFFFAOYSA-N;
-MW          301.098;      // g/mol
+MW          301.1020;      // g/mol
 Tb          375.56;      // K
 HvapTb      35877.2;      // J/mol
 vaporPressure

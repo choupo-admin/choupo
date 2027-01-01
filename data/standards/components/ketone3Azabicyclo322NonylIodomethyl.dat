@@ -7,7 +7,7 @@ name        ketone3Azabicyclo322NonylIodomethyl;
 formula     C10H16INO;
 CAS         18312-12-4;
 InChIKey    UUCWZAUJRFXPCP-UHFFFAOYSA-N;
-MW          293.144;      // g/mol
+MW          293.1485;      // g/mol
 Tc          851.77;      // K
 Pc          29.893;      // bar
 omega       0.5957;      // -

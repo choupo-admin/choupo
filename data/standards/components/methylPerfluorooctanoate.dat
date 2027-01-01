@@ -7,7 +7,7 @@ name        methylPerfluorooctanoate;
 formula     C9H3F15O2;
 CAS         376-27-2;
 InChIKey    XOCNYZFAMHDXJK-UHFFFAOYSA-N;
-MW          428.091;      // g/mol
+MW          428.0970;      // g/mol
 Tc          556.26;      // K
 Pc          14.579;      // bar
 omega       0.7364;      // -

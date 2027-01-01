@@ -7,7 +7,7 @@ name        11122334455667788991010Henicosafluoro12Iodododecane;
 formula     C12H4F21I;
 CAS         2043-54-1;
 InChIKey    HVWXRMINOYZYCK-UHFFFAOYSA-N;
-MW          674.022;      // g/mol
+MW          674.0349;      // g/mol
 Tc          651.36;      // K
 Pc          10.097;      // bar
 omega       0.7322;      // -

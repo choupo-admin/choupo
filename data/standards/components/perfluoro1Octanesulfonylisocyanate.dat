@@ -6,7 +6,7 @@
 name        perfluoro1Octanesulfonylisocyanate;
 formula     C9F17NO3S;
 InChIKey    TUJSQSAYCOEGEC-UHFFFAOYSA-N;
-MW          525.129;      // g/mol
+MW          525.1359;      // g/mol
 Tb          474.51;      // K
 HvapTb      49089.7;      // J/mol
 vaporPressure

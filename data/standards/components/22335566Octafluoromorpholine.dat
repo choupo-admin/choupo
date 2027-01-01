@@ -6,7 +6,7 @@
 name        22335566Octafluoromorpholine;
 formula     C4HF8NO;
 InChIKey    WIDURIOYTWKSHX-UHFFFAOYSA-N;
-MW          231.042;      // g/mol
+MW          231.0452;      // g/mol
 Tc          486.17;      // K
 Pc          36.290;      // bar
 omega       0.4889;      // -

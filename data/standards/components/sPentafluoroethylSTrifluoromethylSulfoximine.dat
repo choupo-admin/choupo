@@ -6,7 +6,7 @@
 name        sPentafluoroethylSTrifluoromethylSulfoximine;
 formula     C3HF8NOS;
 InChIKey    CZEMLKQZCHYQMM-UHFFFAOYSA-N;
-MW          251.091;      // g/mol
+MW          251.0942;      // g/mol
 Tb          356.36;      // K
 HvapTb      33641.9;      // J/mol
 vaporPressure

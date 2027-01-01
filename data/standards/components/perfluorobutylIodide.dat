@@ -7,7 +7,7 @@ name        perfluorobutylIodide;
 formula     C4F9I;
 CAS         423-39-2;
 InChIKey    PGRFXXCKHGIFSV-UHFFFAOYSA-N;
-MW          345.926;      // g/mol
+MW          345.9341;      // g/mol
 Tc          524.84;      // K
 Pc          26.218;      // bar
 omega       0.3784;      // -

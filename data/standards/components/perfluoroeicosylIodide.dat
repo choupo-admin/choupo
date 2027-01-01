@@ -7,7 +7,7 @@ name        perfluoroeicosylIodide;
 formula     C20F41I;
 CAS         29809-34-5;
 InChIKey    AQDHOJSLSYFQND-UHFFFAOYSA-N;
-MW          1146.038;      // g/mol
+MW          1146.0590;      // g/mol
 Tc          815.74;      // K
 Pc          4.675;      // bar
 omega       0.1661;      // -

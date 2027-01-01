@@ -7,7 +7,7 @@ name        4Chloro3Iodobenzotrifluoride;
 formula     C7H3ClF3I;
 CAS         672-57-1;
 InChIKey    SSLWFPKNYZEOTH-UHFFFAOYSA-N;
-MW          306.445;      // g/mol
+MW          306.4507;      // g/mol
 Tc          757.12;      // K
 Pc          32.137;      // bar
 omega       0.4207;      // -

@@ -7,7 +7,7 @@ name        s2Iodobutane;
 formula     C4H9I;
 CAS         29882-56-2;
 InChIKey    IQRUSQUYPCHEKN-BYPYZUCNSA-N;
-MW          184.016;      // g/mol
+MW          184.0205;      // g/mol
 Tc          593.32;      // K
 Pc          38.293;      // bar
 omega       0.2287;      // -

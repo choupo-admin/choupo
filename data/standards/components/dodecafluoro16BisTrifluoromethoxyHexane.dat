@@ -6,7 +6,7 @@
 name        dodecafluoro16BisTrifluoromethoxyHexane;
 formula     C8F18O2;
 InChIKey    SWYILYBZGOZYFE-UHFFFAOYSA-N;
-MW          470.050;      // g/mol
+MW          470.0573;      // g/mol
 Tc          481.75;      // K
 Pc          13.944;      // bar
 omega       0.7556;      // -

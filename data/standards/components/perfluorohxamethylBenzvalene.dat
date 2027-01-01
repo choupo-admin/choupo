@@ -7,7 +7,7 @@ name        perfluorohxamethylBenzvalene;
 formula     C12F18;
 CAS         22186-64-7;
 InChIKey    FICGHCVUNRMIDX-UHFFFAOYSA-N;
-MW          486.096;      // g/mol
+MW          486.1033;      // g/mol
 Tc          584.17;      // K
 Pc          14.816;      // bar
 omega       0.7910;      // -

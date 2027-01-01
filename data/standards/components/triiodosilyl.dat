@@ -9,7 +9,7 @@ CAS         74912-20-2;
 InChIKey    BWOVOXIQSOKSAH-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 role        gasOnly;
-MW          408.785;      // g/mol 
+MW          408.7984;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

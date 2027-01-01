@@ -6,7 +6,7 @@
 name        1HTridecafluorohexane;
 formula     C6HF13;
 InChIKey    XJSRKJAHJGCPGC-UHFFFAOYSA-N;
-MW          320.048;      // g/mol
+MW          320.0532;      // g/mol
 Tc          466.39;      // K
 Pc          19.304;      // bar
 omega       0.5240;      // -

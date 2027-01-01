@@ -6,7 +6,7 @@
 name        33Difluoro2TrifluoromethylOxaziridine;
 formula     C2F5NO;
 InChIKey    IAFNNDCQTMNQJE-UHFFFAOYSA-N;
-MW          149.018;      // g/mol
+MW          149.0200;      // g/mol
 Tc          351.11;      // K
 Pc          45.839;      // bar
 omega       0.3976;      // -

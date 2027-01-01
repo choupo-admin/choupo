@@ -7,7 +7,7 @@ name        cyclopropenyliumTriphenylIodide;
 formula     C21H15I;
 CAS         58090-79-2;
 InChIKey    QLIZUKMMSQEBOH-UHFFFAOYSA-N;
-MW          394.251;      // g/mol 
+MW          394.2555;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

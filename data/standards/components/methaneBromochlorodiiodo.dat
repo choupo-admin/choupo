@@ -7,7 +7,7 @@ name        methaneBromochlorodiiodo;
 formula     CBrClI2;
 CAS         40809-94-7;
 InChIKey    SBKPKCYHQGLLHE-UHFFFAOYSA-N;
-MW          381.165;      // g/mol
+MW          381.1739;      // g/mol
 Tc          815.10;      // K
 Pc          58.539;      // bar
 omega       0.2401;      // -

@@ -6,7 +6,7 @@
 name        tris1H1H5HOctafluoropentylPhosphate;
 formula     C15H9F24O4P;
 InChIKey    BSOLVVCARHZLMT-UHFFFAOYSA-N;
-MW          740.159;      // g/mol
+MW          740.1684;      // g/mol
 Tb          593.94;      // K
 HvapTb      64271.5;      // J/mol
 vaporPressure

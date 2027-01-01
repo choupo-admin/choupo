@@ -8,7 +8,7 @@ formula     C5H9ISi;
 CAS         18163-47-8;
 InChIKey    HNIRHTRSZDSMOF-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          224.112;      // g/mol 
+MW          224.1165;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

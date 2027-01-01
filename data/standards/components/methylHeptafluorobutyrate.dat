@@ -7,7 +7,7 @@ name        methylHeptafluorobutyrate;
 formula     C5H3F7O2;
 CAS         356-24-1;
 InChIKey    MRPUVAKBXDBGJQ-UHFFFAOYSA-N;
-MW          228.063;      // g/mol
+MW          228.0658;      // g/mol
 Tc          497.61;      // K
 Pc          26.272;      // bar
 omega       0.5089;      // -

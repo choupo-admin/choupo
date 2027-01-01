@@ -7,7 +7,7 @@ name        124Trichloro5Iodobenzene;
 formula     C6H2Cl3I;
 CAS         7145-82-6;
 InChIKey    KKXMBRLCXIPURK-UHFFFAOYSA-N;
-MW          307.332;      // g/mol
+MW          307.3365;      // g/mol
 Tc          859.40;      // K
 Pc          37.135;      // bar
 omega       0.4139;      // -

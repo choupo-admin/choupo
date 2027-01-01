@@ -6,7 +6,7 @@
 name        111223444Nonafluoro3Iodobutane;
 formula     C4F9I;
 InChIKey    FBJVLVWUMYWJMY-UHFFFAOYSA-N;
-MW          345.930;      // g/mol
+MW          345.9341;      // g/mol
 Tc          486.44;      // K
 Pc          26.218;      // bar
 omega       0.3784;      // -

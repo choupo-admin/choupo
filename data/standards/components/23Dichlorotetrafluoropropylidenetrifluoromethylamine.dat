@@ -6,7 +6,7 @@
 name        23Dichlorotetrafluoropropylidenetrifluoromethylamine;
 formula     C4Cl2F7N;
 InChIKey    SFNAQYBUTAHMKF-UHFFFAOYSA-N;
-MW          265.937;      // g/mol
+MW          265.9398;      // g/mol
 Tc          511.52;      // K
 Pc          24.171;      // bar
 omega       0.4504;      // -

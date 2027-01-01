@@ -7,7 +7,7 @@ name        2346TetraiodobenzoicAcid;
 formula     C7H2I4O2;
 CAS         71463-71-3;
 InChIKey    BAUFQNBASVMUOB-UHFFFAOYSA-N;
-MW          625.691;      // g/mol 
+MW          625.7089;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

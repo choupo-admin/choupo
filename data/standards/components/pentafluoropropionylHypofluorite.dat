@@ -6,7 +6,7 @@
 name        pentafluoropropionylHypofluorite;
 formula     C3F6O2;
 InChIKey    ZMKUUQIKLRGIBF-UHFFFAOYSA-N;
-MW          182.019;      // g/mol
+MW          182.0214;      // g/mol
 Tc          401.15;      // K
 Pc          33.297;      // bar
 omega       0.4518;      // -

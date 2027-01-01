@@ -7,7 +7,7 @@ name        perfluoroNOctylEthylene;
 formula     C10H3F17;
 CAS         21652-58-4;
 InChIKey    NKAMGQZDVMQEJL-UHFFFAOYSA-N;
-MW          446.100;      // g/mol
+MW          446.1069;      // g/mol
 Tc          543.70;      // K
 Pc          13.233;      // bar
 omega       0.6316;      // -

@@ -7,7 +7,7 @@ name        1Iodo33Dimethylbutane;
 formula     C6H13I;
 CAS         15672-88-5;
 InChIKey    KNKFLSQIGYRZAQ-UHFFFAOYSA-N;
-MW          212.07;      // g/mol
+MW          212.0745;      // g/mol
 Tc          641.25;      // K
 Pc          30.967;      // bar
 omega       0.2598;      // -

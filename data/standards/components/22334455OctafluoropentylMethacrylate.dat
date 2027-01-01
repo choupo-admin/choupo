@@ -6,7 +6,7 @@
 name        22334455OctafluoropentylMethacrylate;
 formula     C9H8F8O2;
 InChIKey    ZNJXRXXJPIFFAO-UHFFFAOYSA-N;
-MW          300.145;      // g/mol
+MW          300.1482;      // g/mol
 Tc          603.07;      // K
 Pc          18.499;      // bar
 omega       0.6712;      // -

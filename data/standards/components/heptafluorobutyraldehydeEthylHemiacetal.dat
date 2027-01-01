@@ -7,7 +7,7 @@ name        heptafluorobutyraldehydeEthylHemiacetal;
 formula     C6H7F7O2;
 CAS         356-26-3;
 InChIKey    NPUHUJNJOILQJC-UHFFFAOYSA-N;
-MW          244.106;      // g/mol
+MW          244.1088;      // g/mol
 Tc          576.22;      // K
 Pc          25.793;      // bar
 omega       0.9168;      // -

@@ -6,7 +6,7 @@
 name        36Dihydro2233566Heptafluoro2H14Oxazine;
 formula     C4F7NO;
 InChIKey    GCIMTBBMKJPQGG-UHFFFAOYSA-N;
-MW          211.036;      // g/mol
+MW          211.0388;      // g/mol
 Tc          433.90;      // K
 Pc          37.638;      // bar
 omega       0.4752;      // -

@@ -7,7 +7,7 @@ name        perfluorosebacicAcid;
 formula     C10H2F16O4;
 CAS         307-78-8;
 InChIKey    YPCSMEGZIYWAAZ-UHFFFAOYSA-N;
-MW          490.09;      // g/mol
+MW          490.0965;      // g/mol
 Tc          843.79;      // K
 Pc          15.164;      // bar
 omega       1.2069;      // -

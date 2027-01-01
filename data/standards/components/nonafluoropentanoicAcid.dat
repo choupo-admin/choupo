@@ -7,7 +7,7 @@ name        nonafluoropentanoicAcid;
 formula     C5HF9O2;
 CAS         2706-90-3;
 InChIKey    CXZGQIAOTKWCDB-UHFFFAOYSA-N;
-MW          264.043;      // g/mol
+MW          264.0466;      // g/mol
 Tc          560.20;      // K
 Pc          26.625;      // bar
 omega       0.7571;      // -

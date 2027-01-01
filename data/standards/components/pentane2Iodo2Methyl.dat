@@ -7,7 +7,7 @@ name        pentane2Iodo2Methyl;
 formula     C6H13I;
 CAS         31294-95-8;
 InChIKey    KCNIMEJTKUGMLA-UHFFFAOYSA-N;
-MW          212.07;      // g/mol
+MW          212.0745;      // g/mol
 Tc          641.25;      // K
 Pc          30.967;      // bar
 omega       0.2598;      // -

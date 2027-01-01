@@ -7,7 +7,7 @@ name        246TriTButyl1Iodobenzene;
 formula     C18H29I;
 CAS         31039-82-4;
 InChIKey    NUTILFZRWFXEOL-UHFFFAOYSA-N;
-MW          372.33;      // g/mol 
+MW          372.3345;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

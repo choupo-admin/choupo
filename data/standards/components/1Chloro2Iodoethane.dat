@@ -7,7 +7,7 @@ name        1Chloro2Iodoethane;
 formula     C2H4ClI;
 CAS         624-70-4;
 InChIKey    JTWWWQGSFTWWDL-UHFFFAOYSA-N;
-MW          190.404;      // g/mol
+MW          190.4085;      // g/mol
 Tc          592.82;      // K
 Pc          46.340;      // bar
 omega       0.2210;      // -

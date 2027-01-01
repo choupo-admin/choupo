@@ -19,6 +19,7 @@
 
 name           glucose;
 formula        C6H12O6;
+InChIKey    WQZGKKKJIJFFOK-GASJEMHNSA-N;
 CAS            50-99-7;
 
 MW             180.16;         // g/mol

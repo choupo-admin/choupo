@@ -6,7 +6,7 @@
 name        decafluoroglutaramide;
 formula     C5F10N2O2;
 InChIKey    ZDAQYURLFATRCK-UHFFFAOYSA-N;
-MW          310.047;      // g/mol
+MW          310.0510;      // g/mol
 Tc          484.69;      // K
 Pc          25.793;      // bar
 omega       0.9323;      // -

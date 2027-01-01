@@ -6,7 +6,7 @@
 name        2Difluoromethoxy11Difluoroethane;
 formula     C3H4F4O;
 InChIKey    RPVUQXHGCXIWHO-UHFFFAOYSA-N;
-MW          132.056;      // g/mol
+MW          132.0576;      // g/mol
 Tc          479.13;      // K
 Pc          35.137;      // bar
 omega       0.3974;      // -

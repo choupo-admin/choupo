@@ -7,7 +7,7 @@ name        1h1hPerfluoroundecan1Ol;
 formula     C11H3F21O;
 CAS         307-46-0;
 InChIKey    MPAMAEMOVKLPRB-UHFFFAOYSA-N;
-MW          550.102;      // g/mol
+MW          550.1105;      // g/mol
 Tc          599.27;      // K
 Pc          11.593;      // bar
 omega       0.9866;      // -

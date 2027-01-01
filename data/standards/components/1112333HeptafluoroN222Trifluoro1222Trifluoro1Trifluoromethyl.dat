@@ -6,7 +6,7 @@
 name        1112333HeptafluoroN222Trifluoro1222Trifluoro1Trifluoromethyl;
 formula     C8HF16NO;
 InChIKey    ZIPDETAKUMLCGN-UHFFFAOYSA-N;
-MW          431.070;      // g/mol
+MW          431.0765;      // g/mol
 Tc          468.10;      // K
 Pc          13.707;      // bar
 omega       0.7487;      // -

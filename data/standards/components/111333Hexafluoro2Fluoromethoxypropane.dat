@@ -6,7 +6,7 @@
 name        111333Hexafluoro2Fluoromethoxypropane;
 formula     C4H3F7O;
 InChIKey    DFEYYRMXOJXZRJ-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          470.30;      // K
 Pc          28.054;      // bar
 omega       0.4545;      // -

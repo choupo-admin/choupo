@@ -7,7 +7,7 @@ name        1Bromo2Iodoethane;
 formula     C2H4BrI;
 CAS         590-16-9;
 InChIKey    HKQCJJOXYWQRFN-UHFFFAOYSA-N;
-MW          234.858;      // g/mol
+MW          234.8625;      // g/mol
 Tc          635.74;      // K
 Pc          53.828;      // bar
 omega       0.2791;      // -

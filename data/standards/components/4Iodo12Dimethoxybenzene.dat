@@ -7,7 +7,7 @@ name        4Iodo12Dimethoxybenzene;
 formula     C8H9IO2;
 CAS         5460-32-2;
 InChIKey    PUCISUQLWLKKJH-UHFFFAOYSA-N;
-MW          264.058;      // g/mol
+MW          264.0625;      // g/mol
 Tc          799.73;      // K
 Pc          32.992;      // bar
 omega       0.4887;      // -

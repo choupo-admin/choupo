@@ -6,7 +6,7 @@
 name        2233445566777Tridecafluoro1Heptanol;
 formula     C7H3F13O;
 InChIKey    STLNAVFVCIRZLL-UHFFFAOYSA-N;
-MW          350.074;      // g/mol
+MW          350.0792;      // g/mol
 Tc          546.90;      // K
 Pc          19.424;      // bar
 omega       0.9409;      // -

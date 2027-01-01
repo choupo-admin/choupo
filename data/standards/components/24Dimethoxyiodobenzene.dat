@@ -7,7 +7,7 @@ name        24Dimethoxyiodobenzene;
 formula     C8H9IO2;
 CAS         20469-63-0;
 InChIKey    ZDUYJCKEORTAQE-UHFFFAOYSA-N;
-MW          264.058;      // g/mol
+MW          264.0625;      // g/mol
 Tc          799.73;      // K
 Pc          32.992;      // bar
 omega       0.4887;      // -

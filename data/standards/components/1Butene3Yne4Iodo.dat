@@ -7,7 +7,7 @@ name        1Butene3Yne4Iodo;
 formula     C4H3I;
 CAS         40589-39-7;
 InChIKey    QWYPSOSNPXRMAA-UHFFFAOYSA-N;
-MW          177.968;      // g/mol
+MW          177.9725;      // g/mol
 Tc          632.45;      // K
 Pc          49.454;      // bar
 omega       0.1532;      // -

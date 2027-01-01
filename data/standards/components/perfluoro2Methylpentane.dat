@@ -7,7 +7,7 @@ name        perfluoro2Methylpentane;
 formula     C6F14;
 CAS         355-04-4;
 InChIKey    ROVMKEZVKFJNBD-UHFFFAOYSA-N;
-MW          338.038;      // g/mol
+MW          338.0436;      // g/mol
 Tc          446.71;      // K
 Pc          18.740;      // bar
 omega       0.5150;      // -

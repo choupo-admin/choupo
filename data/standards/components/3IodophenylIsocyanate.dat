@@ -7,7 +7,7 @@ name        3IodophenylIsocyanate;
 formula     C7H4INO;
 CAS         23138-56-9;
 InChIKey    LZSQANBVKPXBLO-UHFFFAOYSA-N;
-MW          245.015;      // g/mol
+MW          245.0195;      // g/mol
 Tc          812.43;      // K
 Pc          43.169;      // bar
 omega       0.4652;      // -

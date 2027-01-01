@@ -7,7 +7,7 @@ name        vinylHeptafluorobutyrate;
 formula     C6H3F7O2;
 CAS         356-28-5;
 InChIKey    CJABYGHRZGXUKQ-UHFFFAOYSA-N;
-MW          240.074;      // g/mol
+MW          240.0768;      // g/mol
 Tc          524.16;      // K
 Pc          24.875;      // bar
 omega       0.5338;      // -

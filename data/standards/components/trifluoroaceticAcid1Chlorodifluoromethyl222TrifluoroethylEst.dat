@@ -6,7 +6,7 @@
 name        trifluoroaceticAcid1Chlorodifluoromethyl222TrifluoroethylEst;
 formula     C5HClF8O2;
 InChIKey    HRNZYVIYHBQYLB-UHFFFAOYSA-N;
-MW          280.495;      // g/mol
+MW          280.4982;      // g/mol
 Tc          484.28;      // K
 Pc          24.387;      // bar
 omega       0.5943;      // -

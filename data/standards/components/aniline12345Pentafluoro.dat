@@ -6,7 +6,7 @@
 name        aniline12345Pentafluoro;
 formula     C6H4F5N;
 InChIKey    OIVVYBQOLDSIRQ-UHFFFAOYSA-N;
-MW          185.095;      // g/mol
+MW          185.0970;      // g/mol
 Tc          574.76;      // K
 Pc          33.881;      // bar
 omega       0.5591;      // -

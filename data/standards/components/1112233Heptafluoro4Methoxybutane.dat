@@ -6,7 +6,7 @@
 name        1112233Heptafluoro4Methoxybutane;
 formula     C5H5F7O;
 InChIKey    ZUBVOEGCTVLBQN-UHFFFAOYSA-N;
-MW          214.080;      // g/mol
+MW          214.0828;      // g/mol
 Tc          481.54;      // K
 Pc          23.810;      // bar
 omega       0.4550;      // -

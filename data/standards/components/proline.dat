@@ -35,6 +35,7 @@
 
 name        proline;
 formula     C5H9NO2;
+InChIKey    ONIBWKKTOPOVIA-BYPYZUCNSA-N;
 MW          115.132;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

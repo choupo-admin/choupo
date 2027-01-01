@@ -15,6 +15,7 @@ name        carbonylSulfide;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C1O1S1;
+InChIKey    JJWKPURADFRFRB-UHFFFAOYSA-N;
 CAS         463-58-1;
 
 MW          60.0751;        // kg/kmol  [CoolProp]
@@ -71,8 +72,47 @@ uniquac
     q   1.6674;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.324236;
+        B     498.68341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1969756;
+        D     -0.00226197;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+surfaceTension
+{
+    A     0.065271456;
+    B     0;
+    Tc    343.67;
+    n     1.09097;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     uniquac
     {
         origin        predicted;

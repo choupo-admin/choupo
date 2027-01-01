@@ -6,7 +6,7 @@
 name        224455Hexafluoro13Dioxolane;
 formula     C3F6O2;
 InChIKey    KGLNKLTXFWKSLA-UHFFFAOYSA-N;
-MW          182.019;      // g/mol
+MW          182.0214;      // g/mol
 Tc          382.03;      // K
 Pc          41.893;      // bar
 omega       0.3937;      // -

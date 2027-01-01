@@ -7,7 +7,7 @@ name        isobutanePerfluoro;
 formula     C4HF9;
 CAS         382-24-1;
 InChIKey    IMRLDNHHTCXOOR-UHFFFAOYSA-N;
-MW          220.034;      // g/mol
+MW          220.0376;      // g/mol
 Tc          393.70;      // K
 Pc          26.516;      // bar
 omega       0.3970;      // -

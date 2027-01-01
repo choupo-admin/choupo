@@ -7,7 +7,7 @@ name        1h1hPentadecafluorooctylamine;
 formula     C8H4F15N;
 CAS         307-29-9;
 InChIKey    HZCZXRSVKNFILZ-UHFFFAOYSA-N;
-MW          399.097;      // g/mol
+MW          399.1030;      // g/mol
 Tc          550.57;      // K
 Pc          16.378;      // bar
 omega       0.7265;      // -

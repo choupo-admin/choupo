@@ -7,7 +7,7 @@ name        methaneChlorotrifluoro;
 formula     CClF3;
 CAS         75-72-9;
 InChIKey    AFYPFACVUDMOHA-UHFFFAOYSA-N;
-MW          104.455;      // g/mol
+MW          104.4562;      // g/mol
 Tc          315.47;      // K
 Pc          46.466;      // bar
 omega       0.2016;      // -

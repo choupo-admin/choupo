@@ -7,7 +7,7 @@ name        12Diiodotetrafluoroethane;
 formula     C2F4I2;
 CAS         354-65-4;
 InChIKey    NZXVPCQHQVWOFD-UHFFFAOYSA-N;
-MW          353.814;      // g/mol
+MW          353.8246;      // g/mol
 Tc          651.83;      // K
 Pc          39.259;      // bar
 omega       0.2417;      // -

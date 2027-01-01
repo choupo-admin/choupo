@@ -7,7 +7,7 @@ name        perfluoroheptylBromide;
 formula     C7BrF15;
 CAS         375-88-2;
 InChIKey    VPQQZKWYZYVTMU-UHFFFAOYSA-N;
-MW          448.951;      // g/mol
+MW          448.9570;      // g/mol
 Tc          522.19;      // K
 Pc          17.909;      // bar
 omega       0.6389;      // -

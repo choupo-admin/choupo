@@ -7,7 +7,7 @@ name        14Methanonaphthalene14Dihydro5Iodo;
 formula     C11H9I;
 CAS         63608-69-5;
 InChIKey    OSKPHNKERAVMCM-UHFFFAOYSA-N;
-MW          268.093;      // g/mol
+MW          268.0975;      // g/mol
 Tc          855.40;      // K
 Pc          33.645;      // bar
 omega       0.4409;      // -

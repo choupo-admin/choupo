@@ -6,7 +6,7 @@
 name        111TrifluoroN222Trifluoro1TrifluoromethylEthylideneMethanami;
 formula     C4F9N;
 InChIKey    NPHAEKPPAZLGTQ-UHFFFAOYSA-N;
-MW          233.033;      // g/mol
+MW          233.0366;      // g/mol
 Tc          410.00;      // K
 Pc          23.795;      // bar
 omega       0.4490;      // -

@@ -6,7 +6,7 @@
 name        5Chloro12345Pentafluoro13Cyclopentadiene;
 formula     C5ClF5;
 InChIKey    FSEXDGCKJWANEQ-UHFFFAOYSA-N;
-MW          190.495;      // g/mol
+MW          190.4970;      // g/mol
 Tc          486.30;      // K
 Pc          33.684;      // bar
 omega       0.4530;      // -

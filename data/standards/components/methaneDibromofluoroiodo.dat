@@ -7,7 +7,7 @@ name        methaneDibromofluoroiodo;
 formula     CBr2FI;
 CAS         1478-04-2;
 InChIKey    NBMPIOUWRNYXES-UHFFFAOYSA-N;
-MW          317.717;      // g/mol
+MW          317.7219;      // g/mol
 Tc          703.85;      // K
 Pc          66.748;      // bar
 omega       0.3117;      // -

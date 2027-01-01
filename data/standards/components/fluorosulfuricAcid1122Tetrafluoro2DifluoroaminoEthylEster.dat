@@ -6,7 +6,7 @@
 name        fluorosulfuricAcid1122Tetrafluoro2DifluoroaminoEthylEster;
 formula     C2F7NO3S;
 InChIKey    FLCIICGDGPPRPC-UHFFFAOYSA-N;
-MW          251.072;      // g/mol
+MW          251.0748;      // g/mol
 Tb          325.23;      // K
 HvapTb      29919.5;      // J/mol
 vaporPressure

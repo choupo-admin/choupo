@@ -7,7 +7,7 @@ name        heptafluorobutyricAcid;
 formula     C4HF7O2;
 CAS         375-22-4;
 InChIKey    YPJUNDFVDDCYIH-UHFFFAOYSA-N;
-MW          214.036;      // g/mol
+MW          214.0388;      // g/mol
 Tc          548.79;      // K
 Pc          31.883;      // bar
 omega       0.6919;      // -

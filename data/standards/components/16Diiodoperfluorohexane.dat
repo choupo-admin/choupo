@@ -7,7 +7,7 @@ name        16Diiodoperfluorohexane;
 formula     C6F12I2;
 CAS         375-80-4;
 InChIKey    JOQDDLBOAIKFQX-UHFFFAOYSA-N;
-MW          553.842;      // g/mol
+MW          553.8558;      // g/mol
 Tc          678.59;      // K
 Pc          19.510;      // bar
 omega       0.4951;      // -

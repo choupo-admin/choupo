@@ -7,7 +7,7 @@ name        tetradecane11123344556677889910101111121213131414Octacosaflu;
 formula     C15F31I;
 CAS         3248-63-3;
 InChIKey    CCRYUWIVRLYGBO-UHFFFAOYSA-N;
-MW          896.003;      // g/mol
+MW          896.0200;      // g/mol
 Tc          692.37;      // K
 Pc          6.962;      // bar
 omega       0.6273;      // -

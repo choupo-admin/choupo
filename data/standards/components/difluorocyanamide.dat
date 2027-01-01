@@ -6,7 +6,7 @@
 name        difluorocyanamide;
 formula     CF2N2;
 InChIKey    HFFQLQRGCQEGJG-UHFFFAOYSA-N;
-MW          78.021;      // g/mol
+MW          78.0218;      // g/mol
 Tc          326.78;      // K
 Pc          48.834;      // bar
 omega       0.3977;      // -

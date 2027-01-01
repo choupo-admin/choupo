@@ -6,7 +6,7 @@
 name        nChloro11222PentafluoroNPentafluoroethylEthanamine;
 formula     C4ClF10N;
 InChIKey    FDEBLWCYPIZKKB-UHFFFAOYSA-N;
-MW          287.481;      // g/mol
+MW          287.4850;      // g/mol
 Tc          458.37;      // K
 Pc          24.629;      // bar
 omega       0.5044;      // -

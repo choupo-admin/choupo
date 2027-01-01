@@ -7,7 +7,7 @@ name        1112233445566Tridecafluoro8Iodooctane;
 formula     C8H4F13I;
 CAS         2043-57-4;
 InChIKey    NVVZEKTVIXIUKW-UHFFFAOYSA-N;
-MW          473.994;      // g/mol
+MW          474.0037;      // g/mol
 Tc          593.83;      // K
 Pc          16.272;      // bar
 omega       0.5936;      // -

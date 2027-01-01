@@ -6,7 +6,7 @@
 name        1112233445566Tridecafluoro8PentyloxyOctane;
 formula     C13H15F13O;
 InChIKey    IMLHOIBHVRYUCZ-UHFFFAOYSA-N;
-MW          434.236;      // g/mol
+MW          434.2412;      // g/mol
 Tc          618.89;      // K
 Pc          11.460;      // bar
 omega       0.7773;      // -

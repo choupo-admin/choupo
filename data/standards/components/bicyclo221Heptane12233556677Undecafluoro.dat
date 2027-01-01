@@ -7,7 +7,7 @@ name        bicyclo221Heptane12233556677Undecafluoro;
 formula     C7HF11;
 CAS         4934-61-6;
 InChIKey    PQEPIOYQAWRWPA-UHFFFAOYSA-N;
-MW          294.063;      // g/mol
+MW          294.0674;      // g/mol
 Tc          487.83;      // K
 Pc          25.125;      // bar
 omega       0.4855;      // -

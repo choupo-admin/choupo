@@ -7,7 +7,7 @@ name        2PerfluorooctylEthylAcrylate;
 formula     C13H7F17O2;
 CAS         27905-45-9;
 InChIKey    QUKRIOLKOHUUBM-UHFFFAOYSA-N;
-MW          518.163;      // g/mol
+MW          518.1699;      // g/mol
 Tc          632.44;      // K
 Pc          10.878;      // bar
 omega       0.8166;      // -

@@ -7,7 +7,7 @@ name        perfluorodecanoicAcid;
 formula     C10HF19O2;
 CAS         335-76-2;
 InChIKey    PCIUEQPBYFRTEM-UHFFFAOYSA-N;
-MW          514.078;      // g/mol
+MW          514.0857;      // g/mol
 Tc          617.01;      // K
 Pc          13.005;      // bar
 omega       0.9535;      // -

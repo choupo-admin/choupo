@@ -7,7 +7,7 @@ name        4Iodo3Methylaniline;
 formula     C7H8IN;
 CAS         4949-69-3;
 InChIKey    UISBOJCPTKUBIC-UHFFFAOYSA-N;
-MW          233.048;      // g/mol
+MW          233.0525;      // g/mol
 Tc          826.51;      // K
 Pc          41.409;      // bar
 omega       0.4601;      // -

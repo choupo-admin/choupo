@@ -6,7 +6,7 @@
 name        22334455Octafluoro1Pentanol;
 formula     C5H4F8O;
 InChIKey    JUGSKHLZINSXPQ-UHFFFAOYSA-N;
-MW          232.070;      // g/mol
+MW          232.0732;      // g/mol
 Tc          553.65;      // K
 Pc          27.672;      // bar
 omega       0.8480;      // -

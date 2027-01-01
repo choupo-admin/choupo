@@ -6,7 +6,7 @@
 name        trans1113Tetrafluoro2Butene;
 formula     C4H4F4;
 InChIKey    VSPVOSOCAZPIJQ-NSCUHMNNSA-N;
-MW          128.068;      // g/mol
+MW          128.0696;      // g/mol
 Tc          424.73;      // K
 Pc          34.359;      // bar
 omega       0.5418;      // -

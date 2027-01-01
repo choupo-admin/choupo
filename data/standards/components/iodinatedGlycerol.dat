@@ -7,7 +7,7 @@ name        iodinatedGlycerol;
 formula     C6H11IO3;
 CAS         5634-39-9;
 InChIKey    LTINPJMVDKPJJI-UHFFFAOYSA-N;
-MW          258.051;      // g/mol
+MW          258.0555;      // g/mol
 Tc          805.45;      // K
 Pc          39.705;      // bar
 omega       0.8455;      // -

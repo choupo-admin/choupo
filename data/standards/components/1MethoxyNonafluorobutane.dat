@@ -6,7 +6,7 @@
 name        1MethoxyNonafluorobutane;
 formula     C5H3F9O;
 InChIKey    OKIYQFLILPKULA-UHFFFAOYSA-N;
-MW          250.060;      // g/mol
+MW          250.0636;      // g/mol
 Tc          467.81;      // K
 Pc          23.935;      // bar
 omega       0.4536;      // -

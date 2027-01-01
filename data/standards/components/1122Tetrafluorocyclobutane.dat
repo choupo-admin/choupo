@@ -7,7 +7,7 @@ name        1122Tetrafluorocyclobutane;
 formula     C4H4F4;
 CAS         39575-21-8;
 InChIKey    AKQMZZOTFNLAQJ-UHFFFAOYSA-N;
-MW          128.068;      // g/mol
+MW          128.0696;      // g/mol
 Tc          454.61;      // K
 Pc          40.570;      // bar
 omega       0.2587;      // -

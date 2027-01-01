@@ -6,7 +6,7 @@
 name        thiobisTrifluoromethane;
 formula     C2F6S;
 InChIKey    OFHCXWMZXQBQMH-UHFFFAOYSA-N;
-MW          170.070;      // g/mol
+MW          170.0724;      // g/mol
 Tc          383.60;      // K
 Pc          37.870;      // bar
 omega       0.3237;      // -

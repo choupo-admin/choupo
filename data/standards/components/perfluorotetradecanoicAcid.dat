@@ -7,7 +7,7 @@ name        perfluorotetradecanoicAcid;
 formula     C14HF27O2;
 CAS         376-06-7;
 InChIKey    RUDINRUXCKIXAJ-UHFFFAOYSA-N;
-MW          714.106;      // g/mol
+MW          714.1169;      // g/mol
 Tc          739.38;      // K
 Pc          8.446;      // bar
 omega       0.8110;      // -

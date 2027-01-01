@@ -7,7 +7,7 @@ name        propene333Trifluoro2Methyl;
 formula     C4H5F3;
 CAS         374-00-5;
 InChIKey    VJOAJCOCCYFXPR-UHFFFAOYSA-N;
-MW          110.078;      // g/mol
+MW          110.0792;      // g/mol
 Tc          432.61;      // K
 Pc          35.814;      // bar
 omega       0.2368;      // -

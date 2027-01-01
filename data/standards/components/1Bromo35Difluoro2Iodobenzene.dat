@@ -7,7 +7,7 @@ name        1Bromo35Difluoro2Iodobenzene;
 formula     C6H2BrF2I;
 CAS         175278-11-2;
 InChIKey    KJJGFGWQNCPZBG-UHFFFAOYSA-N;
-MW          318.882;      // g/mol
+MW          318.8873;      // g/mol
 Tc          785.95;      // K
 Pc          41.570;      // bar
 omega       0.4783;      // -

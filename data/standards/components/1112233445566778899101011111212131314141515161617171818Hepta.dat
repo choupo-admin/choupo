@@ -7,7 +7,7 @@ name        1112233445566778899101011111212131314141515161617171818Hepta;
 formula     C20H4F37I;
 CAS         65104-63-4;
 InChIKey    ZVYZCXJEWPRVAQ-UHFFFAOYSA-N;
-MW          1074.078;      // g/mol
+MW          1074.0974;      // g/mol
 Tc          823.17;      // K
 Pc          4.976;      // bar
 omega       0.2531;      // -

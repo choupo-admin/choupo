@@ -7,7 +7,7 @@ name        perfluoroeicosanoicAcid;
 formula     C20HF39O2;
 CAS         68310-12-3;
 InChIKey    VLLYHFSAJNIONB-UHFFFAOYSA-N;
-MW          1014.148;      // g/mol 
+MW          1014.1637;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

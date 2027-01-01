@@ -6,7 +6,7 @@
 name        1112334455667788HexadecafluoroTrifluoromethylEicosane;
 formula     C21H25F19;
 InChIKey    PAPZHCMJWVYPIN-UHFFFAOYSA-N;
-MW          638.393;      // g/mol
+MW          638.4007;      // g/mol
 Tc          714.53;      // K
 Pc          6.514;      // bar
 omega       0.5769;      // -

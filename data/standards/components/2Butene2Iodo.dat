@@ -7,7 +7,7 @@ name        2Butene2Iodo;
 formula     C4H7I;
 CAS         24298-08-6;
 InChIKey    AJZOKUDUBRHSAU-UHFFFAOYSA-N;
-MW          182.0;      // g/mol
+MW          182.0045;      // g/mol
 Tc          608.66;      // K
 Pc          40.725;      // bar
 omega       0.2014;      // -

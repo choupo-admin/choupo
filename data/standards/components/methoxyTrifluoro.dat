@@ -7,7 +7,7 @@ name        methoxyTrifluoro;
 formula     CF3O;
 CAS         21811-29-0;
 InChIKey    KALJDHMOUFYADP-UHFFFAOYSA-N;
-MW          85.004;      // g/mol
+MW          85.0052;      // g/mol
 Tc          324.98;      // K
 Pc          57.654;      // bar
 omega       0.2830;      // -

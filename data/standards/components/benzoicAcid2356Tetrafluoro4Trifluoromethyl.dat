@@ -6,7 +6,7 @@
 name        benzoicAcid2356Tetrafluoro4Trifluoromethyl;
 formula     C8HF7O2;
 InChIKey    VSDRQVXQXFLZEG-UHFFFAOYSA-N;
-MW          262.080;      // g/mol
+MW          262.0828;      // g/mol
 Tc          668.03;      // K
 Pc          26.653;      // bar
 omega       0.9996;      // -

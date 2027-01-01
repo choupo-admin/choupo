@@ -7,7 +7,7 @@ name        4Bromo2Fluoro1Iodobenzene;
 formula     C6H3BrFI;
 CAS         105931-73-5;
 InChIKey    XRMZKCQCINEBEI-UHFFFAOYSA-N;
-MW          300.892;      // g/mol
+MW          300.8969;      // g/mol
 Tc          794.75;      // K
 Pc          44.983;      // bar
 omega       0.4192;      // -

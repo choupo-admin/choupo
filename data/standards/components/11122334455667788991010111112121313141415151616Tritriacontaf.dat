@@ -7,7 +7,7 @@ name        11122334455667788991010111112121313141415151616Tritriacontaf;
 formula     C18H4F33I;
 CAS         65150-94-9;
 InChIKey    GCGKXUZHBVVLML-UHFFFAOYSA-N;
-MW          974.064;      // g/mol
+MW          974.0818;      // g/mol
 Tc          771.04;      // K
 Pc          5.809;      // bar
 omega       0.4605;      // -

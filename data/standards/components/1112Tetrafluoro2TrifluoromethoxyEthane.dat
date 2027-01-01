@@ -6,7 +6,7 @@
 name        1112Tetrafluoro2TrifluoromethoxyEthane;
 formula     C3HF7O;
 InChIKey    UDKWMTKIRQSDHF-UHFFFAOYSA-N;
-MW          186.026;      // g/mol
+MW          186.0288;      // g/mol
 Tc          377.26;      // K
 Pc          26.210;      // bar
 omega       0.4248;      // -

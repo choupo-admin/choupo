@@ -6,7 +6,7 @@
 name        1Chloro122Trifluoro2DifluoromethoxyEthane;
 formula     C3H2ClF5O;
 InChIKey    JPGQOUSTVILISH-UHFFFAOYSA-N;
-MW          184.488;      // g/mol
+MW          184.4900;      // g/mol
 Tc          481.70;      // K
 Pc          32.653;      // bar
 omega       0.4148;      // -

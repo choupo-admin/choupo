@@ -7,7 +7,7 @@ name        perfluorohexylIodide;
 formula     C6F13I;
 CAS         355-43-1;
 InChIKey    BULLJMKUVKYZDJ-UHFFFAOYSA-N;
-MW          445.944;      // g/mol
+MW          445.9497;      // g/mol
 Tc          531.05;      // K
 Pc          19.119;      // bar
 omega       0.5051;      // -

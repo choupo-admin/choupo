@@ -6,7 +6,7 @@
 name        11223Pentafluoropropane;
 formula     C3H3F5;
 InChIKey    AWTOFSDLNREIFS-UHFFFAOYSA-N;
-MW          134.047;      // g/mol
+MW          134.0490;      // g/mol
 Tc          447.98;      // K
 Pc          34.440;      // bar
 omega       0.3159;      // -

@@ -8,7 +8,7 @@ formula     C3H2D6;
 CAS         2875-96-9;
 InChIKey    ATUOYWHBWRKTHZ-WFGJKAKNSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          50.133;      // g/mol 
+MW          50.1336;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

@@ -6,7 +6,7 @@
 name        11Dichloro222TrifluoroN222Trifluoro1TrifluoromethylEthyliden;
 formula     C5Cl2F9N;
 InChIKey    LCXFYFRRFSYTAJ-UHFFFAOYSA-N;
-MW          315.944;      // g/mol
+MW          315.9476;      // g/mol
 Tc          511.94;      // K
 Pc          20.642;      // bar
 omega       0.5141;      // -

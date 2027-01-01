@@ -79,9 +79,6 @@ S3 -- THE ONE TO KNOW: the Teas fractions normalised by the MAGNITUDE
 sqrt(dD^2+dP^2+dH^2) instead of the SUM dD+dP+dH.  The output still looks
 exactly like a Teas diagram -- three fractions, plausible ordering, the right
 solvent nearest each corner -- and it is wrong.  Only recomputing each row
-import sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-import catalogue  # noqa: E402
 from its own printed components sees it:
 
     - benzene: the Teas fractions sum to 144.30, not 100
@@ -106,6 +103,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"

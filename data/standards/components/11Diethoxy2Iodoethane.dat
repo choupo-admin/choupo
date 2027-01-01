@@ -7,7 +7,7 @@ name        11Diethoxy2Iodoethane;
 formula     C6H13IO2;
 CAS         51806-20-3;
 InChIKey    FWNJFIHTBFQKJD-UHFFFAOYSA-N;
-MW          244.068;      // g/mol
+MW          244.0725;      // g/mol
 Tc          677.10;      // K
 Pc          29.473;      // bar
 omega       0.4686;      // -

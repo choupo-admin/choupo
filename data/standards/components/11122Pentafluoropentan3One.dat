@@ -6,7 +6,7 @@
 name        11122Pentafluoropentan3One;
 formula     C5H5F5O;
 InChIKey    GODCHPKYUKOQKA-UHFFFAOYSA-N;
-MW          176.084;      // g/mol
+MW          176.0860;      // g/mol
 Tc          475.54;      // K
 Pc          26.420;      // bar
 omega       0.4312;      // -

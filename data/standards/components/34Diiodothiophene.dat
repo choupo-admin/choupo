@@ -7,7 +7,7 @@ name        34Diiodothiophene;
 formula     C4H2I2S;
 CAS         19259-08-6;
 InChIKey    WPYTZXCRMJJEBO-UHFFFAOYSA-N;
-MW          335.92;      // g/mol
+MW          335.9289;      // g/mol
 Tc          866.51;      // K
 Pc          51.240;      // bar
 omega       0.2762;      // -

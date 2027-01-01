@@ -6,7 +6,7 @@
 name        112333Hexafluoro2BromoNNBisTrifluoromethylPropylamine;
 formula     C5BrF12N;
 InChIKey    ORMHTQDPCYSHFA-UHFFFAOYSA-N;
-MW          381.942;      // g/mol
+MW          381.9468;      // g/mol
 Tc          492.23;      // K
 Pc          23.203;      // bar
 omega       0.6353;      // -

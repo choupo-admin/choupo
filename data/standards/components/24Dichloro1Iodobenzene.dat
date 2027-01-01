@@ -7,7 +7,7 @@ name        24Dichloro1Iodobenzene;
 formula     C6H3Cl2I;
 CAS         29898-32-6;
 InChIKey    ZQKJCBDCOGLKCQ-UHFFFAOYSA-N;
-MW          272.89;      // g/mol
+MW          272.8945;      // g/mol
 Tc          812.02;      // K
 Pc          39.605;      // bar
 omega       0.3560;      // -

@@ -7,7 +7,7 @@ name        pentafluoropropionicAcid;
 formula     C3HF5O2;
 CAS         422-64-0;
 InChIKey    LRMSQVBRUNSOJL-UHFFFAOYSA-N;
-MW          164.029;      // g/mol
+MW          164.0310;      // g/mol
 Tc          539.46;      // K
 Pc          38.868;      // bar
 omega       0.6241;      // -

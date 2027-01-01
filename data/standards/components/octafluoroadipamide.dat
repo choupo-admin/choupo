@@ -7,7 +7,7 @@ name        octafluoroadipamide;
 formula     C6H4F8N2O2;
 CAS         355-66-8;
 InChIKey    SVURUIRNGAQISR-UHFFFAOYSA-N;
-MW          288.094;      // g/mol
+MW          288.0972;      // g/mol
 Tc          753.10;      // K
 Pc          29.601;      // bar
 omega       1.0131;      // -

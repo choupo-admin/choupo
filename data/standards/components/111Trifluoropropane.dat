@@ -7,7 +7,7 @@ name        111Trifluoropropane;
 formula     C3H5F3;
 CAS         421-07-8;
 InChIKey    KDWQLICBSFIDRM-UHFFFAOYSA-N;
-MW          98.067;      // g/mol
+MW          98.0682;      // g/mol
 Tc          404.89;      // K
 Pc          38.010;      // bar
 omega       0.2383;      // -

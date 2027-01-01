@@ -6,7 +6,7 @@
 name        22334455OctafluoropentylAcrylate;
 formula     C8H6F8O2;
 InChIKey    WISUNKZXQSKYMR-UHFFFAOYSA-N;
-MW          286.118;      // g/mol
+MW          286.1212;      // g/mol
 Tc          590.99;      // K
 Pc          20.037;      // bar
 omega       0.6538;      // -

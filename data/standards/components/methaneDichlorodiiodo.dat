@@ -7,7 +7,7 @@ name        methaneDichlorodiiodo;
 formula     CCl2I2;
 CAS         594-23-0;
 InChIKey    ZOWYTDVMTPRWGU-UHFFFAOYSA-N;
-MW          336.711;      // g/mol
+MW          336.7199;      // g/mol
 Tc          772.15;      // K
 Pc          50.086;      // bar
 omega       0.1834;      // -

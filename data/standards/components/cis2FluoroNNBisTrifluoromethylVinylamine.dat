@@ -6,7 +6,7 @@
 name        cis2FluoroNNBisTrifluoromethylVinylamine;
 formula     C4H2F7N;
 InChIKey    YCPWXYQPDKNNHJ-UPHRSURJSA-N;
-MW          197.053;      // g/mol
+MW          197.0558;      // g/mol
 Tc          498.49;      // K
 Pc          29.893;      // bar
 omega       0.4353;      // -

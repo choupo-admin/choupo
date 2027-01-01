@@ -7,7 +7,7 @@ name        jodgorgosaeure;
 formula     C9H9I2NO3;
 CAS         66-02-4;
 InChIKey    NYPYHUZRZVSYKL-UHFFFAOYSA-N;
-MW          432.975;      // g/mol 
+MW          432.9839;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

@@ -6,7 +6,7 @@
 name        difluoroDifluorochloromethylAmine;
 formula     CClF4N;
 InChIKey    NLMHABPAWPTMMR-UHFFFAOYSA-N;
-MW          137.460;      // g/mol
+MW          137.4616;      // g/mol
 Tc          370.87;      // K
 Pc          43.626;      // bar
 omega       0.3091;      // -

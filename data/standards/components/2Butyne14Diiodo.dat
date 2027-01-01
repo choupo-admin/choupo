@@ -7,7 +7,7 @@ name        2Butyne14Diiodo;
 formula     C4H4I2;
 CAS         116529-73-8;
 InChIKey    COJDINJLLPTTSL-UHFFFAOYSA-N;
-MW          305.876;      // g/mol
+MW          305.8849;      // g/mol
 Tc          766.72;      // K
 Pc          45.286;      // bar
 omega       0.2154;      // -

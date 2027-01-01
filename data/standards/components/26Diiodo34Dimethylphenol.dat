@@ -7,7 +7,7 @@ name        26Diiodo34Dimethylphenol;
 formula     C8H8I2O;
 CAS         62778-18-1;
 InChIKey    KCDDWJSZNYLVEK-UHFFFAOYSA-N;
-MW          373.951;      // g/mol
+MW          373.9599;      // g/mol
 Tc          982.83;      // K
 Pc          39.308;      // bar
 omega       0.6152;      // -

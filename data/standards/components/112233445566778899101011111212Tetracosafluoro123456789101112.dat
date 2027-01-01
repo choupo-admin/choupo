@@ -7,7 +7,7 @@ name        112233445566778899101011111212Tetracosafluoro123456789101112;
 formula     C20F24;
 CAS         32936-99-5;
 InChIKey    ZYGDWGSSKZNUEX-UHFFFAOYSA-N;
-MW          696.172;      // g/mol 
+MW          696.1817;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

@@ -33,6 +33,7 @@
 
 name        leucine;
 formula     C6H13NO2;
+InChIKey    ROHFNLRQFUQHCH-YFKPBYRVSA-N;
 MW          131.175;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

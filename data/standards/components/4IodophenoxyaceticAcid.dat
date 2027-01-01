@@ -7,7 +7,7 @@ name        4IodophenoxyaceticAcid;
 formula     C8H7IO3;
 CAS         1878-94-0;
 InChIKey    RKORKXFKXYYHAQ-UHFFFAOYSA-N;
-MW          278.041;      // g/mol
+MW          278.0455;      // g/mol
 Tc          928.85;      // K
 Pc          38.104;      // bar
 omega       0.8167;      // -

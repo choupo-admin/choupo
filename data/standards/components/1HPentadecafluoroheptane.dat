@@ -6,7 +6,7 @@
 name        1HPentadecafluoroheptane;
 formula     C7HF15;
 InChIKey    HBZVXKDQRIQMCW-UHFFFAOYSA-N;
-MW          370.055;      // g/mol
+MW          370.0610;      // g/mol
 Tc          487.71;      // K
 Pc          16.755;      // bar
 omega       0.5827;      // -

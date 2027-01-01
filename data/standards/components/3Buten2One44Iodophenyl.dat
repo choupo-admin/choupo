@@ -7,7 +7,7 @@ name        3Buten2One44Iodophenyl;
 formula     C10H9IO;
 CAS         18175-21-8;
 InChIKey    RNZRSAAJEHQBKM-NSCUHMNNSA-N;
-MW          272.081;      // g/mol
+MW          272.0855;      // g/mol
 Tc          868.67;      // K
 Pc          31.955;      // bar
 omega       0.5267;      // -

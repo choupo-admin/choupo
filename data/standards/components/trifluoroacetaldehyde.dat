@@ -7,7 +7,7 @@ name        trifluoroacetaldehyde;
 formula     C2HF3O;
 CAS         75-90-1;
 InChIKey    JVTSHOJDBRTPHD-UHFFFAOYSA-N;
-MW          98.023;      // g/mol
+MW          98.0242;      // g/mol
 Tc          372.90;      // K
 Pc          47.431;      // bar
 omega       0.3342;      // -

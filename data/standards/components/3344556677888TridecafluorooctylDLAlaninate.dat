@@ -6,7 +6,7 @@
 name        3344556677888TridecafluorooctylDLAlaninate;
 formula     C11H10F13NO2;
 InChIKey    AZZQMVWWPKZXAK-UHFFFAOYSA-N;
-MW          435.180;      // g/mol
+MW          435.1852;      // g/mol
 Tc          628.27;      // K
 Pc          13.975;      // bar
 omega       0.9162;      // -

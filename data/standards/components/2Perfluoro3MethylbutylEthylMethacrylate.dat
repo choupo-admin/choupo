@@ -7,7 +7,7 @@ name        2Perfluoro3MethylbutylEthylMethacrylate;
 formula     C11H9F11O2;
 CAS         65195-44-0;
 InChIKey    JTEKNLSWXJADLG-UHFFFAOYSA-N;
-MW          382.169;      // g/mol
+MW          382.1734;      // g/mol
 Tc          621.60;      // K
 Pc          14.546;      // bar
 omega       0.7482;      // -

@@ -6,7 +6,7 @@
 name        223344555Nonafluoropentan1Ol;
 formula     C5H3F9O;
 InChIKey    PJRIQFXPYMVWOU-UHFFFAOYSA-N;
-MW          250.060;      // g/mol
+MW          250.0636;      // g/mol
 Tc          523.31;      // K
 Pc          26.708;      // bar
 omega       0.8354;      // -

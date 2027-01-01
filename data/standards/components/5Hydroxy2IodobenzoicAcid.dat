@@ -7,7 +7,7 @@ name        5Hydroxy2IodobenzoicAcid;
 formula     C7H5IO3;
 CAS         57772-57-3;
 InChIKey    QTYOSOIAZLKAGU-UHFFFAOYSA-N;
-MW          264.014;      // g/mol 
+MW          264.0185;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

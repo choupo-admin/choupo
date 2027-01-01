@@ -7,7 +7,7 @@ name        4Iodo1Butene;
 formula     C4H7I;
 CAS         7766-51-0;
 InChIKey    VUSYNHBKPCGGCI-UHFFFAOYSA-N;
-MW          182.0;      // g/mol
+MW          182.0045;      // g/mol
 Tc          590.00;      // K
 Pc          39.956;      // bar
 omega       0.2358;      // -

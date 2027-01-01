@@ -31,6 +31,7 @@
 
 name        threonine;
 formula     C4H9NO3;
+InChIKey    AYFVYJQAPQTCCC-GBXIJSLDSA-N;
 MW          119.120;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

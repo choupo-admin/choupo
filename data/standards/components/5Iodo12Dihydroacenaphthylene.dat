@@ -7,7 +7,7 @@ name        5Iodo12Dihydroacenaphthylene;
 formula     C12H9I;
 CAS         6861-64-9;
 InChIKey    UBYOMLSMSGFXOY-UHFFFAOYSA-N;
-MW          280.104;      // g/mol
+MW          280.1085;      // g/mol
 Tc          908.47;      // K
 Pc          33.684;      // bar
 omega       0.5143;      // -

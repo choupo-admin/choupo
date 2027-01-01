@@ -7,7 +7,7 @@ name        14Diiodooctafluorobutane;
 formula     C4F8I2;
 CAS         375-50-8;
 InChIKey    JILAKKYYZPDQBE-UHFFFAOYSA-N;
-MW          453.828;      // g/mol
+MW          453.8402;      // g/mol
 Tc          662.79;      // K
 Pc          26.846;      // bar
 omega       0.3680;      // -

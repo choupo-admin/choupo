@@ -7,7 +7,7 @@ name        1Iodobicyclo221Heptane;
 formula     C7H11I;
 CAS         930-80-3;
 InChIKey    USKGOFKHICIEEW-UHFFFAOYSA-N;
-MW          222.065;      // g/mol
+MW          222.0695;      // g/mol
 Tc          725.25;      // K
 Pc          39.956;      // bar
 omega       0.2555;      // -

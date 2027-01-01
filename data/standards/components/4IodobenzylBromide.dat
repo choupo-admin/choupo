@@ -7,7 +7,7 @@ name        4IodobenzylBromide;
 formula     C7H6BrI;
 CAS         16004-15-2;
 InChIKey    BQTRMYJYYNQQGK-UHFFFAOYSA-N;
-MW          296.929;      // g/mol
+MW          296.9335;      // g/mol
 Tc          820.98;      // K
 Pc          42.887;      // bar
 omega       0.4103;      // -

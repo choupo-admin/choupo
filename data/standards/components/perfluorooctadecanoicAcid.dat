@@ -7,7 +7,7 @@ name        perfluorooctadecanoicAcid;
 formula     C18HF35O2;
 CAS         16517-11-6;
 InChIKey    ZTSDOGSKTICNPQ-UHFFFAOYSA-N;
-MW          914.134;      // g/mol
+MW          914.1481;      // g/mol
 Tc          838.27;      // K
 Pc          5.923;      // bar
 omega       0.3916;      // -

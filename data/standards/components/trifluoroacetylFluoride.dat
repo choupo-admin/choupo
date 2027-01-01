@@ -6,7 +6,7 @@
 name        trifluoroacetylFluoride;
 formula     C2F4O;
 InChIKey    DCEPGADSNJKOJK-UHFFFAOYSA-N;
-MW          116.013;      // g/mol
+MW          116.0146;      // g/mol
 Tc          322.08;      // K
 Pc          43.974;      // bar
 omega       0.3629;      // -

@@ -7,7 +7,7 @@ name        2356Tetrafluoro4TrifluoromethylAniline;
 formula     C7H2F7N;
 CAS         651-83-2;
 InChIKey    FJOACTZFMHZHSC-UHFFFAOYSA-N;
-MW          233.086;      // g/mol
+MW          233.0888;      // g/mol
 Tc          647.98;      // K
 Pc          28.505;      // bar
 omega       0.7319;      // -

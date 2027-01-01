@@ -7,7 +7,7 @@ name        3Perfluoro5Methylhexyl2HydroxypropylMethacrylate;
 formula     C14H11F15O3;
 CAS         16083-81-1;
 InChIKey    RPDBRTLKDYJCCE-UHFFFAOYSA-N;
-MW          512.209;      // g/mol
+MW          512.2150;      // g/mol
 Tc          777.77;      // K
 Pc          11.475;      // bar
 omega       1.0476;      // -

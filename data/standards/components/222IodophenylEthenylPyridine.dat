@@ -7,7 +7,7 @@ name        222IodophenylEthenylPyridine;
 formula     C13H10IN;
 CAS         6772-85-6;
 InChIKey    WRQGEDHMZRDHGA-UHFFFAOYSA-N;
-MW          307.13;      // g/mol 
+MW          307.1345;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

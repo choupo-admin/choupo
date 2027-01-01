@@ -7,7 +7,7 @@ name        1Propanol333TrifluoroBis22Trifluoromethyl;
 formula     C5H3F9O;
 CAS         14117-17-0;
 InChIKey    IOOVIIUXHLMNFE-UHFFFAOYSA-N;
-MW          250.06;      // g/mol
+MW          250.0636;      // g/mol
 Tc          517.14;      // K
 Pc          26.708;      // bar
 omega       0.8354;      // -

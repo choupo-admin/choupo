@@ -7,7 +7,7 @@ name        ethylHeptafluorobutyrate;
 formula     C6H5F7O2;
 CAS         356-27-4;
 InChIKey    JVHJRIQPDBCRRE-UHFFFAOYSA-N;
-MW          242.090;      // g/mol
+MW          242.0928;      // g/mol
 Tc          510.37;      // K
 Pc          23.865;      // bar
 omega       0.5578;      // -

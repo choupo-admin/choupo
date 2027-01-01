@@ -7,7 +7,7 @@ name        ethyl3Iodobut2Enoate;
 formula     C6H9IO2;
 CAS         34450-62-9;
 InChIKey    LTFHTHBCTYXEAD-UHFFFAOYSA-N;
-MW          240.036;      // g/mol
+MW          240.0405;      // g/mol
 Tc          713.30;      // K
 Pc          32.504;      // bar
 omega       0.4343;      // -

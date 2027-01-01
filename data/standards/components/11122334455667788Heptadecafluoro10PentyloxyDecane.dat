@@ -6,7 +6,7 @@
 name        11122334455667788Heptadecafluoro10PentyloxyDecane;
 formula     C15H15F17O;
 InChIKey    VSPRWLMPBFXTLG-UHFFFAOYSA-N;
-MW          534.250;      // g/mol
+MW          534.2569;      // g/mol
 Tc          635.91;      // K
 Pc          9.250;      // bar
 omega       0.7775;      // -

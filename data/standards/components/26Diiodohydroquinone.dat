@@ -7,7 +7,7 @@ name        26Diiodohydroquinone;
 formula     C6H4I2O2;
 CAS         1955-21-1;
 InChIKey    TXLWEPPRCDCHRB-UHFFFAOYSA-N;
-MW          361.896;      // g/mol 
+MW          361.9049;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

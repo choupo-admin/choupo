@@ -7,7 +7,7 @@ name        2Perfluoro7MethyloctylEthylAcrylate;
 formula     C14H7F19O2;
 CAS         15577-26-1;
 InChIKey    QGIJZPXLSMRDCW-UHFFFAOYSA-N;
-MW          568.17;      // g/mol
+MW          568.1777;      // g/mol
 Tc          659.44;      // K
 Pc          9.772;      // bar
 omega       0.8110;      // -

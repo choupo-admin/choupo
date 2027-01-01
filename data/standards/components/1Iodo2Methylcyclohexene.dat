@@ -7,7 +7,7 @@ name        1Iodo2Methylcyclohexene;
 formula     C7H11I;
 CAS         40648-08-6;
 InChIKey    YPYNZJFLYQQPLF-UHFFFAOYSA-N;
-MW          222.065;      // g/mol
+MW          222.0695;      // g/mol
 Tc          734.11;      // K
 Pc          35.942;      // bar
 omega       0.2940;      // -

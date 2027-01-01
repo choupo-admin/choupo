@@ -7,7 +7,7 @@ name        ethyl3Iodopropanoate;
 formula     C5H9IO2;
 CAS         6414-69-3;
 InChIKey    KZTNQOAFISZIEI-UHFFFAOYSA-N;
-MW          228.025;      // g/mol
+MW          228.0295;      // g/mol
 Tc          674.92;      // K
 Pc          33.999;      // bar
 omega       0.4482;      // -

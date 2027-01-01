@@ -7,7 +7,7 @@ name        ethylPerfluoroheptanoate;
 formula     C9H5F13O2;
 CAS         41430-70-0;
 InChIKey    ZESCSNXJAROIJS-UHFFFAOYSA-N;
-MW          392.111;      // g/mol
+MW          392.1162;      // g/mol
 Tc          564.94;      // K
 Pc          15.403;      // bar
 omega       0.7282;      // -

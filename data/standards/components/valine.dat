@@ -33,6 +33,7 @@
 
 name        valine;
 formula     C5H11NO2;
+InChIKey    KZSNJWFQEVHDMF-BYPYZUCNSA-N;
 MW          117.148;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

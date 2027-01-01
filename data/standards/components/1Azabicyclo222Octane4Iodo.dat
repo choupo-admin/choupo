@@ -7,7 +7,7 @@ name        1Azabicyclo222Octane4Iodo;
 formula     C7H12IN;
 CAS         27701-90-2;
 InChIKey    KLPGPCRMPAELML-UHFFFAOYSA-N;
-MW          237.08;      // g/mol
+MW          237.0845;      // g/mol
 Tc          738.17;      // K
 Pc          41.570;      // bar
 omega       0.3374;      // -

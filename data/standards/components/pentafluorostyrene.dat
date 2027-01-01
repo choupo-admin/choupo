@@ -7,7 +7,7 @@ name        pentafluorostyrene;
 formula     C8H3F5;
 CAS         653-34-9;
 InChIKey    LVJZCPNIJXVIAT-UHFFFAOYSA-N;
-MW          194.102;      // g/mol
+MW          194.1040;      // g/mol
 Tc          596.45;      // K
 Pc          27.326;      // bar
 omega       0.5555;      // -

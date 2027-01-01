@@ -6,7 +6,7 @@
 name        11DihydroperfluoropropylMethylEther;
 formula     C4H5F5O;
 InChIKey    ZYAMKYAPIQPWQR-UHFFFAOYSA-N;
-MW          164.073;      // g/mol
+MW          164.0750;      // g/mol
 Tc          469.31;      // K
 Pc          30.659;      // bar
 omega       0.3720;      // -

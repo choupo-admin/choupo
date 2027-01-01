@@ -6,7 +6,7 @@
 name        1122333HeptafluoroNSulfinyl1Propanamine;
 formula     C3F7NOS;
 InChIKey    KEHMNNVWVFVLRH-UHFFFAOYSA-N;
-MW          231.085;      // g/mol
+MW          231.0878;      // g/mol
 Tc          461.04;      // K
 Pc          32.100;      // bar
 omega       0.5466;      // -

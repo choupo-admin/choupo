@@ -7,7 +7,7 @@ name        pentafluoropropylIodide;
 formula     C3H2F5I;
 CAS         354-69-8;
 InChIKey    HENALDZJQYAUBN-UHFFFAOYSA-N;
-MW          259.939;      // g/mol
+MW          259.9455;      // g/mol
 Tc          527.16;      // K
 Pc          33.999;      // bar
 omega       0.2978;      // -

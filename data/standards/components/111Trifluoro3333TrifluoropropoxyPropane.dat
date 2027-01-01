@@ -7,7 +7,7 @@ name        111Trifluoro3333TrifluoropropoxyPropane;
 formula     C6H8F6O;
 CAS         674-65-7;
 InChIKey    IWDSRIHZWYDMFC-UHFFFAOYSA-N;
-MW          210.117;      // g/mol
+MW          210.1194;      // g/mol
 Tc          550.63;      // K
 Pc          23.959;      // bar
 omega       0.5271;      // -

@@ -7,7 +7,7 @@ name        345TriiodobenzoicAcid;
 formula     C7H3I3O2;
 CAS         2338-20-7;
 InChIKey    UCBKDZNMPMBJAB-UHFFFAOYSA-N;
-MW          499.799;      // g/mol 
+MW          499.8124;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

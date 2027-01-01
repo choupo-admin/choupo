@@ -7,7 +7,7 @@ name        octafluoroadipicAcid;
 formula     C6H2F8O4;
 CAS         336-08-3;
 InChIKey    AXRSOGFYDSXLQX-UHFFFAOYSA-N;
-MW          290.062;      // g/mol
+MW          290.0652;      // g/mol
 Tc          787.77;      // K
 Pc          27.701;      // bar
 omega       1.1626;      // -

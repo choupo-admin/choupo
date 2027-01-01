@@ -7,7 +7,7 @@ name        pyridine212IodophenylEthenyl;
 formula     C13H10IN;
 CAS         74309-57-2;
 InChIKey    MLPQTSJYPKZDLN-UHFFFAOYSA-N;
-MW          307.13;      // g/mol
+MW          307.1345;      // g/mol
 Tc          992.43;      // K
 Pc          31.106;      // bar
 omega       0.5184;      // -

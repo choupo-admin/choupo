@@ -6,7 +6,7 @@
 name        11122Pentafluoro31122TetrafluoroethoxyPropane;
 formula     C5H3F9O;
 InChIKey    RPSFZSRVLPIAMN-UHFFFAOYSA-N;
-MW          250.060;      // g/mol
+MW          250.0636;      // g/mol
 Tc          473.01;      // K
 Pc          22.440;      // bar
 omega       0.5293;      // -

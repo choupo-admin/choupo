@@ -6,7 +6,7 @@
 name        11122334455Undecafluoro5Methoxypentane;
 formula     C6H3F11O;
 InChIKey    FBPBXYQMWDFSOE-UHFFFAOYSA-N;
-MW          300.067;      // g/mol
+MW          300.0714;      // g/mol
 Tc          490.05;      // K
 Pc          20.456;      // bar
 omega       0.5172;      // -

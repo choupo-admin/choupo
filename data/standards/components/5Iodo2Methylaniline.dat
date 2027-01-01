@@ -7,7 +7,7 @@ name        5Iodo2Methylaniline;
 formula     C7H8IN;
 CAS         83863-33-6;
 InChIKey    IOEHXNCBPIBDBZ-UHFFFAOYSA-N;
-MW          233.048;      // g/mol
+MW          233.0525;      // g/mol
 Tc          826.51;      // K
 Pc          41.409;      // bar
 omega       0.4601;      // -

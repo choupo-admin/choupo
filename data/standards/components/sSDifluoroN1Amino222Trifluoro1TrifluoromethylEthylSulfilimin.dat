@@ -6,7 +6,7 @@
 name        sSDifluoroN1Amino222Trifluoro1TrifluoromethylEthylSulfilimin;
 formula     C3H2F8N2S;
 InChIKey    SLLVNTRBEBIUGT-UHFFFAOYSA-N;
-MW          250.107;      // g/mol
+MW          250.1102;      // g/mol
 Tb          343.34;      // K
 HvapTb      30202.2;      // J/mol
 vaporPressure

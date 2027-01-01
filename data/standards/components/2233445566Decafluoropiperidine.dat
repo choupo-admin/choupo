@@ -6,7 +6,7 @@
 name        2233445566Decafluoropiperidine;
 formula     C5HF10N;
 InChIKey    AHIRIHAOKOBOLK-UHFFFAOYSA-N;
-MW          265.050;      // g/mol
+MW          265.0540;      // g/mol
 Tc          502.49;      // K
 Pc          30.024;      // bar
 omega       0.4934;      // -

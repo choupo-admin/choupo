@@ -6,7 +6,7 @@
 name        23Difluoro2Trifluoromethyl2HAzirine;
 formula     C3F5N;
 InChIKey    GDWLOIPDHPKSST-UHFFFAOYSA-N;
-MW          145.030;      // g/mol
+MW          145.0320;      // g/mol
 Tc          371.59;      // K
 Pc          43.569;      // bar
 omega       0.3602;      // -

@@ -7,7 +7,7 @@ name        1234Tetrafluorobenzene;
 formula     C6H2F4;
 CAS         551-62-2;
 InChIKey    SOZFIIXUNAKEJP-UHFFFAOYSA-N;
-MW          150.074;      // g/mol
+MW          150.0756;      // g/mol
 Tc          531.87;      // K
 Pc          35.096;      // bar
 omega       0.4223;      // -

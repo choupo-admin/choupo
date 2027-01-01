@@ -7,7 +7,7 @@ name        24Difluoroiodobenzene;
 formula     C6H3F2I;
 CAS         2265-93-2;
 InChIKey    YKLDMAPEGQYZRT-UHFFFAOYSA-N;
-MW          239.986;      // g/mol
+MW          239.9913;      // g/mol
 Tc          696.61;      // K
 Pc          38.819;      // bar
 omega       0.3546;      // -

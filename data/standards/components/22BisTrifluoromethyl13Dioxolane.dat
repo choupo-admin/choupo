@@ -7,7 +7,7 @@ name        22BisTrifluoromethyl13Dioxolane;
 formula     C5H4F6O2;
 CAS         1765-26-0;
 InChIKey    PQNNUQKDERZMPQ-UHFFFAOYSA-N;
-MW          210.073;      // g/mol
+MW          210.0754;      // g/mol
 Tc          541.43;      // K
 Pc          33.684;      // bar
 omega       0.4349;      // -

@@ -7,7 +7,7 @@ name        3Amino246TriiodobenzoicAcid;
 formula     C7H4I3NO2;
 CAS         3119-15-1;
 InChIKey    QMQFFHSJUJDRPG-UHFFFAOYSA-N;
-MW          514.814;      // g/mol 
+MW          514.8274;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

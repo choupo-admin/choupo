@@ -7,7 +7,7 @@ name        1Chloro11333Pentafluoropropane;
 formula     C3H2ClF5;
 CAS         460-92-4;
 InChIKey    LLJWABOOFANACB-UHFFFAOYSA-N;
-MW          168.489;      // g/mol
+MW          168.4910;      // g/mol
 Tc          454.79;      // K
 Pc          33.412;      // bar
 omega       0.3086;      // -

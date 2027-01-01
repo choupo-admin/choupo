@@ -7,7 +7,7 @@ name        333Trifluoro1Propanol;
 formula     C3H5F3O;
 CAS         2240-88-2;
 InChIKey    HDBGBTNNPRCVND-UHFFFAOYSA-N;
-MW          114.066;      // g/mol
+MW          114.0672;      // g/mol
 Tc          531.56;      // K
 Pc          42.719;      // bar
 omega       0.6889;      // -

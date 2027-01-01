@@ -7,7 +7,7 @@ name        methallylIodide;
 formula     C4H7I;
 CAS         3756-30-7;
 InChIKey    HVSJHYFLAANPJS-UHFFFAOYSA-N;
-MW          182.0;      // g/mol
+MW          182.0045;      // g/mol
 Tc          594.42;      // K
 Pc          40.210;      // bar
 omega       0.2114;      // -

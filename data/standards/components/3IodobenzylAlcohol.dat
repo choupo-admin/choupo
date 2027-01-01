@@ -7,7 +7,7 @@ name        3IodobenzylAlcohol;
 formula     C7H7IO;
 CAS         57455-06-8;
 InChIKey    QGCCNWSXJHGUNL-UHFFFAOYSA-N;
-MW          234.032;      // g/mol
+MW          234.0365;      // g/mol
 Tc          808.24;      // K
 Pc          44.208;      // bar
 omega       0.7594;      // -

@@ -6,7 +6,7 @@
 name        2Chloro111Trifluoro2DifluoromethoxyEthane;
 formula     C3H2ClF5O;
 InChIKey    PIWKPBJCKXDKJR-UHFFFAOYSA-N;
-MW          184.488;      // g/mol
+MW          184.4900;      // g/mol
 Tc          471.87;      // K
 Pc          32.653;      // bar
 omega       0.4148;      // -

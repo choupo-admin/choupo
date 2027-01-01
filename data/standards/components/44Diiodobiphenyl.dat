@@ -7,7 +7,7 @@ name        44Diiodobiphenyl;
 formula     C12H8I2;
 CAS         3001-15-8;
 InChIKey    GPYDMVZCPRONLW-UHFFFAOYSA-N;
-MW          405.996;      // g/mol 
+MW          406.0049;      // g/mol 
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 idealGasHeatCapacity
 {

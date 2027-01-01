@@ -7,7 +7,7 @@ name        13Dichloro112233Hexafluoropropane;
 formula     C3Cl2F6;
 CAS         662-01-1;
 InChIKey    JETINLPZEWINFD-UHFFFAOYSA-N;
-MW          220.921;      // g/mol
+MW          220.9234;      // g/mol
 Tc          456.84;      // K
 Pc          31.106;      // bar
 omega       0.3257;      // -

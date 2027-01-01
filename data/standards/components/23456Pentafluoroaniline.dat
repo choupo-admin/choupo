@@ -7,7 +7,7 @@ name        23456Pentafluoroaniline;
 formula     C6H2F5N;
 CAS         771-60-8;
 InChIKey    NOXLGCOSAFGMDV-UHFFFAOYSA-N;
-MW          183.079;      // g/mol
+MW          183.0810;      // g/mol
 Tc          558.80;      // K
 Pc          34.359;      // bar
 omega       0.6654;      // -

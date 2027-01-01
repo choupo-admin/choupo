@@ -7,7 +7,7 @@ name        223344556677888PentadecafluorooctylAcrylate;
 formula     C11H5F15O2;
 CAS         307-98-2;
 InChIKey    YSQGYEYXKXGAQA-UHFFFAOYSA-N;
-MW          454.129;      // g/mol
+MW          454.1350;      // g/mol
 Tc          601.94;      // K
 Pc          13.042;      // bar
 omega       0.7815;      // -

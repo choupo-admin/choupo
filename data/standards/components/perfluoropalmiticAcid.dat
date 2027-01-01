@@ -7,7 +7,7 @@ name        perfluoropalmiticAcid;
 formula     C16HF31O2;
 CAS         67905-19-5;
 InChIKey    OJMBMWRMTMHMSZ-UHFFFAOYSA-N;
-MW          814.12;      // g/mol
+MW          814.1325;      // g/mol
 Tc          785.31;      // K
 Pc          7.017;      // bar
 omega       0.6259;      // -

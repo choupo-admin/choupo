@@ -6,7 +6,7 @@
 name        4Chloro112233Hexafluorocyclobutane;
 formula     C4HClF6;
 InChIKey    IDWBKVPBXORSNS-UHFFFAOYSA-N;
-MW          198.490;      // g/mol
+MW          198.4924;      // g/mol
 Tc          474.74;      // K
 Pc          33.881;      // bar
 omega       0.3306;      // -

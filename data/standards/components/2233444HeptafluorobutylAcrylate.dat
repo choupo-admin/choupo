@@ -7,7 +7,7 @@ name        2233444HeptafluorobutylAcrylate;
 formula     C7H5F7O2;
 CAS         424-64-6;
 InChIKey    PLXOUIVCSUBZIX-UHFFFAOYSA-N;
-MW          254.101;      // g/mol
+MW          254.1038;      // g/mol
 Tc          547.26;      // K
 Pc          22.654;      // bar
 omega       0.5823;      // -

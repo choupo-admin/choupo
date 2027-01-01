@@ -7,7 +7,7 @@ name        exoNorbornylIodide;
 formula     C7H11I;
 CAS         30983-85-8;
 InChIKey    IUXVGOYYSBDCSW-UHFFFAOYSA-N;
-MW          222.065;      // g/mol
+MW          222.0695;      // g/mol
 Tc          708.69;      // K
 Pc          36.290;      // bar
 omega       0.2695;      // -

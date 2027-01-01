@@ -6,7 +6,7 @@
 name        222TrifluoroNMethylNTrifluoromethylThioEthanimidamide;
 formula     C4H4F6N2S;
 InChIKey    BMRSVIHUVDTZBK-UHFFFAOYSA-N;
-MW          226.138;      // g/mol
+MW          226.1404;      // g/mol
 Tb          390.36;      // K
 HvapTb      35244.4;      // J/mol
 vaporPressure

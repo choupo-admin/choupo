@@ -6,7 +6,7 @@
 name        perfluorotriethylamine;
 formula     C6F15N;
 InChIKey    CBEFDCMSEZEGCX-UHFFFAOYSA-N;
-MW          371.043;      // g/mol
+MW          371.0490;      // g/mol
 Tc          455.85;      // K
 Pc          18.000;      // bar
 omega       0.6269;      // -

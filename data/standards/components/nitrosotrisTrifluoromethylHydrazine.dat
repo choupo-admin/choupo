@@ -6,7 +6,7 @@
 name        nitrosotrisTrifluoromethylHydrazine;
 formula     C3F9N3O;
 InChIKey    DPSPAWDLMXSZSA-UHFFFAOYSA-N;
-MW          265.035;      // g/mol
+MW          265.0386;      // g/mol
 Tc          443.48;      // K
 Pc          28.414;      // bar
 omega       0.7253;      // -

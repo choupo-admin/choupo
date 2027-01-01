@@ -6,7 +6,7 @@
 name        111233Hexafluoro3Methoxypropane;
 formula     C4H4F6O;
 InChIKey    PKMXTDVNDDDCSY-UHFFFAOYSA-N;
-MW          182.063;      // g/mol
+MW          182.0654;      // g/mol
 Tc          477.58;      // K
 Pc          29.441;      // bar
 omega       0.3971;      // -

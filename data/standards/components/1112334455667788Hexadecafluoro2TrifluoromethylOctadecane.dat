@@ -6,7 +6,7 @@
 name        1112334455667788Hexadecafluoro2TrifluoromethylOctadecane;
 formula     C19H21F19;
 InChIKey    XBGRRDRCCOSSAD-UHFFFAOYSA-N;
-MW          610.339;      // g/mol
+MW          610.3467;      // g/mol
 Tc          684.23;      // K
 Pc          7.203;      // bar
 omega       0.6609;      // -

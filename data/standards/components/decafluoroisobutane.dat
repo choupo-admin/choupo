@@ -7,7 +7,7 @@ name        decafluoroisobutane;
 formula     C4F10;
 CAS         354-92-7;
 InChIKey    COQIQRBKEGPRSG-UHFFFAOYSA-N;
-MW          238.024;      // g/mol
+MW          238.0280;      // g/mol
 Tc          388.32;      // K
 Pc          25.611;      // bar
 omega       0.3888;      // -

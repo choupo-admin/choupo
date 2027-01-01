@@ -7,7 +7,7 @@ name        1Butene4Iodo2Methyl;
 formula     C5H9I;
 CAS         53750-52-0;
 InChIKey    WOMUECWVNKNZEP-UHFFFAOYSA-N;
-MW          196.027;      // g/mol
+MW          196.0315;      // g/mol
 Tc          615.24;      // K
 Pc          35.728;      // bar
 omega       0.2565;      // -

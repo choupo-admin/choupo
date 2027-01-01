@@ -6,7 +6,7 @@
 name        nEthylPerfluorooctaneSulfonamide;
 formula     C10H6F17NO2S;
 InChIKey    CCEKAJIANROZEO-UHFFFAOYSA-N;
-MW          527.189;      // g/mol
+MW          527.1959;      // g/mol
 Tb          504.89;      // K
 HvapTb      52523.9;      // J/mol
 vaporPressure

@@ -6,7 +6,7 @@
 name        bisTrifluoromethylChlorophosphine;
 formula     C2ClF6P;
 InChIKey    SLPNGGHOLGPULH-UHFFFAOYSA-N;
-MW          204.434;      // g/mol
+MW          204.4362;      // g/mol
 Tb          297.01;      // K
 HvapTb      26969.9;      // J/mol
 vaporPressure

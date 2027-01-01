@@ -7,7 +7,7 @@ name        ethylPentafluoropropionate;
 formula     C5H5F5O2;
 CAS         426-65-3;
 InChIKey    DBOFMRQAMAZKQY-UHFFFAOYSA-N;
-MW          192.083;      // g/mol
+MW          192.0850;      // g/mol
 Tc          512.72;      // K
 Pc          28.293;      // bar
 omega       0.4924;      // -

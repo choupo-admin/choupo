@@ -6,7 +6,7 @@
 name        perfluorotriglyme;
 formula     C8F18O4;
 InChIKey    AVSJNFOUJLIQJM-UHFFFAOYSA-N;
-MW          502.048;      // g/mol
+MW          502.0553;      // g/mol
 Tc          481.79;      // K
 Pc          13.596;      // bar
 omega       0.8770;      // -

@@ -7,7 +7,7 @@ name        hcfc124;
 formula     C2HClF4;
 CAS         2837-89-0;
 InChIKey    BOUGCJDAQLKBQH-UHFFFAOYSA-N;
-MW          136.472;      // g/mol
+MW          136.4736;      // g/mol
 Tc          397.41;      // K
 Pc          39.062;      // bar
 omega       0.2698;      // -

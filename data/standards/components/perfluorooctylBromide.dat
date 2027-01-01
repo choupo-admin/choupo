@@ -7,7 +7,7 @@ name        perfluorooctylBromide;
 formula     C8BrF17;
 CAS         423-55-2;
 InChIKey    WTWWXOGTJWMJHI-UHFFFAOYSA-N;
-MW          498.958;      // g/mol
+MW          498.9649;      // g/mol
 Tc          544.86;      // K
 Pc          15.623;      // bar
 omega       0.6915;      // -

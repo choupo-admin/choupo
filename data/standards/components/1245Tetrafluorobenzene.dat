@@ -7,7 +7,7 @@ name        1245Tetrafluorobenzene;
 formula     C6H2F4;
 CAS         327-54-8;
 InChIKey    SDXUIOOHCIQXRP-UHFFFAOYSA-N;
-MW          150.074;      // g/mol
+MW          150.0756;      // g/mol
 Tc          522.33;      // K
 Pc          35.096;      // bar
 omega       0.4223;      // -

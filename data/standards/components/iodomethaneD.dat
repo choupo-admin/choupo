@@ -8,7 +8,7 @@ formula     CH2DI;
 CAS         992-96-1;
 InChIKey    INQOMBQAUSQDDS-MICDWDOJSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          142.941;      // g/mol 
+MW          142.9456;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

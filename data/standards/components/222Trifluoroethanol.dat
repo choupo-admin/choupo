@@ -7,7 +7,7 @@ name        222Trifluoroethanol;
 formula     C2H3F3O;
 CAS         75-89-8;
 InChIKey    RHQDFWAXVIIEBN-UHFFFAOYSA-N;
-MW          100.039;      // g/mol
+MW          100.0402;      // g/mol
 Tc          499.55;      // K
 Pc          48.630;      // bar
 omega       0.6363;      // -

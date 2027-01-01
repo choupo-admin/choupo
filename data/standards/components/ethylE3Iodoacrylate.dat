@@ -7,7 +7,7 @@ name        ethylE3Iodoacrylate;
 formula     C5H7IO2;
 CAS         31930-37-7;
 InChIKey    AELYFQSZXFFNGP-ONEGZZNKSA-N;
-MW          226.009;      // g/mol
+MW          226.0135;      // g/mol
 Tc          689.67;      // K
 Pc          36.159;      // bar
 omega       0.4125;      // -

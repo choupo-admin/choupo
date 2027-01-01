@@ -6,7 +6,7 @@
 name        1112233Heptafluorobutane;
 formula     C4H3F7;
 InChIKey    DUAKCVSNUIDZMC-UHFFFAOYSA-N;
-MW          184.054;      // g/mol
+MW          184.0568;      // g/mol
 Tc          425.75;      // K
 Pc          28.905;      // bar
 omega       0.3170;      // -

@@ -6,7 +6,7 @@
 name        fluoroperoxyformicAcidTrifluoromethylEster;
 formula     C2F4O3;
 InChIKey    JPPORSLGHUJZMU-UHFFFAOYSA-N;
-MW          148.011;      // g/mol
+MW          148.0126;      // g/mol
 Tc          371.33;      // K
 Pc          39.906;      // bar
 omega       0.4628;      // -

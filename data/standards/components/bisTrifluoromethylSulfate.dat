@@ -6,7 +6,7 @@
 name        bisTrifluoromethylSulfate;
 formula     C2F6O4S;
 InChIKey    MMDWADBMLTVCDB-UHFFFAOYSA-N;
-MW          234.066;      // g/mol
+MW          234.0684;      // g/mol
 Tb          305.15;      // K
 HvapTb      27944.0;      // J/mol
 vaporPressure

@@ -7,7 +7,7 @@ name        methaneChlorotriiodo;
 formula     CClI3;
 CAS         14349-82-7;
 InChIKey    NHPRHZOZGKPNLB-UHFFFAOYSA-N;
-MW          428.161;      // g/mol
+MW          428.1744;      // g/mol
 Tc          866.26;      // K
 Pc          51.166;      // bar
 omega       0.1735;      // -

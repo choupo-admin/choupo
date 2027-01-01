@@ -6,7 +6,7 @@
 name        1112233Heptafluoropropane;
 formula     C3HF7;
 InChIKey    UKACHOXRXFQJFN-UHFFFAOYSA-N;
-MW          170.027;      // g/mol
+MW          170.0298;      // g/mol
 Tc          379.20;      // K
 Pc          31.740;      // bar
 omega       0.3324;      // -

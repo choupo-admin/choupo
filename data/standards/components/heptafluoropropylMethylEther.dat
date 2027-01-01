@@ -7,7 +7,7 @@ name        heptafluoropropylMethylEther;
 formula     C4H3F7O;
 CAS         375-03-1;
 InChIKey    NOPJRYAFUXTDLX-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          444.34;      // K
 Pc          28.384;      // bar
 omega       0.3887;      // -

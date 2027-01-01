@@ -7,7 +7,7 @@ name        33444Pentafluorobutan1Ol;
 formula     C4H5F5O;
 CAS         54949-74-5;
 InChIKey    JPMHUDBOKDBBLG-UHFFFAOYSA-N;
-MW          164.073;      // g/mol
+MW          164.0750;      // g/mol
 Tc          514.19;      // K
 Pc          34.725;      // bar
 omega       0.7568;      // -

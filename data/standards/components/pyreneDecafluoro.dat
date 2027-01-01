@@ -7,7 +7,7 @@ name        pyreneDecafluoro;
 formula     C16F10;
 CAS         1493-68-1;
 InChIKey    ZRQXDCFMDRAOSA-UHFFFAOYSA-N;
-MW          382.156;      // g/mol
+MW          382.1600;      // g/mol
 Tc          871.45;      // K
 Pc          17.303;      // bar
 omega       1.1413;      // -

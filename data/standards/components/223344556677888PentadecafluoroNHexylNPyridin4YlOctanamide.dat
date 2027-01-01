@@ -6,7 +6,7 @@
 name        223344556677888PentadecafluoroNHexylNPyridin4YlOctanamide;
 formula     C19H17F15N2O;
 InChIKey    QPLOCFDMHFYHMD-UHFFFAOYSA-N;
-MW          574.328;      // g/mol
+MW          574.3340;      // g/mol
 Tc          755.38;      // K
 Pc          9.821;      // bar
 omega       0.9171;      // -

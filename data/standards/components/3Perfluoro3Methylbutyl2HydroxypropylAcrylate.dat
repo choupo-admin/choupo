@@ -7,7 +7,7 @@ name        3Perfluoro3Methylbutyl2HydroxypropylAcrylate;
 formula     C11H9F11O3;
 CAS         16083-76-4;
 InChIKey    UMWCHHTXFDYJDZ-UHFFFAOYSA-N;
-MW          398.168;      // g/mol
+MW          398.1724;      // g/mol
 Tc          716.41;      // K
 Pc          15.660;      // bar
 omega       1.1249;      // -

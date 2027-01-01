@@ -7,7 +7,7 @@ name        brn1757471;
 formula     C5H7F5O2;
 CAS         337-28-0;
 InChIKey    CPCMQYHVJRQUGX-UHFFFAOYSA-N;
-MW          194.099;      // g/mol
+MW          194.1010;      // g/mol
 Tc          563.32;      // K
 Pc          30.796;      // bar
 omega       0.8568;      // -

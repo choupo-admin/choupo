@@ -6,7 +6,7 @@
 name        z111444Hexafluorobut2Ene;
 formula     C4H2F6;
 InChIKey    NLOLSXYRJFEOTA-UPHRSURJSA-N;
-MW          164.048;      // g/mol
+MW          164.0504;      // g/mol
 Tc          444.46;      // K
 Pc          28.980;      // bar
 omega       0.3855;      // -

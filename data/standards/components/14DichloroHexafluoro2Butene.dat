@@ -6,7 +6,7 @@
 name        14DichloroHexafluoro2Butene;
 formula     C4Cl2F6;
 InChIKey    AERQHTTXGFFYIB-UHFFFAOYSA-N;
-MW          232.932;      // g/mol
+MW          232.9344;      // g/mol
 Tc          507.59;      // K
 Pc          29.345;      // bar
 omega       0.3818;      // -

@@ -7,7 +7,7 @@ name        anthraceneDecafluoro;
 formula     C14F10;
 CAS         1580-19-4;
 InChIKey    SYVNSELUWFDWOQ-UHFFFAOYSA-N;
-MW          358.134;      // g/mol
+MW          358.1380;      // g/mol
 Tc          802.63;      // K
 Pc          18.016;      // bar
 omega       1.0480;      // -

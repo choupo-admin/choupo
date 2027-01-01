@@ -7,7 +7,7 @@ name        methaneBromodifluoroiodo;
 formula     CBrF2I;
 CAS         753-66-2;
 InChIKey    CKZUZARCDKMQIT-UHFFFAOYSA-N;
-MW          256.811;      // g/mol
+MW          256.8163;      // g/mol
 Tc          599.62;      // K
 Pc          55.858;      // bar
 omega       0.2489;      // -

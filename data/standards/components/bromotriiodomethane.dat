@@ -7,7 +7,7 @@ name        bromotriiodomethane;
 formula     CBrI3;
 CAS         558-16-7;
 InChIKey    SVGXPROWWXKVKR-UHFFFAOYSA-N;
-MW          472.615;      // g/mol
+MW          472.6284;      // g/mol
 Tc          909.03;      // K
 Pc          59.907;      // bar
 omega       0.2298;      // -

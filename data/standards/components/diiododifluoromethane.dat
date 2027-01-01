@@ -7,7 +7,7 @@ name        diiododifluoromethane;
 formula     CF2I2;
 CAS         1184-76-5;
 InChIKey    SOEBNUZZZSSRNB-UHFFFAOYSA-N;
-MW          303.807;      // g/mol
+MW          303.8167;      // g/mol
 Tc          648.37;      // K
 Pc          48.971;      // bar
 omega       0.1822;      // -

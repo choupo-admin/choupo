@@ -7,7 +7,7 @@ name        1112233445566778899101011111212131314141515161616Tetratriaco;
 formula     C16F34;
 CAS         355-49-7;
 InChIKey    AQPUCGPFMVEJGS-UHFFFAOYSA-N;
-MW          838.108;      // g/mol
+MW          838.1217;      // g/mol
 Tc          617.05;      // K
 Pc          6.313;      // bar
 omega       0.5496;      // -

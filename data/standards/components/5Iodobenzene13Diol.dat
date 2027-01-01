@@ -7,7 +7,7 @@ name        5Iodobenzene13Diol;
 formula     C6H5IO2;
 CAS         64339-43-1;
 InChIKey    PZDUQDUNYLFCCD-UHFFFAOYSA-N;
-MW          236.004;      // g/mol
+MW          236.0085;      // g/mol
 Tc          899.39;      // K
 Pc          70.974;      // bar
 omega       0.7280;      // -

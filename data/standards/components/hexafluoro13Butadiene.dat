@@ -6,7 +6,7 @@
 name        hexafluoro13Butadiene;
 formula     C4F6;
 InChIKey    LGPPATCNSOSOQH-UHFFFAOYSA-N;
-MW          162.032;      // g/mol
+MW          162.0344;      // g/mol
 Tc          402.32;      // K
 Pc          32.728;      // bar
 omega       0.3722;      // -

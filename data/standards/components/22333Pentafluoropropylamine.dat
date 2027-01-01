@@ -7,7 +7,7 @@ name        22333Pentafluoropropylamine;
 formula     C3H4F5N;
 CAS         422-03-7;
 InChIKey    DPQNQLKPUVWGHE-UHFFFAOYSA-N;
-MW          149.062;      // g/mol
+MW          149.0640;      // g/mol
 Tc          486.54;      // K
 Pc          37.362;      // bar
 omega       0.4172;      // -

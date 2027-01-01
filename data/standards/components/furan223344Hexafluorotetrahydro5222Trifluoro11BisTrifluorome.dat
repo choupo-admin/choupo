@@ -7,7 +7,7 @@ name        furan223344Hexafluorotetrahydro5222Trifluoro11BisTrifluorome;
 formula     C8HF15O;
 CAS         71302-72-2;
 InChIKey    PCNHGPSESDZSRB-UHFFFAOYSA-N;
-MW          398.065;      // g/mol
+MW          398.0710;      // g/mol
 Tc          515.58;      // K
 Pc          17.684;      // bar
 omega       0.6372;      // -

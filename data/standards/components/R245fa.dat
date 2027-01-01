@@ -15,6 +15,7 @@ name        R245fa;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C3F5H3;
+InChIKey    MSSNHSVIGIHOJA-UHFFFAOYSA-N;
 CAS         460-73-1;
 
 MW          134.0479;        // kg/kmol  [CoolProp]
@@ -122,8 +123,23 @@ uniquac
     q   2.9558;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.954055;
+        B     1231.636;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  288.1;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je200854k"; }
     uniquac
     {
         origin        predicted;

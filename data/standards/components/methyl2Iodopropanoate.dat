@@ -7,7 +7,7 @@ name        methyl2Iodopropanoate;
 formula     C4H7IO2;
 CAS         56905-18-1;
 InChIKey    BALADIHEPAEKQJ-UHFFFAOYSA-N;
-MW          213.998;      // g/mol
+MW          214.0025;      // g/mol
 Tc          659.65;      // K
 Pc          38.531;      // bar
 omega       0.3665;      // -

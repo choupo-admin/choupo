@@ -7,7 +7,7 @@ name        1TertButyl4Iodobenzene;
 formula     C10H13I;
 CAS         35779-04-5;
 InChIKey    WQVIVQDHNKQWTM-UHFFFAOYSA-N;
-MW          260.114;      // g/mol
+MW          260.1185;      // g/mol
 Tc          804.80;      // K
 Pc          28.750;      // bar
 omega       0.3395;      // -

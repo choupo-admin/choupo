@@ -7,7 +7,7 @@ name        1122TetrahydroperfluoroeicosylAcrylate;
 formula     C23H7F37O2;
 CAS         65104-64-5;
 InChIKey    FXIGCVJVDAFVIC-UHFFFAOYSA-N;
-MW          1018.233;      // g/mol
+MW          1018.2479;      // g/mol
 Tc          878.76;      // K
 Pc          4.523;      // bar
 omega       0.0490;      // -

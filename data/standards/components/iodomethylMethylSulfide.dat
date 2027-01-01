@@ -7,7 +7,7 @@ name        iodomethylMethylSulfide;
 formula     C2H5IS;
 CAS         43034-68-0;
 InChIKey    LXXKITJEFGLJNW-UHFFFAOYSA-N;
-MW          188.022;      // g/mol
+MW          188.0265;      // g/mol
 Tc          645.23;      // K
 Pc          49.944;      // bar
 omega       0.2282;      // -

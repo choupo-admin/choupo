@@ -7,7 +7,7 @@ name        35BisTrifluoromethylStyrene;
 formula     C10H6F6;
 CAS         349-59-7;
 InChIKey    LFICVUCVPKKPFF-UHFFFAOYSA-N;
-MW          240.146;      // g/mol
+MW          240.1484;      // g/mol
 Tc          626.04;      // K
 Pc          23.406;      // bar
 omega       0.5122;      // -

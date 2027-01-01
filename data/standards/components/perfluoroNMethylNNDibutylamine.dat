@@ -6,7 +6,7 @@
 name        perfluoroNMethylNNDibutylamine;
 formula     C9F21N;
 InChIKey    PSJKAILWKIKKNU-UHFFFAOYSA-N;
-MW          521.064;      // g/mol
+MW          521.0725;      // g/mol
 Tc          515.09;      // K
 Pc          12.243;      // bar
 omega       0.7577;      // -

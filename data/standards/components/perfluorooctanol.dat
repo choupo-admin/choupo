@@ -7,7 +7,7 @@ name        perfluorooctanol;
 formula     C8H3F15O;
 CAS         307-30-2;
 InChIKey    PJDOLCGOTSNFJM-UHFFFAOYSA-N;
-MW          400.081;      // g/mol
+MW          400.0870;      // g/mol
 Tc          563.26;      // K
 Pc          16.852;      // bar
 omega       0.9770;      // -

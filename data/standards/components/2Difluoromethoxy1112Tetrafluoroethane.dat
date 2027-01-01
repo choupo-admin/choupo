@@ -6,7 +6,7 @@
 name        2Difluoromethoxy1112Tetrafluoroethane;
 formula     C3H2F6O;
 InChIKey    DPYMFVXJLLWWEU-UHFFFAOYSA-N;
-MW          168.036;      // g/mol
+MW          168.0384;      // g/mol
 Tc          428.04;      // K
 Pc          32.357;      // bar
 omega       0.4141;      // -

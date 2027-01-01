@@ -8,6 +8,7 @@
 
 name        dichloroacetylChloride;
 CAS         79-36-7;
+InChIKey    FBCCMZVIWNDFMO-UHFFFAOYSA-N;
 formula     C2HCl3O;      // counted from the ChemSep v8.3 structure formula "CHCl2COCl" (derived 2026-09-03; reproduces MW to 0.006 %)
 reviewStatus interim;
 MW          147.3877;      // kg/kmol [origin=ChemSep v8.3]
@@ -120,8 +121,19 @@ uniquac
     q   3.1187;
 }
 
+surfaceTension
+{
+    A     0.062045129;
+    B     0;
+    Tc    591.89;
+    n     0.861336;
+    Tmin  200.0;
+    Tmax  384.7;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

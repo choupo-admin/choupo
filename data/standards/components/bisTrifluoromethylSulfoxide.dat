@@ -6,7 +6,7 @@
 name        bisTrifluoromethylSulfoxide;
 formula     C2F6OS;
 InChIKey    OCOTWWSGPAHHQW-UHFFFAOYSA-N;
-MW          186.069;      // g/mol
+MW          186.0714;      // g/mol
 Tb          289.41;      // K
 HvapTb      26177.0;      // J/mol
 vaporPressure

@@ -6,7 +6,7 @@
 name        octafluoro1TrifluoromethylPyrrolidine;
 formula     C5F11N;
 InChIKey    HKCSZKHGTPOXKS-UHFFFAOYSA-N;
-MW          283.040;      // g/mol
+MW          283.0444;      // g/mol
 Tc          436.33;      // K
 Pc          26.570;      // bar
 omega       0.5268;      // -

@@ -6,7 +6,7 @@
 name        nBromoTrisTrifluoromethylHydrazine;
 formula     C3BrF9N2;
 InChIKey    GBKFHTGWTBGMCX-UHFFFAOYSA-N;
-MW          314.933;      // g/mol
+MW          314.9366;      // g/mol
 Tc          459.90;      // K
 Pc          31.245;      // bar
 omega       0.6282;      // -

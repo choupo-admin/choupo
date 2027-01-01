@@ -7,7 +7,7 @@ name        333Trifluoropropanal;
 formula     C3H3F3O;
 CAS         460-40-2;
 InChIKey    UTMIEQASUFFADK-UHFFFAOYSA-N;
-MW          112.05;      // g/mol
+MW          112.0512;      // g/mol
 Tc          466.26;      // K
 Pc          41.731;      // bar
 omega       0.3823;      // -

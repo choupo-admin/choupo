@@ -7,7 +7,7 @@ name        pentafluorophenylTrifluoroacetate;
 formula     C8F8O2;
 CAS         14533-84-7;
 InChIKey    VCQURUZYYSOUHP-UHFFFAOYSA-N;
-MW          280.07;      // g/mol
+MW          280.0732;      // g/mol
 Tc          642.14;      // K
 Pc          23.428;      // bar
 omega       0.8116;      // -

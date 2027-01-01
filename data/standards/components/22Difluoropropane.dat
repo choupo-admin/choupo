@@ -7,7 +7,7 @@ name        22Difluoropropane;
 formula     C3H6F2;
 CAS         420-45-1;
 InChIKey    YZXSQDNPKVBDOG-UHFFFAOYSA-N;
-MW          80.077;      // g/mol
+MW          80.0778;      // g/mol
 Tc          419.35;      // K
 Pc          40.210;      // bar
 omega       0.1868;      // -

@@ -6,7 +6,7 @@
 name        2Bromo333TrifluoroNNBisTrifluoromethylPropylamine;
 formula     C5H3BrF9N;
 InChIKey    JXWQWHPOUXXHFO-UHFFFAOYSA-N;
-MW          327.972;      // g/mol
+MW          327.9756;      // g/mol
 Tc          508.83;      // K
 Pc          25.741;      // bar
 omega       0.6303;      // -

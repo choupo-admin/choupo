@@ -6,7 +6,7 @@
 name        perfluoroNNDimethylVinylamine;
 formula     C4F9N;
 InChIKey    WZASSYDMYUZHRC-UHFFFAOYSA-N;
-MW          233.033;      // g/mol
+MW          233.0366;      // g/mol
 Tc          381.77;      // K
 Pc          27.440;      // bar
 omega       0.4967;      // -

@@ -6,7 +6,7 @@
 name        octadecafluoro19BisTrifluoromethoxyNonane;
 formula     C11F24O2;
 InChIKey    RCYPMLSOAPOKSK-UHFFFAOYSA-N;
-MW          620.071;      // g/mol
+MW          620.0807;      // g/mol
 Tc          529.59;      // K
 Pc          9.895;      // bar
 omega       0.8016;      // -

@@ -7,7 +7,7 @@ name        3Perfluorohexyl2HydroxypropylAcrylate;
 formula     C12H9F13O3;
 CAS         127377-12-2;
 InChIKey    GEEMGMOJBUUPBY-UHFFFAOYSA-N;
-MW          448.175;      // g/mol
+MW          448.1802;      // g/mol
 Tc          733.20;      // K
 Pc          13.779;      // bar
 omega       1.1128;      // -

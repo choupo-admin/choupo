@@ -6,7 +6,7 @@
 name        diBisTrifluoromethylPhosphinoSulfide;
 formula     C4F12P2S;
 InChIKey    ULASFWIFQPWNDN-UHFFFAOYSA-N;
-MW          370.028;      // g/mol
+MW          370.0324;      // g/mol
 Tb          388.76;      // K
 HvapTb      34717.3;      // J/mol
 vaporPressure

@@ -7,7 +7,7 @@ name        perfluorocyclopentane;
 formula     C5F10;
 CAS         376-77-2;
 InChIKey    PWMJXZJISGDARB-UHFFFAOYSA-N;
-MW          250.035;      // g/mol
+MW          250.0390;      // g/mol
 Tc          427.02;      // K
 Pc          28.444;      // bar
 omega       0.4055;      // -

@@ -6,7 +6,7 @@
 name        tetrafluoroethene;
 formula     C2F4;
 InChIKey    BFKJFAAPBSQJPD-UHFFFAOYSA-N;
-MW          100.014;      // g/mol
+MW          100.0156;      // g/mol
 Tc          308.19;      // K
 Pc          42.831;      // bar
 omega       0.2535;      // -

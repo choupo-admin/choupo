@@ -34,6 +34,7 @@
 
 name        cysteine;
 formula     C3H7NO2S;
+InChIKey    XUJNEKJLAYXESH-REOHCLBHSA-N;
 MW          121.154;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

@@ -8,6 +8,7 @@
 
 name        transDecahydronaphthalene;
 CAS         493-02-7;
+InChIKey    NNBZCPXTIHJBJL-MGCOHNPYSA-N;
 formula     C10H18;      // counted from the ChemSep v8.3 structure formula "(CH2)4CHCH(CH2)4" (derived 2026-09-03; reproduces MW to 0.003 %)
 reviewStatus interim;
 MW          138.2499;      // kg/kmol [origin=ChemSep v8.3]
@@ -106,8 +107,21 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+Tm          242.71;      // K
+surfaceTension
+{
+    A     0.062482077;
+    B     0;
+    Tc    709.74;
+    n     1.33477;
+    Tmin  242.7;
+    Tmax  461.3;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2007.01.029"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        definition;

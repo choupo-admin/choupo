@@ -7,7 +7,7 @@ name        hexacosafluoro13TrifluoromethylMyristicAcid;
 formula     C15HF29O2;
 CAS         18024-09-4;
 InChIKey    FQAXLPZGSQABMD-UHFFFAOYSA-N;
-MW          764.113;      // g/mol
+MW          764.1247;      // g/mol
 Tc          761.55;      // K
 Pc          7.682;      // bar
 omega       0.7264;      // -

@@ -7,7 +7,7 @@ name        24Hexadiyne111666Hexafluoro;
 formula     C6F6;
 CAS         10524-09-1;
 InChIKey    IUMBVSOABSWHBN-UHFFFAOYSA-N;
-MW          186.054;      // g/mol
+MW          186.0564;      // g/mol
 Tc          520.35;      // K
 Pc          34.359;      // bar
 omega       0.2714;      // -

@@ -7,7 +7,7 @@ name        methylPerfluorodecanoate;
 formula     C11H3F19O2;
 CAS         307-79-9;
 InChIKey    QJFHNYDPNSFJMR-UHFFFAOYSA-N;
-MW          528.105;      // g/mol
+MW          528.1127;      // g/mol
 Tc          587.18;      // K
 Pc          11.468;      // bar
 omega       0.7943;      // -

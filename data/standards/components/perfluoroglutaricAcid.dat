@@ -7,7 +7,7 @@ name        perfluoroglutaricAcid;
 formula     C5H2F6O4;
 CAS         376-73-8;
 InChIKey    CCUWGJDGLACFQT-UHFFFAOYSA-N;
-MW          240.055;      // g/mol
+MW          240.0574;      // g/mol
 Tc          777.21;      // K
 Pc          33.297;      // bar
 omega       1.1136;      // -

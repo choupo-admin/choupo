@@ -7,7 +7,7 @@ name        111Trifluoro2Propanol;
 formula     C3H5F3O;
 CAS         374-01-6;
 InChIKey    GILIYJDBJZWGBG-UHFFFAOYSA-N;
-MW          114.066;      // g/mol
+MW          114.0672;      // g/mol
 Tc          497.32;      // K
 Pc          43.169;      // bar
 omega       0.6515;      // -

@@ -7,7 +7,7 @@ name        perfluorododecylIodide;
 formula     C12F25I;
 CAS         307-60-8;
 InChIKey    WBYCUETVRCXUPE-UHFFFAOYSA-N;
-MW          745.982;      // g/mol
+MW          745.9965;      // g/mol
 Tc          635.54;      // K
 Pc          9.244;      // bar
 omega       0.7205;      // -

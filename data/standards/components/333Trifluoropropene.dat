@@ -7,7 +7,7 @@ name        333Trifluoropropene;
 formula     C3H3F3;
 CAS         677-21-4;
 InChIKey    FDMFUZHCIRHGRG-UHFFFAOYSA-N;
-MW          96.051;      // g/mol
+MW          96.0522;      // g/mol
 Tc          386.12;      // K
 Pc          40.058;      // bar
 omega       0.2163;      // -

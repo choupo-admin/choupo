@@ -31,6 +31,7 @@
 
 name        tryptophan;
 formula     C11H12N2O2;
+InChIKey    QIVBCDIJIAJPQS-VIFPVBQESA-N;
 MW          204.229;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

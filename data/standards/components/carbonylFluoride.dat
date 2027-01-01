@@ -6,7 +6,7 @@
 name        carbonylFluoride;
 formula     CF2O;
 InChIKey    IYRWEQXVUNLMAY-UHFFFAOYSA-N;
-MW          66.006;      // g/mol
+MW          66.0068;      // g/mol
 Tc          284.70;      // K
 Pc          55.609;      // bar
 omega       0.3000;      // -

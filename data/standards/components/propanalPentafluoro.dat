@@ -7,7 +7,7 @@ name        propanalPentafluoro;
 formula     C3HF5O;
 CAS         422-06-0;
 InChIKey    IRPGOXJVTQTAAN-UHFFFAOYSA-N;
-MW          148.03;      // g/mol
+MW          148.0320;      // g/mol
 Tc          454.06;      // K
 Pc          38.151;      // bar
 omega       0.3987;      // -

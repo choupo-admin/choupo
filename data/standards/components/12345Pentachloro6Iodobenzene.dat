@@ -7,7 +7,7 @@ name        12345Pentachloro6Iodobenzene;
 formula     C6Cl5I;
 CAS         16478-18-5;
 InChIKey    JUOZURBHPHLQGX-UHFFFAOYSA-N;
-MW          376.216;      // g/mol
+MW          376.2205;      // g/mol
 Tc          951.32;      // K
 Pc          32.840;      // bar
 omega       0.5336;      // -

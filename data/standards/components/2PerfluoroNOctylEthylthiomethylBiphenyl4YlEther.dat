@@ -6,7 +6,7 @@
 name        2PerfluoroNOctylEthylthiomethylBiphenyl4YlEther;
 formula     C23H15F17OS;
 InChIKey    ARLKMZWFNVIKLA-UHFFFAOYSA-N;
-MW          662.398;      // g/mol
+MW          662.4049;      // g/mol
 Tc          783.02;      // K
 Pc          8.691;      // bar
 omega       0.8215;      // -

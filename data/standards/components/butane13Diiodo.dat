@@ -7,7 +7,7 @@ name        butane13Diiodo;
 formula     C4H8I2;
 CAS         18371-24-9;
 InChIKey    ZFMSVHPAOMPMMF-UHFFFAOYSA-N;
-MW          309.908;      // g/mol
+MW          309.9169;      // g/mol
 Tc          726.71;      // K
 Pc          37.271;      // bar
 omega       0.2717;      // -

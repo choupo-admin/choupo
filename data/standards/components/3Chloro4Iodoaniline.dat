@@ -7,7 +7,7 @@ name        3Chloro4Iodoaniline;
 formula     C6H5ClIN;
 CAS         135050-44-1;
 InChIKey    ONZHMGRKWJMTDE-UHFFFAOYSA-N;
-MW          253.463;      // g/mol
+MW          253.4675;      // g/mol
 Tc          851.25;      // K
 Pc          44.742;      // bar
 omega       0.4711;      // -

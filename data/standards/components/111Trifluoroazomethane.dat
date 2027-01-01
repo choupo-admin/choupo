@@ -6,7 +6,7 @@
 name        111Trifluoroazomethane;
 formula     C2H3F3N2;
 InChIKey    VAZQAOKQZRYCIN-UHFFFAOYSA-N;
-MW          112.054;      // g/mol
+MW          112.0552;      // g/mol
 Tc          401.78;      // K
 Pc          31.280;      // bar
 omega       0.3157;      // -

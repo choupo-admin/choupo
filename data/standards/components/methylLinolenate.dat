@@ -15,6 +15,7 @@ name        methylLinolenate;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C19H32O2;
+InChIKey    DVWSXZIHSUZZKJ-YSTUJMKBSA-N;
 CAS         301-00-8;
 
 MW          292.4562;        // kg/kmol  [CoolProp]
@@ -89,8 +90,33 @@ uniquac
     q   10.3768;
 }
 
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4869356;
+        D     -0.00128162;
+        E     0;
+        Tmin  230.0;
+        Tmax  601.7;
+    }
+}
+surfaceTension
+{
+    A     0.05642486;
+    B     0;
+    Tc    925.70;
+    n     1.52261;
+    Tmin  230.0;
+    Tmax  601.7;
+}
+
 provenance
 {
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

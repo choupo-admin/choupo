@@ -7,7 +7,7 @@ name        perfluoro13Dimethylcyclohexane;
 formula     C8F16;
 CAS         335-27-3;
 InChIKey    LOQGSOTUHASIHI-UHFFFAOYSA-N;
-MW          400.056;      // g/mol
+MW          400.0625;      // g/mol
 Tc          496.83;      // K
 Pc          17.985;      // bar
 omega       0.5908;      // -

@@ -7,7 +7,7 @@ name        2HydroxyethylIodoacetate;
 formula     C4H7IO3;
 CAS         63906-36-5;
 InChIKey    FOIIJWYEDSCAHL-UHFFFAOYSA-N;
-MW          229.997;      // g/mol
+MW          230.0015;      // g/mol
 Tc          733.70;      // K
 Pc          42.887;      // bar
 omega       0.8935;      // -

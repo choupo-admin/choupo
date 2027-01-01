@@ -6,7 +6,7 @@
 name        nitrilotrisBisTrifluoromethylPhosphine;
 formula     C6F18NP3;
 InChIKey    XJMBZZVRTMMFFR-UHFFFAOYSA-N;
-MW          520.959;      // g/mol
+MW          520.9655;      // g/mol
 Tb          417.15;      // K
 HvapTb      37330.6;      // J/mol
 vaporPressure

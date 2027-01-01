@@ -6,7 +6,7 @@
 name        perfluoroMethoxycyclopentane;
 formula     C6F12O;
 InChIKey    OALQPCQBLVEAHW-UHFFFAOYSA-N;
-MW          316.041;      // g/mol
+MW          316.0458;      // g/mol
 Tc          455.47;      // K
 Pc          23.588;      // bar
 omega       0.5459;      // -

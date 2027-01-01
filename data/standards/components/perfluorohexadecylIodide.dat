@@ -7,7 +7,7 @@ name        perfluorohexadecylIodide;
 formula     C16F33I;
 CAS         355-50-0;
 InChIKey    LEILRZKFWLKYCT-UHFFFAOYSA-N;
-MW          946.01;      // g/mol
+MW          946.0278;      // g/mol
 Tc          713.82;      // K
 Pc          6.387;      // bar
 omega       0.5601;      // -

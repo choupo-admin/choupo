@@ -6,7 +6,7 @@
 name        2Trifluoromethyl3Ethoxydodecafluorohexane;
 formula     C9H5F15O;
 InChIKey    HHBBIOLEJRWIGU-UHFFFAOYSA-N;
-MW          414.108;      // g/mol
+MW          414.1140;      // g/mol
 Tc          521.84;      // K
 Pc          14.337;      // bar
 omega       0.6701;      // -

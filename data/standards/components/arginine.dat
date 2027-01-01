@@ -38,6 +38,7 @@
 
 name        arginine;
 formula     C6H14N4O2;
+InChIKey    ODKSFYDXXFIFQN-BYPYZUCNSA-N;
 MW          174.204;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

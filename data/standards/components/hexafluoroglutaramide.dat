@@ -7,7 +7,7 @@ name        hexafluoroglutaramide;
 formula     C5H4F6N2O2;
 CAS         507-68-6;
 InChIKey    WBOGURVAQVCKGX-UHFFFAOYSA-N;
-MW          238.087;      // g/mol
+MW          238.0894;      // g/mol
 Tc          743.66;      // K
 Pc          35.814;      // bar
 omega       0.9535;      // -

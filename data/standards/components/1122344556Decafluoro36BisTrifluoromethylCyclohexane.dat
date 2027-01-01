@@ -7,7 +7,7 @@ name        1122344556Decafluoro36BisTrifluoromethylCyclohexane;
 formula     C8F16;
 CAS         374-77-6;
 InChIKey    LYMIGLGNHPPIQP-UHFFFAOYSA-N;
-MW          400.056;      // g/mol
+MW          400.0625;      // g/mol
 Tc          485.51;      // K
 Pc          17.985;      // bar
 omega       0.5908;      // -

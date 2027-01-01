@@ -7,7 +7,7 @@ name        ethyl444Trifluoro3TrifluoromethylCrotonate;
 formula     C7H6F6O2;
 CAS         1513-60-6;
 InChIKey    CULZFNOUPBWSIZ-UHFFFAOYSA-N;
-MW          236.111;      // g/mol
+MW          236.1134;      // g/mol
 Tc          564.25;      // K
 Pc          23.565;      // bar
 omega       0.5859;      // -

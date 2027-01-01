@@ -7,7 +7,7 @@ name        2Pentene1114555Heptafluoro3Pentafluoroethyl24BisTrifluoromet;
 formula     C9F18;
 CAS         30320-26-4;
 InChIKey    KJIGYKCIAQBHEL-UHFFFAOYSA-N;
-MW          450.063;      // g/mol
+MW          450.0703;      // g/mol
 Tc          484.25;      // K
 Pc          13.748;      // bar
 omega       0.6726;      // -

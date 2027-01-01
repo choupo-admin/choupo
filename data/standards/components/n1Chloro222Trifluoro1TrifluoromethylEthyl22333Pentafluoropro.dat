@@ -6,7 +6,7 @@
 name        n1Chloro222Trifluoro1TrifluoromethylEthyl22333Pentafluoropro;
 formula     C6HClF11NO;
 InChIKey    QVFDRBFCSBSOSN-UHFFFAOYSA-N;
-MW          347.508;      // g/mol
+MW          347.5124;      // g/mol
 Tc          516.62;      // K
 Pc          21.533;      // bar
 omega       0.7832;      // -

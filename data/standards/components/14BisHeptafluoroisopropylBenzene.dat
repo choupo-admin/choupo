@@ -7,7 +7,7 @@ name        14BisHeptafluoroisopropylBenzene;
 formula     C12H4F14;
 CAS         51114-12-6;
 InChIKey    BPGZBMINTWQDOH-UHFFFAOYSA-N;
-MW          414.136;      // g/mol
+MW          414.1416;      // g/mol
 Tc          621.73;      // K
 Pc          15.140;      // bar
 omega       0.6777;      // -

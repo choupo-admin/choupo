@@ -6,7 +6,7 @@
 name        12BisDifluoromethoxy1122Tetrafluoroethane;
 formula     C4H2F8O2;
 InChIKey    YLKPVUPQPLZCQV-UHFFFAOYSA-N;
-MW          234.042;      // g/mol
+MW          234.0452;      // g/mol
 Tc          460.93;      // K
 Pc          26.516;      // bar
 omega       0.5571;      // -

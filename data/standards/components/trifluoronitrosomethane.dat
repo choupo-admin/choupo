@@ -6,7 +6,7 @@
 name        trifluoronitrosomethane;
 formula     CF3NO;
 InChIKey    PGOMVYSURVZIIW-UHFFFAOYSA-N;
-MW          99.011;      // g/mol
+MW          99.0122;      // g/mol
 Tc          295.47;      // K
 Pc          47.694;      // bar
 omega       0.3453;      // -

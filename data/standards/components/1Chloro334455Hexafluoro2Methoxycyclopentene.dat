@@ -7,7 +7,7 @@ name        1Chloro334455Hexafluoro2Methoxycyclopentene;
 formula     C6H3ClF6O;
 CAS         336-34-5;
 InChIKey    QLPINEFCFXPUSF-UHFFFAOYSA-N;
-MW          240.527;      // g/mol
+MW          240.5294;      // g/mol
 Tc          578.32;      // K
 Pc          28.812;      // bar
 omega       0.4965;      // -

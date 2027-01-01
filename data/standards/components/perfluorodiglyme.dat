@@ -6,7 +6,7 @@
 name        perfluorodiglyme;
 formula     C6F14O3;
 InChIKey    YSGKVOMJRCQYMT-UHFFFAOYSA-N;
-MW          386.035;      // g/mol
+MW          386.0406;      // g/mol
 Tc          447.30;      // K
 Pc          17.939;      // bar
 omega       0.7336;      // -

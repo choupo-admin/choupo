@@ -7,7 +7,7 @@ name        246Tribromoiodobenzene;
 formula     C6H2Br3I;
 CAS         21521-51-7;
 InChIKey    BEUHDGOCAVMIQO-UHFFFAOYSA-N;
-MW          440.694;      // g/mol
+MW          440.6985;      // g/mol
 Tc          977.40;      // K
 Pc          57.132;      // bar
 omega       0.6288;      // -

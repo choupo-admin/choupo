@@ -7,7 +7,7 @@ name        trifluoroaceticAcid;
 formula     C2HF3O2;
 CAS         76-05-1;
 InChIKey    DTQVDTLACAAQTR-UHFFFAOYSA-N;
-MW          114.022;      // g/mol
+MW          114.0232;      // g/mol
 Tc          507.53;      // K
 Pc          48.427;      // bar
 omega       0.5560;      // -

@@ -34,6 +34,7 @@
 
 name        glutamine;
 formula     C5H10N2O3;
+InChIKey    ZDXPYRJPNDTMRX-VKHMYHEASA-N;
 MW          146.146;            // kg/kmol
 
 reviewStatus interim;          // transcribed; not yet read back by a curator

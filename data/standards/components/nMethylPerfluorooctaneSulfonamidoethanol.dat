@@ -6,7 +6,7 @@
 name        nMethylPerfluorooctaneSulfonamidoethanol;
 formula     C11H8F17NO3S;
 InChIKey    PLGACQRCZCVKGK-UHFFFAOYSA-N;
-MW          557.215;      // g/mol
+MW          557.2219;      // g/mol
 Tb          546.78;      // K
 HvapTb      58709.9;      // J/mol
 vaporPressure

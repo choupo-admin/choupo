@@ -6,7 +6,7 @@
 name        e1112333HeptafluoroN222Trifluoro1222TrifluoroethoxyEthyliden;
 formula     C7H2F13NO;
 InChIKey    OZFBXXGKQLTAAI-WKOHNKLBSA-N;
-MW          363.073;      // g/mol
+MW          363.0782;      // g/mol
 Tc          475.41;      // K
 Pc          16.038;      // bar
 omega       0.6855;      // -

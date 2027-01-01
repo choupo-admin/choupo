@@ -21,7 +21,7 @@ groups
     unifacDortmund ( { group CH3; count 1; } { group C; count 1; } { group ACH; count 12; } { group AC; count 3; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
-aliases     ( "4-[1,1-bis(4-hydroxyphenyl)ethyl]phenol" "phenol, 4,4',4''-ethylidynetris-" "4,4',4''-ethylidynetrisphenol" "tris(4-hydroxyphenyl)ethane" "4,4',4''-(ethane-1,1,1-triyl)triphenol" "agn-pc-0cr297" "triphenylmethane derivative, 7" "phenol, 4,4',4''-ethylidynetri-" ""4,4,4""-ethane-1,1,1-triyltriphenol"" ""4,4',4""-ethane-1,1,1-triyltriphenol"" "o215" "phenol, 4,4',4''-ethylidynetri- (8ci)" );
+aliases     ( "4-[1,1-bis(4-hydroxyphenyl)ethyl]phenol" "phenol, 4,4',4''-ethylidynetris-" "4,4',4''-ethylidynetrisphenol" "tris(4-hydroxyphenyl)ethane" "4,4',4''-(ethane-1,1,1-triyl)triphenol" "agn-pc-0cr297" "triphenylmethane derivative, 7" "phenol, 4,4',4''-ethylidynetri-" "4,4,4-ethane-1,1,1-triyltriphenol" "4,4',4-ethane-1,1,1-triyltriphenol" "o215" "phenol, 4,4',4''-ethylidynetri- (8ci)" );
 standardThermochemistry
 {
     origin    predictive;

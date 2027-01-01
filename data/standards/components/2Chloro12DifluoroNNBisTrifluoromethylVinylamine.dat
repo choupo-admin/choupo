@@ -6,7 +6,7 @@
 name        2Chloro12DifluoroNNBisTrifluoromethylVinylamine;
 formula     C4ClF8N;
 InChIKey    YUJFPUUKGJJAMV-UHFFFAOYSA-N;
-MW          249.485;      // g/mol
+MW          249.4882;      // g/mol
 Tc          446.58;      // K
 Pc          27.672;      // bar
 omega       0.4975;      // -

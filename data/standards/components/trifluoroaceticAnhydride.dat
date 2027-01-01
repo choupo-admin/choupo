@@ -6,7 +6,7 @@
 name        trifluoroaceticAnhydride;
 formula     C4F6O3;
 InChIKey    QAEDZJGFFMLHHQ-UHFFFAOYSA-N;
-MW          210.029;      // g/mol
+MW          210.0314;      // g/mol
 Tc          437.76;      // K
 Pc          32.064;      // bar
 omega       0.6351;      // -

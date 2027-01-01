@@ -6,7 +6,7 @@
 name        222Trifluoroethyl1122TetrafluoroethylEther;
 formula     C4H3F7O;
 InChIKey    CWIFAKBLLXGZIC-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          463.89;      // K
 Pc          27.130;      // bar
 omega       0.5013;      // -

@@ -6,7 +6,7 @@
 name        perfluoro1Nitrosopropane;
 formula     C3F7NO;
 InChIKey    GZFDAWWYGPIJCP-UHFFFAOYSA-N;
-MW          199.025;      // g/mol
+MW          199.0278;      // g/mol
 Tc          376.54;      // K
 Pc          31.491;      // bar
 omega       0.4765;      // -

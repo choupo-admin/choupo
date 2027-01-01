@@ -6,7 +6,7 @@
 name        11244Pentafluoro3Trifluoromethyl13ButadiEne;
 formula     C5F8;
 InChIKey    GHWUXRFRFCNVJI-UHFFFAOYSA-N;
-MW          212.039;      // g/mol
+MW          212.0422;      // g/mol
 Tc          408.24;      // K
 Pc          27.269;      // bar
 omega       0.4376;      // -

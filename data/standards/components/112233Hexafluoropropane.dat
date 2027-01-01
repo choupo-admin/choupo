@@ -6,7 +6,7 @@
 name        112233Hexafluoropropane;
 formula     C3H2F6;
 InChIKey    ZXVZGGVDYOBILI-UHFFFAOYSA-N;
-MW          152.037;      // g/mol
+MW          152.0394;      // g/mol
 Tc          418.60;      // K
 Pc          32.992;      // bar
 omega       0.3404;      // -

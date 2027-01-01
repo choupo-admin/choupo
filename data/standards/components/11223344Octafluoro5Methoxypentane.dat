@@ -6,7 +6,7 @@
 name        11223344Octafluoro5Methoxypentane;
 formula     C6H6F8O;
 InChIKey    OHYJUFNURZXEOG-UHFFFAOYSA-N;
-MW          246.097;      // g/mol
+MW          246.1002;      // g/mol
 Tc          546.10;      // K
 Pc          23.920;      // bar
 omega       0.3507;      // -

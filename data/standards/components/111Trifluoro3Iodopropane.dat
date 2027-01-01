@@ -7,7 +7,7 @@ name        111Trifluoro3Iodopropane;
 formula     C3H4F3I;
 CAS         460-37-7;
 InChIKey    ULIYQAUQKZDZOX-UHFFFAOYSA-N;
-MW          223.959;      // g/mol
+MW          223.9647;      // g/mol
 Tc          540.58;      // K
 Pc          37.000;      // bar
 omega       0.2816;      // -

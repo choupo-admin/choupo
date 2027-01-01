@@ -7,7 +7,7 @@ name        chloropentafluoroethane;
 formula     C2ClF5;
 CAS         76-15-3;
 InChIKey    RFCAUADVODFSLZ-UHFFFAOYSA-N;
-MW          154.462;      // g/mol
+MW          154.4640;      // g/mol
 Tc          358.03;      // K
 Pc          37.454;      // bar
 omega       0.2621;      // -

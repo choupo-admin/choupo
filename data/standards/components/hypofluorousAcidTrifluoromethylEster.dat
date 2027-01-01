@@ -6,7 +6,7 @@
 name        hypofluorousAcidTrifluoromethylEster;
 formula     CF4O;
 InChIKey    SMBZJSVIKJMSFP-UHFFFAOYSA-N;
-MW          104.002;      // g/mol
+MW          104.0036;      // g/mol
 Tc          298.41;      // K
 Pc          44.922;      // bar
 omega       0.2692;      // -

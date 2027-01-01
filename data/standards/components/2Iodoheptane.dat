@@ -7,7 +7,7 @@ name        2Iodoheptane;
 formula     C7H15I;
 CAS         18589-29-2;
 InChIKey    QAUTWECDRZFXMN-UHFFFAOYSA-N;
-MW          226.097;      // g/mol
+MW          226.1015;      // g/mol
 Tc          655.33;      // K
 Pc          27.585;      // bar
 omega       0.3688;      // -

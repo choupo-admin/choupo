@@ -8,7 +8,7 @@ formula     C14H6F10Si;
 CAS         10536-62-6;
 InChIKey    PMUJBDOVBQRNLP-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
-MW          392.267;      // g/mol 
+MW          392.2710;      // g/mol 
 // no Joback value: the groups below do not cover the whole molecule
 groups
 {

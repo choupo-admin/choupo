@@ -51,6 +51,7 @@
 
 name        water;
 formula     H2O;
+InChIKey    XLYOFNOQVPJJNP-UHFFFAOYSA-N;
 CAS         7732-18-5;
 
 //  The substance-level fact the SystemClassifier contract requires of every

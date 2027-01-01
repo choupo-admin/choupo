@@ -7,7 +7,7 @@ name        hexafluoro2Butyne;
 formula     C4F6;
 CAS         692-50-2;
 InChIKey    WBCLXFIDEDJGCC-UHFFFAOYSA-N;
-MW          162.032;      // g/mol
+MW          162.0344;      // g/mol
 Tb          243.57;      // K
 HvapTb      22023.6;      // J/mol
 vaporPressure

@@ -6,7 +6,7 @@
 name        pentafluorobenzenethiol;
 formula     C6HF5S;
 InChIKey    UVAMFBJPMUMURT-UHFFFAOYSA-N;
-MW          200.124;      // g/mol
+MW          200.1260;      // g/mol
 Tc          614.36;      // K
 Pc          34.643;      // bar
 omega       0.5534;      // -

@@ -6,7 +6,7 @@
 name        1112233Heptafluoro32233TetrafluoropropoxyPropane;
 formula     C6H3F11O;
 InChIKey    SOERTGBQDRIVMU-UHFFFAOYSA-N;
-MW          300.067;      // g/mol
+MW          300.0714;      // g/mol
 Tc          488.87;      // K
 Pc          20.254;      // bar
 omega       0.5828;      // -

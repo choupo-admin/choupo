@@ -6,7 +6,7 @@
 name        1HUndecafluoropentane;
 formula     C5HF11;
 InChIKey    WXFBZGUXZMEPIR-UHFFFAOYSA-N;
-MW          270.041;      // g/mol
+MW          270.0454;      // g/mol
 Tc          442.51;      // K
 Pc          22.483;      // bar
 omega       0.4614;      // -

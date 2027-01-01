@@ -6,7 +6,7 @@
 name        133445566778899101010HeptadecafluorodecylOxyTetradecane;
 formula     C24H33F17O;
 InChIKey    KHXNUUSSFHMCAX-UHFFFAOYSA-N;
-MW          660.493;      // g/mol
+MW          660.4999;      // g/mol
 Tc          779.51;      // K
 Pc          5.801;      // bar
 omega       0.4158;      // -

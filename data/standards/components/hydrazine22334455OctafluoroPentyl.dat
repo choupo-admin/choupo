@@ -6,7 +6,7 @@
 name        hydrazine22334455OctafluoroPentyl;
 formula     C5H6F8N2;
 InChIKey    UZPAEHFZWPKMIT-UHFFFAOYSA-N;
-MW          246.101;      // g/mol
+MW          246.1042;      // g/mol
 Tc          598.91;      // K
 Pc          27.042;      // bar
 omega       0.7230;      // -

@@ -6,7 +6,7 @@
 name        nTrifluoroacetylSSBisTrifluoromethylSulfoximine;
 formula     C4F9NO2S;
 InChIKey    PUHHYMVGJJVDES-UHFFFAOYSA-N;
-MW          297.091;      // g/mol
+MW          297.0946;      // g/mol
 Tb          345.51;      // K
 HvapTb      28922.1;      // J/mol
 vaporPressure

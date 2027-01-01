@@ -6,7 +6,7 @@
 name        trisPerfluoropentylAmine;
 formula     C15F33N;
 InChIKey    AQZYBQIAUSKCCS-UHFFFAOYSA-N;
-MW          821.106;      // g/mol
+MW          821.1193;      // g/mol
 Tc          598.09;      // K
 Pc          6.712;      // bar
 omega       0.6054;      // -

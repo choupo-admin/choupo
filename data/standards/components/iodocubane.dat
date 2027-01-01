@@ -7,7 +7,7 @@ name        iodocubane;
 formula     C8H7I;
 CAS         74725-77-2;
 InChIKey    DEYQFBOPZRDWKH-UHFFFAOYSA-N;
-MW          230.044;      // g/mol
+MW          230.0485;      // g/mol
 Tc          697.61;      // K
 Pc          39.705;      // bar
 omega       0.3623;      // -

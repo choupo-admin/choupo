@@ -6,7 +6,7 @@
 name        trifluoromethylSulfinylFluoride;
 formula     CF4OS;
 InChIKey    OVRZXQJRDBWYNI-UHFFFAOYSA-N;
-MW          136.062;      // g/mol
+MW          136.0636;      // g/mol
 Tb          262.07;      // K
 HvapTb      23611.6;      // J/mol
 vaporPressure

@@ -6,7 +6,7 @@
 name        111223344Nonafluoro4Propoxybutane;
 formula     C7H7F9O;
 InChIKey    TVOMDPDLBZJPTG-UHFFFAOYSA-N;
-MW          278.114;      // g/mol
+MW          278.1176;      // g/mol
 Tc          499.83;      // K
 Pc          20.001;      // bar
 omega       0.5486;      // -

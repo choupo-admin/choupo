@@ -15,7 +15,7 @@ has      which of solidPhases, hansen the record carries, joined by `|` (what a 
 aliases  the record's other names, joined by `|`
 
 ONE COMPOUND, ONE RECORD.  Two records with the same InChIKey or the same CAS number are refused, except the
-pairs in TWINS, each with its reason; so are two names that differ only in case or punctuation.
+pairs in TWINS, each with its reason; so is a record with no InChIKey that has the formula of another, and so are two names that differ only in case or punctuation.
 """
 import re
 import sys
@@ -46,6 +46,20 @@ def row(path):
             "|".join(n.replace("\t", " ").replace("|", "/") for n in names)]
 
 
+def composition(formula):
+    """the atoms of a formula, whatever the order or the brackets: Ca(OH)2 = CaH2O2"""
+    while "(" in formula:
+        new = re.sub(r"\(([^()]*)\)(\d*)", lambda m: "".join(a + str(int(n or 1) * int(m.group(2) or 1))
+                     for a, n in re.findall(r"([A-Z][a-z]?)(\d*)", m.group(1))), formula)
+        if new == formula:
+            break
+        formula = new
+    atoms = {}
+    for a, n in re.findall(r"([A-Z][a-z]?)(\d*)", formula):
+        atoms[a] = atoms.get(a, 0) + int(n or 1)
+    return tuple(sorted(atoms.items()))
+
+
 def build():
     return [row(p) for p in sorted(COMP.glob("*.dat"))]
 
@@ -59,6 +73,13 @@ def repeats(rows):
                 seen.setdefault(r[col], []).append(r[0])
         out += ["%s %s: %s" % (what, k, ", ".join(v)) for k, v in seen.items()
                 if len(v) > 1 and tuple(sorted(v)) not in TWINS]
+    #  a record with no InChIKey cannot be recognised as a repeat: refused where another record has its formula
+    atoms = {}
+    for r in rows:
+        if r[3]:
+            atoms.setdefault(composition(r[1]), []).append(r[0])
+    out += ["NO InChIKey: %s (%s) has the formula of %s: give it its key" % (r[0], r[1], ", ".join(atoms[composition(r[1])][:3]))
+            for r in rows if not r[3] and "(-[" not in r[1] and composition(r[1]) in atoms]
     #  two names that differ in case or punctuation are one file on Windows and macOS, and one word to a reader
     folded = {}
     for r in rows:

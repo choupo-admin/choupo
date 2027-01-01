@@ -7,7 +7,7 @@ name        octane11Diiodo;
 formula     C8H16I2;
 CAS         66225-22-7;
 InChIKey    DKLWRIQKXIBVIS-UHFFFAOYSA-N;
-MW          366.016;      // g/mol
+MW          366.0249;      // g/mol
 Tc          799.35;      // K
 Pc          24.459;      // bar
 omega       0.4632;      // -

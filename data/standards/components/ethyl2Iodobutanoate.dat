@@ -7,7 +7,7 @@ name        ethyl2Iodobutanoate;
 formula     C6H11IO2;
 CAS         7425-47-0;
 InChIKey    BEKQSWCOHDSDPD-UHFFFAOYSA-N;
-MW          242.052;      // g/mol
+MW          242.0565;      // g/mol
 Tc          699.21;      // K
 Pc          30.762;      // bar
 omega       0.4649;      // -

@@ -7,7 +7,7 @@ name        perfluorotridecane;
 formula     C13F28;
 CAS         376-03-4;
 InChIKey    XJRHWVMSUNRDCA-UHFFFAOYSA-N;
-MW          688.087;      // g/mol
+MW          688.0983;      // g/mol
 Tc          572.53;      // K
 Pc          8.262;      // bar
 omega       0.7053;      // -

@@ -7,7 +7,7 @@ name        heptafluorobutylIodide;
 formula     C4H2F7I;
 CAS         374-98-1;
 InChIKey    AFHPVXVEXINDFS-UHFFFAOYSA-N;
-MW          309.946;      // g/mol
+MW          309.9533;      // g/mol
 Tc          537.06;      // K
 Pc          28.233;      // bar
 omega       0.3618;      // -

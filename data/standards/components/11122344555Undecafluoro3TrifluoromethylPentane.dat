@@ -7,7 +7,7 @@ name        11122344555Undecafluoro3TrifluoromethylPentane;
 formula     C6F14;
 CAS         865-71-4;
 InChIKey    GXSFAIDPYIEIEF-UHFFFAOYSA-N;
-MW          338.038;      // g/mol
+MW          338.0436;      // g/mol
 Tc          446.07;      // K
 Pc          18.740;      // bar
 omega       0.5150;      // -

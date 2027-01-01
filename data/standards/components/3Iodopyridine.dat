@@ -7,7 +7,7 @@ name        3Iodopyridine;
 formula     C5H4IN;
 CAS         1120-90-7;
 InChIKey    XDELKSRGBLWMBA-UHFFFAOYSA-N;
-MW          204.994;      // g/mol
+MW          204.9985;      // g/mol
 Tc          761.37;      // K
 Pc          51.906;      // bar
 omega       0.2891;      // -

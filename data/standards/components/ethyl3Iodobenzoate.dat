@@ -7,7 +7,7 @@ name        ethyl3Iodobenzoate;
 formula     C9H9IO2;
 CAS         58313-23-8;
 InChIKey    POGCXCWRMMXDAQ-UHFFFAOYSA-N;
-MW          276.069;      // g/mol
+MW          276.0735;      // g/mol
 Tc          833.88;      // K
 Pc          31.456;      // bar
 omega       0.5364;      // -

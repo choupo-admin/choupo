@@ -7,7 +7,7 @@ name        1Propyne3Iodo;
 formula     C3H3I;
 CAS         659-86-9;
 InChIKey    WGCICQJXVYFFCA-UHFFFAOYSA-N;
-MW          165.957;      // g/mol
+MW          165.9615;      // g/mol
 Tc          573.96;      // K
 Pc          52.510;      // bar
 omega       0.1502;      // -

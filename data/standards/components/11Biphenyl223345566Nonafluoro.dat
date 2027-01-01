@@ -7,7 +7,7 @@ name        11Biphenyl223345566Nonafluoro;
 formula     C12HF9;
 CAS         5121-88-0;
 InChIKey    OSUMUXITIBIVNW-UHFFFAOYSA-N;
-MW          316.122;      // g/mol
+MW          316.1256;      // g/mol
 Tc          735.08;      // K
 Pc          19.788;      // bar
 omega       0.8929;      // -

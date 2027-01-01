@@ -7,7 +7,7 @@ name        agnPc01vr36;
 formula     C12F22;
 CAS         54471-59-9;
 InChIKey    PGVLJTPBGVZPPG-UHFFFAOYSA-N;
-MW          562.088;      // g/mol
+MW          562.0969;      // g/mol
 Tc          570.93;      // K
 Pc          12.977;      // bar
 omega       0.7574;      // -

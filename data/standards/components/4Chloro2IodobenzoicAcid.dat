@@ -7,7 +7,7 @@ name        4Chloro2IodobenzoicAcid;
 formula     C7H4ClIO2;
 CAS         13421-13-1;
 InChIKey    LRRDANNSUCQNDU-UHFFFAOYSA-N;
-MW          282.457;      // g/mol
+MW          282.4615;      // g/mol
 Tc          940.14;      // K
 Pc          41.144;      // bar
 omega       0.7415;      // -

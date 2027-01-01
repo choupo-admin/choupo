@@ -7,7 +7,7 @@ name        13Dichloro5Iodobenzene;
 formula     C6H3Cl2I;
 CAS         3032-81-3;
 InChIKey    AATPRMRVLQZEHB-UHFFFAOYSA-N;
-MW          272.89;      // g/mol
+MW          272.8945;      // g/mol
 Tc          812.02;      // K
 Pc          39.605;      // bar
 omega       0.3560;      // -

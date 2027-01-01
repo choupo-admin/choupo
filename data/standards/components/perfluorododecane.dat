@@ -7,7 +7,7 @@ name        perfluorododecane;
 formula     C12F26;
 CAS         307-59-5;
 InChIKey    WNZGTRLARPEMIG-UHFFFAOYSA-N;
-MW          638.080;      // g/mol
+MW          638.0905;      // g/mol
 Tc          558.43;      // K
 Pc          9.116;      // bar
 omega       0.7206;      // -

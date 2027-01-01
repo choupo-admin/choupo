@@ -6,7 +6,7 @@
 name        trifluoroethene;
 formula     C2HF3;
 InChIKey    MIZLGWKEZAPEFJ-UHFFFAOYSA-N;
-MW          82.024;      // g/mol
+MW          82.0252;      // g/mol
 Tc          328.60;      // K
 Pc          45.164;      // bar
 omega       0.2256;      // -

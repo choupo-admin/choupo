@@ -7,7 +7,7 @@ name        111Trifluoroacetone;
 formula     C3H3F3O;
 CAS         421-50-1;
 InChIKey    FHUDAMLDXFJHJE-UHFFFAOYSA-N;
-MW          112.050;      // g/mol
+MW          112.0512;      // g/mol
 Tc          436.92;      // K
 Pc          41.144;      // bar
 omega       0.3541;      // -

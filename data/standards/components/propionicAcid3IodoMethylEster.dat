@@ -7,7 +7,7 @@ name        propionicAcid3IodoMethylEster;
 formula     C4H7IO2;
 CAS         5029-66-3;
 InChIKey    YIYZNTTWHIYCOO-UHFFFAOYSA-N;
-MW          213.998;      // g/mol
+MW          214.0025;      // g/mol
 Tc          654.89;      // K
 Pc          38.151;      // bar
 omega       0.3987;      // -

@@ -6,7 +6,7 @@
 name        dichlorohexafluoroCyclobutane;
 formula     C4Cl2F6;
 InChIKey    IKERVPAIKADBFA-UHFFFAOYSA-N;
-MW          232.932;      // g/mol
+MW          232.9344;      // g/mol
 Tc          495.14;      // K
 Pc          34.199;      // bar
 omega       0.3459;      // -

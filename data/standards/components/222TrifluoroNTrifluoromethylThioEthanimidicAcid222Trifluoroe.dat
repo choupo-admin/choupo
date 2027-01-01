@@ -6,7 +6,7 @@
 name        222TrifluoroNTrifluoromethylThioEthanimidicAcid222Trifluoroe;
 formula     C5H2F9NOS;
 InChIKey    YRUPMZUFPUHGGZ-UHFFFAOYSA-N;
-MW          295.119;      // g/mol
+MW          295.1226;      // g/mol
 Tc          486.47;      // K
 Pc          21.714;      // bar
 omega       0.6398;      // -

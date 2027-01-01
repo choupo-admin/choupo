@@ -7,7 +7,7 @@ name        octadecafluorotrindan;
 formula     C15F18;
 CAS         33021-47-5;
 InChIKey    SQXQBXPDVRWDQA-UHFFFAOYSA-N;
-MW          522.129;      // g/mol
+MW          522.1363;      // g/mol
 Tc          727.23;      // K
 Pc          14.624;      // bar
 omega       0.9436;      // -

@@ -6,7 +6,7 @@
 name        nonafluoroisobutylEthylEther;
 formula     C6H5F9O;
 InChIKey    SQEGLLMNIBLLNQ-UHFFFAOYSA-N;
-MW          264.087;      // g/mol
+MW          264.0906;      // g/mol
 Tc          481.33;      // K
 Pc          21.836;      // bar
 omega       0.5016;      // -

@@ -683,7 +683,10 @@ int ComponentLookup::run(const DictPtr& dict, const ThermoPackage&, int verbosit
                     auto& e = sure[Database::confidenceRank(w)];
                     e.first = w; e.second += " " + k;
                 }
-        for (const auto& [rank, e] : sure) card.add(0, "  confidence " + e.first + " (" + e.second + " );");
+        for (const auto& [rank, e] : sure) {
+            std::string key = e.first; key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
+            card.add(0, "  confidence" + key + " (" + e.second + " );");
+        }
         if (!sure.empty())
             card.add(0, "  note \"project: errors within the project tolerance. screening, indicative: a first look, not a design. A case chooses with acceptedConfidence.\";");
         if (d->found("vaporPressure"))

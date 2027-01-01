@@ -7,7 +7,7 @@ name        4Iodophenetole;
 formula     C8H9IO;
 CAS         699-08-1;
 InChIKey    VSIIHWOJPSSIDI-UHFFFAOYSA-N;
-MW          248.059;      // g/mol
+MW          248.0635;      // g/mol
 Tc          774.71;      // K
 Pc          34.239;      // bar
 omega       0.4125;      // -

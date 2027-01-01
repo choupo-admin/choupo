@@ -6,7 +6,7 @@
 name        n222TetrafluoroN1222Tetrafluoro1TrifluoromethylEthylAcetamid;
 formula     C5F11NO;
 InChIKey    RNSPFMMHAMPZLR-UHFFFAOYSA-N;
-MW          299.039;      // g/mol
+MW          299.0434;      // g/mol
 Tc          451.40;      // K
 Pc          23.657;      // bar
 omega       0.6816;      // -

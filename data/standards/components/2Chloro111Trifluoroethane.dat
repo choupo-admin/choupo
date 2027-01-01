@@ -7,7 +7,7 @@ name        2Chloro111Trifluoroethane;
 formula     C2H2ClF3;
 CAS         75-88-7;
 InChIKey    CYXIKYKBLDZZNW-UHFFFAOYSA-N;
-MW          118.482;      // g/mol
+MW          118.4832;      // g/mol
 Tc          431.99;      // K
 Pc          40.934;      // bar
 omega       0.2462;      // -

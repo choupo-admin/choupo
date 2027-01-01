@@ -6,7 +6,7 @@
 name        1144TetrakisDifluoroaminoCyclohexane;
 formula     C6H8F8N4;
 InChIKey    TWGYTNIQXDMHMV-UHFFFAOYSA-N;
-MW          288.142;      // g/mol
+MW          288.1452;      // g/mol
 Tc          627.95;      // K
 Pc          27.701;      // bar
 omega       0.7734;      // -

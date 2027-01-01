@@ -7,7 +7,7 @@ name        4Fluoro2Iodotoluene;
 formula     C7H6FI;
 CAS         13194-67-7;
 InChIKey    RZGYAMQMAVTAKP-UHFFFAOYSA-N;
-MW          236.023;      // g/mol
+MW          236.0279;      // g/mol
 Tc          729.44;      // K
 Pc          36.465;      // bar
 omega       0.3463;      // -

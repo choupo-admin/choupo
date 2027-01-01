@@ -7,7 +7,7 @@ name        1Bromo2Iodoethyne;
 formula     C2BrI;
 CAS         26395-29-9;
 InChIKey    LKVRROKBWNSECY-UHFFFAOYSA-N;
-MW          230.826;      // g/mol
+MW          230.8305;      // g/mol
 Tc          681.85;      // K
 Pc          69.099;      // bar
 omega       0.1955;      // -

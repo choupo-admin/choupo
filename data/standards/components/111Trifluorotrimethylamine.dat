@@ -7,7 +7,7 @@ name        111Trifluorotrimethylamine;
 formula     C3H6F3N;
 CAS         677-41-8;
 InChIKey    JJKSAGOTPUEJKD-UHFFFAOYSA-N;
-MW          113.082;      // g/mol
+MW          113.0832;      // g/mol
 Tc          417.77;      // K
 Pc          37.916;      // bar
 omega       0.2923;      // -

@@ -7,7 +7,7 @@ name        perfluoroethylcyclohexane;
 formula     C8F16;
 CAS         335-21-7;
 InChIKey    SEEJHICDPXGSRQ-UHFFFAOYSA-N;
-MW          400.056;      // g/mol
+MW          400.0625;      // g/mol
 Tc          499.96;      // K
 Pc          17.985;      // bar
 omega       0.5908;      // -

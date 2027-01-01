@@ -6,7 +6,7 @@
 name        pentafluoroethylSulfinylFluoride;
 formula     C2F6OS;
 InChIKey    HDUNHDNPEICYAU-UHFFFAOYSA-N;
-MW          186.069;      // g/mol
+MW          186.0714;      // g/mol
 Tb          296.69;      // K
 HvapTb      26991.6;      // J/mol
 vaporPressure

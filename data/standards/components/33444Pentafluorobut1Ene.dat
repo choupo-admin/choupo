@@ -7,7 +7,7 @@ name        33444Pentafluorobut1Ene;
 formula     C4H3F5;
 CAS         374-27-6;
 InChIKey    IZHPSCJEIFFRLN-UHFFFAOYSA-N;
-MW          146.058;      // g/mol
+MW          146.0600;      // g/mol
 Tc          417.47;      // K
 Pc          32.765;      // bar
 omega       0.2777;      // -

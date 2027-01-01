@@ -7,7 +7,7 @@ name        2Iodo4Methylphenol;
 formula     C7H7IO;
 CAS         16188-57-1;
 InChIKey    JITSLEIKSRKKCZ-UHFFFAOYSA-N;
-MW          234.032;      // g/mol
+MW          234.0365;      // g/mol
 Tc          831.35;      // K
 Pc          47.760;      // bar
 omega       0.5138;      // -

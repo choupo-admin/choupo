@@ -6,7 +6,7 @@
 name        1Chloro112333Hexafluoropropane;
 formula     C3HClF6;
 InChIKey    JODPGPKOJGDHSV-UHFFFAOYSA-N;
-MW          186.479;      // g/mol
+MW          186.4814;      // g/mol
 Tc          430.16;      // K
 Pc          32.028;      // bar
 omega       0.3330;      // -

@@ -6,7 +6,7 @@
 name        3Chloro1122Tetrafluoropropane;
 formula     C3H3ClF4;
 InChIKey    WMCLYSGSAJGCJY-UHFFFAOYSA-N;
-MW          150.499;      // g/mol
+MW          150.5006;      // g/mol
 Tc          494.79;      // K
 Pc          34.765;      // bar
 omega       0.3165;      // -

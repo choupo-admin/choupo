@@ -7,7 +7,7 @@ name        oIodobenzalacetone;
 formula     C10H9IO;
 CAS         76293-36-2;
 InChIKey    VXNAUKLNYVAOKD-VOTSOKGWSA-N;
-MW          272.081;      // g/mol
+MW          272.0855;      // g/mol
 Tc          868.67;      // K
 Pc          31.955;      // bar
 omega       0.5267;      // -

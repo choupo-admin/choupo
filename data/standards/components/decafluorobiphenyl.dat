@@ -7,7 +7,7 @@ name        decafluorobiphenyl;
 formula     C12F10;
 CAS         434-90-2;
 InChIKey    ONUFSRWQCKNVSL-UHFFFAOYSA-N;
-MW          334.112;      // g/mol
+MW          334.1160;      // g/mol
 Tc          622.77;      // K
 Pc          18.773;      // bar
 omega       0.9425;      // -

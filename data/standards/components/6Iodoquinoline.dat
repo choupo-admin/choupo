@@ -7,7 +7,7 @@ name        6Iodoquinoline;
 formula     C9H6IN;
 CAS         13327-31-6;
 InChIKey    WKTASELJZCIVBR-UHFFFAOYSA-N;
-MW          255.054;      // g/mol
+MW          255.0585;      // g/mol
 Tc          891.87;      // K
 Pc          42.056;      // bar
 omega       0.4387;      // -

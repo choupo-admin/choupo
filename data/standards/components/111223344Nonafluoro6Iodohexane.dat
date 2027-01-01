@@ -7,7 +7,7 @@ name        111223344Nonafluoro6Iodohexane;
 formula     C6H4F9I;
 CAS         2043-55-2;
 InChIKey    CXHFIVFPHDGZIS-UHFFFAOYSA-N;
-MW          373.98;      // g/mol
+MW          373.9881;      // g/mol
 Tc          570.21;      // K
 Pc          21.734;      // bar
 omega       0.4740;      // -

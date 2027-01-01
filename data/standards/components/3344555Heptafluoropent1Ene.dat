@@ -7,7 +7,7 @@ name        3344555Heptafluoropent1Ene;
 formula     C5H3F7;
 CAS         355-08-8;
 InChIKey    LQAPOTKKMIZDGP-UHFFFAOYSA-N;
-MW          196.065;      // g/mol
+MW          196.0678;      // g/mol
 Tc          430.78;      // K
 Pc          27.297;      // bar
 omega       0.3411;      // -

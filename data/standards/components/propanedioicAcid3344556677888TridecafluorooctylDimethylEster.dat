@@ -7,7 +7,7 @@ name        propanedioicAcid3344556677888TridecafluorooctylDimethylEster;
 formula     C13H11F13O4;
 CAS         220075-01-4;
 InChIKey    LVYNMXGZSWLMOD-UHFFFAOYSA-N;
-MW          478.201;      // g/mol
+MW          478.2062;      // g/mol
 Tc          727.89;      // K
 Pc          11.736;      // bar
 omega       0.9124;      // -

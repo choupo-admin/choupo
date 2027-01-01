@@ -6,7 +6,7 @@
 name        nNBisTrifluoromethyl1Propynylamine;
 formula     C5H3F6N;
 InChIKey    SBUILBGEEZJFHR-UHFFFAOYSA-N;
-MW          191.074;      // g/mol
+MW          191.0764;      // g/mol
 Tb          331.04;      // K
 HvapTb      31163.0;      // J/mol
 vaporPressure

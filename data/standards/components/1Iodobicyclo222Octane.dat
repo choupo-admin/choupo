@@ -7,7 +7,7 @@ name        1Iodobicyclo222Octane;
 formula     C8H13I;
 CAS         931-98-6;
 InChIKey    SMDJHIPXLFNPTJ-UHFFFAOYSA-N;
-MW          236.092;      // g/mol
+MW          236.0965;      // g/mol
 Tc          757.63;      // K
 Pc          36.598;      // bar
 omega       0.2714;      // -

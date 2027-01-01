@@ -7,7 +7,7 @@ name        perfluoromethylcyclopentane;
 formula     C6F12;
 CAS         1805-22-7;
 InChIKey    BCNXQFASJTYKDJ-UHFFFAOYSA-N;
-MW          300.042;      // g/mol
+MW          300.0468;      // g/mol
 Tc          451.73;      // K
 Pc          23.982;      // bar
 omega       0.4706;      // -

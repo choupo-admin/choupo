@@ -6,7 +6,7 @@
 name        111233445566Dodecafluoro2TrifluoromethylHexadecane;
 formula     C17H21F15;
 InChIKey    WOKJKMGYUKOAEB-UHFFFAOYSA-N;
-MW          510.325;      // g/mol
+MW          510.3310;      // g/mol
 Tc          666.83;      // K
 Pc          8.691;      // bar
 omega       0.7485;      // -

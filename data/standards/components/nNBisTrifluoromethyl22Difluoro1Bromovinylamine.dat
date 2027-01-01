@@ -6,7 +6,7 @@
 name        nNBisTrifluoromethyl22Difluoro1Bromovinylamine;
 formula     C4BrF8N;
 InChIKey    XGKNGZMUVBAYOE-UHFFFAOYSA-N;
-MW          293.939;      // g/mol
+MW          293.9422;      // g/mol
 Tc          459.34;      // K
 Pc          31.036;      // bar
 omega       0.5645;      // -

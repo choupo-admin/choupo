@@ -6,7 +6,7 @@
 name        perfluorodecylethylAcrylate;
 formula     C15H7F21O2;
 InChIKey    XODCWGUQLGDNAZ-UHFFFAOYSA-N;
-MW          618.177;      // g/mol
+MW          618.1855;      // g/mol
 Tc          632.19;      // K
 Pc          8.868;      // bar
 omega       0.7768;      // -

@@ -7,7 +7,7 @@ name        13Pentadiyne1Iodo;
 formula     C5H3I;
 CAS         40201-91-0;
 InChIKey    ZYWAFJXPPXRZAM-UHFFFAOYSA-N;
-MW          189.979;      // g/mol
+MW          189.9835;      // g/mol
 Tc          695.75;      // K
 Pc          51.020;      // bar
 omega       0.1363;      // -

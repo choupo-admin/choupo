@@ -6,7 +6,7 @@
 name        perfluoro1Decene;
 formula     C10F20;
 InChIKey    IMVVEWPCRIJQCA-UHFFFAOYSA-N;
-MW          500.070;      // g/mol
+MW          500.0781;      // g/mol
 Tc          518.92;      // K
 Pc          12.191;      // bar
 omega       0.7100;      // -

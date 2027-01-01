@@ -6,7 +6,7 @@
 name        pentafluoroTrifluoromethoxyEthane;
 formula     C3F8O;
 InChIKey    NCUVQJKPUJYKHX-UHFFFAOYSA-N;
-MW          204.016;      // g/mol
+MW          204.0192;      // g/mol
 Tc          360.03;      // K
 Pc          29.992;      // bar
 omega       0.3969;      // -

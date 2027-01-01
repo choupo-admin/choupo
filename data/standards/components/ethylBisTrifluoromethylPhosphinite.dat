@@ -6,7 +6,7 @@
 name        ethylBisTrifluoromethylPhosphinite;
 formula     C4H5F6OP;
 InChIKey    JTYDPSJGTIBPDS-UHFFFAOYSA-N;
-MW          214.045;      // g/mol
+MW          214.0472;      // g/mol
 Tb          345.23;      // K
 HvapTb      31731.6;      // J/mol
 vaporPressure

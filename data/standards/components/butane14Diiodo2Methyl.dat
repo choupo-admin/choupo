@@ -7,7 +7,7 @@ name        butane14Diiodo2Methyl;
 formula     C5H10I2;
 CAS         66688-32-2;
 InChIKey    IKMBCKCVNIOJIN-UHFFFAOYSA-N;
-MW          323.935;      // g/mol
+MW          323.9439;      // g/mol
 Tc          744.79;      // K
 Pc          33.258;      // bar
 omega       0.3185;      // -

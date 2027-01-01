@@ -7,7 +7,7 @@ name        naphthaleneDifluoroUndecafluorocyclohexylMethylHeptadecafluo;
 formula     C17F30;
 CAS         125061-94-1;
 InChIKey    AKBMBNDRIIVPGZ-UHFFFAOYSA-N;
-MW          774.127;      // g/mol
+MW          774.1391;      // g/mol
 Tc          686.32;      // K
 Pc          9.045;      // bar
 omega       0.8019;      // -

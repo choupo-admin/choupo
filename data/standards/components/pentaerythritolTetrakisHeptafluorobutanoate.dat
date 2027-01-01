@@ -6,7 +6,7 @@
 name        pentaerythritolTetrakisHeptafluorobutanoate;
 formula     C21H8F28O8;
 InChIKey    OMEHZXJXFQRYTF-UHFFFAOYSA-N;
-MW          920.231;      // g/mol
+MW          920.2423;      // g/mol
 Tc          802.38;      // K
 Pc          5.597;      // bar
 omega       0.1485;      // -

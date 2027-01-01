@@ -7,7 +7,7 @@ name        perfluorotetradecane;
 formula     C14F30;
 CAS         307-62-0;
 InChIKey    HYZQZWDYBKVIRI-UHFFFAOYSA-N;
-MW          738.094;      // g/mol
+MW          738.1061;      // g/mol
 Tc          586.57;      // K
 Pc          7.523;      // bar
 omega       0.6715;      // -

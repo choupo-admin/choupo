@@ -7,7 +7,7 @@ name        perfluorododecanoicAcid;
 formula     C12HF23O2;
 CAS         307-55-1;
 InChIKey    CXGONMQFMIYUJR-UHFFFAOYSA-N;
-MW          614.092;      // g/mol
+MW          614.1013;      // g/mol
 Tc          642.73;      // K
 Pc          10.359;      // bar
 omega       0.9228;      // -

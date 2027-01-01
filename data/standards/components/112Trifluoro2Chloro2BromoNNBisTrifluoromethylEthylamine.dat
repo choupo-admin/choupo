@@ -6,7 +6,7 @@
 name        112Trifluoro2Chloro2BromoNNBisTrifluoromethylEthylamine;
 formula     C4BrClF9N;
 InChIKey    GLQGNHCFBNGSEJ-UHFFFAOYSA-N;
-MW          348.387;      // g/mol
+MW          348.3906;      // g/mol
 Tc          520.71;      // K
 Pc          27.672;      // bar
 omega       0.5714;      // -

@@ -6,7 +6,7 @@
 name        2233556Heptafluoro14Dioxane;
 formula     C4HF7O2;
 InChIKey    ALCGIVQJMLKPLY-UHFFFAOYSA-N;
-MW          214.036;      // g/mol
+MW          214.0388;      // g/mol
 Tc          455.63;      // K
 Pc          34.848;      // bar
 omega       0.4400;      // -

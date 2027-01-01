@@ -7,7 +7,7 @@ name        propaneDiiodo;
 formula     C3H6I2;
 CAS         10250-52-9;
 InChIKey    GELJRMXFVDEVLN-UHFFFAOYSA-N;
-MW          295.881;      // g/mol
+MW          295.8899;      // g/mol
 Tc          708.59;      // K
 Pc          42.056;      // bar
 omega       0.2262;      // -

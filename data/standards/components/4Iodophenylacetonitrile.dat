@@ -7,7 +7,7 @@ name        4Iodophenylacetonitrile;
 formula     C8H6IN;
 CAS         51628-12-7;
 InChIKey    PNXWQTYSBFGIFD-UHFFFAOYSA-N;
-MW          243.043;      // g/mol
+MW          243.0475;      // g/mol
 Tc          874.20;      // K
 Pc          33.920;      // bar
 omega       0.5037;      // -

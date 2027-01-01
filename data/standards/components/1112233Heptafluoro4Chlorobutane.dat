@@ -7,7 +7,7 @@ name        1112233Heptafluoro4Chlorobutane;
 formula     C4H2ClF7;
 CAS         374-97-0;
 InChIKey    SZBKCQKJQAYJJN-UHFFFAOYSA-N;
-MW          218.496;      // g/mol
+MW          218.4988;      // g/mol
 Tc          454.34;      // K
 Pc          27.789;      // bar
 omega       0.3728;      // -

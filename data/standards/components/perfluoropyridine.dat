@@ -6,7 +6,7 @@
 name        perfluoropyridine;
 formula     C5F5N;
 InChIKey    XTGOWLIKIQLYRG-UHFFFAOYSA-N;
-MW          169.052;      // g/mol
+MW          169.0540;      // g/mol
 Tc          523.57;      // K
 Pc          36.686;      // bar
 omega       0.5308;      // -

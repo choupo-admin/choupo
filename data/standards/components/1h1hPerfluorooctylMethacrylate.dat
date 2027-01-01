@@ -7,7 +7,7 @@ name        1h1hPerfluorooctylMethacrylate;
 formula     C12H7F15O2;
 CAS         3934-23-4;
 InChIKey    RUEKTOVLVIXOHT-UHFFFAOYSA-N;
-MW          468.156;      // g/mol
+MW          468.1620;      // g/mol
 Tc          627.40;      // K
 Pc          12.226;      // bar
 omega       0.7846;      // -

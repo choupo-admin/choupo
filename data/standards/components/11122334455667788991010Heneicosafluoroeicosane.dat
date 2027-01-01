@@ -6,7 +6,7 @@
 name        11122334455667788991010Heneicosafluoroeicosane;
 formula     C20H21F21;
 InChIKey    IVEZGFUIXGVGNW-UHFFFAOYSA-N;
-MW          660.346;      // g/mol
+MW          660.3545;      // g/mol
 Tc          694.11;      // K
 Pc          6.598;      // bar
 omega       0.5899;      // -

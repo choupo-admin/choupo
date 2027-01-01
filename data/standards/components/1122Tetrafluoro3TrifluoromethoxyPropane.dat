@@ -6,7 +6,7 @@
 name        1122Tetrafluoro3TrifluoromethoxyPropane;
 formula     C4H3F7O;
 InChIKey    XLJTWSJIJSUZLQ-UHFFFAOYSA-N;
-MW          200.053;      // g/mol
+MW          200.0558;      // g/mol
 Tc          454.71;      // K
 Pc          28.054;      // bar
 omega       0.4545;      // -

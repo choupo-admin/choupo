@@ -7,7 +7,7 @@ name        octafluorotoluene;
 formula     C7F8;
 CAS         434-64-0;
 InChIKey    USPWUOFNOTUBAD-UHFFFAOYSA-N;
-MW          236.061;      // g/mol
+MW          236.0642;      // g/mol
 Tc          518.41;      // K
 Pc          25.637;      // bar
 omega       0.6062;      // -

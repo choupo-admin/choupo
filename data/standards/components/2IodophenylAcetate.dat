@@ -7,7 +7,7 @@ name        2IodophenylAcetate;
 formula     C8H7IO2;
 CAS         32865-61-5;
 InChIKey    SNIVHZRVLQLTLY-UHFFFAOYSA-N;
-MW          262.042;      // g/mol
+MW          262.0465;      // g/mol
 Tc          816.45;      // K
 Pc          35.137;      // bar
 omega       0.4859;      // -

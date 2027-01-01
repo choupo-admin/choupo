@@ -6,7 +6,7 @@
 name        hypochlorousAcidPentafluoroethylEster;
 formula     C2ClF5O;
 InChIKey    JGIIZHAVBYNELK-UHFFFAOYSA-N;
-MW          170.461;      // g/mol
+MW          170.4630;      // g/mol
 Tc          396.40;      // K
 Pc          36.686;      // bar
 omega       0.3327;      // -

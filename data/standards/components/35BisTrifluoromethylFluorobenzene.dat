@@ -7,7 +7,7 @@ name        35BisTrifluoromethylFluorobenzene;
 formula     C8H3F7;
 CAS         35564-19-3;
 InChIKey    ZBVDOILFQLAMEJ-UHFFFAOYSA-N;
-MW          232.098;      // g/mol
+MW          232.1008;      // g/mol
 Tc          572.71;      // K
 Pc          25.978;      // bar
 omega       0.4966;      // -

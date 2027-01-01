@@ -7,7 +7,7 @@ name        heptafluorobutylMethacrylate;
 formula     C8H7F7O2;
 CAS         13695-31-3;
 InChIKey    VIEHKBXCWMMOOU-UHFFFAOYSA-N;
-MW          268.128;      // g/mol
+MW          268.1308;      // g/mol
 Tc          572.60;      // K
 Pc          20.812;      // bar
 omega       0.6020;      // -

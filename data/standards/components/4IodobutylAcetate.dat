@@ -7,7 +7,7 @@ name        4IodobutylAcetate;
 formula     C6H11IO2;
 CAS         40596-44-9;
 InChIKey    FLPVVTDEKLGZDZ-UHFFFAOYSA-N;
-MW          242.052;      // g/mol
+MW          242.0565;      // g/mol
 Tc          694.88;      // K
 Pc          30.490;      // bar
 omega       0.4982;      // -

@@ -6,7 +6,7 @@
 name        111234555Nonafluoro4Trifluoromethyl2Pentene;
 formula     C6F12;
 InChIKey    SAPOZTRFWJZUFT-UHFFFAOYSA-N;
-MW          300.042;      // g/mol
+MW          300.0468;      // g/mol
 Tc          448.98;      // K
 Pc          20.736;      // bar
 omega       0.5091;      // -

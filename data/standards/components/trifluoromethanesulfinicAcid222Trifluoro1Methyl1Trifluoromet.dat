@@ -6,7 +6,7 @@
 name        trifluoromethanesulfinicAcid222Trifluoro1Methyl1Trifluoromet;
 formula     C5H3F9O2S;
 InChIKey    PNCYGMREPZGRBS-UHFFFAOYSA-N;
-MW          298.119;      // g/mol
+MW          298.1226;      // g/mol
 Tb          371.19;      // K
 HvapTb      35121.2;      // J/mol
 vaporPressure

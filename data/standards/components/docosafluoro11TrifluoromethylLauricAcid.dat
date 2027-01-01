@@ -7,7 +7,7 @@ name        docosafluoro11TrifluoromethylLauricAcid;
 formula     C13HF25O2;
 CAS         16486-96-7;
 InChIKey    CQXLVCXAWBBSDD-UHFFFAOYSA-N;
-MW          664.099;      // g/mol
+MW          664.1091;      // g/mol
 Tc          718.69;      // K
 Pc          9.329;      // bar
 omega       0.8769;      // -

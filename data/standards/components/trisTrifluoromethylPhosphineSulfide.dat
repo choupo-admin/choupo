@@ -6,7 +6,7 @@
 name        trisTrifluoromethylPhosphineSulfide;
 formula     C3F9PS;
 InChIKey    CFCZALVZSKUXJG-UHFFFAOYSA-N;
-MW          270.049;      // g/mol
+MW          270.0524;      // g/mol
 Tb          322.30;      // K
 HvapTb      28202.9;      // J/mol
 vaporPressure

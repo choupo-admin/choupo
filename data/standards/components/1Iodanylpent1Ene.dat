@@ -7,7 +7,7 @@ name        1Iodanylpent1Ene;
 formula     C5H9I;
 CAS         66703-02-4;
 InChIKey    BKPFTDPOCSONMX-UHFFFAOYSA-N;
-MW          196.027;      // g/mol
+MW          196.0315;      // g/mol
 Tc          624.69;      // K
 Pc          35.942;      // bar
 omega       0.2712;      // -

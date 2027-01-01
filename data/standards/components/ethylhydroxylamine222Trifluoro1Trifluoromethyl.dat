@@ -6,7 +6,7 @@
 name        ethylhydroxylamine222Trifluoro1Trifluoromethyl;
 formula     C3H3F6NO;
 InChIKey    IFTDTUZTWQGQBD-UHFFFAOYSA-N;
-MW          183.051;      // g/mol
+MW          183.0534;      // g/mol
 Tc          568.98;      // K
 Pc          37.870;      // bar
 omega       0.9157;      // -

@@ -6,7 +6,7 @@
 name        2Bromo12DifluoroNNBisTrifluoromethylEthylamine;
 formula     C4H2BrF8N;
 InChIKey    IXDLXJSZTUULEV-UHFFFAOYSA-N;
-MW          295.955;      // g/mol
+MW          295.9582;      // g/mol
 Tc          495.70;      // K
 Pc          29.505;      // bar
 omega       0.5906;      // -

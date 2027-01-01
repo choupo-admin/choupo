@@ -6,7 +6,7 @@
 name        33444Pentafluorobutan2One;
 formula     C4H3F5O;
 InChIKey    ZHJANTJICQVKOI-UHFFFAOYSA-N;
-MW          162.057;      // g/mol
+MW          162.0590;      // g/mol
 Tc          452.85;      // K
 Pc          33.567;      // bar
 omega       0.4195;      // -

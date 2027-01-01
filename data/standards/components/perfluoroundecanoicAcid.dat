@@ -7,7 +7,7 @@ name        perfluoroundecanoicAcid;
 formula     C11HF21O2;
 CAS         2058-94-8;
 InChIKey    SIDINRCMMRKXGQ-UHFFFAOYSA-N;
-MW          564.085;      // g/mol
+MW          564.0935;      // g/mol
 Tc          634.78;      // K
 Pc          11.569;      // bar
 omega       0.9481;      // -

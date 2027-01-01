@@ -7,7 +7,7 @@ name        perfluorodecylEthylene;
 formula     C12H3F21;
 CAS         30389-25-4;
 InChIKey    UCHSAVGOZUCXHC-UHFFFAOYSA-N;
-MW          546.114;      // g/mol
+MW          546.1225;      // g/mol
 Tc          534.51;      // K
 Pc          10.521;      // bar
 omega       0.6956;      // -

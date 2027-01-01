@@ -6,7 +6,7 @@
 name        222TrifluoroN222Trifluoro1TrifluoromethylEthylideneAcetamide;
 formula     C5F9NO;
 InChIKey    KORGPNIUGIZHFN-UHFFFAOYSA-N;
-MW          261.043;      // g/mol
+MW          261.0466;      // g/mol
 Tc          439.19;      // K
 Pc          23.047;      // bar
 omega       0.6229;      // -

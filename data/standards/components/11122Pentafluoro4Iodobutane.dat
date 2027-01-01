@@ -7,7 +7,7 @@ name        11122Pentafluoro4Iodobutane;
 formula     C4H4F5I;
 CAS         40723-80-6;
 InChIKey    PPXVPFPTMXFUDE-UHFFFAOYSA-N;
-MW          273.966;      // g/mol
+MW          273.9725;      // g/mol
 Tc          549.70;      // K
 Pc          30.490;      // bar
 omega       0.3452;      // -

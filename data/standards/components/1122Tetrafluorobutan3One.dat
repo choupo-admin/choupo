@@ -6,7 +6,7 @@
 name        1122Tetrafluorobutan3One;
 formula     C4H4F4O;
 InChIKey    LXHNMFBSYHBCLY-UHFFFAOYSA-N;
-MW          144.067;      // g/mol
+MW          144.0686;      // g/mol
 Tc          492.88;      // K
 Pc          34.930;      // bar
 omega       0.4284;      // -

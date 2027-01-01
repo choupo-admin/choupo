@@ -6,7 +6,7 @@
 name        pentafluoroacetamide;
 formula     C2F5NO;
 InChIKey    YHAZNDQZLCVLNS-UHFFFAOYSA-N;
-MW          149.018;      // g/mol
+MW          149.0200;      // g/mol
 Tc          356.81;      // K
 Pc          41.356;      // bar
 omega       0.4826;      // -

@@ -6,7 +6,7 @@
 name        1144Tetrafluoro13Butadiene;
 formula     C4H2F4;
 InChIKey    KDKGPLZMKATCHY-UHFFFAOYSA-N;
-MW          126.052;      // g/mol
+MW          126.0536;      // g/mol
 Tc          403.14;      // K
 Pc          35.942;      // bar
 omega       0.3131;      // -

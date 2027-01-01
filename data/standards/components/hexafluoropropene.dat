@@ -6,7 +6,7 @@
 name        hexafluoropropene;
 formula     C3F6;
 InChIKey    HCDGVLDPFQMKDK-UHFFFAOYSA-N;
-MW          150.021;      // g/mol
+MW          150.0234;      // g/mol
 Tc          365.33;      // K
 Pc          34.807;      // bar
 omega       0.3160;      // -

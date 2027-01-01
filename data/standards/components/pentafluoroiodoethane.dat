@@ -7,7 +7,7 @@ name        pentafluoroiodoethane;
 formula     C2F5I;
 CAS         354-64-3;
 InChIKey    UXPOJVLZTPGWFX-UHFFFAOYSA-N;
-MW          245.916;      // g/mol
+MW          245.9185;      // g/mol
 Tc          436.26;      // K
 Pc          38.151;      // bar
 omega       0.2515;      // -

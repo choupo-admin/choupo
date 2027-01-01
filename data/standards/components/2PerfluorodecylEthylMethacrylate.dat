@@ -7,7 +7,7 @@ name        2PerfluorodecylEthylMethacrylate;
 formula     C16H9F21O2;
 CAS         2144-54-9;
 InChIKey    FQHLOOOXLDQLPF-UHFFFAOYSA-N;
-MW          632.204;      // g/mol
+MW          632.2125;      // g/mol
 Tc          704.35;      // K
 Pc          8.368;      // bar
 omega       0.7609;      // -

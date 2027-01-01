@@ -6,7 +6,7 @@
 name        bisTrifluoromethylTrifluoromethylthiophosphine;
 formula     C3F9PS;
 InChIKey    RPVSWFNLXFRYAH-UHFFFAOYSA-N;
-MW          270.049;      // g/mol
+MW          270.0524;      // g/mol
 Tb          333.62;      // K
 HvapTb      29167.5;      // J/mol
 vaporPressure

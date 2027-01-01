@@ -7,7 +7,7 @@ name        110Diiododecane;
 formula     C10H20I2;
 CAS         16355-92-3;
 InChIKey    CKJCTZAIDVFHCX-UHFFFAOYSA-N;
-MW          394.07;      // g/mol
+MW          394.0789;      // g/mol
 Tc          832.38;      // K
 Pc          20.254;      // bar
 omega       0.5907;      // -

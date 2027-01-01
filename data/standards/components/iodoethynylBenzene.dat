@@ -7,7 +7,7 @@ name        iodoethynylBenzene;
 formula     C8H5I;
 CAS         932-88-7;
 InChIKey    VOHWEKIUKSUIDT-UHFFFAOYSA-N;
-MW          228.028;      // g/mol
+MW          228.0325;      // g/mol
 Tc          794.91;      // K
 Pc          43.454;      // bar
 omega       0.2504;      // -

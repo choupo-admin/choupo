@@ -7,7 +7,7 @@ name        222Trifluoroethylamine;
 formula     C2H4F3N;
 CAS         753-90-2;
 InChIKey    KIPSRYDSZQRPEA-UHFFFAOYSA-N;
-MW          99.055;      // g/mol
+MW          99.0562;      // g/mol
 Tc          464.44;      // K
 Pc          46.340;      // bar
 omega       0.3521;      // -

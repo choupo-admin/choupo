@@ -7,7 +7,7 @@ name        2Chloro1Fluoro4Iodobenzene;
 formula     C6H3ClFI;
 CAS         156150-67-3;
 InChIKey    OMASDGWBVAVFQZ-UHFFFAOYSA-N;
-MW          256.438;      // g/mol
+MW          256.4429;      // g/mol
 Tc          754.27;      // K
 Pc          39.209;      // bar
 omega       0.3553;      // -

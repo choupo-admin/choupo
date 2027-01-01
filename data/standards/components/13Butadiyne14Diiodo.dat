@@ -7,7 +7,7 @@ name        13Butadiyne14Diiodo;
 formula     C4I2;
 CAS         53214-97-4;
 InChIKey    HUKBPXSFAFKZBD-UHFFFAOYSA-N;
-MW          301.844;      // g/mol
+MW          301.8529;      // g/mol
 Tc          819.69;      // K
 Pc          56.874;      // bar
 omega       0.1346;      // -

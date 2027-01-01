@@ -7,7 +7,7 @@ name        13Dibromo5Fluoro2Iodobenzene;
 formula     C6H2Br2FI;
 CAS         62720-29-0;
 InChIKey    LIWKANDEJFABTQ-UHFFFAOYSA-N;
-MW          379.788;      // g/mol
+MW          379.7929;      // g/mol
 Tc          881.89;      // K
 Pc          48.427;      // bar
 omega       0.5505;      // -

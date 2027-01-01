@@ -6,7 +6,7 @@
 name        111Trifluoro2DifluoromethoxyEthane;
 formula     C3H3F5O;
 InChIKey    ZASBKNPRLPFSCA-UHFFFAOYSA-N;
-MW          150.046;      // g/mol
+MW          150.0480;      // g/mol
 Tc          444.88;      // K
 Pc          34.570;      // bar
 omega       0.3961;      // -

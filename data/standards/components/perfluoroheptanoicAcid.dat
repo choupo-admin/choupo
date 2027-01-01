@@ -7,7 +7,7 @@ name        perfluoroheptanoicAcid;
 formula     C7HF13O2;
 CAS         375-85-9;
 InChIKey    ZWBAMYVPMDSJGQ-UHFFFAOYSA-N;
-MW          364.057;      // g/mol
+MW          364.0622;      // g/mol
 Tc          585.04;      // K
 Pc          19.372;      // bar
 omega       0.8699;      // -

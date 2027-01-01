@@ -7,7 +7,7 @@ name        18Diiodooctane;
 formula     C8H16I2;
 CAS         24772-63-2;
 InChIKey    KZDTZHQLABJVLE-UHFFFAOYSA-N;
-MW          366.016;      // g/mol
+MW          366.0249;      // g/mol
 Tc          794.72;      // K
 Pc          24.267;      // bar
 omega       0.4954;      // -

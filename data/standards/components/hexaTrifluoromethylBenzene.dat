@@ -7,7 +7,7 @@ name        hexaTrifluoromethylBenzene;
 formula     C12F18;
 CAS         2340-93-4;
 InChIKey    XJGMLRCIWIZTKI-UHFFFAOYSA-N;
-MW          486.096;      // g/mol
+MW          486.1033;      // g/mol
 Tc          622.55;      // K
 Pc          12.664;      // bar
 omega       0.8431;      // -
