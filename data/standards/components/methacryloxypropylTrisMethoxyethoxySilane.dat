@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methacryloxypropyl tris(methoxyethoxy)silane  (C16H32O8Si, CAS 57069-48-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methacryloxypropylTrisMethoxyethoxySilane;
+formula     C16H32O8Si;
+CAS         57069-48-4;
+InChIKey    DMZPTAFGSRVFIA-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          380.509;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2=C; count 1; } { group CH3O; count 3; } { group CH2O; count 3; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 9; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[tris(2-methoxyethoxy)silyl]propyl 2-methylprop-2-enoate" "3-(tris(2-methoxyethoxy)silyl)propyl methacrylate" "2-propenoic acid, 2-methyl-, 3-[tris(2-methoxyethoxy)silyl]propyl ester" "3-(tris(methoxyethoxy)silyl)propyl methacrylate" "3-[tris[methoxyethoxy]silyl]propyl methacrylate" "2-propenoic acid, 2-methyl-, 3-(tris(2-methoxyethoxy)silyl)propyl ester" "(3-methacryloxypropyl)tris(2-methoxyethoxy)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

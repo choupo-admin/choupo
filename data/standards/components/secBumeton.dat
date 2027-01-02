@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sec-Bumeton  (C10H19N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        secBumeton;
+formula     C10H19N5O;
+InChIKey    ZJMZZNVGNSWOOM-UHFFFAOYSA-N;
+MW          225.296;      // g/mol
+Tc          918.14;      // K
+Pc          21.980;      // bar
+omega       0.9120;      // -
+Tb          702.76;      // K
+HvapTb      63227.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8464476  2205.8771  -128.419);
+    Trange        (370.0  722.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1503.2138 -1.5435595 0.00054696411);
+    Trange        (370.0  702.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7294006  0.00121831  0);
+    Trange        (370.0  702.8);
+}
+surfaceTension
+{
+    A     0.063443304;
+    B     0;
+    Tc    1081.16;
+    n     1.93424;
+    Tmin  370.0;
+    Tmax  702.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

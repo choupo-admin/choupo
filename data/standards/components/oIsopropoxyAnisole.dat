@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-(isopropoxy)anisole  (C10H14O2, CAS 2539-21-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oIsopropoxyAnisole;
+formula     C10H14O2;
+CAS         2539-21-1;
+InChIKey    HZXKDBNTDXFOIG-UHFFFAOYSA-N;
+MW          166.22;      // g/mol
+Tc          711.81;      // K
+Pc          28.054;      // bar
+omega       0.5073;      // -
+Tb          504.46;      // K
+HvapTb      45224.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.51 0.69496 -0.00026556 -1.7e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH3O; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-2-propan-2-yloxy-benzene" "1-isopropoxy-2-methoxybenzene" "benzene, 1-methoxy-2-(1-methylethoxy)-" "o-(1-methylethoxy)anisole" "hzxkdbntdxfoig-uhfffaoysa-" "1-methoxy-2-propan-2-yloxybenzene" "1-methoxy-2-(1-methylethoxy)benzene" "1-methoxy-2-(propan-2-yloxy)benzene" "benzene,1-methoxy-2-(1-methylethoxy)-" "benzene,1-isopropoxy-2-methoxy- (7ci,8ci); 1-methoxy-2-(1-methylethoxy)benzene;1-methoxy-2-isopropoxybenzene; isopropyl o-methoxyphenyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -294390.0;      // J/mol ideal-gas
+    s_298     445.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-76340.0"; }
+}

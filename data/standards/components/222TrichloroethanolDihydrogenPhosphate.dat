@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-Trichloroethanol dihydrogen phosphate  (C2H4Cl3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        222TrichloroethanolDihydrogenPhosphate;
+formula     C2H4Cl3O4P;
+InChIKey    YYQRGCZGSFRBAM-UHFFFAOYSA-N;
+MW          229.374;      // g/mol
+Tb          612.57;      // K
+HvapTb      66120.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5354731  2229.354  -120.413);
+    Trange        (400.0  632.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (110.3321 0.054952606 0.00011075402 -9.1358122e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -581384.5;      // J/mol ideal gas
+    s_298     390.938;      // J/(mol K) absolute
+    vaporisation { dH_298 87041.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

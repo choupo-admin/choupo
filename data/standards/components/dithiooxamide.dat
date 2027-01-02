@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dithiooxamide  (C2H4N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dithiooxamide;
+formula     C2H4N2S2;
+InChIKey    OAEGRYMCJYIXQT-UHFFFAOYSA-N;
+MW          120.188;      // g/mol
+Tb          572.66;      // K
+HvapTb      61336.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7288197  2283.3766  -89.2089);
+    Trange        (520.0  592.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6157425  0.00221557  0);
+    Trange        (520.0  572.7);
+}
+surfaceTension
+{
+    A     0.080141835;
+    B     0;
+    Tc    881.01;
+    n     0.68457;
+    Tmin  520.0;
+    Tmax  572.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.061309 0.27547606 -0.00012008021 -2.8356672e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

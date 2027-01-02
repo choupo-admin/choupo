@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethylpiperazine  (C6H14N2, CAS 84468-52-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dimethylpiperazine;
+formula     C6H14N2;
+CAS         84468-52-0;
+InChIKey    COWPTMLRSANSMQ-UHFFFAOYSA-N;
+MW          114.192;      // g/mol
+Tc          670.51;      // K
+Pc          40.466;      // bar
+omega       0.3800;      // -
+Tb          448.86;      // K
+HvapTb      42586.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.39 0.64264 -0.000207 -2.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2NH; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group NH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperazine, 2,3-dimethyl-" "2,3-dimethyl-piperazine" "agn-pc-00nvau" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -57570.0;      // J/mol ideal-gas
+    s_298     304.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=191800.0"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 1,7-dihydro-7-oxo-6-pteridinecarboxylate  (C9H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl17Dihydro7Oxo6Pteridinecarboxylate;
+formula     C9H8N4O3;
+InChIKey    BKCIUNXQYXUSJY-UHFFFAOYSA-N;
+MW          220.188;      // g/mol
+Tc          911.86;      // K
+Pc          45.104;      // bar
+omega       1.0569;      // -
+Tb          675.76;      // K
+HvapTb      50627.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3673091  1951.3534  -95.2717);
+    Trange        (200.0  695.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

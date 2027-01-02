@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 7-chloro-3,4-dihydro-4-hydroxy-  (C8H7ClN2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline7Chloro34Dihydro4Hydroxy;
+formula     C8H7ClN2O;
+InChIKey    PARUFWNEPYVKHF-UHFFFAOYSA-N;
+MW          182.607;      // g/mol
+Tc          917.99;      // K
+Pc          50.086;      // bar
+omega       1.0272;      // -
+Tb          673.41;      // K
+HvapTb      62914.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0732631  2283.1327  -112.109);
+    Trange        (200.0  693.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 2-amidino-2-hydroxy-3-methyl-  (C6H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butane2Amidino2Hydroxy3Methyl;
+formula     C6H14N2O;
+InChIKey    FMAXRLKLLNJORO-UHFFFAOYSA-N;
+MW          130.191;      // g/mol
+Tb          581.76;      // K
+HvapTb      69102.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9843091  2324.1025  -114.939);
+    Trange        (200.0  601.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1502.6844 -1.4850819 0.00055007161);
+    Trange        (200.0  581.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.905792 0.77458247 -0.00042863569 8.03636e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

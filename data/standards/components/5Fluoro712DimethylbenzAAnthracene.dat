@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-fluoro-7,12-dimethylbenz[a]anthracene  (C20H15F, CAS 794-00-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Fluoro712DimethylbenzAAnthracene;
+formula     C20H15F;
+CAS         794-00-3;
+InChIKey    AXKHSIBLEVOWME-UHFFFAOYSA-N;
+MW          274.338;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.94 1.52814 -0.00118676 3.767e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 9; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-fluoranyl-7,12-dimethyl-benzo[a]anthracene" "5-fluoro-7,12-dimethylbenz(a)anthracene" "7,12-dimethyl-5-fluorobenz(a)anthracene" "benz(a)anthracene, 7,12-dimethyl-5-fluoro-" "5-fluoro-7,12-dimethylbenzo[a]anthracene" "benz(a)anthracene, 5-fluoro-7,12-dimethyl- (8ci)" "benz(a)anthracene, 5-fluoro-7,12-dimethyl- (8ci)(9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   100150.0;      // J/mol ideal-gas
+    s_298     502.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=306920.0"; }
+}

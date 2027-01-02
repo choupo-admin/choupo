@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl 2-chlorobutanoate  (C7H13ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propyl2Chlorobutanoate;
+formula     C7H13ClO2;
+CAS         62108-71-8;
+InChIKey    NZHZYDSYLLWKOK-UHFFFAOYSA-N;
+MW          164.629;      // g/mol
+Tc          643.09;      // K
+Pc          27.297;      // bar
+omega       0.5263;      // -
+Tb          458.35;      // K
+HvapTb      44699.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4057963  1742.0794  -62.4303);
+    Trange        (230.0  478.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1324.5575 -1.1011322 0.00036484671);
+    Trange        (230.0  458.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2765602  0.0012145  0);
+    Trange        (230.0  458.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.846199;
+        B     1613.5782;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  458.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5911222;
+        D     -0.00151139;
+        E     0;
+        Tmin  230.0;
+        Tmax  458.4;
+    }
+}
+surfaceTension
+{
+    A     0.057236273;
+    B     0;
+    Tc    705.15;
+    n     1.26081;
+    Tmin  230.0;
+    Tmax  458.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.82568214 0.76372007 -0.00046330942 1.0890377e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -526110.0;      // J/mol ideal-gas
+    s_298     503.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CHCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyl 2-chloranylbutanoate" "n-propyl 2-chlorobutyrate" "butanoic acid, 2-chloro-, propyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-316680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

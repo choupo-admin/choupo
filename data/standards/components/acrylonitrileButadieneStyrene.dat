@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acrylonitrile butadiene styrene  (C15H17N, CAS 9003-56-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acrylonitrileButadieneStyrene;
+formula     C15H17N;
+CAS         9003-56-9;
+InChIKey    XECAHXYUAAWDEL-UHFFFAOYSA-N;
+MW          211.308;      // g/mol
+Tc          895.82;      // K
+Pc          17.955;      // bar
+omega       0.5209;      // -
+Tb          661.08;      // K
+HvapTb      59646.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.02 0.7923 -5.44e-05 -1.783e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 3; } { group ACH; count 5; } { group AC; count 1; } { group ACRY; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 3; } { group ACH; count 5; } { group AC; count 1; } { group acrylonitrile; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 4; } { group dCH; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "abs resin" "buta-1,3-diene;ethenylbenzene;prop-2-enenitrile" "acrylonitrile-butadiene-styrene copolymer" "acrylonitrile-butadiene-styrene copolymers" "styrene, acrylonitrile, butadiene polymer" "2-propenenitrile, polymer with 1,3-butadiene and ethenylbenzene" "buta-1,3-diene; prop-2-enenitrile; styrene" "abs" "acrylonitrile, polymer with 1,3-butadiene and styrene" "poly(acrylonitrile-co-butadiene-co-styrene)" "acrylonitrile 1,3-butadiene styrene polymer" "67952-85-6 (ammonium salt)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   326960.0;      // J/mol ideal-gas
+    s_298     836.9;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=462850.0"; }
+}

@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 1-amino-7-hydroxy-  (C10H9NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino7Naphthol;
+formula     C10H9NO;
+CAS         118-46-7;
+InChIKey    KVHHMYZBFBSVDI-UHFFFAOYSA-N;
+MW          159.188;      // g/mol
+Tc          920.36;      // K
+Pc          50.228;      // bar
+omega       0.7794;      // -
+Tb          652.86;      // K
+HvapTb      66106.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2737803  2248.5629  -126.024);
+    Trange        (480.0  672.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3324964  0.00125466  0);
+    Trange        (480.0  652.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6273664;
+        D     -9.913e-05;
+        E     0;
+        Tmin  480.0;
+        Tmax  652.9;
+    }
+}
+surfaceTension
+{
+    A     0.063859497;
+    B     0;
+    Tc    1004.40;
+    n     0.866136;
+    Tmin  480.0;
+    Tmax  652.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -29924.0;      // J/mol ideal gas
+    s_298     390.649;      // J/(mol K) absolute
+    vaporisation { dH_298 99072.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.68 1.0282 -0.00092084 3.336e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "8-azanylnaphthalen-2-ol" "8-amino-2-naphthol" "8-aminonaphthalen-2-ol" "2-naphthalenol, 8-amino-" "2-naphthol, 8-amino-" "7-hydroxy-1-naphthylamine" "1-amino-7-hydroxynaphthalene" "amino-7-naphthol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

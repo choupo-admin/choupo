@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Iodonaphthalene  (C10H7I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Iodonaphthalene;
+formula     C10H7I;
+CAS         612-55-5;
+InChIKey    FRNLBIWVMVNNAZ-UHFFFAOYSA-N;
+MW          254.070;      // g/mol
+Tc          862.25;      // K
+Pc          37.226;      // bar
+omega       0.3909;      // -
+Tb          582.78;      // K
+HvapTb      53697.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.151671  2081.3983  -80.7466);
+    Trange        (330.0  602.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2160.1608 -1.6076268 0.00046154752);
+    Trange        (330.0  582.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9720267  0.00152394  0);
+    Trange        (330.0  582.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.199569;
+        B     1762.0288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  582.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2441716;
+        D     -0.00018677;
+        E     0;
+        Tmin  330.0;
+        Tmax  582.8;
+    }
+}
+surfaceTension
+{
+    A     0.066793943;
+    B     0;
+    Tc    896.58;
+    n     1.03001;
+    Tmin  330.0;
+    Tmax  582.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-56.748399 0.93229041 -0.00079601967 2.7573361e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   243270.0;      // J/mol ideal-gas
+    s_298     379.66;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylnaphthalene" "naphthalene, 2-iodo-" ".beta.-iodonaphthalene" "2-iodo-naphtalene" "2-naphthyl iodide" "2-iodo-naphthalene" "beta-iodonaphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=300870.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

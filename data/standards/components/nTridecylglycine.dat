@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-tridecylglycine  (C15H31NO2, CAS 68109-71-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nTridecylglycine;
+formula     C15H31NO2;
+CAS         68109-71-7;
+InChIKey    QIGCFPDRVPZWCY-UHFFFAOYSA-N;
+MW          257.418;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.357 1.55582 -0.0009134 2.058e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(tridecylamino)ethanoic acid" "glycine, n-tridecyl-" "2-(tridecylamino)acetic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649730.0;      // J/mol ideal-gas
+    s_298     834.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-179100.0"; }
+}

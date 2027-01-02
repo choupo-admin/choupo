@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobenzoic acid, 3-bromo-  (C7H6BrNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzoicAcid3Bromo;
+formula     C7H6BrNO2;
+InChIKey    BFIVZIVVJNFTIQ-UHFFFAOYSA-N;
+MW          216.034;      // g/mol
+Tc          900.76;      // K
+Pc          52.970;      // bar
+omega       0.9921;      // -
+Tb          655.59;      // K
+HvapTb      74104.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6390202  2383.7194  -141.12);
+    Trange        (200.0  675.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2241.189 -2.3202619 0.00087203757);
+    Trange        (200.0  655.6);
+}
+surfaceTension
+{
+    A     0.093056611;
+    B     0;
+    Tc    1008.61;
+    n     1.51618;
+    Tmin  200.0;
+    Tmax  655.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.1088809 0.6939069 -0.00051240724 1.4662818e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

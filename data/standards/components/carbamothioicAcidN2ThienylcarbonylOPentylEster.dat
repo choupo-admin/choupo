@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbamothioic acid, N-(2-thienylcarbonyl)-, o-pentyl ester  (C11H15NO2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbamothioicAcidN2ThienylcarbonylOPentylEster;
+formula     C11H15NO2S2;
+InChIKey    JGWHYGISBNHLFR-UHFFFAOYSA-N;
+MW          257.366;      // g/mol
+Tb          676.35;      // K
+HvapTb      74672.7;      // J/mol
+Tm          354.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.53244  2403.2733  -145.445);
+    Trange        (354.3  696.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1576.4966 -1.4350352 0.00046913497);
+    Trange        (354.3  676.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6651143  0.00145283  0);
+    Trange        (354.3  676.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6650304;
+        D     -0.00058303;
+        E     0;
+        Tmin  354.3;
+        Tmax  676.4;
+    }
+}
+surfaceTension
+{
+    A     0.063190389;
+    B     0;
+    Tc    1040.54;
+    n     1.57522;
+    Tmin  354.3;
+    Tmax  676.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.10.006"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1-Acetyl-4-hydroxy-L-proline  (C7H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans1Acetyl4HydroxyLProline;
+formula     C7H11NO4;
+InChIKey    BAPRUDZDYCKSOQ-RITPCOANSA-N;
+MW          173.168;      // g/mol
+Tc          899.63;      // K
+Pc          42.943;      // bar
+omega       1.4128;      // -
+Tb          692.89;      // K
+HvapTb      69970.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2035623  2314.7851  -141.465);
+    Trange        (410.0  712.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1806.4984 -1.761447 0.00059674135);
+    Trange        (410.0  692.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4898563  0.00098983  0);
+    Trange        (410.0  692.9);
+}
+surfaceTension
+{
+    A     0.070815749;
+    B     0;
+    Tc    1065.98;
+    n     1.44722;
+    Tmin  410.0;
+    Tmax  692.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

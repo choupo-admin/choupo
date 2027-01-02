@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,5-triethoxyacetophenone  (C14H20O4, CAS 63213-29-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        245Triethoxyacetophenone;
+formula     C14H20O4;
+CAS         63213-29-6;
+InChIKey    PXBWCOGDYXMWMC-UHFFFAOYSA-N;
+MW          252.31;      // g/mol
+Tc          882.24;      // K
+Pc          19.510;      // bar
+omega       0.9319;      // -
+Tb          682.67;      // K
+HvapTb      64996.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (83.013 0.85888 -0.00021618 -6.724e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 2; } { group AC; count 4; } { group CH3CO; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 2; } { group AC; count 4; } { group CH3CO; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2,4,5-triethoxyphenyl)ethanone" "1-(2,4,5-triethoxyphenyl)ethan-1-one" "ethanone, 1-(2,4,5-triethoxyphenyl)-" "pxbwcogdyxmwmc-uhfffaoysa-" "1-2,4,5 trimethoxy acetophenone" "2',4',5'-triethoxyacetophenone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -639410.0;      // J/mol ideal-gas
+    s_298     636.92;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-293400.0"; }
+}

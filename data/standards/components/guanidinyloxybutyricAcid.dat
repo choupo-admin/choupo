@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: γ-Guanidinyloxybutyric acid  (C5H11N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanidinyloxybutyricAcid;
+formula     C5H11N3O3;
+InChIKey    HBFNUZOCJXDKCS-UHFFFAOYSA-N;
+MW          161.161;      // g/mol
+Tb          648.20;      // K
+HvapTb      83903.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0079586  2398.9212  -168.628);
+    Trange        (200.0  668.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.75145;
+        B     4460.8174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.2;
+    }
+}
+surfaceTension
+{
+    A     0.11069787;
+    B     0;
+    Tc    997.23;
+    n     1.83867;
+    Tmin  200.0;
+    Tmax  648.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.254905 0.5978404 -0.00026498738 1.0625502e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

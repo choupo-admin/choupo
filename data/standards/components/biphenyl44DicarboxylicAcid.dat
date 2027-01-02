@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4′-biphenyldicarboxylic acid  (C14H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        biphenyl44DicarboxylicAcid;
+formula     C14H10O4;
+CAS         787-70-2;
+InChIKey    NEQFBGHQPUXOFH-UHFFFAOYSA-N;
+MW          242.230;      // g/mol
+Tc          929.97;      // K
+Pc          32.579;      // bar
+omega       1.3147;      // -
+Tb          721.85;      // K
+HvapTb      81196.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4691511  2447.6137  -173.479);
+    Trange        (200.0  741.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.85 1.1586 -0.00081132 2.126e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582710.0;      // J/mol ideal-gas
+    s_298     582.41;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(4-carboxyphenyl)benzoic acid" "4,4'-biphenyldicarboxylic acid" "4,4'-bibenzoic acid" "4,4'-diphenic acid" "p,p'-diphenic acid" "4,4'-dicarboxybiphenyl" "[1,1'-biphenyl]-4,4'-dicarboxylic acid" "usaf do-69" "bibenzoic acid" "4,4'-dibenzoic acid" "4,4'-biphenyl dicarboxylic acid" "(1,1'-biphenyl)-4,4'-dicarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-415260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

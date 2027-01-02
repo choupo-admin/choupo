@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl tert-butyl sulfide  (C7H14S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        311DimethylethylThio1Propene;
+formula     C7H14S;
+CAS         37850-75-2;
+InChIKey    XIBMCVKDUXKQRS-UHFFFAOYSA-N;
+MW          130.249;      // g/mol
+Tc          628.84;      // K
+Pc          30.457;      // bar
+omega       0.3006;      // -
+Tb          423.55;      // K
+HvapTb      38595.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1686519  1542.1278  -53.1092);
+    Trange        (200.0  443.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1179.3094 -1.2075805 0.00048268403);
+    Trange        (200.0  423.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0584819  0.00142164  0);
+    Trange        (200.0  423.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.017071;
+        B     1147.1637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  423.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6397962;
+        D     -0.00175084;
+        E     0;
+        Tmin  200.0;
+        Tmax  423.6;
+    }
+}
+surfaceTension
+{
+    A     0.063264149;
+    B     0;
+    Tc    651.62;
+    n     1.46699;
+    Tmin  200.0;
+    Tmax  423.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.456446 0.83041328 -0.00052502763 1.3395284e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -29260.0;      // J/mol ideal-gas
+    s_298     446.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-prop-2-enylsulfanyl-propane" "5,5-dimethyl-4-thia-1-hexene" "tert-butyl prop-2-en-1-yl sulfide" "2-methyl-2-prop-2-enylsulfanylpropane" "3-((1,1-dimethylethyl)thio)-1-propene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=131860.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

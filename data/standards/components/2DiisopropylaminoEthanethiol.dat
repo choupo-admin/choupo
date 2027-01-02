@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(diisopropylamino)ethane-1-thiol  (C8H19NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2DiisopropylaminoEthanethiol;
+formula     C8H19NS;
+CAS         5842-07-9;
+InChIKey    IFZVKYXDCOHPOT-UHFFFAOYSA-N;
+MW          161.307;      // g/mol
+Tc          668.79;      // K
+Pc          27.469;      // bar
+omega       0.4641;      // -
+Tb          470.99;      // K
+HvapTb      45397.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3562897  1770.6892  -63.9921);
+    Trange        (260.0  491.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1137.0073 -0.98093417 0.00033127685);
+    Trange        (260.0  471.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3992077  0.00124087  0);
+    Trange        (260.0  471.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.738623;
+        B     1551.5957;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  471.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6769148;
+        D     -0.00134171;
+        E     0;
+        Tmin  260.0;
+        Tmax  471.0;
+    }
+}
+surfaceTension
+{
+    A     0.048912209;
+    B     0;
+    Tc    724.61;
+    n     1.16773;
+    Tmin  260.0;
+    Tmax  471.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.771842 0.97321008 -0.00055765551 1.1836758e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -113000.0;      // J/mol ideal-gas
+    s_298     527.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH2N; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group CH2N; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group N; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[di(propan-2-yl)amino]ethanethiol" "ethanethiol, 2-(diisopropylamino)-" "2-(diisopropylamino)-ethanethiol" "2-(n,n-diisopropylamino)ethanethiol" "41480-75-5 (hydrochloride)" "2-[bis(propan-2-yl)amino]ethane-1-thiol" "ethanethiol,2-[bis(1-methylethyl)amino]-" "ethanethiol, 2-(bis(1-methylethyl)amino)-" "ethanethiol, 2-(bis(1-methylethyl)amino)- (9ci)" "ethanethiol,2-(diisopropylamino)- (6ci,7ci,8ci);2-(diisopropylamino)ethanethiol;diisopropylaminoethanethiol;b-diisopropylaminoethanethiol;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je400136y"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=151770.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

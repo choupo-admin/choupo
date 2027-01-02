@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 6-methyl-  (C5H5N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine6Methyl;
+formula     C5H5N5;
+InChIKey    QWJWKULYPIUEOP-UHFFFAOYSA-N;
+MW          135.130;      // g/mol
+Tc          966.14;      // K
+Pc          73.176;      // bar
+omega       0.6779;      // -
+Tb          656.67;      // K
+HvapTb      60029.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0422605  2240.7704  -101.55);
+    Trange        (200.0  676.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1489112  0.00143844  0);
+    Trange        (200.0  656.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.042755;
+        B     3816.7615;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  656.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

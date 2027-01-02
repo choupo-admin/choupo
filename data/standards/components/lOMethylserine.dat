@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, 3-methoxy-  (C4H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lOMethylserine;
+formula     C4H9NO3;
+CAS         32620-11-4;
+InChIKey    KNTFCRCCPLEUQZ-VKHMYHEASA-N;
+MW          119.120;      // g/mol
+Tc          729.68;      // K
+Pc          46.593;      // bar
+omega       0.8354;      // -
+Tb          524.57;      // K
+HvapTb      62119.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1339361  2230.2561  -89.6673);
+    Trange        (200.0  544.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8839295  0.00185063  0);
+    Trange        (200.0  524.6);
+}
+surfaceTension
+{
+    A     0.067027294;
+    B     0;
+    Tc    807.02;
+    n     1.01354;
+    Tmin  200.0;
+    Tmax  524.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.874362 0.48218962 -0.0002285692 2.2680051e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -560917.0;      // J/mol ideal gas
+    s_298     453.093;      // J/(mol K) absolute
+    vaporisation { dH_298 73152.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3O; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group O; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-3-methoxy-propanoic acid" "(s)-2-amino-3-methoxypropanoic acid" "o-methyl-l-serine" "serine, o-methyl-" "dl-serine, o-methyl-" "o-methyl-l-ser" "(2s)-2-amino-3-methoxypropanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

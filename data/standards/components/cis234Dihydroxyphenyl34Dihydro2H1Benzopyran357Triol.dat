@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-(3,4-dihydroxyphenyl)-3,4-dihydro-2H-1-benzopyran-3,5,7-triol  (C15H14O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cis234Dihydroxyphenyl34Dihydro2H1Benzopyran357Triol;
+formula     C15H14O6;
+InChIKey    PFTAWBLQPZVEMU-UKRRQHHQSA-N;
+MW          290.271;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2690.3025 -4.4403118 0.0024446887);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.26222809;
+    B     0;
+    Tc    1153.85;
+    n     4.22626;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

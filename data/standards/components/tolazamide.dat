@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tolazamide  (C14H21N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tolazamide;
+formula     C14H21N3O3S;
+InChIKey    OUDSBRTVNLOZBN-UHFFFAOYSA-N;
+MW          311.400;      // g/mol
+surfaceTension
+{
+    A     0.12791349;
+    B     0;
+    Tc    1153.85;
+    n     3.21202;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

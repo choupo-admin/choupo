@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,7,7,11,11,15,15-octamethylcyclohexadecane-1,9-dione  (C24H44O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        337711111515Octamethylcyclohexadecane19Dione;
+formula     C24H44O2;
+InChIKey    IBKYGOFURXEQRF-UHFFFAOYSA-N;
+MW          364.614;      // g/mol
+Tc          884.68;      // K
+Pc          11.760;      // bar
+omega       0.6339;      // -
+Tb          688.59;      // K
+HvapTb      60868.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8444937  2197.6883  -116.094);
+    Trange        (430.0  708.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.299294  0.0007935  0);
+    Trange        (430.0  688.6);
+}
+surfaceTension
+{
+    A     0.040411422;
+    B     0;
+    Tc    1059.37;
+    n     1.30656;
+    Tmin  430.0;
+    Tmax  688.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -721503.0;      // J/mol ideal gas
+    s_298     1022.647;      // J/(mol K) absolute
+    vaporisation { dH_298 118264.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

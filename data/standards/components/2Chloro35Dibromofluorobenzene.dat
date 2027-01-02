@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-3,5-dibromofluorobenzene  (C6H2Br2ClF, CAS 202925-04-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro35Dibromofluorobenzene;
+formula     C6H2Br2ClF;
+CAS         202925-04-0;
+InChIKey    WRJXIIFHUQBLSW-UHFFFAOYSA-N;
+MW          288.338;      // g/mol
+Tc          797.32;      // K
+Pc          47.431;      // bar
+omega       0.5627;      // -
+Tb          547.52;      // K
+HvapTb      49650.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.79 0.4114 -0.00031228 9.38e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 1; } { group Br; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 1; } { group Br; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 1; } { group Cl; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,5-bis(bromanyl)-2-chloranyl-3-fluoranyl-benzene" "1,5-dibromo-2-chloro-3-fluorobenzene" "2-chloro-1,5-dibromo-3-fluorobenzene" "2-chloro-3,5-dibromo-1-fluorobenzene" "1-chloro-2,4-dibromo-6-fluorobenzene" "benzene,1,5-dibromo-2-chloro-3-fluoro-" "1,5-dibromo-2-chloro-3-fluorobenzene;1-chloro-2,4-dibromo-6-fluorobenzene;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -124240.0;      // J/mol ideal-gas
+    s_298     431.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-94940.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 12-methyltetradecanoate  (C16H32O2, CAS 5129-66-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl12Methyltetradecanoate;
+formula     C16H32O2;
+CAS         5129-66-8;
+InChIKey    BJIUDNXPLSJWKE-UHFFFAOYSA-N;
+MW          256.43;      // g/mol
+Tc          790.54;      // K
+Pc          13.310;      // bar
+omega       0.8374;      // -
+Tb          623.46;      // K
+HvapTb      58229.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.071 1.47496 -0.0007552 1.216e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecanoic acid, 12-methyl-, methyl ester" "methyl 12-methylmyristate" "12-methyltetradecanoic acid methyl ester" "tetradecanoic acid,12-methyl-, methyl ester" "tetradecanoic acid, 12-methyl-, methyl ester, (s)-" "12-methyltetradecanoicacid methyl ester; methyl 12-methyltetradecanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -696130.0;      // J/mol ideal-gas
+    s_298     821.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-228970.0"; }
+}

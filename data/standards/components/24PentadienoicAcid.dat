@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-pentadienoic acid  (C5H6O2, CAS 626-99-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24PentadienoicAcid;
+formula     C5H6O2;
+CAS         626-99-3;
+InChIKey    SDVVLIIVFBKBMG-ONEGZZNKSA-N;
+MW          98.101;      // g/mol
+Tc          665.33;      // K
+Pc          43.569;      // bar
+omega       0.5683;      // -
+Tb          460.35;      // K
+HvapTb      43176.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.23 0.5296 -0.0004275 1.411e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2e)-penta-2,4-dienoic acid" "penta-2,4-dienoic acid" "1,3-butadiene-1-carboxylic acid" "(e)-2,4-pentadienoic acid" "trans-2,4-pentadienoic acid" "beta-vinyl acrylic acid" "vynilacrylic acid" "trans-1-carboxybutadiene" "penta-2,4-dienoic acids" "1,3-butadiene-1-carboxylic acids" "but-1,3-diene-1-carboxylic acid" "but-1,3-diene-1-carboxylic acids" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254150.0;      // J/mol ideal-gas
+    s_298     392.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-184630.0"; }
+}

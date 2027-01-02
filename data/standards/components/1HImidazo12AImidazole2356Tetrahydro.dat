@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[1,2-a]imidazole, 2,3,5,6-tetrahydro-  (C5H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo12AImidazole2356Tetrahydro;
+formula     C5H9N3;
+InChIKey    ROYYTESGJKJHTH-UHFFFAOYSA-N;
+MW          111.148;      // g/mol
+Tc          820.01;      // K
+Pc          58.990;      // bar
+omega       0.4854;      // -
+Tb          545.19;      // K
+HvapTb      54228.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5011712  2120.6362  -73.4637);
+    Trange        (200.0  565.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1447.2334 -1.1962802 0.0003884043);
+    Trange        (200.0  545.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

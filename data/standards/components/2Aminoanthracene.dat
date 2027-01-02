@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Anthracenamine  (C14H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Aminoanthracene;
+formula     C14H11N;
+CAS         613-13-8;
+InChIKey    YCSBALJAGZKWFF-UHFFFAOYSA-N;
+MW          193.249;      // g/mol
+Tc          988.83;      // K
+Pc          34.039;      // bar
+omega       0.6833;      // -
+Tb          710.87;      // K
+HvapTb      58252.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6220506  2171.9703  -110.269);
+    Trange        (520.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3719414  0.00127664  0);
+    Trange        (520.0  710.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0324318;
+        D     0.00043509;
+        E     0;
+        Tmin  520.0;
+        Tmax  710.9;
+    }
+}
+surfaceTension
+{
+    A     0.056356072;
+    B     0;
+    Tc    1093.65;
+    n     0.938201;
+    Tmin  520.0;
+    Tmax  710.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-83.450429 1.2673574 -0.0010088566 3.2574983e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   219255.0;      // J/mol ideal gas
+    s_298     419.100;      // J/(mol K) absolute
+    vaporisation { dH_298 101574.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracen-2-amine" "2-anthramine" "2-anthracenamine" "2-anthrylamine" "2-anthracylamine" "beta-aminoanthracene" "2-anthracenamide" ".beta.-aminoanthracene" "2-anthramine (8ci)" "ycsbaljagzkwff-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

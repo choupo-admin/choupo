@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ochracin  (C10H10O3, CAS 17397-85-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ochracin;
+formula     C10H10O3;
+CAS         17397-85-2;
+InChIKey    KWILGNNWGSNMPA-UHFFFAOYSA-N;
+MW          178.187;      // g/mol
+Tc          832.00;      // K
+Pc          38.916;      // bar
+omega       0.7852;      // -
+Tb          601.37;      // K
+HvapTb      60954.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.44 1.07572 -0.00091272 3.136e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-8-oxidanyl-3,4-dihydroisochromen-1-one" "mellein" "antibiotic ao-2" "antibiotic bv-1" "isocoumarin, 3,4-dihydro-8-hydroxy-3-methyl-" "3,4-dihydro-8-hydroxy-3-methylisocoumarin" "ao-2" "bv-1" "1h-2-benzopyran-1-one, 3,4-dihydro-8-hydroxy-3-methyl-" "8-hydroxy-3-methyl-3,4-dihydro-1h-isochromen-1-one" "3,4-dihydro-8-hydroxy-3-methyl-1h-2-benzopyran-1-one" "(3r)-8-hydroxy-3-methyl-isochroman-1-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -440300.0;      // J/mol ideal-gas
+    s_298     400.5;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-256040.0"; }
+}

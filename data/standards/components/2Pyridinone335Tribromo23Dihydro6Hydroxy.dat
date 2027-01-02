@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinone, 3,3,5-tribromo-2,3-dihydro-6-hydroxy-  (C5H2Br3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinone335Tribromo23Dihydro6Hydroxy;
+formula     C5H2Br3NO2;
+InChIKey    BGNINHWDBZSJDS-UHFFFAOYSA-N;
+MW          347.788;      // g/mol
+Tc          914.08;      // K
+Pc          79.012;      // bar
+omega       0.8632;      // -
+Tb          637.13;      // K
+HvapTb      64733.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3990156  2317.196  -109.693);
+    Trange        (200.0  657.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.962149;
+        B     2574.9392;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

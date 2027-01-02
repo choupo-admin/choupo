@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8,9-dimethyladenine  (C7H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        89Dimethyladenine;
+formula     C7H9N5;
+InChIKey    IDYHKYCIOGQAOJ-UHFFFAOYSA-N;
+MW          163.184;      // g/mol
+Tc          995.08;      // K
+Pc          53.124;      // bar
+omega       0.8400;      // -
+Tb          709.49;      // K
+HvapTb      61013.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7756715  2244.8516  -114.03);
+    Trange        (200.0  729.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.125072;
+        B     4389.9766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.414838 0.84744942 -0.00053246648 1.1351527e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

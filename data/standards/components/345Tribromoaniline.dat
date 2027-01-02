@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,5-Tribromoaniline  (C6H4Br3N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        345Tribromoaniline;
+formula     C6H4Br3N;
+InChIKey    FJBYYZKYMWMKRT-UHFFFAOYSA-N;
+MW          329.817;      // g/mol
+Tc          916.53;      // K
+Pc          64.619;      // bar
+omega       0.7861;      // -
+Tb          639.73;      // K
+HvapTb      60998.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2318466  2294.0412  -96.9023);
+    Trange        (400.0  659.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.262096;
+        B     2927.6855;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  639.7;
+    }
+}
+surfaceTension
+{
+    A     0.079614502;
+    B     0;
+    Tc    984.19;
+    n     1.44654;
+    Tmin  400.0;
+    Tmax  639.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

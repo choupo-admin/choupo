@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxy-2-hydroxymethyl- Propanoic acid  (C4H8O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxy2HydroxymethylPropanoicAcid;
+formula     C4H8O5;
+InChIKey    OJSKBWPAXWEHAA-UHFFFAOYSA-N;
+MW          136.103;      // g/mol
+Tc          813.91;      // K
+Pc          67.407;      // bar
+omega       2.2512;      // -
+Tb          649.62;      // K
+HvapTb      71779.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.486119  2259.4556  -145.323);
+    Trange        (200.0  669.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2062.6734 -2.37187 0.00096682561);
+    Trange        (200.0  649.6);
+}
+surfaceTension
+{
+    A     0.12123416;
+    B     0;
+    Tc    999.42;
+    n     1.75029;
+    Tmin  200.0;
+    Tmax  649.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.169887 0.40933798 -0.00015954503 -4.4711183e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

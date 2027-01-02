@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5-benzoyl-2,4-bisdimethylamino-5,6,7,8-tetrahydro-  (C17H22N6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5Benzoyl24Bisdimethylamino5678Tetrahydro;
+formula     C17H22N6O;
+InChIKey    SMZQZSQOKRUILT-UHFFFAOYSA-N;
+MW          326.404;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1331014  0.00086376  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6992864;
+        D     -0.00038288;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.10418021;
+    B     0;
+    Tc    1153.85;
+    n     3.04736;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

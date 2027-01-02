@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-diaza-2,9-dioxocyclotetradecane  (C12H22N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Diaza29Dioxocyclotetradecane;
+formula     C12H22N2O2;
+InChIKey    HERSSAVMHCMYSQ-UHFFFAOYSA-N;
+MW          226.320;      // g/mol
+Tc          971.99;      // K
+Pc          30.457;      // bar
+omega       0.7016;      // -
+Tb          706.62;      // K
+HvapTb      71383.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0719237  2214.1607  -162.098);
+    Trange        (620.0  726.6);
+}
+surfaceTension
+{
+    A     0.057676193;
+    B     0;
+    Tc    1087.12;
+    n     1.44766;
+    Tmin  620.0;
+    Tmax  706.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

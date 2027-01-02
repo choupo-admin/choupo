@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Acetamidopteridine  (C8H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Acetamidopteridine;
+formula     C8H7N5O;
+InChIKey    WFWBQJBRJJQDEZ-UHFFFAOYSA-N;
+MW          189.178;      // g/mol
+Tc          1003.84;      // K
+Pc          45.469;      // bar
+omega       0.9103;      // -
+Tb          730.26;      // K
+HvapTb      46728.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9608151  1907.9375  -84.6169);
+    Trange        (200.0  750.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.160613 0.67389236 -0.00044576638 1.0067717e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

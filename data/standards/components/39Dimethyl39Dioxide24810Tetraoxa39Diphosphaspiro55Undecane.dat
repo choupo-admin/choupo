@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-dimethyl-3,9-dioxide-2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane  (C7H14O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        39Dimethyl39Dioxide24810Tetraoxa39Diphosphaspiro55Undecane;
+formula     C7H14O6P2;
+InChIKey    ACRCGKKNPOZIPG-UHFFFAOYSA-N;
+MW          256.131;      // g/mol
+Tm          490.55;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je9004189"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Ethyldihydro-5-phenyl-4,6(1H,5H)-pyrimidinedione  (C12H14N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyldihydro5Phenyl461H5HPyrimidinedione;
+formula     C12H14N2O2;
+InChIKey    DQMZLTXERSFNPB-UHFFFAOYSA-N;
+MW          218.256;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6783066  0.00105319  0);
+    Trange        (560.0  590.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

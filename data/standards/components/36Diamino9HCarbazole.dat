@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-diamino-9H-carbazole  (C12H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Diamino9HCarbazole;
+formula     C12H11N3;
+InChIKey    YCZUWQOJQGCZKG-UHFFFAOYSA-N;
+MW          197.241;      // g/mol
+Tm          514.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7857901  0.00069935  0);
+    Trange        (514.1  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2005.05.013"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

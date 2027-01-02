@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-Phenylacridine  (C19H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Phenylacridine;
+formula     C19H13N;
+InChIKey    MTRFEWTWIPAXLG-UHFFFAOYSA-N;
+MW          255.320;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.64162  0.00107312  0);
+    Trange        (460.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.302507;
+        B     2992.0186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.063475192;
+    B     0;
+    Tc    1153.85;
+    n     1.61059;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

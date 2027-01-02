@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Trichloro-3,5-dimethyl-phenol  (C8H7Cl3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Trichloro35Dimethylphenol;
+formula     C8H7Cl3O;
+CAS         6972-47-0;
+InChIKey    ZNEWEUWJXXZLAD-UHFFFAOYSA-N;
+MW          225.493;      // g/mol
+Tc          761.65;      // K
+Pc          35.558;      // bar
+omega       0.7039;      // -
+Tb          547.51;      // K
+HvapTb      50025.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1617597  1981.5199  -70.7251);
+    Trange        (200.0  567.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.075509;
+        B     2572.5166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0142228;
+        D     -0.00043716;
+        E     0;
+        Tmin  200.0;
+        Tmax  547.5;
+    }
+}
+surfaceTension
+{
+    A     0.055700243;
+    B     0;
+    Tc    842.32;
+    n     0.871254;
+    Tmin  200.0;
+    Tmax  547.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.8756912 0.8869593 -0.00068962969 2.1834556e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226437.5;      // J/mol ideal gas
+    s_298     454.203;      // J/(mol K) absolute
+    vaporisation { dH_298 76740.0; }
+}
+groups
+{
+    unifac ( { group ACCH3; count 2; } { group ACOH; count 1; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 2; } { group ACOH; count 1; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Cl; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,6-tris(chloranyl)-3,5-dimethyl-phenol" "phenol, 2,4,6-trichloro-3,5-dimethyl-" "3, 2,4,6-trichloro-" "3,5-dimethyl-2,4,6-trichlorophenol" "phenol,4,6-trichloro-3,5-dimethyl-" "2,4,6-trichloro-3,5-dimethyl-phenol" "phenol,2,4,6-trichloro-3,5-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

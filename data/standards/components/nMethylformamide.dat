@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-methylformamide  (C2H5NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylformamide;
+formula     C2H5NO;
+InChIKey    ATHHXGZTWNVVOU-UHFFFAOYSA-N;
+MW          59.068;      // g/mol
+Tc          715.60;      // K
+Pc          60.800;      // bar
+omega       0.4524;      // -
+Tb          471.21;      // K
+HvapTb      50672.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7693168  1903.5829  -71.5989);
+    Trange        (270.0  491.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1267.3493 -0.91572689 5.1507747e-05);
+    Trange        (270.0  471.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3214184  0.00167103  0);
+    Trange        (270.0  471.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.481403;
+        B     1513.4807;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  471.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1778802;
+        D     -0.00133254;
+        E     0;
+        Tmin  270.0;
+        Tmax  471.2;
+    }
+}
+surfaceTension
+{
+    A     0.059380669;
+    B     0;
+    Tc    715.60;
+    n     0.817766;
+    Tmin  270.0;
+    Tmax  471.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -196494.5;      // J/mol ideal gas
+    s_298     284.350;      // J/(mol K) absolute
+    vaporisation { dH_298 63118.8; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2009.12.002 doi:10.1016/j.jct.2019.06.026 doi:10.1021/je020130i"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.12.002 doi:10.1016/j.fluid.2016.08.014 doi:10.1016/j.jct.2007.05.015 doi:10.1016/j.jct.2008.05.010 doi:10.1016/j.jct.2013.12.006 doi:10.1016/j.jct.2014.05.013 doi:10.1016/j.tca.2007.07.008 doi:10.1016/j.tca.2011.06.020 doi:10.1016/j.tca.2012.11.004 doi:10.1016/j.tca.2015.03.023 doi:10.1021/je050209y doi:10.1021/je300941v doi:10.1021/je400536f doi:10.1021/je400803f doi:10.1021/je8006265"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.12.006"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2015.03.023 doi:10.1021/je050209y doi:10.1021/je400536f"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-methoxyphenyl)-1-thia-3-azaspiro[5.5]undec-2-en-2-amine  (C16H22N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Methoxyphenyl1Thia3Azaspiro55Undec2En2Amine;
+formula     C16H22N2OS;
+InChIKey    JTASZHLCPIFVFE-UHFFFAOYSA-N;
+MW          290.425;      // g/mol
+Tm          388.50;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1489.0413 -1.2946584 0.00041792913);
+    Trange        (388.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9473911  0.0011161  0);
+    Trange        (388.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.521376;
+        B     4451.8628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079407532;
+    B     0;
+    Tc    1153.85;
+    n     2.20914;
+    Tmin  388.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.233583 1.5250122 -0.0010056077 2.5842214e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.07.005"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

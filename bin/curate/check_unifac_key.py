@@ -103,6 +103,10 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COMP = ROOT / "data" / "standards" / "components"
@@ -131,7 +135,7 @@ def cas_of(text):
 
 def main() -> int:
     fails, notes, notrun = [], [], []
-    records = {p: p.read_text(errors="ignore") for p in sorted(COMP.glob("*.dat"))}
+    records = {p: p.read_text(errors="ignore") for p in catalogue.paths()}
     imported = {p: t for p, t in records.items() if MARK in t}
 
     # ---- (a) one home ----------------------------------------------------

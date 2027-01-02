@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dihexylamine  (C12H27N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dihexylamine;
+formula     C12H27N;
+CAS         143-16-8;
+InChIKey    PXSXRABJBXYMFT-UHFFFAOYSA-N;
+MW          185.355;      // g/mol
+Tc          675.36;      // K
+Pc          18.000;      // bar
+omega       0.7392;      // -
+Tb          514.09;      // K
+HvapTb      49529.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0868643  1701.4857  -97.1735);
+    Trange        (270.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1079.1939 -1.084457 0.00040738087);
+    Trange        (270.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6075168  0.00143614  0);
+    Trange        (270.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.125061;
+        B     1787.1508;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  514.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5491196;
+        D     -0.00134167;
+        E     0;
+        Tmin  270.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension
+{
+    A     0.048067638;
+    B     0;
+    Tc    790.90;
+    n     1.28733;
+    Tmin  270.0;
+    Tmax  514.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -239831.5;      // J/mol ideal gas
+    s_298     666.766;      // J/(mol K) absolute
+    vaporisation { dH_298 71689.8; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.23 1.22004 -0.0006776 1.421e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-hexylhexan-1-amine" "di-n-hexylamine" "1-hexanamine, n-hexyl-" "n-hexylhexanamine" "n,n-dihexylamine" "di-n-hexylamine, pract" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

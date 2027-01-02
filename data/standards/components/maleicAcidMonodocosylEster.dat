@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: maleic acid monodocosyl ester  (C26H48O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        maleicAcidMonodocosylEster;
+formula     C26H48O4;
+InChIKey    RMLKCUDDJZHVOL-FCQUAONHSA-N;
+MW          424.666;      // g/mol
+Tm          355.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1227.8799 -1.040287 0.00033162888);
+    Trange        (355.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4533859  0.00106314  0);
+    Trange        (355.1  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4114284;
+        D     -0.00117793;
+        E     0;
+        Tmin  355.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.071135672;
+    B     0;
+    Tc    1153.85;
+    n     2.5784;
+    Tmin  355.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.661693 2.7556666 -0.001666261 3.9022427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1120552.5;      // J/mol ideal gas
+    s_298     1274.723;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.10.015"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

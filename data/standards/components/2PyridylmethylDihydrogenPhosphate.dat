@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridylmethyl dihydrogen phosphate  (C6H8NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridylmethylDihydrogenPhosphate;
+formula     C6H8NO4P;
+InChIKey    ZIZHNCYYIXHQKH-UHFFFAOYSA-N;
+MW          189.107;      // g/mol
+Tb          659.34;      // K
+HvapTb      70854.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4342386  2303.6786  -139.152);
+    Trange        (200.0  679.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1875.1114 -2.052055 0.00080352615);
+    Trange        (200.0  659.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

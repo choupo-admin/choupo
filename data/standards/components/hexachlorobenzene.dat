@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexachlorobenzene  (C6Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexachlorobenzene;
+formula     C6Cl6;
+CAS         118-74-1;
+InChIKey    CKAPSXZOOQJIBF-UHFFFAOYSA-N;
+MW          284.766;      // g/mol
+Tc          864.22;      // K
+Pc          32.283;      // bar
+omega       0.5454;      // -
+Tb          609.66;      // K
+HvapTb      52530.1;      // J/mol
+Tm          503.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9127769  2067.8546  -80.4007);
+    Trange        (503.8  629.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0069184;
+        D     -0.00084353;
+        E     0;
+        Tmin  503.8;
+        Tmax  609.7;
+    }
+}
+surfaceTension
+{
+    A     0.053527958;
+    B     0;
+    Tc    937.94;
+    n     1.11024;
+    Tmin  503.8;
+    Tmax  609.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (112.37 0.2382 -0.000121 1.52e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -82430.0;      // J/mol ideal-gas
+    s_298     452.97;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCl; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexakis(chloranyl)benzene" "perchlorobenzene" "benzene, hexachloro-" "anticarie" "sanocide" "phenyl perchloryl" "hexachlorbenzol" "snieciotox" "amatin" "bunt-cure" "bunt-no-more" "no bunt liquid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.01.017 doi:10.1016/j.tca.2017.09.023"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-7680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

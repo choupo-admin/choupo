@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrafluorohydroquinone  (C6H2F4O2, CAS 771-63-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrafluorohydroquinone;
+formula     C6H2F4O2;
+CAS         771-63-1;
+InChIKey    ZSDAMBJDFDRLSS-UHFFFAOYSA-N;
+MW          182.072;      // g/mol
+Tc          741.25;      // K
+Pc          51.757;      // bar
+omega       0.9414;      // -
+Tb          536.82;      // K
+HvapTb      55972.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.95 0.6728 -0.000711 2.996e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACOH; count 2; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACOH; count 2; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group F; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(fluoranyl)benzene-1,4-diol" "tetrafluorobenzene-1,4-diol" "hydroquinone, tetrafluoro-" "2,3,5,6-tetrafluorobenzene-1,4-diol" "2,3,5,6-tetrafluorohydroquinone" "1,4-benzenediol, 2,3,5,6-tetrafluoro-" "1,2,4,5-tetrafluoro-3,6-dihydroxybenzene" "1,4-dihydroxy-2,3,5,6-tetrafluorobenzene" "perfluorobenzene-1,4-diol" "tetrafluoro-1,4-hydroquinone" "1,4-dihydroxytetrafluorobenzene" "zsdambjdfdrlss-uhfffaoysa-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1104110.0;      // J/mol ideal-gas
+    s_298     444.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1005320.0"; }
+}

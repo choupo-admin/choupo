@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dimethylphenanthrene  (C16H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Dimethylphenanthrene;
+formula     C16H14;
+CAS         3674-69-9;
+InChIKey    GWWHAAHVHHLOQW-UHFFFAOYSA-N;
+MW          206.288;      // g/mol
+Tc          935.71;      // K
+Pc          25.559;      // bar
+omega       0.5959;      // -
+Tb          678.44;      // K
+HvapTb      55728.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6471607  2096.7608  -102.637);
+    Trange        (200.0  698.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1346.4651 -0.91524814 0.00024565579);
+    Trange        (200.0  678.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4396978  0.00118716  0);
+    Trange        (200.0  678.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.135366;
+        B     2724.3142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  678.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0918372;
+        D     0.00023686;
+        E     0;
+        Tmin  200.0;
+        Tmax  678.4;
+    }
+}
+surfaceTension
+{
+    A     0.055478984;
+    B     0;
+    Tc    1043.76;
+    n     1.07968;
+    Tmin  200.0;
+    Tmax  678.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-96.686191 1.4429914 -0.0011413213 3.711673e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148168.5;      // J/mol ideal gas
+    s_298     468.755;      // J/(mol K) absolute
+    vaporisation { dH_298 86658.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group ACCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group ACCH3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenanthrene, 4,5-dimethyl-" "phenanthrene, 4,5-dimethyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

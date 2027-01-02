@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diformylhydrazine  (C2H4N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diformylhydrazine;
+formula     C2H4N2O2;
+InChIKey    POVXOWVFLAAVBH-UHFFFAOYSA-N;
+MW          88.066;      // g/mol
+Tc          909.17;      // K
+Pc          65.458;      // bar
+omega       0.7727;      // -
+Tb          632.70;      // K
+HvapTb      61101.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.124591  2127.8983  -116.077);
+    Trange        (440.0  652.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6106153  0.0019143  0);
+    Trange        (440.0  632.7);
+}
+surfaceTension
+{
+    A     0.085913835;
+    B     0;
+    Tc    973.38;
+    n     1.33409;
+    Tmin  440.0;
+    Tmax  632.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.65744 0.24189861 -0.00010443932 -9.2602362e-10);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

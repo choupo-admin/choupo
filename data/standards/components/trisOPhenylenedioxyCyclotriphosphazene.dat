@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(o-phenylenedioxy)cyclotriphosphazene  (C18H12N3O6P3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisOPhenylenedioxyCyclotriphosphazene;
+formula     C18H12N3O6P3;
+InChIKey    XGNHEICZCRPVHP-UHFFFAOYSA-N;
+MW          459.231;      // g/mol
+Tm          522.20;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je200252c"; }
+}

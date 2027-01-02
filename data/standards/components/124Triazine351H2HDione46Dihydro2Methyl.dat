@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(1H,2H)-dione, 4,6-dihydro-2-methyl-  (C4H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine351H2HDione46Dihydro2Methyl;
+formula     C4H7N3O2;
+InChIKey    XVZNCEHRJALZSA-UHFFFAOYSA-N;
+MW          129.119;      // g/mol
+Tc          919.02;      // K
+Pc          61.903;      // bar
+omega       0.6819;      // -
+Tb          632.41;      // K
+HvapTb      66046.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4166332  2255.6034  -121.045);
+    Trange        (200.0  652.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9558092  0.00177135  0);
+    Trange        (200.0  632.4);
+}
+surfaceTension
+{
+    A     0.099852911;
+    B     0;
+    Tc    972.94;
+    n     1.57212;
+    Tmin  200.0;
+    Tmax  632.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoroethene  (C2HF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoroethene;
+formula     C2HF3;
+InChIKey    MIZLGWKEZAPEFJ-UHFFFAOYSA-N;
+MW          82.0252;      // g/mol
+Tc          328.60;      // K
+Pc          45.164;      // bar
+omega       0.2256;      // -
+Tb          209.16;      // K
+HvapTb      18579.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2655999  818.04116  -17.1303);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2852.6879 -8.6069286 0.0086016499);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2769462  0.00174122  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.252635;
+        B     704.84387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

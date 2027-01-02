@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methoxypropyl acetate  (C6H12O3, CAS 70657-70-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethoxypropylAcetate;
+formula     C6H12O3;
+CAS         70657-70-4;
+InChIKey    BTZVKSVLFLRBRE-UHFFFAOYSA-N;
+MW          132.159;      // g/mol
+Tc          594.80;      // K
+Pc          30.933;      // bar
+omega       0.4938;      // -
+Tb          417.08;      // K
+HvapTb      38379.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.661 0.46176 -0.0001002 -5.22e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methoxypropyl ethanoate" "2-methoxy-1-propyl acetate" "2-methoxypropyl-1-acetate" "1-propanol, 2-methoxy-, acetate" "2-mepa" "1-propanol, 2-methoxy-, acetate;2-methoxypropyl-1-acetate;2-mepa;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -621950.0;      // J/mol ideal-gas
+    s_298     442.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-418170.0"; }
+}

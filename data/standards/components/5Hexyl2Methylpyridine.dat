@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-hexyl-2-methylpyridine  (C12H19N, CAS 710-40-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Hexyl2Methylpyridine;
+formula     C12H19N;
+CAS         710-40-7;
+InChIKey    CVQOAKGVDNOWHA-UHFFFAOYSA-N;
+MW          177.291;      // g/mol
+Tc          768.63;      // K
+Pc          23.726;      // bar
+omega       0.5828;      // -
+Tb          559.52;      // K
+HvapTb      51454.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.565 1.0392 -0.00060242 1.34e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group ACH; count 2; } { group ACCH2; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-hexyl-2-methyl-pyridine" "pyridine, 5-hexyl-2-methyl-" "pyridine,5-hexyl-2-methyl-" "2-picoline,5-hexyl- (7ci,8ci); 5-hexyl-2-methylpyridine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33160.0;      // J/mol ideal-gas
+    s_298     523.53;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=229990.0"; }
+}

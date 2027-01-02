@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethoxy-4-hydroxybenzaldehyde  (C9H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylVanillin;
+formula     C9H10O3;
+CAS         121-32-4;
+InChIKey    CBOQJANXLMLOSS-UHFFFAOYSA-N;
+MW          166.176;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          777.99;      // K
+Pc          41.091;      // bar
+omega       0.8321;      // -
+Tb          563.90;      // K
+HvapTb      60691.4;      // J/mol
+Tm          351.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6362998  2150.7987  -99.4241);
+    Trange        (351.0  583.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1493.8335 -1.1080212 0.00031718471);
+    Trange        (351.0  563.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2244916  0.00155893  0);
+    Trange        (351.0  563.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.924081;
+        B     2664.1487;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.0;
+        Tmax  563.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.740723;
+        D     -0.00017365;
+        E     0;
+        Tmin  351.0;
+        Tmax  563.9;
+    }
+}
+surfaceTension
+{
+    A     0.056945016;
+    B     0;
+    Tc    867.54;
+    n     0.669459;
+    Tmin  351.0;
+    Tmax  563.9;
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethoxy-4-oxidanyl-benzaldehyde" "3-ethoxy-4-hydroxybenzaldehyde" "ethylvanillin" "ethylprotal" "bourbonal" "ethavan" "ethovan" "vanirom" "benzaldehyde, 3-ethoxy-4-hydroxy-" "4-hydroxy-3-ethoxybenzaldehyde" "quantrovanil" "vanilal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2004.12.012 doi:10.1016/j.jct.2016.10.029 doi:10.1021/acs.jced.6b00972"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

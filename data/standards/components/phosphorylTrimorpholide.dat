@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phosphoryl trimorpholide  (C12H24N3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphorylTrimorpholide;
+formula     C12H24N3O4P;
+InChIKey    WXMQHPKQCPCDQO-UHFFFAOYSA-N;
+MW          305.315;      // g/mol
+Tb          727.99;      // K
+HvapTb      67308.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9614418  2358.7844  -131.698);
+    Trange        (200.0  748.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

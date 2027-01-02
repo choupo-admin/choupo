@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyclobutabenzene  (C12H12, CAS 60323-52-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tricyclobutabenzene;
+formula     C12H12;
+CAS         60323-52-6;
+InChIKey    MTPUNWSZJLTTLU-UHFFFAOYSA-N;
+MW          156.228;      // g/mol
+Tc          777.84;      // K
+Pc          34.602;      // bar
+omega       0.5604;      // -
+Tb          547.16;      // K
+HvapTb      48042.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-123.61 1.3284 -0.001291 5.048e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricyclobutenobenzene" "tetracyclo[8.2.0.02,5.06,9]dodeca-1,5,9-triene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

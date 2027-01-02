@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-decenal  (C10H18O, CAS 3913-81-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans2Decenal;
+formula     C10H18O;
+CAS         3913-81-3;
+InChIKey    MMFCJPPRCYDLLZ-UHFFFAOYSA-N;
+MW          154.253;      // g/mol
+Tc          657.45;      // K
+Pc          23.749;      // bar
+omega       0.6182;      // -
+Tb          481.22;      // K
+HvapTb      44532.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.984 0.94832 -0.000597 1.531e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dec-2-enal" "2-decenal, (2e)-" "decenal" "2-decenaldehyde" "3-heptyl-acrolein" "2-decenal, (2z)-" "2-decenal,(z)- (8ci); (z)-2-decenal; cis-2-decen-1-al; cis-2-decenal" "2-decenal,(e)- (8ci); (2e)-2-decenal; (e)-2-decenal; 2(e)-decenal; trans-2-decen-1-al;trans-2-decenal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -218090.0;      // J/mol ideal-gas
+    s_298     557.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=14020.0"; }
+}

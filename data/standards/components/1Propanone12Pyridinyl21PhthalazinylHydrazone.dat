@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propanone, 1-(2-pyridinyl)-, 2-(1-phthalazinyl)hydrazone  (C16H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Propanone12Pyridinyl21PhthalazinylHydrazone;
+formula     C16H15N5;
+InChIKey    MMSWXCLRJUPGJP-RGEXLXHISA-N;
+MW          277.331;      // g/mol
+Tm          415.00;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1514.0171 -1.4045337 0.00047375177);
+    Trange        (415.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9087181  0.00101167  0);
+    Trange        (415.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8406076;
+        D     -6.182e-05;
+        E     0;
+        Tmin  415.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079891085;
+    B     0;
+    Tc    1153.85;
+    n     2.39299;
+    Tmin  415.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

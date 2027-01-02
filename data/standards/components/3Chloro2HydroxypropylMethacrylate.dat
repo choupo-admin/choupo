@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-2-hydroxypropyl methacrylate  (C7H11ClO3, CAS 13159-52-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro2HydroxypropylMethacrylate;
+formula     C7H11ClO3;
+CAS         13159-52-9;
+InChIKey    DDKMFQGAZVMXQV-UHFFFAOYSA-N;
+MW          178.612;      // g/mol
+Tc          724.96;      // K
+Pc          31.740;      // bar
+omega       0.9602;      // -
+Tb          543.71;      // K
+HvapTb      58669.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.752 0.64062 -0.0003416 5.25e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } { group OH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3-chloranyl-2-oxidanyl-propyl) 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 3-chloro-2-hydroxypropyl ester" "2-hydroxy-3-chloropropyl methacrylate" "3-chloro-2-hydroxypropyl 2-methylprop-2-enoate" "methacrylic acid 3-chloro-2-hydroxypropyl ester" "(3-chloro-2-hydroxypropyl) 2-methylprop-2-enoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -562700.0;      // J/mol ideal-gas
+    s_298     545.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-374210.0"; }
+}

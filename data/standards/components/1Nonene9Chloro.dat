@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-nonene, 9-chloro-  (C9H17Cl, CAS 872-06-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Nonene9Chloro;
+formula     C9H17Cl;
+CAS         872-06-0;
+InChIKey    AJGQFZNQNJVFQX-UHFFFAOYSA-N;
+MW          160.685;      // g/mol
+Tc          612.92;      // K
+Pc          23.181;      // bar
+omega       0.4843;      // -
+Tb          439.63;      // K
+HvapTb      39343.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.607 0.8456 -0.0005091 1.223e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-chloranylnon-1-ene" "9-chloronon-1-ene" "9-chloro-1-nonene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119400.0;      // J/mol ideal-gas
+    s_298     535.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=100810.0"; }
+}

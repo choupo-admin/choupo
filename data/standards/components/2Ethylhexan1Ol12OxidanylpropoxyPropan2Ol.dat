@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylhexan-1-ol;1-(2-oxidanylpropoxy)propan-2-ol  (C14H32O4, CAS 69882-14-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylhexan1Ol12OxidanylpropoxyPropan2Ol;
+formula     C14H32O4;
+CAS         69882-14-0;
+InChIKey    XLLILOOHPVNODZ-UHFFFAOYSA-N;
+MW          264.406;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (67.307 1.18418 -0.0003128 -8.87e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group OH; count 2; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 3; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 3; } { group OH; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-hexanol, 2-ethyl-, polymer with 1,1'-oxybis(2-propanol)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1048660.0;      // J/mol ideal-gas
+    s_298     944.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-560540.0"; }
+}

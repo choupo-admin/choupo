@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1,4,6-trimethyl-5-phenyl-  (C13H15N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino146Trimethyl5Phenyl;
+formula     C13H15N3;
+InChIKey    UVJLEUDNZAVRMI-UHFFFAOYSA-N;
+MW          213.284;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7474911  0.00084516  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.092610101;
+    B     0;
+    Tc    1153.85;
+    n     2.54199;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.430252 1.2668569 -0.00089198218 2.4786198e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

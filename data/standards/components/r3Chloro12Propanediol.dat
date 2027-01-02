@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (r)-(-)-3-chloro-1,2-propanediol  (C3H7ClO2, CAS 57090-45-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        r3Chloro12Propanediol;
+formula     C3H7ClO2;
+CAS         57090-45-6;
+InChIKey    SSZWWUDQMAHNAQ-VKHMYHEASA-N;
+MW          110.537;      // g/mol
+Tc          657.94;      // K
+Pc          54.788;      // bar
+omega       1.2028;      // -
+Tb          489.59;      // K
+HvapTb      59627.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.952 0.3695 -0.0002238 5.26e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 2; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group CH2Cl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group Cl; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-3-chloranylpropane-1,2-diol" "(r)-3-chloro-1,2-propanediol" "(2r)-3-chloropropane-1,2-diol" "1,2-propanediol, 3-chloro-, (r)-" "(r)-alpha-glycerol chlorohydrin" "(r)-(-)-alpha-chlorohydrin" "(r)-(-)-alpha-monochlorohydrin" "(r)-()-3-chloro-1,2-propanediol" "(r)-(-)-3chloro-1,2-propanediol" "glycerol (r)-(-)-alpha-monochlorohydrin" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -430730.0;      // J/mol ideal-gas
+    s_298     398.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-313630.0"; }
+}

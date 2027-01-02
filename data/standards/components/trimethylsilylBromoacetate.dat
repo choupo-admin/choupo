@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsilyl bromoacetate  (C5H11BrO2Si, CAS 18291-80-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylBromoacetate;
+formula     C5H11BrO2Si;
+CAS         18291-80-0;
+InChIKey    ZCHHFMWUDHXPFN-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          211.13;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2COO; count 1; } { group Br; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethylsilyl 2-bromanylethanoate" "trimethylsilyl 2-bromoacetate" "acetic acid, bromo-, trimethylsilyl ester" "trimethylsilyl 2-bromoacetate;" "zchhfmwudhxpfn-uhfffaoysa-" "bromoacetic acid trimethylsilyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

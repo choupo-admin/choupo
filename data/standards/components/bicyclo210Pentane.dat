@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.1.0]pentane  (C5H8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo210Pentane;
+formula     C5H8;
+CAS         185-94-4;
+InChIKey    MHLPKAGDPWUOOT-UHFFFAOYSA-N;
+MW          68.119;      // g/mol
+Tc          509.71;      // K
+Pc          46.721;      // bar
+omega       0.2204;      // -
+Tb          322.92;      // K
+HvapTb      29188.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9748111  1077.4704  -51.4528);
+    Trange        (200.0  342.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1283.6588 -1.9231759 0.0010790265);
+    Trange        (200.0  322.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.1679049  0.0019884  0);
+    Trange        (200.0  322.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.0606;
+        B     973.32739;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.218106;
+        D     -0.0028464;
+        E     0;
+        Tmin  200.0;
+        Tmax  322.9;
+    }
+}
+surfaceTension
+{
+    A     0.11246195;
+    B     0;
+    Tc    509.71;
+    n     1.81445;
+    Tmin  200.0;
+    Tmax  322.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145214.0;      // J/mol ideal gas
+    s_298     308.332;      // J/(mol K) absolute
+    vaporisation { dH_298 30129.8; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-97.02 0.7902 -0.000735 2.768e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "housane" "bicyclo(2.1.0)pentane" "agn-pc-0d7b18" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

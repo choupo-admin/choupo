@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonanoic acid  (C9H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonanoicAcid;
+formula     C9H18O2;
+CAS         112-05-0;
+InChIKey    FBUKVWPVBMHYJY-UHFFFAOYSA-N;
+MW          158.241;      // g/mol
+Tc          700.02;      // K
+Pc          25.176;      // bar
+omega       0.8330;      // -
+Tb          525.54;      // K
+HvapTb      62484.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9960485  2107.4411  -103.24);
+    Trange        (290.0  545.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1106.3398 -0.61763755 -0.00024063099);
+    Trange        (290.0  525.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1549699  0.00214295  0);
+    Trange        (290.0  525.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.278963;
+        B     2165.1918;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  525.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.446194;
+        D     -0.00151165;
+        E     0;
+        Tmin  290.0;
+        Tmax  525.5;
+    }
+}
+surfaceTension
+{
+    A     0.049834918;
+    B     0;
+    Tc    808.53;
+    n     1.23904;
+    Tmin  290.0;
+    Tmax  525.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.528621 0.97037227 -0.00058344992 1.3647175e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -579360.0;      // J/mol ideal-gas
+    s_298     559.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pelargonic acid" "n-nonanoic acid" "nonylic acid" "pelargic acid" "nonoic acid" "n-nonylic acid" "1-octanecarboxylic acid" "n-nonoic acid" "cirrasol 185a" "nonanoate" "pelargon" "hexacid c-9" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00971"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00971"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00971"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-319010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

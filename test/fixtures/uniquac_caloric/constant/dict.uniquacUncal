@@ -1,0 +1,9 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_uniquac_caloric (lote 56): the same UNIQUAC binary, NOT marked.
+  Inline numbers are a fixture (temperature-dependent tau so h^E is not
+  zero), NOT a regression and never a value's origin.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components ( ethanol benzene );
+equilibrium { formulation gammaPhi; liquid { activityModel { model UNIQUAC; binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij -107.8465; b_ij 0.17196; c_ij 0; a_ji 727.6148; b_ji -1.04804; c_ji 0; } } } } vapour { fugacityModel idealGas; } }

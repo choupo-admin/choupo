@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (propargyloxy)trimethylsilane  (C6H12OSi, CAS 5582-62-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propargyloxyTrimethylsilane;
+formula     C6H12OSi;
+CAS         5582-62-7;
+InChIKey    ZZRPJWCNCLSOLR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          128.246;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2O; count 1; } { group CH_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(prop-2-ynoxy)silane" "3-trimethylsiloxy-1-propyne" "silane, trimethyl(2-propynyloxy)-" "trimethyl(2-propynyloxy)silane" "o-trimethylsilylpropargyl alcohol" "trimethyl(propargyloxy)silane" "propargyloxytrimethylsilane" "o-(trimethylsilyl)propargyl alcohol" "silane, trimethyl(2-propyn-1-yloxy)-" "3-(trimethylsiloxy)propyne" "1,1-dimethyl-1-prop-2-ynyloxy-1-silaethane" "(propargyloxy)trimethylsilane; o-(trimethylsilyl)propargyl alcohol; trimethyl(2-propynyloxy)silane; trimethyl(propargyloxy)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl Red  (C17H19N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylRed;
+formula     C17H19N3O2;
+InChIKey    HBRCDTRQDHMTDA-UHFFFAOYSA-N;
+MW          297.358;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1516.1259 -1.3741966 0.00045584508);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9712965  0.00095765  0);
+    Trange        (410.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7172894;
+        D     -0.00038468;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.077350709;
+    B     0;
+    Tc    1153.85;
+    n     2.35639;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

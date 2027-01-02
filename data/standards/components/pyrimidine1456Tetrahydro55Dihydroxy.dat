@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4,5,6-tetrahydro-5,5-dihydroxy-  (C4H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1456Tetrahydro55Dihydroxy;
+formula     C4H8N2O2;
+InChIKey    MGYSDBYQHFTESR-UHFFFAOYSA-N;
+MW          116.120;      // g/mol
+Tc          840.61;      // K
+Pc          81.750;      // bar
+omega       1.3468;      // -
+Tb          620.53;      // K
+HvapTb      64291.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3887858  2202.7929  -117.958);
+    Trange        (200.0  640.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

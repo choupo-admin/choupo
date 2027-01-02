@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-chloro-  (C7H5ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Chloro;
+formula     C7H5ClN2;
+InChIKey    AYPSHJCKSDNETA-UHFFFAOYSA-N;
+MW          152.581;      // g/mol
+Tc          870.49;      // K
+Pc          50.948;      // bar
+omega       0.5131;      // -
+Tb          588.74;      // K
+HvapTb      61070.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5241949  2218.4328  -97.7692);
+    Trange        (200.0  608.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0149269  0.00148807  0);
+    Trange        (200.0  588.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.85231;
+        B     2914.9434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.7;
+    }
+}
+surfaceTension
+{
+    A     0.0775433;
+    B     0;
+    Tc    905.75;
+    n     1.33416;
+    Tmin  200.0;
+    Tmax  588.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

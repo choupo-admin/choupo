@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tridecyl stearate  (C31H62O2, CAS 31556-45-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tridecylStearate;
+formula     C31H62O2;
+CAS         31556-45-3;
+InChIKey    GKAVWWCJCPVMNR-UHFFFAOYSA-N;
+MW          466.835;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.118 2.89404 -0.001568 3.006e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 27; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 27; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 28; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecyl octadecanoate" "octadecanoic acid, tridecyl ester" "cirrasol ln-gs" "tridecanol stearate" "stearic acid, tridecyl ester" "c-13-rich c11-14-isoalkyl stearates" "octadecanoic acid, c11-14-isoalkyl esters, c13-rich" "octadecanoic acid,tridecyl ester" "stearic acid, c11-14 iso-, c13-rich alkyl esters" "octadecanoic acid, c11-14 iso-, c13-rich alkyl esters" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1000450.0;      // J/mol ideal-gas
+    s_298     1414.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-100230.0"; }
+}

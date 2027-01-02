@@ -67,6 +67,9 @@ import json
 import math
 import re
 import shutil
+import sys
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+import catalogue  # noqa: E402
 import case_records  # noqa: E402  (the probe copy has one home)
 import subprocess
 import sys
@@ -201,7 +204,7 @@ def main() -> int:
         print("check_alpha_function: FAILED -- %s not built" % PROPS)
         return 1
     R = engine_R()
-    texts = {p.stem: p.read_text() for p in sorted(COMPONENTS.glob("*.dat"))}
+    texts = {p.stem: p.read_text() for p in catalogue.paths()}
     carriers = {}
     for name, t in texts.items():
         if "cubicAlpha" in t:

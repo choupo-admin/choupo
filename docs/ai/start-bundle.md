@@ -645,6 +645,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Why utilities far from ambient cost more, why hot heat ...
 - Which working fluid a heat pump should use: coefficient of ...
 - A pressure-relief valve and the causes of overpressure (PSV, safety ...)
+- A packed-bed correlation at a list of points, held against ...
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
@@ -725,7 +726,6 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Property bench (phase diagrams, steam tables, psychrometry, parameter fitting)
 - Lithium bromide-water properties (LiBr solution, absorption chiller, absorption refrigeration working ...)
 - Dose to a target pH on the bench (titration, how ...)
-- Dose a stream to a target pH in a flowsheet ...
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
 - Pitzer parameter set (a family of Pitzer records with its ...)
@@ -734,6 +734,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - CO2 partial pressure over a loaded amine and its heat ...
 - Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner ...
 - Liquid density a pump or a CSTR uses (water at ...)
+- A liquid that does not evaporate used as a solvent ...
 - Judging where a fitted activity model may be trusted (the ...)
 - Open programs that compute a property from the molecule (quantum ...)
 - A gas dissolved in a mixed solvent (hydrogen in aniline ...)
@@ -743,7 +744,6 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 
 Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
-- A packed-bed correlation at a list of points, held against ...
 - Dimensionless groups of a fluid, and its molar mass (Prandtl ...)
 - Where a pure phase's enthalpy, entropy, Gibbs energy, heat capacity ...
 - Where a unit's liquid properties come from (liquid density source ...)
@@ -759,6 +759,8 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Petroleum fraction, TBP curve, pseudo-components (crude cuts, API gravity, Watson ...)
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid ...
+- A compound with predicted properties (predicted component, estimated properties of ...)
+- An activity coefficient with parameters predicted by a neural network ...
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC ...)
 - A UNIQUAC pair with no fitted record (predicted pairs, UNIFAC ...)
 - A PROOF that a liquid is stable (a column stage ...)
@@ -786,6 +788,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Library of elementary gas-phase reactions (reaction library, kinetics database, a ...)
 - Steam cracking of ethane, molecular reaction scheme (ethylene yield, cracking ...)
 - Reactors (CSTR, PFR, conversion, equilibrium, Gibbs)
+- Dose a stream to a target pH in a flowsheet ...
 
 ## Flash, distillation, absorption, membranes, adsorption and solids
 

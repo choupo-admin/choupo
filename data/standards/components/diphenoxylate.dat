@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenoxylate  (C30H32N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenoxylate;
+formula     C30H32N2O2;
+InChIKey    HYPPXZBJBPSRLK-UHFFFAOYSA-N;
+MW          452.598;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4997962  0.00061299  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.574509;
+        B     4797.2856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076050162;
+    B     0;
+    Tc    1153.85;
+    n     2.59968;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

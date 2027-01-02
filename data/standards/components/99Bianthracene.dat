@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,9'-Bianthracene  (C28H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        99Bianthracene;
+formula     C28H18;
+CAS         1055-23-8;
+InChIKey    SXGIRTCIFPJUEQ-UHFFFAOYSA-N;
+MW          354.452;      // g/mol
+surfaceTension
+{
+    A     0.059547357;
+    B     0;
+    Tc    1153.85;
+    n     1.99033;
+    Tmin  600.0;
+    Tmax  630.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-158.95 2.2532 -0.00184052 5.978e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   570210.0;      // J/mol ideal-gas
+    s_298     573.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-anthracen-9-ylanthracene" "9,9'-bianthryl" "9,9-bianthracene" "9,9'-bianthranyl" "9,9'-dianthracene" "9,9'-bianthracenyl" "9-(9-anthryl)anthracene" "9-(9-anthracenyl)anthracene" "r499" "9,9 inverted exclamation mark -bianthracene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=797780.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

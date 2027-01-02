@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,5-trimethoxycinnamic acid  (C12H14O5, CAS 90-50-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        345TrimethoxycinnamicAcid;
+formula     C12H14O5;
+CAS         90-50-6;
+InChIKey    YTFVRYKNXDADBI-SNAWJCMRSA-N;
+MW          238.239;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (67.89 0.76766 -0.00028248 -6.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 4; } { group CH3O; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 4; } { group CH3O; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-3-(3,4,5-trimethoxyphenyl)prop-2-enoic acid" "o-methylsinapic acid" "3,4,5-trimethoxy cinnamic acid" "3,4,5-trimethoxyphenylacrylic acid" "3-(3,4,5-trimethoxyphenyl)acrylic acid" "cinnamic acid, 3,4,5-trimethoxy-" "(2e)-3-(3,4,5-trimethoxyphenyl)acrylic acid" "3-(3,4,5-trimethoxyphenyl)-2-propenoic acid" "2-propenoic acid, 3-(3,4,5-trimethoxyphenyl)-" "(2e)-3-(3,4,5-trimethoxyphenyl)prop-2-enoic acid" "o-methylsinapate" "3,4,5-trimethoxycinnamate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -718600.0;      // J/mol ideal-gas
+    s_298     578.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-445010.0"; }
+}

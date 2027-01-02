@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/2Butanol.dat"
+        {
+            type          imported;
+            sha256        "1b7011c2c761e1596f105cc49aade861c5ca6d82628e56cace4e10ae1bb9fc27";
+            computationalSha256 "d1c5aa6e03629bdbde1eee0288eab50c0c47c9c42f2e51e6f409fa4281605af8";
+            origin        "data/standards/components/2Butanol.dat";
+            originSha256  "1484fbfdd1bee34eb7690ad7065b4cb8567bf46731f65819dbe24290f8a4cd8f";
+            release       Choupo-2608;
+        }
+        "components/methylTertButylEther.dat"
+        {
+            type          imported;
+            sha256        "4f7c0cfd4b887ff0533b84ac2532d92c55a37ff3c48331abf7b1993da9a90c25";
+            computationalSha256 "8017987aa4ac9e5a374f3c479ceb000f604669db856f4365cf2d21d6105e99d8";
+            origin        "data/standards/components/methylTertButylEther.dat";
+            originSha256  "6a5ab66111ede89805ec04929c061f5fdb9fdd20b185a9d9b0f1c64e270da5ff";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/2Butanol-methylTertButylEther.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/2Butanol-methylTertButylEther.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl (r)-(+)-malate  (C6H10O5, CAS 70681-41-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylRMalate;
+formula     C6H10O5;
+CAS         70681-41-3;
+InChIKey    YSEKNCXYRGKTBJ-SCSAIBSYSA-N;
+MW          162.141;      // g/mol
+Tc          721.98;      // K
+Pc          35.263;      // bar
+omega       1.0814;      // -
+Tb          545.06;      // K
+HvapTb      60055.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (51.861 0.50414 -0.000147 -4.47e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl (2r)-2-oxidanylbutanedioate" "dimethyl d-malate" "(r)-dimethyl 2-hydroxysuccinate" "dimethyl (r)-2-hydroxysuccinate" "d-(+)-malic acid dimethyl ester" "dimethyl d-(+)-malate" "d-malic acid dimethyl ester" "d-(+)-apple acid dimethyl ester" "1,4-dimethyl (2r)-2-hydroxybutanedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -959240.0;      // J/mol ideal-gas
+    s_298     533.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-760360.0"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl methyl sulfide  (C5H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butylMethylSulfide;
+formula     C5H12S;
+CAS         628-29-5;
+InChIKey    WCXXISMIJBRDQK-UHFFFAOYSA-N;
+MW          104.211;      // g/mol
+Tc          589.88;      // K
+Pc          35.389;      // bar
+omega       0.3225;      // -
+Tb          394.06;      // K
+HvapTb      35602.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0585479  1371.5482  -55.6447);
+    Trange        (200.0  414.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1192.7953 -1.3568595 0.00059588673);
+    Trange        (200.0  394.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8453268  0.00146768  0);
+    Trange        (200.0  394.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.950128;
+        B     1037.9287;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.440183;
+        D     -0.0020039;
+        E     0;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+surfaceTension
+{
+    A     0.074860615;
+    B     0;
+    Tc    606.25;
+    n     1.52902;
+    Tmin  200.0;
+    Tmax  394.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.943 0.47323 -0.000208 2.07e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -104660.0;      // J/mol ideal-gas
+    s_298     412.16;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylsulfanylbutane" "1-(Methylsulfanyl)butane" "1-(Methylthio)butane" "2-thiahexane" "Butane, 1-(methylthio)-" "butyl methyl thioether" "methyl butyl sulfide" "methyl n-butyl sulfide" "sulfide, butyl methyl" "n-butyl methyl sulfide" "α-(methylthio)butane" "butyl methyl sulphide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=24340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl n-stearyl-l-aspartate  (C24H47NO4, CAS 68630-94-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylNStearylLAspartate;
+formula     C24H47NO4;
+CAS         68630-94-4;
+InChIKey    GMXCEYLGVZDMKZ-UHFFFAOYSA-N;
+MW          413.643;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.998 2.25636 -0.0011444 1.702e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 16; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2NH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 16; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2NH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } { group COO; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2-(octadecylamino)butanedioate" "l-aspartic acid, n-octadecyl-, 1,4-dimethyl ester" "dimethyl n-octadecylaspartate" "dimethyl n-octadecyl-l-aspartate" "dimethyl (2s)-2-(octadecylamino)butanedioate" "l-aspartic acid, n-octadecyl-, dimethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1125060.0;      // J/mol ideal-gas
+    s_298     1224.56;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-382590.0"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentyl methanoate  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        amylFormate;
+formula     C6H12O2;
+CAS         638-49-3;
+InChIKey    DIQMPQMYFZXDAX-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          580.09;      // K
+Pc          32.840;      // bar
+omega       0.4955;      // -
+Tb          404.89;      // K
+HvapTb      38917.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2908485  1480.8729  -59.3097);
+    Trange        (210.0  424.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1276.9969 -1.4671279 0.00064491115);
+    Trange        (210.0  404.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9657265  0.00152499  0);
+    Trange        (210.0  404.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.28029;
+        B     1225.691;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  404.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3972256;
+        D     -0.00192732;
+        E     0;
+        Tmin  210.0;
+        Tmax  404.9;
+    }
+}
+surfaceTension
+{
+    A     0.07269417;
+    B     0;
+    Tc    622.91;
+    n     1.5204;
+    Tmin  210.0;
+    Tmax  404.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.150544 0.66146317 -0.00039596845 9.1470324e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -444067.5;      // J/mol ideal gas
+    s_298     460.958;      // J/(mol K) absolute
+    vaporisation { dH_298 44179.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentyl methanoate" "pentyl formate" "formic acid, pentyl ester" "n-pentyl formate" "n-amyl formate" "n-pentyl methanoate" "amyl methanoate" "m-pentyl formate" "formic acid amyl ester" "formic acid n-amyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2012.08.003 doi:10.1021/acs.jced.5b01058"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

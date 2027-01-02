@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-diphenyl-1,4-dithiin  (C16H12S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Diphenyl14Dithiin;
+formula     C16H12S2;
+InChIKey    LBKAWGIJKHDIRF-UHFFFAOYSA-N;
+MW          268.392;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6265347  0.00126348  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.059509;
+        B     2904.1509;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.171515;
+        D     0.00057215;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.073708079;
+    B     0;
+    Tc    1153.85;
+    n     1.705;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-72.827879 1.4088683 -0.001115481 3.5594125e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis(trimethylsiloxy)silane  (C12H36O4Si5, CAS 3555-47-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakisTrimethylsiloxySilane;
+formula     C12H36O4Si5;
+CAS         3555-47-3;
+InChIKey    VNRWTCZXQWOWIG-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          384.841;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 12; } { group Si; count 1; } { group SiO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 12; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakis(trimethylsilyl) silicate" "tetrakis(trimethylsilyloxy)silane" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3,3-bis[(trimethylsilyl)oxy]-" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3,3-bis((trimethylsilyl)oxy)-" "1,1,5,5,5-hexamethyl-3,3-bis((trimethylsilyl)oxy)trisiloxane" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3,3-bis(trimethylsiloxy)-" "trisiloxane,1,1,1,5,5,5-hexamethyl-3,3-bis(trimethylsiloxy)- (6ci,7ci,8ci);silicic acid, tetrakis(trimethylsilyl)ester (6ci);silanol, trimethyl-, tetraester with silicic acid (h4sio4);silicic acid (h4sio4), tetrakis(trimethylsilyl) ester;tetrakis(trimethylsilyl) silicate;silicic acid (h4sio4), tetrakis(trimethylsilyl) ester;tetrakis(trimethylsilyl) orthosilicate;trisiloxane, 1,1,1,5,5,5-hexamethyl-3,3-bis((trimethylsilyl)oxy)-;trisiloxane, 1,1,1,5,5,5-hexamethyl-3,3-bis(trimethylsiloxy)-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexylphosphonic acid  (C6H13O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylphosphonicAcid;
+formula     C6H13O3P;
+InChIKey    FBSFTJQYCLLGKH-UHFFFAOYSA-N;
+MW          164.141;      // g/mol
+Tb          621.33;      // K
+HvapTb      71744.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7327579  2301.8562  -134.37);
+    Trange        (200.0  641.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

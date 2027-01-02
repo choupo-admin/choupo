@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-trithiane  (C3H6S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135Trithiane;
+formula     C3H6S3;
+CAS         291-21-4;
+InChIKey    LORRLQMLLQLPSJ-UHFFFAOYSA-N;
+MW          138.261;      // g/mol
+Tc          877.99;      // K
+Pc          60.467;      // bar
+omega       0.2113;      // -
+Tb          541.88;      // K
+HvapTb      52982.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5417409  2183.0959  -60.5975);
+    Trange        (490.0  561.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.41437;
+        B     1972.1516;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  541.9;
+    }
+}
+surfaceTension
+{
+    A     0.060016542;
+    B     0;
+    Tc    877.99;
+    n     0.543137;
+    Tmin  490.0;
+    Tmax  541.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.965735 0.27012411 -0.00014024411 1.9187587e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   105190.0;      // J/mol ideal-gas
+    s_298     435.21;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2S; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2S; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "s-trithiane" "trithioformaldehyde" "thioform" "sym-trithian" "trimethylene trisulfide" "thioformaldehyde trimer" "sym-trithiane" "sym.-trithiane" "1,3,5-trithiacyclohexane" "trimethylentrisulfid" "formaldehyde, thio-, trimer" "thioforr" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=126120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diglycylglycine  (C6H11N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diglycylglycine;
+formula     C6H11N3O4;
+InChIKey    YFHKHPMHPWKZNM-UHFFFAOYSA-N;
+MW          189.171;      // g/mol
+Tc          700.23;      // K
+Pc          46.466;      // bar
+omega       1.5354;      // -
+Tb          542.47;      // K
+HvapTb      37286.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1640511  1507.1813  -65.2628);
+    Trange        (200.0  562.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.080143 0.65596994 -0.00029749089 1.3862418e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

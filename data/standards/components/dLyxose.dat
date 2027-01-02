@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Lyxose  (C5H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dLyxose;
+formula     C5H10O5;
+InChIKey    PYMYPHUHKUWMLA-UOWFLXDJSA-N;
+MW          150.130;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2206.3191 -2.8661135 0.0012560567);
+    Trange        (380.0  550.0);
+}
+surfaceTension
+{
+    A     0.15374608;
+    B     0;
+    Tc    1153.85;
+    n     2.63045;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.099302 0.57678766 -0.00025484895 1.5350908e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

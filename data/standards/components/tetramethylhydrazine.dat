@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylhydrazine  (C4H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylhydrazine;
+formula     C4H12N2;
+InChIKey    DHBZRQXIRAEMRO-UHFFFAOYSA-N;
+MW          88.154;      // g/mol
+Tc          523.70;      // K
+Pc          38.771;      // bar
+omega       0.3240;      // -
+Tb          347.17;      // K
+HvapTb      30815.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9449894  1161.9386  -52.2038);
+    Trange        (200.0  367.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1170.1066 -1.56821 0.00079815433);
+    Trange        (200.0  347.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8302842  0.00141994  0);
+    Trange        (200.0  347.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

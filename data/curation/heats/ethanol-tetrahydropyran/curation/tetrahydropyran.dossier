@@ -1,0 +1,415 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      tetrahydropyran;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -1.513;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  0.729;   // +/- 0.065 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  675;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  -121;   // +/- 16 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -1.513;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  0.729;   // +/- 0.065 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  675;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  -121;   // +/- 16 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -2.024;   // +/- 0.094 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  1.248;   // +/- 0.096 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  854;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  -308;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -2.024;   // +/- 0.094 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  1.248;   // +/- 0.096 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  854;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  -308;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -1.201;   // +/- 0.040 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  0.299;   // +/- 0.041 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  570;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  37;   // +/- 10 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ij  -1.201;   // +/- 0.040 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.a_ji  0.299;   // +/- 0.041 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ij  570;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydropyran-ethanol.b_ji  37;   // +/- 10 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ad37398374d9988e";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je800145h.dat";
+            doi       "10.1021/je800145h";
+            sha256    "5dd47b3ee3daba46383121cf9b59b062c8da13cdfd2befd3f7223b52bdbfa81a";
+            provenance measured;
+            archiveFile "je800145h.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-bubble-je201140q.dat";
+            doi       "10.1021/je201140q";
+            sha256    "4a2eca2490b726a3d87fa960c94c7abf2ca4693cbc809e9effee16e2a0283d2c";
+            provenance measured;
+            archiveFile "je201140q.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydropyran-ethanol-HE-je049852v-b0.dat";
+            doi       "10.1021/je049852v";
+            sha256    "441a76d174a9ef1d3745774922e6f61926f72031eea6630073557ac8e754a6c6";
+            provenance measured;
+            archiveFile "je049852v.xml";
+            system    "tetrahydropyran + ethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.962; n 142; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

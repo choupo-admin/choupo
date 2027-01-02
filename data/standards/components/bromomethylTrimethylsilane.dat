@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (bromomethyl)trimethylsilane  (C4H11BrSi, CAS 18243-41-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromomethylTrimethylsilane;
+formula     C4H11BrSi;
+CAS         18243-41-9;
+InChIKey    ACAUYCZBWABOLI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          167.121;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromomethyl(trimethyl)silane" "(trimethylsilyl)methyl bromide" "silane, (bromomethyl)trimethyl-" "(bromomethyl)(trimethyl)silane" "bromomethyltrimethylsilane" "silane,(bromomethyl)trimethyl-" "(trimethylsilyl)methylbromide;[trimethyl][bromomethyl]silane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

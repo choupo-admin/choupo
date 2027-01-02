@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 16,16-diethoxyhexadeca-3,5-diene  (C20H38O2, CAS 71673-23-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1616Diethoxyhexadeca35Diene;
+formula     C20H38O2;
+CAS         71673-23-9;
+InChIKey    CBJGIKWGCGTVMA-UHFFFAOYSA-N;
+MW          310.522;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.662 1.82336 -0.001013 2.115e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH=CH; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH=CH; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 1; } { group dCH; count 4; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(z,z)-11,13-hexadecadienal diethyl acetal" "3,5-hexadecadiene, 16,16-diethoxy-, (3z,5z)-" "agn-pc-00le39" "(3z,5z)-16,16-diethoxyhexadeca-3,5-diene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491410.0;      // J/mol ideal-gas
+    s_298     934.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=65520.0"; }
+}

@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-trichlorotrimethyl-benzene  (C9H9Cl3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene124Trichloro356Trimethyl;
+formula     C9H9Cl3;
+CAS         10203-45-9;
+InChIKey    BQXDDFSTPFBZJJ-UHFFFAOYSA-N;
+MW          223.521;      // g/mol
+Tc          779.78;      // K
+Pc          26.653;      // bar
+omega       0.5136;      // -
+Tb          555.63;      // K
+HvapTb      52319.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3023977  2085.5366  -70.2434);
+    Trange        (200.0  575.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.458475;
+        B     2282.6384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  555.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.019967;
+        D     -0.00048625;
+        E     0;
+        Tmin  200.0;
+        Tmax  555.6;
+    }
+}
+surfaceTension
+{
+    A     0.054337676;
+    B     0;
+    Tc    854.81;
+    n     0.920248;
+    Tmin  200.0;
+    Tmax  555.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.935624 1.0060797 -0.00078237737 2.5148168e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -80920.0;      // J/mol ideal gas
+    s_298     449.991;      // J/(mol K) absolute
+    vaporisation { dH_298 69804.0; }
+}
+groups
+{
+    unifac ( { group ACCH3; count 3; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 3; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dC_ring; count 6; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,4-tris(chloranyl)-3,5,6-trimethyl-benzene" "agn-pc-03aqmc" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

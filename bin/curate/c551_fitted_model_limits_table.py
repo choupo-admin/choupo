@@ -41,6 +41,7 @@ engine prints in its own citation:
            prints them; nothing measured is typed here.
 
 The fit windows of the three pairs are read from the `validity` block of each
+(ethanol + benzene: of the lesson's own record, LESSON_RECORDS, since lote 56; the others:)
 record under data/standards/parameters/NRTL/ (of its set `binary`, the one a
 case reads by default, where the record carries named sets), with the
 `method` line of the same provenance block.
@@ -61,6 +62,12 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "gui", "src", "case", "fittedModelLimitsRecorded.json")
 PROPS = os.environ.get("CHOUPO_PROPS", os.path.join(ROOT, "build", "linux64Gcc", "choupoProps"))
 T_K = 298.15
+#  The lesson's ethanol + benzene pair: the one fitted to boiling data alone, which
+#  the catalogue held before lote 56 and which the teaching case keeps as its own
+#  record (variationOf benzene-ethanol), so a better catalogue pair does not move
+#  the lesson.  Every run of the pair here reads THIS file; the windows too.
+LESSON_RECORDS = {"benzene-ethanol": "tutorials/props/thermo/stability02_water_ethanol_benzene/"
+                                     "constant/parameters/NRTL/benzene-ethanol.dat"}
 COMMITS = set()
 
 
@@ -97,6 +104,15 @@ def edit(path, pairs):
         f.write(s)
 
 
+def lesson_records(case, pairs):
+    """Put the lesson's own record of each pair into the scratch case (case-local wins)."""
+    for pr in pairs:
+        if pr in LESSON_RECORDS:
+            d = os.path.join(case, "constant", "parameters", "NRTL")
+            os.makedirs(d, exist_ok=True)
+            shutil.copy(os.path.join(ROOT, LESSON_RECORDS[pr]), os.path.join(d, pr + ".dat"))
+
+
 def gd(tmp):
     c = copy(tmp, "tutorials/props/compare/compare_vle_etoh_water", "gd")
     out = run(c)
@@ -120,6 +136,7 @@ def gd(tmp):
 def gamma_trace(tmp, other, pair, T=T_K):
     c = copy(tmp, "tutorials/props/scan/binary04_tangent_plane_water_nbutanol", "bin_%s_%s" % (other, T))
     shutil.rmtree(os.path.join(c, "constant", "parameters"))
+    lesson_records(c, [pair])
     os.remove(os.path.join(c, "constant", "propertyManifest"))
     edit(os.path.join(c, "constant", "thermoPhysPropDict"),
          [("components ( water nButanol )", "components ( ethanol %s )" % other),
@@ -151,6 +168,7 @@ def ternary(tmp, at):
          [("model UNIFAC;", "model NRTL;\n                binaryParameters "
            "{ ethanol-water { } benzene-ethanol { } benzene-water { } }")])
     edit(os.path.join(c, "system", "propsDict"), [("n 16;", "n 60;"), ("tieStride 4;", "tieStride 1;")])
+    lesson_records(c, ["benzene-ethanol"])
     run(c)
     ties = defaultdict(list)
     with open(os.path.join(c, "ternary.csv")) as f:
@@ -216,7 +234,8 @@ def shipped(tmp):
 
 
 def window(name):
-    with open(os.path.join(ROOT, "data", "standards", "parameters", "NRTL", name + ".dat")) as f:
+    rel = LESSON_RECORDS.get(name, "data/standards/parameters/NRTL/%s.dat" % name)
+    with open(os.path.join(ROOT, rel)) as f:
         s = f.read()
     # The first `provenance` block is the record's own, or that of its
     # preferred set `binary` (a record with named sets lists it first).
@@ -224,7 +243,7 @@ def window(name):
     m = re.search(r"temperature\s*\{\s*min\s+([\d.]+)\s*K;\s*max\s+([\d.]+)\s*K;", v)
     a = re.search(r"\n\s*alpha\s+([\d.]+);", s)
     meth = re.search(r'\n\s*method\s+"([^"]*)";', s[re.search(r"\n\s*provenance\s*\n", s).start():])
-    return {"record": "data/standards/parameters/NRTL/%s.dat" % name, "method": meth.group(1),
+    return {"record": rel, "method": meth.group(1),
             "Tmin_K": float(m.group(1)), "Tmax_K": float(m.group(2)), "alpha": float(a.group(1))}
 
 

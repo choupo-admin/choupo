@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thymol Blue  (C27H30O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thymolBlue;
+formula     C27H30O5S;
+InChIKey    PRZSXZWFJHEZBJ-UHFFFAOYSA-N;
+MW          466.592;      // g/mol
+surfaceTension
+{
+    A     0.12136018;
+    B     0;
+    Tc    1153.85;
+    n     3.51251;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

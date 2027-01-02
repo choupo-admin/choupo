@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decatol  (C13H24O, CAS 34131-99-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decatol;
+formula     C13H24O;
+CAS         34131-99-2;
+InChIKey    JBMLIVNFPGPRCB-UHFFFAOYSA-N;
+MW          196.334;      // g/mol
+Tc          811.41;      // K
+Pc          23.293;      // bar
+omega       0.7980;      // -
+Tb          610.00;      // K
+HvapTb      60719.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-114.41 1.48914 -0.000861 1.754e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 5; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group c-CH2; count 6; } { group c-CH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-propan-2-yl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-ol" "6-isopropyldecalol" "2-naphthalenol, decahydro-6-(1-methylethyl)-" "6-isopropyldecahydronaphthalen-2-ol" "6-isopropyldecahydro-2-naphthol" "decahydro-6-isopropyl-2-naphthol" "6-isopropyldecahydro-2-naphthalenol" "6-isopropyl-2-decahydro-naphthalenol" "6-(1-methylethyl)-2-decahydro-naphthalenol" "2-naphthol,decahydro-6-isopropyl- (8ci);6-isopropyl-2-decahydronaphthalenol;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -388880.0;      // J/mol ideal-gas
+    s_298     518.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-23000.0"; }
+}

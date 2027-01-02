@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4-dihydro-2-methyl-  (C7H8N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine34Dihydro2Methyl;
+formula     C7H8N4;
+InChIKey    PPKCJRSFKAIQMJ-UHFFFAOYSA-N;
+MW          148.169;      // g/mol
+Tc          937.31;      // K
+Pc          55.942;      // bar
+omega       0.6297;      // -
+Tb          643.72;      // K
+HvapTb      61482.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1759355  2243.9578  -105.632);
+    Trange        (200.0  663.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

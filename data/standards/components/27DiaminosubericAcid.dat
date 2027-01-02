@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Diaminosuberic acid  (C8H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27DiaminosubericAcid;
+formula     C8H16N2O4;
+InChIKey    YQZHANAPVDIEHA-UHFFFAOYSA-N;
+MW          204.226;      // g/mol
+Tc          845.11;      // K
+Pc          35.515;      // bar
+omega       1.5747;      // -
+Tb          666.64;      // K
+HvapTb      85534.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.928296  2410.3282  -176.99);
+    Trange        (200.0  686.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.877632 0.91830398 -0.00046200212 5.991592e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -838856.0;      // J/mol ideal gas
+    s_298     671.814;      // J/(mol K) absolute
+    vaporisation { dH_298 126140.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

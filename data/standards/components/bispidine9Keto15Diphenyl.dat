@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bispidine, 9-keto-1,5-diphenyl-  (C19H20N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bispidine9Keto15Diphenyl;
+formula     C19H20N2O;
+InChIKey    SXEPJVCOXQEOJN-UHFFFAOYSA-N;
+MW          292.382;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9665759  0.00076855  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.090065362;
+    B     0;
+    Tc    1153.85;
+    n     2.41527;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

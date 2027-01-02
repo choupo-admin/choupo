@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbonic dihydrazide  (CH6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbonicDihydrazide;
+formula     CH6N4O;
+InChIKey    XEVRDFDBXJMZFG-UHFFFAOYSA-N;
+MW          90.086;      // g/mol
+Tc          893.96;      // K
+Pc          81.016;      // bar
+omega       0.9359;      // -
+Tb          628.72;      // K
+HvapTb      64882.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3981145  2250.3312  -116.4);
+    Trange        (430.0  648.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8664075  0.0015485  0);
+    Trange        (430.0  628.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.093071;
+        B     5084.5493;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  628.7;
+    }
+}
+surfaceTension
+{
+    A     0.097892059;
+    B     0;
+    Tc    967.27;
+    n     1.56671;
+    Tmin  430.0;
+    Tmax  628.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

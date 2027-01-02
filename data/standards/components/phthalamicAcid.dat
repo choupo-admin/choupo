@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phthalamic acid  (C8H7NO3, CAS 88-97-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phthalamicAcid;
+formula     C8H7NO3;
+CAS         88-97-1;
+InChIKey    CYMRPDYINXWJFU-UHFFFAOYSA-N;
+MW          165.148;      // g/mol
+Tc          929.10;      // K
+Pc          46.849;      // bar
+omega       1.0486;      // -
+Tb          686.21;      // K
+HvapTb      70891.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.54 0.7101 -0.00047286 1.1456e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-aminocarbonylbenzoic acid" "phthalamidic acid" "2-carbamoylbenzoic acid" "phthalamide acid" "phthalic acid monoamide" "phthalic monoamide" "o-carbamoylbenzoic acid" "benzoic acid, 2-(aminocarbonyl)-" "benzoic acid, o-carbamoyl-" "2-(aminocarbonyl)benzoic acid" "klw" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -412450.0;      // J/mol ideal-gas
+    s_298     486.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-287120.0"; }
+}

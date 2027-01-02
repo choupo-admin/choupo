@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypropyl octanoate  (C11H22O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monocaprylin;
+formula     C11H22O4;
+CAS         26402-26-6;
+InChIKey    GHBFNMLVSPCDGN-UHFFFAOYSA-N;
+MW          218.293;      // g/mol
+Tc          740.56;      // K
+Pc          23.181;      // bar
+omega       1.5299;      // -
+Tb          596.81;      // K
+HvapTb      68093.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7498426  2253.848  -121.727);
+    Trange        (310.0  616.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1330.5923 -1.123041 0.00035657465);
+    Trange        (310.0  596.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6671521  0.00168399  0);
+    Trange        (310.0  596.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.548182;
+        B     4161.2012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  596.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4171322;
+        D     -0.00096139;
+        E     0;
+        Tmin  310.0;
+        Tmax  596.8;
+    }
+}
+surfaceTension
+{
+    A     0.059318627;
+    B     0;
+    Tc    918.17;
+    n     1.34853;
+    Tmin  310.0;
+    Tmax  596.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.0716851 1.2006979 -0.00067367261 1.3483682e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -902138.0;      // J/mol ideal gas
+    s_298     722.662;      // J/(mol K) absolute
+    vaporisation { dH_298 113327.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)propyl octanoate" "monoctanoin" "glyceryl monooctanoate" "capmul" "2,3-dihydroxypropyl octanoate" "moctanin" "glycerol-1-monooctanoate" "1-octanoyl-rac-glycerol" "1-capryloyl-rac-glycerol" "octanoic acid 2,3-dihydroxypropyl ester" "octanoic acid, monoester with 1,2,3-propanetriol" "1-monocaprylin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je401080p"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

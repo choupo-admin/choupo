@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoalloxazine, 7-chloro-10-(3-diethylaminopropyl)-  (C17H20ClN5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoalloxazine7Chloro103Diethylaminopropyl;
+formula     C17H20ClN5O2;
+InChIKey    UFJPCQPVHWOYSS-UHFFFAOYSA-N;
+MW          361.830;      // g/mol
+Tc          930.22;      // K
+Pc          25.663;      // bar
+omega       1.5226;      // -
+Tb          744.76;      // K
+HvapTb      36552.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3461091  1591.2947  -64.8355);
+    Trange        (200.0  764.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

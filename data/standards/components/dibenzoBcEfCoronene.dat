@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzo[bc,ef]coronene  (C30H14, CAS 190-31-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoBcEfCoronene;
+formula     C30H14;
+CAS         190-31-8;
+InChIKey    YVVKYYLDAVMMPF-UHFFFAOYSA-N;
+MW          374.442;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-199.89 2.6296 -0.00268596 1.0682e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 16; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 16; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dibenzo(bc,ef)coronene" "benzo(1,14)bisanthene" "1,14-benzbisanthrene;benzo[1,14]bisanthene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

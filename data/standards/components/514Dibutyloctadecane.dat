@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,14-dibutyloctadecane  (C26H54)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        514Dibutyloctadecane;
+formula     C26H54;
+CAS         55282-13-8;
+InChIKey    VZZCEMBCJSFMMD-UHFFFAOYSA-N;
+MW          366.718;      // g/mol
+Tc          822.39;      // K
+Pc          7.313;      // bar
+omega       0.6806;      // -
+Tb          671.54;      // K
+HvapTb      67682.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9736594  2008.4065  -165.382);
+    Trange        (200.0  691.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1067.5753 -0.95998206 0.00032229464);
+    Trange        (200.0  671.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3034197  0.00123946  0);
+    Trange        (200.0  671.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.552514;
+        B     2750.625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5331078;
+        D     -0.00117991;
+        E     0;
+        Tmin  200.0;
+        Tmax  671.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-111.66844 2.8705965 -0.0017585984 4.3133456e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -589097.5;      // J/mol ideal gas
+    s_298     1149.748;      // J/(mol K) absolute
+    vaporisation { dH_298 114438.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 20; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 20; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 20; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5,14-di-n-butyloctadecane" "octadecane, 5,14-dibutyl-" "octadecane,14-dibutyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

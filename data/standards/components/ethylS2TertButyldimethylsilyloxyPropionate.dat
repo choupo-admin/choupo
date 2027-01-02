@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl (s)-(-)-2-(tert-butyldimethylsilyloxy)propionate  (C11H24O3Si, CAS 106513-42-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylS2TertButyldimethylsilyloxyPropionate;
+formula     C11H24O3Si;
+CAS         106513-42-2;
+InChIKey    KOBAXFIJEBLKRZ-VIFPVBQESA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          232.395;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 1; } { group C; count 1; } { group CH-O; count 1; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl (2s)-2-[tert-butyl(dimethyl)silyl]oxypropanoate" "propanoic acid,2-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-, ethyl ester, (2s)-" "(s)-ethyl 2-((tert-butyldimethylsilyl)oxy)propanoate" "propanoicacid, 2-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-, ethyl ester, (s)-; (-)-(s)-ethyl2-(tert-butyldimethylsiloxy)propanoate;(s)-2-[(tert-butyldimethylsilanyl)oxy]propionic acid ethyl ester; ethyl(s)-(-)-2-(tert-butyldimethylsilyloxy)propionate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Pyrroline, 1-methyl-  (C5H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dihydro1Methylpyrrole;
+formula     C5H9N;
+CAS         554-15-4;
+InChIKey    AHVYPIQETPWLSZ-UHFFFAOYSA-N;
+MW          83.134;      // g/mol
+Tc          530.47;      // K
+Pc          45.902;      // bar
+omega       0.2737;      // -
+Tb          341.89;      // K
+HvapTb      29871.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8206309  1090.2649  -56.096);
+    Trange        (200.0  361.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1232.1472 -1.6349617 0.00082730024);
+    Trange        (200.0  341.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5576309  0.00162393  0);
+    Trange        (200.0  341.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.9464;
+        B     921.71326;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  341.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2023782;
+        D     -0.00249584;
+        E     0;
+        Tmin  200.0;
+        Tmax  341.9;
+    }
+}
+surfaceTension
+{
+    A     0.096538377;
+    B     0;
+    Tc    530.47;
+    n     1.57834;
+    Tmin  200.0;
+    Tmax  341.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.492583 0.48274297 -0.00032357088 8.8029171e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   65760.0;      // J/mol ideal-gas
+    s_298     301.49;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH3N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-2,5-dihydropyrrole" "1h-pyrrole,2,5-dihydro-1-methyl-" "agn-pc-0d621s" "1h-pyrrole, 2,5-dihydro-1-methyl-" "2,5-dihydro-1-methyl-1h-pyrrole" "3-pyrroline,1-methyl- (7ci,8ci); 1-methyl-3-pyrroline; 1-methyl-d3-pyrroline; n-methyl-2,5-dihydropyrrole;n-methyl-3-pyrroline; n-methylpyrroline" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=188320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

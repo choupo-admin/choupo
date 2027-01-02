@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylazoethylsulfonic acid  (C8H10N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylazoethylsulfonicAcid;
+formula     C8H10N2O3S;
+InChIKey    XTSGSUMUMHWKGS-UHFFFAOYSA-N;
+MW          214.239;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1948.098 -2.4346032 0.0010907843);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

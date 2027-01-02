@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycylglycylglycylglycylglycine  (C10H17N5O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylglycylglycylglycylglycine;
+formula     C10H17N5O6;
+InChIKey    MXHCPCSDRGLRER-UHFFFAOYSA-N;
+MW          303.275;      // g/mol
+Tc          524.45;      // K
+Pc          33.490;      // bar
+omega       2.0638;      // -
+Tb          428.26;      // K
+HvapTb      16605.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.8984792  757.56226  -28.0213);
+    Trange        (280.0  448.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

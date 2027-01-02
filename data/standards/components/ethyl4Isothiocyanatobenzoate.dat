@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 4-isothiocyanatobenzoate  (C10H9NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4Isothiocyanatobenzoate;
+formula     C10H9NO2S;
+InChIKey    MLOJHUCMCKBDLV-UHFFFAOYSA-N;
+MW          207.247;      // g/mol
+Tb          592.49;      // K
+HvapTb      61502.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5179789  2224.8506  -99.4197);
+    Trange        (200.0  612.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1599.1996 -1.4390171 0.00049370344);
+    Trange        (200.0  592.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3326072  0.00145729  0);
+    Trange        (200.0  592.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.736802;
+        B     2358.2781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  592.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7534032;
+        D     -0.00055284;
+        E     0;
+        Tmin  200.0;
+        Tmax  592.5;
+    }
+}
+surfaceTension
+{
+    A     0.074569864;
+    B     0;
+    Tc    911.52;
+    n     1.41142;
+    Tmin  200.0;
+    Tmax  592.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -110426.5;      // J/mol ideal gas
+    s_298     494.380;      // J/(mol K) absolute
+    vaporisation { dH_298 76643.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

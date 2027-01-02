@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-oxathiane 4-oxide  (C4H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Oxathiane4Oxide;
+formula     C4H8O2S;
+InChIKey    GAUOLZMDPTWNNX-UHFFFAOYSA-N;
+MW          120.166;      // g/mol
+Tb          539.88;      // K
+HvapTb      54413.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6290558  2192.0217  -65.7584);
+    Trange        (200.0  559.9);
+}
+surfaceTension
+{
+    A     0.063310219;
+    B     0;
+    Tc    830.58;
+    n     0.454237;
+    Tmin  200.0;
+    Tmax  539.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.16541 0.39949577 -0.00021503263 3.697291e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

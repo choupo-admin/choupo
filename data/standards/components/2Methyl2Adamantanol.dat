@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyltricyclo[3.3.1.13,7]decan-2-ol  (C11H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Adamantanol;
+formula     C11H18O;
+CAS         702-98-7;
+InChIKey    JKOZWMQUOWYZAB-UHFFFAOYSA-N;
+MW          166.264;      // g/mol
+Tc          707.03;      // K
+Pc          31.280;      // bar
+omega       0.7624;      // -
+Tb          517.51;      // K
+HvapTb      46199.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9304093  1709.4872  -81.9418);
+    Trange        (200.0  537.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.298657  0.00143053  0);
+    Trange        (200.0  517.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.20681;
+        B     4579.4248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  517.5;
+    }
+}
+surfaceTension
+{
+    A     0.049601249;
+    B     0;
+    Tc    796.18;
+    n     0.90432;
+    Tmin  200.0;
+    Tmax  517.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-195.78 1.76482 -0.001641 6.391e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -235800.0;      // J/mol ideal-gas
+    s_298     369.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 4; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 4; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyladamantan-2-ol" "2-methyl-2-adamantol" "tricyclo(3.3.1.1(3,7))decan-2-ol, 2-methyl-" "2-adamantanol, 2-methyl-" "ambap702-98-7" "2-hydroxy-2-methyladamantane" "tricyclo[3.3.1.13, 2-methyl-" "(1r,3r,5r,7r)-2-methyladamantan-2-ol" "k186" "2-methyltricyclo[3.3.1.1~3,7~]decan-2-ol" "tricyclo[3.3.1.13,7]decan-2-ol, 2-methyl-" "tricyclo[3.3.1.13,7]decan-2-ol, 2-methyl-;2-methyladamantan-2-ol;2-adamantanol, 2-methyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=54160.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

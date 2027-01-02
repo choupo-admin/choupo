@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-hexylamino-6,7-dimethyl-  (C13H21N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Hexylamino67Dimethyl;
+formula     C13H21N5;
+InChIKey    MZLPHHBGYHPFRO-UHFFFAOYSA-N;
+MW          247.346;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1460.34 -1.5350864 0.00060223804);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9116175  0.00100897  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.092904793;
+    B     0;
+    Tc    1153.85;
+    n     2.98112;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

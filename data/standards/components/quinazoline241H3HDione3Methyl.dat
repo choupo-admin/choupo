@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline-2,4(1H,3H)-dione, 3-methyl-  (C9H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline241H3HDione3Methyl;
+formula     C9H8N2O2;
+InChIKey    LFGZKCYBINPOTA-UHFFFAOYSA-N;
+MW          176.175;      // g/mol
+surfaceTension
+{
+    A     0.12071016;
+    B     0;
+    Tc    1153.85;
+    n     2.95101;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

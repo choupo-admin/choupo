@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Dichloro-2,2-di-ethoxyethane  (C6H12Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dichloro11Diethoxyethane;
+formula     C6H12Cl2O2;
+CAS         619-33-0;
+InChIKey    CDHLQZJRWKQATP-UHFFFAOYSA-N;
+MW          187.060;      // g/mol
+Tc          649.38;      // K
+Pc          28.114;      // bar
+omega       0.5067;      // -
+Tb          460.09;      // K
+HvapTb      45861.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5724359  1842.8353  -56.5492);
+    Trange        (200.0  480.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1397.5668 -1.0385756 0.00031586786);
+    Trange        (200.0  460.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4672569  0.00073651  0);
+    Trange        (200.0  460.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.695282;
+        B     1554.842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  460.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6691082;
+        D     -0.00145519;
+        E     0;
+        Tmin  200.0;
+        Tmax  460.1;
+    }
+}
+surfaceTension
+{
+    A     0.054765147;
+    B     0;
+    Tc    707.82;
+    n     1.16983;
+    Tmin  200.0;
+    Tmax  460.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.457302 0.67984459 -0.00039166158 8.3806489e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -473650.0;      // J/mol ideal-gas
+    s_298     460.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-bis(chloranyl)-2,2-diethoxy-ethane" "dichloroacetaldehyde diethyl acetal" "1,1-dichloro-2,2-diethoxyethane" "ethane, 1,1-dichloro-2,2-diethoxy-" "dichloroacetal" "2,2-dichloro-1,1-diethyoxyethane" "ethane,1,1-dichloro-2,2-diethoxy-" "u262" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-239100.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

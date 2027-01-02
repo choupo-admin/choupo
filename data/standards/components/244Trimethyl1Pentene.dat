@@ -73,7 +73,10 @@ groups
 {
     unifac ( { group CH2=C; count 1; } { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } );
     joback ( { group eCH2; count 1; } { group eC; count 1; } { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } );
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2=C; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    FXNDIJDIPNCZQJ-UHFFFAOYSA-N;
 
 provenance
 {

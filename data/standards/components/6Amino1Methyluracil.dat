@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-amino-1-methyluracil  (C5H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino1Methyluracil;
+formula     C5H7N3O2;
+InChIKey    GZLZRPNUDBIQBM-UHFFFAOYSA-N;
+MW          141.130;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.9115294 0.54871081 -0.00030979346 4.9840243e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

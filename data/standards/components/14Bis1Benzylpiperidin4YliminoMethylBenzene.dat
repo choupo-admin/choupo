@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis((1-benzylpiperidin-4-ylimino)methyl)benzene  (C32H38N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis1Benzylpiperidin4YliminoMethylBenzene;
+formula     C32H38N4;
+InChIKey    YTNQGUXIGBRHIJ-UHFFFAOYSA-N;
+MW          478.684;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6839644  0.00037205  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.097860664;
+    B     0;
+    Tc    1153.85;
+    n     3.41888;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

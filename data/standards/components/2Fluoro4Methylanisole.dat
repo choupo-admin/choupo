@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluoro-4-methylanisole  (C8H9FO, CAS 399-55-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoro4Methylanisole;
+formula     C8H9FO;
+CAS         399-55-3;
+InChIKey    FOVXANGOLMXKES-UHFFFAOYSA-N;
+MW          140.157;      // g/mol
+Tc          640.95;      // K
+Pc          32.765;      // bar
+omega       0.4226;      // -
+Tb          440.97;      // K
+HvapTb      38595.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.9 0.51454 -0.00021392 1.05e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3O; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3O; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-fluoranyl-1-methoxy-4-methyl-benzene" "2-fluoro-1-methoxy-4-methylbenzene" "ambap399-55-3" "anisole,2-fluoro-4-methyl- (7ci);2-fluoro-1-methoxy-4-methylbenzene;2-fluoro-4-methylanisole;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -323190.0;      // J/mol ideal-gas
+    s_298     391.83;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-190180.0"; }
+}

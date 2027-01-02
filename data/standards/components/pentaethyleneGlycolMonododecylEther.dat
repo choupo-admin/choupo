@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaethylene glycol monododecyl ether  (C22H46O6, CAS 3055-95-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaethyleneGlycolMonododecylEther;
+formula     C22H46O6;
+CAS         3055-95-6;
+InChIKey    LAPRIVJANDLWOK-UHFFFAOYSA-N;
+MW          406.604;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (115.681 1.81182 -0.0006484 -1.36e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 15; } { group CH2O; count 4; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group OH_p; count 1; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "laureth-5" "polyoxyethylene (5) lauryl ether" "dodecylpentaglycol" "peg-5 lauryl ether" "pentaethylene glycol lauryl ether" "pentaoxyethylene monododecyl ether" "dodecyl pentaethylene glycol ether" "pentaethylene glycol dodecyl ether" "c12e5" "polyethylene glycol (5) lauryl ether" "lauryl alcohol tetra(oxyethylene) ethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1310740.0;      // J/mol ideal-gas
+    s_298     1120.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-527460.0"; }
+}

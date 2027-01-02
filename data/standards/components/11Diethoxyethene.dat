@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Diethoxyethene  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Diethoxyethene;
+formula     C6H12O2;
+CAS         2678-54-8;
+InChIKey    VTGIVYVOVVQLRL-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          567.90;      // K
+Pc          31.526;      // bar
+omega       0.4021;      // -
+Tb          390.30;      // K
+HvapTb      36131.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0777328  1338.3809  -61.6243);
+    Trange        (200.0  410.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1284.9507 -1.6334748 0.00078444703);
+    Trange        (200.0  390.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0200209  0.00134232  0);
+    Trange        (200.0  390.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.02759;
+        B     1034.3185;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3904534;
+        D     -0.00221463;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.3;
+    }
+}
+surfaceTension
+{
+    A     0.081513236;
+    B     0;
+    Tc    600.46;
+    n     1.79455;
+    Tmin  200.0;
+    Tmax  390.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -376205.0;      // J/mol ideal gas
+    s_298     394.599;      // J/(mol K) absolute
+    vaporisation { dH_298 37063.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.752 0.42734 -0.0001058 -3.02e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2=C; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethene, 1,1-diethoxy-" "ketene, diethyl acetal" "ketene diethylacetal" "1,1-diethoxyethylene" "1-ethoxy-ethenoxy-ethane" "ketene,diethyl acetal (6ci,7ci,8ci); 1,1-diethoxyethene; 1,1-diethoxyethylene; diethylketene acetal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

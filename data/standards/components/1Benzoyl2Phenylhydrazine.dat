@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Benzoyl-2-phenylhydrazine  (C13H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzoyl2Phenylhydrazine;
+formula     C13H12N2O;
+InChIKey    CKLPECFHCLIYKN-UHFFFAOYSA-N;
+MW          212.252;      // g/mol
+Tc          989.71;      // K
+Pc          33.999;      // bar
+omega       0.9024;      // -
+Tb          733.61;      // K
+HvapTb      48780.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9608551  1844.5664  -109.421);
+    Trange        (450.0  753.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1639.268 -1.6310338 0.00055085389);
+    Trange        (450.0  733.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6984294  0.00091703  0);
+    Trange        (450.0  733.6);
+}
+surfaceTension
+{
+    A     0.06755374;
+    B     0;
+    Tc    1128.63;
+    n     1.8114;
+    Tmin  450.0;
+    Tmax  733.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

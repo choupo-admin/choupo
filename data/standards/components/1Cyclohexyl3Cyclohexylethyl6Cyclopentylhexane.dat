@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-cyclohexyl-3-(cyclohexylethyl)-6-cyclopentylhexane  (C25H46)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Cyclohexyl3Cyclohexylethyl6Cyclopentylhexane;
+formula     C25H46;
+InChIKey    FACBIRPZNJRFHX-UHFFFAOYSA-N;
+MW          346.643;      // g/mol
+Tc          907.98;      // K
+Pc          10.964;      // bar
+omega       0.7308;      // -
+Tb          719.21;      // K
+HvapTb      65671.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7499482  2114.0166  -154.6);
+    Trange        (200.0  739.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1116.5937 -0.79651474 0.00022024669);
+    Trange        (200.0  719.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.195902  0.00101726  0);
+    Trange        (200.0  719.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.580736;
+        B     3751.354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  719.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7962006;
+        D     -0.00054232;
+        E     0;
+        Tmin  200.0;
+        Tmax  719.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

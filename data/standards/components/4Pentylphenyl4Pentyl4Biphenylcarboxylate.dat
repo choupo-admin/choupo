@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-pentylphenyl 4-pentyl-4'-biphenylcarboxylate  (C29H34O2, CAS 61436-49-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Pentylphenyl4Pentyl4Biphenylcarboxylate;
+formula     C29H34O2;
+CAS         61436-49-5;
+InChIKey    HYRFINJDWFLMME-UHFFFAOYSA-N;
+MW          414.589;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-56.882 2.28884 -0.00135168 2.786e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group ACH; count 12; } { group AC; count 4; } { group ACCH2; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group ACH; count 12; } { group AC; count 4; } { group ACCH2; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-pentylphenyl) 4-(4-pentylphenyl)benzoate" "(1,1'-biphenyl)-4-carboxylic acid, 4'-pentyl-, 4-pentylphenyl ester" "[1,1'-biphenyl]-4-carboxylic acid, 4'-pentyl-, 4-pentylphenyl ester" "4-pentylphenyl 4'-pentyl(1,1'-biphenyl)-4-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283990.0;      // J/mol ideal-gas
+    s_298     999.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=191270.0"; }
+}

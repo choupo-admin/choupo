@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Chloro-1-butene  (C4H7Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro1Butene;
+formula     C4H7Cl;
+CAS         927-73-1;
+InChIKey    WKEVRZCQFQDCIR-UHFFFAOYSA-N;
+MW          90.550;      // g/mol
+Tc          539.16;      // K
+Pc          39.209;      // bar
+omega       0.2462;      // -
+Tb          349.75;      // K
+HvapTb      32128.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.11968  1233.6977  -49.8736);
+    Trange        (200.0  369.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1330.5585 -1.6258471 0.00076814411);
+    Trange        (200.0  349.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6669599  0.00119295  0);
+    Trange        (200.0  349.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.77842;
+        B     877.93738;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4040684;
+        D     -0.00228798;
+        E     0;
+        Tmin  200.0;
+        Tmax  349.8;
+    }
+}
+surfaceTension
+{
+    A     0.088141559;
+    B     0;
+    Tc    539.16;
+    n     1.57868;
+    Tmin  200.0;
+    Tmax  349.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.665631 0.46684699 -0.00033381723 1.0158461e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -27523.5;      // J/mol ideal gas
+    s_298     343.118;      // J/(mol K) absolute
+    vaporisation { dH_298 34842.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranylbut-1-ene" "1-butene, 4-chloro-" "4-chlorobut-1-ene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

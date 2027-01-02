@@ -1,0 +1,427 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      methylPropionate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -0.83;   // +/- 0.33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.70;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  500;   // +/- 100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  394;   // +/- 98 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -0.83;   // +/- 0.33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.70;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  500;   // +/- 100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  394;   // +/- 98 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -0.76;   // +/- 0.48 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.61;   // +/- 0.45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  490;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  340;   // +/- 140 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -0.76;   // +/- 0.48 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.61;   // +/- 0.45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  490;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  340;   // +/- 140 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -1.03;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.91;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  570;   // +/- 70 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  491;   // +/- 67 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ij  -1.03;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.a_ji  -0.91;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ij  570;   // +/- 70 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylPropionate-nHeptane.b_ji  491;   // +/- 67 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ccaf774852ab8d31";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je4009415.dat";
+            doi       "10.1021/je4009415";
+            sha256    "c7eb83e2dc95e5a893713ee18fede2761c1385cf1fb4f90cc1cb6bfd32c3c0ac";
+            provenance measured;
+            archiveFile "je4009415.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-bubble-je030117d.dat";
+            doi       "10.1021/je030117d";
+            sha256    "6a61bbeb74a4593cd945e8c9a97315a44ceea57c18c715f6a034e2403bca3f09";
+            provenance measured;
+            archiveFile "je030117d.xml";
+            system    "methylPropionate + nHeptane";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylPropionate-nHeptane-HE-j.jct.2004.12.014-b9.dat";
+            doi       "10.1016/j.jct.2004.12.014";
+            sha256    "b5f6f3f67e1e1fafd2ca759fdee295ec2d6ccb92bdd352235c4a033158623722";
+            provenance measured;
+            archiveFile "j.jct.2004.12.014.xml";
+            system    "methylPropionate + nHeptane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.992; n 83; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

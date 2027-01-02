@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-L-glutamine  (C7H12N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLGlutamine;
+formula     C7H12N2O4;
+InChIKey    KSMRODHGGIIXDV-YFKPBYRVSA-N;
+MW          188.183;      // g/mol
+Tc          872.95;      // K
+Pc          39.209;      // bar
+omega       1.4188;      // -
+Tb          676.23;      // K
+HvapTb      68293.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1536314  2205.5887  -144.5);
+    Trange        (480.0  696.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2117.4988 -2.7000332 0.0010999909);
+    Trange        (480.0  676.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

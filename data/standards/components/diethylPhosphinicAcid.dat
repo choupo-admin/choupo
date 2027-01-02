@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl phosphinic acid  (C4H11O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylPhosphinicAcid;
+formula     C4H11O2P;
+InChIKey    KTLIMPGQZDZPSB-UHFFFAOYSA-N;
+MW          122.104;      // g/mol
+Tb          561.30;      // K
+HvapTb      62801.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7965401  2204.4105  -101.168);
+    Trange        (200.0  581.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1400.5317 -1.2441009 0.00042609845);
+    Trange        (200.0  561.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

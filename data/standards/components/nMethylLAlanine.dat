@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, N-methyl-  (C4H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylLAlanine;
+formula     C4H9NO2;
+CAS         3913-67-5;
+InChIKey    GDFAOVXKHJXLEI-VKHMYHEASA-N;
+MW          103.121;      // g/mol
+Tc          679.97;      // K
+Pc          44.922;      // bar
+omega       0.7193;      // -
+Tb          481.67;      // K
+HvapTb      56257.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1467448  2086.7301  -75.771);
+    Trange        (200.0  501.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7468572  0.00192578  0);
+    Trange        (200.0  481.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.933117;
+        B     2418.7397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5414212;
+        D     -0.00112079;
+        E     0;
+        Tmin  200.0;
+        Tmax  481.7;
+    }
+}
+surfaceTension
+{
+    A     0.052124555;
+    B     0;
+    Tc    741.03;
+    n     0.871592;
+    Tmin  200.0;
+    Tmax  481.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.96 0.51674 -0.0003182 7.44e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -427970.0;      // J/mol ideal-gas
+    s_298     396.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-(methylamino)propanoic acid" "n-methylalanine" "l-alanine, n-methyl-" "n-methyl alanine" "methylalanine, dl-" "n-me-l-ala" "h-n-me-ala-oh" "dl-alanine, n-methyl-" "n-" "a-methyl-l-alanine" "(s)-2-(methylamino)propanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-274160.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

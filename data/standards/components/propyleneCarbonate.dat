@@ -9,6 +9,7 @@
 
 name        propyleneCarbonate;
 CAS         108-32-7;
+InChIKey    RUOJZAUFBMNUDX-UHFFFAOYSA-N;
 formula     C4H6O3;      // counted from the ChemSep v8.3 structure formula "-OCH(CH3)CH2OCO-" (derived 2026-09-03; reproduces MW to 0.000 %)
 reviewStatus interim;
 MW          102.0886;      // kg/kmol [origin=ChemSep v8.3]
@@ -115,8 +116,21 @@ uniquac
     q   2.9792;
 }
 
+Tm          220.30;      // K
+surfaceTension
+{
+    A     0.0678491;
+    B     0;
+    Tc    792.01;
+    n     1.00192;
+    Tmin  220.3;
+    Tmax  514.8;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/je034134e"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

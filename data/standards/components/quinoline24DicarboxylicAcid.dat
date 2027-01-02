@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinoline-2,4-dicarboxylic acid  (C11H7NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24DicarboxylicAcid;
+formula     C11H7NO4;
+InChIKey    JPGZDTDZZDLVHW-UHFFFAOYSA-N;
+MW          217.180;      // g/mol
+Tc          959.26;      // K
+Pc          41.677;      // bar
+omega       1.3821;      // -
+Tb          738.11;      // K
+HvapTb      79180.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3047012  2434.4642  -171.818);
+    Trange        (520.0  758.1);
+}
+surfaceTension
+{
+    A     0.065986105;
+    B     0;
+    Tc    1135.55;
+    n     1.75636;
+    Tmin  520.0;
+    Tmax  738.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

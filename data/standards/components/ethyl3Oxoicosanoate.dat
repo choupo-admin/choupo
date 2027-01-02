@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-oxoicosanoate  (C22H42O3, CAS 7146-82-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3Oxoicosanoate;
+formula     C22H42O3;
+CAS         7146-82-9;
+InChIKey    ZSZUZHXUJXYSMM-UHFFFAOYSA-N;
+MW          354.575;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.658 2.01104 -0.0010597 1.8446e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-oxidanylideneicosanoate" "ethyl stearoylacetate" "eicosanoic acid, 3-oxo-, ethyl ester" "eicosanoic acid,3-oxo-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -927270.0;      // J/mol ideal-gas
+    s_298     1090.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-304930.0"; }
+}

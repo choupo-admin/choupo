@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyrazolo[3,4-d]pyrimidin-4-one, 1-acetyl-1,5-dihydro-  (C7H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyrazolo34DPyrimidin4One1Acetyl15Dihydro;
+formula     C7H6N4O2;
+InChIKey    HBVOLZAKVSHTFL-UHFFFAOYSA-N;
+MW          178.151;      // g/mol
+Tc          1032.78;      // K
+Pc          70.974;      // bar
+omega       1.0965;      // -
+Tb          747.70;      // K
+HvapTb      57365.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4277777  2184.8709  -109.233);
+    Trange        (200.0  767.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

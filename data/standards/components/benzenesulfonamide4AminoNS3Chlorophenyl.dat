@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, 4-amino-N(S)-(3-chlorophenyl)-  (C12H11ClN2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide4AminoNS3Chlorophenyl;
+formula     C12H11ClN2O2S;
+InChIKey    ZVOMLEQGMOLOEM-UHFFFAOYSA-N;
+MW          282.742;      // g/mol
+surfaceTension
+{
+    A     0.15767267;
+    B     0;
+    Tc    1153.85;
+    n     3.33335;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

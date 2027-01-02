@@ -168,7 +168,7 @@ inline std::vector<ModelBoundaryFinding> computeModelBoundaries(
                     // ion spec.  Ethanol/water (nu = 1) do NOT -> a molecular-only
                     // stream is not a speciation change.
                     const Component& c = elec.comp(i);
-                    if (present && (c.dissociation() > 1.5 || c.hasElectrolyteSpec()))
+                    if (present && ((c.hasDissociation() && c.dissociation() > 1.5) || c.hasElectrolyteSpec()))
                     { carriesSalt = true; break; }
                 }
                 if (carriesSalt)

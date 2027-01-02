@@ -13,6 +13,7 @@
 
 name        acetylene;
 formula     C2H2;
+InChIKey    HSFWRNGVRCDJHI-UHFFFAOYSA-N;
 CAS         74-86-2;
 
 MW          26.038;           // kg/kmol

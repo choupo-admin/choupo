@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: endo-2-methylene-5-methylbicyclo[2.1.0]pentane  (C7H10, CAS 121733-05-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        endo2Methylene5Methylbicyclo210Pentane;
+formula     C7H10;
+CAS         121733-05-9;
+InChIKey    ODHFVFMIFFLIKR-UHFFFAOYSA-N;
+MW          94.157;      // g/mol
+Tc          550.84;      // K
+Pc          35.899;      // bar
+omega       0.2789;      // -
+Tb          363.46;      // K
+HvapTb      30680.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.61 0.83622 -0.000696 2.433e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-methyl-3-methylidene-bicyclo[2.1.0]pentane" "endo-2-methylene-5-methylbicyclo(2.1.0)pentane" "5-methyl-3-methylidenebicyclo[2.1.0]pentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

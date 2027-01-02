@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ditolylthiourea  (C15H16N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ditolylthiourea;
+formula     C15H16N2S;
+InChIKey    ULNVBRUIKLYGDF-UHFFFAOYSA-N;
+MW          256.367;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1738.0679 -1.9897112 0.00083378994);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9079037  0.0008189  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10791588;
+    B     0;
+    Tc    1153.85;
+    n     2.77884;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.442483 1.4100714 -0.0010137901 2.901484e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

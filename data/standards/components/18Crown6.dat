@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7,10,13,16-hexaoxacyclooctadecane  (C12H24O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Crown6;
+formula     C12H24O6;
+CAS         17455-13-9;
+InChIKey    XEZNGIUYQVAUSS-UHFFFAOYSA-N;
+MW          264.318;      // g/mol
+Tc          853.67;      // K
+Pc          28.114;      // bar
+omega       0.6394;      // -
+Tb          618.55;      // K
+HvapTb      60484.7;      // J/mol
+Tm          312.28;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3210424  2255.1555  -95.9547);
+    Trange        (312.3  638.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1476.8895 -1.0622923 0.00029553168);
+    Trange        (312.3  618.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2858186  -0.0010182  2.795e-06);
+    Trange        (312.3  618.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.892721;
+        B     4039.9351;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  312.3;
+        Tmax  618.5;
+    }
+}
+surfaceTension
+{
+    A     0.062854384;
+    B     0;
+    Tc    951.61;
+    n     1.08687;
+    Tmin  312.3;
+    Tmax  618.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.09 1.1592 -0.0001252 -2.416e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1082270.0;      // J/mol ideal-gas
+    s_298     566.5;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 12; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10,13,16-hexaoxacyclooctadecane" "ethylene oxide cyclic hexamer" "18-crown-6 ether" "hexaoxacyclooctadecane" "1,4,7,10,13,16-hexanoxacyclooctadecane" "18-crown 6-ether" "wt603" "1,7,10,13,16-hexaoxacyclooctadecane" "1,7,10,13,16-hexanoxacyclooctadecane" "17455-13-9 18-crown-6" "3,6,9,12,15,18-hexaoxacyclooctadecan" "1,4,7,10,13,16-hexoxacyclooctadecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2010.07.009 doi:10.1016/j.tca.2016.03.013"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2016.03.013"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2016.03.013"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-579600.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

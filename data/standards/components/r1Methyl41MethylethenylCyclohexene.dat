@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-1-methyl-4-(1-methylethenyl)cyclohexene  (C10H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        r1Methyl41MethylethenylCyclohexene;
+formula     C10H16;
+InChIKey    XMGQYMWWDOXHJM-JTQLQIEISA-N;
+MW          136.238;      // g/mol
+Tc          659.39;      // K
+Pc          27.556;      // bar
+omega       0.3167;      // -
+Tb          449.98;      // K
+HvapTb      43245.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3055533  1657.2531  -64.5535);
+    Trange        (200.0  470.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1019.364 -0.43731726 -0.00056141955);
+    Trange        (200.0  450.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0261009  0.00175566  0);
+    Trange        (200.0  450.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.272597;
+        B     1268.264;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.489141;
+        D     -0.0019487;
+        E     0;
+        Tmin  200.0;
+        Tmax  450.0;
+    }
+}
+surfaceTension
+{
+    A     0.065808518;
+    B     0;
+    Tc    692.27;
+    n     1.49803;
+    Tmin  200.0;
+    Tmax  450.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300347z doi:10.1021/je8007414"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.03.001 doi:10.1016/j.fluid.2013.10.036 doi:10.1016/j.fluid.2015.04.022 doi:10.1016/j.jct.2005.10.018 doi:10.1016/j.jct.2013.09.044 doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.7b00944 doi:10.1021/acs.jced.8b00939 doi:10.1021/je300347z doi:10.1021/je8007414"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.04.022"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.03.001 doi:10.1016/j.fluid.2015.04.022 doi:10.1016/j.jct.2013.09.044 doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.7b00944 doi:10.1021/acs.jced.8b00086 doi:10.1021/acs.jced.8b00939 doi:10.1021/je8007414"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
+}

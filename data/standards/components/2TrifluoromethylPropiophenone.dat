@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2'-(trifluoromethyl)propiophenone  (C10H9F3O, CAS 16185-96-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TrifluoromethylPropiophenone;
+formula     C10H9F3O;
+CAS         16185-96-9;
+InChIKey    PUSBIOFSWWHNDD-UHFFFAOYSA-N;
+MW          202.175;      // g/mol
+Tc          705.63;      // K
+Pc          27.269;      // bar
+omega       0.5904;      // -
+Tb          508.51;      // K
+HvapTb      43791.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.649 0.94862 -0.00068666 1.8806e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2CO; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH2CO; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2-(trifluoromethyl)phenyl]propan-1-one" "o-trifluoromethylpropiophenone" "2-(trifluoromethyl)phenylpropanone" "1-[2-(trifluoromethyl)phenyl]-1-propanone" "2 -(trifluoromethyl)propiophenone" "2-benzyl-3,3,3-trifluoro-propionaldehyde" "1-(2-trifluoromethyl-phenyl)-propan-1-one" "propiophenone,2'-(trifluoromethyl)- (8ci);1-[2-(trifluoromethyl)phenyl]propan-1-one;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -734330.0;      // J/mol ideal-gas
+    s_298     515.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-574410.0"; }
+}

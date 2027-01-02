@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,8-dimethyl-4,6-decadiyne-3,8-diol  (C12H18O2, CAS 6626-33-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        38Dimethyl46Decadiyne38Diol;
+formula     C12H18O2;
+CAS         6626-33-1;
+InChIKey    GLWDRGVPXZBLDS-UHFFFAOYSA-N;
+MW          194.274;      // g/mol
+Tc          871.37;      // K
+Pc          29.926;      // bar
+omega       1.1571;      // -
+Tb          670.06;      // K
+HvapTb      77376.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.268 1.16388 -0.00084912 2.5296e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH; count 2; } { group C_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group CtripleC; count 2; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group tC; count 4; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,8-dimethyldeca-4,6-diyne-3,8-diol" "4,6-decadiyne-3,8-diol, 3,8-dimethyl-" "4,6-decadiyne-3,8-diol,3,8-dimethyl-" "3,8-dimethyl-4,6-decadiyn-3,8-diol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -68370.0;      // J/mol ideal-gas
+    s_298     590.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=187800.0"; }
+}

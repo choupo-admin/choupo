@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromoacetylene  (C2HBr)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromoethyne;
+formula     C2HBr;
+CAS         593-61-3;
+InChIKey    RUEKPBLTWGFBOD-UHFFFAOYSA-N;
+MW          104.934;      // g/mol
+Tc          461.30;      // K
+Pc          70.262;      // bar
+omega       0.1731;      // -
+Tb          277.26;      // K
+HvapTb      24427.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1192431  1019.4938  -29.4248);
+    Trange        (200.0  297.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.414017;
+        B     711.53784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  277.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4589908;
+        D     -0.00272676;
+        E     0;
+        Tmin  200.0;
+        Tmax  277.3;
+    }
+}
+surfaceTension
+{
+    A     0.16040128;
+    B     0;
+    Tc    461.30;
+    n     1.98564;
+    Tmin  200.0;
+    Tmax  277.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.771605 0.32673181 -0.00034785564 1.4192786e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   186741.5;      // J/mol ideal gas
+    s_298     246.370;      // J/(mol K) absolute
+    vaporisation { dH_298 24854.0; }
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tCH; count 1; } { group tC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylethyne" "2-bromoethenyl" "hc.equiv.cbr" "bromoacetylene" "ethyne, bromo-" "acetylene, bromo-" "ethyne, bromo- (9ci)" "acetylene,bromo- (6ci,7ci,8ci); 1-bromoethyne; bromoacetylene; bromoethyne; ethinylbromide; ethynyl bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

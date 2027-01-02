@@ -1,0 +1,137 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- Dichloroethane(i) + nNDimethylformamide(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair Dichloroethane nNDimethylformamide --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.268 -> 0.180 K
+  (95th percentile 0.579 -> 0.433, max 0.579 -> 0.746) over 19 bubble
+  points of 1 article(s); mean |dH| 35 -> 8 J/mol (max 56 -> 29) over 23
+  heats of 1 article(s); temperatures of nine that split the liquid 0 ->
+  0.
+
+  NOT ACCEPTED (twoStartsDiffer): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/Dichloroethane-nNDimethylformamide`, then run the case; it
+  writes Dichloroethane-nNDimethylformamide.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i Dichloroethane; j nNDimethylformamide; }
+
+components  ( Dichloroethane  nNDimethylformamide );
+model       NRTL;
+
+parameters
+{
+    i           Dichloroethane;
+    j           nNDimethylformamide;
+    a_ij        -0.11387526;
+    b_ij        -23.21384915;
+    a_ji        0.56524293;
+    b_ji        -266.49476172;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/Dichloroethane-nNDimethylformamide";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nNDimethylformamide-bubble-j.fluid.2006.08.018.dat";
+            doi       "10.1016/j.fluid.2006.08.018";
+            sha256    "efd075a1a7973909792b56e5f48979fc69b4de7609c3c07c261b8ab7be59e044";
+            provenance measured;
+            archiveFile "j.fluid.2006.08.018.xml";
+            system    "Dichloroethane + nNDimethylformamide";
+            pressure  "95500.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nNDimethylformamide-HE-j.jct.2007.06.017-b7.dat";
+            doi       "10.1016/j.jct.2007.06.017";
+            sha256    "67f8395250a121a19599c8e4030bef8eba53bb422ccd5aaaecde6729914820dc";
+            provenance measured;
+            archiveFile "j.jct.2007.06.017.xml";
+            system    "Dichloroethane + nNDimethylformamide";
+        }
+    );
+    fingerprint "cef8f2e04d838c31";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          4.25482229;
+    rms_K         0.24619292;
+    nDataPoints   42;
+    identifiable  false;
+    maxAbsCorr    0.99913280;
+
+    validity
+    {
+        temperature { min 298.15 K; max 415.85 K; }
+        pressure    { min 95500 Pa; max 95500 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        36.47 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   19;
+    meanAbsError                   0.1804 K;
+    meanAbsErrorBefore             0.2678 K;
+    p95AbsError                    0.4333 K;
+    p95AbsErrorBefore              0.5787 K;
+    maxAbsError                    0.7462 K;
+    maxAbsErrorBefore              0.5787 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     23;
+    heatMeanAbsError               7.7 J/mol;
+    heatMeanAbsErrorBefore         35.5 J/mol;
+    heatMaxAbsError                28.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( twoStartsDiffer );
+    verdict                        notAccepted;
+}

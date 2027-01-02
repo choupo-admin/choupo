@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 2-amino-1,4-dihydroxy-  (C10H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene2Amino14Dihydroxy;
+formula     C10H9NO2;
+InChIKey    ZSSKPZAMFNKWIY-UHFFFAOYSA-N;
+MW          175.187;      // g/mol
+Tc          993.47;      // K
+Pc          62.789;      // bar
+omega       1.0831;      // -
+Tb          723.42;      // K
+HvapTb      63552.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7924187  2260.6067  -126.439);
+    Trange        (200.0  743.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5305945  0.00097641  0);
+    Trange        (200.0  723.4);
+}
+surfaceTension
+{
+    A     0.084401067;
+    B     0;
+    Tc    1112.96;
+    n     1.53538;
+    Tmin  200.0;
+    Tmax  723.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

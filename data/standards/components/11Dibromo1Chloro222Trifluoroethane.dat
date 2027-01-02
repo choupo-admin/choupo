@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dibromo-1-chloro-2,2,2-trifluoroethane  (C2Br2ClF3, CAS 754-17-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dibromo1Chloro222Trifluoroethane;
+formula     C2Br2ClF3;
+CAS         754-17-6;
+InChIKey    WGIRTDAEWOUFQR-UHFFFAOYSA-N;
+MW          276.274;      // g/mol
+Tc          617.87;      // K
+Pc          50.586;      // bar
+omega       0.3851;      // -
+Tb          406.46;      // K
+HvapTb      32258.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.33 0.564 -0.000641 2.504e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group Br; count 2; } { group CF3; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 1; } { group Br; count 2; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group F; count 3; } { group Cl; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-bis(bromanyl)-1-chloranyl-2,2,2-tris(fluoranyl)ethane" "chlorodibromotrifluoroethane" "ethane, 1,1-dibromo-1-chloro-2,2,2-trifluoro-" "dibromotrifluoromonochloroethane" "monochlorodibromotrifluoroethane" "1-chloro-1,1-dibromotrifluoroethane" "ethane, chlorodibromotrifluoro-" "1,1-dibromo-1-chlorotrifluoroethane" "ethane,dibromochlorotrifluoro- (7ci,9ci)" "1-chloro-1,1-dibromo-2,2,2-trifluoroethane" "1-chloro-1,1-dibromo-2,2,2-trifluoroethane (fc-113ab2)" "dibromochlorotrifluoroethane;monochlorodibromotrifluoroethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -653520.0;      // J/mol ideal-gas
+    s_298     386.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-596080.0"; }
+}

@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dibromo-N -(4-bromophenyl)-2-hydroxybenzamide  (C13H8Br3NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DibromoN4Bromophenyl2Hydroxybenzamide;
+formula     C13H8Br3NO2;
+InChIKey    KVSKGMLNBAPGKH-UHFFFAOYSA-N;
+MW          449.924;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   7668.0;      // J/mol ideal gas
+    s_298     552.864;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

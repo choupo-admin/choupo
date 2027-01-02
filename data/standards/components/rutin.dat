@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: rutin  (C27H30O16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rutin;
+formula     C27H30O16;
+InChIKey    IKGXIBQEEMLURG-NVPNHPEKSA-N;
+MW          610.521;      // g/mol
+Tm          450.25;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (5268.8743 -11.933991 0.0076286774);
+    Trange        (450.2  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.01.026 doi:10.1021/je7001094"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

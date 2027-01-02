@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/enrtlPair.schema.json",
+  "title": "electrolyte NRTL salt record",
+  "description": "The eNRTL parameters of one salt (cation, anion) in water, found by file name <cation>-<anion>.dat.",
+  "x-choupo": {
+    "home": "data/standards/parameters/eNRTL/<cation>-<anion>.dat",
+    "caseHome": "constant/parameters/eNRTL/<cation>-<anion>.dat",
+    "reader": "src/thermo/electrolyte/SaltFromCatalogue.H (findENRTLPair, bridgeENRTLPair)",
+    "select": "recordType electrolyteNRTLParameters",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "parameters"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`electrolyteNRTLParameters`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "model": {
+      "type": "string",
+      "description": "`eNRTL`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "pair": {
+      "type": "object",
+      "description": "`{ cation; anion; }`: repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp",
+      "x-open": true
+    },
+    "parameters": {
+      "type": "object",
+      "description": "The salt's parameters.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:381",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "tau_m_ca": {
+          "type": "number",
+          "description": "tau molecule - ion pair.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:946",
+          "x-whenMissing": "refuse"
+        },
+        "tau_ca_m": {
+          "type": "number",
+          "description": "tau ion pair - molecule.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:947",
+          "x-whenMissing": "refuse"
+        },
+        "alpha": {
+          "type": "number",
+          "description": "Non-randomness.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:948",
+          "x-whenMissing": "default",
+          "x-default": 0.2
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tau_m_ca",
+        "tau_ca_m"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Origin, fit grade, held-out check, validity.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:980",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

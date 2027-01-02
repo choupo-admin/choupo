@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(3-amino-6-hydroxyphenyl)-  (C9H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid33Amino6Hydroxyphenyl;
+formula     C9H9NO3;
+InChIKey    MKFYOQCXVFXJLY-RJRFIUFISA-N;
+MW          179.175;      // g/mol
+Tc          915.30;      // K
+Pc          49.663;      // bar
+omega       1.1996;      // -
+Tb          684.89;      // K
+HvapTb      79095.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5728489  2368.226  -166.35);
+    Trange        (200.0  704.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2097.7481 -2.6473248 0.0011437017);
+    Trange        (200.0  684.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5188455  0.00095151  0);
+    Trange        (200.0  684.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

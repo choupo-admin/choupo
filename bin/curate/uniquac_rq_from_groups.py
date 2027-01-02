@@ -32,6 +32,8 @@ UNIQUAC arm, so a hand-edited r/q or group list cannot drift from the sum.
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COMP = ROOT / "data" / "standards" / "components"
@@ -142,7 +144,7 @@ def check_text(text, tab=None):
 def check(names=None):
     tab = table()
     fails, n = [], 0
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         if names and p.stem not in names:
             continue
         t = p.read_text()
@@ -163,7 +165,7 @@ def check(names=None):
 def main(argv):
     tab = table()
     if argv[:1] == ["--list"]:
-        for p in sorted(COMP.glob("*.dat")):
+        for p in catalogue.paths():
             t = p.read_text()
             if has_rq(t):
                 continue

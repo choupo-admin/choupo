@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-pyridinecarboxaldehyde, 2-(2-pyridinyl)hydrazone  (C11H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Pyridinecarboxaldehyde22PyridinylHydrazone;
+formula     C11H10N4;
+InChIKey    ZMTRKIYGCKYPTF-NTEUORMPSA-N;
+MW          198.229;      // g/mol
+Tc          1033.81;      // K
+Pc          34.521;      // bar
+omega       0.7440;      // -
+Tb          749.26;      // K
+HvapTb      62618.6;      // J/mol
+Tm          449.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6347325  2260.4207  -126.386);
+    Trange        (449.0  769.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1561.2356 -1.490557 0.00048666543);
+    Trange        (449.0  749.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.452416  0.00138533  0);
+    Trange        (449.0  749.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.859612;
+        B     3558.1614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  449.0;
+        Tmax  749.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7446724;
+        D     -0.00015978;
+        E     0;
+        Tmin  449.0;
+        Tmax  749.3;
+    }
+}
+surfaceTension
+{
+    A     0.065936314;
+    B     0;
+    Tc    1152.71;
+    n     1.6191;
+    Tmin  449.0;
+    Tmax  749.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je400557z"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

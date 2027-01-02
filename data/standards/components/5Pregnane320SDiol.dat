@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5β-Pregnane-3α,20S-diol  (C21H36O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Pregnane320SDiol;
+formula     C21H36O2;
+InChIKey    IAYZODRKEQJGNP-DIKHCDEOSA-N;
+MW          320.517;      // g/mol
+Tc          869.36;      // K
+Pc          17.275;      // bar
+omega       1.2924;      // -
+Tb          701.16;      // K
+HvapTb      40962.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.669625  1630.5729  -89.0634);
+    Trange        (520.0  721.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.49418  -6.005e-05  0);
+    Trange        (520.0  701.2);
+}
+surfaceTension
+{
+    A     0.040978783;
+    B     0;
+    Tc    1078.71;
+    n     1.37459;
+    Tmin  520.0;
+    Tmax  701.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

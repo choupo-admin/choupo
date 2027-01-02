@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecanoic acid, tricosafluoro-  (C12HF23O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorododecanoicAcid;
+formula     C12HF23O2;
+CAS         307-55-1;
+InChIKey    CXGONMQFMIYUJR-UHFFFAOYSA-N;
+MW          614.1013;      // g/mol
+Tc          642.73;      // K
+Pc          10.359;      // bar
+omega       0.9228;      // -
+Tb          521.43;      // K
+HvapTb      56325.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1540201  1590.2941  -138.067);
+    Trange        (400.0  541.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.730507;
+        B     2916.302;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  521.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.297723;
+        D     -0.00053705;
+        E     0;
+        Tmin  400.0;
+        Tmax  521.4;
+    }
+}
+surfaceTension
+{
+    A     0.029113688;
+    B     0;
+    Tc    802.20;
+    n     0.773365;
+    Tmin  400.0;
+    Tmax  521.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-132.53 2.8498 -0.0029686 1.0793e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5248060.0;      // J/mol ideal-gas
+    s_298     978.05;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 11; } { group F; count 23; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-tricosakis(fluoranyl)dodecanoic acid" "tricosafluorododecanoic acid" "perfluorolauric acid" "dodecanoic acid, tricosafluoro-" "dodecanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-tricosafluoro-" "tricosafluorolauric acid" "n-perfluorododecanoic acid" "perfluorododecanoic acid (pfdoa)" "perfluorododecanoic acid; perfluorolauric acid; tricosafluorolauric acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-tricosafluorododecanoic acid" "dodecanoicacid, tricosafluoro- (6ci,7ci,8ci,9ci); perfluorododecanoic acid;perfluorolauric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050070r"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-4743140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

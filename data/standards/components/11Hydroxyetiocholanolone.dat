@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-Hydroxyetiocholanolone  (C19H30O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Hydroxyetiocholanolone;
+formula     C19H30O3;
+InChIKey    PIXFHVWJOVNKQK-BSYGYEJUSA-N;
+MW          306.446;      // g/mol
+Tc          766.17;      // K
+Pc          20.291;      // bar
+omega       1.3754;      // -
+Tb          615.48;      // K
+HvapTb      19373.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5978909  948.95889  -19.4679);
+    Trange        (200.0  635.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7397485  -0.00074016  0);
+    Trange        (200.0  615.5);
+}
+surfaceTension
+{
+    A     0.073506767;
+    B     0;
+    Tc    946.90;
+    n     1.69396;
+    Tmin  200.0;
+    Tmax  615.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

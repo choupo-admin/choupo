@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [(Chloromethoxy) methyl]-benzene  (C8H9ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylChloromethylEther;
+formula     C8H9ClO;
+CAS         3587-60-8;
+InChIKey    LADPCMZCENPFGV-UHFFFAOYSA-N;
+MW          156.609;      // g/mol
+Tc          723.65;      // K
+Pc          34.239;      // bar
+omega       0.4244;      // -
+Tb          496.20;      // K
+HvapTb      49704.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.56494  1971.3085  -63.8246);
+    Trange        (200.0  516.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1456.71 -1.2089575 0.00039898063);
+    Trange        (200.0  496.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1581368  0.00113156  0);
+    Trange        (200.0  496.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.799627;
+        B     1686.6653;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  496.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7649298;
+        D     -0.00079206;
+        E     0;
+        Tmin  200.0;
+        Tmax  496.2;
+    }
+}
+surfaceTension
+{
+    A     0.063360528;
+    B     0;
+    Tc    763.39;
+    n     1.09723;
+    Tmin  200.0;
+    Tmax  496.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.770454 0.73064853 -0.00054075668 1.646686e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119880.0;      // J/mol ideal-gas
+    s_298     405.9;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyloxymethylbenzene" "(chloromethoxymethyl)benzene" "benzyloxymethyl chloride" "chloromethoxymethyl-benzene" "((chloromethoxy)methyl)benzene" "[(chloromethoxy)methyl]benzene" "benzene, [(chloromethoxy)methyl]-" "1-[(chloromethoxy)methyl]benzene" "1-((chloromethoxy)methyl)benzene" "chloromethoxymethylbenzene" "benzyl-chloromethyl ether" "chloro(phenylmethoxy)methane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=11960.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,3',4,4',5-hexachlorobiphenyl  (C12H4Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        233445Hexachlorobiphenyl;
+formula     C12H4Cl6;
+CAS         38380-08-4;
+InChIKey    LCXMEXLGMKFLQO-UHFFFAOYSA-N;
+MW          360.864;      // g/mol
+Tc          942.14;      // K
+Pc          24.507;      // bar
+omega       0.7349;      // -
+Tb          699.69;      // K
+HvapTb      62558.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9597024  2342.2808  -107.3);
+    Trange        (440.0  719.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1493402;
+        D     -0.00031854;
+        E     0;
+        Tmin  440.0;
+        Tmax  699.7;
+    }
+}
+surfaceTension
+{
+    A     0.061830857;
+    B     0;
+    Tc    1076.44;
+    n     1.7838;
+    Tmin  440.0;
+    Tmax  699.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.87593578 1.2254611 -0.0011320684 4.099555e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   18790.0;      // J/mol ideal-gas
+    s_298     574.09;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 8; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetrakis(chloranyl)-5-(3,4-dichlorophenyl)benzene" "1,1'-biphenyl, 2,3,3',4,4',5-hexachloro-" "2,3,4,5,3',4'-hexachlorobiphenyl" "3,4,2',3',4',5'-hexachlorobiphenyl" "2,3,3',4,4',5-hexachloro-1,1'-biphenyl" "pcb no 156 solution" "2,3,4,5,3',4'-hexachloro-biphenyl" "1,1'-biphenyl,2,3,3',4,4',5-hexachloro-" "1,2,3,4-tetrachloro-5-(3,4-dichlorophenyl)benzene" "2,3,3 inverted exclamation marka,4,4 inverted exclamation marka,5-hexachlorobiphenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=145620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

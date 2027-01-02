@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Benzenedicarboxaldehyde  (C8H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isophthalaldehyde;
+formula     C8H6O2;
+CAS         626-19-7;
+InChIKey    IZALUMVGBVKPJD-UHFFFAOYSA-N;
+MW          134.134;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          781.62;      // K
+Pc          43.169;      // bar
+omega       0.6096;      // -
+Tb          545.24;      // K
+HvapTb      55304.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3967608  1984.252  -93.3491);
+    Trange        (370.0  565.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1509.6738 -1.1177154 0.00031952223);
+    Trange        (370.0  545.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8748262  0.00169119  0);
+    Trange        (370.0  545.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.952456;
+        B     1735.3751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  545.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.674261;
+        D     -0.00038985;
+        E     0;
+        Tmin  370.0;
+        Tmax  545.2;
+    }
+}
+surfaceTension
+{
+    A     0.062678693;
+    B     0;
+    Tc    838.82;
+    n     0.585117;
+    Tmin  370.0;
+    Tmax  545.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.216064 0.72832997 -0.00057175111 1.8093395e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,3-dicarbaldehyde" "m-phthalaldehyde" "isophthaldialdehyde" "1,3-benzenedicarboxaldehyde" "1,3-benzenedialdehyde" "benzene-1,3-dicarboxaldehyde" "isophtaldehydes [french]" "isophtaldehydes" "1,3-diformylbenzene" "agn-pc-01zcjc" "1,3-benzenedicarboxaldehyde (9ci)" "benzene-1,3-dicarboxaldehyde; isophthalic dicarboxaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

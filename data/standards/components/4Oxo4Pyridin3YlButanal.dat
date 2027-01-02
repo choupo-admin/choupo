@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-oxo-4-(pyridin-3-yl)butanal  (C9H9NO2, CAS 76014-80-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Oxo4Pyridin3YlButanal;
+formula     C9H9NO2;
+CAS         76014-80-7;
+InChIKey    CFONOJVUTZAMCB-UHFFFAOYSA-N;
+MW          163.176;      // g/mol
+Tc          818.73;      // K
+Pc          38.435;      // bar
+omega       0.7404;      // -
+Tb          588.43;      // K
+HvapTb      57580.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.378 0.76016 -0.00048056 1.1206e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2CO; count 1; } { group CHO; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 2; } { group AC; count 1; } { group CH2CO; count 1; } { group CHO; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group CdO; count 1; } { group OdCH_al; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylidene-4-pyridin-3-yl-butanal" "gamma-oxo-3-pyridinebutanal" "4-oxo-4-(3-pyridyl)butanal" "4-oxo-4-(3-pyridinebutanal)" "4-oxo-1-(3-pyridyl)-1-butanone" "3-pyridinebutanal, gamma-oxo-" "3-succinoylsemialdehyde-pyridine" "4-oxo-4-pyridin-3-ylbutanal" "a-oxo-3-pyridinebutanal" "3-pyridinebutanal, g-oxo-" "4-(3-pyridyl)-4-oxobutanal" "4-(3-pyridyl)-4-oxobutyraldehyde" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157930.0;      // J/mol ideal-gas
+    s_298     458.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-14080.0"; }
+}

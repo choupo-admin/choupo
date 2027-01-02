@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -sulfinyl methanamine  (CH3NOS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nSulfinylMethanamine;
+formula     CH3NOS;
+InChIKey    BLQMATAQOCZTSN-UHFFFAOYSA-N;
+MW          77.101;      // g/mol
+Tc          516.66;      // K
+Pc          57.829;      // bar
+omega       0.3394;      // -
+Tb          332.30;      // K
+HvapTb      29879.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2550418  1277.5758  -31.6478);
+    Trange        (200.0  352.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1554.7504 -1.6847504 0.00072684133);
+    Trange        (200.0  332.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.612824;
+        B     868.61719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  332.3;
+    }
+}
+surfaceTension
+{
+    A     0.072591972;
+    B     0;
+    Tc    516.66;
+    n     0.8436;
+    Tmin  200.0;
+    Tmax  332.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

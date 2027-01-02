@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cfc-213ca  (C3Cl5F3, CAS 2354-06-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cfc213ca;
+formula     C3Cl5F3;
+CAS         2354-06-5;
+InChIKey    HEZMYTBCTJCBQB-UHFFFAOYSA-N;
+MW          270.277;      // g/mol
+Tc          657.07;      // K
+Pc          31.955;      // bar
+omega       0.3275;      // -
+Tb          443.51;      // K
+HvapTb      37858.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.47 0.7356 -0.000806 3.02e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CCl3; count 1; } { group CF2; count 1; } { group CCl2F; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 3; } { group F; count 3; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,3,3-pentakis(chloranyl)-2,2,3-tris(fluoranyl)propane" "1,1,1,3,3-pentachloro-2,2,3-trifluoropropane" "propane, 1,1,1,3,3-pentachloro-2,2,3-trifluoro-" "1,2-trifluoropentachloropropane" "1,2,2-trifluoropentachloropropane" "1,1,1,3,3-pentachloroperfluoropropane" "1,1,1,3,3-pentachlorotrifluoropropane" "1,1,3,3-pentachloro-2,2,3-trifluoropropane" "1,1,1,3,3-pentachloro-2,2,3-trifluoro-propane" "propane,1,1,3,3-pentachloro-2,2,3-trifluoro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -798530.0;      // J/mol ideal-gas
+    s_298     418.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-661180.0"; }
+}

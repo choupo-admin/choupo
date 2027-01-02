@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sorafenib  (C21H16ClF3N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sorafenib;
+formula     C21H16ClF3N4O3;
+InChIKey    MLDQJTXFUGDVEO-UHFFFAOYSA-N;
+MW          464.828;      // g/mol
+Tm          479.97;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00630"; }
+}

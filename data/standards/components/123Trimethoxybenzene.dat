@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-trimethoxybenzene  (C9H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Trimethoxybenzene;
+formula     C9H12O3;
+CAS         634-36-6;
+InChIKey    CRUILBNAQILVHZ-UHFFFAOYSA-N;
+MW          168.192;      // g/mol
+Tc          730.34;      // K
+Pc          29.795;      // bar
+omega       0.5688;      // -
+Tb          520.68;      // K
+HvapTb      53787.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6559903  2086.7555  -71.9433);
+    Trange        (330.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1415.7044 -1.0770577 0.00031924447);
+    Trange        (330.0  520.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3060771  0.00128904  0);
+    Trange        (330.0  520.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.807501;
+        B     2285.3826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  520.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7003132;
+        D     -0.00058274;
+        E     0;
+        Tmin  330.0;
+        Tmax  520.7;
+    }
+}
+surfaceTension
+{
+    A     0.055306059;
+    B     0;
+    Tc    801.05;
+    n     0.86453;
+    Tmin  330.0;
+    Tmax  520.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (65.9 0.47136 -2.992e-05 -9.28e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -412160.0;      // J/mol ideal-gas
+    s_298     421.63;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methylsyringol" "pyrogallol trimethyl ether" "benzene, 1,2,3-trimethoxy-" "tri-o-methylpyrogallol" "3,4,5-trimethoxybenzene" "trimethoxybenzene" "benzene, trimethoxy-" "methylsyringol (van)" "1,3-trimethoxybenzene" "cruilbnaqilvhz-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-196950.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

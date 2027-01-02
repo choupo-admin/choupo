@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(4-ethenylphenyl)-  (C12H13NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid24Ethenylphenyl;
+formula     C12H13NO2S;
+InChIKey    XCYBWTCEDRXZJA-UHFFFAOYSA-N;
+MW          235.301;      // g/mol
+Tc          931.93;      // K
+Pc          32.393;      // bar
+omega       0.9131;      // -
+Tb          694.02;      // K
+HvapTb      73106.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3260676  2354.3842  -149.068);
+    Trange        (200.0  714.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6166854;
+        D     -0.00052913;
+        E     0;
+        Tmin  200.0;
+        Tmax  694.0;
+    }
+}
+surfaceTension
+{
+    A     0.079997664;
+    B     0;
+    Tc    1067.72;
+    n     1.64301;
+    Tmin  200.0;
+    Tmax  694.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

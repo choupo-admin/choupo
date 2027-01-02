@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine, 3-hydrazino-2,5-dihydro-5-oxo-  (C3H5N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine3Hydrazino25Dihydro5Oxo;
+formula     C3H5N5O;
+InChIKey    VZVCIMDPWUKXBT-UHFFFAOYSA-N;
+MW          127.107;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2659618  0.00129876  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

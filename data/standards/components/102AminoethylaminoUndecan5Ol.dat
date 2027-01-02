@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-(2-aminoethylamino)undecan-5-ol  (C13H30N2O, CAS 68413-38-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        102AminoethylaminoUndecan5Ol;
+formula     C13H30N2O;
+CAS         68413-38-7;
+InChIKey    ZLKVYSQMCGZAFX-UHFFFAOYSA-N;
+MW          230.396;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.721 1.42274 -0.0008122 1.738e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 2; } { group OH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 2; } { group CH2NH2; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 2; } { group OH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "10-(2-azanylethylamino)undecan-5-ol" "10-[(2-aminoethyl)amino]undecan-5-ol" "alcohols, c10-secondary, beta-((2-aminoethyl)amino)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -387180.0;      // J/mol ideal-gas
+    s_298     786.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=72720.0"; }
+}

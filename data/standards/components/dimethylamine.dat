@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylamine  (C2H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylamine;
+formula     C2H7N;
+CAS         124-40-3;
+InChIKey    ROSDSFDQCJNGOL-UHFFFAOYSA-N;
+MW          45.085;      // g/mol
+Tc          438.87;      // K
+Pc          51.240;      // bar
+omega       0.2632;      // -
+Tb          279.27;      // K
+HvapTb      26726.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2656981  1013.8764  -41.2726);
+    Trange        (200.0  299.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1120.5864 -1.8563759 0.0011487275);
+    Trange        (200.0  279.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3089617  0.00176053  0);
+    Trange        (200.0  279.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.127427;
+        B     771.24725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  279.3;
+    }
+}
+surfaceTension
+{
+    A     0.096127284;
+    B     0;
+    Tc    438.87;
+    n     1.557;
+    Tmin  200.0;
+    Tmax  279.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.14 0.27004 -0.0001336 2.31e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -31140.0;      // J/mol ideal-gas
+    s_298     274.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylmethanamine" "methanamine, n-methyl-" "n,n-dimethylamine" "dimethylamine solution" "dimethyl-amine" "dimethylamine (anhydrous)" "dimethylamine anhydrous" "dimethylamin" "dimethylamine aqueous solution" "dimethyl amine" "(ch3)2nh" "dimethylamine, in aqueous solution" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=55350.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/1Hexanol.dat"
+        {
+            type          imported;
+            sha256        "8b7ac2efbfeef25572f7f8a0b7eb6a2c3bc887944d66d1b6820c88d6f5d3a22e";
+            computationalSha256 "2f926388e048598ba7ff1e7f8d47d266a7600264cf67e5c7ac06a5cbe0351924";
+            origin        "data/standards/components/1Hexanol.dat";
+            originSha256  "33bce3013d4567092ba7282adce8229fb149611ea0604b2d0ed5ad87cd6bc40f";
+            release       Choupo-2608;
+        }
+        "components/acetonitrile.dat"
+        {
+            type          imported;
+            sha256        "f36711c5be32fdc8514ad7fe017863f9de9d45be8e265500d16bcbea0cc7e5a1";
+            computationalSha256 "9327a7c80d69b98f3ebf3693db6a60620c4e0ca91ef0f081b7c69fc4158c789e";
+            origin        "data/standards/components/acetonitrile.dat";
+            originSha256  "962ff01f28d39fc324530b1bb732ab498b1a579dd3acee401b0ad81fe9b30b2f";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/1Hexanol-acetonitrile.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

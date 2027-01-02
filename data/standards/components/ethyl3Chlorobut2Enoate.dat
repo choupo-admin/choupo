@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-chlorobut-2-enoate  (C6H9ClO2, CAS 38624-62-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3Chlorobut2Enoate;
+formula     C6H9ClO2;
+CAS         38624-62-3;
+InChIKey    NCVQPBQMFVGACR-UHFFFAOYSA-N;
+MW          148.586;      // g/mol
+Tc          630.19;      // K
+Pc          31.955;      // bar
+omega       0.4458;      // -
+Tb          436.57;      // K
+HvapTb      40780.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.861 0.54574 -0.0003145 6.13e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group Cl_C=C_; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group Cl_C=C_; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-chloranylbut-2-enoate" "2-butenoic acid, 3-chloro-, ethyl ester, (e)-" "2-butenoic acid, 3-chloro-, ethyl ester, (z)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -392760.0;      // J/mol ideal-gas
+    s_298     463.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-250990.0"; }
+}

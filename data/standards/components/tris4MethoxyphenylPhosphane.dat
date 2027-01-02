@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(4-methoxyphenyl)phosphane  (C21H21O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris4MethoxyphenylPhosphane;
+formula     C21H21O3P;
+InChIKey    UYUUAUOYLFIRJG-UHFFFAOYSA-N;
+MW          352.370;      // g/mol
+Tm          403.74;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1524.7377 -1.2976621 0.00041055345);
+    Trange        (403.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0456089  0.00106283  0);
+    Trange        (403.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.166754;
+        B     3775.9297;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.7;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1161868;
+        D     0.00048519;
+        E     0;
+        Tmin  403.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07264922;
+    B     0;
+    Tc    1153.85;
+    n     1.99134;
+    Tmin  403.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je050377q doi:10.1021/je100341q"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

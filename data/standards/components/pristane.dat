@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6,10,14-Tetra-methylpentadecane  (C19H40)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pristane;
+formula     C19H40;
+CAS         1921-70-6;
+InChIKey    XOJVVFBFDXDTEG-UHFFFAOYSA-N;
+MW          268.529;      // g/mol
+Tc          719.75;      // K
+Pc          11.037;      // bar
+omega       0.7178;      // -
+Tb          568.96;      // K
+HvapTb      57711.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1992932  1888.5414  -118.621);
+    Trange        (200.0  589.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1030.7067 -0.91215905 0.00031082879);
+    Trange        (200.0  569.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9509062  0.00132707  0);
+    Trange        (200.0  569.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.569809;
+        B     2140.2017;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6436654;
+        D     -0.00124843;
+        E     0;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+surfaceTension
+{
+    A     0.046942061;
+    B     0;
+    Tc    875.33;
+    n     1.50409;
+    Tmin  200.0;
+    Tmax  569.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-83.264813 2.1303495 -0.0013097691 3.2387985e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -456610.0;      // J/mol ideal-gas
+    s_298     857.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6,10,14-tetramethylpentadecane" "bute hydrocarbon" "norphytan" "norphytane" "pristan" "pentadecane, 2,6,10,14-tetramethyl-" "2,6,10,10-tetramethylpentadecane" "tetramethylpentadecane" "2,6,10,14-tetramethyl-pentadecane" "2,10,14-tetramethylpentadecane" "2,6,10,14-tetramethylpentadecan" "pentadecane,6,10,14-tetramethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=99340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

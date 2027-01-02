@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-thiohydantoin  (C3H4N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiohydantoin;
+formula     C3H4N2OS;
+InChIKey    UGWULZWUXSCWPX-UHFFFAOYSA-N;
+MW          116.138;      // g/mol
+Tc          881.84;      // K
+Pc          76.010;      // bar
+omega       0.4883;      // -
+Tb          575.51;      // K
+HvapTb      60717.1;      // J/mol
+Tm          506.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6271275  2230.4474  -92.8755);
+    Trange        (506.1  595.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7588993  0.00167873  0);
+    Trange        (506.1  575.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.089873 0.22915679 -0.00012770304 1.7733052e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.10.010"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

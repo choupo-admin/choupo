@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-triphenyl-1h-indene  (C27H20, CAS 38274-35-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triphenyl1hIndene;
+formula     C27H20;
+CAS         38274-35-0;
+InChIKey    URBISKZYAXNRPC-UHFFFAOYSA-N;
+MW          344.457;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-156.84 2.1696 -0.00157616 4.409e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 19; } { group AC; count 4; } { group ACCH; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 19; } { group AC; count 5; } { group C=C; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 1; } { group dCH_ring; count 19; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   441680.0;      // J/mol ideal-gas
+    s_298     635.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=687920.0"; }
+}

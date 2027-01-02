@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-bromo-1-nonanol  (C9H19BrO, CAS 55362-80-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Bromo1Nonanol;
+formula     C9H19BrO;
+CAS         55362-80-6;
+InChIKey    USJDOLXCPFASNV-UHFFFAOYSA-N;
+MW          223.154;      // g/mol
+Tc          735.94;      // K
+Pc          27.099;      // bar
+omega       1.0563;      // -
+Tb          563.86;      // K
+HvapTb      58742.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.189 0.931 -0.0005676 1.398e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 9; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-bromanylnonan-1-ol" "9-bromononan-1-ol" "9-bromo-nonan-1-ol" "1-nonanol, 9-bromo-" "nonamethylene bromohydrin" "9-bromnonan-1-ol" "7-bromo-1-nonanol;9-bromo-1-nonano" "1-hydroxy-9-bromononane;9-bromononanol;" "l895" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354990.0;      // J/mol ideal-gas
+    s_298     608.5;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-97600.0"; }
+}

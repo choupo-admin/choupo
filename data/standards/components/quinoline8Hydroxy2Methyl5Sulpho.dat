@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-2-methyl-5-sulpho-  (C10H9NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy2Methyl5Sulpho;
+formula     C10H9NO4S;
+InChIKey    RDYCCKHYFOQHOD-UHFFFAOYSA-N;
+MW          239.245;      // g/mol
+Tb          731.97;      // K
+HvapTb      72413.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0866628  2359.0802  -153.899);
+    Trange        (200.0  752.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

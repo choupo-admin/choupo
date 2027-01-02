@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylhexanoic acid  (C8H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylhexanoicAcid;
+formula     C8H16O2;
+CAS         149-57-5;
+InChIKey    OBETXYAYXDNJHR-UHFFFAOYSA-N;
+MW          144.214;      // g/mol
+Tc          672.46;      // K
+Pc          28.024;      // bar
+omega       0.7493;      // -
+Tb          495.34;      // K
+HvapTb      57714.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0283956  2053.2179  -86.5477);
+    Trange        (200.0  515.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1230.3869 -1.1547204 0.0004210192);
+    Trange        (200.0  495.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0684694  0.00212118  0);
+    Trange        (200.0  495.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5078468;
+        D     -0.00150521;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.3;
+    }
+}
+surfaceTension
+{
+    A     0.053734144;
+    B     0;
+    Tc    762.06;
+    n     1.32962;
+    Tmin  200.0;
+    Tmax  495.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.466514 0.86851095 -0.00052163432 1.2163767e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -559334.5;      // J/mol ideal gas
+    s_298     526.679;      // J/(mol K) absolute
+    vaporisation { dH_298 78039.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethylcaproic acid" "hexanoic acid, 2-ethyl-" "ethylhexoic acid" "ethylhexanoic acid" "2-ethylhexoic acid" "butylethylacetic acid" "2-butylbutanoic acid" "3-heptanecarboxylic acid" "2-ethylhexans" ".alpha.-ethylcaproic acid" "2-ethylhexansaeure" "ethyl hexanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

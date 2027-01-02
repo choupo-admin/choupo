@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-cinnamic acid, methyl ester  (C10H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylCinnamate;
+formula     C10H10O2;
+CAS         103-26-4;
+InChIKey    CCRCUPLGCSFEDV-BQYQJAHWSA-N;
+MW          162.188;      // g/mol
+Tc          758.18;      // K
+Pc          31.210;      // bar
+omega       0.5018;      // -
+Tb          532.06;      // K
+HvapTb      55042.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5467287  2030.3594  -84.9398);
+    Trange        (310.0  552.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1433.1893 -1.187555 0.00037757708);
+    Trange        (310.0  532.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1681785  0.00148652  0);
+    Trange        (310.0  532.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.38306;
+        B     2099.9731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  532.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.754591;
+        D     -0.00051625;
+        E     0;
+        Tmin  310.0;
+        Tmax  532.1;
+    }
+}
+surfaceTension
+{
+    A     0.05837431;
+    B     0;
+    Tc    818.55;
+    n     0.906113;
+    Tmin  310.0;
+    Tmax  532.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.601043 0.89752548 -0.00066315876 1.9904008e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -211576.5;      // J/mol ideal gas
+    s_298     487.521;      // J/(mol K) absolute
+    vaporisation { dH_298 76011.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (e)-3-phenylprop-2-enoate" "methyl 3-phenylacrylate" "methyl cinnamylate" "cinnamic acid methyl ester" "methyl 3-phenylpropenoate" "cinnamic acid, methyl ester" "methyl (e)-cinnamate" "methyl cinnamate (natural)" "methyl 3-phenyl-2-propenoate" "methyl (2e)-3-phenylacrylate" "cinnamic acid, methyl ester, (e)-" "methyl (2e)-3-phenylprop-2-enoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methoxy, trifluoro-  (CF3O, CAS 21811-29-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methoxyTrifluoro;
+formula     CF3O;
+CAS         21811-29-0;
+InChIKey    KALJDHMOUFYADP-UHFFFAOYSA-N;
+MW          85.0052;      // g/mol
+Tc          324.98;      // K
+Pc          57.654;      // bar
+omega       0.2830;      // -
+Tb          205.86;      // K
+HvapTb      19835.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.81 0.3827 -0.0004463 1.802e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group C; count 1; } { group F; count 3; } { group dO_oth; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(fluoranyl)-$l^{1}-oxidanyl-methane" "cf3o" "(trifluoromethyl)oxidanyl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -852850.0;      // J/mol ideal-gas
+    s_298     310.72;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-822500.0"; }
+}

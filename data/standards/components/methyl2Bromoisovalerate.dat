@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2-bromoisovalerate  (C6H11BrO2, CAS 26330-51-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2Bromoisovalerate;
+formula     C6H11BrO2;
+CAS         26330-51-8;
+InChIKey    CKDTYRDFEIGXNO-UHFFFAOYSA-N;
+MW          195.056;      // g/mol
+Tc          660.43;      // K
+Pc          34.440;      // bar
+omega       0.5091;      // -
+Tb          460.38;      // K
+HvapTb      42016.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.67 0.56906 -0.0002858 3.62e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 2; } { group Br; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 2; } { group Br; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 2; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-bromanyl-3-methyl-butanoate" "methyl 2-bromo-3-methylbutanoate" "methyl2-bromoisovalerate" "methyl 2-bromoisovalerate?" "q133" "butanoic acid,2-bromo-3-methyl-, methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -468680.0;      // J/mol ideal-gas
+    s_298     472.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-301290.0"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzenedicarboximide  (C8H5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenedicarboximide;
+formula     C8H5NO2;
+InChIKey    XKJCHHZQLQNZHY-UHFFFAOYSA-N;
+MW          147.133;      // g/mol
+Tc          903.80;      // K
+Pc          50.157;      // bar
+omega       0.6389;      // -
+Tb          626.69;      // K
+HvapTb      63245.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3205221  2213.3169  -113.728);
+    Trange        (510.0  646.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8958519  0.00174309  0);
+    Trange        (510.0  626.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.442708;
+        B     2134.7397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  510.0;
+        Tmax  626.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

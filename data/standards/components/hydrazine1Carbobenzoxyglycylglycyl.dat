@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-(carbobenzoxyglycylglycyl)-  (C12H16N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Carbobenzoxyglycylglycyl;
+formula     C12H16N4O4;
+InChIKey    SRSAZAXJBWULBT-UHFFFAOYSA-N;
+MW          280.284;      // g/mol
+Tc          435.98;      // K
+Pc          30.457;      // bar
+omega       1.6316;      // -
+Tb          348.33;      // K
+HvapTb      21372.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7765931  834.45831  -47.1768);
+    Trange        (200.0  368.3);
+}
+surfaceTension
+{
+    A     0.20938011;
+    B     0;
+    Tc    535.89;
+    n     1.50535;
+    Tmin  200.0;
+    Tmax  348.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

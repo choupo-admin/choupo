@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoroglutaric acid  (C5H2F6O4, CAS 376-73-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroglutaricAcid;
+formula     C5H2F6O4;
+CAS         376-73-8;
+InChIKey    CCUWGJDGLACFQT-UHFFFAOYSA-N;
+MW          240.0574;      // g/mol
+Tc          777.21;      // K
+Pc          33.297;      // bar
+omega       1.1136;      // -
+Tb          590.95;      // K
+HvapTb      52262.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.33 1.0286 -0.0010072 3.536e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group COOH; count 2; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 3; } { group F; count 6; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4-hexakis(fluoranyl)pentanedioic acid" "hexafluoroglutaric acid" "hexafluoropentanedioic acid" "pentanedioic acid, hexafluoro-" "2,2,3,3,4,4-hexafluoropentanedioic acid" "pentanedioic acid, 2,2,3,3,4,4-hexafluoro-" "perfluoropentanedioic acid" "glutaric acid, hexafluoro-" "glutaric acid, hexafluoro- (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2049980.0;      // J/mol ideal-gas
+    s_298     530.6;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1856940.0"; }
+}

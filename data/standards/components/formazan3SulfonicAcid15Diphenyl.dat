@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formazan-3-sulfonic acid, 1,5-diphenyl-  (C13H12N4O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        formazan3SulfonicAcid15Diphenyl;
+formula     C13H12N4O3S;
+InChIKey    VJTODFCHOXFTDH-UHFFFAOYSA-N;
+MW          304.324;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1898.2141 -2.1348602 0.00088250475);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

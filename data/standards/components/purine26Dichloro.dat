@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,6-dichloro-  (C5H2Cl2N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine26Dichloro;
+formula     C5H2Cl2N4;
+InChIKey    RMFWVOLULURGJI-UHFFFAOYSA-N;
+MW          188.999;      // g/mol
+Tc          859.20;      // K
+Pc          63.088;      // bar
+omega       0.6962;      // -
+Tb          591.93;      // K
+HvapTb      47133.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6836362  1925.1293  -68.4976);
+    Trange        (200.0  611.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2187754  0.00142155  0);
+    Trange        (200.0  591.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.024099;
+        B     3520.0806;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: abiraterone  (C24H31NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        abiraterone;
+formula     C24H31NO;
+InChIKey    GZOSMCIZMLWJML-VJLLXTKPSA-N;
+MW          349.518;      // g/mol
+Tm          501.40;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5815322  -0.00020437  0);
+    Trange        (501.4  550.0);
+}
+surfaceTension
+{
+    A     0.063791007;
+    B     0;
+    Tc    1153.85;
+    n     2.2142;
+    Tmin  501.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00566"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  COGNAC: the activity coefficients come from the case's own table of
+    predicted parameters, constant/parameters/COGNAC/table.dat, written by
+
+        python bin/curate/cognac_table.py --case <this case> \
+            --structure ethylAcetate='CCOC(C)=O' --structure water=O
+
+    (a Python with the COGNAC package and torch; the package path by
+    --cognac or CHOUPO_COGNAC).  The engine does not run the network; it
+    evaluates the table with its modified-UNIFAC (Dortmund) equations and
+    announces that the parameters are predicted, by which weights.  The
+    variant `unifac` is the engine's original UNIFAC on the components'
+    own group assignments, for comparison.  */
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( ethylAcetate  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid       { activityModel { model COGNAC; } }
+    liquidPhases ( { name liquid1; } { name liquid2; } );
+    vapour       { fugacityModel idealGas; }
+}
+
+variants
+{
+    unifac { equilibrium { liquid { activityModel { model UNIFAC; } } } }
+}

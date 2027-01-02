@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Pyridinedicarboxylic acid  (C7H5NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine34DicarboxylicAcid;
+formula     C7H5NO4;
+CAS         490-11-9;
+InChIKey    MUYSADWCWFFZKR-UHFFFAOYSA-N;
+MW          167.120;      // g/mol
+Tc          862.09;      // K
+Pc          51.387;      // bar
+omega       1.2139;      // -
+Tb          644.71;      // K
+HvapTb      76258.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7521596  2350.874  -149.419);
+    Trange        (540.0  664.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.272835 0.63814788 -0.00043443842 1.062533e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630500.0;      // J/mol ideal-gas
+    s_298     435.03;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C5H3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group AC2H2N; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-pyridinedicarboxylic acid" "cinchomeronic acid" "chinchomeronic acid" "3,4-pyridindicarbons" "3,4-dicarboxypyridine" "pyridine carboxylate, 6e" "tpc-py060" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-499930.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

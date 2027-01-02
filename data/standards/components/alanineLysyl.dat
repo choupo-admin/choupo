@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, lysyl-  (C9H19N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanineLysyl;
+formula     C9H19N3O3;
+InChIKey    QOOWRKBDDXQRHC-BQBZGAKWSA-N;
+MW          217.269;      // g/mol
+Tc          805.00;      // K
+Pc          31.315;      // bar
+omega       1.4939;      // -
+Tb          635.66;      // K
+HvapTb      61028.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0120293  2034.5078  -127.837);
+    Trange        (200.0  655.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.8711206 1.0308635 -0.00053108694 7.6255801e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -653915.0;      // J/mol ideal gas
+    s_298     681.537;      // J/(mol K) absolute
+    vaporisation { dH_298 127666.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

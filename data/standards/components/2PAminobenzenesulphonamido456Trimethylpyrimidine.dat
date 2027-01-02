@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-p-Aminobenzenesulphonamido-4,5,6-trimethylpyrimidine  (C13H16N4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PAminobenzenesulphonamido456Trimethylpyrimidine;
+formula     C13H16N4O2S;
+InChIKey    OPYDAKQSRXYIRH-UHFFFAOYSA-N;
+MW          292.357;      // g/mol
+surfaceTension
+{
+    A     0.20255611;
+    B     0;
+    Tc    1153.85;
+    n     4.27254;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

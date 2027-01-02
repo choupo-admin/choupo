@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Chloro-4-iodobutane  (C4H8ClI)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro4Iodobutane;
+formula     C4H8ClI;
+CAS         10297-05-9;
+InChIKey    JXOSPTBRSOYXGC-UHFFFAOYSA-N;
+MW          218.462;      // g/mol
+Tc          708.48;      // K
+Pc          36.246;      // bar
+omega       0.3128;      // -
+Tb          471.15;      // K
+HvapTb      45647.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.480924  1864.5679  -54.5077);
+    Trange        (200.0  491.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2238.8092 -1.7007604 0.00052533758);
+    Trange        (200.0  471.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.880559  0.00123039  0);
+    Trange        (200.0  471.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.229381;
+        B     1559.3821;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  471.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9752194;
+        D     -0.00115223;
+        E     0;
+        Tmin  200.0;
+        Tmax  471.2;
+    }
+}
+surfaceTension
+{
+    A     0.074641439;
+    B     0;
+    Tc    724.85;
+    n     1.18935;
+    Tmin  200.0;
+    Tmax  471.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.5955714 0.51053782 -0.00035898217 1.0684338e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -82074.0;      // J/mol ideal gas
+    s_298     412.945;      // J/(mol K) absolute
+    vaporisation { dH_298 53131.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2Cl; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2Cl; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-4-iodanyl-butane" "tetramethylene chloroiodide" "butane, 1-chloro-4-iodo-" "1-iodo-4-chlorobutane" "1-chloro-4-iodobutane;1-iodo-4-chlorobutane;4-chloro-1-iodobutane;4-chlorobutyl iodide;4-iodo-1-chlorobutane;4-iodobutyl chloride;tetramethylene chloroiodide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

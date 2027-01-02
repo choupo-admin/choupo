@@ -48,8 +48,11 @@
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-/** The worked example's record, a real file of the public catalogue. */
-export const EXAMPLE_RECORD = "data/standards/parameters/NRTL/dimethylCarbonate-methanol.dat";
+/** The worked example's record, a real file: the catalogue record fitted to
+ *  bubble temperatures, as the case that fitted it keeps it (a sealed copy, one
+ *  import line on top).  Since lote 56 the catalogue holds the pair's joint fit
+ *  to bubble temperatures and heats of mixing, which replaced it. */
+export const EXAMPLE_RECORD = "data/curation/pairs/dimethylCarbonate-methanol/constant/parameters/NRTL/dimethylCarbonate-methanol.dat";
 
 /** The case that regenerates the example's measurements from the archive. */
 export const EXAMPLE_DATASETS = "data/curation/pairs/dimethylCarbonate-methanol/constant/archiveDatasets";
@@ -451,40 +454,40 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
 export interface RecordLine { line: number; text: string; means: string }
 
 export const RECORD_LINES: readonly RecordLine[] = [
-  { line: 52, text: "origin        fitted;",
+  { line: 53, text: "origin        fitted;",
     means: "The parameters were fitted to measurements; they were not measured." },
-  { line: 55, text: "fittedInCase  \"data/curation/pairs/dimethylCarbonate-methanol\";",
+  { line: 56, text: "fittedInCase  \"data/curation/pairs/dimethylCarbonate-methanol\";",
     means: "The case that reproduces the fit.  Anybody can rerun it." },
-  { line: 56, text: "reviewStatus  autoPromoted;",
+  { line: 57, text: "reviewStatus  autoPromoted;",
     means: "A pipeline promoted it, by a rule declared before the fit." },
-  { line: 57, text: "humanReviewed false;",
+  { line: 58, text: "humanReviewed false;",
     means: "No person has read the series back against the articles yet.  "
       + "The engine says so on every run that reads the pair." },
-  { line: 61, text: "reuse         \"Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree\";",
+  { line: 62, text: "reuse         \"Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree\";",
     means: "The license position, in one line: the parameters are Choupo's, "
       + "the data are the authors'." },
-  { line: 69, text: "doi       \"10.1021/je0601309\";",
+  { line: 70, text: "doi       \"10.1021/je0601309\";",
     means: "The fit set: the primary article, by its DOI." },
-  { line: 70, text: "sha256    \"6ddd13da5f82956b17e5ae2526f704058dfcbf03b90e50716fb5a7cf3d47836d\";",
+  { line: 71, text: "sha256    \"6ddd13da5f82956b17e5ae2526f704058dfcbf03b90e50716fb5a7cf3d47836d\";",
     means: "The fingerprint of the archive file the points were read from.  "
       + "A different file is rejected." },
-  { line: 76, text: "role      validation;",
+  { line: 77, text: "role      validation;",
     means: "The second article is held out: the fit never saw it." },
-  { line: 78, text: "doi       \"10.1021/je301290c\";",
+  { line: 79, text: "doi       \"10.1021/je301290c\";",
     means: "A different laboratory, seven years later." },
-  { line: 93, text: "nDataPoints   65;",
+  { line: 94, text: "nDataPoints   65;",
     means: "How many points the fit used." },
-  { line: 99, text: "temperature { min 314.41 K; max 348.58 K; }",
+  { line: 100, text: "temperature { min 314.41 K; max 348.58 K; }",
     means: "Where the pair is valid.  Outside it, an extrapolation." },
-  { line: 107, text: "verdict     validated;",
+  { line: 108, text: "verdict     validated;",
     means: "The held-out points met the band declared before the fit." },
-  { line: 111, text: "points      19;",
+  { line: 112, text: "points      19;",
     means: "How many held-out points the verdict rests on." },
-  { line: 112, text: "aad_pct     0.064080;",
+  { line: 113, text: "aad_pct     0.064080;",
     means: "Held-out average deviation, per cent of T, by the formula of the section on uncertainty." },
-  { line: 113, text: "aad_K       0.218818;",
+  { line: 114, text: "aad_K       0.218818;",
     means: "The same deviation in kelvin." },
-  { line: 119, text: "maxAAD      0.088000;   // per cent",
+  { line: 120, text: "maxAAD      0.088000;   // per cent",
     means: "The band: the held-out study's U95 over its mean T." },
 ];
 
@@ -496,7 +499,7 @@ export const EXAMPLE_URLS: readonly { line: number; url: string }[] = [
 ];
 
 /** The acceptance band of the example, as its record states the rule
- *  (EXAMPLE_RECORD:120): the held-out study's expanded uncertainty over its
+ *  (EXAMPLE_RECORD:121): the held-out study's expanded uncertainty over its
  *  mean bubble temperature, in per cent, rounded UP to two significant
  *  figures.  Closed-form arithmetic printed with its constants. */
 export const BAND_U_K = 0.3;
@@ -759,7 +762,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "docs/design/where-to-find-property-data.md", line: 125, contains: "aggregator" },
   { file: "bin/curate/check_source_licence.py", line: 416, contains: "EXCLUDED_TABLES" },
   { file: "bin/curate/check_source_licence.py", line: 564, contains: "ACCEPTED_PUBLIC_DOMAIN" },
-  { file: EXAMPLE_RECORD, line: 120, contains: "rounded UP to two significant figures" },
+  { file: EXAMPLE_RECORD, line: 121, contains: "rounded UP to two significant figures" },
 ];
 
 // ---- the problems ----------------------------------------------------------------

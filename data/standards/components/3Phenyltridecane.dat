@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Phenyltridecane  (C19H32)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Phenyltridecane;
+formula     C19H32;
+CAS         4534-52-5;
+InChIKey    VZZMNLVGDGMQQV-UHFFFAOYSA-N;
+MW          260.465;      // g/mol
+Tc          763.60;      // K
+Pc          13.687;      // bar
+omega       0.7507;      // -
+Tb          595.09;      // K
+HvapTb      60719.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3318581  2089.7447  -112.044);
+    Trange        (200.0  615.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1121.6781 -0.97164594 0.00032323617);
+    Trange        (200.0  595.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8810946  0.00123333  0);
+    Trange        (200.0  595.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.225826;
+        B     2466.9075;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6829348;
+        D     -0.00093781;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.1;
+    }
+}
+surfaceTension
+{
+    A     0.053351511;
+    B     0;
+    Tc    915.53;
+    n     1.52284;
+    Tmin  200.0;
+    Tmax  595.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-89.993494 1.9243159 -0.001275844 3.4772142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -206332.0;      // J/mol ideal gas
+    s_298     779.272;      // J/(mol K) absolute
+    vaporisation { dH_298 89613.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecan-3-ylbenzene" "benzene, (1-ethylundecyl)-" "tridecane, 3-phenyl-" "benzene,(1-ethylundecyl)-" "tridecane,3-phenyl- (7ci,8ci); (1-ethylundecyl)benzene; 3-phenyltridecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

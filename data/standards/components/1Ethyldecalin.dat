@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Ethyldecalin  (C12H22, CAS 1008-17-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethyldecalin;
+formula     C12H22;
+CAS         1008-17-9;
+InChIKey    HUMCBDCARGDFNV-UHFFFAOYSA-N;
+MW          166.308;      // g/mol
+Tc          715.15;      // K
+Pc          23.959;      // bar
+omega       0.3685;      // -
+Tb          500.05;      // K
+HvapTb      42511.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-123.049 1.38072 -0.0008284 1.824e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH2; count 7; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 7; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethyl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalene" "1-ethyldecahydronaphthalene" "naphthalene, 1-ethyldecahydro-" "alpha-ethyldecalin" ".alpha.-ethyldecalin" "1-Ethyldecahydronaphthalene, (Z,Z)-" "cis, cis-2-ethylbicyclo[4.4.0]decane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -190390.0;      // J/mol ideal-gas
+    s_298     480.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=115550.0"; }
+}

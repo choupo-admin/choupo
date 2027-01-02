@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanylnorleucine  (C9H18N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alanylnorleucine;
+formula     C9H18N2O3;
+InChIKey    RSIYBPVKRVHPQK-UHFFFAOYSA-N;
+MW          202.254;      // g/mol
+Tc          812.41;      // K
+Pc          29.409;      // bar
+omega       1.2872;      // -
+Tb          633.04;      // K
+HvapTb      68586.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.422425  2182.0772  -138.988);
+    Trange        (490.0  653.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1580.9553 -1.5450845 0.00052248431);
+    Trange        (490.0  633.0);
+}
+surfaceTension
+{
+    A     0.051248056;
+    B     0;
+    Tc    973.91;
+    n     1.1667;
+    Tmin  490.0;
+    Tmax  633.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2R,3R)-2,3-dihydroxybutanedioic acid  (C4H6O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2R3R23DihydroxybutanedioicAcid;
+formula     C4H6O6;
+InChIKey    FEWJPZIEWOKRBE-JCYAYHJZSA-N;
+MW          150.086;      // g/mol
+Tc          820.78;      // K
+Pc          66.748;      // bar
+omega       2.2025;      // -
+Tb          653.56;      // K
+HvapTb      77027.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6793657  2318.9211  -157.392);
+    Trange        (450.0  673.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.943746 0.35198013 -0.00011694917 -2.1982371e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifacDortmund ( { group CH; count 2; } { group COOH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

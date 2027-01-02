@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,9-Dichlorononane  (C9H18Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        19Dichlorononane;
+formula     C9H18Cl2;
+CAS         821-99-8;
+InChIKey    JMGRNJZUQCEJDB-UHFFFAOYSA-N;
+MW          197.143;      // g/mol
+Tc          727.28;      // K
+Pc          21.513;      // bar
+omega       0.5659;      // -
+Tb          532.29;      // K
+HvapTb      54329.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.513047  2028.3652  -82.2734);
+    Trange        (200.0  552.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1283.8358 -0.94480545 0.00027993624);
+    Trange        (200.0  532.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4405023  0.00120769  0);
+    Trange        (200.0  532.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.824396;
+        B     1859.2345;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.687059;
+        D     -0.00108985;
+        E     0;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+surfaceTension
+{
+    A     0.056396937;
+    B     0;
+    Tc    818.90;
+    n     1.18782;
+    Tmin  200.0;
+    Tmax  532.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.949217 1.0382387 -0.00065987173 1.719247e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283008.0;      // J/mol ideal gas
+    s_298     590.358;      // J/(mol K) absolute
+    vaporisation { dH_298 70611.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 9; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,9-bis(chloranyl)nonane" "nonane, 1,9-dichloro-" "1,9-dichlornonane" "nonane,9-dichloro-" "1,9-dichlornonan;1,9-dichloro-nonan;nonane, 1,9-dichloro-;nonane,1,9-dichloro-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

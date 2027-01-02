@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethyl-1-silacyclopentane  (C6H14Si, CAS 1072-54-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethyl1Silacyclopentane;
+formula     C6H14Si;
+CAS         1072-54-4;
+InChIKey    KDQBKCRYCZJUAE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          114.263;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dimethylsilolane" "silacyclopentane, 1,1-dimethyl-" "silacyclopentane,1,1-dimethyl-;1,1-dimethylsilacyclopentane;1,1-dimethylsilolan;cyclotetramethylenedimethylsilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

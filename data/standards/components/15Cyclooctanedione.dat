@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-cyclooctanedione  (C8H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Cyclooctanedione;
+formula     C8H12O2;
+CAS         1489-74-3;
+InChIKey    HNIJGYLFFVBUNQ-UHFFFAOYSA-N;
+MW          140.182;      // g/mol
+Tc          792.79;      // K
+Pc          37.730;      // bar
+omega       0.4448;      // -
+Tb          541.53;      // K
+HvapTb      53906.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5504433  2151.1645  -68.2021);
+    Trange        (350.0  561.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1298.7395 -0.75885564 0.00017976004);
+    Trange        (350.0  541.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9867567  0.00178448  0);
+    Trange        (350.0  541.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.61838;
+        B     2119.4597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  541.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6346908;
+        D     -0.00073991;
+        E     0;
+        Tmin  350.0;
+        Tmax  541.5;
+    }
+}
+surfaceTension
+{
+    A     0.054295947;
+    B     0;
+    Tc    833.13;
+    n     0.628983;
+    Tmin  350.0;
+    Tmax  541.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.31 0.5566 3.3e-05 -1.64e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -421510.0;      // J/mol ideal-gas
+    s_298     361.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 2; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclooctane-1,5-dione" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-220740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

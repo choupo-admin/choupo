@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-2(1H)-one, 1,6,7-trimethyl-  (C9H10N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin21HOne167Trimethyl;
+formula     C9H10N4O;
+InChIKey    URCMNHYIARQMHB-UHFFFAOYSA-N;
+MW          190.206;      // g/mol
+Tc          931.59;      // K
+Pc          41.039;      // bar
+omega       0.8272;      // -
+Tb          674.84;      // K
+HvapTb      62878.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0115498  2225.0073  -119.396);
+    Trange        (200.0  694.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4967106  0.00125149  0);
+    Trange        (200.0  674.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.640358;
+        B     4175.3354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.250321 0.93834513 -0.00061875732 1.4779809e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

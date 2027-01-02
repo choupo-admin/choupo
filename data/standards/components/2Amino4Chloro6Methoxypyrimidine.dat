@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4-chloro-6-methoxypyrimidine  (C5H6ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4Chloro6Methoxypyrimidine;
+formula     C5H6ClN3O;
+InChIKey    VFEYBTFCBZMBAU-UHFFFAOYSA-N;
+MW          159.573;      // g/mol
+Tb          670.73;      // K
+HvapTb      68340.6;      // J/mol
+Tm          446.95;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3254461  2351.6885  -126.324);
+    Trange        (446.9  690.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1472494  0.00162574  0);
+    Trange        (446.9  670.7);
+}
+surfaceTension
+{
+    A     0.074425933;
+    B     0;
+    Tc    1031.89;
+    n     1.56041;
+    Tmin  446.9;
+    Tmax  670.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.8947031 0.5043099 -0.00031453181 6.5240611e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.10.020"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

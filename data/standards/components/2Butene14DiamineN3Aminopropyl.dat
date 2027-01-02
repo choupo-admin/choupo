@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butene-1,4-diamine, n-(3-aminopropyl)-  (C7H17N3, CAS 110319-65-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butene14DiamineN3Aminopropyl;
+formula     C7H17N3;
+CAS         110319-65-8;
+InChIKey    WLSWOWSGPRTMKO-UHFFFAOYSA-N;
+MW          143.234;      // g/mol
+Tc          759.62;      // K
+Pc          34.159;      // bar
+omega       0.8506;      // -
+Tb          559.15;      // K
+HvapTb      58852.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.885 0.8888 -0.0005762 1.52e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group CH2NH2; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=CH; count 1; } { group CH2NH2; count 2; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group dCH; count 2; } { group NH2; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n'-(3-azanylpropyl)but-2-ene-1,4-diamine" "2-butene-1,4-diamine, n-(3-aminopropyl)-, (e)-" "2-butene-1,4-diamine, n1-(3-aminopropyl)-" "agn-pc-00oca6" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   50460.0;      // J/mol ideal-gas
+    s_298     565.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=310570.0"; }
+}

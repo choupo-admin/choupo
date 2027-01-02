@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ccris 1081  (C21H16O, CAS 3308-64-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ccris1081;
+formula     C21H16O;
+CAS         3308-64-3;
+InChIKey    VDFMUCPEGUQOGZ-UHFFFAOYSA-N;
+MW          284.358;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-112.77 1.80582 -0.00152176 5.22e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 8; } { group ACCH3; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 9; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyl-1,2-dihydrobenzo[j]aceanthrylen-2-ol" "2-hydroxy-3-methylcholanthrene" "cholanthren-2-ol, 3-methyl-" "1,2-dihydro-3-methylbenz(j)anthrylen-2-ol" "benz(j)aceanthrylen-2-ol, 1,2-dihydro-3-methyl-" "benz[j]aceanthrylen-2-ol, 1,2-dihydro-3-methyl-" "2-cholanthrenol, 3-methyl-" "3-methyl-1,2-dihydrocyclopenta[ij]tetraphen-2-ol" "benz[j]aceanthrylen-2-ol,1,2-dihydro-3-methyl- (9ci)" "2-cholanthrenol,3-methyl- (7ci,8ci); 2-hydroxy-3-methylcholanthrene; 3-methylcholanthren-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   202350.0;      // J/mol ideal-gas
+    s_298     450.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=446180.0"; }
+}

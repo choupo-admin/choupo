@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-4-one, 3-hydroxy-6-iodomethyl-  (C6H5IO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Hydroxy6Iodomethyl;
+formula     C6H5IO3;
+InChIKey    AZUVDYQFPSARIG-UHFFFAOYSA-N;
+MW          252.007;      // g/mol
+Tc          901.73;      // K
+Pc          55.196;      // bar
+omega       0.6890;      // -
+Tb          626.33;      // K
+HvapTb      62200.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3139139  2241.052  -106.143);
+    Trange        (200.0  646.3);
+}
+surfaceTension
+{
+    A     0.083256976;
+    B     0;
+    Tc    963.58;
+    n     1.07929;
+    Tmin  200.0;
+    Tmax  626.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.131441 0.53515407 -0.00039919637 1.1607129e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

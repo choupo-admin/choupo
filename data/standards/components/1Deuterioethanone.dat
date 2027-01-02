@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-deuterioethanone  (C2H3DO, CAS 4122-13-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Deuterioethanone;
+formula     C2H3DO;
+CAS         4122-13-8;
+InChIKey    IKHGUXGNUITLKF-VMNATFBRSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          45.059;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "acet(aldehyde-d)" "acetaldehyde-1-d" "(1-2h1)acetaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

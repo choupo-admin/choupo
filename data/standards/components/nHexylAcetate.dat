@@ -111,6 +111,7 @@ uniquac
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH3COO; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH3COO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 solubilityParameter 17200;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
 
@@ -125,6 +126,8 @@ source
     importedBy    "chemsep_to_choupo";
     review        { state pending; reviewer unassigned; }
 }
+
+InChIKey    AOGQPLXWSUTHQB-UHFFFAOYSA-N;
 
 provenance
 {

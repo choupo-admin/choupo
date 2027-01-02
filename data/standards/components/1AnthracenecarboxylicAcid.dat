@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Anthracenecarboxylic acid  (C15H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1AnthracenecarboxylicAcid;
+formula     C15H10O2;
+CAS         607-42-1;
+InChIKey    CCFAKBRKTKVJPO-UHFFFAOYSA-N;
+MW          222.243;      // g/mol
+Tc          966.44;      // K
+Pc          31.633;      // bar
+omega       0.9605;      // -
+Tb          725.02;      // K
+HvapTb      68698.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9897782  2325.156  -141.402);
+    Trange        (530.0  745.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4780931  0.00121655  0);
+    Trange        (530.0  725.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9611512;
+        D     0.00017481;
+        E     0;
+        Tmin  530.0;
+        Tmax  725.0;
+    }
+}
+surfaceTension
+{
+    A     0.054246906;
+    B     0;
+    Tc    1115.41;
+    n     1.17067;
+    Tmin  530.0;
+    Tmax  725.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.552011 1.3241325 -0.0010648174 3.4539344e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -156568.0;      // J/mol ideal gas
+    s_298     471.218;      // J/(mol K) absolute
+    vaporisation { dH_298 119171.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracene-1-carboxylic acid" "1-anthroic acid" "1-anthracenecarboxylicacid" "1-anthracene carboxylic acid" "ccfakbrktkvjpo-uhfffaoysa-" "1-anthroicacid (6ci,7ci,8ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

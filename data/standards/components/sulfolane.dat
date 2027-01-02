@@ -133,6 +133,8 @@ uniquac
     q   3.3597;
 }
 
+InChIKey    HXJUTPCZVOIRIF-UHFFFAOYSA-N;
+
 provenance
 {
     uniquac
@@ -256,4 +258,9 @@ cosmo
                0.000000     0.000000     0.000000
         );
     }
+}
+
+groups
+{
+    unifacDortmund ( { group c-CH2; count 2; } { group _CH2_2SU; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }

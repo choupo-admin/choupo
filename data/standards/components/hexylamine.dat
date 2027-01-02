@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hexanamine  (C6H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexylamine;
+formula     C6H15N;
+CAS         111-26-2;
+InChIKey    BMVXCPBXGZKUPN-UHFFFAOYSA-N;
+MW          101.193;      // g/mol
+Tc          592.30;      // K
+Pc          33.144;      // bar
+omega       0.4098;      // -
+Tb          406.00;      // K
+HvapTb      39072.3;      // J/mol
+Tm          252.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1679419  1399.1867  -69.8332);
+    Trange        (252.2  426.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (968.28917 -0.55849155 -0.0004681225);
+    Trange        (252.2  406.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6717467  -0.001346886  2.8634e-06);
+    Trange        (252.2  406.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.676602;
+        B     1344.7862;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  252.2;
+        Tmax  406.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.422617;
+        D     -0.00162015;
+        E     0;
+        Tmin  252.2;
+        Tmax  406.0;
+    }
+}
+surfaceTension
+{
+    A     0.057615736;
+    B     0;
+    Tc    592.30;
+    n     1.13174;
+    Tmin  252.2;
+    Tmax  406.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.958818 0.75690832 -0.00044881793 1.0355443e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -132672.5;      // J/mol ideal gas
+    s_298     439.700;      // J/(mol K) absolute
+    vaporisation { dH_298 45679.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexan-1-amine" "1-aminohexane" "n-hexylamine" "1-hexanamine" "mono-n-hexylamine" "hexanamine" "1-hexylamine" "hexyl-amine" "hexyl amine" "142-81-4 (hydrochloride)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0341357"; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2006.11.012"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.04.007 doi:10.1016/j.fluid.2019.112283 doi:10.1016/j.jct.2008.01.006 doi:10.1016/j.jct.2012.09.016 doi:10.1021/acs.jced.5b00802"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2005.07.009 doi:10.1016/j.jct.2012.09.016"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.08.006"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

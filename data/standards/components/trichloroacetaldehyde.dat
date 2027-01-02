@@ -104,7 +104,10 @@ uniquac
 groups
 {
     unifac ( { group CCl3; count 1; } { group CHO; count 1; } );   // derived from structure C([Cl])([Cl])([Cl])C=O by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CHO; count 1; } { group CCl3; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    HFFLGKNGCAIQMO-UHFFFAOYSA-N;
 
 provenance
 {

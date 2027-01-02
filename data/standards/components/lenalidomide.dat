@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lenalidomide  (C13H13N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lenalidomide;
+formula     C13H13N3O3;
+InChIKey    GOTYRUGSSMKFNF-UHFFFAOYSA-N;
+MW          259.265;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.575689 1.1784841 -0.00079319914 1.9921248e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

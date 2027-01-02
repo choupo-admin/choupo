@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(2-hydroxybenzoylamino)-  (C9H9NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salicyluricAcid;
+formula     C9H9NO4;
+CAS         487-54-7;
+InChIKey    ONJSZLXSECQROL-UHFFFAOYSA-N;
+MW          195.174;      // g/mol
+Tc          615.69;      // K
+Pc          48.427;      // bar
+omega       1.3873;      // -
+Tb          469.87;      // K
+HvapTb      34237.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.242056  1293.0669  -70.3267);
+    Trange        (200.0  489.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1977.3121 -2.3719232 0.001058153);
+    Trange        (200.0  469.9);
+}
+surfaceTension
+{
+    A     0.10064705;
+    B     0;
+    Tc    722.88;
+    n     1.28554;
+    Tmin  200.0;
+    Tmax  469.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.369 1.0335 -0.00085586 2.8396e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -579250.0;      // J/mol ideal-gas
+    s_298     547.11;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[(2-hydroxyphenyl)carbonylamino]ethanoic acid" "salicylurate" "salicyloylglycine" "o-hydroxyhippuric acid" "2-hydroxyhippuric acid" "n-salicyloylglycine" "hippuric acid, o-hydroxy-" "o-hydroxy-hippuric acid" "n-o-hydroxybenzoylglycine" "glycine, n-(2-hydroxybenzoyl)-" "n-(2-hydroxybenzoyl)glycine" "n-(2-hydroxybenzoyl)-glycine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-400750.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

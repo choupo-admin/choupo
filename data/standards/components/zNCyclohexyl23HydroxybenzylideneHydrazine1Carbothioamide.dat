@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-N-cyclohexyl-2-(3-hydroxybenzylidene)hydrazine-1-carbothioamide  (C14H19N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        zNCyclohexyl23HydroxybenzylideneHydrazine1Carbothioamide;
+formula     C14H19N3OS;
+InChIKey    GVMJJZTZCKCYTK-GDNBJRDFSA-N;
+MW          277.386;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.8639 -1.7383593 0.00062470813);
+    Trange        (480.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

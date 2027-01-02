@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decahydro-2-naphthyl formate  (C11H18O2, CAS 10519-12-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decahydro2NaphthylFormate;
+formula     C11H18O2;
+CAS         10519-12-7;
+InChIKey    NMFWOBQDDWFAAB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          182.263;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH; count 3; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOO; count 1; } { group c-CH2; count 7; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-yl methanoate" "decalinyl formate" "santalozone" "2-naphthalenol, decahydro-, formate" "decahydro-beta-naphthyl formate" "2-naphthalenol, decahydro-, 2-formate" "2-naphthol, decahydro-, formate" "decahydronaphthalen-2-yl formate" "formic acid decahydro-2-naphthyl ester" "1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-yl formate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triazen-3-ol, 1-(4-chlorophenyl)-3-phenyl-  (C12H10ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triazen3Ol14Chlorophenyl3Phenyl;
+formula     C12H10ClN3O;
+InChIKey    HIPYNQOEOFLFTP-UHFFFAOYSA-N;
+MW          247.682;      // g/mol
+Tc          911.30;      // K
+Pc          26.791;      // bar
+omega       1.1144;      // -
+Tb          702.89;      // K
+HvapTb      72589.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3200726  2425.4172  -140.717);
+    Trange        (200.0  722.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1653.0186 -1.4679566 0.00048412009);
+    Trange        (200.0  702.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.488222  0.00137352  0);
+    Trange        (200.0  702.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.952502;
+        D     -0.00010975;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

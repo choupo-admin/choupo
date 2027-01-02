@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-amino-6-methoxy-1-methyl-  (C7H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Amino6Methoxy1Methyl;
+formula     C7H9N5O;
+InChIKey    QXDPBVZHDZDTGK-UHFFFAOYSA-N;
+MW          179.183;      // g/mol
+Tc          933.25;      // K
+Pc          51.832;      // bar
+omega       0.9350;      // -
+Tb          675.24;      // K
+HvapTb      54548.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6528512  2128.5587  -91.6131);
+    Trange        (200.0  695.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3552534  0.00147515  0);
+    Trange        (200.0  675.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.206214;
+        B     3450.0024;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  675.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

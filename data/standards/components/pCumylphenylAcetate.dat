@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-cumylphenyl acetate  (C17H18O2, CAS 24133-73-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pCumylphenylAcetate;
+formula     C17H18O2;
+CAS         24133-73-1;
+InChIKey    AWLNMOJGJLOVGR-UHFFFAOYSA-N;
+MW          254.329;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.14 1.47256 -0.00097356 2.32e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 3; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 3; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4-(2-phenylpropan-2-yl)phenyl] ethanoate" "4-(1-methyl-1-phenylethyl)phenyl acetate" "phenol, 4-(1-methyl-1-phenylethyl)-, acetate" "phenol, 4-(1-methyl-1-phenylethyl)-, 1-acetate" "phenol,.alpha.-dimethylbenzyl)-, acetate" "[4-(2-phenylpropan-2-yl)phenyl] acetate" "phenol, p-(alpha,alpha-dimethylbenzyl)-, acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258650.0;      // J/mol ideal-gas
+    s_298     611.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-80.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

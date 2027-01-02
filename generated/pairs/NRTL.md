@@ -12,7 +12,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 1122Tetrachloroethane-2Methyl1Butanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 397.45-412.35 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-2Methyl1Butanol.dat` |
 | 1122Tetrachloroethane-acrylonitrile | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.75-410.45 K | max bubble-T error 0.28 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-acrylonitrile.dat` |
 | 1122Tetrachloroethane-cyclohexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.45-391.25 K | max bubble-T error 0.16 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-cyclohexane.dat` |
-| 1122Tetrachloroethane-dimethylSulfoxide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 419.35-454.55 K | max bubble-T error 0.21 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-dimethylSulfoxide.dat` |
+| 1122Tetrachloroethane-dimethylSulfoxide | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-454.55 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/1122Tetrachloroethane-dimethylSulfoxide.dat` |
 | 1122Tetrachloroethane-ethylBenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 408.45-416.45 K | max bubble-T error 0.14 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-ethylBenzene.dat` |
 | 1122Tetrachloroethane-monochlorobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 405.05-416.15 K | max bubble-T error 0.16 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-monochlorobenzene.dat` |
 | 1122Tetrachloroethane-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 371.35-409.45 K | max bubble-T error 0.24 K (warning) | `data/standards/parameters/NRTL/1122Tetrachloroethane-nHeptane.dat` |
@@ -46,7 +46,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 13Propanediol-1Heptanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 449.79-483.89 K | max bubble-T error 1.44 K (warning) | `data/standards/parameters/NRTL/13Propanediol-1Heptanol.dat` |
 | 13Propanediol-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.25-418.2 K | max bubble-T error 2.70 K (severe) | `data/standards/parameters/NRTL/13Propanediol-ethanol.dat` |
 | 13Propanediol-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.17-445.58 K | max bubble-T error 1.52 K (warning) | `data/standards/parameters/NRTL/13Propanediol-isopropanol.dat` |
-| 13Propanediol-water | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 373.76-446.27 K | max bubble-T error 0.61 K (warning) | `data/standards/parameters/NRTL/13Propanediol-water.dat` |
+| 13Propanediol-water | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-446.27 K | rms bubble-T error 0.12 K | `data/standards/parameters/NRTL/13Propanediol-water.dat` |
 | 14Butanediol-diethyleneGlycol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 438.15-484.17 K | max bubble-T error 1.04 K (warning) | `data/standards/parameters/NRTL/14Butanediol-diethyleneGlycol.dat` |
 | 14Butanediol-ethyleneGlycol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 407.72-468.42 K | max bubble-T error 1.88 K (warning) | `data/standards/parameters/NRTL/14Butanediol-ethyleneGlycol.dat` |
 | 14Butanediol-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 365.73-482.58 K | max bubble-T error 1.27 K (warning) | `data/standards/parameters/NRTL/14Butanediol-nButanol.dat` |
@@ -96,7 +96,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 1Hexanol-trichloroethylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.85-419.35 K | max bubble-T error 0.38 K (warning) | `data/standards/parameters/NRTL/1Hexanol-trichloroethylene.dat` |
 | 1Hexene-1Pentanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.49 % (warning) | `data/standards/parameters/NRTL/1Hexene-1Pentanol.dat` |
 | 1Hexene-2Butanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.42 % (warning) | `data/standards/parameters/NRTL/1Hexene-2Butanol.dat` |
-| 1Hexene-2Pentanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 336.63-388.05 K | max bubble-T error 0.46 K (warning) | `data/standards/parameters/NRTL/1Hexene-2Pentanol.dat` |
+| 1Hexene-2Pentanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-388.05 K | rms bubble-T error 0.24 K | `data/standards/parameters/NRTL/1Hexene-2Pentanol.dat` |
 | 1Hexene-diEthylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 336.87-393.64 K | max bubble-T error 0.69 K (warning) | `data/standards/parameters/NRTL/1Hexene-diEthylCarbonate.dat` |
 | 1Hexene-diNButylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.37 % (warning) | `data/standards/parameters/NRTL/1Hexene-diNButylEther.dat` |
 | 1Hexene-ethylButanoate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 339.04-389.91 K | max bubble-T error 0.63 K (warning) | `data/standards/parameters/NRTL/1Hexene-ethylButanoate.dat` |
@@ -114,19 +114,19 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 1Pentanol-2Hexanone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.11-408.31 K | max bubble-T error 0.50 K (clean) | `data/standards/parameters/NRTL/1Pentanol-2Hexanone.dat` |
 | 1Pentanol-2Methyl1Propanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 382.53-409.1 K | max bubble-T error 0.27 K (warning) | `data/standards/parameters/NRTL/1Pentanol-2Methyl1Propanol.dat` |
 | 1Pentanol-anisole | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.65-422.8 K | max bubble-T error 0.88 K (clean) | `data/standards/parameters/NRTL/1Pentanol-anisole.dat` |
-| 1Pentanol-cyclohexane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.59 % (warning) | `data/standards/parameters/NRTL/1Pentanol-cyclohexane.dat` |
-| 1Pentanol-diEthylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 399.18-410.19 K | max bubble-T error 0.50 K (warning) | `data/standards/parameters/NRTL/1Pentanol-diEthylCarbonate.dat` |
-| 1Pentanol-diNButylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 367.98-411.48 K | max bubble-T error 0.63 K (warning) | `data/standards/parameters/NRTL/1Pentanol-diNButylEther.dat` |
+| 1Pentanol-cyclohexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-354.7 K | rms bubble-T error 0.14 K | `data/standards/parameters/NRTL/1Pentanol-cyclohexane.dat` |
+| 1Pentanol-diEthylCarbonate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 303.15-410.19 K | rms bubble-T error 0.23 K | `data/standards/parameters/NRTL/1Pentanol-diEthylCarbonate.dat` |
+| 1Pentanol-diNButylEther | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-411.48 K | rms bubble-T error 0.27 K | `data/standards/parameters/NRTL/1Pentanol-diNButylEther.dat` |
 | 1Pentanol-diNPropylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 363.56-406.05 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/1Pentanol-diNPropylEther.dat` |
 | 1Pentanol-ethylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.96-406.75 K | max bubble-T error 0.55 K (warning) | `data/standards/parameters/NRTL/1Pentanol-ethylAcetate.dat` |
 | 1Pentanol-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 357.45-408.68 K | max bubble-T error 0.49 K (warning) | `data/standards/parameters/NRTL/1Pentanol-isopropanol.dat` |
 | 1Pentanol-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 392.02-410 K | max bubble-T error 0.33 K (warning) | `data/standards/parameters/NRTL/1Pentanol-nButanol.dat` |
-| 1Pentanol-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.15-406.85 K | max bubble-T error 1.56 K (warning) | `data/standards/parameters/NRTL/1Pentanol-nHeptane.dat` |
-| 1Pentanol-nHexane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.64 % (warning) | `data/standards/parameters/NRTL/1Pentanol-nHexane.dat` |
+| 1Pentanol-nHeptane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-406.85 K | rms bubble-T error 0.55 K | `data/standards/parameters/NRTL/1Pentanol-nHeptane.dat` |
+| 1Pentanol-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-342.9 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/1Pentanol-nHexane.dat` |
 | 1Pentanol-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 368.52-412.69 K | max bubble-T error 2.12 K (severe) | `data/standards/parameters/NRTL/1Pentanol-nNonane.dat` |
 | 1Pentanol-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 376.3-409.5 K | max bubble-T error 0.52 K (warning) | `data/standards/parameters/NRTL/1Pentanol-nPropylAcetate.dat` |
 | 1Pentanol-propionicAcid | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 393.5-413.25 K | max bubble-T error 0.83 K (warning) | `data/standards/parameters/NRTL/1Pentanol-propionicAcid.dat` |
-| 1Pentanol-pyrrole | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 373.3-383.6 K | max bubble-T error 0.22 K (warning) | `data/standards/parameters/NRTL/1Pentanol-pyrrole.dat` |
+| 1Pentanol-pyrrole | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-383.6 K | rms bubble-T error 0.12 K | `data/standards/parameters/NRTL/1Pentanol-pyrrole.dat` |
 | 1Pentanol-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.00 % (warning) | `data/standards/parameters/NRTL/1Pentanol-toluene.dat` |
 | 1Propanol-224Trimethylpentane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 318.15-318.15 K | max bubble-P error 2.41 % (warning) | `data/standards/parameters/NRTL/1Propanol-224Trimethylpentane.dat` |
 | 1Propanol-2Ethoxyethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.42-404.5 K | max bubble-T error 0.82 K (warning) | `data/standards/parameters/NRTL/1Propanol-2Ethoxyethanol.dat` |
@@ -137,29 +137,29 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 1Propanol-acetonitrile | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.91-366.05 K | max bubble-T error 1.32 K (warning) | `data/standards/parameters/NRTL/1Propanol-acetonitrile.dat` |
 | 1Propanol-benzene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.47 % (warning) | `data/standards/parameters/NRTL/1Propanol-benzene.dat` |
 | 1Propanol-cyclohexanone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 371.1-423.9 K | max bubble-T error 0.63 K (warning) | `data/standards/parameters/NRTL/1Propanol-cyclohexanone.dat` |
-| 1Propanol-diEthylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.35-397.64 K | max bubble-T error 0.48 K (warning) | `data/standards/parameters/NRTL/1Propanol-diEthylCarbonate.dat` |
+| 1Propanol-diEthylCarbonate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 303.15-397.64 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/1Propanol-diEthylCarbonate.dat` |
 | 1Propanol-diethylSulfide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 358.15-358.15 K | max bubble-P error 0.32 % (warning) | `data/standards/parameters/NRTL/1Propanol-diethylSulfide.dat` |
 | 1Propanol-diisopropylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.53 % (warning) | `data/standards/parameters/NRTL/1Propanol-diisopropylEther.dat` |
-| 1Propanol-dimethylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 334.45-364.05 K | max bubble-T error 1.95 K (warning) | `data/standards/parameters/NRTL/1Propanol-dimethylCarbonate.dat` |
+| 1Propanol-dimethylCarbonate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-364.05 K | rms bubble-T error 0.43 K | `data/standards/parameters/NRTL/1Propanol-dimethylCarbonate.dat` |
 | 1Propanol-dimethylDisulfide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 341.05-376.44 K | max bubble-T error 1.00 K (warning) | `data/standards/parameters/NRTL/1Propanol-dimethylDisulfide.dat` |
-| 1Propanol-dimethylSulfoxide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 371.51-458.68 K | max bubble-T error 1.15 K (warning) | `data/standards/parameters/NRTL/1Propanol-dimethylSulfoxide.dat` |
-| 1Propanol-ethylLactate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 371.75-425.35 K | max bubble-T error 2.63 K (severe) | `data/standards/parameters/NRTL/1Propanol-ethylLactate.dat` |
-| 1Propanol-ethyleneGlycol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.64-414.58 K | max bubble-T error 2.61 K (severe) | `data/standards/parameters/NRTL/1Propanol-ethyleneGlycol.dat` |
+| 1Propanol-dimethylSulfoxide | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 288.15-458.68 K | rms bubble-T error 0.39 K | `data/standards/parameters/NRTL/1Propanol-dimethylSulfoxide.dat` |
+| 1Propanol-ethylLactate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-425.35 K | rms bubble-T error 0.87 K | `data/standards/parameters/NRTL/1Propanol-ethylLactate.dat` |
+| 1Propanol-ethyleneGlycol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-414.58 K | rms bubble-T error 0.44 K | `data/standards/parameters/NRTL/1Propanol-ethyleneGlycol.dat` |
 | 1Propanol-isopropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.81-369.9 K | max bubble-T error 0.20 K (warning) | `data/standards/parameters/NRTL/1Propanol-isopropylAcetate.dat` |
 | 1Propanol-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 316.7-365.01 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/1Propanol-methanol.dat` |
-| 1Propanol-methylTertButylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 328.68-369.54 K | max bubble-T error 0.39 K (warning) | `data/standards/parameters/NRTL/1Propanol-methylTertButylEther.dat` |
+| 1Propanol-methylTertButylEther | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-369.54 K | rms bubble-T error 0.18 K | `data/standards/parameters/NRTL/1Propanol-methylTertButylEther.dat` |
 | 1Propanol-methylTertPentylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 357.8-368.23 K | max bubble-T error 0.21 K (warning) | `data/standards/parameters/NRTL/1Propanol-methylTertPentylEther.dat` |
 | 1Propanol-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.45-387.25 K | max bubble-T error 1.56 K (warning) | `data/standards/parameters/NRTL/1Propanol-nButanol.dat` |
 | 1Propanol-nButylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.65-410.78 K | max bubble-T error 0.37 K (warning) | `data/standards/parameters/NRTL/1Propanol-nButylPropionate.dat` |
 | 1Propanol-nDodecane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 346.6-440.5 K | max bubble-T error 2.02 K (severe) | `data/standards/parameters/NRTL/1Propanol-nDodecane.dat` |
 | 1Propanol-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.71-419.92 K | max bubble-T error 0.48 K (warning) | `data/standards/parameters/NRTL/1Propanol-nNDimethylformamide.dat` |
-| 1Propanol-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 367.8-373.2 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/1Propanol-nPropylAcetate.dat` |
+| 1Propanol-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 313.15-373.2 K | rms bubble-T error 0.17 K | `data/standards/parameters/NRTL/1Propanol-nPropylAcetate.dat` |
 | 1Propanol-nPropylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.33-390.85 K | max bubble-T error 1.13 K (warning) | `data/standards/parameters/NRTL/1Propanol-nPropylPropionate.dat` |
 | 1Propanol-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.05-429.75 K | max bubble-T error 0.44 K (warning) | `data/standards/parameters/NRTL/1Propanol-nitrobenzene.dat` |
 | 1Propanol-oCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 369.35-439.65 K | max bubble-T error 0.89 K (warning) | `data/standards/parameters/NRTL/1Propanol-oCresol.dat` |
 | 1Propanol-pCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 371.65-456.75 K | max bubble-T error 0.97 K (warning) | `data/standards/parameters/NRTL/1Propanol-pCresol.dat` |
 | 1Propanol-propanal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 322.35-367.65 K | max bubble-T error 0.39 K (warning) | `data/standards/parameters/NRTL/1Propanol-propanal.dat` |
-| 1Propanol-pyrrole | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 347.9-370.8 K | max bubble-T error 0.48 K (warning) | `data/standards/parameters/NRTL/1Propanol-pyrrole.dat` |
+| 1Propanol-pyrrole | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-370.8 K | rms bubble-T error 0.24 K | `data/standards/parameters/NRTL/1Propanol-pyrrole.dat` |
 | 1Propanol-tertButylEthylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 325.07-363.28 K | max bubble-T error 0.60 K (warning) | `data/standards/parameters/NRTL/1Propanol-tertButylEthylEther.dat` |
 | 1Propanol-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 333.09-367.64 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/1Propanol-tetrahydropyran.dat` |
 | 1Propanol-water | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.49-368.64 K | rms bubble-T error 0.45 K | `data/standards/parameters/NRTL/1Propanol-water.dat` |
@@ -170,7 +170,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 224Trimethylpentane-2Methyl2Propanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.35-360.25 K | max bubble-T error 0.07 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-2Methyl2Propanol.dat` |
 | 224Trimethylpentane-2Pentanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.40 % (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-2Pentanol.dat` |
 | 224Trimethylpentane-acetone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 328.74-364.14 K | max bubble-T error 0.69 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-acetone.dat` |
-| 224Trimethylpentane-diNButylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.21-410.11 K | max bubble-T error 0.35 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-diNButylEther.dat` |
+| 224Trimethylpentane-diNButylEther | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-410.11 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/224Trimethylpentane-diNButylEther.dat` |
 | 224Trimethylpentane-diethylDisulfide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 368.15-368.15 K | max bubble-P error 0.44 % (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-diethylDisulfide.dat` |
 | 224Trimethylpentane-diisopropylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.85-368.15 K | max bubble-T error 1.71 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-diisopropylEther.dat` |
 | 224Trimethylpentane-dimethylDisulfide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 368.15-368.15 K | max bubble-P error 0.25 % (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-dimethylDisulfide.dat` |
@@ -181,12 +181,12 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 224Trimethylpentane-methylTertPentylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 333.15-333.15 K | max bubble-P error 1.20 % (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-methylTertPentylEther.dat` |
 | 224Trimethylpentane-methylal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 314.55-352.75 K | max bubble-T error 0.26 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-methylal.dat` |
 | 224Trimethylpentane-monochlorobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.75-395.25 K | max bubble-T error 0.11 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-monochlorobenzene.dat` |
-| 224Trimethylpentane-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 367.3-388.96 K | max bubble-T error 1.33 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-nButanol.dat` |
+| 224Trimethylpentane-nButanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-388.96 K | rms bubble-T error 0.52 K | `data/standards/parameters/NRTL/224Trimethylpentane-nButanol.dat` |
 | 224Trimethylpentane-nHeptane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.44 % (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-nHeptane.dat` |
 | 224Trimethylpentane-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 341.95-366.05 K | max bubble-T error 0.61 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-nHexane.dat` |
 | 224Trimethylpentane-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.75-401.65 K | max bubble-T error 0.08 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-pXylene.dat` |
 | 224Trimethylpentane-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 361.45-371.17 K | max bubble-T error 0.36 K (warning) | `data/standards/parameters/NRTL/224Trimethylpentane-tetrahydropyran.dat` |
-| 244Trimethyl1Pentene-2Methyl2Propanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.04-371.26 K | max bubble-T error 0.23 K (warning) | `data/standards/parameters/NRTL/244Trimethyl1Pentene-2Methyl2Propanol.dat` |
+| 244Trimethyl1Pentene-2Methyl2Propanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 300.15-371.26 K | rms bubble-T error 0.12 K | `data/standards/parameters/NRTL/244Trimethyl1Pentene-2Methyl2Propanol.dat` |
 | 244Trimethyl1Pentene-dimethylDisulfide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 368.15-368.15 K | max bubble-P error 0.37 % (warning) | `data/standards/parameters/NRTL/244Trimethyl1Pentene-dimethylDisulfide.dat` |
 | 2Amino2Methyl1Propanol-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 311.89-411.64 K | max bubble-T error 3.05 K (severe) | `data/standards/parameters/NRTL/2Amino2Methyl1Propanol-methanol.dat` |
 | 2Amino2Methyl1Propanol-water | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 364.45-418.05 K | max bubble-T error 1.00 K (warning) | `data/standards/parameters/NRTL/2Amino2Methyl1Propanol-water.dat` |
@@ -281,21 +281,21 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 2Methyl1Propanol-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.85-373.15 K | max bubble-T error 1.55 K (warning) | `data/standards/parameters/NRTL/2Methyl1Propanol-tetrahydrofuran.dat` |
 | 2Methyl1Propanol-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 334.49-377.86 K | max bubble-T error 0.58 K (warning) | `data/standards/parameters/NRTL/2Methyl1Propanol-tetrahydropyran.dat` |
 | 2Methyl2Butanol-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.22-374 K | max bubble-T error 0.25 K (warning) | `data/standards/parameters/NRTL/2Methyl2Butanol-isopropanol.dat` |
-| 2Methyl2Butanol-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.1-373.42 K | max bubble-T error 0.09 K (warning) | `data/standards/parameters/NRTL/2Methyl2Butanol-methanol.dat` |
-| 2Methyl2Butanol-methylTertButylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 325.05-365.95 K | max bubble-T error 0.56 K (warning) | `data/standards/parameters/NRTL/2Methyl2Butanol-methylTertButylEther.dat` |
+| 2Methyl2Butanol-methanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-373.42 K | rms bubble-T error 0.03 K | `data/standards/parameters/NRTL/2Methyl2Butanol-methanol.dat` |
+| 2Methyl2Butanol-methylTertButylEther | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 322.6-365.95 K | rms bubble-T error 0.24 K | `data/standards/parameters/NRTL/2Methyl2Butanol-methylTertButylEther.dat` |
 | 2Methyl2Propanol-acetonitrile | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 347.75-350.65 K | max bubble-T error 0.07 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-acetonitrile.dat` |
-| 2Methyl2Propanol-dimethylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.85-355.95 K | max bubble-T error 0.10 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-dimethylCarbonate.dat` |
-| 2Methyl2Propanol-ethylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.59-355.18 K | max bubble-T error 0.05 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-ethylAcetate.dat` |
-| 2Methyl2Propanol-ethylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.44-354.13 K | max bubble-T error 0.25 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-ethylFormate.dat` |
-| 2Methyl2Propanol-methylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 330.1-353.94 K | max bubble-T error 0.17 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-methylAcetate.dat` |
-| 2Methyl2Propanol-methylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 305.34-351.71 K | max bubble-T error 2.19 K (severe) | `data/standards/parameters/NRTL/2Methyl2Propanol-methylFormate.dat` |
-| 2Methyl2Propanol-methylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.43-355.33 K | max bubble-T error 0.50 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-methylPropionate.dat` |
+| 2Methyl2Propanol-dimethylCarbonate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-355.95 K | rms bubble-T error 0.06 K | `data/standards/parameters/NRTL/2Methyl2Propanol-dimethylCarbonate.dat` |
+| 2Methyl2Propanol-ethylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-355.18 K | rms bubble-T error 0.02 K | `data/standards/parameters/NRTL/2Methyl2Propanol-ethylAcetate.dat` |
+| 2Methyl2Propanol-ethylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-354.13 K | rms bubble-T error 0.12 K | `data/standards/parameters/NRTL/2Methyl2Propanol-ethylFormate.dat` |
+| 2Methyl2Propanol-methylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-353.94 K | rms bubble-T error 0.09 K | `data/standards/parameters/NRTL/2Methyl2Propanol-methylAcetate.dat` |
+| 2Methyl2Propanol-methylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-351.71 K | rms bubble-T error 0.18 K | `data/standards/parameters/NRTL/2Methyl2Propanol-methylFormate.dat` |
+| 2Methyl2Propanol-methylPropionate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-355.33 K | rms bubble-T error 0.17 K | `data/standards/parameters/NRTL/2Methyl2Propanol-methylPropionate.dat` |
 | 2Methyl2Propanol-monochlorobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.5-402.05 K | max bubble-T error 1.62 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-monochlorobenzene.dat` |
 | 2Methyl2Propanol-monoethanolamine | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.25-392.55 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-monoethanolamine.dat` |
-| 2Methyl2Propanol-nButylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.06-396.14 K | max bubble-T error 0.06 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-nButylAcetate.dat` |
+| 2Methyl2Propanol-nButylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-396.14 K | rms bubble-T error 0.06 K | `data/standards/parameters/NRTL/2Methyl2Propanol-nButylAcetate.dat` |
 | 2Methyl2Propanol-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.35-411.55 K | max bubble-T error 2.57 K (severe) | `data/standards/parameters/NRTL/2Methyl2Propanol-nNDimethylformamide.dat` |
-| 2Methyl2Propanol-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.88-373.23 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-nPropylAcetate.dat` |
-| 2Methyl2Propanol-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.51-354.61 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-nPropylFormate.dat` |
+| 2Methyl2Propanol-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-373.23 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/2Methyl2Propanol-nPropylAcetate.dat` |
+| 2Methyl2Propanol-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 299.15-354.61 K | rms bubble-T error 0.22 K | `data/standards/parameters/NRTL/2Methyl2Propanol-nPropylFormate.dat` |
 | 2Methyl2Propanol-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.75-437.05 K | max bubble-T error 1.69 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-nitrobenzene.dat` |
 | 2Methyl2Propanol-oCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.65-441.45 K | max bubble-T error 1.07 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-oCresol.dat` |
 | 2Methyl2Propanol-pCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 357.25-453.45 K | max bubble-T error 0.06 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-pCresol.dat` |
@@ -304,7 +304,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | 2Methyl2Propanol-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 332.04-358.88 K | max bubble-T error 0.38 K (warning) | `data/standards/parameters/NRTL/2Methyl2Propanol-tetrahydropyran.dat` |
 | 2Pentanol-cyclohexane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.67 % (warning) | `data/standards/parameters/NRTL/2Pentanol-cyclohexane.dat` |
 | 2Pentanol-nHeptane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 2.48 % (warning) | `data/standards/parameters/NRTL/2Pentanol-nHeptane.dat` |
-| 2Pentanol-nHexane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 3.04 % (warning) | `data/standards/parameters/NRTL/2Pentanol-nHexane.dat` |
+| 2Pentanol-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-389.01 K | rms bubble-T error 0.28 K | `data/standards/parameters/NRTL/2Pentanol-nHexane.dat` |
 | 2Pentanol-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 375.7-391.7 K | max bubble-T error 0.32 K (warning) | `data/standards/parameters/NRTL/2Pentanol-nPropylAcetate.dat` |
 | 2Pentanol-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.35 % (warning) | `data/standards/parameters/NRTL/2Pentanol-toluene.dat` |
 | 2Pentanone-3Pentanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 375.15-387.96 K | max bubble-T error 0.73 K (warning) | `data/standards/parameters/NRTL/2Pentanone-3Pentanol.dat` |
@@ -340,7 +340,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | Dichloroethane-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 341.45-378.95 K | max bubble-T error 1.50 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-nButanol.dat` |
 | Dichloroethane-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.45-362.95 K | max bubble-T error 0.17 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-nHeptane.dat` |
 | Dichloroethane-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.65-415.85 K | max bubble-T error 0.58 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-nNDimethylformamide.dat` |
-| Dichloroethane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 358.03-372.79 K | max bubble-T error 0.29 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-nPropylAcetate.dat` |
+| Dichloroethane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-372.79 K | rms bubble-T error 0.23 K | `data/standards/parameters/NRTL/Dichloroethane-nPropylAcetate.dat` |
 | Dichloroethane-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 358.85-417.25 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-nitrobenzene.dat` |
 | Dichloroethane-oCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.75-437.45 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-oCresol.dat` |
 | Dichloroethane-pCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 358.45-451.55 K | max bubble-T error 0.25 K (warning) | `data/standards/parameters/NRTL/Dichloroethane-pCresol.dat` |
@@ -355,7 +355,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | acetone-anisole | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 328.35-400.61 K | max bubble-T error 1.92 K (warning) | `data/standards/parameters/NRTL/acetone-anisole.dat` |
 | acetone-diEthylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 330.14-395.28 K | max bubble-T error 1.32 K (warning) | `data/standards/parameters/NRTL/acetone-diEthylCarbonate.dat` |
 | acetone-dimethylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 330.29-360.52 K | max bubble-T error 0.58 K (warning) | `data/standards/parameters/NRTL/acetone-dimethylCarbonate.dat` |
-| acetone-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 329.69-348.91 K | rms bubble-T error 0.07 K | `data/standards/parameters/NRTL/acetone-ethanol.dat` |
+| acetone-ethanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 323.15-348.91 K | rms bubble-T error 0.08 K | `data/standards/parameters/NRTL/acetone-ethanol.dat` |
 | acetone-furfural | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 331.84-399.8 K | max bubble-T error 2.48 K (severe) | `data/standards/parameters/NRTL/acetone-furfural.dat` |
 | acetone-hexamethyldisiloxane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 329.01-369.09 K | max bubble-T error 1.16 K (warning) | `data/standards/parameters/NRTL/acetone-hexamethyldisiloxane.dat` |
 | acetone-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.96-337.05 K | max bubble-T error 0.62 K (clean) | `data/standards/parameters/NRTL/acetone-methanol.dat` |
@@ -412,14 +412,14 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | anisole-toluene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 384.55-426.17 K | max bubble-T error 1.22 K (warning) | `data/standards/parameters/NRTL/anisole-toluene.dat` |
 | benzene-cyclohexanone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.3-423.75 K | max bubble-T error 1.06 K (warning) | `data/standards/parameters/NRTL/benzene-cyclohexanone.dat` |
 | benzene-diisopropylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.78 % (warning) | `data/standards/parameters/NRTL/benzene-diisopropylEther.dat` |
-| benzene-ethanol | fitted (several sets) | fitParameters(T_bubble), Levenberg-Marquardt | 341.15-349.95 K | max bubble-T error 0.23 K (warning) | `data/standards/parameters/NRTL/benzene-ethanol.dat` |
+| benzene-ethanol | fitted (several sets) | fitParameters(T_bubble+HE), Levenberg-Marquardt | 308.15-349.95 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/benzene-ethanol.dat` |
 | benzene-isopropanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.33 % (warning) | `data/standards/parameters/NRTL/benzene-isopropanol.dat` |
 | benzene-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 331.56-343.83 K | max bubble-T error 1.31 K (warning) | `data/standards/parameters/NRTL/benzene-methanol.dat` |
 | benzene-methylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 330.22-351.75 K | max bubble-T error 0.18 K (warning) | `data/standards/parameters/NRTL/benzene-methylAcetate.dat` |
 | benzene-methylHeptanoate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.02-439.48 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/benzene-methylHeptanoate.dat` |
-| benzene-methylal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 315.25-339.75 K | max bubble-T error 0.12 K (warning) | `data/standards/parameters/NRTL/benzene-methylal.dat` |
+| benzene-methylal | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-339.75 K | rms bubble-T error 0.04 K | `data/standards/parameters/NRTL/benzene-methylal.dat` |
 | benzene-nButanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 308.15-313.15 K | max bubble-P error 11.25 % (severe) | `data/standards/parameters/NRTL/benzene-nButanol.dat` |
-| benzene-nButylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.25-397.19 K | max bubble-T error 0.29 K (warning) | `data/standards/parameters/NRTL/benzene-nButylAcetate.dat` |
+| benzene-nButylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 308.15-397.19 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/benzene-nButylAcetate.dat` |
 | benzene-nNDimethylacetamide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 328.15-328.15 K | max bubble-P error 3.37 % (warning) | `data/standards/parameters/NRTL/benzene-nNDimethylacetamide.dat` |
 | benzene-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.3-411.1 K | max bubble-T error 0.56 K (warning) | `data/standards/parameters/NRTL/benzene-nNonane.dat` |
 | benzene-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.8-413.9 K | max bubble-T error 1.04 K (warning) | `data/standards/parameters/NRTL/benzene-oXylene.dat` |
@@ -427,7 +427,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | benzene-toluene | assumed | - | 353-384 K | not stated | `data/standards/parameters/NRTL/benzene-toluene.dat` |
 | benzene-water | fitted (several sets) | fitParameters(T_bubble+LLE), Levenberg-Marquardt | 279.15-398.15 K | rms bubble-T error 0.00 K | `data/standards/parameters/NRTL/benzene-water.dat` |
 | benzoBThiophene-nDodecane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 484.78-488.75 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/benzoBThiophene-nDodecane.dat` |
-| bromobenzene-dimethylSulfoxide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 424.65-449.15 K | max bubble-T error 0.38 K (warning) | `data/standards/parameters/NRTL/bromobenzene-dimethylSulfoxide.dat` |
+| bromobenzene-dimethylSulfoxide | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-449.15 K | rms bubble-T error 0.34 K | `data/standards/parameters/NRTL/bromobenzene-dimethylSulfoxide.dat` |
 | bromobenzene-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 373.2-423.9 K | max bubble-T error 0.36 K (warning) | `data/standards/parameters/NRTL/bromobenzene-nHeptane.dat` |
 | bromobenzene-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 418.45-424.65 K | max bubble-T error 0.21 K (warning) | `data/standards/parameters/NRTL/bromobenzene-nNDimethylformamide.dat` |
 | bromobenzene-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 433.55-478.25 K | max bubble-T error 0.83 K (warning) | `data/standards/parameters/NRTL/bromobenzene-nitrobenzene.dat` |
@@ -450,21 +450,21 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | cyclohexane-diNButylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.00 % (warning) | `data/standards/parameters/NRTL/cyclohexane-diNButylEther.dat` |
 | cyclohexane-ethylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.56-371.13 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/cyclohexane-ethylPropionate.dat` |
 | cyclohexane-methylIsobutylKetone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.41-386.18 K | max bubble-T error 0.64 K (warning) | `data/standards/parameters/NRTL/cyclohexane-methylIsobutylKetone.dat` |
-| cyclohexane-methylal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 313.85-340.35 K | max bubble-T error 0.15 K (warning) | `data/standards/parameters/NRTL/cyclohexane-methylal.dat` |
+| cyclohexane-methylal | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-340.35 K | rms bubble-T error 0.23 K | `data/standards/parameters/NRTL/cyclohexane-methylal.dat` |
 | cyclohexane-morpholine | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.41-396.86 K | max bubble-T error 0.97 K (warning) | `data/standards/parameters/NRTL/cyclohexane-morpholine.dat` |
 | cyclohexane-nButanol | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 3.21 % (warning) | `data/standards/parameters/NRTL/cyclohexane-nButanol.dat` |
-| cyclohexane-nButylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 318.45-388.55 K | max bubble-T error 1.59 K (warning) | `data/standards/parameters/NRTL/cyclohexane-nButylAcetate.dat` |
+| cyclohexane-nButylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 308.15-388.55 K | rms bubble-T error 0.49 K | `data/standards/parameters/NRTL/cyclohexane-nButylAcetate.dat` |
 | cyclohexane-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.19-369.87 K | max bubble-T error 0.65 K (clean) | `data/standards/parameters/NRTL/cyclohexane-nHeptane.dat` |
 | cyclohexane-nNDimethylacetamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.35-375.45 K | max bubble-T error 1.70 K (warning) | `data/standards/parameters/NRTL/cyclohexane-nNDimethylacetamide.dat` |
 | cyclohexane-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.45-366.75 K | max bubble-T error 0.61 K (warning) | `data/standards/parameters/NRTL/cyclohexane-nNDimethylformamide.dat` |
 | cyclohexane-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.8-420.8 K | max bubble-T error 1.49 K (warning) | `data/standards/parameters/NRTL/cyclohexane-nNonane.dat` |
 | cyclohexane-tertButylEthylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.26 % (warning) | `data/standards/parameters/NRTL/cyclohexane-tertButylEthylEther.dat` |
-| cyclohexane-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 339.04-351.31 K | max bubble-T error 0.33 K (warning) | `data/standards/parameters/NRTL/cyclohexane-tetrahydrofuran.dat` |
-| cyclohexane-toluene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.84-382.12 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/cyclohexane-toluene.dat` |
+| cyclohexane-tetrahydrofuran | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-351.31 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/cyclohexane-tetrahydrofuran.dat` |
+| cyclohexane-toluene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-382.12 K | rms bubble-T error 0.23 K | `data/standards/parameters/NRTL/cyclohexane-toluene.dat` |
 | cyclohexanol-cyclohexene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 356.8-427.4 K | max bubble-T error 2.06 K (severe) | `data/standards/parameters/NRTL/cyclohexanol-cyclohexene.dat` |
 | cyclohexanol-cyclopentanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.47-431.07 K | max bubble-T error 1.00 K (warning) | `data/standards/parameters/NRTL/cyclohexanol-cyclopentanol.dat` |
 | cyclohexanone-dimethylCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 364.99-424.94 K | max bubble-T error 0.33 K (warning) | `data/standards/parameters/NRTL/cyclohexanone-dimethylCarbonate.dat` |
-| cyclohexanone-dimethylSulfoxide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 427.1-453.1 K | max bubble-T error 0.15 K (warning) | `data/standards/parameters/NRTL/cyclohexanone-dimethylSulfoxide.dat` |
+| cyclohexanone-dimethylSulfoxide | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-453.1 K | rms bubble-T error 0.11 K | `data/standards/parameters/NRTL/cyclohexanone-dimethylSulfoxide.dat` |
 | cyclohexanone-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.9-423.9 K | max bubble-T error 0.82 K (warning) | `data/standards/parameters/NRTL/cyclohexanone-ethanol.dat` |
 | cyclohexanone-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 358-423 K | max bubble-T error 0.50 K (warning) | `data/standards/parameters/NRTL/cyclohexanone-isopropanol.dat` |
 | cyclohexanone-nDecane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 427.35-437.65 K | max bubble-T error 0.24 K (warning) | `data/standards/parameters/NRTL/cyclohexanone-nDecane.dat` |
@@ -475,7 +475,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | cyclohexene-morpholine | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 355.76-397.76 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/cyclohexene-morpholine.dat` |
 | diButylCarbonate-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 317.33-469.04 K | max bubble-T error 1.37 K (warning) | `data/standards/parameters/NRTL/diButylCarbonate-methanol.dat` |
 | diButylCarbonate-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 368.79-465.66 K | max bubble-T error 0.87 K (warning) | `data/standards/parameters/NRTL/diButylCarbonate-nButanol.dat` |
-| diEthylCarbonate-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.73-396.02 K | max bubble-T error 1.28 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-ethanol.dat` |
+| diEthylCarbonate-ethanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 303.15-396.02 K | rms bubble-T error 0.30 K | `data/standards/parameters/NRTL/diEthylCarbonate-ethanol.dat` |
 | diEthylCarbonate-ethylBenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 399.86-409.1 K | max bubble-T error 0.12 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-ethylBenzene.dat` |
 | diEthylCarbonate-isopentylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 400.7-414.59 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-isopentylAcetate.dat` |
 | diEthylCarbonate-isopropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 362.76-398.73 K | max bubble-T error 0.48 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-isopropylAcetate.dat` |
@@ -491,11 +491,11 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | diEthylCarbonate-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 399.9-410.13 K | max bubble-T error 0.08 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-pXylene.dat` |
 | diEthylCarbonate-propyleneCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 401.4-505.1 K | max bubble-T error 1.00 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-propyleneCarbonate.dat` |
 | diEthylCarbonate-vinylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 347.2-395.5 K | max bubble-T error 1.55 K (warning) | `data/standards/parameters/NRTL/diEthylCarbonate-vinylAcetate.dat` |
-| diNButylEther-nButanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.32-411.08 K | max bubble-T error 0.90 K (warning) | `data/standards/parameters/NRTL/diNButylEther-nButanol.dat` |
+| diNButylEther-nButanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-411.08 K | rms bubble-T error 0.30 K | `data/standards/parameters/NRTL/diNButylEther-nButanol.dat` |
 | diNButylEther-nHeptane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.53 % (warning) | `data/standards/parameters/NRTL/diNButylEther-nHeptane.dat` |
 | diNButylEther-nNDimethylacetamide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 353.15-353.15 K | max bubble-P error 2.45 % (warning) | `data/standards/parameters/NRTL/diNButylEther-nNDimethylacetamide.dat` |
 | diNButylEther-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 373.07-422.2 K | max bubble-T error 0.39 K (warning) | `data/standards/parameters/NRTL/diNButylEther-nNonane.dat` |
-| diNButylEther-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 390.85-392.83 K | max bubble-T error 0.46 K (warning) | `data/standards/parameters/NRTL/diNButylEther-oXylene.dat` |
+| diNButylEther-oXylene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 323.15-392.83 K | rms bubble-T error 0.20 K | `data/standards/parameters/NRTL/diNButylEther-oXylene.dat` |
 | diNButylEther-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.82 % (warning) | `data/standards/parameters/NRTL/diNButylEther-toluene.dat` |
 | diNPropylEther-nButylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 365-414.6 K | max bubble-T error 0.34 K (warning) | `data/standards/parameters/NRTL/diNPropylEther-nButylPropionate.dat` |
 | diNPropylEther-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 363.77-423.99 K | max bubble-T error 0.83 K (warning) | `data/standards/parameters/NRTL/diNPropylEther-nNDimethylformamide.dat` |
@@ -514,7 +514,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | diethylethanolamine-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 331.35-422.34 K | max bubble-T error 1.51 K (warning) | `data/standards/parameters/NRTL/diethylethanolamine-ethanol.dat` |
 | diethylethanolamine-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.93-422.43 K | max bubble-T error 2.56 K (severe) | `data/standards/parameters/NRTL/diethylethanolamine-methanol.dat` |
 | diisopropanolamine-mCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 423.66-466.45 K | max bubble-T error 0.88 K (warning) | `data/standards/parameters/NRTL/diisopropanolamine-mCresol.dat` |
-| diisopropylEther-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 337.31-348.29 K | max bubble-T error 0.17 K (warning) | `data/standards/parameters/NRTL/diisopropylEther-ethanol.dat` |
+| diisopropylEther-ethanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 303.15-348.29 K | rms bubble-T error 0.07 K | `data/standards/parameters/NRTL/diisopropylEther-ethanol.dat` |
 | diisopropylEther-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 307.18-352.94 K | max bubble-T error 2.34 K (severe) | `data/standards/parameters/NRTL/diisopropylEther-isopropanol.dat` |
 | diisopropylEther-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 312.8-335.42 K | max bubble-T error 2.28 K (severe) | `data/standards/parameters/NRTL/diisopropylEther-methanol.dat` |
 | diisopropylEther-methylal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 314.85-334.45 K | max bubble-T error 0.07 K (warning) | `data/standards/parameters/NRTL/diisopropylEther-methylal.dat` |
@@ -523,17 +523,17 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | diisopropylEther-nNDimethylacetamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 342.08-437.04 K | max bubble-T error 1.60 K (warning) | `data/standards/parameters/NRTL/diisopropylEther-nNDimethylacetamide.dat` |
 | diisopropylEther-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.95-376.45 K | max bubble-T error 0.58 K (warning) | `data/standards/parameters/NRTL/diisopropylEther-nNDimethylformamide.dat` |
 | diisopropylamine-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.65-354.85 K | max bubble-T error 0.64 K (warning) | `data/standards/parameters/NRTL/diisopropylamine-isopropanol.dat` |
-| dimethylCarbonate-ethanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 324.96-362.31 K | max bubble-T error 2.60 K (severe) | `data/standards/parameters/NRTL/dimethylCarbonate-ethanol.dat` |
+| dimethylCarbonate-ethanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-362.31 K | rms bubble-T error 0.37 K | `data/standards/parameters/NRTL/dimethylCarbonate-ethanol.dat` |
 | dimethylCarbonate-ethylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 347.96-359.33 K | max bubble-T error 0.07 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-ethylAcetate.dat` |
-| dimethylCarbonate-ethylBenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 361.24-395.26 K | max bubble-T error 0.33 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-ethylBenzene.dat` |
+| dimethylCarbonate-ethylBenzene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-395.26 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/dimethylCarbonate-ethylBenzene.dat` |
 | dimethylCarbonate-ethylLactate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.6-411.74 K | max bubble-T error 1.57 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-ethylLactate.dat` |
 | dimethylCarbonate-ethyleneCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 363.96-482.07 K | max bubble-T error 1.14 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-ethyleneCarbonate.dat` |
 | dimethylCarbonate-isobutylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 365.25-387.55 K | max bubble-T error 0.37 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-isobutylAcetate.dat` |
 | dimethylCarbonate-isopentylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 361.54-406.02 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-isopentylAcetate.dat` |
-| dimethylCarbonate-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.25-361.68 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/dimethylCarbonate-isopropanol.dat` |
+| dimethylCarbonate-isopropanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-361.68 K | rms bubble-T error 0.09 K | `data/standards/parameters/NRTL/dimethylCarbonate-isopropanol.dat` |
 | dimethylCarbonate-isopropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 357.81-360.18 K | max bubble-T error 0.08 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-isopropylAcetate.dat` |
-| dimethylCarbonate-mXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 362.2-399.19 K | max bubble-T error 1.43 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-mXylene.dat` |
-| dimethylCarbonate-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 314.41-348.58 K | rms bubble-T error 0.18 K | `data/standards/parameters/NRTL/dimethylCarbonate-methanol.dat` |
+| dimethylCarbonate-mXylene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-399.19 K | rms bubble-T error 0.52 K | `data/standards/parameters/NRTL/dimethylCarbonate-mXylene.dat` |
+| dimethylCarbonate-methanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-357.4 K | rms bubble-T error 0.26 K | `data/standards/parameters/NRTL/dimethylCarbonate-methanol.dat` |
 | dimethylCarbonate-methylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 328.35-355.85 K | max bubble-T error 0.03 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-methylAcetate.dat` |
 | dimethylCarbonate-methylEthylKetone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.84-362.62 K | max bubble-T error 0.07 K (warning) | `data/standards/parameters/NRTL/dimethylCarbonate-methylEthylKetone.dat` |
 | dimethylCarbonate-methylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 306.68-339.35 K | max bubble-T error 2.62 K (severe) | `data/standards/parameters/NRTL/dimethylCarbonate-methylFormate.dat` |
@@ -558,23 +558,23 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | dimethylSulfoxide-isopentylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 416.05-462.64 K | max bubble-T error 0.75 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-isopentylAcetate.dat` |
 | dimethylSulfoxide-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 357.51-450.41 K | max bubble-T error 2.02 K (severe) | `data/standards/parameters/NRTL/dimethylSulfoxide-isopropanol.dat` |
 | dimethylSulfoxide-isopropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 363.59-456.01 K | max bubble-T error 2.03 K (severe) | `data/standards/parameters/NRTL/dimethylSulfoxide-isopropylAcetate.dat` |
-| dimethylSulfoxide-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.44-460.44 K | max bubble-T error 1.60 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-methanol.dat` |
+| dimethylSulfoxide-methanol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 303.15-460.44 K | rms bubble-T error 0.37 K | `data/standards/parameters/NRTL/dimethylSulfoxide-methanol.dat` |
 | dimethylSulfoxide-methylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 331.42-441.58 K | max bubble-T error 2.60 K (severe) | `data/standards/parameters/NRTL/dimethylSulfoxide-methylAcetate.dat` |
 | dimethylSulfoxide-methylEthylKetone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.4-449.4 K | max bubble-T error 0.91 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-methylEthylKetone.dat` |
 | dimethylSulfoxide-methylIsobutylKetone | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 387.3-444 K | max bubble-T error 1.23 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-methylIsobutylKetone.dat` |
-| dimethylSulfoxide-monochlorobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 405.15-444.95 K | max bubble-T error 0.44 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat` |
+| dimethylSulfoxide-monochlorobenzene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-444.95 K | rms bubble-T error 0.26 K | `data/standards/parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat` |
 | dimethylSulfoxide-nNDimethylacetamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 440.59-461.43 K | max bubble-T error 0.66 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-nNDimethylacetamide.dat` |
 | dimethylSulfoxide-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 426.03-463.75 K | max bubble-T error 1.53 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-nNDimethylformamide.dat` |
 | dimethylSulfoxide-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 376.27-454.72 K | max bubble-T error 1.42 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-nPropylAcetate.dat` |
-| dimethylSulfoxide-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 458.15-479.05 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-nitrobenzene.dat` |
+| dimethylSulfoxide-nitrobenzene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-479.05 K | rms bubble-T error 0.42 K | `data/standards/parameters/NRTL/dimethylSulfoxide-nitrobenzene.dat` |
 | dimethylSulfoxide-toluene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 384.65-454.45 K | max bubble-T error 1.90 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-toluene.dat` |
 | dimethylSulfoxide-trichloroethylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.25-445.85 K | max bubble-T error 0.72 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-trichloroethylene.dat` |
 | dimethylSulfoxide-water | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.55-456.4 K | max bubble-T error 1.88 K (warning) | `data/standards/parameters/NRTL/dimethylSulfoxide-water.dat` |
-| ethanol-ethylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 345.19-350.77 K | rms bubble-T error 0.08 K | `data/standards/parameters/NRTL/ethanol-ethylAcetate.dat` |
+| ethanol-ethylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-363.15 K | rms bubble-T error 0.20 K | `data/standards/parameters/NRTL/ethanol-ethylAcetate.dat` |
 | ethanol-ethylHexanoate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 330.55-418.52 K | max bubble-T error 2.80 K (severe) | `data/standards/parameters/NRTL/ethanol-ethylHexanoate.dat` |
 | ethanol-ethylPropionate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352-371.45 K | max bubble-T error 0.90 K (warning) | `data/standards/parameters/NRTL/ethanol-ethylPropionate.dat` |
 | ethanol-ethylTertPentylEther | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.2-365.3 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/ethanol-ethylTertPentylEther.dat` |
-| ethanol-ethyleneGlycol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.5-389.79 K | max bubble-T error 1.43 K (warning) | `data/standards/parameters/NRTL/ethanol-ethyleneGlycol.dat` |
+| ethanol-ethyleneGlycol | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-389.79 K | rms bubble-T error 0.37 K | `data/standards/parameters/NRTL/ethanol-ethyleneGlycol.dat` |
 | ethanol-furan | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 305.02-350.64 K | max bubble-T error 3.28 K (severe) | `data/standards/parameters/NRTL/ethanol-furan.dat` |
 | ethanol-isobutylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.65-387.25 K | max bubble-T error 0.49 K (warning) | `data/standards/parameters/NRTL/ethanol-isobutylAcetate.dat` |
 | ethanol-isopropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 310.8-359.05 K | max bubble-T error 0.98 K (warning) | `data/standards/parameters/NRTL/ethanol-isopropylAcetate.dat` |
@@ -591,18 +591,18 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | ethanol-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 329.95-404.93 K | max bubble-T error 3.08 K (severe) | `data/standards/parameters/NRTL/ethanol-pXylene.dat` |
 | ethanol-phenol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 303.09-389.9 K | max bubble-T error 2.42 K (severe) | `data/standards/parameters/NRTL/ethanol-phenol.dat` |
 | ethanol-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.8-348.5 K | max bubble-T error 0.10 K (warning) | `data/standards/parameters/NRTL/ethanol-tetrahydrofuran.dat` |
-| ethanol-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 326.01-355.97 K | max bubble-T error 0.75 K (clean) | `data/standards/parameters/NRTL/ethanol-tetrahydropyran.dat` |
+| ethanol-tetrahydropyran | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-355.97 K | rms bubble-T error 0.14 K | `data/standards/parameters/NRTL/ethanol-tetrahydropyran.dat` |
 | ethanol-water | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-383.15 K | max bubble-T error 2.94 K (severe) | `data/standards/parameters/NRTL/ethanol-water.dat` |
 | ethylAcetate-ethylLactate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.84-421.19 K | max bubble-T error 0.73 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-ethylLactate.dat` |
 | ethylAcetate-hexamethyldisiloxane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.27-368.52 K | max bubble-T error 0.46 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-hexamethyldisiloxane.dat` |
 | ethylAcetate-isopropanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 348.53-353.04 K | max bubble-T error 0.17 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-isopropanol.dat` |
 | ethylAcetate-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 335.45-348.74 K | max bubble-T error 0.50 K (clean) | `data/standards/parameters/NRTL/ethylAcetate-methanol.dat` |
-| ethylAcetate-nDecane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.37-433.02 K | max bubble-T error 2.26 K (severe) | `data/standards/parameters/NRTL/ethylAcetate-nDecane.dat` |
-| ethylAcetate-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.98-371.07 K | max bubble-T error 0.32 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nHeptane.dat` |
-| ethylAcetate-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.13-348.65 K | max bubble-T error 0.18 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nHexane.dat` |
-| ethylAcetate-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.7-420 K | max bubble-T error 0.65 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nNonane.dat` |
-| ethylAcetate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 350.23-395.85 K | max bubble-T error 0.69 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nOctane.dat` |
-| ethylAcetate-nPentane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 309.7-346.7 K | max bubble-T error 1.36 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nPentane.dat` |
+| ethylAcetate-nDecane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-433.02 K | rms bubble-T error 0.69 K | `data/standards/parameters/NRTL/ethylAcetate-nDecane.dat` |
+| ethylAcetate-nHeptane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-371.07 K | rms bubble-T error 0.17 K | `data/standards/parameters/NRTL/ethylAcetate-nHeptane.dat` |
+| ethylAcetate-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-363.15 K | rms bubble-T error 0.07 K | `data/standards/parameters/NRTL/ethylAcetate-nHexane.dat` |
+| ethylAcetate-nNonane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-420 K | rms bubble-T error 0.34 K | `data/standards/parameters/NRTL/ethylAcetate-nNonane.dat` |
+| ethylAcetate-nOctane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-395.85 K | rms bubble-T error 0.32 K | `data/standards/parameters/NRTL/ethylAcetate-nOctane.dat` |
+| ethylAcetate-nPentane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-346.7 K | rms bubble-T error 0.57 K | `data/standards/parameters/NRTL/ethylAcetate-nPentane.dat` |
 | ethylAcetate-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.6-373.1 K | max bubble-T error 0.16 K (warning) | `data/standards/parameters/NRTL/ethylAcetate-nPropylAcetate.dat` |
 | ethylAcetate-propyleneCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 351.9-454.7 K | max bubble-T error 2.23 K (severe) | `data/standards/parameters/NRTL/ethylAcetate-propyleneCarbonate.dat` |
 | ethylBenzene-mXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 409.18-412.07 K | max bubble-T error 0.14 K (warning) | `data/standards/parameters/NRTL/ethylBenzene-mXylene.dat` |
@@ -621,13 +621,13 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | ethylButanoate-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 342.44-391.29 K | max bubble-T error 0.20 K (warning) | `data/standards/parameters/NRTL/ethylButanoate-nHexane.dat` |
 | ethylButanoate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.65-380.47 K | max bubble-T error 0.20 K (warning) | `data/standards/parameters/NRTL/ethylButanoate-nOctane.dat` |
 | ethylFormate-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.27-363.75 K | max bubble-T error 0.84 K (warning) | `data/standards/parameters/NRTL/ethylFormate-nHeptane.dat` |
-| ethylFormate-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 323.31-341.41 K | max bubble-T error 0.31 K (warning) | `data/standards/parameters/NRTL/ethylFormate-nHexane.dat` |
-| ethylFormate-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.9-418.52 K | max bubble-T error 2.86 K (severe) | `data/standards/parameters/NRTL/ethylFormate-nNonane.dat` |
+| ethylFormate-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-341.41 K | rms bubble-T error 0.19 K | `data/standards/parameters/NRTL/ethylFormate-nHexane.dat` |
+| ethylFormate-nNonane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-418.52 K | rms bubble-T error 0.78 K | `data/standards/parameters/NRTL/ethylFormate-nNonane.dat` |
 | ethylFormate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 327.55-393.02 K | max bubble-T error 0.59 K (warning) | `data/standards/parameters/NRTL/ethylFormate-nOctane.dat` |
-| ethylFormate-nPentane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 306.52-326.22 K | max bubble-T error 0.61 K (warning) | `data/standards/parameters/NRTL/ethylFormate-nPentane.dat` |
+| ethylFormate-nPentane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-326.22 K | rms bubble-T error 0.20 K | `data/standards/parameters/NRTL/ethylFormate-nPentane.dat` |
 | ethylLactate-methanol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 317.57-420.65 K | max bubble-T error 3.03 K (severe) | `data/standards/parameters/NRTL/ethylLactate-methanol.dat` |
 | ethylLactate-methylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 308.07-419.85 K | max bubble-T error 2.87 K (severe) | `data/standards/parameters/NRTL/ethylLactate-methylAcetate.dat` |
-| ethylPropionate-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 366.61-371.97 K | max bubble-T error 0.04 K (warning) | `data/standards/parameters/NRTL/ethylPropionate-nHeptane.dat` |
+| ethylPropionate-nHeptane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 318.15-371.97 K | rms bubble-T error 0.02 K | `data/standards/parameters/NRTL/ethylPropionate-nHeptane.dat` |
 | ethylPropionate-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 344.2-371.17 K | max bubble-T error 0.69 K (warning) | `data/standards/parameters/NRTL/ethylPropionate-nHexane.dat` |
 | ethylPropionate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.75-396.85 K | max bubble-T error 0.52 K (warning) | `data/standards/parameters/NRTL/ethylPropionate-nOctane.dat` |
 | ethylPropionate-nPentane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 309.67-370.1 K | max bubble-T error 0.61 K (warning) | `data/standards/parameters/NRTL/ethylPropionate-nPentane.dat` |
@@ -707,7 +707,7 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | methylTertButylEther-methylal | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 314.15-323.65 K | max bubble-T error 0.12 K (warning) | `data/standards/parameters/NRTL/methylTertButylEther-methylal.dat` |
 | methylTertPentylEther-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.02-366.7 K | max bubble-T error 0.31 K (warning) | `data/standards/parameters/NRTL/methylTertPentylEther-nHeptane.dat` |
 | methylTertPentylEther-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 318.15-318.15 K | max bubble-P error 1.69 % (warning) | `data/standards/parameters/NRTL/methylTertPentylEther-toluene.dat` |
-| methylal-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 313.55-328.55 K | max bubble-T error 0.09 K (warning) | `data/standards/parameters/NRTL/methylal-nHexane.dat` |
+| methylal-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-328.55 K | rms bubble-T error 0.08 K | `data/standards/parameters/NRTL/methylal-nHexane.dat` |
 | methylcyclohexane-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.38-407.55 K | max bubble-T error 0.23 K (warning) | `data/standards/parameters/NRTL/methylcyclohexane-pXylene.dat` |
 | monochlorobenzene-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 372.7-401.9 K | max bubble-T error 0.14 K (warning) | `data/standards/parameters/NRTL/monochlorobenzene-nHeptane.dat` |
 | monochlorobenzene-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 402.85-416.15 K | max bubble-T error 0.22 K (warning) | `data/standards/parameters/NRTL/monochlorobenzene-nNDimethylformamide.dat` |
@@ -716,32 +716,32 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | monochlorobenzene-trichloroethylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 361.45-394.35 K | max bubble-T error 0.99 K (warning) | `data/standards/parameters/NRTL/monochlorobenzene-trichloroethylene.dat` |
 | nButanol-nButylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 389.54-397.48 K | max bubble-T error 0.58 K (clean) | `data/standards/parameters/NRTL/nButanol-nButylAcetate.dat` |
 | nButanol-nDodecane | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 4.17 % (warning) | `data/standards/parameters/NRTL/nButanol-nDodecane.dat` |
-| nButanol-nHeptane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349-386.85 K | max bubble-T error 1.31 K (warning) | `data/standards/parameters/NRTL/nButanol-nHeptane.dat` |
+| nButanol-nHeptane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-386.85 K | rms bubble-T error 0.74 K | `data/standards/parameters/NRTL/nButanol-nHeptane.dat` |
 | nButanol-nNDimethylacetamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 390.96-438.2 K | max bubble-T error 0.68 K (warning) | `data/standards/parameters/NRTL/nButanol-nNDimethylacetamide.dat` |
-| nButanol-nitrobenzene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 392.65-449.75 K | max bubble-T error 0.45 K (warning) | `data/standards/parameters/NRTL/nButanol-nitrobenzene.dat` |
+| nButanol-nitrobenzene | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298-449.75 K | rms bubble-T error 0.38 K | `data/standards/parameters/NRTL/nButanol-nitrobenzene.dat` |
 | nButanol-oCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 390.45-443.65 K | max bubble-T error 0.26 K (warning) | `data/standards/parameters/NRTL/nButanol-oCresol.dat` |
 | nButanol-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 389.94-412.78 K | max bubble-T error 0.42 K (warning) | `data/standards/parameters/NRTL/nButanol-oXylene.dat` |
 | nButanol-pCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 391.55-448.45 K | max bubble-T error 0.32 K (warning) | `data/standards/parameters/NRTL/nButanol-pCresol.dat` |
 | nButanol-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 388.94-407.14 K | max bubble-T error 2.06 K (severe) | `data/standards/parameters/NRTL/nButanol-pXylene.dat` |
-| nButanol-pyrrole | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 366.3-373.4 K | max bubble-T error 0.29 K (warning) | `data/standards/parameters/NRTL/nButanol-pyrrole.dat` |
+| nButanol-pyrrole | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-373.4 K | rms bubble-T error 0.16 K | `data/standards/parameters/NRTL/nButanol-pyrrole.dat` |
 | nButanol-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 337.25-370.65 K | max bubble-T error 0.90 K (warning) | `data/standards/parameters/NRTL/nButanol-tetrahydrofuran.dat` |
-| nButanol-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 333.5-386.24 K | max bubble-T error 0.71 K (warning) | `data/standards/parameters/NRTL/nButanol-tetrahydropyran.dat` |
+| nButanol-tetrahydropyran | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 283.15-386.24 K | rms bubble-T error 0.19 K | `data/standards/parameters/NRTL/nButanol-tetrahydropyran.dat` |
 | nButanol-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 308.15-313.15 K | max bubble-P error 2.61 % (clean) | `data/standards/parameters/NRTL/nButanol-toluene.dat` |
 | nButanol-vinylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 348.15-388.95 K | max bubble-T error 1.07 K (warning) | `data/standards/parameters/NRTL/nButanol-vinylAcetate.dat` |
 | nButanol-water | fitted | fitParameters(T_bubble+LLE), Levenberg-Marquardt, objective leastSquares, binodal rows relative | 288.2-365.85 K | rms bubble-T error 0.38 K | `data/standards/parameters/NRTL/nButanol-water.dat` |
 | nButylAcetate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 376.55-381.31 K | max bubble-T error 0.20 K (warning) | `data/standards/parameters/NRTL/nButylAcetate-nOctane.dat` |
-| nButylFormate-nHexane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 342.03-378.49 K | max bubble-T error 0.40 K (warning) | `data/standards/parameters/NRTL/nButylFormate-nHexane.dat` |
-| nButylFormate-nOctane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 379.13-396.39 K | max bubble-T error 0.23 K (warning) | `data/standards/parameters/NRTL/nButylFormate-nOctane.dat` |
-| nButylFormate-nPentane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 311.13-374.54 K | max bubble-T error 1.65 K (warning) | `data/standards/parameters/NRTL/nButylFormate-nPentane.dat` |
+| nButylFormate-nHexane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-378.49 K | rms bubble-T error 0.22 K | `data/standards/parameters/NRTL/nButylFormate-nHexane.dat` |
+| nButylFormate-nOctane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-396.39 K | rms bubble-T error 0.11 K | `data/standards/parameters/NRTL/nButylFormate-nOctane.dat` |
+| nButylFormate-nPentane | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-374.54 K | rms bubble-T error 0.67 K | `data/standards/parameters/NRTL/nButylFormate-nPentane.dat` |
 | nDecane-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 417.15-425.85 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/nDecane-nNDimethylformamide.dat` |
-| nDecane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.35-444.79 K | max bubble-T error 0.98 K (warning) | `data/standards/parameters/NRTL/nDecane-nPropylAcetate.dat` |
+| nDecane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-444.79 K | rms bubble-T error 0.41 K | `data/standards/parameters/NRTL/nDecane-nPropylAcetate.dat` |
 | nDecane-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 366.11-434.95 K | max bubble-T error 2.70 K (severe) | `data/standards/parameters/NRTL/nDecane-oXylene.dat` |
 | nDecane-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 360.62-436.35 K | max bubble-T error 1.42 K (warning) | `data/standards/parameters/NRTL/nDecane-pXylene.dat` |
-| nDecane-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.95-380.85 K | max bubble-T error 0.47 K (warning) | `data/standards/parameters/NRTL/nDecane-tetrahydrofuran.dat` |
+| nDecane-tetrahydrofuran | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-380.85 K | rms bubble-T error 0.37 K | `data/standards/parameters/NRTL/nDecane-tetrahydrofuran.dat` |
 | nHeptane-nNDimethylacetamide | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 353.15-353.15 K | max bubble-P error 2.15 % (warning) | `data/standards/parameters/NRTL/nHeptane-nNDimethylacetamide.dat` |
 | nHeptane-nNonane | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 373.3-420.7 K | max bubble-T error 0.59 K (warning) | `data/standards/parameters/NRTL/nHeptane-nNonane.dat` |
-| nHeptane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 367.05-373.98 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/nHeptane-nPropylAcetate.dat` |
-| nHeptane-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 352.16-367.2 K | max bubble-T error 0.67 K (warning) | `data/standards/parameters/NRTL/nHeptane-nPropylFormate.dat` |
+| nHeptane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 298.15-373.98 K | rms bubble-T error 0.13 K | `data/standards/parameters/NRTL/nHeptane-nPropylAcetate.dat` |
+| nHeptane-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-367.2 K | rms bubble-T error 0.35 K | `data/standards/parameters/NRTL/nHeptane-nPropylFormate.dat` |
 | nHeptane-oCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 370.15-447.85 K | max bubble-T error 1.10 K (warning) | `data/standards/parameters/NRTL/nHeptane-oCresol.dat` |
 | nHeptane-tertButylEthylEther | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 1.69 % (warning) | `data/standards/parameters/NRTL/nHeptane-tertButylEthylEther.dat` |
 | nHeptane-tetrahydrofuran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 338.75-362.05 K | max bubble-T error 0.10 K (warning) | `data/standards/parameters/NRTL/nHeptane-tetrahydrofuran.dat` |
@@ -749,10 +749,10 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | nHeptane-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.15-313.15 K | max bubble-P error 0.28 % (warning) | `data/standards/parameters/NRTL/nHeptane-toluene.dat` |
 | nHeptane-trichloroethylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 358.85-365.45 K | max bubble-T error 0.64 K (warning) | `data/standards/parameters/NRTL/nHeptane-trichloroethylene.dat` |
 | nHexane-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 340.15-404.75 K | max bubble-T error 0.77 K (warning) | `data/standards/parameters/NRTL/nHexane-nNDimethylformamide.dat` |
-| nHexane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 341.95-373.16 K | max bubble-T error 0.43 K (warning) | `data/standards/parameters/NRTL/nHexane-nPropylAcetate.dat` |
-| nHexane-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 339.1-352.6 K | max bubble-T error 0.13 K (warning) | `data/standards/parameters/NRTL/nHexane-nPropylFormate.dat` |
+| nHexane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-373.16 K | rms bubble-T error 0.14 K | `data/standards/parameters/NRTL/nHexane-nPropylAcetate.dat` |
+| nHexane-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-352.6 K | rms bubble-T error 0.06 K | `data/standards/parameters/NRTL/nHexane-nPropylFormate.dat` |
 | nHexane-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 344.4-414.6 K | max bubble-T error 1.14 K (warning) | `data/standards/parameters/NRTL/nHexane-oXylene.dat` |
-| nHexane-tetrahydropyran | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 321.49-356.39 K | max bubble-T error 0.39 K (warning) | `data/standards/parameters/NRTL/nHexane-tetrahydropyran.dat` |
+| nHexane-tetrahydropyran | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 308.15-356.39 K | rms bubble-T error 0.12 K | `data/standards/parameters/NRTL/nHexane-tetrahydropyran.dat` |
 | nHexane-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 313.2-313.2 K | max bubble-P error 3.15 % (warning) | `data/standards/parameters/NRTL/nHexane-toluene.dat` |
 | nNDimethylacetamide-nNDimethylformamide | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 421.15-437.59 K | max bubble-T error 1.44 K (warning) | `data/standards/parameters/NRTL/nNDimethylacetamide-nNDimethylformamide.dat` |
 | nNDimethylacetamide-toluene | fitted | fitParameters(P_bubble), Levenberg-Marquardt | 353.15-353.15 K | max bubble-P error 1.71 % (warning) | `data/standards/parameters/NRTL/nNDimethylacetamide-toluene.dat` |
@@ -763,16 +763,16 @@ A run looks for a pair in this order and takes the first it finds (docs/design/p
 | nNDimethylformamide-pCresol | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 424.65-473.05 K | max bubble-T error 1.30 K (warning) | `data/standards/parameters/NRTL/nNDimethylformamide-pCresol.dat` |
 | nNDimethylformamide-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 406.95-418.15 K | max bubble-T error 0.48 K (warning) | `data/standards/parameters/NRTL/nNDimethylformamide-pXylene.dat` |
 | nNDimethylformamide-trichloroethylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 359.15-407.85 K | max bubble-T error 0.30 K (warning) | `data/standards/parameters/NRTL/nNDimethylformamide-trichloroethylene.dat` |
-| nNonane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.5-422.45 K | max bubble-T error 0.82 K (warning) | `data/standards/parameters/NRTL/nNonane-nPropylAcetate.dat` |
-| nNonane-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 354.08-421.18 K | max bubble-T error 0.91 K (warning) | `data/standards/parameters/NRTL/nNonane-nPropylFormate.dat` |
+| nNonane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-422.45 K | rms bubble-T error 0.20 K | `data/standards/parameters/NRTL/nNonane-nPropylAcetate.dat` |
+| nNonane-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-421.18 K | rms bubble-T error 0.53 K | `data/standards/parameters/NRTL/nNonane-nPropylFormate.dat` |
 | nNonane-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 412.6-423.4 K | max bubble-T error 0.11 K (warning) | `data/standards/parameters/NRTL/nNonane-pXylene.dat` |
 | nNonane-toluene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 384.5-420.7 K | max bubble-T error 0.97 K (warning) | `data/standards/parameters/NRTL/nNonane-toluene.dat` |
-| nOctane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 374.31-394.46 K | max bubble-T error 0.60 K (warning) | `data/standards/parameters/NRTL/nOctane-nPropylAcetate.dat` |
-| nOctane-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 353.91-395.55 K | max bubble-T error 0.88 K (warning) | `data/standards/parameters/NRTL/nOctane-nPropylFormate.dat` |
+| nOctane-nPropylAcetate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-394.46 K | rms bubble-T error 0.21 K | `data/standards/parameters/NRTL/nOctane-nPropylAcetate.dat` |
+| nOctane-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-395.55 K | rms bubble-T error 0.30 K | `data/standards/parameters/NRTL/nOctane-nPropylFormate.dat` |
 | nOctane-oXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.54-415.7 K | max bubble-T error 1.13 K (warning) | `data/standards/parameters/NRTL/nOctane-oXylene.dat` |
 | nOctane-pXylene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 349.37-358.72 K | max bubble-T error 0.22 K (warning) | `data/standards/parameters/NRTL/nOctane-pXylene.dat` |
 | nPentane-nPropylAcetate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 309.88-373.21 K | max bubble-T error 0.37 K (warning) | `data/standards/parameters/NRTL/nPentane-nPropylAcetate.dat` |
-| nPentane-nPropylFormate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 309.13-350.41 K | max bubble-T error 1.40 K (warning) | `data/standards/parameters/NRTL/nPentane-nPropylFormate.dat` |
+| nPentane-nPropylFormate | fitted | fitParameters(T_bubble+HE), Levenberg-Marquardt | 291.15-350.41 K | rms bubble-T error 0.42 K | `data/standards/parameters/NRTL/nPentane-nPropylFormate.dat` |
 | nPropylAcetate-propyleneCarbonate | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 376.2-487.5 K | max bubble-T error 0.94 K (warning) | `data/standards/parameters/NRTL/nPropylAcetate-propyleneCarbonate.dat` |
 | nPropylMercaptan-toluene | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 337.32-377.84 K | max bubble-T error 0.20 K (warning) | `data/standards/parameters/NRTL/nPropylMercaptan-toluene.dat` |
 | nPropylPropionate-propionicAcid | fitted | fitParameters(T_bubble), Levenberg-Marquardt | 396.43-412.81 K | max bubble-T error 0.41 K (warning) | `data/standards/parameters/NRTL/nPropylPropionate-propionicAcid.dat` |

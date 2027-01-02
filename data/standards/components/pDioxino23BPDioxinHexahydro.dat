@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-dioxino[2,3-b]-p-dioxin, hexahydro-  (C6H10O4, CAS 4362-05-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pDioxino23BPDioxinHexahydro;
+formula     C6H10O4;
+CAS         4362-05-4;
+InChIKey    XIEQDDLBXUOZOD-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          705.90;      // K
+Pc          46.277;      // bar
+omega       0.4550;      // -
+Tb          475.24;      // K
+HvapTb      47504.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.25 0.8252 -0.0005018 1.044e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 2; } { group FCH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group O_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4a,6,7,8a-hexahydro-[1,4]dioxino[2,3-b][1,4]dioxine" "[1,4]dioxino[2,3-b]-1,4-dioxin, hexahydro-" "(1,4)dioxino(2,3-b)-1,4-dioxin, hexahydro-" "naphthodioxane" "1,5,8-naphthodioxane" "p-dioxino[2, hexahydro-" "xieqddlbxuozod-izlxsqmjsa-" "xieqddlbxuozod-olqvqodusa-" "1,5,8-tetraoxaperhydronaphthalene" "[1,3-b]-1,4-dioxin, hexahydro-" "hexahydro(1,4)dioxino(2,3-b)-1,4-dioxin" "ethanedial,2:1,2-bis(1,2-ethanediyl acetal)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

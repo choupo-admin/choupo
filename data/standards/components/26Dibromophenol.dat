@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dibromophenol  (C6H4Br2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dibromophenol;
+formula     C6H4Br2O;
+CAS         608-33-3;
+InChIKey    SSIZLKDLDKIHEV-UHFFFAOYSA-N;
+MW          251.905;      // g/mol
+Tc          791.05;      // K
+Pc          70.498;      // bar
+omega       0.6994;      // -
+Tb          541.09;      // K
+HvapTb      53070.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4453627  2081.815  -72.1791);
+    Trange        (330.0  561.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2612.6505 -1.7503581 0.00046588802);
+    Trange        (330.0  541.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.786404  0.00156454  0);
+    Trange        (330.0  541.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.845402;
+        B     2041.3403;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  541.1;
+    }
+}
+surfaceTension
+{
+    A     0.070358091;
+    B     0;
+    Tc    832.45;
+    n     1.05916;
+    Tmin  330.0;
+    Tmax  541.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.3174943 0.57523717 -0.00049663069 1.7034428e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -66760.0;      // J/mol ideal-gas
+    s_298     405.68;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(bromanyl)phenol" "phenol, 2,6-dibromo-" "2,6-dibromo-phenol" "2,6-dibromo-pheno" "l109" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-23560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

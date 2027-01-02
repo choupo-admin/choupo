@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetra-2-ethylbutanoate  (C29H52O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetra2Ethylbutanoate;
+formula     C29H52O8;
+InChIKey    DLSVTXSUPGSUFX-UHFFFAOYSA-N;
+MW          528.727;      // g/mol
+Tc          886.69;      // K
+Pc          6.471;      // bar
+omega       0.4170;      // -
+Tb          711.10;      // K
+HvapTb      75484.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3062269  2371.8866  -159.566);
+    Trange        (280.0  731.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1325.253 -1.0573508 0.00031474899);
+    Trange        (280.0  711.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6678846  0.00072677  0);
+    Trange        (280.0  711.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.43009;
+        B     4549.4404;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  711.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8916492;
+        D     -0.00013989;
+        E     0;
+        Tmin  280.0;
+        Tmax  711.1;
+    }
+}
+surfaceTension
+{
+    A     0.05014232;
+    B     0;
+    Tc    1094.00;
+    n     1.73227;
+    Tmin  280.0;
+    Tmax  711.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.145094 3.0138525 -0.0017492425 3.7252029e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

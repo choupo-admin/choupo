@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hydrogen methylphosphonate  (C3H9O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHydrogenMethylphosphonate;
+formula     C3H9O3P;
+InChIKey    UFZOPKFMKMAWLU-UHFFFAOYSA-N;
+MW          124.076;      // g/mol
+Tb          498.87;      // K
+HvapTb      55990.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9498483  2080.1849  -78.1367);
+    Trange        (200.0  518.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.173863 0.27953381 -7.555892e-05 -2.1264908e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

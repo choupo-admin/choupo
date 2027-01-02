@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-[(2-Pyridinylamino) methyl]-benzenemethanol  (C13H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fenyramidol;
+formula     C13H14N2O;
+CAS         553-69-5;
+InChIKey    ZEAJXCPGHPJVNP-UHFFFAOYSA-N;
+MW          214.268;      // g/mol
+Tc          900.19;      // K
+Pc          35.013;      // bar
+omega       1.1749;      // -
+Tb          686.54;      // K
+HvapTb      66321.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0436728  2218.4443  -137.141);
+    Trange        (360.0  706.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1584.6341 -1.5953396 0.00056057259);
+    Trange        (360.0  686.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7507325  0.00098719  0);
+    Trange        (360.0  686.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6645854;
+        D     -0.00018203;
+        E     0;
+        Tmin  360.0;
+        Tmax  686.5;
+    }
+}
+surfaceTension
+{
+    A     0.067153286;
+    B     0;
+    Tc    1056.21;
+    n     1.48487;
+    Tmin  360.0;
+    Tmax  686.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.580931 1.1702835 -0.00083487693 2.3657125e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   30310.0;      // J/mol ideal gas
+    s_298     544.948;      // J/(mol K) absolute
+    vaporisation { dH_298 101960.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CH2NH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group ACCH; count 1; } { group CH2NH; count 1; } { group AC2HN; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group OH; count 1; } { group NH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenyl-2-(pyridin-2-ylamino)ethanol" "evasprine" "phenyramidol" "bonapar" "cabral" "evasprin" "vilexin" "(+-)-phenyramidol" "feniramidolo [dcit]" "fenyramidol [inn:ban]" "fenyramidolum [inn-latin]" "benzenemethanol, .alpha.-[(2-pyridinylamino)methyl]-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: monomethyl glutarate  (C6H10O4, CAS 1501-27-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monomethylGlutarate;
+formula     C6H10O4;
+CAS         1501-27-5;
+InChIKey    IBMRTYCHDPMBFN-UHFFFAOYSA-N;
+MW          146.142;      // g/mol
+Tc          734.66;      // K
+Pc          34.602;      // bar
+omega       0.8552;      // -
+Tb          540.61;      // K
+HvapTb      53521.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.443 0.56982 -0.0002806 3.11e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-methoxy-5-oxidanylidene-pentanoic acid" "methyl hydrogen glutarate" "5-methoxy-5-oxopentanoic acid" "glutaric acid monomethyl ester" "mono-methyl glutarate" "glutaric acid, monomethyl ester" "monomethyl glutaric acid" "pentanedioic acid, monomethyl ester" "4-methoxycarbonylbutanoic acid" "glutaric acid methyl half ester" "4-(methoxycarbonyl)butyric acid" "4-(methoxycarbonyl)butanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -834720.0;      // J/mol ideal-gas
+    s_298     494.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-654640.0"; }
+}

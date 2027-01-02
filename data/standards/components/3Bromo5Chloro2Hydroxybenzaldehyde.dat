@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-5-chloro-2-hydroxybenzaldehyde  (C7H4BrClO2, CAS 19652-32-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo5Chloro2Hydroxybenzaldehyde;
+formula     C7H4BrClO2;
+CAS         19652-32-5;
+InChIKey    KNOYZLVIXXBBIB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          235.461;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 1; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanyl-5-chloranyl-2-oxidanyl-benzaldehyde" "3-bromo-5-chlorosalicylaldehyde" "knoyzlvixxbbib-uhfffaoysa-" "2-bromo-4-chloro-6-formylphenol" "3-bromo-5-chloro-2-hydroxy-benzaldehyde" "l490" "3-bromo-5-chlorosalicylic aldehyde" "3-bromo-5-chloro-o-hydroxybenzaldehyde" "salicylaldehyde,3-bromo-5-chloro- (7ci,8ci);3-bromo-5-chloro-2-hydroxybenzaldehyde;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

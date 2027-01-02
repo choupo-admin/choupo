@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,7,8-Hexachlorodibenzo-p-dioxin  (C12H2Cl6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123478HexachlorodibenzoPDioxin;
+formula     C12H2Cl6O2;
+InChIKey    WCYYQNSQJHPVMG-UHFFFAOYSA-N;
+MW          390.846;      // g/mol
+Tc          973.81;      // K
+Pc          26.846;      // bar
+omega       0.9632;      // -
+Tb          739.09;      // K
+HvapTb      59543.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5493011  2205.4466  -116.714);
+    Trange        (200.0  759.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.119148;
+        D     -0.0003306;
+        E     0;
+        Tmin  200.0;
+        Tmax  739.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

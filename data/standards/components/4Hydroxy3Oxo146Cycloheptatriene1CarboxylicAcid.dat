@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-3-oxo-1,4,6- Cycloheptatriene-1-carboxylic acid  (C8H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy3Oxo146Cycloheptatriene1CarboxylicAcid;
+formula     C8H6O4;
+InChIKey    ZAVOSVSKRQDBON-UHFFFAOYSA-N;
+MW          166.132;      // g/mol
+Tc          870.25;      // K
+Pc          54.305;      // bar
+omega       1.0626;      // -
+Tb          637.84;      // K
+HvapTb      75278.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7871932  2365.5219  -143.115);
+    Trange        (200.0  657.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1882.3099 -1.840229 0.00066521961);
+    Trange        (200.0  637.8);
+}
+surfaceTension
+{
+    A     0.078650672;
+    B     0;
+    Tc    981.29;
+    n     1.13672;
+    Tmin  200.0;
+    Tmax  637.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

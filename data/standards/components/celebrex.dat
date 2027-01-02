@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: celebrex  (C17H14F3N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        celebrex;
+formula     C17H14F3N3O2S;
+InChIKey    RZEKVGVHFLEQIL-UHFFFAOYSA-N;
+MW          381.372;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1895.4061 -1.9735327 0.0007223572);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.093013106;
+    B     0;
+    Tc    1153.85;
+    n     2.79239;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

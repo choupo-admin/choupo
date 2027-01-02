@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethyl hydrogen phosphate  (C2H7O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylHydrogenPhosphate;
+formula     C2H7O4P;
+InChIKey    KKUKTXOBAWVSHC-UHFFFAOYSA-N;
+MW          126.048;      // g/mol
+Tb          485.57;      // K
+HvapTb      52451.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8339055  2006.118  -70.0654);
+    Trange        (200.0  505.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.131013 0.16518176 1.745966e-05 -5.4512155e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -563512.5;      // J/mol ideal gas
+    s_298     345.096;      // J/(mol K) absolute
+    vaporisation { dH_298 60787.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

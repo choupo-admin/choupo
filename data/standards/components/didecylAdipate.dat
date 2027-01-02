@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: didecyl adipate  (C26H50O4, CAS 105-97-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        didecylAdipate;
+formula     C26H50O4;
+CAS         105-97-5;
+InChIKey    HCQHIEGYGGJLJU-UHFFFAOYSA-N;
+MW          426.682;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.072 2.36424 -0.0012014 1.84e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 20; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 20; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 22; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "didecyl hexanedioate" "hexanedioic acid, didecyl ester" "di-n-decyl adipate" "adipic acid didecyl ester" "hexanedioic acid, 1,6-didecyl ester" "dicapryl adipate" "adipic acid, didecyl ester" "adipic acid, didecyl ester (8ci)" "hexanedioic acid,1,6-didecyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1214530.0;      // J/mol ideal-gas
+    s_298     1271.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-452700.0"; }
+}

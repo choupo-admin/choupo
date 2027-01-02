@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: buckminsterfullerene  (C60, CAS 99685-96-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        buckminsterfullerene;
+formula     C60;
+CAS         99685-96-8;
+InChIKey    XMWRBQBLMFGWIX-UHFFFAOYSA-N;
+MW          720.66;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-532.93 6.27 -0.008911 4.274e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 60; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 60; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 60; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(c\{60}-i\{h})[5,6]fullerene" "fullerene c60" "[60]fullerene" "footballene" "buckyball" "fullerene" "fullerene 60" "(c60-ih)[5,6]fullerene" "carbon c60" "buckminsterfullerene c60" "[5,6]fullerene-c60-ih" "(5,6)fullerene-c60-ih" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

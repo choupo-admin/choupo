@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4ʹ-Formyl-1-piperizinyl)-3,5-bis(dimethylamino)-s-triazine  (C12H21N7O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Formyl1Piperizinyl35BisDimethylaminoSTriazine;
+formula     C12H21N7O;
+InChIKey    WPYASGHGHZTSER-UHFFFAOYSA-N;
+MW          279.348;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9309028  0.00116546  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10542004;
+    B     0;
+    Tc    1153.85;
+    n     2.9576;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetrakis(heptafluorobutanoate)  (C21H8F28O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetrakisHeptafluorobutanoate;
+formula     C21H8F28O8;
+InChIKey    OMEHZXJXFQRYTF-UHFFFAOYSA-N;
+MW          920.2423;      // g/mol
+Tc          802.38;      // K
+Pc          5.597;      // bar
+omega       0.1485;      // -
+Tb          628.40;      // K
+HvapTb      73992.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5163173  2078.7395  -167.542);
+    Trange        (200.0  648.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

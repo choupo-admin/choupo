@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydrocortisone butyrate  (C25H36O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrocortisoneButyrate;
+formula     C25H36O6;
+InChIKey    YZNQMPPBWQTLFJ-OHRSYLAOSA-N;
+MW          432.557;      // g/mol
+Tc          746.66;      // K
+Pc          14.468;      // bar
+omega       1.2864;      // -
+Tb          609.06;      // K
+HvapTb      20532.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.7140921  1009.449  -18.173);
+    Trange        (200.0  629.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0804884  -0.00076218  0);
+    Trange        (200.0  609.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

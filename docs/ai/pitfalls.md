@@ -432,8 +432,9 @@ doing so; only the plant-level summary gains a second scope.
 ### Reversible reaction without `standardThermochemistry` on every species
 For `reversible true;`, the reverse rate is `k_fwd / K_eq(T)` with
 `K_eq = exp(-Σνᵢ gᵢ°(T)/RT)`.  This needs each species to carry a
-`standardThermochemistry { dHf_298; s_298; phase; }` block in its.dat.  Without it,
-K_eq defaults to 1 and the reverse rate is wrong (without warning).
+`standardThermochemistry { dHf_298; s_298; referenceState; }` block in its .dat.
+Without the block, or with a block that states no `s_298`, the run is refused by
+the component's name (an enthalpy alone gives a heat of reaction, not a K_eq).
 
 ## Membrane
 

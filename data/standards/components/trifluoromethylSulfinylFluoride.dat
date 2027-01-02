@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethyl sulfinyl fluoride  (CF4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethylSulfinylFluoride;
+formula     CF4OS;
+InChIKey    OVRZXQJRDBWYNI-UHFFFAOYSA-N;
+MW          136.0636;      // g/mol
+Tb          262.07;      // K
+HvapTb      23611.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2136218  986.04325  -27.7403);
+    Trange        (200.0  282.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.741603;
+        B     864.11841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  262.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.545409;
+        D     -0.00321265;
+        E     0;
+        Tmin  200.0;
+        Tmax  262.1;
+    }
+}
+surfaceTension
+{
+    A     0.29473715;
+    B     0;
+    Tc    403.19;
+    n     2.56128;
+    Tmin  200.0;
+    Tmax  262.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

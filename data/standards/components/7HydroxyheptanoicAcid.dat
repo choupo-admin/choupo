@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-hydroxyheptanoic acid  (C7H14O3, CAS 3710-42-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7HydroxyheptanoicAcid;
+formula     C7H14O3;
+CAS         3710-42-7;
+InChIKey    PNAJBOZYCFSQDJ-UHFFFAOYSA-N;
+MW          146.186;      // g/mol
+Tc          775.71;      // K
+Pc          34.239;      // bar
+omega       1.2626;      // -
+Tb          597.45;      // K
+HvapTb      65019.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.416 0.7536 -0.00046 1.099e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-oxidanylheptanoic acid" "omega-hydroxy enanthoic acid" "7-hydroxyheptanoicacid;" "7-hydroxy-heptanoic acid" "heptanoic acid,7-hydroxy-" "heptanoic acid, 7-hydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -690310.0;      // J/mol ideal-gas
+    s_298     532.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-472670.0"; }
+}

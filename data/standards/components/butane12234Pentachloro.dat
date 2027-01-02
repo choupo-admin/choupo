@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2,3,4-pentachlorobutane  (C4H5Cl5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butane12234Pentachloro;
+formula     C4H5Cl5;
+CAS         2431-52-9;
+InChIKey    KJPPHEWEJWPNFJ-UHFFFAOYSA-N;
+MW          230.334;      // g/mol
+Tc          744.11;      // K
+Pc          32.283;      // bar
+omega       0.3669;      // -
+Tb          506.42;      // K
+HvapTb      49846.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5228647  2009.8317  -61.4833);
+    Trange        (200.0  526.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1791.1633 -1.01103 0.00024110739);
+    Trange        (200.0  506.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.238138  0.00107661  0);
+    Trange        (200.0  506.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.694908;
+        B     2306.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9233182;
+        D     -0.00089849;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.4;
+    }
+}
+surfaceTension
+{
+    A     0.058114039;
+    B     0;
+    Tc    779.10;
+    n     0.919838;
+    Tmin  200.0;
+    Tmax  506.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (58.949553 0.45257401 -0.00034280749 1.0877162e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -226754.5;      // J/mol ideal gas
+    s_298     477.592;      // J/(mol K) absolute
+    vaporisation { dH_298 54736.0; }
+}
+groups
+{
+    unifac ( { group CH2Cl; count 2; } { group CHCl; count 1; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 2; } { group CHCl; count 1; } { group CCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,2,3,4-pentakis(chloranyl)butane" "agn-pc-00kvb8" "1,2,2,3,4-pentachlorobutane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

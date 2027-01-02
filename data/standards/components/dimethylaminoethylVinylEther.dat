@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethylaminoethyl vinyl ether  (C6H13NO, CAS 31442-54-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylaminoethylVinylEther;
+formula     C6H13NO;
+CAS         31442-54-3;
+InChIKey    JWCDUUFOAZFFMX-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          535.33;      // K
+Pc          31.883;      // bar
+omega       0.4130;      // -
+Tb          368.42;      // K
+HvapTb      32733.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.252 0.61454 -0.0003271 6.02e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethenoxy-n,n-dimethyl-ethanamine" "2-(dimethylamino)ethyl vinyl ether" "vinyl-2-(n,n-dimethylamino)ethyl ether" "2-(vinyloxy)ethyldimethylamine" "ether, 2-(n,n-dimethylamino)ethyl vinyl" "ethylamine, n,n-dimethyl-2-(vinyloxy)- (6ci,7ci,8ci)" "1-dimethylamino-2-vinyloxyethan" "ether,n-dimethylamino)ethyl vinyl" "2-ethenoxy-n,n-dimethylethanamine" "[2-(ethenyloxy)ethyl]dimethylamine" "ethylamine,n-dimethyl-2-(vinyloxy)-" "ethylamine, n,n-dimethyl-2-(vinyloxy)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -106430.0;      // J/mol ideal-gas
+    s_298     412.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=93260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

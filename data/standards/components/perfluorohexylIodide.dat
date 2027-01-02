@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorohexyl iodide  (C6F13I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorohexylIodide;
+formula     C6F13I;
+CAS         355-43-1;
+InChIKey    BULLJMKUVKYZDJ-UHFFFAOYSA-N;
+MW          445.9497;      // g/mol
+Tc          531.05;      // K
+Pc          19.119;      // bar
+omega       0.5051;      // -
+Tb          388.73;      // K
+HvapTb      35959.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.94642  1249.3798  -71.69);
+    Trange        (200.0  408.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3020.939 -3.9761847 0.0019634284);
+    Trange        (200.0  388.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4591067  0.00165727  0);
+    Trange        (200.0  388.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.498534;
+        B     1455.4182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1129704;
+        D     -0.00234948;
+        E     0;
+        Tmin  200.0;
+        Tmax  388.7;
+    }
+}
+surfaceTension
+{
+    A     0.11803907;
+    B     0;
+    Tc    598.05;
+    n     2.70321;
+    Tmin  200.0;
+    Tmax  388.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.53 1.521 -0.001628 6.043e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2692230.0;      // J/mol ideal-gas
+    s_298     624.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 6; } { group F; count 13; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecakis(fluoranyl)-6-iodanyl-hexane" "tridecafluorohexyl iodide" "perfluoro-n-hexyl iodide" "tridecafluoro-1-iodohexane" "1-iodoperfluorohexane" "perfluoro-1-iodohexane" "1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodohexane" "1,1,2,2-tetrahydroperfluorohexyliodide" "1-iodotridecafluorohexane" "hexane, 1,1,1,2,2,3,3,4,4,5,5,6,6-tridecafluoro-6-iodo-" "perfluorohexyliodide" "perfluoro-n-hexyliodide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2457730.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

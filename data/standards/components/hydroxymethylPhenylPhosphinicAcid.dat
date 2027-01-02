@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (hydroxymethyl)(phenyl)phosphinic acid  (C7H9O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxymethylPhenylPhosphinicAcid;
+formula     C7H9O3P;
+InChIKey    SYBJZXZBVFWDAO-UHFFFAOYSA-N;
+MW          172.120;      // g/mol
+Tb          647.82;      // K
+HvapTb      72145.7;      // J/mol
+Tm          412.52;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.575919  2326.0223  -138.862);
+    Trange        (412.5  667.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1750.6539 -1.6998752 0.00057998189);
+    Trange        (412.5  647.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je050377q doi:10.1021/je100341q"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-butyl-  (C8H15NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid2Butyl;
+formula     C8H15NO2S;
+InChIKey    PLPKWDIJKMEYHO-UHFFFAOYSA-N;
+MW          189.273;      // g/mol
+Tc          813.96;      // K
+Pc          33.374;      // bar
+omega       0.8428;      // -
+Tb          599.52;      // K
+HvapTb      69635.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8402197  2309.5853  -121.793);
+    Trange        (200.0  619.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.212172;
+        B     4264.4697;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  599.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5542928;
+        D     -0.00093016;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.5;
+    }
+}
+surfaceTension
+{
+    A     0.063065882;
+    B     0;
+    Tc    922.34;
+    n     1.26904;
+    Tmin  200.0;
+    Tmax  599.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

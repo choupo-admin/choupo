@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-ethylmaleamic acid  (C6H9NO3, CAS 4166-67-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylmaleamicAcid;
+formula     C6H9NO3;
+CAS         4166-67-0;
+InChIKey    HBQGCOWNLUOCBU-UHFFFAOYSA-N;
+MW          143.142;      // g/mol
+Tc          798.07;      // K
+Pc          40.210;      // bar
+omega       0.9815;      // -
+Tb          590.59;      // K
+HvapTb      59254.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.999 0.69282 -0.0004889 1.3706e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(ethylamino)-4-oxidanylidene-but-2-enoic acid" "4-(ethylamino)-4-oxobut-2-enoic acid" "2-butenoic acid, 4-(ethylamino)-4-oxo-, (2z)-" "2-butenoic acid,4-(ethylamino)-4-oxo-, (2z)-" "2-butenoicacid, 4-(ethylamino)-4-oxo-, (z)-;maleamic acid, n-ethyl- (6ci,7ci,8ci);maleic acid ethylamide;n-ethylmaleamic acid;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -459330.0;      // J/mol ideal-gas
+    s_298     503.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-303580.0"; }
+}

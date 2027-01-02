@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-(2-ethoxyethoxy)ethyl) ethanedioate  (C14H26O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis22EthoxyethoxyEthylEthanedioate;
+formula     C14H26O8;
+InChIKey    AJMPIUPNAYZLHJ-UHFFFAOYSA-N;
+MW          322.354;      // g/mol
+Tc          890.33;      // K
+Pc          14.568;      // bar
+omega       1.1468;      // -
+Tb          717.98;      // K
+HvapTb      61002.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7255686  2238.6441  -116.173);
+    Trange        (260.0  738.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1449.366 -1.2180937 0.00037850319);
+    Trange        (260.0  718.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.034249  0.00127735  0);
+    Trange        (260.0  718.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.118637;
+        B     3029.3936;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  718.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7592324;
+        D     -0.00037898;
+        E     0;
+        Tmin  260.0;
+        Tmax  718.0;
+    }
+}
+surfaceTension
+{
+    A     0.060449847;
+    B     0;
+    Tc    1104.59;
+    n     1.64721;
+    Tmin  260.0;
+    Tmax  718.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.363863 1.4258493 -0.00073301128 1.0983557e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

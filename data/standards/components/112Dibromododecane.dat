@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,12-dibromododecane  (C12H24Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        112Dibromododecane;
+formula     C12H24Br2;
+CAS         3344-70-5;
+InChIKey    ZJJATABWMGVVRZ-UHFFFAOYSA-N;
+MW          328.132;      // g/mol
+Tc          793.82;      // K
+Pc          20.073;      // bar
+omega       0.8415;      // -
+Tb          606.74;      // K
+HvapTb      62877.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.428271  2192.3016  -111.026);
+    Trange        (290.0  626.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1640.0184 -1.2198047 0.00035112338);
+    Trange        (290.0  606.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6661913  0.00129842  0);
+    Trange        (290.0  606.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.397835;
+        B     2287.3528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  606.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9943582;
+        D     -0.00060659;
+        E     0;
+        Tmin  290.0;
+        Tmax  606.7;
+    }
+}
+surfaceTension
+{
+    A     0.056482219;
+    B     0;
+    Tc    933.44;
+    n     1.34253;
+    Tmin  290.0;
+    Tmax  606.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.053911 1.3916395 -0.00089117628 2.3247014e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -250434.0;      // J/mol ideal gas
+    s_298     736.491;      // J/(mol K) absolute
+    vaporisation { dH_298 90880.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 12; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,12-bis(bromanyl)dodecane" "dodecamethylene dibromide" "dodecane, 1,12-dibromo-" "alpha,omega-dibromododecane" "a,w-dibromododecane;" "agn-pc-04uhfj" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je201002j"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dithione, 6-methyl-  (C4H5N3S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDithione6Methyl;
+formula     C4H5N3S2;
+InChIKey    SMAXQSJQYFKAJD-UHFFFAOYSA-N;
+MW          159.225;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2226002  0.00142409  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

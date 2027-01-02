@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 3-bromobutyrate  (C5H9BrO2, CAS 21249-59-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl3Bromobutyrate;
+formula     C5H9BrO2;
+CAS         21249-59-2;
+InChIKey    WJYBMWHJTZBYSO-UHFFFAOYSA-N;
+MW          181.029;      // g/mol
+Tc          635.68;      // K
+Pc          38.293;      // bar
+omega       0.4927;      // -
+Tb          437.94;      // K
+HvapTb      40178.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.261 0.46814 -0.0002282 2.48e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3-bromanylbutanoate" "methyl 3-bromobutanoate" "3-bromobutyric acid methyl ester" "butanoic acid, 3-bromo-, methyl ester" "butanoic acid,3-bromo-, methyl ester" "butyric acid, 3-bromo-, methyl ester" "butyricacid, 3-bromo-, methyl ester (8ci);methyl 3-bromobutanoate;methyl3-bromobutyrate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442760.0;      // J/mol ideal-gas
+    s_298     443.56;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-307270.0"; }
+}

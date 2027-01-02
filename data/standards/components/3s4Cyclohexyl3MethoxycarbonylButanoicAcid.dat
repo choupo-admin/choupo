@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3s)-4-cyclohexyl-3-(methoxycarbonyl)butanoic acid  (C12H20O4, CAS 220497-69-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3s4Cyclohexyl3MethoxycarbonylButanoicAcid;
+formula     C12H20O4;
+CAS         220497-69-8;
+InChIKey    TYYNOKUMAOAVBK-JTQLQIEISA-N;
+MW          228.288;      // g/mol
+Tc          909.60;      // K
+Pc          23.496;      // bar
+omega       0.9652;      // -
+Tb          697.00;      // K
+HvapTb      66918.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.298 1.26782 -0.0006912 1.116e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s)-3-(cyclohexylmethyl)-4-methoxy-4-oxidanylidene-butanoic acid" "(s)-4-methoxy-3-cyclohexylmethyl-4-oxobutanoic acid" "butanedioic acid,2-(cyclohexylmethyl)-, 1-methyl ester, (2s)-" "butanedioicacid, (cyclohexylmethyl)-, 1-methyl ester, (2s)- (9ci);(s)-2-(cyclohexylmethyl)succinic acid-1-methyl ester;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -909520.0;      // J/mol ideal-gas
+    s_298     687.82;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-582110.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dispiro[2.0.2.2]octane  (C8H12, CAS 21426-37-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dispiro2022Octane;
+formula     C8H12;
+CAS         21426-37-9;
+InChIKey    KHCZAHBPHDGNJP-UHFFFAOYSA-N;
+MW          108.184;      // g/mol
+Tc          625.64;      // K
+Pc          44.563;      // bar
+omega       0.2689;      // -
+Tb          403.74;      // K
+HvapTb      30976.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-255.91 1.8364 -0.002239 1.036e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dispiro[2.0.2^{4}.2^{3}]octane" "dispiro(2.0.2.2)octane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   66930.0;      // J/mol ideal-gas
+    s_298     358.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=207560.0"; }
+}

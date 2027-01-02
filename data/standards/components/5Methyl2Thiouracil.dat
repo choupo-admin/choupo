@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-2-thiouracil  (C5H6N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl2Thiouracil;
+formula     C5H6N2OS;
+InChIKey    ZLAQATDNGLKIEV-UHFFFAOYSA-N;
+MW          142.176;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0743556  0.00153544  0);
+    Trange        (520.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

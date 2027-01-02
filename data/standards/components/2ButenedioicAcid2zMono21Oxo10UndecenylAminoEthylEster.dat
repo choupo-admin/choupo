@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butenedioic acid (2z)-, mono[2-[(1-oxo-10-undecenyl)amino]ethyl] ester  (C17H27NO5, CAS 75476-98-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButenedioicAcid2zMono21Oxo10UndecenylAminoEthylEster;
+formula     C17H27NO5;
+CAS         75476-98-1;
+InChIKey    PYWYRUGHEMNKNW-UHFFFAOYSA-N;
+MW          325.405;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.42 1.663 -0.0010156 2.2826e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group dCH2; count 1; } { group dCH; count 3; } { group CdO; count 1; } { group COOH; count 1; } { group COO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylidene-4-[2-(undec-10-enoylamino)ethoxy]but-2-enoic acid" "2-butenedioic acid (2z)-, 1-[2-[(1-oxo-10-undecen-1-yl)amino]ethyl] ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -878220.0;      // J/mol ideal-gas
+    s_298     978.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-433490.0"; }
+}

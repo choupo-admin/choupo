@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Amitraz  (C19H23N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        amitraz;
+formula     C19H23N3;
+InChIKey    QXAITBQSYVNQDR-UHFFFAOYSA-N;
+MW          293.414;      // g/mol
+Tc          940.03;      // K
+Pc          14.218;      // bar
+omega       0.8218;      // -
+Tb          736.24;      // K
+HvapTb      52474.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.222709  2046.6217  -100.046);
+    Trange        (360.0  756.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1353.8504 -1.072467 0.00031062084);
+    Trange        (360.0  736.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

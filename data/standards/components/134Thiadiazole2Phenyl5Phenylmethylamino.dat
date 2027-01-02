@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,4-Thiadiazole, 2-phenyl-5-phenylmethylamino-  (C15H13N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        134Thiadiazole2Phenyl5Phenylmethylamino;
+formula     C15H13N3S;
+InChIKey    RSVVSFGLTRDYOF-UHFFFAOYSA-N;
+MW          267.350;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1613.4656 -1.6128377 0.00060835953);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7341632  0.00120536  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.948412;
+        B     3548.4746;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.099233073;
+    B     0;
+    Tc    1153.85;
+    n     2.62724;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-iodophenyl)pyrrole  (C10H8IN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14IodophenylPyrrole;
+formula     C10H8IN;
+InChIKey    FMURNAZHVQDQQN-UHFFFAOYSA-N;
+MW          269.085;      // g/mol
+Tc          881.01;      // K
+Pc          37.823;      // bar
+omega       0.4514;      // -
+Tb          602.50;      // K
+HvapTb      56981.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2655986  2213.2056  -82.9532);
+    Trange        (370.0  622.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.673668;
+        B     2042.666;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  602.5;
+    }
+}
+surfaceTension
+{
+    A     0.066389397;
+    B     0;
+    Tc    926.92;
+    n     0.987808;
+    Tmin  370.0;
+    Tmax  602.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   288070.0;      // J/mol ideal gas
+    s_298     460.617;      // J/(mol K) absolute
+    vaporisation { dH_298 81052.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

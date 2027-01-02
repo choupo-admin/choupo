@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-ethyl-hexahydro-1,3-di(2-morpholinoethyl)-2,4,6-trioxo-5-phenyl-  (C24H34N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5EthylHexahydro13Di2Morpholinoethyl246Trioxo5Pheny;
+formula     C24H34N4O5;
+InChIKey    GEEYRGKURBFCRN-UHFFFAOYSA-N;
+MW          458.559;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7222075  0.00034411  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12431252;
+    B     0;
+    Tc    1153.85;
+    n     3.64744;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

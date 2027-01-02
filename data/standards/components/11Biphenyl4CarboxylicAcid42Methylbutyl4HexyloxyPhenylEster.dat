@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1,1'-biphenyl)-4-carboxylic acid, 4'-(2-methylbutyl)-, 4-(hexyloxy)phenyl ester  (C30H36O3, CAS 81367-71-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Biphenyl4CarboxylicAcid42Methylbutyl4HexyloxyPhenylEster;
+formula     C30H36O3;
+CAS         81367-71-7;
+InChIKey    MTNDUQQONLQZBU-HSZRJFAPSA-N;
+MW          444.615;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.973 2.32656 -0.00129828 2.352e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group ACH; count 12; } { group AC; count 5; } { group ACCH; count 1; } { group CH2O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group ACH; count 12; } { group AC; count 5; } { group ACCH; count 1; } { group CH2O; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-hexoxyphenyl) 4-[4-[(2r)-pentan-2-yl]phenyl]benzoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442130.0;      // J/mol ideal-gas
+    s_298     1039.83;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=92250.0"; }
+}

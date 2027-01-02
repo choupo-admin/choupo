@@ -1,0 +1,3 @@
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components    ( ethylAcetate water );

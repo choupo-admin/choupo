@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethametryn  (C11H21N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethametryn;
+formula     C11H21N5S;
+InChIKey    IKYICRRUVNIHPP-UHFFFAOYSA-N;
+MW          255.384;      // g/mol
+Tc          930.78;      // K
+Pc          20.908;      // bar
+omega       0.9144;      // -
+Tb          715.21;      // K
+HvapTb      52235.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2643375  1990.7758  -104.288);
+    Trange        (200.0  735.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1526.1107 -1.5937669 0.0005928587);
+    Trange        (200.0  715.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9311454  0.00097183  0);
+    Trange        (200.0  715.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+}

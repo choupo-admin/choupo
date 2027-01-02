@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hexanoylresorcinol  (C12H16O3, CAS 3144-54-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hexanoylresorcinol;
+formula     C12H16O3;
+CAS         3144-54-5;
+InChIKey    SKUFHZAEFGZSQK-UHFFFAOYSA-N;
+MW          208.257;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.406 1.34612 -0.00115422 4.1426e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2,4-bis(oxidanyl)phenyl]hexan-1-one" "1-(2,4-dihydroxyphenyl)hexan-1-on" "1-(2,4-dihydroxyphenyl)hexan-1-one" "2',4'-dihydroxyhexanophenone" "1-(2,4-dihydroxyphenyl)-1-hexanone" "1-hexanone, 1-(2,4-dihydroxyphenyl)-" "p344" "2 inverted exclamation marka,4 inverted exclamation marka-dihydroxyhexanophenone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -521680.0;      // J/mol ideal-gas
+    s_298     596.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-275590.0"; }
+}

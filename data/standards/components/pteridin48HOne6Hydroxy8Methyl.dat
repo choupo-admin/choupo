@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(8H)-one, 6-hydroxy-8-methyl-  (C7H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin48HOne6Hydroxy8Methyl;
+formula     C7H6N4O2;
+InChIKey    ZNUMMJQWSMWSTA-UHFFFAOYSA-N;
+MW          178.151;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.9749854 0.68014162 -0.00043674911 9.1756897e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

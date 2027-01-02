@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoro-N -[2-methyl-4-(phenylsulphonyl)phenyl]methanesulfonamide  (C14H12F3NO4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111TrifluoroN2Methyl4PhenylsulphonylPhenylMethanesulfonamide;
+formula     C14H12F3NO4S2;
+InChIKey    WHTBVLXUSXVMEV-UHFFFAOYSA-N;
+MW          379.367;      // g/mol
+Tb          745.10;      // K
+HvapTb      57462.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3696196  2093.0916  -122.882);
+    Trange        (420.0  765.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1948.9673 -1.9021145 0.00063563323);
+    Trange        (420.0  745.1);
+}
+surfaceTension
+{
+    A     0.070095928;
+    B     0;
+    Tc    1146.31;
+    n     1.95663;
+    Tmin  420.0;
+    Tmax  745.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

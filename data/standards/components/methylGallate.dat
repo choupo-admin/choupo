@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 3,4,5-trihydroxy-, methyl ester  (C8H8O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylGallate;
+formula     C8H8O5;
+CAS         99-24-1;
+InChIKey    FBSFWRHWHYMIOG-UHFFFAOYSA-N;
+MW          184.147;      // g/mol
+Tc          927.19;      // K
+Pc          69.099;      // bar
+omega       1.2965;      // -
+Tb          687.37;      // K
+HvapTb      73471.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.367657  2342.4534  -150.348);
+    Trange        (480.0  707.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1970.2511 -2.1193964 0.00076126849);
+    Trange        (480.0  687.4);
+}
+surfaceTension
+{
+    A     0.072274732;
+    B     0;
+    Tc    1057.49;
+    n     1.32989;
+    Tmin  480.0;
+    Tmax  687.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.64 1.09392 -0.00111708 4.517e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -821130.0;      // J/mol ideal-gas
+    s_298     491.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,4,5-tris(oxidanyl)benzoate" "methyl 3,4,5-trihydroxybenzoate" "gallic acid methyl ester" "methylgallate" "gallic acid, methyl ester" "benzoic acid, 3,4,5-trihydroxy-, methyl ester" "3,4,5-trihydroxybenzoic acid methyl ester" "methyl galloate" "gallincin" "m666" "3,4,5-trihydroxy-benzoic acid methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-645340.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

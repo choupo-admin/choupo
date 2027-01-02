@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C8H7ClO3  (C8H7ClO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        c8H7ClO3;
+formula     C8H7ClO3;
+InChIKey    ZOKLABLCKDZYOP-UHFFFAOYSA-N;
+MW          186.591;      // g/mol
+Tc          771.02;      // K
+Pc          43.511;      // bar
+omega       0.8467;      // -
+Tb          557.77;      // K
+HvapTb      56429.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5050638  2136.7365  -82.8716);
+    Trange        (200.0  577.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2278072  0.00136668  0);
+    Trange        (200.0  557.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.815153;
+        D     -0.0001807;
+        E     0;
+        Tmin  200.0;
+        Tmax  557.8;
+    }
+}
+surfaceTension
+{
+    A     0.066264659;
+    B     0;
+    Tc    858.11;
+    n     0.788741;
+    Tmin  200.0;
+    Tmax  557.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

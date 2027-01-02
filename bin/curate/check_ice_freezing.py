@@ -491,6 +491,8 @@ def main() -> int:
         "inertMode":       "does not participate in phase equilibrium",
         "noHfus":          "declares no enthalpy of fusion",
         "noTriplePoint":   "declares no fusion temperature",
+        "noVaporPressure_volatile":    "'vaporPressure'",
+        "noVaporPressure_nonvolatile": "has no vapour-pressure model",
     }
     for key, phrase in expected.items():
         got = d[key]["result"]
@@ -509,19 +511,6 @@ def main() -> int:
         if "Add `" not in got and "declare `" not in got:
             fail.append(f"the '{key}' refusal names no remedy -- it tells the "
                         "curator what is wrong and not what to write")
-
-    #  The unreachable one, reported rather than claimed.
-    nvp = d["noVaporPressure"]["result"]
-    if not nvp.startswith("refused at parse:"):
-        fail.append(
-            "a Component with NO vapour-pressure block was BUILT.  The third "
-            "fEffective guard was documented as unreachable-by-construction "
-            "because readFromDict refuses first; if that is no longer true, "
-            "the guard must be exercised rather than assumed.")
-    else:
-        notes.append("the no-vapour-pressure guard is unreachable from a "
-                     "parsed record (readFromDict refuses first) and is NOT "
-                     "exercised here")
 
     # ---- the extrapolation must be ANNOUNCED, not swallowed ----------------
     if "[psat]" not in raw or "268.15" not in raw:

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl t-butylmalonate  (C11H20O4, CAS 759-24-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylTButylmalonate;
+formula     C11H20O4;
+CAS         759-24-0;
+InChIKey    RJNICNBRGVKNSR-UHFFFAOYSA-N;
+MW          216.277;      // g/mol
+Tc          750.23;      // K
+Pc          19.983;      // bar
+omega       0.7080;      // -
+Tb          564.05;      // K
+HvapTb      53210.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.552 1.071 -0.0005604 7.69e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2-tert-butylpropanedioate" "diethyl tert-butylmalonate" "diethyl (1,1-dimethylethyl)malonate" "diethyl 2-tert-butylmalonate" "2-tert-butyl-propanedioic acid diethyl ester" "propanedioic acid,2-(1,1-dimethylethyl)-, 1,3-diethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -918960.0;      // J/mol ideal-gas
+    s_298     638.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-578600.0"; }
+}

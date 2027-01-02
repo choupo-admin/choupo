@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-Dibuty]-2-thiourea  (C9H20N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibuty2Thiourea;
+formula     C9H20N2S;
+InChIKey    OVRQXQSDQWOJIL-UHFFFAOYSA-N;
+MW          188.333;      // g/mol
+Tb          554.57;      // K
+HvapTb      56918.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5432431  2129.8588  -85.1832);
+    Trange        (340.0  574.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1255.946 -1.0461664 0.00032986784);
+    Trange        (340.0  554.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

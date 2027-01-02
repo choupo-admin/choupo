@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Iodopropane  (C3H7I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Iodopropane;
+formula     C3H7I;
+CAS         75-30-9;
+InChIKey    FMKOJHQHASLBPH-UHFFFAOYSA-N;
+MW          169.993;      // g/mol
+Tc          584.62;      // K
+Pc          43.283;      // bar
+omega       0.1845;      // -
+Tb          368.87;      // K
+HvapTb      33662.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1359965  1320.1333  -49.2489);
+    Trange        (200.0  388.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2186.7681 -1.9985123 0.00074052335);
+    Trange        (200.0  368.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6894086  0.00080322  0);
+    Trange        (200.0  368.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.393437;
+        B     927.46527;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9513706;
+        D     -0.00188317;
+        E     0;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+surfaceTension
+{
+    A     0.085484945;
+    B     0;
+    Tc    584.62;
+    n     1.56297;
+    Tmin  200.0;
+    Tmax  368.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.17 0.33374 -0.000224 6.39e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33660.0;      // J/mol ideal-gas
+    s_298     318.95;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-iodanylpropane" "isopropyl iodide" "propane, 2-iodo-" "2-propyl iodide" "sec-propyl iodide" "2-iodo-propane" "1-jodpropan" "2-jodpropan" "agn-pc-00px22" "u140" "1-methylethyliodide;2-propyl iodide;isopropyl iodide;sec-propyl iodide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=30060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

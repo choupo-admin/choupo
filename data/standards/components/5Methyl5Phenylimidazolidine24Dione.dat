@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-5-phenylimidazolidine-2,4-dione  (C10H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl5Phenylimidazolidine24Dione;
+formula     C10H10N2O2;
+InChIKey    JNGWGQUYLVSFND-UHFFFAOYSA-N;
+MW          190.202;      // g/mol
+Tc          955.62;      // K
+Pc          44.326;      // bar
+omega       0.7321;      // -
+Tb          678.93;      // K
+HvapTb      72981.4;      // J/mol
+Tm          471.90;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3706371  2303.805  -151.134);
+    Trange        (471.9  698.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3519256  0.00149569  0);
+    Trange        (471.9  678.9);
+}
+surfaceTension
+{
+    A     0.064858395;
+    B     0;
+    Tc    1044.51;
+    n     1.25884;
+    Tmin  471.9;
+    Tmax  678.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.06.024"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

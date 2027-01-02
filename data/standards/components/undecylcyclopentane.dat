@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Undecylcyclopentane  (C16H32)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecylcyclopentane;
+formula     C16H32;
+CAS         6785-23-5;
+InChIKey    FIWKORYTHDYMGF-UHFFFAOYSA-N;
+MW          224.432;      // g/mol
+Tc          752.18;      // K
+Pc          15.093;      // bar
+omega       0.6680;      // -
+Tb          575.55;      // K
+HvapTb      54691.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0117748  1860.9512  -111.02);
+    Trange        (200.0  595.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1064.3216 -0.934226 0.00031571636);
+    Trange        (200.0  575.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7044437  0.00140334  0);
+    Trange        (200.0  575.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.346672;
+        B     2057.4824;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  575.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5942882;
+        D     -0.00130244;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.6;
+    }
+}
+surfaceTension
+{
+    A     0.054270088;
+    B     0;
+    Tc    885.47;
+    n     1.55741;
+    Tmin  200.0;
+    Tmax  575.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.05116 1.6462833 -0.0010366062 2.6537033e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -313321.5;      // J/mol ideal gas
+    s_298     728.865;      // J/(mol K) absolute
+    vaporisation { dH_298 90441.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopentane, undecyl-" "undecane, 1-cyclopentyl-" "n-undecylcyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

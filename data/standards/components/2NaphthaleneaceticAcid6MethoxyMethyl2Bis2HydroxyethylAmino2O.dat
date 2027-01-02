@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthaleneacetic acid, 6-methoxy-α-methyl-, 2-[bis(2-hydroxyethyl)amino]-2-oxoethyl ester  (C20H25NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthaleneaceticAcid6MethoxyMethyl2Bis2HydroxyethylAmino2O;
+formula     C20H25NO6;
+InChIKey    FZLRPSHQNAHYAG-UHFFFAOYSA-N;
+MW          375.421;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1930.0747 -2.3295707 0.0010165064);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.17866701;
+    B     0;
+    Tc    1153.85;
+    n     4.04613;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

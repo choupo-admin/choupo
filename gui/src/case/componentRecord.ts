@@ -225,6 +225,7 @@ export function readComponentRecord(raw: string): ComponentRecord | null {
   const cpLiq = dict(j.liquidHeatCapacity);
   const therm = dict(j.standardThermochemistry);
   const visc = dict(j.liquidViscosity);
+  const rho = dict(j.liquidDensity);
   const tc = num(j.Tc);
   const pc = num(j.Pc);
   const nonvolatile = j.role === "nonvolatile";
@@ -243,8 +244,9 @@ export function readComponentRecord(raw: string): ComponentRecord | null {
       vp !== null ? `${modelOf(vp)}${trange(vp)}` : "",
       nonvolatile ? "not applicable — declared `role nonvolatile`" : "VLE, flash, distillation"),
     cap("vliq", "Liquid molar volume",
-      num(j.Vliq) !== null,
-      num(j.Vliq) !== null ? `${num(j.Vliq)} m³/mol` : "",
+      num(j.Vliq) !== null || rho !== null,
+      [num(j.Vliq) !== null ? `${num(j.Vliq)} m³/mol` : "",
+        rho !== null ? `density ${modelOf(rho)}${trange(rho)}` : ""].filter(Boolean).join(" · "),
       "pump work, liquid density"),
     cap("cpIdealGas", "Ideal-gas heat capacity",
       cpIg !== null,

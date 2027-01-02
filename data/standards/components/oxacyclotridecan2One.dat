@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dodecanolactone  (C12H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxacyclotridecan2One;
+formula     C12H22O2;
+CAS         947-05-7;
+InChIKey    DQGSJTVMODPFBK-UHFFFAOYSA-N;
+MW          198.306;      // g/mol
+Tc          789.51;      // K
+Pc          24.950;      // bar
+omega       0.4753;      // -
+Tb          561.79;      // K
+HvapTb      54324.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2436047  1997.6005  -90.4252);
+    Trange        (200.0  581.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1174.7074 -0.68132897 0.00016439512);
+    Trange        (200.0  561.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.393889  0.0017109  0);
+    Trange        (200.0  561.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.49465;
+        B     2573.8779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.716141;
+        D     -0.0007529;
+        E     0;
+        Tmin  200.0;
+        Tmax  561.8;
+    }
+}
+surfaceTension
+{
+    A     0.056481473;
+    B     0;
+    Tc    864.30;
+    n     0.955712;
+    Tmin  200.0;
+    Tmax  561.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.76 1.1896 -0.0004388 -3.72e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -564430.0;      // J/mol ideal-gas
+    s_298     786.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxacyclotridecan-2-one" "dodecanolactone" "2-oxacyclotridecan-1-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-288550.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

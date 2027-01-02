@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-benzyladenine  (C12H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Benzyladenine;
+formula     C12H11N5;
+InChIKey    NWBJYWHLCVSVIJ-UHFFFAOYSA-N;
+MW          225.255;      // g/mol
+Tm          503.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8019222  0.00097608  0);
+    Trange        (503.1  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.12.002"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypropyl methacrylate  (C7H12O4, CAS 5919-74-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydroxypropylMethacrylate;
+formula     C7H12O4;
+CAS         5919-74-4;
+InChIKey    QRIMLDXJAPZHJE-UHFFFAOYSA-N;
+MW          160.169;      // g/mol
+Tc          768.42;      // K
+Pc          36.910;      // bar
+omega       1.4409;      // -
+Tb          598.46;      // K
+HvapTb      70963.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.152 0.66782 -0.0003516 5.33e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group OH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group OH_p; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)propyl 2-methylprop-2-enoate" "glyceryl methacrylate" "2-propenoic acid, 2-methyl-, 2,3-dihydroxypropyl ester" "polyglycerylmethacrylate" "2,4-dihydroxypropyl methacrylate" "2-propenoic acid, 2-methyl-, 2,3-dihydroxypropyl ester, homopolymer" "2,3-dihydroxypropyl 2-methylprop-2-enoate" "2-methyl-2-propenoic acid, 2,3-dihydroxypropyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -699190.0;      // J/mol ideal-gas
+    s_298     563.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-499100.0"; }
+}

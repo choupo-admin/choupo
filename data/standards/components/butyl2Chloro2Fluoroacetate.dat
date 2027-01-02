@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl 2-chloro-2-fluoroacetate  (C6H10ClFO2, CAS 368-34-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyl2Chloro2Fluoroacetate;
+formula     C6H10ClFO2;
+CAS         368-34-3;
+InChIKey    KXGUVXPIYLHEBH-UHFFFAOYSA-N;
+MW          168.592;      // g/mol
+Tc          606.87;      // K
+Pc          28.812;      // bar
+omega       0.5359;      // -
+Tb          431.36;      // K
+HvapTb      39537.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (40.143 0.54352 -0.000248 1.72e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group COO; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group F; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl 2-chloranyl-2-fluoranyl-ethanoate" "butyl chlorofluoroacetate" "aceticacid, chlorofluoro-, butyl ester (8ci,9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701580.0;      // J/mol ideal-gas
+    s_298     496.6;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-519910.0"; }
+}

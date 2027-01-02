@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2,2,2-trichloroethyl)-, ethyl ester  (C10H15Cl3O2, CAS 60066-84-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropanecarboxylicAcid22Dimethyl3222TrichloroethylEthylE;
+formula     C10H15Cl3O2;
+CAS         60066-84-4;
+InChIKey    BFRKWUSVYDWEBX-UHFFFAOYSA-N;
+MW          273.578;      // g/mol
+Tc          808.17;      // K
+Pc          21.513;      // bar
+omega       0.5854;      // -
+Tb          593.32;      // K
+HvapTb      55264.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.948 1.43506 -0.0013006 4.905e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CCl3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CCl3; count 1; } { group COO; count 1; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,2-dimethyl-3-[2,2,2-tris(chloranyl)ethyl]cyclopropane-1-carboxylate" "ethyl 2,2-dimethyl-3-(2,2,2-trichloroethyl)cyclopropanecarboxylate" "cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2,2,2-trichloroethyl)-, ethyl ester, (1r,3r)-rel-" "ethyl 2,2-dimethyl-3-(2,2,2-trichloroethyl)cyclopropane-1-carboxylate" "ethyl trans-3-(2,2,2-trichloroethyl)-2,2-dimethyl-cyclopropane-1-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -575620.0;      // J/mol ideal-gas
+    s_298     552.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-270160.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alcohols, c16-20, ethoxylated propoxylated  (C18H38O, CAS 73049-34-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alcoholsC1620EthoxylatedPropoxylated;
+formula     C18H38O;
+CAS         73049-34-0;
+InChIKey    QGFMFMPFLWUUIH-UHFFFAOYSA-N;
+MW          270.501;      // g/mol
+Tc          793.76;      // K
+Pc          11.390;      // bar
+omega       0.8372;      // -
+Tb          633.86;      // K
+HvapTb      58072.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.026 1.65064 -0.0008444 1.482e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethoxyhexadecane" "hexadecane, 1-ethoxy-" "alcohols, c16-2o, ethoxylated propoxylated" "(c16-c20)alcohols, ethoxylated and propoxylated" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -547070.0;      // J/mol ideal-gas
+    s_298     868.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-4320.0"; }
+}

@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hydroxybenzoic acid  (C7H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxybenzoicAcid;
+formula     C7H6O3;
+CAS         99-06-9;
+InChIKey    IJFXRHURBJZNAO-UHFFFAOYSA-N;
+MW          138.122;      // g/mol
+Tc          853.34;      // K
+Pc          57.305;      // bar
+omega       0.9026;      // -
+Tb          610.72;      // K
+HvapTb      75873.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9402117  2291.5722  -146.324);
+    Trange        (480.0  630.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1786.0918 -1.6208251 0.0005222121);
+    Trange        (480.0  610.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9742313  0.00163774  0);
+    Trange        (480.0  610.7);
+}
+surfaceTension
+{
+    A     0.060118709;
+    B     0;
+    Tc    939.57;
+    n     0.688754;
+    Tmin  480.0;
+    Tmax  610.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.7 0.7953 -0.00071716 2.587e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -478860.0;      // J/mol ideal-gas
+    s_298     401.85;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-oxidanylbenzoic acid" "m-hydroxybenzoic acid" "3-carboxyphenol" "m-salicylic acid" "benzoic acid, 3-hydroxy-" "benzoic acid, m-hydroxy-" "m-hba" "3-hydroxybenzoes" "acido m-idrossibenzoico" "3-hydroxy benzoic acid" "meta-hydroxybenzoic acid" "kyselina 3-hydroxybenzoova" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-378060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

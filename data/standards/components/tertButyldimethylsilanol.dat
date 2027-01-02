@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyldimethylsilanol  (C6H16OSi, CAS 18173-64-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButyldimethylsilanol;
+formula     C6H16OSi;
+CAS         18173-64-3;
+InChIKey    FGWRMMTYIZKYMA-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          132.278;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group C; count 1; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tert-butyl-dimethyl-oxidanyl-silane" "tert-butyl(dimethyl)silanol" "tert-butyl-hydroxy-dimethylsilane" "agn-pc-0cibr4" "silanol, (1,1-dimethylethyl)dimethyl-" "silanol,1-(1,1-dimethylethyl)-1,1-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

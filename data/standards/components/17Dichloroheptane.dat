@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-dichloroheptane  (C7H14Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        17Dichloroheptane;
+formula     C7H14Cl2;
+CAS         821-76-1;
+InChIKey    PSEMXLIZFGUOGC-UHFFFAOYSA-N;
+MW          169.089;      // g/mol
+Tc          699.78;      // K
+Pc          25.925;      // bar
+omega       0.4693;      // -
+Tb          495.75;      // K
+HvapTb      49719.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5132798  1922.8089  -69.1772);
+    Trange        (200.0  515.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1331.6047 -0.98472407 0.00029559972);
+    Trange        (200.0  495.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2416661  0.00119244  0);
+    Trange        (200.0  495.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.585473;
+        B     1679.0256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  495.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6840454;
+        D     -0.00119533;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.8;
+    }
+}
+surfaceTension
+{
+    A     0.057864096;
+    B     0;
+    Tc    762.69;
+    n     1.12215;
+    Tmin  200.0;
+    Tmax  495.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.225584 0.82003576 -0.00052807622 1.4060086e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242315.0;      // J/mol ideal gas
+    s_298     512.117;      // J/(mol K) absolute
+    vaporisation { dH_298 62414.8; }
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,7-bis(chloranyl)heptane" "heptane, 1,7-dichloro-" "heptane,7-dichloro-" "heptamethylene chloride" "heptamethylene dichloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

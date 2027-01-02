@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(N,N-Dimethylcarbamoyl)-5-fluorouracil  (C7H8FN3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NNDimethylcarbamoyl5Fluorouracil;
+formula     C7H8FN3O3;
+InChIKey    WMGRASJOZJGTSP-UHFFFAOYSA-N;
+MW          201.157;      // g/mol
+Tc          898.99;      // K
+Pc          49.524;      // bar
+omega       1.1186;      // -
+Tb          666.95;      // K
+HvapTb      64513.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0787452  2189.9301  -129.289);
+    Trange        (200.0  687.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1885.2393 -2.093283 0.00082681618);
+    Trange        (200.0  667.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

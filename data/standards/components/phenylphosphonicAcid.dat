@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphonic acid  (C6H7O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphonicAcid;
+formula     C6H7O3P;
+InChIKey    QLZHNIAADXEJJP-UHFFFAOYSA-N;
+MW          158.093;      // g/mol
+Tb          633.54;      // K
+HvapTb      71795.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6349183  2293.5478  -138.085);
+    Trange        (440.0  653.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

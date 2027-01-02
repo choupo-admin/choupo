@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyric acid N, N -diethylamide  (C8H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylbutanamide;
+formula     C8H17NO;
+CAS         1114-76-7;
+InChIKey    CDQSTBHGKNNPSY-UHFFFAOYSA-N;
+MW          143.230;      // g/mol
+Tc          682.88;      // K
+Pc          26.986;      // bar
+omega       0.5874;      // -
+Tb          492.28;      // K
+HvapTb      48639.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3354271  1788.1562  -79.284);
+    Trange        (200.0  512.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1155.3191 -1.0212517 0.00035513857);
+    Trange        (200.0  492.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2393983  0.00143216  0);
+    Trange        (200.0  492.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.762642;
+        B     1604.4474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  492.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.423157;
+        D     -0.0015934;
+        E     0;
+        Tmin  200.0;
+        Tmax  492.3;
+    }
+}
+surfaceTension
+{
+    A     0.058467727;
+    B     0;
+    Tc    757.35;
+    n     1.37444;
+    Tmin  200.0;
+    Tmax  492.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.220054 0.87342556 -0.00051990421 1.1814591e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -253500.0;      // J/mol ideal-gas
+    s_298     510.39;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethylbutyramide" "butanamide, n,n-diethyl-" "n,n-diethyl-n-butyramide" "nn-diethylbutyramide" "butanamide,n-diethyl-" "butyramide,n-diethyl-" "butanamide,n,n-diethyl-" "butyramide, n,n-diethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

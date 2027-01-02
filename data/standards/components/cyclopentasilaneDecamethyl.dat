@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopentasilane,decamethyl-  (C10H30Si5, CAS 13452-92-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentasilaneDecamethyl;
+formula     C10H30Si5;
+CAS         13452-92-1;
+InChIKey    VGLVSMNWXDHPHX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          290.775;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 10; } { group Si; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4,5,5-decamethyl-1,2,3,4,5-pentasilolane" "decamethylpentasilolane" "1,1,2,2,3,3,4,4,5,5-decamethylpentasilolane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

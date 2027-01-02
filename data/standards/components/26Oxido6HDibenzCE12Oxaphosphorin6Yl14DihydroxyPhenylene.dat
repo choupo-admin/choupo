@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(6-oxido-6H-dibenz[c,e][1,2]oxaphosphorin-6-yl)-1,4-dihydroxy phenylene  (C18H13O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Oxido6HDibenzCE12Oxaphosphorin6Yl14DihydroxyPhenylene;
+formula     C18H13O4P;
+InChIKey    KMRIWYPVRWEWRG-UHFFFAOYSA-N;
+MW          324.272;      // g/mol
+Tm          524.07;      // K
+surfaceTension
+{
+    A     0.10251295;
+    B     0;
+    Tc    1153.85;
+    n     2.75439;
+    Tmin  524.1;
+    Tmax  554.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je700404u"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

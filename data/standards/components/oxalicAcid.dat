@@ -77,6 +77,7 @@ uniquac
 groups
 {
     unifac ( { group COOH; count 2; } );
+    unifacDortmund ( { group COOH; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 solubilityParameter 35980;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
 
@@ -91,6 +92,8 @@ source
     importedBy    "chemsep_to_choupo";
     review        { state pending; reviewer unassigned; }
 }
+
+InChIKey    MUBZPKHOEPUJKR-UHFFFAOYSA-N;
 
 provenance
 {

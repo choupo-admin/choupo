@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: stigmastenyl maleate  (C33H52O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        stigmastenylMaleate;
+formula     C33H52O4;
+InChIKey    LFBTZAVLRCUNGN-DDKZRUJJSA-N;
+MW          512.775;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9944299  -0.00041525  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.065170673;
+    B     0;
+    Tc    1153.85;
+    n     2.75579;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

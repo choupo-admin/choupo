@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hydroxybenzo[a]pyrene  (C20H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoAPyren3Ol;
+formula     C20H12O;
+CAS         13345-21-6;
+InChIKey    SPUUWWRWIAEPDB-UHFFFAOYSA-N;
+MW          268.315;      // g/mol
+surfaceTension
+{
+    A     0.070942589;
+    B     0;
+    Tc    1153.85;
+    n     1.76756;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-138.53 1.8614 -0.00180304 6.907e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   287500.0;      // J/mol ideal-gas
+    s_298     398.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 11; } { group dC_ring; count 9; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-hydroxybenzo(a)pyrene" "3-hydroxybenzo[a]pyrene" "benzo(a)pyren-3-ol" "bp-3-hydroxy" "8-hydroxy-3,4-benzpyrene" "benzo(a)pyrene, 3-hydroxy-" "3-hydroxy benzopyrene" "benzo[def]chrysen-3-ol" "3-hydroxy benzo[a]pyrene" "benzo[pqr]tetraphen-3-ol" "3-hydroxy-3,4-benzo[a]pyrene" "3-hydroxy-3,4-benzo[a]pyrene;3-hydroxybenzo[a]pyrene; 3-hydroxybenzopyrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=467260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

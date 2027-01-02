@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Harmalol  (C12H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        harmalol;
+formula     C12H12N2O;
+InChIKey    RHVPEFQDYMMNSY-UHFFFAOYSA-N;
+MW          200.241;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7382102  0.00076206  0);
+    Trange        (490.0  550.0);
+}
+surfaceTension
+{
+    A     0.077655763;
+    B     0;
+    Tc    1153.85;
+    n     1.95101;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

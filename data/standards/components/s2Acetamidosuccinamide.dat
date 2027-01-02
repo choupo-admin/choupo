@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-acetamidosuccinamide  (C6H11N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s2Acetamidosuccinamide;
+formula     C6H11N3O3;
+InChIKey    OANWRLMVAWRMEK-BYPYZUCNSA-N;
+MW          173.172;      // g/mol
+Tc          976.35;      // K
+Pc          46.277;      // bar
+omega       1.2962;      // -
+Tb          740.78;      // K
+HvapTb      74915.5;      // J/mol
+Tm          517.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1049305  2356.4341  -165.927);
+    Trange        (517.0  760.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2006.03.015"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

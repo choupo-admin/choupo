@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine  (CH5N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanidine;
+formula     CH5N3;
+InChIKey    ZRALSGWEFCBTJO-UHFFFAOYSA-N;
+MW          59.072;      // g/mol
+Tb          526.46;      // K
+HvapTb      59734.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0319786  2244.067  -79.9874);
+    Trange        (370.0  546.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

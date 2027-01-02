@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-N,N-bis(trifluoromethyl)ethynylamine  (C4BrF6N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2BromoNNBisTrifluoromethylEthynylamine;
+formula     C4BrF6N;
+InChIKey    MTTYLNIKJVFRCD-UHFFFAOYSA-N;
+MW          255.943;      // g/mol
+Tb          349.11;      // K
+HvapTb      32289.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0519683  1183.0756  -56.7186);
+    Trange        (200.0  369.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0689961  0.00144357  0);
+    Trange        (200.0  349.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.029856;
+        B     1052.5935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6625912;
+        D     -0.00340174;
+        E     0;
+        Tmin  200.0;
+        Tmax  349.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

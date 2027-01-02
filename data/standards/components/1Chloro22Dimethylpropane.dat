@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2,2-dimethylpropane  (C5H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro22Dimethylpropane;
+formula     C5H11Cl;
+CAS         753-89-9;
+InChIKey    JEKYMVBQWWZVHO-UHFFFAOYSA-N;
+MW          106.593;      // g/mol
+Tc          544.76;      // K
+Pc          33.960;      // bar
+omega       0.2248;      // -
+Tb          356.00;      // K
+HvapTb      31778.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9579045  1192.6333  -54.2392);
+    Trange        (260.0  376.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1218.308 -1.3245714 0.00055742073);
+    Trange        (260.0  356.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.759975  0.00148718  0);
+    Trange        (260.0  356.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.797806;
+        B     988.74426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  356.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6106826;
+        D     -0.00218332;
+        E     0;
+        Tmin  260.0;
+        Tmax  356.0;
+    }
+}
+surfaceTension
+{
+    A     0.06313977;
+    B     0;
+    Tc    547.70;
+    n     1.33994;
+    Tmin  260.0;
+    Tmax  356.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.123088 0.59570044 -0.00038492622 1.0407697e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -186941.0;      // J/mol ideal gas
+    s_298     357.766;      // J/(mol K) absolute
+    vaporisation { dH_298 34116.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-2,2-dimethyl-propane" "neopentyl chloride" "propane, 1-chloro-2,2-dimethyl-" "2,2-dimethylpropyl chloride" "propane,1-chloro-2,2-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

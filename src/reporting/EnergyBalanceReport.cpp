@@ -169,6 +169,27 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
 
 
     const auto units = reporting::resolveUnits(topo, ctx.result);
+    //  A COMPONENT ON AN ASSUMED ENTHALPY DATUM IS SAID HERE (2026-12-26):
+    //  its h is a stipulated constant (0 for the pure liquid at 298.15 K) plus
+    //  its sensible leg; the flowsheet refused any unit that changed its
+    //  amount, so the constant cancels from every row and from the plant
+    //  boundary.  Nothing is said when no component carries one.
+    std::string assumedNames;
+    for (std::size_t i = 0; i < ctx.thermo.n(); ++i)
+        if (ctx.thermo.comp(i).hasAssumedEnthalpyDatum())
+            assumedNames += (assumedNames.empty() ? "" : ", ")
+                          + ctx.thermo.comp(i).name();
+    const std::string assumedSentence = assumedNames.empty() ? std::string()
+        : "'" + assumedNames + "' priced on an ASSUMED enthalpy datum (origin"
+          " assumed: h = 0 for the pure liquid at 298.15 K, plus its liquid Cp);"
+          " conserved in every unit (the flowsheet checks it), so the constant"
+          " cancels from every row and from the plant boundary";
+    if (!assumedSentence.empty())
+    {
+        std::cout << "  [report] energyBalance: " << assumedSentence << "\n";
+        AdvisoryLog::instance().add("validity", "warning",
+            "assumed enthalpy datum " + assumedNames, assumedSentence);
+    }
     int naCount = 0, gapCount = 0;
     //  TWO PASSES, and the reason is the ledger's, not this report's: the
     //  model-boundary verdict is taken on ONE normalization over the whole
@@ -958,6 +979,8 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
     ctx.result.energyClosures = ledger;
 
     // Breakdown: each unit's individual declared energy items.
+    if (!assumedSentence.empty())
+        f << "\n# assumed enthalpy datum: " << assumedSentence << "\n";
     f << "\n# declared energy items (kW)\nunit,item,value\n";
     for (const auto& u : units)
     {

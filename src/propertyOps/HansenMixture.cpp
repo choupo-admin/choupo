@@ -201,7 +201,8 @@ int HansenMixture::run(const DictPtr& dict,
             //  route, not of the datum); bare Rackett would be an estimate under a volume fraction
             const auto vRoute = thermo.liquidVolumeRouteOf(idx);
             if (vRoute != ThermoPackage::LiquidVolumeRoute::anchoredRackett
-                && vRoute != ThermoPackage::LiquidVolumeRoute::flatVliq)
+                && vRoute != ThermoPackage::LiquidVolumeRoute::flatVliq
+                && vRoute != ThermoPackage::LiquidVolumeRoute::recordLaw)
             refuse("solvent '" + nm + "' declares no liquid molar volume"
                    " (Vliq) -- the volume-fraction rule and the mole"
                    " fractions of the phase check both need it.");

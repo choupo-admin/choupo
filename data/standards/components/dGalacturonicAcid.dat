@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-galacturonic acid  (C6H10O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGalacturonicAcid;
+formula     C6H10O7;
+CAS         685-73-4;
+InChIKey    IAJILQKETJEXLJ-RSJOWCBRSA-N;
+MW          194.139;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2570.3315 -3.6626884 0.0016800707);
+    Trange        (460.0  550.0);
+}
+surfaceTension
+{
+    A     0.16305286;
+    B     0;
+    Tc    1153.85;
+    n     2.78361;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.421894 0.61924379 -0.00024501353 -7.4079809e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1233060.0;      // J/mol ideal-gas
+    s_298     626.93;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 4; } { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 4; } { group CHO; count 1; } { group COOH; count 1; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 4; } { group OH; count 4; } { group OdCH_al; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3r,4s,5r)-2,3,4,5-tetrakis(oxidanyl)-6-oxidanylidene-hexanoic acid" "(2s,3r,4s,5r)-2,3,4,5-tetrahydroxy-6-oxohexanoic acid" "galacturonic acid, d-" "d-galactopyranuronic acid" "dgu" "dl-galacturonic acid" "aldehydo-d-galacturonic acid" "d-galacturonic acid, homopolymer" "d-galactopyranuronic acid;d-galacturonate" "594208b9-401c-4893-9727-674a8b6d6a89" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1000830.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

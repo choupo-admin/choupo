@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,5-triphenyl-1H-imidazole  (C21H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        245Triphenyl1HImidazole;
+formula     C21H16N2;
+InChIKey    RNIPJYFZGXJSDD-UHFFFAOYSA-N;
+MW          296.373;      // g/mol
+Tm          549.35;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.606817;
+        B     3611.5186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  549.4;
+        Tmax  579.4;
+    }
+}
+surfaceTension
+{
+    A     0.06547394;
+    B     0;
+    Tc    1153.85;
+    n     1.93741;
+    Tmin  549.4;
+    Tmax  579.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2007.02.005 doi:10.1016/j.tca.2012.04.032"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

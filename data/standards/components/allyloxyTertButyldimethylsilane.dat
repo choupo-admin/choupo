@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyloxy-tert-butyldimethylsilane  (C9H20OSi, CAS 105875-75-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyloxyTertButyldimethylsilane;
+formula     C9H20OSi;
+CAS         105875-75-0;
+InChIKey    DHWVPYLVNAKSEU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          172.343;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tert-butyl-dimethyl-prop-2-enoxy-silane" "allyloxy-t-butyldimethylsilane" "(allyloxy)(tert-butyl)dimethylsilane" "allyloxy(tert-butyl)dimethylsilane" "silane, (1,1-dimethylethyl)dimethyl(2-propenyloxy)-" "tert-butyl-dimethyl-prop-2-enoxysilane" "allyl oxy-tert butyl dimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

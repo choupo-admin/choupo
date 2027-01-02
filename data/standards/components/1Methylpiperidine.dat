@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-methylpiperidine  (C6H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylpiperidine;
+formula     C6H13N;
+CAS         626-67-5;
+InChIKey    PAMIQIKDUOTOBW-UHFFFAOYSA-N;
+MW          99.177;      // g/mol
+Tc          581.50;      // K
+Pc          36.600;      // bar
+omega       0.2352;      // -
+Tb          378.46;      // K
+HvapTb      33133.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7521826  1161.6376  -68.3986);
+    Trange        (200.0  398.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1102.0208 -1.1013718 0.00043794291);
+    Trange        (200.0  378.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5832829  0.0020706  0);
+    Trange        (200.0  378.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.014409;
+        B     1118.9081;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  378.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4136092;
+        D     -0.00222434;
+        E     0;
+        Tmin  200.0;
+        Tmax  378.5;
+    }
+}
+surfaceTension
+{
+    A     0.078534557;
+    B     0;
+    Tc    581.50;
+    n     1.46612;
+    Tmin  200.0;
+    Tmax  378.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.95265 0.63059882 -0.0003937002 9.7947913e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18820.0;      // J/mol ideal-gas
+    s_298     397.74;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylpiperidine" "piperidine, 1-methyl-" "methylpiperidine" "1-methylpiperidine solution" "n-methylpiperidin" "lk 20" "n-methyl piperidine" "1-methyl-piperidine" "1-methylpiperidine;" "17874-59-8 (hydrochloride)" "s724" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.6b00576"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.05.001 doi:10.1021/je200093f"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je5008444"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=154680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

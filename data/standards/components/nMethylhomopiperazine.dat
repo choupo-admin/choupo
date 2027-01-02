@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexahydro-1-methyl-1H-1,4-diazepine  (C6H14N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylhomopiperazine;
+formula     C6H14N2;
+CAS         4318-37-0;
+InChIKey    FXHRAKUEZPSMLJ-UHFFFAOYSA-N;
+MW          114.192;      // g/mol
+Tc          646.97;      // K
+Pc          42.552;      // bar
+omega       0.3754;      // -
+Tb          430.80;      // K
+HvapTb      39378.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9598141  1410.7079  -74.0307);
+    Trange        (200.0  450.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1216.806 -1.1456387 0.00042689242);
+    Trange        (200.0  430.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9353518  0.00168201  0);
+    Trange        (200.0  430.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.14397;
+        B     1787.5408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5566792;
+        D     -0.00130784;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.8;
+    }
+}
+surfaceTension
+{
+    A     0.06004761;
+    B     0;
+    Tc    662.77;
+    n     1.02375;
+    Tmin  200.0;
+    Tmax  430.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.88 0.83292 -0.000491 1.025e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   12830.0;      // J/mol ideal-gas
+    s_298     411.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group CH3N; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-1,4-diazepane" "n-methyl homopiperazine" "1-methylhomopiperazine" "1h-1,4-diazepine, hexahydro-1-methyl-" "hexahydro-1-methyl-1h-1,4-diazepine" "1-methyl-1,4-diazaperhydroepine" "agn-pc-0cq738" "ht471" "4318-37-0 1-methyl-1,4-diazepane" "1-methyl-1,4-diazepane;n-methyl-homopiperazine;1-methylhomopiperazine;n-methylhomopiperazinen-methyl-1,4-diazacycloheptane;hexahydro-1-methyl-1h-1,4-diazepine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=230290.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-deoxy-.alpha.-L-mannopyranose  (C6H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6DeoxyAlphaLMannopyranose;
+formula     C6H12O5;
+InChIKey    SHZGCJCMOBCMKK-HGVZOGFYSA-N;
+MW          164.157;      // g/mol
+Tc          886.24;      // K
+Pc          53.907;      // bar
+omega       2.2560;      // -
+Tb          714.81;      // K
+HvapTb      56926.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.497845  2095.5593  -114.73);
+    Trange        (470.0  734.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1870.2171 -1.9121911 0.00065894126);
+    Trange        (470.0  714.8);
+}
+surfaceTension
+{
+    A     0.075344132;
+    B     0;
+    Tc    1099.71;
+    n     1.41201;
+    Tmin  470.0;
+    Tmax  714.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

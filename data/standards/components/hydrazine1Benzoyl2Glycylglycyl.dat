@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-benzoyl-2-glycylglycyl-  (C11H14N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Benzoyl2Glycylglycyl;
+formula     C11H14N4O3;
+InChIKey    GPHCRHCQDDRNKI-UHFFFAOYSA-N;
+MW          250.258;      // g/mol
+Tc          487.49;      // K
+Pc          36.377;      // bar
+omega       1.6192;      // -
+Tb          385.30;      // K
+HvapTb      17970.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.327454  852.53846  -18.0975);
+    Trange        (200.0  405.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

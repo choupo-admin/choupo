@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl acetylsuccinate  (C8H12O5, CAS 10420-33-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylAcetylsuccinate;
+formula     C8H12O5;
+CAS         10420-33-4;
+InChIKey    XREKLQOUFWBSFH-UHFFFAOYSA-N;
+MW          188.179;      // g/mol
+Tc          743.09;      // K
+Pc          27.556;      // bar
+omega       0.8093;      // -
+Tb          552.51;      // K
+HvapTb      54574.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (52.111 0.63216 -0.0002067 -3.974e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 2-ethanoylbutanedioate" "dimethyl 2-acetylsuccinate" "dimethyl 2-acetylbutanedioate" "butanedioic acid, acetyl-, dimethyl ester" "acetylsuccinic acid dimethyl ester" "butanedioic acid, 2-acetyl-, 1,4-dimethyl ester" "xreklqoufwbsfh-uhfffaoysa-" "dimethyl 2-acetylbutane-1,4-dioate" "o317" "2-acetylbutanedioic acid-1,4-dimethyl ester" "butanedioicacid, acetyl-, dimethyl ester (9ci);succinic acid, acetyl-, dimethyl ester(6ci,7ci,8ci);acetosuccinic acid, dimethyl ester;acetylsuccinic acid,dimethyl ester;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -960870.0;      // J/mol ideal-gas
+    s_298     587.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-735620.0"; }
+}

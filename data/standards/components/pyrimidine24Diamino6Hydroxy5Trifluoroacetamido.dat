@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-hydroxy-5-trifluoroacetamido-  (C6H6F3N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Hydroxy5Trifluoroacetamido;
+formula     C6H6F3N5O2;
+InChIKey    BHTIRIRHGZYXPW-UHFFFAOYSA-N;
+MW          237.141;      // g/mol
+Tb          740.85;      // K
+HvapTb      78424.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2177776  2377.1295  -176.49);
+    Trange        (200.0  760.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

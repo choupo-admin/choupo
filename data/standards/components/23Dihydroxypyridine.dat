@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypyridine  (C5H5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxypyridine;
+formula     C5H5NO2;
+InChIKey    GGOZGYRTNQBSSA-UHFFFAOYSA-N;
+MW          111.100;      // g/mol
+Tc          850.80;      // K
+Pc          90.187;      // bar
+omega       0.7427;      // -
+Tb          576.69;      // K
+HvapTb      64894.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.79858  2253.8314  -106.447);
+    Trange        (430.0  596.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7244454  0.00192775  0);
+    Trange        (430.0  576.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -229193.0;      // J/mol ideal gas
+    s_298     342.457;      // J/(mol K) absolute
+    vaporisation { dH_298 65831.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

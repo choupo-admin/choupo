@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-mercapto-  (C9H7NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Mercapto;
+formula     C9H7NS;
+InChIKey    ROYCCMJSURLMLI-UHFFFAOYSA-N;
+MW          161.222;      // g/mol
+Tb          671.88;      // K
+HvapTb      63871.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0878019  2254.6882  -119.542);
+    Trange        (200.0  691.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1668.4693 -1.5620208 0.00054100215);
+    Trange        (200.0  671.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.118828  0.00147695  0);
+    Trange        (200.0  671.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.703562;
+        B     3138.2676;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.9;
+    }
+}
+surfaceTension
+{
+    A     0.076941978;
+    B     0;
+    Tc    1033.66;
+    n     1.3411;
+    Tmin  200.0;
+    Tmax  671.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

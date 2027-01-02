@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 8-benzyl-5-formyl-5,6,7,8-tetrahydro-4-methyl-  (C15H16N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine8Benzyl5Formyl5678Tetrahydro4Methyl;
+formula     C15H16N4O;
+InChIKey    YTXOKYPPWJNQAO-UHFFFAOYSA-N;
+MW          268.320;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1606.9766 -1.6735243 0.00065179188);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8980414  0.00102188  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6157114;
+        D     -0.00047878;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.11307766;
+    B     0;
+    Tc    1153.85;
+    n     3.07029;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

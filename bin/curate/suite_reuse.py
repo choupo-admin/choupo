@@ -152,7 +152,7 @@ entry objects plus the operations its propsDict names (the operation
 registry's edges to unnamed operations are the one declared cut; the premise
 that makes it sound is machine-checked on every key), hashed by content; (2) for
 the `pairs/` and `components/` kinds, the catalogue records of the components
-it mentions (data/standards, data/local, data/groupEstimative: the files whose
+it mentions (data/standards, data/local: the files whose
 stem is the name or a pair stem containing it) and both asset trees; for
 `transport_c327`, the three catalogue directories it reads (components,
 species, assets) of both tiers; every other kind (electrolytes, henry,
@@ -224,7 +224,7 @@ KEYED = {
     "check_regressed_pairs": {
         #  tutorials/ whole: the gate sweeps every case root
         #  (curation_roots.case_roots) for case-local NRTL records.
-        "trees": ["data/standards", "data/curation", "data/groupEstimative",
+        "trees": ["data/standards", "data/curation",
                   "tutorials"],
         "local": True,
         #  Every `fittedInCase` the records name must lie in the trees above
@@ -1210,7 +1210,7 @@ def case_harness(text=None, split=False):
 #  (looked up; the case-local copy is what is used), plus -- for a
 #  `components/` case -- data/standards/mixtures/<c>.dat.  The key takes, for
 #  every component NAME the case's own dictionaries or file names mention,
-#  every file under data/standards, data/local and data/groupEstimative whose
+#  every file under data/standards and data/local whose
 #  stem is that name or a pair stem <a>-<b> that begins or ends with it, and
 #  both asset trees in full.  The record's Psat law is in the record.  A case
 #  of any other kind (electrolytes, henry, batches, transport_c327) keeps the
@@ -1414,18 +1414,17 @@ _STEMS = {}
 
 def stem_index():
     """({name: [files whose stem is the name, or a pair stem that begins or
-    ends with it]}, {component names}) over data/standards, data/local and
-    data/groupEstimative, paths relative to the data root."""
+    ends with it]}, {component names}) over data/standards and
+    data/local, paths relative to the data root."""
     if _STEMS:
         return _STEMS["idx"], _STEMS["names"]
     dr = data_root()
     idx, names, files = {}, set(), []
-    for tree in ("data/standards", "data/groupEstimative", "data/local"):
+    for tree in ("data/standards", "data/local"):
         files += [f.relative_to(dr).as_posix() for f in walk_files(dr / tree)]
     for f in files:
         stem = Path(f).stem
-        if f.startswith(("data/standards/components/", "data/local/components/",
-                         "data/groupEstimative/")):
+        if f.startswith(("data/standards/components/", "data/local/components/")):
             names.add(stem)
         keys = {stem}
         for i, ch in enumerate(stem):

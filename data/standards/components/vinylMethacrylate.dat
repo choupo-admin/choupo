@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl methacrylate  (C6H8O2, CAS 4245-37-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinylMethacrylate;
+formula     C6H8O2;
+CAS         4245-37-8;
+InChIKey    FFYWKOUKJFCBAM-UHFFFAOYSA-N;
+MW          112.128;      // g/mol
+Tc          573.11;      // K
+Pc          34.602;      // bar
+omega       0.3744;      // -
+Tb          388.34;      // K
+HvapTb      35097.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.17 0.47892 -0.0002561 3.97e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl 2-methylprop-2-enoate" "methacrylic acid, vinyl ester" "2-propenoic acid, 2-methyl-, ethenyl ester" "methacrylic acid, vinyl ester (8ci)" "2-methyl-2-propenoic acid, ethenyl ester" "methacrylic acid vinyl ester" "ffywkoukjfcbam-uhfffaoysa-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -243380.0;      // J/mol ideal-gas
+    s_298     427.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-143600.0"; }
+}

@@ -15,6 +15,7 @@ name        hfe143m;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C2F3H3O1;
+InChIKey    JRHMNRMPVRXNOS-UHFFFAOYSA-N;
 CAS         421-14-7;
 
 MW          100.0400;        // kg/kmol  [CoolProp]
@@ -71,10 +72,51 @@ uniquac
     q   2.4680;
 }
 
-groups { unifac ( { group CH3O; count 1; } { group CF3; count 1; } ); joback ( { group CH3; count 1; } { group C; count 1; } { group F; count 3; } { group ether; count 1; } ); }
+groups { unifac ( { group CH3O; count 1; } { group CF3; count 1; } ); joback ( { group CH3; count 1; } { group C; count 1; } { group F; count 3; } { group ether; count 1; } );
+    unifacDortmund ( { group CH3O; count 1; } { group CF3; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.190455;
+        B     774.48578;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  245.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2943826;
+        D     -0.00414712;
+        E     0;
+        Tmin  200.0;
+        Tmax  245.8;
+    }
+}
+surfaceTension
+{
+    A     0.47981448;
+    B     0;
+    Tc    377.92;
+    n     2.98099;
+    Tmin  200.0;
+    Tmax  245.8;
+}
 
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     uniquac
     {
         origin        definition;

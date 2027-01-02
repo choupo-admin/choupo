@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Benzopyran-2-one, 6-chloro-7-hydroxy-4-methyl-  (C10H7ClO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HBenzopyran2One6Chloro7Hydroxy4Methyl;
+formula     C10H7ClO3;
+InChIKey    JTXAGHXRIBLWES-UHFFFAOYSA-N;
+MW          210.613;      // g/mol
+Tc          845.27;      // K
+Pc          39.014;      // bar
+omega       0.8878;      // -
+Tb          619.48;      // K
+HvapTb      65843.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5770047  2331.7071  -109.405);
+    Trange        (200.0  639.5);
+}
+surfaceTension
+{
+    A     0.070739449;
+    B     0;
+    Tc    953.05;
+    n     1.10003;
+    Tmin  200.0;
+    Tmax  619.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.080291 0.92063901 -0.0007069871 2.1567939e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

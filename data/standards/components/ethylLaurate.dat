@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl dodecanoate  (C14H28O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylLaurate;
+formula     C14H28O2;
+CAS         106-33-2;
+InChIKey    MMXKVMNBHPAILY-UHFFFAOYSA-N;
+MW          228.376;      // g/mol
+Tc          710.11;      // K
+Pc          15.295;      // bar
+omega       0.8078;      // -
+Tb          552.10;      // K
+HvapTb      56501.6;      // J/mol
+Tm          272.77;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3319223  1932.9994  -105.284);
+    Trange        (272.8  572.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1088.9822 -0.76494883 -2.9832878e-05);
+    Trange        (272.8  552.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9167415  0.00020246  1.7535e-06);
+    Trange        (272.8  552.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.962051;
+        B     1833.662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  272.8;
+        Tmax  552.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6234854;
+        D     -0.000492304;
+        E     -1.7314e-06;
+        Tmin  272.8;
+        Tmax  552.1;
+    }
+}
+surfaceTension
+{
+    A     0.048777071;
+    B     0;
+    Tc    849.38;
+    n     1.43242;
+    Tmin  272.8;
+    Tmax  552.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.483527 1.516171 -0.00091444385 2.157516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -645363.0;      // J/mol ideal gas
+    s_298     756.507;      // J/(mol K) absolute
+    vaporisation { dH_298 88438.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl dodecanoate" "dodecanoic acid, ethyl ester" "lauric acid, ethyl ester" "ethyl laurinate" "ethyl dodecylate" "lauric acid ethyl ester" "ethyl laurate (natural)" "lauric acid, ethyl ester (8ci)" "dodecanoic acid,ethyl ester" "e(r) paragraph signthorneaooo yen" "we(2:0/12:0)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2012.11.030 doi:10.1016/j.fluid.2014.09.007 doi:10.1016/j.fluid.2015.09.038 doi:10.1016/j.fluid.2016.01.044 doi:10.1016/j.fluid.2016.06.039 doi:10.1021/acs.jced.8b01019"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2011.01.017 doi:10.1021/je200730m"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.01.021 doi:10.1016/j.jct.2016.08.027 doi:10.1016/j.jct.2017.12.020 doi:10.1016/j.jct.2019.02.025 doi:10.1016/j.tca.2018.03.007 doi:10.1021/acs.jced.9b00544 doi:10.1021/je100042c"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.09.017 doi:10.1016/j.jct.2017.12.020"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.01.021 doi:10.1016/j.jct.2017.12.020 doi:10.1016/j.tca.2018.03.007 doi:10.1021/acs.jced.9b00544 doi:10.1021/je100042c"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.06.004"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.02.025"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

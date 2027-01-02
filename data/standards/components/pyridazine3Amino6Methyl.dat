@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-amino-6-methyl-  (C5H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Amino6Methyl;
+formula     C5H7N3;
+InChIKey    KAZMCIGKULUUMR-UHFFFAOYSA-N;
+MW          109.132;      // g/mol
+Tb          597.47;      // K
+HvapTb      66057.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7400784  2318.8935  -107.668);
+    Trange        (200.0  617.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9159675  0.00169832  0);
+    Trange        (200.0  597.5);
+}
+surfaceTension
+{
+    A     0.078403121;
+    B     0;
+    Tc    919.18;
+    n     1.23189;
+    Tmin  200.0;
+    Tmax  597.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-nonacosafluoro-16-iodohexadecane  (C16H4F29I, CAS 65510-55-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111223344556677889910101111121213131414Nonacosafluoro16Iodoh;
+formula     C16H4F29I;
+CAS         65510-55-6;
+InChIKey    KHGHLOYBMLYJPS-UHFFFAOYSA-N;
+MW          874.0662;      // g/mol
+Tc          725.74;      // K
+Pc          6.871;      // bar
+omega       0.6210;      // -
+Tb          592.43;      // K
+HvapTb      18746.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-165.948 3.6662 -0.0038088 1.3881e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } { group CF2; count 13; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } { group CF2; count 13; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 14; } { group F; count 29; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-nonacosakis(fluoranyl)-16-iodanyl-hexadecane" "hexadecane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14-nonacosafluoro-16-iodo-" "1,1,2,2-tetrahydroperfluorohexadecyl iodide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -6106390.0;      // J/mol ideal-gas
+    s_298     1209.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-5467770.0"; }
+}

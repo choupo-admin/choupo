@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-hydroxynonanoic acid  (C9H18O3, CAS 3788-56-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9HydroxynonanoicAcid;
+formula     C9H18O3;
+CAS         3788-56-5;
+InChIKey    AFZMICRBFKZNIH-UHFFFAOYSA-N;
+MW          174.24;      // g/mol
+Tc          819.29;      // K
+Pc          27.672;      // bar
+omega       1.3305;      // -
+Tb          643.21;      // K
+HvapTb      69471.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.598 0.9436 -0.0005688 1.337e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9-oxidanylnonanoic acid" "9-hydroxy-nonanoic acid" "9-hydroxy pelargonic acid" "nonanoic acid,9-hydroxy-" "nonanoic acid, 9-hydroxy-" "9-hydroxynonanoicacid;9-hydroxypelargonic acid;w-hydroxynonanoic acid;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -731590.0;      // J/mol ideal-gas
+    s_298     610.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-455830.0"; }
+}

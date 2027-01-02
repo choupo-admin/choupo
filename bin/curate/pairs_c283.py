@@ -429,7 +429,10 @@ def candidates(pmax=110.0):
 # --------------------------------------------------------------------------
 #  the plan: identity, class, studies (no partition, no band)
 # --------------------------------------------------------------------------
-def plan(a, b, pmax, work):
+def plan(a, b, pmax, work, present_ok=False):
+    """`present_ok`: the pair may have a catalogue record (pairs_heats refits it
+    in a case of its own and writes nothing there); a volatile liquid whose record
+    also names its solid (water and its ice) is then no refusal."""
     try:
         ca, cb = cc.identity(a), cc.identity(b)
     except SystemExit:
@@ -442,7 +445,7 @@ def plan(a, b, pmax, work):
             refuse("EXCLUDED: " + ARCHIVED[c])
     for c in (a, b):
         cl, Tc, vpm = component_class(c)
-        if cl != "volatileLiquid":
+        if cl != "volatileLiquid" and not (present_ok and cl.startswith("solid ")):
             refuse(f"CLASS: {c} is {cl} -- an NRTL pair is fitted only between two "
                    "volatile molecular liquids (DEV.md 4c C284)")
         if vpm == "AmbroseWalton":
@@ -451,7 +454,7 @@ def plan(a, b, pmax, work):
                    "error and break when C281 replaces it")
     have = cc.existing_records(a, b)
     mine = case_of(a, b)
-    if have and not (mine is not None and own_promotion(
+    if have and not present_ok and not (mine is not None and own_promotion(
             a, b, mine.relative_to(ROOT).as_posix()) is not None):
         refuse(f"PRESENT: the pair {a} + {b} already has a catalogue record: "
                f"{', '.join(have)} -- never overwritten (only a record this pipeline "

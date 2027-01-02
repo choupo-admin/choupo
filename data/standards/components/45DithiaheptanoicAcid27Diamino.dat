@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Dithiaheptanoic acid, 2,7-diamino-  (C5H12N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45DithiaheptanoicAcid27Diamino;
+formula     C5H12N2O2S2;
+InChIKey    WYQFVGPQTGCDJH-UHFFFAOYSA-N;
+MW          196.283;      // g/mol
+Tc          890.91;      // K
+Pc          47.366;      // bar
+omega       1.1980;      // -
+Tb          668.44;      // K
+HvapTb      75772.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6123115  2395.6551  -148.392);
+    Trange        (200.0  688.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.442154 0.66428897 -0.00027074541 -2.6948799e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-mercaptoethyl methyl glutarate  (C8H14O4S, CAS 70942-32-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MercaptoethylMethylGlutarate;
+formula     C8H14O4S;
+CAS         70942-32-4;
+InChIKey    IRVQVEXKPWNYRJ-UHFFFAOYSA-N;
+MW          206.256;      // g/mol
+Tc          757.94;      // K
+Pc          27.354;      // bar
+omega       0.7836;      // -
+Tb          561.94;      // K
+HvapTb      54953.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (61.325 0.68152 -0.0002446 -2.46e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 2; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 2; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group COO; count 2; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "o1-methyl o5-(2-sulfanylethyl) pentanedioate" "pentanedioic acid, 2-mercaptoethyl methyl ester" "pentanedioic acid, 1-(2-mercaptoethyl) 5-methyl ester" "2'-mercaptoethyl 4-carbomethoxybutanoate" "1-o-methyl 5-o-(2-sulfanylethyl) pentanedioate" "pentanedioic acid,1-(2-mercaptoethyl) 5-methyl ester" "pentanedioicacid, 2-mercaptoethyl methyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -804530.0;      // J/mol ideal-gas
+    s_298     632.73;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-574870.0"; }
+}

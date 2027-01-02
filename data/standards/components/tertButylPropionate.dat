@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyl propionate  (C7H14O2, CAS 20487-40-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylPropionate;
+formula     C7H14O2;
+CAS         20487-40-5;
+InChIKey    JAELLLITIZHOGQ-UHFFFAOYSA-N;
+MW          130.187;      // g/mol
+Tc          598.81;      // K
+Pc          28.719;      // bar
+omega       0.4003;      // -
+Tb          414.75;      // K
+HvapTb      37287.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.539 0.73988 -0.0004342 8.69e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tert-butyl propanoate" "propionic acid, tert-butyl ester" "propanoic acid, 1,1-dimethylethyl ester" "1,1-dimethylethyl propionate" "tert-butyl 2-tritiopropanoate" "agn-pc-0d9l19" "propionic acid tert-butyl ester" "propanoic acid,1,1-dimethylethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -513840.0;      // J/mol ideal-gas
+    s_298     441.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-299470.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxybutyl acrylate  (C7H12O3, CAS 2478-10-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HydroxybutylAcrylate;
+formula     C7H12O3;
+CAS         2478-10-6;
+InChIKey    NDWUBGAGUCISDV-UHFFFAOYSA-N;
+MW          144.17;      // g/mol
+Tc          676.74;      // K
+Pc          32.616;      // bar
+omega       0.9642;      // -
+Tb          506.84;      // K
+HvapTb      54592.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.234 0.628 -0.0003157 4.22e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2=CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2=CH; count 1; } { group OH_p; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylbutyl prop-2-enoate" "acrylic acid 4-hydroxybutyl ester" "4-hydroxybutyl prop-2-enoate" "2-propenoic acid, 4-hydroxybutyl ester" "hydroxybutyl acrylate" "1,4-butanediol monoacrylate" "4-hydroxybutyl 2-propenoate" "ndwubgagucisdv-uhfffaoysa-" "acrylicacid, 4-hydroxybutyl ester (6ci,7ci,8ci);1,4-butanediol, monoacrylate (8ci);1,4-butanediol acrylate;4-hydroxybutyl acrylate;4hba;butanediolmonoacrylate;hydroxybutyl acrylate;tetramethylene glycol monoacrylate;2-propenoic acid, 4-hydroxybutyl ester;4-hydroxybutyl 2-propenoate;4-hydroxybutyl acrylate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -531890.0;      // J/mol ideal-gas
+    s_298     526.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-351290.0"; }
+}

@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrophosphoric acid tetrakis(dimethylamide)  (C8H24N4O3P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrophosphoricAcidTetrakisDimethylamide;
+formula     C8H24N4O3P2;
+InChIKey    SZKKRCSOSQAJDE-UHFFFAOYSA-N;
+MW          286.253;      // g/mol
+Tb          594.72;      // K
+HvapTb      68976.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9339101  2384.2286  -110.924);
+    Trange        (300.0  614.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1535.2929 -1.5459204 0.0005643561);
+    Trange        (300.0  594.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.769995  0.00140464  0);
+    Trange        (300.0  594.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6949488;
+        D     -0.00079266;
+        E     0;
+        Tmin  300.0;
+        Tmax  594.7;
+    }
+}
+surfaceTension
+{
+    A     0.060679758;
+    B     0;
+    Tc    914.95;
+    n     1.68597;
+    Tmin  300.0;
+    Tmax  594.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

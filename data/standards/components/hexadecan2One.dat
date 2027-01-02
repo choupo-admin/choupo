@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hexadecanone  (C16H32O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexadecan2One;
+formula     C16H32O;
+CAS         18787-63-8;
+InChIKey    XCXKZBWAKKPFCJ-UHFFFAOYSA-N;
+MW          240.431;      // g/mol
+Tc          745.48;      // K
+Pc          13.809;      // bar
+omega       0.8535;      // -
+Tb          587.21;      // K
+HvapTb      60902.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3705068  2065.0698  -114.094);
+    Trange        (200.0  607.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1094.5684 -0.97348182 0.00033138526);
+    Trange        (200.0  587.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8324395  0.00133152  0);
+    Trange        (200.0  587.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.225699;
+        B     2061.407;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4787428;
+        D     -0.00137636;
+        E     0;
+        Tmin  200.0;
+        Tmax  587.2;
+    }
+}
+surfaceTension
+{
+    A     0.0555431;
+    B     0;
+    Tc    903.41;
+    n     1.62113;
+    Tmin  200.0;
+    Tmax  587.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.623068 1.7681348 -0.0010905826 2.6888109e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486326.0;      // J/mol ideal gas
+    s_298     803.324;      // J/(mol K) absolute
+    vaporisation { dH_298 91172.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 13; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-hexadecanone" "methyl tetradecyl ketone" "cetan-2-one" "methyltetradecylketone" "2-hexadecanone;ketone, methyl tetradecyl;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-docosene  (C22H44)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Docosene;
+formula     C22H44;
+CAS         1599-67-3;
+InChIKey    SPURMHFLEKVAAS-UHFFFAOYSA-N;
+MW          308.594;      // g/mol
+Tc          805.46;      // K
+Pc          9.250;      // bar
+omega       0.8019;      // -
+Tb          652.07;      // K
+HvapTb      64719.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9657478  1972.4205  -153.989);
+    Trange        (320.0  672.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1052.7963 -0.95007237 0.00031274552);
+    Trange        (320.0  652.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1388844  0.00126539  0);
+    Trange        (320.0  652.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.128343;
+        B     2129.3911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  652.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4698146;
+        D     -0.00135082;
+        E     0;
+        Tmin  320.0;
+        Tmax  652.1;
+    }
+}
+surfaceTension
+{
+    A     0.050783073;
+    B     0;
+    Tc    1003.19;
+    n     1.77241;
+    Tmin  320.0;
+    Tmax  652.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-98.131559 2.4204374 -0.0015089758 3.7980411e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -371215.5;      // J/mol ideal gas
+    s_298     1006.529;      // J/(mol K) absolute
+    vaporisation { dH_298 109809.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 19; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 19; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 19; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "docos-1-ene" "alkenes, c20-24 .alpha.-" "alkenes, c24-54-branched and linear alpha-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

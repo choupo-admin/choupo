@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetylphenyl isocyanate  (C9H7NO2, CAS 23138-64-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AcetylphenylIsocyanate;
+formula     C9H7NO2;
+CAS         23138-64-9;
+InChIKey    JASTZOAHAWBRLM-UHFFFAOYSA-N;
+MW          161.16;      // g/mol
+Tc          785.37;      // K
+Pc          37.684;      // bar
+omega       0.6544;      // -
+Tb          557.72;      // K
+HvapTb      54844.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH3CO; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group dCd; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(3-isocyanatophenyl)ethanone" "3-isocyanatoacetophenone" "3-acetylbenzenisocyanate" "3-isocyanato acetophenone" "ethanone,1-(3-isocyanatophenyl)-" "1-(3-isocyanatophenyl)ethan-1-one" );
+// formation datum unavailable (element entropy missing): dHf_298=-122020.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

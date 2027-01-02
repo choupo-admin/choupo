@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-tridecanone  (C13H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Tridecanone;
+formula     C13H26O;
+CAS         26215-90-7;
+InChIKey    JWSRUPAFLPWLNO-UHFFFAOYSA-N;
+MW          198.350;      // g/mol
+Tc          698.27;      // K
+Pc          17.318;      // bar
+omega       0.7558;      // -
+Tb          534.28;      // K
+HvapTb      54507.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4468293  1977.4929  -89.0085);
+    Trange        (300.0  554.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1096.8522 -1.0079456 0.00034840373);
+    Trange        (300.0  534.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6177523  0.00136898  0);
+    Trange        (300.0  534.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.859947;
+        B     1749.0408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  534.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4702698;
+        D     -0.00155156;
+        E     0;
+        Tmin  300.0;
+        Tmax  534.3;
+    }
+}
+surfaceTension
+{
+    A     0.049505909;
+    B     0;
+    Tc    821.97;
+    n     1.41572;
+    Tmin  300.0;
+    Tmax  534.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.007866 1.4394907 -0.00089128656 2.211487e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -426124.0;      // J/mol ideal gas
+    s_298     686.164;      // J/(mol K) absolute
+    vaporisation { dH_298 73267.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecan-4-one" "n-nonyl n-propyl ketone" "n-propyl n-nonyl ketone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

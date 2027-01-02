@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hydrogen (2-chlorophenoxymethyl)phosphonate  (C9H12ClO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHydrogen2ChlorophenoxymethylPhosphonate;
+formula     C9H12ClO4P;
+InChIKey    WQUZCRXSFMQLPI-UHFFFAOYSA-N;
+MW          250.615;      // g/mol
+Tb          667.61;      // K
+HvapTb      71285.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4511049  2365.4608  -135.495);
+    Trange        (200.0  687.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1726.3218 -1.6461408 0.00057894055);
+    Trange        (200.0  667.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

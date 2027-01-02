@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-bis(4-methylcyclohexyl)dodecane  (C26H50)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Di4MethylcyclohexylDodecane;
+formula     C26H50;
+CAS         55334-09-3;
+InChIKey    ARDIJKGJYOGVEO-UHFFFAOYSA-N;
+MW          362.686;      // g/mol
+Tc          868.56;      // K
+Pc          8.847;      // bar
+omega       0.7151;      // -
+Tb          699.69;      // K
+HvapTb      66915.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9007878  2125.016  -154.123);
+    Trange        (200.0  719.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1114.6641 -0.86741963 0.00025818815);
+    Trange        (200.0  699.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2858042  0.0009466  0);
+    Trange        (200.0  699.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.578789;
+        B     4069.9026;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7516484;
+        D     -0.00064068;
+        E     0;
+        Tmin  200.0;
+        Tmax  699.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-112.42445 2.7043376 -0.0017019767 4.3321463e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -517290.0;      // J/mol ideal-gas
+    s_298     1013.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group c-CH2; count 8; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-4-[1-(4-methylcyclohexyl)dodecyl]cyclohexane" "cyclohexane, 1,1'-dodecylidenebis[4-methyl-" "cyclohexane,1'-dodecylidenebis[4-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=199080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

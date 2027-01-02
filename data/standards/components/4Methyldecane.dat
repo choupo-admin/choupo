@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyldecane  (C11H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methyldecane;
+formula     C11H24;
+CAS         2847-72-5;
+InChIKey    DVWZNKLWPILULD-UHFFFAOYSA-N;
+MW          156.313;      // g/mol
+Tc          625.20;      // K
+Pc          19.475;      // bar
+omega       0.5133;      // -
+Tb          457.54;      // K
+HvapTb      42716.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.993914  1492.3584  -83.351);
+    Trange        (200.0  477.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1051.5939 -1.1922262 0.0005110441);
+    Trange        (200.0  457.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3011569  0.00173481  0);
+    Trange        (200.0  457.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.304829;
+        B     1301.8378;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4995212;
+        D     -0.00197124;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.5;
+    }
+}
+surfaceTension
+{
+    A     0.060413805;
+    B     0;
+    Tc    703.91;
+    n     1.67391;
+    Tmin  200.0;
+    Tmax  457.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.571781 1.2529626 -0.00077746448 1.9625546e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275003.5;      // J/mol ideal gas
+    s_298     577.546;      // J/(mol K) absolute
+    vaporisation { dH_298 55046.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decane, 4-methyl-" "4-methyl decane" "agn-pc-04t8si" "(?a'a a'a currency)-4-methyldecane;4-methyldecane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: neoheptanol  (C7H16O, CAS 2370-12-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        neoheptanol;
+formula     C7H16O;
+CAS         2370-12-9;
+InChIKey    QTOMCRXZFDHJOL-UHFFFAOYSA-N;
+MW          116.204;      // g/mol
+Tc          618.76;      // K
+Pc          31.597;      // bar
+omega       0.7036;      // -
+Tb          448.71;      // K
+HvapTb      46559.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.657 0.82866 -0.0005592 1.538e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylpentan-1-ol" "2,2-dimethyl-1-pentanol" "1-pentanol, 2,2-dimethyl-" "2,2-dimethylpentanol" "1-pentanol,2,2-dimethyl-" "1-pentanol,2-dimethyl-" "2,2-dimethyl-pentan-1-ol" "1-pentanol, 2,2-dimethyl- (8ci)(9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -348790.0;      // J/mol ideal-gas
+    s_298     440.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-125920.0"; }
+}

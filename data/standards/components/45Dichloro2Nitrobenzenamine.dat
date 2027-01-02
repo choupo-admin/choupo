@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dichloro-2-nitrobenzenamine  (C6H4Cl2N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Dichloro2Nitrobenzenamine;
+formula     C6H4Cl2N2O2;
+InChIKey    FSGTULQLEVAYRS-UHFFFAOYSA-N;
+MW          207.010;      // g/mol
+Tc          840.22;      // K
+Pc          43.684;      // bar
+omega       0.7621;      // -
+Tb          600.31;      // K
+HvapTb      51375.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1004725  2251.6812  -50.4194);
+    Trange        (200.0  620.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0502736  0.00151636  0);
+    Trange        (200.0  600.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.639822;
+        B     1704.4342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7562746;
+        D     -0.00071707;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.3;
+    }
+}
+surfaceTension
+{
+    A     0.06866908;
+    B     0;
+    Tc    923.56;
+    n     0.813444;
+    Tmin  200.0;
+    Tmax  600.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   7747.0;      // J/mol ideal gas
+    s_298     415.965;      // J/(mol K) absolute
+    vaporisation { dH_298 82288.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

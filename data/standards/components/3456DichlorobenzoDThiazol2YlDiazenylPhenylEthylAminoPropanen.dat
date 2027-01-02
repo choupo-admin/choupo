@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-((4-((5,6-dichlorobenzo[d]thiazol-2-yl)diazenyl)phenyl)(ethyl)amino)propanenitrile  (C18H15Cl2N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3456DichlorobenzoDThiazol2YlDiazenylPhenylEthylAminoPropanen;
+formula     C18H15Cl2N5S;
+InChIKey    RYYROXKGNRYZSD-UHFFFAOYSA-N;
+MW          404.313;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1725.9795 -1.837881 0.00072829573);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.14482926;
+    B     0;
+    Tc    1153.85;
+    n     3.89915;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-(2-pyridylazo)-  (C11H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol42Pyridylazo;
+formula     C11H9N3O;
+InChIKey    YFRFEGAIERVYOL-UHFFFAOYSA-N;
+MW          199.213;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1692.7541 -1.7385863 0.00066984959);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5456563  0.00126445  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10632435;
+    B     0;
+    Tc    1153.85;
+    n     2.44698;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

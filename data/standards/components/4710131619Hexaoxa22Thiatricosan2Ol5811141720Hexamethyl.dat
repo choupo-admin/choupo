@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7,10,13,16,19-hexaoxa-22-thiatricosan-2-ol, 5,8,11,14,17,20-hexamethyl-  (C22H46O7S, CAS 72187-32-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4710131619Hexaoxa22Thiatricosan2Ol5811141720Hexamethyl;
+formula     C22H46O7S;
+CAS         72187-32-7;
+InChIKey    JAVFXBVUXMBLKS-UHFFFAOYSA-N;
+MW          454.663;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (149.007 1.78445 -0.0005196 -9.95e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 1; } { group CH; count 6; } { group CH2O; count 5; } { group C2H4O2; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2; count 1; } { group CH; count 7; } { group CH2O; count 6; } { group OH_s; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 8; } { group CH2; count 7; } { group CH; count 7; } { group OH; count 1; } { group O; count 6; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[1-[1-[1-[1-[1-(1-methylsulfanylpropan-2-yloxy)propan-2-yloxy]propan-2-yloxy]propan-2-yloxy]propan-2-yloxy]propan-2-yloxy]propan-2-ol" "5,8,11,14,17,20-hexaoxa-2-thiatricosan-22-ol, 4,7,10,13,16,19-hexamethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1438050.0;      // J/mol ideal-gas
+    s_298     1126.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-616420.0"; }
+}

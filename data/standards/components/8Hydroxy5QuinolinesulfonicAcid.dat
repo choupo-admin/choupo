@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-Hydroxy-5-quinolinesulfonic acid  (C9H7NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8Hydroxy5QuinolinesulfonicAcid;
+formula     C9H7NO4S;
+InChIKey    LGDFHDKSYGVKDC-UHFFFAOYSA-N;
+MW          225.218;      // g/mol
+Tb          728.13;      // K
+HvapTb      72924.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1203454  2356.4467  -155.43);
+    Trange        (600.0  748.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

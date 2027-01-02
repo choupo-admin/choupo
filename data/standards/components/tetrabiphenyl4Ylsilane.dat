@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrabiphenyl-4-ylsilane  (C48H36Si, CAS 3352-54-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrabiphenyl4Ylsilane;
+formula     C48H36Si;
+CAS         3352-54-3;
+InChIKey    ABITWCWTLOLPCV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          640.901;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 36; } { group AC; count 12; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 36; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakis(4-phenylphenyl)silane" "tetra(p-biphenyl)silane" "1,1'-biphenyl, 4,4'',4'''',4''''''-silanetetrayltetrakis-" "silane, tetrakis((1,1'-biphenyl)-4-yl)-" "silane, tetrakis([1,1'-biphenyl]-4-yl)-" "tetrakis(4-biphenylyl)silane" "silane, tetrakis(4-biphenylyl)-" "silane, tetrakis(4-biphenylyl)- (8ci)" "1,1'-biphenyl,4,4'',4'''',4''''''-silanetetrayltetrakis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

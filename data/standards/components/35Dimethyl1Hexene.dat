@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethyl-1-hexene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl1Hexene;
+formula     C8H16;
+CAS         7423-69-0;
+InChIKey    FEZKAPRRVNNJTK-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          549.20;      // K
+Pc          26.902;      // bar
+omega       0.3178;      // -
+Tb          375.70;      // K
+HvapTb      34381.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9308822  1210.9337  -67.1948);
+    Trange        (200.0  395.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1080.6924 -1.4379696 0.00071970755);
+    Trange        (200.0  375.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9479107  0.00176883  0);
+    Trange        (200.0  375.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.01735;
+        B     970.21472;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.489877;
+        D     -0.00246505;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+surfaceTension
+{
+    A     0.074714166;
+    B     0;
+    Tc    578.00;
+    n     1.79359;
+    Tmin  200.0;
+    Tmax  375.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.940135 0.92696681 -0.00060428624 1.635648e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -96549.5;      // J/mol ideal gas
+    s_298     437.721;      // J/(mol K) absolute
+    vaporisation { dH_298 38635.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,5-dimethylhex-1-ene" "1-hexene, 3,5-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

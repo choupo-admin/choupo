@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Galactosaccharic acid  (C6H10O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        galactosaccharicAcid;
+formula     C6H10O8;
+InChIKey    DSLZVSRJTYRBFB-DUHBMQHGSA-N;
+MW          210.138;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (86.505193 0.57390208 -0.00018940218 -3.3825245e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

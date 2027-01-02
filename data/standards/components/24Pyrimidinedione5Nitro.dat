@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-pyrimidinedione, 5-nitro-  (C4H3N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Pyrimidinedione5Nitro;
+formula     C4H3N3O4;
+InChIKey    TUARVSWVPPVUGS-UHFFFAOYSA-N;
+MW          157.085;      // g/mol
+Tc          795.10;      // K
+Pc          108.733;      // bar
+omega       1.1716;      // -
+Tb          566.64;      // K
+HvapTb      45268.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8436351  2000.1549  -45.4869);
+    Trange        (200.0  586.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.150248;
+        B     1353.3643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  566.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(cyclohexylamino)ethanesulfonic acid  (C8H17NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2CyclohexylaminoEthanesulfonicAcid;
+formula     C8H17NO3S;
+InChIKey    MKWKNSIESPFAQN-UHFFFAOYSA-N;
+MW          207.288;      // g/mol
+Tb          687.96;      // K
+HvapTb      69013.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1874734  2295.9143  -138.925);
+    Trange        (470.0  708.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

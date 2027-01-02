@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-dimethylocta-2,6-dienyl 5,9,13-trimethyltetradeca-4,8,12-enoate  (C27H44O2, CAS 51-77-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dimethylocta26Dienyl5913Trimethyltetradeca4812Enoate;
+formula     C27H44O2;
+CAS         51-77-4;
+InChIKey    ZPACYDRSPFRDHO-UHFFFAOYSA-N;
+MW          400.647;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.611 2.61364 -0.0017809 4.99e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 8; } { group CH=C; count 5; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2; count 8; } { group CH=C; count 5; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 9; } { group dCH; count 5; } { group dC; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,7-dimethylocta-2,6-dienyl 5,9,13-trimethyltetradeca-4,8,12-trienoate" "agn-pc-03qpk9" "3,7-dimethylocta-2,6-dien-1-yl 5,9,13-trimethyltetradeca-4,8,12-trienoate" "4,8,12-tetradecatrienoic acid, 5,9,13-trimethyl-, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester, (4e,8e)-" "[(2z)-3,7-dimethylocta-2,6-dienyl] 5,9,13-trimethyltetradeca-4,8,12-trienoate" "4,8,12-tetradecatrienoicacid, 5,9,13-trimethyl-, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester, (4e,8e)-" "4,8,12-tetradecatrienoicacid, 5,9,13-trimethyl-, (2e)-3,7-dimethyl-2,6-octadienyl ester, (4e,8e)-(9ci);4,8,12-tetradecatrienoic acid, 5,9,13-trimethyl-,3,7-dimethyl-2,6-octadienyl ester, (e,e,e)- (8ci);5,9,13-trimethyl-4,8,12-tetradecatrienoic acid 3,7-dimethyl-2,6-octadienylester;alsanate;arsanyl;da 688;gefanil;gefarnil;gefarnyl;gefulcer;geranyl farnesylacetate;osteol;salanil;zackal;trans-3,7-dimethyl-2,6-octadienyl 5,9,13-trimethyl-4,8,12-tetradecatrienoate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -380740.0;      // J/mol ideal-gas
+    s_298     1205.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=224440.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-tri-neopentylbenzene  (C21H36, CAS 21411-39-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135TriNeopentylbenzene;
+formula     C21H36;
+CAS         21411-39-2;
+InChIKey    ZWSGJJOEFPCZLS-UHFFFAOYSA-N;
+MW          288.519;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.927 2.17848 -0.00153112 4.301e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 9; } { group C; count 3; } { group ACH; count 3; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group C; count 3; } { group ACH; count 3; } { group ACCH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 9; } { group CH2; count 3; } { group C; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,5-tris(2,2-dimethylpropyl)benzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -289430.0;      // J/mol ideal-gas
+    s_298     738.62;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=227610.0"; }
+}

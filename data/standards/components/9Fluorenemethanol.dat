@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-fluorenemethanol  (C14H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9Fluorenemethanol;
+formula     C14H12O;
+CAS         24324-17-2;
+InChIKey    XXSCONYSQQLHTH-UHFFFAOYSA-N;
+MW          196.249;      // g/mol
+Tc          850.71;      // K
+Pc          32.357;      // bar
+omega       0.9951;      // -
+Tb          639.77;      // K
+HvapTb      61790.6;      // J/mol
+Tm          376.82;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1664978  2195.426  -112.118);
+    Trange        (376.8  659.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1413.3525 -0.95341436 0.00024766044);
+    Trange        (376.8  639.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  3.5903648  0.00097586  0);
+    Trange        (376.8  639.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9958836;
+        D     0.00035023;
+        E     0;
+        Tmin  376.8;
+        Tmax  639.8;
+    }
+}
+surfaceTension
+{
+    A     0.05227873;
+    B     0;
+    Tc    984.25;
+    n     0.848381;
+    Tmin  376.8;
+    Tmax  639.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.310272 1.1447668 -0.00089550386 2.8646895e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   50720.0;      // J/mol ideal-gas
+    s_298     396.93;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 8; } { group AC; count 3; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 8; } { group AC; count 4; } { group OH_p; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9h-fluoren-9-ylmethanol" "9-fluorenylmethanol" "9h-fluorene-9-methanol" "fluorene-9-methanol" "9-fluorenyl methanol" "(fluoren-9-yl)methanol" "fluoren-9-ylmethan-1-ol" "hofm" "fluorenylmethanol" "fmoc-oh" "9-fluorenmethanol" "9-fluorene methanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2003.08.017 doi:10.1016/j.jct.2013.03.005"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2003.08.017"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=220690.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

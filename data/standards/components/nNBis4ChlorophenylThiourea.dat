@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Bis(4-chlorophenyl)-thiourea  (C13H10Cl2N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis4ChlorophenylThiourea;
+formula     C13H10Cl2N2S;
+InChIKey    SYJZYFOTCABQES-UHFFFAOYSA-N;
+MW          297.197;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.878399;
+        B     5105.0771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.11128153;
+    B     0;
+    Tc    1153.85;
+    n     2.89033;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.438339 1.2288631 -0.00093803197 2.8176085e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

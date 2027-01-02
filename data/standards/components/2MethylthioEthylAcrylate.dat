@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(methylthio)ethyl acrylate  (C6H10O2S, CAS 4836-09-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylthioEthylAcrylate;
+formula     C6H10O2S;
+CAS         4836-09-3;
+InChIKey    KAGWLGUCGNNPFW-UHFFFAOYSA-N;
+MW          146.204;      // g/mol
+Tc          660.95;      // K
+Pc          33.412;      // bar
+omega       0.4941;      // -
+Tb          460.56;      // K
+HvapTb      42504.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.452 0.49341 -0.0001907 -7.1e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2=CH; count 1; } { group COO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 1; } { group COO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylsulfanylethyl prop-2-enoate" "2-methylthioethyl acrylate" "acrylic acid methylthioethyl ester" "ethanol, 2-(methylthio)-, acrylate" "2-(methylsulfanyl)ethyl prop-2-enoate" "2-propenoic acid, 2-(methylthio)ethyl ester" "2-propenoic acid, 2-(methylthio)ethyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -317150.0;      // J/mol ideal-gas
+    s_298     497.8;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-189770.0"; }
+}

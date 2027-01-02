@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dichloro-benzenesulfonamide  (C6H5Cl2NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DichloroBenzenesulfonamide;
+formula     C6H5Cl2NO2S;
+InChIKey    ILLSOONBCBUBOD-UHFFFAOYSA-N;
+MW          226.071;      // g/mol
+Tb          680.39;      // K
+HvapTb      60540.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8465296  2159.5842  -118.119);
+    Trange        (200.0  700.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2343.6218 -2.7119352 0.0011003721);
+    Trange        (200.0  680.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

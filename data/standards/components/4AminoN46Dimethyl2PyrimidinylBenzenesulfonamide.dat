@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(4,6-dimethyl-2-pyrimidinyl)benzenesulfonamide  (C12H14N4O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN46Dimethyl2PyrimidinylBenzenesulfonamide;
+formula     C12H14N4O2S;
+InChIKey    ASWVTGNCAZCNNR-UHFFFAOYSA-N;
+MW          278.330;      // g/mol
+Tm          469.20;      // K
+surfaceTension
+{
+    A     0.11477624;
+    B     0;
+    Tc    1153.85;
+    n     3.01783;
+    Tmin  469.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.02.002"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

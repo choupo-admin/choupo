@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(hexyloxy)-4-oxobut-2-enoicacid  (C10H16O4, CAS 68512-10-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hexyloxy4Oxobut2Enoicacid;
+formula     C10H16O4;
+CAS         68512-10-7;
+InChIKey    RNERBJNDXXEXTK-VOTSOKGWSA-N;
+MW          200.234;      // g/mol
+Tc          828.49;      // K
+Pc          24.219;      // bar
+omega       1.0059;      // -
+Tb          636.29;      // K
+HvapTb      62383.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.625 0.96982 -0.000582 1.261e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-4-hexoxy-4-oxidanylidene-but-2-enoic acid" "(c6-c8)alcohol, fumaric acid ester" "2-butenedioic acid (2e)-, c6-8-alkyl esters" "(e)-4-hexoxy-4-oxobut-2-enoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -800060.0;      // J/mol ideal-gas
+    s_298     643.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-540740.0"; }
+}

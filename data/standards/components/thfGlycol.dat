@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thf glycol  (C6H12O3, CAS 104-80-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thfGlycol;
+formula     C6H12O3;
+CAS         104-80-3;
+InChIKey    YCZZQSFWHFBKMU-UHFFFAOYSA-N;
+MW          132.159;      // g/mol
+Tc          737.11;      // K
+Pc          46.151;      // bar
+omega       1.2859;      // -
+Tb          558.80;      // K
+HvapTb      66766.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.208 0.744 -0.0004215 8.24e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 2; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group OH; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[5-(hydroxymethyl)oxolan-2-yl]methanol" "2,5-bishydroxymethyl tetrahydrofuran" "tetrahydro-2,5-furandimethanol" "2,5-anhydro-3,4-dideoxyhexitol" "2,5-tetrahydrofurandimethanol" "2,5-dihydroxymethyltetrahydrofuran" "2,5-dihydroxymethyl tetrahydrofuran" "2,5-bis(hydroxymethyl)tetrahydrofuran" "2,5-bis[hydroxymethyl]tetrahydrofuran" "(tetrahydrofuran-2,5-diyl)dimethanol" "[(2r,5s)-5-(hydroxymethyl)oxolan-2-yl]methanol" "agn-pc-00jxue" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -563490.0;      // J/mol ideal-gas
+    s_298     347.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-331280.0"; }
+}

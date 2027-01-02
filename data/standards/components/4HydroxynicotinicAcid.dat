@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxynicotinic acid  (C6H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HydroxynicotinicAcid;
+formula     C6H5NO3;
+InChIKey    CHCUBGPSZDGABM-UHFFFAOYSA-N;
+MW          139.110;      // g/mol
+Tc          938.54;      // K
+Pc          54.870;      // bar
+omega       0.8495;      // -
+Tb          668.63;      // K
+HvapTb      73136.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4975866  2361.2211  -142.962);
+    Trange        (200.0  688.6);
+}
+surfaceTension
+{
+    A     0.091038289;
+    B     0;
+    Tc    1028.66;
+    n     1.58711;
+    Tmin  200.0;
+    Tmax  668.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.5966662 0.51542251 -0.0003537588 8.964616e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

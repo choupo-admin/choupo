@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: statine  (C8H17NO3, CAS 49642-07-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        statine;
+formula     C8H17NO3;
+CAS         49642-07-1;
+InChIKey    DFVFTMTWCUHJBL-BQBZGAKWSA-N;
+MW          175.228;      // g/mol
+Tc          885.70;      // K
+Pc          33.645;      // bar
+omega       1.4058;      // -
+Tb          691.54;      // K
+HvapTb      76722.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.952 0.92824 -0.0005674 1.313e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,4s)-4-azanyl-6-methyl-3-oxidanyl-heptanoic acid" "ahmha" "(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid" "heptanoic acid, 4-amino-3-hydroxy-6-methyl-, (3s,4s)-" "heptanoicacid, 4-amino-3-hydroxy-6-methyl-, [s-(r*,r*)]-;(-)-(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid;(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid;(3s,4s)-statine;(s,s)-statine;statine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -693000.0;      // J/mol ideal-gas
+    s_298     594.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-405120.0"; }
+}

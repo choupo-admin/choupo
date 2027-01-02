@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (chloromethyl)dodecyldimethylsilane  (C15H33ClSi, CAS 70851-47-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethylDodecyldimethylsilane;
+formula     C15H33ClSi;
+CAS         70851-47-7;
+InChIKey    YUWMHVAIAHCLSE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          276.964;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloromethyl-dodecyl-dimethyl-silane" "chloromethyldodecyldimethylsilane" "silane, (chloromethyl)dodecyldimethyl-" "(chloromethyl)dimethyldodecylsilane" "chloromethyl-dodecyl-dimethylsilane" "silane,(chloromethyl)dodecyldimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

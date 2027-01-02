@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: amidinothiourea  (C2H6N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        amidinothiourea;
+formula     C2H6N4S;
+InChIKey    OKGXJRGLYVRVNE-UHFFFAOYSA-N;
+MW          118.158;      // g/mol
+Tb          637.44;      // K
+HvapTb      76854.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8841208  2408.8856  -143.654);
+    Trange        (520.0  657.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

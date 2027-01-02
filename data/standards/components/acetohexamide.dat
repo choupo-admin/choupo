@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetohexamide  (C15H20N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetohexamide;
+formula     C15H20N2O4S;
+InChIKey    VGZSUPCWNCWDAN-UHFFFAOYSA-N;
+MW          324.395;      // g/mol
+surfaceTension
+{
+    A     0.139685;
+    B     0;
+    Tc    1153.85;
+    n     3.34238;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

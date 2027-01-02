@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Coumaric acid  (C9H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxycinnamicAcid;
+formula     C9H8O3;
+CAS         14755-02-3;
+InChIKey    KKSDGJDHHZEWEP-SNAWJCMRSA-N;
+MW          164.160;      // g/mol
+Tc          871.43;      // K
+Pc          46.849;      // bar
+omega       0.9682;      // -
+Tb          637.39;      // K
+HvapTb      75430.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7136794  2285.4635  -151.941);
+    Trange        (470.0  657.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1828.51 -1.7671361 0.00059462681);
+    Trange        (470.0  637.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2722681  0.00131356  0);
+    Trange        (470.0  637.4);
+}
+surfaceTension
+{
+    A     0.064504381;
+    B     0;
+    Tc    980.60;
+    n     0.870936;
+    Tmin  470.0;
+    Tmax  637.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.7 1.0053 -0.00090976 3.299e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402920.0;      // J/mol ideal-gas
+    s_298     473.17;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-3-(3-hydroxyphenyl)prop-2-enoic acid" "3-coumaric acid" "m-hydroxycinnamic acid" "3-(3-hydroxyphenyl)acrylic acid" "m-coumaric acid" "cinnamic acid, m-hydroxy-" "(2e)-3-(3-hydroxyphenyl)acrylic acid" "trans-3-hydroxycinnamate" "3-hydroxycinnamate" "(2e)-3-(3-hydroxyphenyl)prop-2-enoic acid" "2-propenoic acid, 3-(3-hydroxyphenyl)-" "trans-m-coumaric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-281000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbutamide  (C11H17N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbutamide;
+formula     C11H17N3O3S;
+InChIKey    VDTNNGKXZGSZIP-UHFFFAOYSA-N;
+MW          271.335;      // g/mol
+surfaceTension
+{
+    A     0.18891468;
+    B     0;
+    Tc    1153.85;
+    n     3.92845;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

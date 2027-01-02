@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, tetraiodo-  (I4Si, CAS 13465-84-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneTetraiodo;
+formula     I4Si;
+CAS         13465-84-4;
+InChIKey    CFTHARXEQHJSEH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          535.7029;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group I; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group I; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakis(iodanyl)silane" "tetraiodosilane" "silicon tetraiodide" "silicon(iv) iodide" "silicon (iv) iodide" "siliconiodide (sii4) (8ci);silicon tetraiodide;tetraiodosilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Phenylacetyl)urea  (C9H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylacetylUrea;
+formula     C9H10N2O2;
+InChIKey    XPFRXWCVYUEORT-UHFFFAOYSA-N;
+MW          178.191;      // g/mol
+Tc          882.20;      // K
+Pc          41.356;      // bar
+omega       0.9882;      // -
+Tb          652.16;      // K
+HvapTb      77730.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7640093  2371.7504  -153.712);
+    Trange        (490.0  672.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3152805  0.00153936  0);
+    Trange        (490.0  652.2);
+}
+surfaceTension
+{
+    A     0.067308232;
+    B     0;
+    Tc    1003.32;
+    n     1.24701;
+    Tmin  490.0;
+    Tmax  652.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.132027 0.79122774 -0.00053423487 1.3705477e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

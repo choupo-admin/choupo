@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-bromoethyl)naphthalene  (C12H11Br, CAS 13686-49-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BromoethylNaphthalene;
+formula     C12H11Br;
+CAS         13686-49-2;
+InChIKey    GPHCPUFIWQJZOI-UHFFFAOYSA-N;
+MW          235.124;      // g/mol
+Tc          835.66;      // K
+Pc          33.029;      // bar
+omega       0.5695;      // -
+Tb          590.96;      // K
+HvapTb      53319.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-50.878 1.0399 -0.00080128 2.474e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(1-naphthyl)ethyl bromide" "(2-bromoethyl)naphthalene" "naphthalene,1-(2-bromoethyl)-" "1-(2-bromoethyl)naphthalene;1-bromo-2-(1-naphthyl)ethane; 2-(1-naphthyl)-1-bromoethane; 2-(1-naphthyl)ethylbromide; 2-a-naphthylethyl bromide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   151450.0;      // J/mol ideal-gas
+    s_298     452.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=273910.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diamyl maleate  (C14H24O4, CAS 10099-71-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diamylMaleate;
+formula     C14H24O4;
+CAS         10099-71-5;
+InChIKey    NFCMRHDORQSGIS-UHFFFAOYSA-N;
+MW          256.342;      // g/mol
+Tc          816.98;      // K
+Pc          16.000;      // bar
+omega       0.9168;      // -
+Tb          640.52;      // K
+HvapTb      61530.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.798 1.24424 -0.0006324 8.86e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH=CH; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH=CH; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dipentyl but-2-enedioate" "2-butenedioic acid (2z)-, 1,4-dipentyl ester" "2-butenedioic acid(2z)-, 1,4-dipentyl ester" "2-butenedioicacid (2z)-, dipentyl ester (9ci); 2-butenedioic acid (z)-, dipentyl ester;maleic acid, dipentyl ester (6ci,7ci,8ci); di-n-pentyl maleate; diamyl maleate;dipentyl maleate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -849630.0;      // J/mol ideal-gas
+    s_298     797.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-473520.0"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl(trimethylsilylmethyl)amine  (C6H17NSi, CAS 18182-40-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylTrimethylsilylmethylAmine;
+formula     C6H17NSi;
+CAS         18182-40-6;
+InChIKey    OUSBZHYDUVVKHE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          131.294;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH3N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-1-trimethylsilyl-methanamine" "(ch3)2nch2si(ch3)3" "n,n-dimethyl-1-trimethylsilylmethanamine" "n,n-dimethyl-1-(trimethylsilyl)methanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

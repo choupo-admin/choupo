@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-(2-ethoxyethoxy)ethoxy)-2-methylpropane  (C10H22O3, CAS 52788-80-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        222EthoxyethoxyEthoxy2Methylpropane;
+formula     C10H22O3;
+CAS         52788-80-4;
+InChIKey    KBNFGTQCYBBZJA-UHFFFAOYSA-N;
+MW          190.283;      // g/mol
+Tc          664.14;      // K
+Pc          20.475;      // bar
+omega       0.6235;      // -
+Tb          492.43;      // K
+HvapTb      43788.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.825 0.89008 -0.000359 1.53e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group C; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-ethoxyethoxy)ethoxy]-2-methyl-propane" "diethylene glycol ethyl tert-butyl ether" "diethylene glycol tert-butyl ethyl ether" "2-[2-(2-ethoxyethoxy)ethoxy]-2-methylpropane" "propane, 2-(2-(2-ethoxyethoxy)ethoxy)-2-methyl-" "propane, 2-[2-(2-ethoxyethoxy)ethoxy]-2-methyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -655140.0;      // J/mol ideal-gas
+    s_298     540.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-278840.0"; }
+}

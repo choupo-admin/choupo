@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dithiouracil  (C4H4N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dithiouracil;
+formula     C4H4N2S2;
+InChIKey    ZEQIWKHCJWRNTH-UHFFFAOYSA-N;
+MW          144.210;      // g/mol
+Tc          1005.60;      // K
+Pc          74.831;      // bar
+omega       0.4337;      // -
+Tb          648.78;      // K
+HvapTb      53553.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7597719  2120.5565  -83.9044);
+    Trange        (200.0  668.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9411835  0.00151469  0);
+    Trange        (200.0  648.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.678537;
+        B     2790.7239;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

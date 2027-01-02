@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-(3-pyridyl)-  (C10H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Bipyridine;
+formula     C10H8N2;
+CAS         581-46-4;
+InChIKey    OFDVABAUFQJWEZ-UHFFFAOYSA-N;
+MW          156.188;      // g/mol
+Tc          852.44;      // K
+Pc          43.626;      // bar
+omega       0.4724;      // -
+Tb          578.76;      // K
+HvapTb      57127.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3701668  2138.2419  -88.8369);
+    Trange        (350.0  598.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1518.5364 -1.3559245 0.00044770496);
+    Trange        (350.0  578.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0962537  0.00146007  0);
+    Trange        (350.0  578.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.544395;
+        B     2330.907;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  578.8;
+    }
+}
+surfaceTension
+{
+    A     0.063103788;
+    B     0;
+    Tc    890.40;
+    n     0.917242;
+    Tmin  350.0;
+    Tmax  578.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.89 0.86352 -0.00060112 1.624e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   288910.0;      // J/mol ideal-gas
+    s_298     358.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C5H4N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group AC2H2N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 2; } { group Nd_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-pyridin-3-ylpyridine" "3,3'-bipyridyl" "3,3'-dipyridyl" "3,3'-dipyridine" "[3,3']bipyridinyl" "3,3'-bipyridyl;3,3'-dipyridyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=412240.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

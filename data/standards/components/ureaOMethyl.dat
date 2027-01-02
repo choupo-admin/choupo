@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-methyl-  (C2H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOMethyl;
+formula     C2H6N2O;
+InChIKey    RMAHPRNLQIRHIJ-UHFFFAOYSA-N;
+MW          74.083;      // g/mol
+Tb          444.42;      // K
+HvapTb      47014.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8746654  1906.6346  -52.8253);
+    Trange        (200.0  464.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1651.7964 -1.6430753 0.00063741714);
+    Trange        (200.0  444.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

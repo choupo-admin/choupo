@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-3,4-dihydroxyphenylalanine  (C9H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        levodopa;
+formula     C9H11NO4;
+CAS         59-92-7;
+InChIKey    WTDRDQBEARUVNC-LURJTMIESA-N;
+MW          197.190;      // g/mol
+Tc          888.03;      // K
+Pc          59.263;      // bar
+omega       1.5388;      // -
+Tb          679.06;      // K
+HvapTb      79195.8;      // J/mol
+Tm          550.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6267466  2380.3812  -163.945);
+    Trange        (550.1  699.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1990.9866 -2.3026954 0.00086013031);
+    Trange        (550.1  679.1);
+}
+surfaceTension
+{
+    A     0.067482174;
+    B     0;
+    Tc    1044.71;
+    n     1.33491;
+    Tmin  550.1;
+    Tmax  679.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.629 1.2077 -0.00112892 4.261e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -668940.0;      // J/mol ideal-gas
+    s_298     548.29;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-azanyl-3-[3,4-bis(oxidanyl)phenyl]propanoic acid" "l-dopa" "dopar" "3-hydroxy-l-tyrosine" "3,4-dihydroxy-l-phenylalanine" "bendopa" "larodopa" "levopa" "cidandopa" "dopaidan" "dopalina" "insulamina" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je700644s"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-451830.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

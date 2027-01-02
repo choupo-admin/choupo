@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,6,7-tetrabromo-1H-benzotriazole [TBBt]  (C6HBr4N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4567Tetrabromo1HBenzotriazoleTBBt;
+formula     C6HBr4N3;
+InChIKey    OMZYUVOATZSGJY-UHFFFAOYSA-N;
+MW          434.711;      // g/mol
+Tc          1038.95;      // K
+Pc          93.171;      // bar
+omega       1.1669;      // -
+Tb          746.51;      // K
+HvapTb      63168.0;      // J/mol
+Tm          535.91;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7352434  2349.281  -116.599);
+    Trange        (535.9  766.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.09.015"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

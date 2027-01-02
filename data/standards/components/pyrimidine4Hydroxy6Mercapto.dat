@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-hydroxy-6-mercapto-  (C4H4N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Hydroxy6Mercapto;
+formula     C4H4N2OS;
+InChIKey    QXFVCKOCNCYDQD-UHFFFAOYSA-N;
+MW          128.149;      // g/mol
+Tc          904.07;      // K
+Pc          89.675;      // bar
+omega       0.6129;      // -
+Tb          598.54;      // K
+HvapTb      57525.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2791243  2177.3121  -89.0331);
+    Trange        (200.0  618.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8423118  0.00166678  0);
+    Trange        (200.0  598.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.405665;
+        B     2787.2622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

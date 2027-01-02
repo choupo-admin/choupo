@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2,4-diamino-  (C9H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24Diamino;
+formula     C9H9N3;
+InChIKey    NKXSJFUIFJMXED-UHFFFAOYSA-N;
+MW          159.192;      // g/mol
+Tb          731.69;      // K
+HvapTb      71868.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0661558  2351.3386  -152.606);
+    Trange        (200.0  751.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4406945  0.00109046  0);
+    Trange        (200.0  731.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.130427 0.82283673 -0.0005938266 1.6672975e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

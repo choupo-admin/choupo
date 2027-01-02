@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-amino-3-carboxy-5,6-dimethyl-  (C7H9N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Amino3Carboxy56Dimethyl;
+formula     C7H9N3O2;
+InChIKey    PSXTUQVQRMXQNR-UHFFFAOYSA-N;
+MW          167.168;      // g/mol
+Tc          969.49;      // K
+Pc          47.171;      // bar
+omega       1.0719;      // -
+Tb          717.66;      // K
+HvapTb      72795.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1553591  2332.4018  -155.587);
+    Trange        (200.0  737.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.8359797 0.76473222 -0.00046727005 9.6375709e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2,3,5-trans-4,6-cyclohexanehexol  (C6H12O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cis1235Trans46Cyclohexanehexol;
+formula     C6H12O6;
+InChIKey    CDAISMWEOUEBRE-GPIVLXJGSA-N;
+MW          180.156;      // g/mol
+Tm          497.73;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1808717  9.246e-05  0);
+    Trange        (497.7  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.461939 0.66746823 -0.00028300523 9.5349655e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.08.004"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.08.004"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

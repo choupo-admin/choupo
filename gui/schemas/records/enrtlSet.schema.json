@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/enrtlSet.schema.json",
+  "title": "electrolyte NRTL set (set.dat)",
+  "description": "The head record of an eNRTL parameter set for a mixed solvent (alkanolamine, acid gas, water): its fixed constants, dielectric constants and regression windows. Its pairs are pairs.dat; its reactions and Henry constants are its other files (no schema here).",
+  "x-choupo": {
+    "home": "data/standards/parameters/eNRTL/<Set>/set.dat",
+    "caseHome": "constant/parameters/eNRTL/<Set>/set.dat",
+    "reader": "src/thermo/electrolyte/ENRTLActivity.cpp (ENRTLActivity constructor)",
+    "select": "recordType eNRTLSet",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "model",
+    "convention",
+    "solvents",
+    "fixed",
+    "windows"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`eNRTLSet`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "name": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "model": {
+      "type": "string",
+      "description": "`eNRTL`.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:130",
+      "x-whenMissing": "refuse"
+    },
+    "convention": {
+      "type": "string",
+      "description": "The convention pairs.dat must carry.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:196",
+      "x-whenMissing": "refuse"
+    },
+    "solvents": {
+      "type": "array",
+      "description": "Solvent components.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:133",
+      "x-whenMissing": "refuse"
+    },
+    "derivative": {
+      "type": "string",
+      "description": "Derivative form.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:137",
+      "x-whenMissing": "default",
+      "x-default": "chenEvans1986"
+    },
+    "fixed": {
+      "type": "object",
+      "description": "rho, bornRadius, alpha { moleculeMolecule; waterIon; alkanolamineIon; acidGasIon; }, ...",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:146",
+      "x-whenMissing": "refuse",
+      "x-open": true
+    },
+    "defaultTauDirections": {
+      "type": "object",
+      "description": "Default tau per kind of pair.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:154",
+      "x-whenMissing": "refuse",
+      "x-open": true
+    },
+    "dielectricConstant": {
+      "type": "object",
+      "description": "Per solvent `{ D0; D1; T0; }`, and `mixingRule`.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:166",
+      "x-whenMissing": "refuse",
+      "x-open": true
+    },
+    "windows": {
+      "type": "object",
+      "description": "`regressed { Trange; loading; loadingOf; loadingPer; ... }`, `stated { ... }`.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:178",
+      "x-whenMissing": "refuse",
+      "x-open": true
+    },
+    "admitsTreeRecords": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "Whether tree records may join the set.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "serves": {
+      "type": "array",
+      "description": "What the set serves.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source, page, review.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)",
+      "x-open": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -42,8 +42,19 @@ standardThermochemistry
     referenceState     pureSolid;
 }
 
+CAS         110-15-6;
+InChIKey    KDYFGRWQOYBRFD-UHFFFAOYSA-N;
+Tm          458.04;      // K
+groups
+{
+    unifac ( { group CH2; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
 provenance
 {
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.12.011 doi:10.1021/acs.jced.8b01127 doi:10.1021/je500682v doi:10.1021/je900021g"; }
     dHf_298
     {
         origin        literature;

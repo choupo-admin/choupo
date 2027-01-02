@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butyloctyl methacrylate  (C16H30O2, CAS 10097-26-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButyloctylMethacrylate;
+formula     C16H30O2;
+CAS         10097-26-4;
+InChIKey    VHGQXSVGGOZFAO-UHFFFAOYSA-N;
+MW          254.414;      // g/mol
+Tc          791.38;      // K
+Pc          13.779;      // bar
+omega       0.8020;      // -
+Tb          620.02;      // K
+HvapTb      57639.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.389 1.45486 -0.0007804 1.408e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butyloctyl 2-methylprop-2-enoate" "methacrylic acid, 2-butyloctyl ester" "2-butyloktylester kyseliny methakrylove" "2-propenoic acid,2-methyl-, 2-butyloctyl ester" "methacrylicacid, 2-butyloctyl ester (8ci); 2-butyloctyl methacrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -580490.0;      // J/mol ideal-gas
+    s_298     812.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-149680.0"; }
+}

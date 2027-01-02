@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-bis(mercaptomethyl)-o-xylene  (C10H14S2, CAS 10230-61-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45BisMercaptomethylOXylene;
+formula     C10H14S2;
+CAS         10230-61-2;
+InChIKey    NNGQXIUDFKIVKI-UHFFFAOYSA-N;
+MW          198.342;      // g/mol
+Tc          846.90;      // K
+Pc          32.137;      // bar
+omega       0.5277;      // -
+Tb          595.74;      // K
+HvapTb      55590.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.572 0.75104 -0.00039508 6.98e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 2; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 2; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methanethiol" "durene-a1,a2-dithiol" "1,2-benzenedimethanethiol, 4,5-dimethyl-" "durene-alpha1,alpha2-dithiol" "4,5-dimethyl-o-xylylenedithiol" "o-xylene-.alpha., 4,5-dimethyl-" "1,2-dimethyl-4,5-bis(mercaptomethyl)benzene" "1,2,4,5-tetramethylbenzene-alpha,alpha'-dithiol" "[2-(mercaptomethyl)-4,5-dimethylphenyl]methanethiol" "o-xylene-.alpha.,.alpha.'-dithiol, 4,5-dimethyl-" "o-xylene-alpha,alpha'-dithiol, 4,5-dimethyl- (8ci)" "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methane-1-thiol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   29350.0;      // J/mol ideal-gas
+    s_298     545.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=175620.0"; }
+}

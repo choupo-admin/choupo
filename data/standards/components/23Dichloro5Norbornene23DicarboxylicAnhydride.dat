@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dichloro-5-norbornene-2,3-dicarboxylic anhydride  (C9H6Cl2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dichloro5Norbornene23DicarboxylicAnhydride;
+formula     C9H6Cl2O3;
+InChIKey    JLUADGGGXPOCHP-UHFFFAOYSA-N;
+MW          233.044;      // g/mol
+Tc          775.97;      // K
+Pc          36.377;      // bar
+omega       0.6426;      // -
+Tb          551.45;      // K
+HvapTb      52768.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3081187  2042.2626  -76.7731);
+    Trange        (460.0  571.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2939478  0.00127176  0);
+    Trange        (460.0  551.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9873496;
+        D     -0.00018402;
+        E     0;
+        Tmin  460.0;
+        Tmax  551.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

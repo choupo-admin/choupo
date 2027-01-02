@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-benzyl-8-mercapto-  (C12H10N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Benzyl8Mercapto;
+formula     C12H10N4S;
+InChIKey    UWSBWJAQHYTYNO-UHFFFAOYSA-N;
+MW          242.300;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.158173;
+        B     4573.8467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

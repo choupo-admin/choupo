@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[[4-(Phenylazo) phenyl] azo]-2-naphthol  (C22H16N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14PhenylazoPhenylAzo2Naphthol;
+formula     C22H16N4O;
+InChIKey    FHNINJWBTRXEBC-UHFFFAOYSA-N;
+MW          352.397;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1176572;
+        D     0.00043406;
+        E     0;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.08471769;
+    B     0;
+    Tc    1153.85;
+    n     2.42815;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycerol tri(3-methylbutanoate)  (C18H32O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triisovalerin;
+formula     C18H32O6;
+CAS         620-63-3;
+InChIKey    HZGMZSCMYSGJTL-UHFFFAOYSA-N;
+MW          344.448;      // g/mol
+Tc          756.30;      // K
+Pc          11.899;      // bar
+omega       0.9984;      // -
+Tb          611.14;      // K
+HvapTb      67380.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5895645  2229.7518  -124.703);
+    Trange        (200.0  631.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1343.3406 -1.1661392 0.00038694571);
+    Trange        (200.0  611.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0862247  0.00121531  0);
+    Trange        (200.0  611.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.466357;
+        B     3133.6719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7753174;
+        D     -0.00059298;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+surfaceTension
+{
+    A     0.053869623;
+    B     0;
+    Tc    940.22;
+    n     1.49335;
+    Tmin  200.0;
+    Tmax  611.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (56.025 1.57312 -0.0006844 2.97e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1387810.0;      // J/mol ideal-gas
+    s_298     972.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 4; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 4; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 5; } { group CH; count 4; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(3-methylbutanoyloxy)propyl 3-methylbutanoate" "glycerol triisovalerate" "glycerol triisopentanoate" "propane-1,2,3-triyl tris(3-methylbutanoate)" "butanoic acid, 3-methyl-, 1,2,3-propanetriyl ester" "1,2,3-propanetriyl 3-methylbutanoate" "butanoic acid, 3-methyl-, 1,1',1''-(1,2,3-propanetriyl) ester" "isovalerin, tri" "isovalerin, tri (6ci)" "isovaleric acid,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-840190.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

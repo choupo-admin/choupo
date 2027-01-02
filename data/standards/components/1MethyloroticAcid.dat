@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methylorotic acid  (C6H6N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1MethyloroticAcid;
+formula     C6H6N2O4;
+InChIKey    OEGWVZNGNUHUQP-UHFFFAOYSA-N;
+MW          170.124;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.534246 0.58201937 -0.0003342318 5.3980911e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -535022.0;      // J/mol ideal gas
+    s_298     426.886;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

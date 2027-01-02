@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzenesulfonyl-1H-1,2,3-benzotriazole  (C12H9N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzenesulfonyl1H123Benzotriazole;
+formula     C12H9N3O2S;
+InChIKey    ZMGFTNXUMSRNMD-UHFFFAOYSA-N;
+MW          259.283;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1789.9484 -1.8072395 0.00065105943);
+    Trange        (410.0  550.0);
+}
+surfaceTension
+{
+    A     0.096489186;
+    B     0;
+    Tc    1153.85;
+    n     2.63289;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

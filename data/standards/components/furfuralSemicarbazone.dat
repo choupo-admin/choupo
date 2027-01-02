@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Furfural semicarbazone  (C6H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        furfuralSemicarbazone;
+formula     C6H7N3O2;
+InChIKey    BAOXJBYPTRZNSH-XBXARRHUSA-N;
+MW          153.141;      // g/mol
+Tc          904.36;      // K
+Pc          44.150;      // bar
+omega       0.8662;      // -
+Tb          655.33;      // K
+HvapTb      69997.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4545441  2324.7376  -132.776);
+    Trange        (200.0  675.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.099735  0.00180464  0);
+    Trange        (200.0  655.3);
+}
+surfaceTension
+{
+    A     0.10454643;
+    B     0;
+    Tc    1008.19;
+    n     1.63837;
+    Tmin  200.0;
+    Tmax  655.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.0312469 0.63772903 -0.00039024982 7.7932279e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

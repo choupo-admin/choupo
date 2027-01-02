@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinthionine  (C6H11NO2S, CAS 83768-87-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinthionine;
+formula     C6H11NO2S;
+CAS         83768-87-0;
+InChIKey    ZDASADFVRGVYFK-UHFFFAOYSA-N;
+MW          161.219;      // g/mol
+Tc          845.29;      // K
+Pc          40.007;      // bar
+omega       0.9065;      // -
+Tb          619.94;      // K
+HvapTb      62514.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.452 0.66679 -0.0004045 8.85e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-4-ethenylsulfanyl-butanoic acid" "s-vinyl-dl-homocysteine" "dl-homocysteine, s-ethenyl-" "s-vinylhomocysteine" "homocysteine,s-ethenyl-" "2-amino-4-ethenylsulfanylbutanoic acid" "dl-homocysteine,s-ethenyl-; s-vinyl-dl-homocysteine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -321630.0;      // J/mol ideal-gas
+    s_298     541.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-159300.0"; }
+}

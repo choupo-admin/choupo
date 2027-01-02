@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Glucose pentaacetate  (C16H22O11)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glucosePentaacetate;
+formula     C16H22O11;
+CAS         604-68-2;
+InChIKey    LPTITAGPBXDDGR-LJIZCISZSA-N;
+MW          390.341;      // g/mol
+Tc          770.80;      // K
+Pc          14.080;      // bar
+omega       1.1734;      // -
+Tb          624.43;      // K
+HvapTb      73263.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8428038  2383.9726  -131.58);
+    Trange        (200.0  644.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2026162  0.00114561  0);
+    Trange        (200.0  624.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (90.861 1.263 -0.0002191 -2.182e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2119010.0;      // J/mol ideal-gas
+    s_298     784.41;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 4; } { group CH3COO; count 5; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH_ring; count 5; } { group O_ring; count 1; } { group COO; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxyoxan-2-yl]methyl ethanoate" "penta-o-acetyl-alpha-d-glucopyranose" "alpha-d(+)-glucose pentaacetate" "1,2,3,4,6-penta-o-acetyl-alpha-d-glucopyranose" "pentaacetyl-alpha-d-glucose" "alpha-d-glucopyranose pentaacetate" "a-d-glucopyranose pentaacetate" "alpha-d-(+)-glucose pentaacetate" "1,2,3,4,6-ia-o-ooo pound>>u-" "a-d-ssaa<<aeiinic" "[(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxyoxan-2-yl]methyl acetate" "[(2r,3r,4s,5r,6r)-3,4,5,6-tetrakis(acetyloxy)oxan-2-yl]methyl acetate" "acetic acid [(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxy-2-oxanyl]methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1560520.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

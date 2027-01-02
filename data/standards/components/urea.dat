@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea  (CH4N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        urea;
+formula     CH4N2O;
+InChIKey    XSQUKJJJFZCRTK-UHFFFAOYSA-N;
+MW          60.056;      // g/mol
+Tc          838.54;      // K
+Pc          77.353;      // bar
+omega       0.5467;      // -
+Tb          553.49;      // K
+HvapTb      64345.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.051722  2320.8952  -93.5466);
+    Trange        (410.0  573.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.2390238  0.00192807  0);
+    Trange        (410.0  553.5);
+}
+surfaceTension
+{
+    A     0.082098396;
+    B     0;
+    Tc    851.53;
+    n     0.514909;
+    Tmin  410.0;
+    Tmax  553.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

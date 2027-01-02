@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tripropargylamine  (C9H9N, CAS 6921-29-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tripropargylamine;
+formula     C9H9N;
+CAS         6921-29-5;
+InChIKey    ZHOBJWVNWMQMLF-UHFFFAOYSA-N;
+MW          131.178;      // g/mol
+Tc          587.53;      // K
+Pc          37.180;      // bar
+omega       0.2976;      // -
+Tb          388.32;      // K
+HvapTb      37245.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.353 0.701 -0.00056619 1.8847e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2N; count 1; } { group CH_C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2N; count 1; } { group CHtripleC; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group tCH; count 3; } { group tC; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-bis(prop-2-ynyl)prop-2-yn-1-amine" "tri-2-propynylamine" "tris(propyn-2-yl)amine" "2-propyn-1-amine, n,n-di-2-propynyl-" "n,n-di-2-propynyl-2-propyn-1-amine" "n,n-diprop-2-yn-1-ylprop-2-yn-1-amine" "tripropargyl amine" "2-propyn-1-amine,n-di-2-propynyl-" "2-propyn-1-amine,n,n-di-2-propyn-1-yl-" "2-propyn-1-amine, n,n-di-2-propynyl- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   714140.0;      // J/mol ideal-gas
+    s_298     431.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=804890.0"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 8-(2,3,4,6-tetra-O-acetyl-β-D-glucopyranosyl)-2-dimethylamino-7,8-dihydro-6-methyl-7-oxo-  (C23H29N5O10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine82346TetraOAcetylDGlucopyranosyl2Dimethylamino78Dih;
+formula     C23H29N5O10;
+InChIKey    VCJFXSJLWBYCGL-NFSXTHTRSA-N;
+MW          535.510;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.38358 2.1854896 -0.0012390518 2.1564116e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -111,8 +111,24 @@ hansen
     Tref  298.15 K;       // adopted: the thesis prints no temperature beside Table 2.1
 }
 
+InChIKey    CSCPPACGZOOCGX-UHFFFAOYSA-N;
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1602068;
+        D     -0.00237106;
+        E     0;
+        Tmin  200.0;
+        Tmax  329.3;
+    }
+}
+
 provenance
 {
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     hansen
     {
         origin        literature;

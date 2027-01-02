@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Deoxy-L-ascorbic acid  (C6H8O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6DeoxyLAscorbicAcid;
+formula     C6H8O5;
+CAS         528-81-4;
+InChIKey    LGBPWIAXPVUTMY-JLAZNSOCSA-N;
+MW          160.125;      // g/mol
+Tc          807.07;      // K
+Pc          53.357;      // bar
+omega       2.0406;      // -
+Tb          643.22;      // K
+HvapTb      70444.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5252768  2296.7642  -135.037);
+    Trange        (450.0  663.2);
+}
+surfaceTension
+{
+    A     0.063784262;
+    B     0;
+    Tc    989.57;
+    n     0.892229;
+    Tmin  450.0;
+    Tmax  643.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.279998 0.53481082 -0.00029247912 4.7828528e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -838780.0;      // J/mol ideal-gas
+    s_298     444.15;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 2; } { group OH; count 3; } { group C=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group C=C; count 1; } { group COO; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group CH_ring; count 1; } { group dC_ring; count 2; } { group OH; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-3,4-bis(oxidanyl)-2-[(1s)-1-oxidanylethyl]-2h-furan-5-one" "ascorbic acid, 6-deoxy-" "6-desoxy-l-ascorbic acid" "l-ascorbic acid, 6-deoxy-" "ascorbic acid, 6-deoxy-, l-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-652180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

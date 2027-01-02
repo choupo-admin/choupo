@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-isopropyl-n-methyl-tert-butylamine  (C8H19N, CAS 85523-00-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nIsopropylNMethylTertButylamine;
+formula     C8H19N;
+CAS         85523-00-8;
+InChIKey    WYLLBTPEHIVUKV-UHFFFAOYSA-N;
+MW          129.247;      // g/mol
+Tc          568.32;      // K
+Pc          26.004;      // bar
+omega       0.3335;      // -
+Tb          391.41;      // K
+HvapTb      33761.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.23 1.01952 -0.000699 1.928e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH; count 1; } { group C; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,2-dimethyl-n-propan-2-yl-propan-2-amine" "n,2-dimethyl-n-propan-2-ylpropan-2-amine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -154950.0;      // J/mol ideal-gas
+    s_298     435.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=127660.0"; }
+}

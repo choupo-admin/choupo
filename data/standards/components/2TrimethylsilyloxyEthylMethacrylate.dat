@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(trimethylsilyloxy)ethyl methacrylate  (C9H18O3Si, CAS 17407-09-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TrimethylsilyloxyEthylMethacrylate;
+formula     C9H18O3Si;
+CAS         17407-09-9;
+InChIKey    WUGOQZFPNUYUOO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          202.325;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2O; count 1; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-trimethylsilyloxyethyl 2-methylprop-2-enoate" "2-((trimethylsilyl)oxy)ethyl methacrylate" "2-[(trimethylsilyl)oxy]ethyl methacrylate" "2-(trimethylsiloxy)ethyl methacrylate" "methacrylic acid 2-(trimethylsilyloxy)ethyl ester" "2-propenoic acid,2-methyl-, 2-[(trimethylsilyl)oxy]ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

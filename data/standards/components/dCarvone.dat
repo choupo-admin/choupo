@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-carvone  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dCarvone;
+formula     C10H14O;
+CAS         2244-16-8;
+InChIKey    ULDHMXUKGWMISQ-VIFPVBQESA-N;
+MW          150.221;      // g/mol
+Tc          712.16;      // K
+Pc          28.597;      // bar
+omega       0.4190;      // -
+Tb          495.35;      // K
+HvapTb      51395.3;      // J/mol
+Tm          246.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7283068  2038.5011  -63.7008);
+    Trange        (246.7  515.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1213.4079 -0.94043594 0.00029023467);
+    Trange        (246.7  495.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8267293  0.00377917  -3.5985e-06);
+    Trange        (246.7  495.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.61582;
+        B     1671.6317;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  246.7;
+        Tmax  495.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5307322;
+        D     -0.00131219;
+        E     0;
+        Tmin  246.7;
+        Tmax  495.3;
+    }
+}
+surfaceTension
+{
+    A     0.056939613;
+    B     0;
+    Tc    762.08;
+    n     1.04024;
+    Tmin  246.7;
+    Tmax  495.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.737003 1.0254417 -0.00071583232 2.0579668e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -171160.0;      // J/mol ideal-gas
+    s_298     383.94;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(5s)-2-methyl-5-prop-1-en-2-yl-cyclohex-2-en-1-one" "(s)-(+)-carvone" "(s)-carvone" "(+)-carvone" "(+)-(s)-carvone" "d(+)-carvone" "carvol" "(s)-(+)-p-mentha-6,8-dien-2-one" "d-(+)-carvone" "carvone, (+)-" "(+)-(4s)-carvone" "d-carvone (natural)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2019.112248"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.11.026"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2019.112248"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.11.026"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=34800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

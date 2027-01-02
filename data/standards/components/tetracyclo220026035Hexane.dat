@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyclo[2.2.0.02,6.03,5]hexane  (C6H6, CAS 650-42-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclo220026035Hexane;
+formula     C6H6;
+CAS         650-42-0;
+InChIKey    RCJOMOPNGOSMJU-UHFFFAOYSA-N;
+MW          78.114;      // g/mol
+Tc          506.53;      // K
+Pc          45.043;      // bar
+omega       0.2947;      // -
+Tb          328.88;      // K
+HvapTb      26952.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+groups
+{
+    unifac ( { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prismane" "ladenburgbenzene; prisman; prismane; tetracyclo[3.1.0.02,4.03,6]hexane; triprismane;[3]prismane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

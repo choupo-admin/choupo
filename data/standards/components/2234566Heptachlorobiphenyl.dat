@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,4,5,6,6’-heptachlorobiphenyl  (C12H3Cl7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2234566Heptachlorobiphenyl;
+formula     C12H3Cl7;
+InChIKey    FGDPOTMRBQHPJK-UHFFFAOYSA-N;
+MW          395.306;      // g/mol
+Tc          977.94;      // K
+Pc          23.293;      // bar
+omega       0.7943;      // -
+Tb          734.85;      // K
+HvapTb      59690.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5320635  2153.7227  -124.096);
+    Trange        (200.0  754.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1388434;
+        D     -0.00038833;
+        E     0;
+        Tmin  200.0;
+        Tmax  734.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.671682 1.2173703 -0.0011592662 4.2709316e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

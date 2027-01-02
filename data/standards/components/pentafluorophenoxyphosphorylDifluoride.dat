@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluorophenoxyphosphoryl difluoride  (C6F7O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluorophenoxyphosphorylDifluoride;
+formula     C6F7O2P;
+InChIKey    NZZQUTTYSMGDKK-UHFFFAOYSA-N;
+MW          268.024;      // g/mol
+Tb          418.77;      // K
+HvapTb      39507.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.183649  1483.3718  -63.7243);
+    Trange        (200.0  438.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3623748  0.00118197  0);
+    Trange        (200.0  418.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.950687;
+        D     -0.0012064;
+        E     0;
+        Tmin  200.0;
+        Tmax  418.8;
+    }
+}
+surfaceTension
+{
+    A     0.081816121;
+    B     0;
+    Tc    644.27;
+    n     1.55216;
+    Tmin  200.0;
+    Tmax  418.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

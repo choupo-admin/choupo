@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Purine-8(1H)-thione  (C5H4N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine81HThione;
+formula     C5H4N4S;
+InChIKey    VABISHCLVYMGAU-UHFFFAOYSA-N;
+MW          152.175;      // g/mol
+Tc          1086.88;      // K
+Pc          81.750;      // bar
+omega       0.6509;      // -
+Tb          729.50;      // K
+HvapTb      54404.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3704156  2120.1158  -99.394);
+    Trange        (200.0  749.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1990183  0.00144568  0);
+    Trange        (200.0  729.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

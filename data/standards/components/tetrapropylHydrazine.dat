@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrapropyl hydrazine  (C12H28N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrapropylHydrazine;
+formula     C12H28N2;
+InChIKey    XKPVXZNDGXOCOB-UHFFFAOYSA-N;
+MW          200.370;      // g/mol
+Tc          649.07;      // K
+Pc          17.743;      // bar
+omega       0.7045;      // -
+Tb          492.44;      // K
+HvapTb      45414.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.036229  1660.6616  -80.414);
+    Trange        (200.0  512.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1125.28 -1.1453233 0.00044586889);
+    Trange        (200.0  492.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.659043  0.00119447  0);
+    Trange        (200.0  492.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

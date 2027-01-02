@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-6-chloro-2-methylamino-  (C5H7ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino6Chloro2Methylamino;
+formula     C5H7ClN4;
+InChIKey    BSFBUEBSAVYQQR-UHFFFAOYSA-N;
+MW          158.589;      // g/mol
+Tb          713.83;      // K
+HvapTb      73101.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2150085  2364.4588  -152.107);
+    Trange        (200.0  733.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3505093  0.00133397  0);
+    Trange        (200.0  713.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.30012091 0.48504504 -0.00029673363 5.9251212e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   185667.5;      // J/mol ideal gas
+    s_298     335.526;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

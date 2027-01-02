@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-butyl-2-oxepanone  (C10H18O2, CAS 5579-78-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Butyl2Oxepanone;
+formula     C10H18O2;
+CAS         5579-78-2;
+InChIKey    YKVIWISPFDZYOW-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          697.24;      // K
+Pc          25.176;      // bar
+omega       0.5447;      // -
+Tb          501.90;      // K
+HvapTb      45518.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.277 1.03072 -0.000553 9.02e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-butyloxepan-2-one" "epsilon-decalactone" "6-butylhexanolide" "6-hydroxydecanoic acid epsilon-lactone" "a-decalactone" "decanoicacid, 6-hydroxy-, e-lactone (6ci,7ci);(?a'a a'a currency)-e-decalactone;e-decalactone;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -506530.0;      // J/mol ideal-gas
+    s_298     546.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-240500.0"; }
+}

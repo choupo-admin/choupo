@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiophosphoryl trimorpholide  (C12H24N3O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiophosphorylTrimorpholide;
+formula     C12H24N3O3PS;
+InChIKey    JXAVLJWUECDWKI-UHFFFAOYSA-N;
+MW          321.376;      // g/mol
+surfaceTension
+{
+    A     0.1033146;
+    B     0;
+    Tc    1153.85;
+    n     2.85616;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

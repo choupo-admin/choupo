@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (9H-fluoren-9-yl)methyl (2,5-dioxopyrrolidin-1-yl) carbonate  (C19H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9HFluoren9YlMethyl25Dioxopyrrolidin1YlCarbonate;
+formula     C19H15NO5;
+InChIKey    WMSUFWLPZLCIHP-UHFFFAOYSA-N;
+MW          337.331;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1697.9309 -1.5730689 0.00055883762);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1163176  0.00085374  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.858358 1.4144453 -0.0010303697 2.9386882e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

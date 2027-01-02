@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-6-hydroxy-  (C4H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino6Hydroxy;
+formula     C4H6N4O;
+InChIKey    PWRHKLKFADDKHS-UHFFFAOYSA-N;
+MW          126.119;      // g/mol
+Tc          1044.63;      // K
+Pc          95.929;      // bar
+omega       0.9761;      // -
+Tb          731.22;      // K
+HvapTb      70016.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0343785  2372.8167  -142.234);
+    Trange        (200.0  751.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.184578  0.00144298  0);
+    Trange        (200.0  731.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,8-dichlorodibenzo[b,e][1,4]dioxin  (C12H6Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        28DichlorodibenzoBE14Dioxin;
+formula     C12H6Cl2O2;
+InChIKey    WMWJCKBJUQDYLM-UHFFFAOYSA-N;
+MW          253.078;      // g/mol
+Tc          832.46;      // K
+Pc          33.724;      // bar
+omega       0.7125;      // -
+Tb          601.55;      // K
+HvapTb      57347.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2781523  2205.1324  -85.4229);
+    Trange        (200.0  621.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.847722;
+        B     2173.4326;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  601.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1313152;
+        D     1.876e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  601.6;
+    }
+}
+surfaceTension
+{
+    A     0.070794421;
+    B     0;
+    Tc    925.47;
+    n     1.27965;
+    Tmin  200.0;
+    Tmax  601.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

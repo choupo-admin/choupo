@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: didecyl azelaate  (C29H56O4, CAS 2131-27-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        didecylAzelaate;
+formula     C29H56O4;
+CAS         2131-27-3;
+InChIKey    WMDDQWGAOSOSAB-UHFFFAOYSA-N;
+MW          468.763;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.345 2.64924 -0.0013646 2.197e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 25; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "didecyl nonanedioate" "nonanedioic acid, didecyl ester" "nonanedioic acid, 1,9-didecyl ester" "didecyl azelate" "nonanedioic acid,1,9-didecyl ester" "azelaicacid, didecyl ester (7ci,8ci); nonanedioic acid, didecyl ester (9ci);di-n-decyl azelate; didecyl azelate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1276450.0;      // J/mol ideal-gas
+    s_298     1388.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-427440.0"; }
+}

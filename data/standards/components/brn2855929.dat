@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 2855929  (C16H17NO2, CAS 32180-65-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn2855929;
+formula     C16H17NO2;
+CAS         32180-65-7;
+InChIKey    OZGXSMOLBWHIQA-ZZXKWVIFSA-N;
+MW          255.317;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.74 1.14304 -0.00061308 1.043e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 4; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 4; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[(e)-2-(2,5-dimethoxyphenyl)ethenyl]aniline" "stilbenamine, 2',5'-dimethoxy-" "4'-stilbenamine, 2,5-dimethoxy-" "4-(2,5-dimethoxyphenethyl)aniline" "2,5-dimethoxy-4'-aminostilbene(trans)" "4-[2-(2,5-dimethoxyphenyl)ethenyl]aniline" "4-(2-(2,5-dimethoxyphenyl)ethyl)benzenamine" "2,5-dimethoxy-4'-aminostilbene" "dmbas" "2',5'-dimethoxy-4-stilbenamine" "2,5-dimethoxy-4'-amino-trans-stilbene" "benzenamine, 4-(2-(2,5-dimethoxyphenyl)ethyl)- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -48350.0;      // J/mol ideal-gas
+    s_298     615.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=216440.0"; }
+}

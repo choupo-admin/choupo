@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichloro- Phenoxymethylphosphinic acid  (C7H7Cl2O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24DichloroPhenoxymethylphosphinicAcid;
+formula     C7H7Cl2O3P;
+InChIKey    HZCKSRZDNYIQNS-UHFFFAOYSA-N;
+MW          241.004;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1941.1427 -2.0172863 0.00078439248);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

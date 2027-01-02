@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diketene  (C4H4O2, CAS 674-82-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diketene;
+formula     C4H4O2;
+CAS         674-82-8;
+InChIKey    WASQWSOJHCZDFK-UHFFFAOYSA-N;
+MW          84.074;      // g/mol
+Tc          540.68;      // K
+Pc          48.225;      // bar
+omega       0.3682;      // -
+Tb          355.64;      // K
+HvapTb      32114.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.11 0.3985 -0.0003288 1.076e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=C; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group CH2_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylideneoxetan-2-one" "2-oxetanone, 4-methylene-" "4-methylene-2-oxetanone" "ethenone, dimer" "ketene dimer" "4-methyleneoxetan-2-one" "ketene, dimer" "but-3-en-3-olide" "3-buteno-beta-lactone" "vinylaceto-beta-lactone" "ethenone, dimer (van)" "3-butenoic acid, 3-hydroxy-, beta-lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

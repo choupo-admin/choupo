@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonous acid, trifluoro-  (CH2F3O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonousAcidTrifluoro;
+formula     CH2F3O2P;
+InChIKey    HXKIEQJDGGIINZ-UHFFFAOYSA-N;
+MW          133.993;      // g/mol
+Tb          408.20;      // K
+HvapTb      45658.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7219818  1554.0651  -78.6866);
+    Trange        (200.0  428.2);
+}
+surfaceTension
+{
+    A     0.099342129;
+    B     0;
+    Tc    628.00;
+    n     1.8411;
+    Tmin  200.0;
+    Tmax  408.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

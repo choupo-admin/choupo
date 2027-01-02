@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-di-tert-butyl-4-hydroxy- Benzenesulfonic acid  (C14H22O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DiTertButyl4HydroxyBenzenesulfonicAcid;
+formula     C14H22O4S;
+InChIKey    KSIARAUEABNFDL-UHFFFAOYSA-N;
+MW          286.386;      // g/mol
+Tb          659.30;      // K
+HvapTb      71199.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4925965  2353.016  -134.875);
+    Trange        (200.0  679.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

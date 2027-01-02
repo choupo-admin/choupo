@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3,5-dimethyladamantan-1-yl)-4-chlorobenzenesulfonamide  (C18H24ClNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl4Chlorobenzenesulfonamide;
+formula     C18H24ClNO2S;
+InChIKey    CEPNXBKLSXTQQH-UHFFFAOYSA-N;
+MW          353.905;      // g/mol
+surfaceTension
+{
+    A     0.066840503;
+    B     0;
+    Tc    1153.85;
+    n     2.23474;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

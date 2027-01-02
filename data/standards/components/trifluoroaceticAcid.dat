@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoroethanoic acid  (C2HF3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoroaceticAcid;
+formula     C2HF3O2;
+CAS         76-05-1;
+InChIKey    DTQVDTLACAAQTR-UHFFFAOYSA-N;
+MW          114.0232;      // g/mol
+Tc          507.53;      // K
+Pc          48.427;      // bar
+omega       0.5560;      // -
+Tb          347.53;      // K
+HvapTb      34141.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3987568  1307.0048  -50.0122);
+    Trange        (260.0  367.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2570.7115 -4.492543 0.0027392);
+    Trange        (260.0  347.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3999747  0.00228807  0);
+    Trange        (260.0  347.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.916924;
+        B     1194.8124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  347.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6910038;
+        D     -0.00230171;
+        E     0;
+        Tmin  260.0;
+        Tmax  347.5;
+    }
+}
+surfaceTension
+{
+    A     0.11907932;
+    B     0;
+    Tc    534.66;
+    n     2.49368;
+    Tmin  260.0;
+    Tmax  347.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.486486 0.32090385 -0.00030389803 1.0679943e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1072838.0;      // J/mol ideal gas
+    s_298     345.238;      // J/(mol K) absolute
+    vaporisation { dH_298 36125.2; }
+}
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group F; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-tris(fluoranyl)ethanoic acid" "perfluoroacetic acid" "acetic acid, trifluoro-" "trifluoracetic acid" "trifluoroethanoic acid" "2,2,2-trifluoroacetic acid" "tfa" "1,1,1-trifluoroacetic acid" "trifluoro acetic acid" "water-trifluoroacetic acid" "ipc-pffa-2" "peptide trifluoroacetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.08.012"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

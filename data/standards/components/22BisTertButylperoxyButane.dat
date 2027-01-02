@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(tert-butylperoxy)butane  (C12H26O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22BisTertButylperoxyButane;
+formula     C12H26O4;
+InChIKey    HQOVXPHOJANJBR-UHFFFAOYSA-N;
+MW          234.336;      // g/mol
+Tc          625.40;      // K
+Pc          17.639;      // bar
+omega       0.5931;      // -
+Tb          467.41;      // K
+HvapTb      44802.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.426599  1824.5708  -54.6944);
+    Trange        (200.0  487.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1161.0429 -0.99553116 0.00034009247);
+    Trange        (200.0  467.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8072009  0.00095244  0);
+    Trange        (200.0  467.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.2114659 1.3116452 -0.00071934994 1.3846963e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cantharidin  (C10H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cantharidin;
+formula     C10H12O4;
+InChIKey    DHZBEENLJMYSHQ-UHFFFAOYSA-N;
+MW          196.202;      // g/mol
+Tc          878.65;      // K
+Pc          33.606;      // bar
+omega       0.6643;      // -
+Tb          630.39;      // K
+HvapTb      58147.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1259586  2221.1894  -91.2991);
+    Trange        (490.0  650.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3138919  0.00141223  0);
+    Trange        (490.0  630.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

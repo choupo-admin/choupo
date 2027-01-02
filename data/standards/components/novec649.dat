@@ -15,6 +15,7 @@ name        novec649;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C6F12O1;
+InChIKey    RMLFHPWPTXWZNJ-UHFFFAOYSA-N;
 CAS         756-13-8;
 
 MW          316.0438;        // kg/kmol  [CoolProp]
@@ -75,8 +76,37 @@ uniquac
     q   5.0869;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.245985;
+        B     1439.6892;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1481064;
+        D     -0.001703076;
+        E     -2.2376e-06;
+        Tmin  200.0;
+        Tmax  322.1;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00572 doi:10.1021/acs.jced.7b00902"; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00132"; }
     uniquac
     {
         origin        predicted;

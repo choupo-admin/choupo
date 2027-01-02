@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphtho[2,3-c]pentaphene  (C30H18, CAS 222-58-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphtho23CPentaphene;
+formula     C30H18;
+CAS         222-58-2;
+InChIKey    JGBLWZFGTIBNSF-UHFFFAOYSA-N;
+MW          378.474;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-175.45 2.4552 -0.00212452 7.334e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 12; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphtho(2,3-c)pentaphene" "naphtho[2,3-c]pentaphene(6ci,8ci,9ci)" "dinaphth[2,3-a:2',3'-h]anthracene;naphtho[2',3':3,4]pentaphene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   663070.0;      // J/mol ideal-gas
+    s_298     533.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=905880.0"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,7-Pentachlorodibenzo-p-dioxin  (C12H3Cl5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12347PentachlorodibenzoPDioxin;
+formula     C12H3Cl5O2;
+InChIKey    WRNGAZFESPEMCN-UHFFFAOYSA-N;
+MW          356.404;      // g/mol
+Tc          949.27;      // K
+Pc          28.354;      // bar
+omega       0.9022;      // -
+Tb          712.63;      // K
+HvapTb      59014.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6598169  2199.738  -110.633);
+    Trange        (470.0  732.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1278532;
+        D     -0.00022959;
+        E     0;
+        Tmin  470.0;
+        Tmax  712.6;
+    }
+}
+surfaceTension
+{
+    A     0.061072158;
+    B     0;
+    Tc    1096.35;
+    n     1.79661;
+    Tmin  470.0;
+    Tmax  712.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

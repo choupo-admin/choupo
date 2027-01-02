@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-sulfosalicylic acid  (C7H6O6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5SulfosalicylicAcid;
+formula     C7H6O6S;
+InChIKey    YCPXWRQRBFJBPZ-UHFFFAOYSA-N;
+MW          218.179;      // g/mol
+Tb          702.32;      // K
+HvapTb      78844.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4813661  2399.1962  -166.267);
+    Trange        (550.0  722.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2322.5302 -2.6976093 0.0010053712);
+    Trange        (550.0  702.3);
+}
+surfaceTension
+{
+    A     0.075915951;
+    B     0;
+    Tc    1080.50;
+    n     1.55761;
+    Tmin  550.0;
+    Tmax  702.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

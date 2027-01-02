@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(4-acetylphenyl)-4H -3,1-benzothiazin-2-amine  (C16H14N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4Acetylphenyl4H31Benzothiazin2Amine;
+formula     C16H14N2OS;
+InChIKey    JFPUGGJYPJUTGU-UHFFFAOYSA-N;
+MW          282.361;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8332093  0.00111879  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.468301;
+        B     4150.5;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.090647726;
+    B     0;
+    Tc    1153.85;
+    n     2.43152;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

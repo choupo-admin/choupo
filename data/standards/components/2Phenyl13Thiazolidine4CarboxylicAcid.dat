@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Phenylthiazolidine-4-carboxylic acid  (C10H11NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl13Thiazolidine4CarboxylicAcid;
+formula     C10H11NO2S;
+CAS         42607-21-6;
+InChIKey    AZDYQBFYMBALBY-UHFFFAOYSA-N;
+MW          209.263;      // g/mol
+Tc          907.20;      // K
+Pc          39.456;      // bar
+omega       0.8386;      // -
+Tb          660.01;      // K
+HvapTb      70231.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4249808  2319.0888  -135.243);
+    Trange        (200.0  680.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.72173;
+        D     -0.0003644;
+        E     0;
+        Tmin  200.0;
+        Tmax  660.0;
+    }
+}
+surfaceTension
+{
+    A     0.075573931;
+    B     0;
+    Tc    1015.40;
+    n     1.37574;
+    Tmin  200.0;
+    Tmax  660.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -198743.0;      // J/mol ideal gas
+    s_298     517.159;      // J/(mol K) absolute
+    vaporisation { dH_298 117275.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.31 1.03191 -0.0006541 1.485e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenyl-4-thiazolidinecarboxylic acid" "2-phenylthiazolidine-4-carboxylic acid" "4-carboxy-2-phenylthiazolidine" "4-thiazolidinecarboxylic acid, 2-phenyl-" "4-thiazolidinecarboxylic acid 2-phenyl-" "2-phenyl-thiazolidine-4-carboxylic acid" "2-phenyl-4-thiazolidine-4-carboxylic acid" "2-phenyl-1,3-thiazolane-4-carboxylic acid" "agn-pc-0cpana" "phenylthiazolanecarboxylicacid" "sdccgmls-0064685.p001" "(2r)-2-phenyl-1,3-thiazolidine-4-carboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxybenzylidene-4'-pentyloxyaniline  (C26H37NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Octyloxybenzylidene4Pentyloxyaniline;
+formula     C26H37NO2;
+InChIKey    BQUFUPDDQQREKN-UHFFFAOYSA-N;
+MW          395.587;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1281.5154 -1.0277675 0.00031134777);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3475461  0.00087467  0);
+    Trange        (390.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.537309;
+        B     3784.25;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8241114;
+        D     -0.00022638;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.06851338;
+    B     0;
+    Tc    1153.85;
+    n     2.37845;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.12286 2.6351962 -0.0017610599 4.7294612e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

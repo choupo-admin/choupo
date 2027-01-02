@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 2-butynedioate  (C8H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylAcetylenedicarboxylate;
+formula     C8H10O4;
+CAS         762-21-0;
+InChIKey    STRNXFOUBFLVIN-UHFFFAOYSA-N;
+MW          170.164;      // g/mol
+Tb          494.98;      // K
+HvapTb      52378.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5027747  1811.0303  -92.2627);
+    Trange        (280.0  515.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1454.6084 -1.365354 0.00048748734);
+    Trange        (280.0  495.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3240194  0.0013983  0);
+    Trange        (280.0  495.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.564821;
+        B     2046.5735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  495.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4984842;
+        D     -0.00134324;
+        E     0;
+        Tmin  280.0;
+        Tmax  495.0;
+    }
+}
+surfaceTension
+{
+    A     0.05616401;
+    B     0;
+    Tc    761.50;
+    n     1.15919;
+    Tmin  280.0;
+    Tmax  495.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.992 0.50444 -0.00013006 -5.122e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -570710.0;      // J/mol ideal-gas
+    s_298     541.93;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C_C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CtripleC; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group tC; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl but-2-ynedioate" "2-butynedioic acid, diethyl ester" "diethyl 2-butynedioate" "diethylbut-2-indioat" "acetylenedicarboxylic acid, diethyl ester" "acetylenedicarboxylic acid diethyl ester" "diethyl but-2-yne-1,4-dioate" "diethyl acetylenedicarboxyate" "bis-(ethoxycarbonyl)acetylene" "1,4-diethyl but-2-ynedioate" "di-ethyl acetylenedicarboxylate" "diethyl acetylene dicarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-401460.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

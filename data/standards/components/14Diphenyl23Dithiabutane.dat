@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diphenyl-2,3-dithiabutane  (C14H14S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diphenyl23Dithiabutane;
+formula     C14H14S2;
+InChIKey    GVPWHKZIJBODOX-UHFFFAOYSA-N;
+MW          246.386;      // g/mol
+Tc          909.52;      // K
+Pc          28.719;      // bar
+omega       0.6147;      // -
+Tb          655.33;      // K
+HvapTb      60020.1;      // J/mol
+Tm          341.72;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0302536  2218.7053  -104.031);
+    Trange        (341.7  675.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1477.1917 -1.2394828 0.00038362109);
+    Trange        (341.7  655.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4451397  0.00242487  0);
+    Trange        (341.7  655.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.252025;
+        B     2615.0657;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  341.7;
+        Tmax  655.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0391668;
+        D     6.059e-05;
+        E     0;
+        Tmin  341.7;
+        Tmax  655.3;
+    }
+}
+surfaceTension
+{
+    A     0.059188145;
+    B     0;
+    Tc    1008.19;
+    n     1.267;
+    Tmin  341.7;
+    Tmax  655.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.856871 1.2529744 -0.00093266775 2.8126705e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   207254.5;      // J/mol ideal gas
+    s_298     562.397;      // J/(mol K) absolute
+    vaporisation { dH_298 95462.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2007.05.014"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2007.05.014"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

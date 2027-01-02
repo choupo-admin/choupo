@@ -8,6 +8,7 @@
 
 name        2Methoxy2MethylHeptane;
 CAS         76589-16-7;
+InChIKey    KJRACWZCOVHBQU-UHFFFAOYSA-N;
 formula     C9H20O;      // counted from the ChemSep v8.3 structure formula "(CH3O)(CH3)2 C(CH2)4 CH3" (derived 2026-09-03; reproduces MW to 0.002 %)
 reviewStatus interim;
 MW          144.2545;      // kg/kmol [origin=ChemSep v8.3]
@@ -68,8 +69,54 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1111.6063 -1.2287766 0.00052132251);
+    Trange        (200.0  428.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.194048;
+        B     1234.946;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  428.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5463254;
+        D     -0.00194243;
+        E     0;
+        Tmin  200.0;
+        Tmax  428.4;
+    }
+}
+surfaceTension
+{
+    A     0.063756276;
+    B     0;
+    Tc    659.15;
+    n     1.60313;
+    Tmin  200.0;
+    Tmax  428.4;
+}
+
 provenance
 {
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        definition;

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3|a,5|a)-3,17-dihydroxypregnane-11,20-dione  (C21H32O4, CAS 57490-81-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3A5A317Dihydroxypregnane1120Dione;
+formula     C21H32O4;
+CAS         57490-81-0;
+InChIKey    AYEXSTRNLGYBSQ-HCMGWXKDSA-N;
+MW          348.483;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-314.62 3.19586 -0.0029417 1.16516e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 5; } { group C; count 3; } { group OH; count 2; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group c-CH2; count 7; } { group c-CH; count 5; } { group c-C; count 3; } { group OH_s; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 8; } { group CH_ring; count 5; } { group C_ring; count 3; } { group OH; count 2; } { group CdO; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,5s,8s,9s,10s,13s,14s,17r)-17-ethanoyl-10,13-dimethyl-3,17-bis(oxidanyl)-2,3,4,5,6,7,8,9,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-11-one" "(3s,5s,8s,9s,10s,13s,14s,17r)-17-acetyl-3,17-dihydroxy-10,13-dimethyl-2,3,4,5,6,7,8,9,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-11-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -806750.0;      // J/mol ideal-gas
+    s_298     801.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-264020.0"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromopyrazole  (C3H3BrN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromopyrazole;
+formula     C3H3BrN2;
+InChIKey    WVGCPEDBFHEHEZ-UHFFFAOYSA-N;
+MW          146.975;      // g/mol
+Tc          811.81;      // K
+Pc          76.812;      // bar
+omega       0.4276;      // -
+Tb          521.93;      // K
+HvapTb      50994.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4678969  2036.2983  -65.5791);
+    Trange        (390.0  541.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.314279;
+        B     2212.1875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  521.9;
+    }
+}
+surfaceTension
+{
+    A     0.070380967;
+    B     0;
+    Tc    811.81;
+    n     0.860919;
+    Tmin  390.0;
+    Tmax  521.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

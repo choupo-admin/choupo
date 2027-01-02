@@ -114,8 +114,12 @@ int AdiabaticFlash::solve(const DictPtr& dict,
     const scalar Hin  = useFormation
         ? flashState::priceState(Tfeed, Pfeed, z, 1.0, feedPinned, vfFeed,
                                  thermo, "adiabaticFlash inlet", &inletNotes)
+        //  A LIQUID INLET HAS NO VAPOUR TERM TO PRICE (2026-12-26): the
+        //  blend used to evaluate Hvapour and multiply it by vf = 0, so a
+        //  liquid with no vapour route (an ionic liquid: no Tc, Tb, Hvap)
+        //  was refused for a latent heat the answer never contains.
         : (1.0 - vfFeed) * thermo.Hliquid(Tfeed, z, Tref)
-          +      vfFeed  * thermo.Hvapour(Tfeed, z, Tref);
+          + (vfFeed > 0.0 ? vfFeed * thermo.Hvapour(Tfeed, z, Tref) : 0.0);
     const scalar Hreq = Hin;            // adiabatic: H_out = H_in
 
     std::cout << "Feed:       F = " << (F * 3600.0) << " kmol/h, T = " << Tfeed

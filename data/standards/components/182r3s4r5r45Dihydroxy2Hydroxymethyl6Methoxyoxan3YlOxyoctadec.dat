@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 18-[(2r,3s,4r,5r)-4,5-dihydroxy-2-(hydroxymethyl)-6-methoxyoxan-3-yl]oxyoctadecanoic acid; ethanol  (C27H54O9, CAS 72175-39-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        182r3s4r5r45Dihydroxy2Hydroxymethyl6Methoxyoxan3YlOxyoctadec;
+formula     C27H54O9;
+CAS         72175-39-4;
+InChIKey    XYTHHAXRVHHXKO-JIUYZRCGSA-N;
+MW          522.72;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (71.399 2.43614 -0.0008479 -6.14e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group CH; count 4; } { group OH; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } { group CH-O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 19; } { group CH_ring; count 5; } { group OH; count 4; } { group O; count 2; } { group O_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethanol;18-[(2r,3s,4r,5r)-2-(hydroxymethyl)-6-methoxy-4,5-bis(oxidanyl)oxan-3-yl]oxyoctadecanoic acid" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with methyl d-glucopyranoside (4:1), octadecanoate (2:3)" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with methyl d-glucopyranoside, octadecanoate (8:2:3)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2094900.0;      // J/mol ideal-gas
+    s_298     1343.35;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1122000.0"; }
+}

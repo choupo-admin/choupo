@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-benzoyl-  (C11H10N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Benzoyl;
+formula     C11H10N4O;
+InChIKey    FBHIZGIRQLCTPL-UHFFFAOYSA-N;
+MW          214.228;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.494267 0.92192284 -0.00064626367 1.7014925e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

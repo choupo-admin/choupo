@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-methylamino-5-phenyl-  (C11H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Methylamino5Phenyl;
+formula     C11H11N3;
+InChIKey    KNUWNVWSWFCZPM-UHFFFAOYSA-N;
+MW          185.230;      // g/mol
+Tc          963.43;      // K
+Pc          32.653;      // bar
+omega       0.6182;      // -
+Tb          687.60;      // K
+HvapTb      64194.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9943552  2243.2143  -125.199);
+    Trange        (200.0  707.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3955236  0.00132247  0);
+    Trange        (200.0  687.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.341452;
+        B     3706.9934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  687.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

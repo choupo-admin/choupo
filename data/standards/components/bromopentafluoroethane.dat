@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromopentafluoroethane  (C2BrF5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromopentafluoroethane;
+formula     C2BrF5;
+CAS         354-55-2;
+InChIKey    USYVEDJTMCGMKN-UHFFFAOYSA-N;
+MW          198.9180;      // g/mol
+Tc          388.76;      // K
+Pc          42.831;      // bar
+omega       0.3204;      // -
+Tb          255.24;      // K
+HvapTb      22393.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0837999  926.3092  -28.1003);
+    Trange        (200.0  275.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3996.392 -10.524214 0.0093732044);
+    Trange        (200.0  255.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6143459  0.00189762  0);
+    Trange        (200.0  255.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.865988;
+        B     839.87158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  255.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5654;
+        D     -0.0043471;
+        E     0;
+        Tmin  200.0;
+        Tmax  255.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.23 0.5426 -0.000582 2.185e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1056330.0;      // J/mol ideal-gas
+    s_298     365.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group F; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, bromopentafluoro-" "1-bromo-1,1,2,2,2-pentafluoroethane" "2-bromo-1,1,1,2,2-pentafluoroethane" "ethane,1-bromo-1,1,2,2,2-pentafluoro-" "ethane,bromopentafluoro- (6ci,7ci,8ci,9ci);bromopentafluoroethane;pentafluoroethylbromide;perfluoroethyl bromide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-988090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

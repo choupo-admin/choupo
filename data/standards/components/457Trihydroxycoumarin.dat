@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,7-trihydroxycoumarin  (C9H6O5, CAS 17575-26-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        457Trihydroxycoumarin;
+formula     C9H6O5;
+CAS         17575-26-7;
+InChIKey    HPNWGYCBCHLEMW-UHFFFAOYSA-N;
+MW          194.142;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.53 1.2604 -0.00141372 6.003e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 2; } { group OH; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 5; } { group OH_phenol; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,5,7-tris(oxidanyl)chromen-2-one" "4,5,7-trihydroxy-2h-chromen-2-one" "4,5,7-trihydroxy coumarin" "coumarin, 4,5,7-trihydroxy-" "2h-1-benzopyran-2-one, 4,5,7-trihydroxy-" "2h-1-benzopyran-2-one, 4,5-7-trihydroxy-" "4,5,7-trihydroxychromen-2-one" "2,5,7-trihydroxychromen-4-one" "2,5,7-tris(oxidanyl)chromen-4-one" "2,5,7-trihydroxy-1-benzopyran-4-one" "2h-1-benzopyran-2-one,4,5,7-trihydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -696160.0;      // J/mol ideal-gas
+    s_298     419.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-536030.0"; }
+}

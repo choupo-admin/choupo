@@ -48,6 +48,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_reader import Block, parse_file   # noqa: E402
+import catalogue
 from debt_registry import (RECORD_DERIVED_TYPED, RECORD_DERIVED_TYPED_DEBT,   # noqa: E402
                            DGF_CHECK_UNCOMPUTED, DGF_CHECK_UNCOMPUTED_DEBT)  # ONE home
 
@@ -116,7 +117,7 @@ def derivable(rec, rung, natural):
 
 def main():
     fails, derived_seen, dgf_seen, labels = [], set(), set(), []
-    for f in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for f in catalogue.paths():
         rec = parse_file(f)
         #  A salt: a record carrying a dissolution enthalpy (the salt-formation
         #  contract's input), at any depth.

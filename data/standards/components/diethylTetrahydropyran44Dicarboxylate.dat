@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl tetrahydropyran-4,4-dicarboxylate  (C11H18O5, CAS 5382-77-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylTetrahydropyran44Dicarboxylate;
+formula     C11H18O5;
+CAS         5382-77-4;
+InChIKey    ILUMJWCFQOFDMA-UHFFFAOYSA-N;
+MW          230.26;      // g/mol
+Tc          823.79;      // K
+Pc          24.435;      // bar
+omega       0.7654;      // -
+Tb          614.46;      // K
+HvapTb      58682.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.568 1.35024 -0.0009851 3.044e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C; count 1; } { group FCH2O; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group c-CH2OCH2; count 1; } { group COO; count 2; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group O_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl oxane-4,4-dicarboxylate" "diethyl tetrahydro-4h-pyran-4,4-dicarboxylate" "ilumjwcfqofdma-uhfffaoysa-" "oxane-4,4-dicarboxylic acid diethyl ester" "diethyl dihydro-2h-pyran-4,4(3h)-dicarboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -967370.0;      // J/mol ideal-gas
+    s_298     674.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-646160.0"; }
+}

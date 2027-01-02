@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylthiophene  (C5H6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylthiophene;
+formula     C5H6S;
+CAS         554-14-3;
+InChIKey    XQQBUAPQHNYYRS-UHFFFAOYSA-N;
+MW          98.163;      // g/mol
+Tc          602.00;      // K
+Pc          46.200;      // bar
+omega       0.2544;      // -
+Tb          385.64;      // K
+HvapTb      35293.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2189554  1432.025  -45.7549);
+    Trange        (210.0  405.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1398.7898 -1.4685405 0.00060448774);
+    Trange        (210.0  385.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6385307  0.00136632  0);
+    Trange        (210.0  385.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.84659;
+        B     1046.7886;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  385.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5292642;
+        D     -0.00136504;
+        E     0;
+        Tmin  210.0;
+        Tmax  385.6;
+    }
+}
+surfaceTension
+{
+    A     0.079177163;
+    B     0;
+    Tc    602.00;
+    n     1.29833;
+    Tmin  210.0;
+    Tmax  385.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.4 0.47993 -0.00035722 1.083e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   83640.0;      // J/mol ideal-gas
+    s_298     311.95;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiophene, 2-methyl-" "alpha-methylthiophene" "2-methyl-thiophene" "thiophene, methyl-" "rzeuutkpfgvrez-uhfffaoysa-" "s816" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    Pc { origin measured; source "doi:10.1021/acs.jced.8b00298"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050473r"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.08.005"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=125630.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

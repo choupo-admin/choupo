@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Azaheptanedioic acid, 4-(2-hydroxyethyl)-  (C8H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AzaheptanedioicAcid42Hydroxyethyl;
+formula     C8H15NO5;
+InChIKey    OINWUNFJHGRRPU-UHFFFAOYSA-N;
+MW          205.210;      // g/mol
+Tc          846.33;      // K
+Pc          33.881;      // bar
+omega       1.7823;      // -
+Tb          679.12;      // K
+HvapTb      82687.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7299954  2383.2983  -174.643);
+    Trange        (200.0  699.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.656189;
+        B     5626.5371;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.517399 0.85011363 -0.00042693261 5.5566998e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

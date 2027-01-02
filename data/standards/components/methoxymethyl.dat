@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methoxymethyl  (C2H5O, CAS 16520-04-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methoxymethyl;
+formula     C2H5O;
+CAS         16520-04-0;
+InChIKey    AFGPRWUFPLEMTF-UHFFFAOYSA-N;
+role        gasOnly;
+MW          45.061;      // g/mol
+Tc          421.19;      // K
+Pc          50.228;      // bar
+omega       0.1881;      // -
+Tb          262.38;      // K
+HvapTb      21807.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.67 0.10062 4.5e-05 -4.85e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methoxymethane" "methyl, methoxy-" "methyl radical, methoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

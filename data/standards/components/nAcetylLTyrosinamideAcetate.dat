@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-l-tyrosinamide acetate  (C13H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLTyrosinamideAcetate;
+formula     C13H16N2O4;
+InChIKey    KFQINRBVDBDYGU-LBPRGKRZSA-N;
+MW          264.281;      // g/mol
+Tc          908.21;      // K
+Pc          26.543;      // bar
+omega       1.2915;      // -
+Tb          712.50;      // K
+HvapTb      80866.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5210572  2450.4004  -169.819);
+    Trange        (200.0  732.5);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -670931.5;      // J/mol ideal gas
+    s_298     679.218;      // J/(mol K) absolute
+    vaporisation { dH_298 139255.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

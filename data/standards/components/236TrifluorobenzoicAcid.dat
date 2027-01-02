@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,6-trifluorobenzoic acid  (C7H3F3O2, CAS 2358-29-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        236TrifluorobenzoicAcid;
+formula     C7H3F3O2;
+CAS         2358-29-4;
+InChIKey    MGUPHQGQNHDGNK-UHFFFAOYSA-N;
+MW          176.093;      // g/mol
+Tc          747.30;      // K
+Pc          36.731;      // bar
+omega       0.8157;      // -
+Tb          544.70;      // K
+HvapTb      50151.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.39 0.4976 -0.00030888 6.77e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,6-tris(fluoranyl)benzoic acid" "2,5,6-trifluorobenzoic acid" "2,3,6-trifluorobenzoicacid" "2,3,6-trifluoro-benzoic acid" "wt501" "n566" "2358-29-4 2,3,6-trifluorobenzoic acid" "2,3,6-trifluorobenzoicacid;2,5,6-trifluorobenzoic acid;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -924290.0;      // J/mol ideal-gas
+    s_298     451.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-836760.0"; }
+}

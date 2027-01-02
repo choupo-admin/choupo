@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-heptylcyclopentanone  (C12H22O, CAS 137-03-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Heptylcyclopentanone;
+formula     C12H22O;
+CAS         137-03-1;
+InChIKey    PJXHBTZLHITWFX-UHFFFAOYSA-N;
+MW          182.307;      // g/mol
+Tc          757.23;      // K
+Pc          21.533;      // bar
+omega       0.6014;      // -
+Tb          557.26;      // K
+HvapTb      46810.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.074 1.10722 -0.0005124 5.81e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2CO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-heptylcyclopentan-1-one" "cyclopentanone, 2-heptyl-" "alismone" "heptylcyclopentan-1-one" "alpha-heptyl cyclopentanone" "cyclopentanone, 2-n-heptyl-" "alpha-heptylcyclopentanone" "2-n-heptyl cyclopentanone" "cyclopentanone, heptyl-" "2-(n-heptyl)cyclopentanone" ".alpha.-heptylcyclopentanone" "(2s)-2-heptylcyclopentanone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -368230.0;      // J/mol ideal-gas
+    s_298     494.22;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-35880.0"; }
+}

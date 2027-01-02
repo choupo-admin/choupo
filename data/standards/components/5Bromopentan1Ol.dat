@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-bromopentan-1-ol  (C5H11BrO, CAS 34626-51-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromopentan1Ol;
+formula     C5H11BrO;
+CAS         34626-51-2;
+InChIKey    WJVQJXVMLRGNGA-UHFFFAOYSA-N;
+MW          167.046;      // g/mol
+Tc          650.21;      // K
+Pc          42.330;      // bar
+omega       0.8635;      // -
+Tb          472.34;      // K
+HvapTb      49838.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.825 0.551 -0.00035 9.22e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 5; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-bromanylpentan-1-ol" "5-bromo-1-pentanol" "1-pentanol, 5-bromo-" "5-bromo-pentan-1-ol" "5-bromopentanol;5-bromo-1-pentano" "5-bromo-1-pentanol;5-bromopentanol;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272430.0;      // J/mol ideal-gas
+    s_298     452.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-131280.0"; }
+}

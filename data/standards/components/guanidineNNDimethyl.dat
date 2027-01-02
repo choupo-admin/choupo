@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, N,N-dimethyl-  (C3H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineNNDimethyl;
+formula     C3H9N3;
+InChIKey    SWSQBOPZIKWTGO-UHFFFAOYSA-N;
+MW          87.126;      // g/mol
+Tb          569.21;      // K
+HvapTb      65795.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9674989  2320.9545  -101.44);
+    Trange        (200.0  589.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1554.1692 -1.5665579 0.00059140582);
+    Trange        (200.0  569.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9146387 0.47806776 -0.00024423227 3.3104143e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydrazinyl-4-pyridinecarboxylic acid hydrazide  (C6H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydrazinyl4PyridinecarboxylicAcidHydrazide;
+formula     C6H9N5O;
+InChIKey    BMALMCNXZCSCTO-UHFFFAOYSA-N;
+MW          167.172;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.31683807 0.70618809 -0.00039423142 5.9945213e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

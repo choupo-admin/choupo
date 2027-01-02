@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzyltrimethylsilane  (C10H16Si, CAS 770-09-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzyltrimethylsilane;
+formula     C10H16Si;
+CAS         770-09-2;
+InChIKey    MRIWRLGWLMRJIW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          164.323;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 5; } { group ACCH2; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-(phenylmethyl)silane" "silane, benzyltrimethyl-" "silane, trimethyl(phenylmethyl)-" "alpha-trimethylsilyltoluene" "trimethylbenzylsilane" "benzyl(trimethyl)silane" "benzene, ((trimethylsilyl)methyl)-" "benzene, [(trimethylsilyl)methyl]-" "silane, benzyltrimethyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

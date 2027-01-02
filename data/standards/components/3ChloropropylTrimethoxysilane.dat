@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3-chloropropyl)trimethoxysilane  (C6H15ClO3Si, CAS 2530-87-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3ChloropropylTrimethoxysilane;
+formula     C6H15ClO3Si;
+CAS         2530-87-2;
+InChIKey    OXYZDRAJMHGSMW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          198.718;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3O; count 3; } { group CH2Cl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group Cl; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranylpropyl(trimethoxy)silane" "3-chloropropyltrimethoxysilane" "silane, (3-chloropropyl)trimethoxy-" "3-chloropropyltrimethyoxysilane" "cps-m" "silane (3-chloropropyl)tris(methoxy)-" "3-chloropropyl(trimethoxy)silane" "trimethoxy(3-chloropropyl)silane" "3-(trimethoxysilyl)propyl chloride" "(gamma-chloropropyl)trimethoxysilane" "3-chloropropyl-trimethoxysilane" "3-chloropropyl trimethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

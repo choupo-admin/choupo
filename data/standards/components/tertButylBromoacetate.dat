@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyl bromoacetate  (C6H11BrO2, CAS 5292-43-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylBromoacetate;
+formula     C6H11BrO2;
+CAS         5292-43-3;
+InChIKey    BNWCETAHAJSBFG-UHFFFAOYSA-N;
+MW          195.056;      // g/mol
+Tc          661.84;      // K
+Pc          34.561;      // bar
+omega       0.4733;      // -
+Tb          458.03;      // K
+HvapTb      41496.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.561 0.68306 -0.0004512 1.091e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tert-butyl 2-bromanylethanoate" "tert-butyl 2-bromoacetate" "t-butyl bromoacetate" "tert-butylbromacetat" "acetic acid, bromo-, 1,1-dimethylethyl ester" "brch2c(o)oc(ch3)3" "acetic acid, 2-bromo-, 1,1-dimethylethyl ester" "bromo-acetic acid tert-butyl ester" "tert-butylbromoacetate" "bnwcetahajsbfg-uhfffaoysa-" "bromoacetic acid tert-butyl ester" "2-bromoacetic acid tert-butyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466870.0;      // J/mol ideal-gas
+    s_298     453.17;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-293570.0"; }
+}

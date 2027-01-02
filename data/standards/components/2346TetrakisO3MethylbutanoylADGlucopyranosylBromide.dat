@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,6-tetrakis-o-(3-methylbutanoyl)-|a-d-glucopyranosyl bromide  (C26H43BrO9, CAS 63450-56-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2346TetrakisO3MethylbutanoylADGlucopyranosylBromide;
+formula     C26H43BrO9;
+CAS         63450-56-6;
+InChIKey    XHEMOGVYDWZQQH-ABNLYDASSA-N;
+MW          579.525;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (57.825 2.32966 -0.0009419 -1e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 1; } { group CH; count 8; } { group CH2COO; count 4; } { group CH-O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group CH2; count 5; } { group CH; count 4; } { group CH_ring; count 5; } { group Br; count 1; } { group O_ring; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(2r,3r,4s,5r,6s)-6-bromanyl-3,4,5-tris(3-methylbutanoyloxy)oxan-2-yl]methyl 3-methylbutanoate" "d-glucopyranosyl bromide, tetrakis(3-methylbutanoate)" "d-glucopyranosyl bromide, 2,3,4,6-tetrakis(3-methylbutanoate)" "[(2r,3r,4s,5r,6s)-6-bromo-3,4,5-tris(3-methylbutanoyloxy)oxan-2-yl]methyl 3-methylbutanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2002920.0;      // J/mol ideal-gas
+    s_298     1135.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1161390.0"; }
+}

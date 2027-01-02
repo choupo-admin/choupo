@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: salophen  (C15H13NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salophen;
+formula     C15H13NO4;
+InChIKey    TWIIVLKQFJBFPW-UHFFFAOYSA-N;
+MW          271.272;      // g/mol
+Tc          917.85;      // K
+Pc          31.526;      // bar
+omega       1.2659;      // -
+Tb          710.76;      // K
+HvapTb      74716.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.328435  2418.7166  -151.219);
+    Trange        (450.0  730.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1739.7265 -1.6553382 0.00054370517);
+    Trange        (450.0  710.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8548377  0.0010314  0);
+    Trange        (450.0  710.8);
+}
+surfaceTension
+{
+    A     0.06633931;
+    B     0;
+    Tc    1093.47;
+    n     1.47877;
+    Tmin  450.0;
+    Tmax  710.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

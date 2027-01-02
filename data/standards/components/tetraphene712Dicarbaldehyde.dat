@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraphene-7,12-dicarbaldehyde  (C20H12O2, CAS 19926-22-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraphene712Dicarbaldehyde;
+formula     C20H12O2;
+CAS         19926-22-8;
+InChIKey    VUJRBHIBORKESK-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          284.314;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 8; } { group CHO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 8; } { group CHO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 10; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo[a]anthracene-7,12-dicarbaldehyde" "7,12-diformylbenz(a)anthracene" "benz(a)anthracene-7,12-dicarboxaldehyde" "benz[a]anthracene-7,12-dicarboxaldehyde" "7,12-diformylbenz[a]anthracene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

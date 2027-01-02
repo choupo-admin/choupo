@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanimidamide  (CH4N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methanimidamide;
+formula     CH4N2;
+InChIKey    PNKUSGQVOMIXLU-UHFFFAOYSA-N;
+MW          44.057;      // g/mol
+Tb          447.42;      // K
+HvapTb      46738.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8067904  1890.0665  -53.7417);
+    Trange        (360.0  467.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1546.5459 -1.5569204 0.00058256624);
+    Trange        (360.0  447.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.058720102 0.21907222 -0.00011673842 1.743819e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

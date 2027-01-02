@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,9-dimethyladenine  (C7H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        29Dimethyladenine;
+formula     C7H9N5;
+InChIKey    GUMXXYPZQWVFHT-UHFFFAOYSA-N;
+MW          163.184;      // g/mol
+Tc          1008.84;      // K
+Pc          53.124;      // bar
+omega       0.8400;      // -
+Tb          719.30;      // K
+HvapTb      57798.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6024288  2216.9529  -102.912);
+    Trange        (200.0  739.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3464731  0.00144025  0);
+    Trange        (200.0  719.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

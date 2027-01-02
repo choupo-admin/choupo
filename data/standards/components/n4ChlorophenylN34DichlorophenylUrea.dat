@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-N'-(3,4-dichlorophenyl)urea  (C13H9Cl3N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n4ChlorophenylN34DichlorophenylUrea;
+formula     C13H9Cl3N2O;
+InChIKey    ICUTUKXCWQYESQ-UHFFFAOYSA-N;
+MW          315.578;      // g/mol
+surfaceTension
+{
+    A     0.097816229;
+    B     0;
+    Tc    1153.85;
+    n     2.71048;
+    Tmin  530.0;
+    Tmax  560.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

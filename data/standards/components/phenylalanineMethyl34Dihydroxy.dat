@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylalanine, α-methyl-3,4-dihydroxy-  (C10H13NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylalanineMethyl34Dihydroxy;
+formula     C10H13NO4;
+InChIKey    CJCSPKMFHVPWAR-JTQLQIEISA-N;
+MW          211.217;      // g/mol
+Tc          872.02;      // K
+Pc          52.207;      // bar
+omega       1.4877;      // -
+Tb          668.56;      // K
+HvapTb      78745.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6794917  2373.7754  -160.666);
+    Trange        (200.0  688.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1946.6237 -2.312041 0.00095993201);
+    Trange        (200.0  668.6);
+}
+surfaceTension
+{
+    A     0.090657424;
+    B     0;
+    Tc    1028.55;
+    n     1.65769;
+    Tmin  200.0;
+    Tmax  668.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

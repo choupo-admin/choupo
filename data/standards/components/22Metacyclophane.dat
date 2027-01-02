@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [2.2]metacyclophane  (C16H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Metacyclophane;
+formula     C16H16;
+CAS         2319-97-3;
+InChIKey    COTONUHLIMVDNV-UHFFFAOYSA-N;
+MW          208.304;      // g/mol
+Tc          863.61;      // K
+Pc          26.735;      // bar
+omega       0.5313;      // -
+Tb          617.13;      // K
+HvapTb      59370.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2586521  2221.3544  -94.8224);
+    Trange        (310.0  637.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3869283  0.00140255  0);
+    Trange        (310.0  617.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.329649;
+        B     2225.2842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  617.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.935782;
+        D     -0.0002785;
+        E     0;
+        Tmin  310.0;
+        Tmax  617.1;
+    }
+}
+surfaceTension
+{
+    A     0.057949157;
+    B     0;
+    Tc    949.44;
+    n     1.14202;
+    Tmin  310.0;
+    Tmax  617.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-97.732951 1.5415891 -0.0011843734 3.7572903e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   163530.0;      // J/mol ideal-gas
+    s_298     526.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group ACCH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2.2]metacyclophane" "tricyclo[9.3.1.14,8]hexadeca-1(15),4,6,8(16),11,13-hexaene" "di-m-xylylene" "di-1,3-xylylene" "triple-layered-[2.2]metacyclophane" "tricyclo[9.3.1.14,4,6,8(16),11,13-hexaene" "tricyclo[9.3.1.1~4,8~]hexadeca-1(15),4(16),5,7,11,13-hexaene" "tricyclo[9.3.1.1~4,8~]hexadeca-1(15),4,6,8(16),11,13-hexaene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=345760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

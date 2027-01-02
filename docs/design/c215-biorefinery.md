@@ -20,8 +20,8 @@ count that is done before any kinetics: the electrons that the molecule can give
 1. **Formation data exist for about half of the brief's list.**  Measured on `data/standards/components` (661 records):
    PRESENT with dHf: glucose (crystal, measured), sucrose (crystal), ethanol, glycerol, furfural, methylOleate (Joback ESTIMATE), methanol,
    aceticAcid, nHexane, nHeptadecane, nOctadecane, propane, ethylene, CH4, CO, CO2, H2, O2, water, graphite, nButanol, methylLevulinate
-   (estimate).  PRESENT BUT UNUSABLE in a run: lacticAcid, succinicAcid, citricAcid (crystal dHf, no `s_298`: the property package refuses to
-   load them, finding 1), tetradecanoicAcid (no Tc/Tb/HvapTb for the liquid, finding 4).  **MISSING, no record at all: cellulose, xylose,
+   (estimate).  PRESENT WITH ENTHALPY ONLY: lacticAcid, succinicAcid, citricAcid (crystal dHf, no `s_298`: they load since 2026-12-27, `reactionGibbs`
+   refuses them, finding 1), tetradecanoicAcid (no Tc/Tb/HvapTb for the liquid, finding 4).  **MISSING, no record at all: cellulose, xylose,
    fructose, HMF, levulinic acid, triolein, oleic and stearic acid, sorbitol, xylitol, formic acid, lignin.**  DEV.md said "glucose,
    glycerol, furfural and methyl oleate exist": true.
 2. **So four of the brief's reactions cannot have a heat of reaction on the page**: hydrolysis of cellulose and of hemicellulose (no
@@ -33,8 +33,8 @@ count that is done before any kinetics: the electrons that the molecule can give
 4. **"Hydrodeoxygenation" is taught on two feeds**: glucose to hexane (the textbook extreme, all data measured) and methyl oleate to
    octadecane or heptadecane (the industrial one; the oleate's dHf is a group-contribution estimate and the card says so; its heating value
    from the engine, 40.12 MJ/kg, is what handbooks give for biodiesel, so the estimate is not far off).
-5. **Lactic and succinic acid appear with HAND arithmetic** from the records' own crystal dHf (shown in section 3), because the engine
-   cannot load the records.  The page marks those two rows "by hand from the record, not an engine run".
+5. **Lactic and succinic acid appear with HAND arithmetic** from the records' own crystal dHf (shown in section 3), because
+   `reactionGibbs` refuses a record without an entropy.  The page marks those two rows "by hand from the record, not an engine run".
 6. **The Gibbs map cannot be fed glucose above about 1100 K, and cannot carry graphite near 300 K** (findings 2 and 3).  Designed around:
    equilibrium depends on the atoms only, so the recorder feeds `CO 6; H2 6; water W` (the atoms of C6H12O6 + W H2O).  Checked: the
    glucose-fed and the atom-fed maps give the same 8.15 mol H2 at 1000 K, 1 bar, W = 6.  This becomes a teaching point of section 7.
@@ -295,8 +295,9 @@ verified at api.crossref.org 2026-12-25, article not read; add to `lessonReferen
 
 ## Engine findings (nothing fixed)
 
-1. **A crystal record without `s_298` cannot enter any property package**: with lacticAcid, succinicAcid or citricAcid in `components`,
-   `choupoProps` stops with "Dictionary 'standardThermochemistry' (): missing scalar entry 's_298'" (`src/thermo/Component.cpp:919`),
+1. **FIXED 2026-12-27 (such a record now loads and serves enthalpy; an entropy or a Gibbs energy is refused by the component's name).
+   As found: a crystal record without `s_298` could not enter any property package**: with lacticAcid, succinicAcid or citricAcid in `components`,
+   `choupoProps` stopped with "Dictionary 'standardThermochemistry' (): missing scalar entry 's_298'" (`src/thermo/Component.cpp:919`),
    even when only dH is wanted.  The record's own header promises a refusal "by name" at the point of use; the refusal comes at load and
    names no component.  Three measured dHf values in the catalogue are unreachable by `reactionGibbs`.
 2. **`gibbsMap` re-forms solid glucose at high temperature and reports `converged 1`.**  Feed glucose 1 + water 6, 1 bar: s_glucose =

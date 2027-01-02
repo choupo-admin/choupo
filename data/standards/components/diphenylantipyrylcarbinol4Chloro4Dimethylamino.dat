@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylantipyrylcarbinol, 4-chloro-4'-dimethylamino-  (C26H26ClN3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylantipyrylcarbinol4Chloro4Dimethylamino;
+formula     C26H26ClN3O2;
+InChIKey    YZWGNXPIIZMEKX-UHFFFAOYSA-N;
+MW          447.963;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7002532  0.00010586  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.15516056;
+    B     0;
+    Tc    1153.85;
+    n     4.28266;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

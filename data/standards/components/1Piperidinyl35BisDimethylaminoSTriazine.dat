@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Piperidinyl)-3,5-bis(dimethylamino)-s-triazine  (C12H22N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Piperidinyl35BisDimethylaminoSTriazine;
+formula     C12H22N6;
+InChIKey    YQJAHJMFUGYJOW-UHFFFAOYSA-N;
+MW          250.350;      // g/mol
+Tc          924.33;      // K
+Pc          28.936;      // bar
+omega       0.9147;      // -
+Tb          693.95;      // K
+HvapTb      57834.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7321465  2213.6251  -99.9152);
+    Trange        (200.0  713.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1425.4155 -1.3220481 0.00045192839);
+    Trange        (200.0  693.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6829979  0.00142719  0);
+    Trange        (200.0  693.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.708311;
+        B     3628.4319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6676298;
+        D     -0.00070256;
+        E     0;
+        Tmin  200.0;
+        Tmax  693.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

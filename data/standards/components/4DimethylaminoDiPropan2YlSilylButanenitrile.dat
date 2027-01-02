@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[dimethylamino-di(propan-2-yl)silyl]butanenitrile  (C12H26N2Si, CAS 163794-91-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4DimethylaminoDiPropan2YlSilylButanenitrile;
+formula     C12H26N2Si;
+CAS         163794-91-0;
+InChIKey    ZMWNPLZNYQLBOE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          226.439;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 2; } { group CH3N; count 1; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 3; } { group CH; count 2; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanenitrile, 4-((dimethylamino)bis(1-methylethyl)silyl)-" "butanenitrile, 4-[(dimethylamino)bis(1-methylethyl)silyl]-" "butanenitrile,4-[(dimethylamino)bis(1-methylethyl)silyl]-" "cyano propyl diisopropyl (dimethyl amino) silane;3-cyanopropyl(diisopropyl)dimethylaminosilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

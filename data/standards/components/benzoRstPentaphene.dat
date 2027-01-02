@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzo[rst]pentaphene  (C24H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoRstPentaphene;
+formula     C24H14;
+CAS         189-55-9;
+InChIKey    TUGYIJVAYAHHHM-UHFFFAOYSA-N;
+MW          302.376;      // g/mol
+surfaceTension
+{
+    A     0.063904382;
+    B     0;
+    Tc    1153.85;
+    n     1.78401;
+    Tmin  560.0;
+    Tmax  590.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-150.39 2.0236 -0.00183396 6.614e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   561850.0;      // J/mol ideal-gas
+    s_298     412.81;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dibenzo[a,i]pyrene" "dibenzo(a,i)pyrene" "3,4:9,10-dibenzopyrene" "benzo(rst)pentaphene" "db(a,i)p" "1,2:7,8-dibenzpyrene" "dibenz(a,i)pyrene" "dibenz[a,i]pyrene" "dibenzo(b,h)pyrene" "benzo(r,s,t)pentaphene" "1,2,7,8-dibenzopyrene" "3,4:9,10-dibenzpyrene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=752580.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

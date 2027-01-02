@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetylneuraminic acid  (C11H19NO9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylneuraminicAcid;
+formula     C11H19NO9;
+InChIKey    SQVRNKJHWKZAKO-LUWBGTNYSA-N;
+MW          309.271;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3332.7075 -6.1240952 0.0033675895);
+    Trange        (460.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.699986 1.0744513 -0.00048117504 2.6926811e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

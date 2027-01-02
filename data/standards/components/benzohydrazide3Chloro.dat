@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydrazide, 3-chloro-  (C7H7ClN2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydrazide3Chloro;
+formula     C7H7ClN2O;
+InChIKey    PHRDZSRVSVNQRN-UHFFFAOYSA-N;
+MW          170.596;      // g/mol
+Tc          897.38;      // K
+Pc          45.777;      // bar
+omega       0.7909;      // -
+Tb          641.78;      // K
+HvapTb      44538.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.167036  1769.4157  -82.0756);
+    Trange        (200.0  661.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1845.7153 -2.1234674 0.00086797164);
+    Trange        (200.0  641.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3929879  0.00122805  0);
+    Trange        (200.0  641.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.191206 0.7225677 -0.00050957114 1.3779909e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

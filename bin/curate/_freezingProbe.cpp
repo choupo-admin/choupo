@@ -363,22 +363,22 @@ int main()
                  n3, c3, 268.15);
     }
     {
-        //  No vapour-pressure model at all.  readFromDict refuses that
-        //  outright, so the record cannot be built -- which means the third
-        //  refusal in fEffective is UNREACHABLE from a parsed record.  The
-        //  probe says so rather than pretending to have exercised it: a gate
-        //  must report the coverage it has, not the coverage it wants.
-        std::string what = "unreachable";
-        try
+        //  A crystal with a heat and a temperature of fusion and NO vapour
+        //  pressure, as a volatile (the record lacks the law) and as a
+        //  nonvolatile (the law does not exist for it).  Both records load;
+        //  both must be refused when the crystal's fugacity is asked.
+        for (const char* role : { "volatile", "nonvolatile" })
         {
             Component c;
-            c.readFromDict(Dictionary::fromString(
-                "name novp;\nformula H2O;\nMW 18.015;\n", "novp.dat"));
-            what = "built without a vapour-pressure model";
+            c.readFromDict(Dictionary::fromString(std::string("name novp;\nformula H2O;\nMW 18.015;\n")
+                + (std::string(role) == "volatile" ? "" : "role nonvolatile;\n")
+                + "sublimation { Hfus 6008.0; }\ntriplePoint { T 273.16; }\n", "novp.dat"));
+            std::vector<std::string> n4{"novp"};
+            std::vector<Component>   c4;
+            c4.push_back(std::move(c));
+            askSolid(std::string("noVaporPressure_") + role, "name s; mode crystallizing; component novp;",
+                     n4, c4, 268.15);
         }
-        catch (const std::exception& e) { what = std::string("refused at parse: ")
-                                               + e.what(); }
-        emit("noVaporPressure", "{\"result\": \"" + esc(what) + "\"}");
     }
 
     buf += "\n}\n";

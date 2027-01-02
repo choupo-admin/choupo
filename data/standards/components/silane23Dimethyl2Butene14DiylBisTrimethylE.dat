@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, (2,3-dimethyl-2-butene-1,4-diyl)bis(trimethyl-, e-  (C12H28Si2, CAS 16109-37-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silane23Dimethyl2Butene14DiylBisTrimethylE;
+formula     C12H28Si2;
+CAS         16109-37-8;
+InChIKey    NWOONZIQJRZSMV-VAWYXSNFSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          228.526;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 2; } { group C=C; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group CH2; count 2; } { group dC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(e)-2,3-dimethyl-4-trimethylsilyl-but-2-enyl]-trimethyl-silane" "[(e)-2,3-dimethyl-4-trimethylsilylbut-2-enyl]-trimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

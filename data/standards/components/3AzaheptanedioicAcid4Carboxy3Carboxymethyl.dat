@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azaheptanedioic acid, 4-carboxy-3-carboxymethyl-  (C9H13NO8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzaheptanedioicAcid4Carboxy3Carboxymethyl;
+formula     C9H13NO8;
+InChIKey    VCVKIIDXVWEWSZ-UHFFFAOYSA-N;
+MW          263.202;      // g/mol
+Tc          891.52;      // K
+Pc          33.802;      // bar
+omega       2.0054;      // -
+Tb          725.28;      // K
+HvapTb      93306.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8064685  2487.5069  -207.129);
+    Trange        (200.0  745.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (64.487491 0.82403465 -0.00037927406 2.2508212e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

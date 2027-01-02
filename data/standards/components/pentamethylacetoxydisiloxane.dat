@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentamethylacetoxydisiloxane  (C7H18O3Si2, CAS 70693-47-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentamethylacetoxydisiloxane;
+formula     C7H18O3Si2;
+CAS         70693-47-9;
+InChIKey    QSPUKCHZOMPBLM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          206.388;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH3COO; count 1; } { group Si; count 1; } { group SiO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[dimethyl(trimethylsilyloxy)silyl] ethanoate" "disiloxanol, pentamethyl-, acetate" "1,1,1,3,3-pentamethyl-3-acetoxydisiloxane" "1-disiloxanol, 1,1,3,3,3-pentamethyl-, 1-acetate" "pentamethyldisiloxanyl acetate" "[dimethyl(trimethylsilyloxy)silyl] acetate" "1-disiloxanol,1,1,3,3,3-pentamethyl-, 1-acetate" "disiloxanol,pentamethyl-, acetate (9ci);1-acetoxy-1,1,3,3,3-pentamethyldisiloxane;acetoxypentamethyldisiloxane;dimethyl(trimethylsiloxy)silyl acetate;o-acetylpentamethyldisiloxanol;pentamethyl-1-acetoxydisiloxane;1,1,1,3,3-pentamethyl-3-acetoxydisiloxane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

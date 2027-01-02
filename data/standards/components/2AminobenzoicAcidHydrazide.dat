@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminobenzoic acid hydrazide  (C7H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminobenzoicAcidHydrazide;
+formula     C7H9N3O;
+InChIKey    GRWMSCBKWMQPON-UHFFFAOYSA-N;
+MW          151.169;      // g/mol
+Tc          956.91;      // K
+Pc          52.207;      // bar
+omega       0.9412;      // -
+Tb          692.59;      // K
+HvapTb      64844.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9882265  2246.1914  -128.579);
+    Trange        (200.0  712.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1878.0959 -2.3159948 0.00098136953);
+    Trange        (200.0  692.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3760463  0.00117019  0);
+    Trange        (200.0  692.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -112,7 +112,7 @@ export function gainResponse(K: number): Response {
  *  THIS IS THE ONE ELEMENT THE ENGINE JUDGES.  It is the tracer dynamics of
  *  a constant-volume stirred tank: the engine integrates
  *  `dn_i/dt = F_in z_in_i - F_out (n_i/Sum n)`
- *  (src/unitOperations/dynamic/DynamicCSTR.cpp:1086), where F_out
+ *  (src/unitOperations/dynamic/DynamicCSTR.cpp:1098), where F_out
  *  keeps the liquid volume and equals F_in for a tracer of the carrier's
  *  molar volume at one temperature; the single time constant is then the
  *  residence time `nTot / F_in`.  Put a sinusoid in and the closed forms below come out; the
@@ -391,7 +391,7 @@ export const WITNESS_DRIVE_AMPLITUDE_KMOL_S = 2.0e-6;
 
 /** The residence time the witness is authored at [s]: total holdup over total
  *  feed, which is the constant the tank's own ODE carries
- *  (src/unitOperations/dynamic/DynamicCSTR.cpp:701). */
+ *  (src/unitOperations/dynamic/DynamicCSTR.cpp:713). */
 export const WITNESS_TAU_S =
   (WITNESS_HOLDUP_KMOL.compA + WITNESS_HOLDUP_KMOL.compB)
   / (WITNESS_FEED_KMOL_S.compA + WITNESS_FEED_KMOL_S.compB);

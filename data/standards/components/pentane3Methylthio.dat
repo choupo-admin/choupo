@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyl-2-thiapentane  (C6H14S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentane3Methylthio;
+formula     C6H14S;
+CAS         57093-84-2;
+InChIKey    ZQOHJVSSVAWXQZ-UHFFFAOYSA-N;
+MW          118.238;      // g/mol
+Tc          600.46;      // K
+Pc          31.955;      // bar
+omega       0.3392;      // -
+Tb          406.43;      // K
+HvapTb      36913.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0757637  1419.1533  -57.7455);
+    Trange        (200.0  426.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1148.9209 -1.0933287 0.00041402408);
+    Trange        (200.0  406.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0441137  0.00121368  0);
+    Trange        (200.0  406.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.909286;
+        B     1070.3397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  406.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5562316;
+        D     -0.00175672;
+        E     0;
+        Tmin  200.0;
+        Tmax  406.4;
+    }
+}
+surfaceTension
+{
+    A     0.061448357;
+    B     0;
+    Tc    625.27;
+    n     1.29843;
+    Tmin  200.0;
+    Tmax  406.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.256278 0.73742144 -0.00044354804 1.0559251e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -132068.5;      // J/mol ideal gas
+    s_298     431.832;      // J/(mol K) absolute
+    vaporisation { dH_298 42822.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylsulfanylpentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanenitrile, 3-(triethoxysilyl)-  (C9H19NO3Si, CAS 919-31-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanenitrile3Triethoxysilyl;
+formula     C9H19NO3Si;
+CAS         919-31-3;
+InChIKey    GBQYMXVQHATSCC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          217.34;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH2O; count 3; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group O; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-triethoxysilylpropanenitrile" "3-(triethoxysilyl)propionitrile" "(2-cyanoethyl)triethoxysilane" "beta-cyanoethyltriethoxysilane" "propionitrile, 3-(triethoxysilyl)-" "2-cyanoethyltriethoxysilane" "3-(triethoxysilyl)propanenitrile" "silane, (2-cyanoethyl)triethoxy-" "3-(triethoxysilyl)propiononitrile" "triethoxy-2-kyanethylsilan" "gbqymxvqhatscc-uhfffaoysa-" "(.beta.-cyanoethyl)triethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

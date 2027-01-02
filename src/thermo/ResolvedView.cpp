@@ -603,7 +603,7 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             case ThermoPackage::LiquidVolumeRoute::flatVliq:
                 r += "the record's Vliq = " + si(c.Vliq()) + " m3/mol, flat in T (no Tc, Pc)"; break;
             case ThermoPackage::LiquidVolumeRoute::bareRackett:
-                r += "Rackett from Tc, Pc, omega alone (no Vliq in the record)"; break;
+                r += "Rackett from Tc, Pc, omega alone (no Vliq in the record)"; break;   case ThermoPackage::LiquidVolumeRoute::recordLaw: r += "the record's own density law rho(T), Trange " + si(c.liquidDensityLawTlo()) + "-" + si(c.liquidDensityLawThi()) + " K (soft, announced outside)"; break;
             default:
                 r += "no liquid volume (a unit that asks is refused)"; break;
             }
@@ -702,7 +702,17 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
         for (std::size_t i = 0; i < n; ++i)
         {
             const Component& c = pkg.comp(i);
-            std::string r = c.name() + ": formation datum in its " + c.naturalPhase() + " phase";
+            //  Said as the record holds it: a measured datum in its natural
+            //  phase, an ASSUMED one (a conserved non-volatile liquid), or none
+            //  (the line used to say "in its gas phase" of a record with none).
+            std::string r = c.hasAssumedEnthalpyDatum()
+                ? c.name() + ": ASSUMED enthalpy datum, h = 0 for the pure liquid at 298.15 K"
+                  " (origin assumed; valid while conserved, refused where created or consumed)"
+                : c.hasGibbsData()
+                    ? c.name() + ": formation datum in its " + c.naturalPhase() + " phase"
+                        + (c.hasS298() ? "" : " (enthalpy only: the record states no s_298, so an entropy"
+                                              " or a Gibbs energy is refused)")
+                    : c.name() + ": no formation datum";
             if (pkg.hasPureFluid(i)) r += "; pure-fluid method " + pkg.pureFluidMethod(i) + " when pure (its own datum)";
             d.push_back(r);
             for (const char* key : { "idealGasHeatCapacity", "liquidHeatCapacity", "solidHeatCapacity" })
@@ -730,15 +740,16 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
         for (std::size_t i = 0; i < n; ++i)
         {
             const Component& c = pkg.comp(i);
-            if (!c.hasVaporPressure()) { d.push_back(c.name() + (c.isGasOnly()      // C458
+            if (!c.recordsVaporPressure()) { d.push_back(c.name() + (c.isGasOnly()      // C458
                 ? " [vaporPressure]: none (gas-only: a non-condensable, K = ThermoPackage::kNoLiquidK)"
                 : c.isGasData()
                 ? " [vaporPressure]: none (gasData: ideal-gas data only, no liquid model -- a liquid property of it is refused by name)"
-                : " [vaporPressure]: none (nonvolatile)")); continue; }
+                : c.isNonvolatile() ? " [vaporPressure]: none (nonvolatile)"
+                : " [vaporPressure]: none in the record (a step that asks for it is refused by name)")); continue; }
             d.push_back(lawText(c, "vaporPressure"));
             if (!otherLaws(c, "vaporPressure").empty()) d.push_back(otherLaws(c, "vaporPressure"));
             vpTypes.insert(c.lawChoice("vaporPressure").type);
-            std::string r = "    " + c.name() + ": record facts injected: Tc, Pc, omega" + std::string(c.Tb() > 0.0 ? ", Tb" : "");
+            std::string r = "    " + c.name() + ": record facts injected: Tc, Pc" + std::string(c.hasOmega() ? ", omega" : "") + std::string(c.Tb() > 0.0 ? ", Tb" : "");
             if (pkg.hasPureFluid(i)) r += "; inside its window the pure-fluid method " + pkg.pureFluidMethod(i) + " answers instead";
             if (pkg.isHenrySolute(i)) r += "; K by its Henry pair (a declared solute)";
             if (pkg.isMixedHenrySolute(i))

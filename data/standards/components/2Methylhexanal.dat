@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methylhexanal  (C7H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylhexanal;
+formula     C7H14O;
+CAS         925-54-2;
+InChIKey    BHVGMUDWABJNRC-UHFFFAOYSA-N;
+MW          114.188;      // g/mol
+Tc          589.78;      // K
+Pc          30.592;      // bar
+omega       0.4722;      // -
+Tb          412.23;      // K
+HvapTb      39193.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2445158  1491.415  -60.3816);
+    Trange        (200.0  432.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1139.6825 -1.2551994 0.00053387197);
+    Trange        (200.0  412.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9506487  0.00176116  0);
+    Trange        (200.0  412.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.433611;
+        B     1272.1611;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  412.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4271442;
+        D     -0.00198824;
+        E     0;
+        Tmin  200.0;
+        Tmax  412.2;
+    }
+}
+surfaceTension
+{
+    A     0.06630991;
+    B     0;
+    Tc    634.20;
+    n     1.49704;
+    Tmin  200.0;
+    Tmax  412.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.68485 0.81221444 -0.00051161286 1.3051572e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -276743.0;      // J/mol ideal gas
+    s_298     455.057;      // J/(mol K) absolute
+    vaporisation { dH_298 44009.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanal, 2-methyl-" "2-methyl-hexanal" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

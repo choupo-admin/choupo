@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-Quinolinyl dihydrogen phosphate  (C9H8NO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8QuinolinylDihydrogenPhosphate;
+formula     C9H8NO4P;
+InChIKey    ZECSTTAOTMSGAM-UHFFFAOYSA-N;
+MW          225.140;      // g/mol
+Tb          716.37;      // K
+HvapTb      70497.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1014483  2337.8231  -145.574);
+    Trange        (200.0  736.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethylperoxide  (C4H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylperoxide;
+formula     C4H10O2;
+InChIKey    RHMZKSWPMYAOAZ-UHFFFAOYSA-N;
+MW          90.122;      // g/mol
+Tc          487.69;      // K
+Pc          37.362;      // bar
+omega       0.3557;      // -
+Tb          326.84;      // K
+HvapTb      29781.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9230827  1053.8398  -57.8268);
+    Trange        (210.0  346.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1338.7957 -2.2188722 0.001338441);
+    Trange        (210.0  326.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7918426  0.00153697  0);
+    Trange        (210.0  326.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.3914307 0.46830037 -0.00025571109 4.9798824e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

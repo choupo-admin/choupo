@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Leucine methyl ester L-histidyl-  (C13H22N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lLeucineMethylEsterLHistidyl;
+formula     C13H22N4O3;
+InChIKey    VLDLHQJLTJYDMN-QWRGUYRKSA-N;
+MW          282.344;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.137458 1.3960009 -0.00079498728 1.4952412e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

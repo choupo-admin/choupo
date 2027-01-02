@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, seryl-  (C5H10N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineSeryl;
+formula     C5H10N2O4;
+InChIKey    WOUIMBGNEUWXQG-VKHMYHEASA-N;
+MW          162.145;      // g/mol
+Tc          922.06;      // K
+Pc          52.816;      // bar
+omega       1.7690;      // -
+Tb          722.16;      // K
+HvapTb      50100.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.10579  1915.2306  -104.363);
+    Trange        (200.0  742.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (33.497438 0.53118829 -0.00023102471 6.6161293e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -744441.5;      // J/mol ideal gas
+    s_298     528.985;      // J/(mol K) absolute
+    vaporisation { dH_298 126069.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

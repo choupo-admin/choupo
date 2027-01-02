@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trifluorophenol  (C6H3F3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Trifluorophenol;
+formula     C6H3F3O;
+CAS         2822-41-5;
+InChIKey    IJGSULQFKYOYEU-UHFFFAOYSA-N;
+MW          148.083;      // g/mol
+Tc          602.19;      // K
+Pc          45.716;      // bar
+omega       0.5984;      // -
+Tb          417.43;      // K
+HvapTb      42511.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.368741  1493.7535  -75.0619);
+    Trange        (200.0  437.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7888074  0.00180941  0);
+    Trange        (200.0  417.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.545724;
+        B     2025.4504;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  417.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8637886;
+        D     -0.00096592;
+        E     0;
+        Tmin  200.0;
+        Tmax  417.4;
+    }
+}
+surfaceTension
+{
+    A     0.081947922;
+    B     0;
+    Tc    642.20;
+    n     1.46207;
+    Tmin  200.0;
+    Tmax  417.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.392483 0.77462553 -0.00070991366 2.540992e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -719220.0;      // J/mol ideal-gas
+    s_298     392.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group ACOH; count 1; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACOH; count 1; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4-tris(fluoranyl)phenol" "phenol, 2,3,4-trifluoro-" "qr bf cf df" "phenol,2,3,4-trifluoro-" "ijgsulqfkyoyeu-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-646260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

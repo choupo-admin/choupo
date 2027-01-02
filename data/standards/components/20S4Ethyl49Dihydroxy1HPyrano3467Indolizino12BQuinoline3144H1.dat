@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 20-(S)-4-ethyl-4,9-dihydroxy-1H-pyrano(3',4':6,7)indolizino(1,2-b)quinoline-3,14 (4H, 12H)-dione  (C20H16N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        20S4Ethyl49Dihydroxy1HPyrano3467Indolizino12BQuinoline3144H1;
+formula     C20H16N2O5;
+InChIKey    HAWSQZCWOQZXHI-FQEVSTJZSA-N;
+MW          364.357;      // g/mol
+Tm          467.15;      // K
+surfaceTension
+{
+    A     0.15506435;
+    B     0;
+    Tc    1153.85;
+    n     3.94209;
+    Tmin  467.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je900283v"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

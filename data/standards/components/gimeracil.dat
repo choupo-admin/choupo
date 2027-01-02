@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Gimeracil  (C5H4ClNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gimeracil;
+formula     C5H4ClNO2;
+InChIKey    ZPLQIPFOCGIIHV-UHFFFAOYSA-N;
+MW          145.542;      // g/mol
+Tc          789.24;      // K
+Pc          81.898;      // bar
+omega       0.8118;      // -
+Tb          544.52;      // K
+HvapTb      57582.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6827915  2156.4015  -83.4593);
+    Trange        (450.0  564.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9285452  0.00172201  0);
+    Trange        (450.0  544.5);
+}
+surfaceTension
+{
+    A     0.059623688;
+    B     0;
+    Tc    837.72;
+    n     0.597688;
+    Tmin  450.0;
+    Tmax  544.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

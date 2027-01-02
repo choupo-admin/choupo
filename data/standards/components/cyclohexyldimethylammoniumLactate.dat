@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexyldimethylammonium lactate  (C11H23NO3, CAS 61121-67-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexyldimethylammoniumLactate;
+formula     C11H23NO3;
+CAS         61121-67-3;
+InChIKey    XIBLPLQIVXGRBZ-UHFFFAOYSA-N;
+MW          217.309;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.38 1.17936 -0.0004596 -1.32e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 2; } { group OH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethylcyclohexanamine;2-oxidanylpropanoic acid" "n,n-dimethylcyclohexanaminium2-hydroxypropanoate" "n,n-dimethylcyclohexanamine; 2-hydroxypropanoic acid" "n,n-dimethylcyclohexylamine, lactate salt" "2-hydroxypropanoic acid - n,n-dimethylcyclohexanamine (1:1)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -767920.0;      // J/mol ideal-gas
+    s_298     772.22;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-410960.0"; }
+}

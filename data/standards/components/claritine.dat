@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: claritine  (C22H23ClN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        claritine;
+formula     C22H23ClN2O2;
+InChIKey    JCCNYMKQOSZNPW-UHFFFAOYSA-N;
+MW          382.888;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2475806  0.00079113  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.266417;
+        B     4689.7725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.080059392;
+    B     0;
+    Tc    1153.85;
+    n     2.72534;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

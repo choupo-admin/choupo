@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-undecenal  (C11H20O, CAS 112-45-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10Undecenal;
+formula     C11H20O;
+CAS         112-45-8;
+InChIKey    OFHHDSQXFXLTKC-UHFFFAOYSA-N;
+MW          168.28;      // g/mol
+Tc          667.20;      // K
+Pc          21.473;      // bar
+omega       0.6769;      // -
+Tb          496.62;      // K
+HvapTb      46130.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.298 1.0033 -0.0005905 1.35e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH2=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undec-10-enal" "undecylenic aldehyde" "hendecenal" "undecylenaldehyde" "10-undecylenealdehyde" "10-hendecenal" "c-11 aldehyde, undecylenic" "aldehyde c-11, undecylenic" "10-undecenyl aldehyde" "10-undecylenic aldehyde" "u220" "brd-k33235400-001-01-2" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -230520.0;      // J/mol ideal-gas
+    s_298     598.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=30060.0"; }
+}

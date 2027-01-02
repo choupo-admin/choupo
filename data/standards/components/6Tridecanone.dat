@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-tridecanone  (C13H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Tridecanone;
+formula     C13H26O;
+CAS         22026-12-6;
+InChIKey    KPVFRXPKBAAIIE-UHFFFAOYSA-N;
+MW          198.350;      // g/mol
+Tc          699.95;      // K
+Pc          17.318;      // bar
+omega       0.7558;      // -
+Tb          535.56;      // K
+HvapTb      54642.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4515136  1986.2308  -88.7908);
+    Trange        (300.0  555.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1097.3278 -1.0136397 0.00035168365);
+    Trange        (300.0  535.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6172523  0.00137058  0);
+    Trange        (300.0  535.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.840326;
+        B     1740.7986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  535.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.469122;
+        D     -0.0015551;
+        E     0;
+        Tmin  300.0;
+        Tmax  535.6;
+    }
+}
+surfaceTension
+{
+    A     0.049558799;
+    B     0;
+    Tc    823.93;
+    n     1.42298;
+    Tmin  300.0;
+    Tmax  535.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.01745 1.4397722 -0.00089146086 2.2119195e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -426563.5;      // J/mol ideal gas
+    s_298     685.876;      // J/(mol K) absolute
+    vaporisation { dH_298 73022.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecan-6-one" "n-amyl n-heptyl ketone" "n-amyl n-heptyl ketone;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

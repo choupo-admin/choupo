@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5,6,7,8-heptafluoronaphthalen-1-ol  (C10HF7O, CAS 5386-30-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2345678Heptafluoronaphthalen1Ol;
+formula     C10HF7O;
+CAS         5386-30-1;
+InChIKey    ODAJDDMWMREWGL-UHFFFAOYSA-N;
+MW          270.1058;      // g/mol
+Tc          768.73;      // K
+Pc          28.505;      // bar
+omega       1.0157;      // -
+Tb          584.43;      // K
+HvapTb      53699.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (62.26 0.6919 -0.00059 2.124e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 2; } { group ACOH; count 1; } { group ACF; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACOH; count 1; } { group ACF; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 10; } { group F; count 7; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6,7,8-heptakis(fluoranyl)naphthalen-1-ol" "2,3,4,5,6,7,8-heptafluoro-1-naphthalenol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1452500.0;      // J/mol ideal-gas
+    s_298     535.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1333320.0"; }
+}

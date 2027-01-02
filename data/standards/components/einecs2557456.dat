@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: einecs 255-745-6  (C32H60O2, CAS 42272-70-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        einecs2557456;
+formula     C32H60O2;
+CAS         42272-70-8;
+InChIKey    BKSVJFGDPOUPBY-YCNYHXFESA-N;
+MW          476.83;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.814 3.07204 -0.0018575 4.426e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 26; } { group CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } { group CH=C; count 1; } { group COO; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 26; } { group dCH; count 1; } { group CH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4z)-4-pentadecylidene-3-tetradecyl-oxetan-2-one" "4-pentadecylidene-3-tetradecyloxetan-2-one" "(4z)-4-pentadecylidene-3-tetradecyloxetan-2-one" "2-oxetanone 3-c12-16-alkyl-4-c13-17-alkylidene derivatives" "2-oxetanone, 3-c12-16-alkyl-4-c13-17-alkylidene derivs." );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -866100.0;      // J/mol ideal-gas
+    s_298     1315.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=26500.0"; }
+}

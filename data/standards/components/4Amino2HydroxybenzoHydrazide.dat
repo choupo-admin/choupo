@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-2-hydroxybenzo-hydrazide  (C7H9N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino2HydroxybenzoHydrazide;
+formula     C7H9N3O2;
+InChIKey    FYZGXAKJVDHGDR-UHFFFAOYSA-N;
+MW          167.168;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2133.5535 -2.8889553 0.0012737464);
+    Trange        (470.0  550.0);
+}
+surfaceTension
+{
+    A     0.12657875;
+    B     0;
+    Tc    1153.85;
+    n     2.75379;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -64787.0;      // J/mol ideal gas
+    s_298     441.202;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenolindophenol  (C12H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenolindophenol;
+formula     C12H9NO2;
+InChIKey    RSAZYXZUJROYKR-UHFFFAOYSA-N;
+MW          199.209;      // g/mol
+Tc          993.48;      // K
+Pc          35.728;      // bar
+omega       0.8038;      // -
+Tb          724.38;      // K
+HvapTb      65449.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8482733  2266.2809  -134.595);
+    Trange        (200.0  744.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.455252  0.00135446  0);
+    Trange        (200.0  724.4);
+}
+surfaceTension
+{
+    A     0.089733832;
+    B     0;
+    Tc    1114.43;
+    n     1.51791;
+    Tmin  200.0;
+    Tmax  724.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

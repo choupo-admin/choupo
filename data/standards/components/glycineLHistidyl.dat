@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, L-histidyl-  (C8H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineLHistidyl;
+formula     C8H12N4O3;
+InChIKey    LYCVKHSJGDMDLM-LURJTMIESA-N;
+MW          212.209;      // g/mol
+Tc          792.69;      // K
+Pc          46.913;      // bar
+omega       1.5419;      // -
+Tb          614.09;      // K
+HvapTb      32516.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4995801  1380.8785  -60.3837);
+    Trange        (200.0  634.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.421731 0.84365391 -0.00045840872 6.7627756e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

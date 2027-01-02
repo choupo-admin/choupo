@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (s)-2-bromosuccinic acid  (C4H5BrO4, CAS 20859-23-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s2BromosuccinicAcid;
+formula     C4H5BrO4;
+CAS         20859-23-8;
+InChIKey    QQWGVQWAEANRTK-REOHCLBHSA-N;
+MW          196.984;      // g/mol
+Tc          874.55;      // K
+Pc          55.114;      // bar
+omega       1.1644;      // -
+Tb          647.86;      // K
+HvapTb      64873.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.961 0.5295 -0.0004136 1.26e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-bromanylbutanedioic acid" "(s)-(-)-2-bromosuccinic acid" "s-(-)-2-bromosuccinic acid" "(s)-(-)-bromosuccinic acid" "(2s)-2-bromobutanedioic acid" "(s)-(-)-bromosuccinicacid" "(s)-bromosuccinic acid" "l-alpha-bromosuccinic acid" "s-(-)-bromosuccinic acid" "bromosuccinic acid, (-)-" "(s)-(-)bromosuccinic acid" "(s)-2-bromobutanedioic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -805380.0;      // J/mol ideal-gas
+    s_298     459.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-693140.0"; }
+}

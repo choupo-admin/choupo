@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 2,7-diamino-  (C10H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene27Diamino;
+formula     C10H10N2;
+InChIKey    HBJPJUGOYJOSLR-UHFFFAOYSA-N;
+MW          158.204;      // g/mol
+Tc          1016.72;      // K
+Pc          43.397;      // bar
+omega       0.7141;      // -
+Tb          721.41;      // K
+HvapTb      61788.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.742656  2251.8364  -118.822);
+    Trange        (200.0  741.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3071171  0.00135555  0);
+    Trange        (200.0  721.4);
+}
+surfaceTension
+{
+    A     0.091935434;
+    B     0;
+    Tc    1109.86;
+    n     1.57992;
+    Tmin  200.0;
+    Tmax  721.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148209.0;      // J/mol ideal gas
+    s_298     375.149;      // J/(mol K) absolute
+    vaporisation { dH_298 99934.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

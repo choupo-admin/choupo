@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Acetamidophenyl isothiocyanate  (C9H8N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mAcetamidophenylIsothiocyanate;
+formula     C9H8N2OS;
+InChIKey    HLWVGQKSSIHUAX-UHFFFAOYSA-N;
+MW          192.236;      // g/mol
+Tb          689.90;      // K
+HvapTb      69928.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2239459  2318.6359  -140.231);
+    Trange        (200.0  709.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1719.0709 -1.7544681 0.00064595792);
+    Trange        (200.0  689.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3413603  0.00158416  0);
+    Trange        (200.0  689.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.027409;
+        B     3438.6689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  689.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6086954;
+        D     -0.00044693;
+        E     0;
+        Tmin  200.0;
+        Tmax  689.9;
+    }
+}
+surfaceTension
+{
+    A     0.086222591;
+    B     0;
+    Tc    1061.39;
+    n     1.69447;
+    Tmin  200.0;
+    Tmax  689.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.188631 0.85778096 -0.00061224722 1.6665636e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

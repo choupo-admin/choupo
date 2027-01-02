@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 1-(amidinomethyl)-  (C12H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1Amidinomethyl;
+formula     C12H12N2;
+InChIKey    ISAQFJCVYKEERB-UHFFFAOYSA-N;
+MW          184.242;      // g/mol
+Tb          687.96;      // K
+HvapTb      67214.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1291893  2292.1405  -132.087);
+    Trange        (200.0  708.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-63.734023 1.1567093 -0.00085944464 2.5642278e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

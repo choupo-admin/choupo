@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "componentLookup: a catalogue record by name and by CAS, a group-estimate-lake compound, and an unknown";
+description   "componentLookup: a catalogue record by name and by CAS, a compound of predicted values, and an unknown";
 verbosity     1;

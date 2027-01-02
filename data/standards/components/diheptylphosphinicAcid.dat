@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diheptylphosphinic acid  (C14H31O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diheptylphosphinicAcid;
+formula     C14H31O2P;
+InChIKey    XGVCGGYVDCBIQH-UHFFFAOYSA-N;
+MW          262.374;      // g/mol
+Tb          642.64;      // K
+HvapTb      71404.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5108903  2247.3929  -143.79);
+    Trange        (200.0  662.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1236.6594 -1.1382073 0.00039211663);
+    Trange        (200.0  642.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

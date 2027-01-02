@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Piperazinobut-2-ynoic acid  (C8H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Piperazinobut2YnoicAcid;
+formula     C8H12N2O2;
+InChIKey    QNNOXNDUPDUGTC-UHFFFAOYSA-N;
+MW          168.196;      // g/mol
+Tb          611.83;      // K
+HvapTb      73885.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.89493  2318.621  -137.596);
+    Trange        (200.0  631.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1547.3249 -1.4437879 0.00050697797);
+    Trange        (200.0  611.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3271641  0.00149438  0);
+    Trange        (200.0  611.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.520092;
+        B     4152.7637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.8;
+    }
+}
+surfaceTension
+{
+    A     0.07087827;
+    B     0;
+    Tc    941.27;
+    n     1.30811;
+    Tmin  200.0;
+    Tmax  611.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

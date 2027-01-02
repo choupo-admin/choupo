@@ -18,6 +18,7 @@
 
 name        2Methylfuran;
 CAS         534-22-5;
+InChIKey    VQKFNUFAXTZWDK-UHFFFAOYSA-N;
 formula     C5H6O;
 reviewStatus autoPromoted;
 review      { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
@@ -110,8 +111,37 @@ uniquac
     q   2.7409;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.907454;
+        B     944.75305;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4275194;
+        D     -0.00193563;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.1;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

@@ -1,0 +1,901 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      methanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -1.874;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  3.04;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  809;   // +/- 33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -987;   // +/- 26 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19495;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -1.874;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  3.04;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  810;   // +/- 33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -987;   // +/- 26 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19497;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -2.488;   // +/- 0.078 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  3.58;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  1043;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -1197;   // +/- 31 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19644;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -2.488;   // +/- 0.078 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  3.58;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  1043;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -1197;   // +/- 31 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19644;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -1.276;   // +/- 0.057 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  2.55;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  589;   // +/- 29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -799;   // +/- 22 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19273;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij  -1.276;   // +/- 0.057 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji  2.55;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij  589;   // +/- 29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji  -799;   // +/- 22 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "43fe4db2b411c6b8";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
+            doi       "10.1016/j.jct.2009.11.020";
+            sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
+            provenance measured;
+            archiveFile "j.jct.2009.11.020.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
+            doi       "10.1021/je200341c";
+            sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
+            provenance measured;
+            archiveFile "je200341c.xml";
+            system    "methanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.005; max 0.969; n 277; }
+            validation  { min 0.0085; max 0.946; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.19274;
+        acceptanceMaxAADPct 0.2574;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+    }
+}
+
+);

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-Dimethyl-6-octen-3-ol  (C10H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dimethyloct6En3Ol;
+formula     C10H20O;
+CAS         2270-57-7;
+InChIKey    JRTBBCBDKSRRCY-UHFFFAOYSA-N;
+MW          156.269;      // g/mol
+Tc          635.16;      // K
+Pc          24.752;      // bar
+omega       0.7851;      // -
+Tb          474.54;      // K
+HvapTb      50301.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.470345  1708.3602  -91.8939);
+    Trange        (200.0  494.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1116.2054 -1.0322171 0.00037418066);
+    Trange        (200.0  474.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3232394  0.00203516  0);
+    Trange        (200.0  474.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.182598;
+        B     3030.4121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6086354;
+        D     -0.00122923;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.5;
+    }
+}
+surfaceTension
+{
+    A     0.048420017;
+    B     0;
+    Tc    730.06;
+    n     1.15941;
+    Tmin  200.0;
+    Tmax  474.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.276534 1.1073357 -0.00068980666 1.7287035e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -331537.5;      // J/mol ideal gas
+    s_298     552.070;      // J/(mol K) absolute
+    vaporisation { dH_298 72381.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group CH=C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dihydrolinalool" "3,7-dimethyl-6-octen-3-ol" "6-octen-3-ol, 3,7-dimethyl-" "1,2-dihydrolinalool" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

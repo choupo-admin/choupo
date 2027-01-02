@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl(chloromethyl) ether  (C2H5ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethylMethylEther;
+formula     C2H5ClO;
+CAS         107-30-2;
+InChIKey    XJUZRXYOEPSWMB-UHFFFAOYSA-N;
+MW          80.511;      // g/mol
+Tc          518.27;      // K
+Pc          46.657;      // bar
+omega       0.2464;      // -
+Tb          330.94;      // K
+HvapTb      30734.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2146151  1208.555  -43.7985);
+    Trange        (200.0  350.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1537.3394 -1.9265889 0.00093542666);
+    Trange        (200.0  330.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6348261  0.00083987  0);
+    Trange        (200.0  330.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.942712;
+        B     938.08423;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2213118;
+        D     -0.00240191;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.9;
+    }
+}
+surfaceTension
+{
+    A     0.093967219;
+    B     0;
+    Tc    518.27;
+    n     1.48715;
+    Tmin  200.0;
+    Tmax  330.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.408955 0.25706847 -0.00015590954 3.8199161e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -229719.5;      // J/mol ideal gas
+    s_298     303.205;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranyl(methoxy)methane" "methane, chloromethoxy-" "methoxymethyl chloride" "chlorodimethyl ether" "cmme" "chloro(methoxy)methane" "chloromethoxymethane" "methoxychloromethane" "methyl chloromethyl ether" "ether, chloromethyl methyl" "dimethylchloroether" "ether, dimethyl chloro" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

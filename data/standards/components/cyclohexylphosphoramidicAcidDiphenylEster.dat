@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexylphosphoramidic acid, diphenyl ester  (C18H22NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylphosphoramidicAcidDiphenylEster;
+formula     C18H22NO3P;
+InChIKey    SAZWYANVPYDMLE-UHFFFAOYSA-N;
+MW          331.352;      // g/mol
+Tb          748.06;      // K
+HvapTb      67267.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8024279  2295.7909  -143.38);
+    Trange        (390.0  768.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1499.1503 -1.2769438 0.00038754376);
+    Trange        (390.0  748.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0111206  0.00109832  0);
+    Trange        (390.0  748.1);
+}
+surfaceTension
+{
+    A     0.058085943;
+    B     0;
+    Tc    1150.86;
+    n     1.80427;
+    Tmin  390.0;
+    Tmax  748.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

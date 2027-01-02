@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (decyloxy)trimethylsilane  (C13H30OSi, CAS 18402-10-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decyloxyTrimethylsilane;
+formula     C13H30OSi;
+CAS         18402-10-3;
+InChIKey    QUGMZNIFJDARJV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          230.467;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 9; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decoxy(trimethyl)silane" "silane, (decyloxy)trimethyl-" "silane,(decyloxy)trimethyl-" "(decyloxy)trimethylsilane;1-decyl trimethylsilyl ether; decyl trimethylsilyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

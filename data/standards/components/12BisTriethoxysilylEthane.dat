@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-bis(triethoxysilyl)ethane  (C14H34O6Si2, CAS 16068-37-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BisTriethoxysilylEthane;
+formula     C14H34O6Si2;
+CAS         16068-37-4;
+InChIKey    IZRJPHXTEXTLHY-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          354.59;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH2O; count 6; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 8; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethoxy(2-triethoxysilylethyl)silane" "4,4,7,7-tetraethoxy-3,8-dioxa-4,7-disiladecane" "3,8-dioxa-4,7-disiladecane, 4,4,7,7-tetraethoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Dichloroanthraquinone  (C14H6Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Dichloroanthraquinone;
+formula     C14H6Cl2O2;
+InChIKey    HQUNBWGQFXPVES-UHFFFAOYSA-N;
+MW          277.100;      // g/mol
+Tc          924.11;      // K
+Pc          29.992;      // bar
+omega       0.8626;      // -
+Tb          687.60;      // K
+HvapTb      64497.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0867158  2337.3059  -114.875);
+    Trange        (490.0  707.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0692732;
+        D     -5.184e-05;
+        E     0;
+        Tmin  490.0;
+        Tmax  687.6;
+    }
+}
+surfaceTension
+{
+    A     0.061305118;
+    B     0;
+    Tc    1057.85;
+    n     1.48492;
+    Tmin  490.0;
+    Tmax  687.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

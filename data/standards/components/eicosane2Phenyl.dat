@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyleicosane  (C26H46)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        eicosane2Phenyl;
+formula     C26H46;
+CAS         2398-66-5;
+InChIKey    GWTSUVHHMPSJLJ-UHFFFAOYSA-N;
+MW          358.654;      // g/mol
+Tc          868.26;      // K
+Pc          8.779;      // bar
+omega       0.8006;      // -
+Tb          705.94;      // K
+HvapTb      67898.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9049883  2136.4184  -158.035);
+    Trange        (200.0  725.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.392 -0.95952412 0.00030763621);
+    Trange        (200.0  705.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2756147  0.00106751  0);
+    Trange        (200.0  705.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.622843;
+        B     2862.5107;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6367048;
+        D     -0.00086256;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-119.78098 2.6962333 -0.0017450509 4.6052554e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -348299.5;      // J/mol ideal gas
+    s_298     1051.979;      // J/(mol K) absolute
+    vaporisation { dH_298 125491.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group ACH; count 5; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group ACH; count 5; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosan-2-ylbenzene" "benzene, (1-methylnonadecyl)-" "2-phenyleicosane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

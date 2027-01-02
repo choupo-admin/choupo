@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethanedihydroxamic acid  (C2H4N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanedihydroxamicAcid;
+formula     C2H4N2O4;
+InChIKey    YCOWFDCCOFCZPM-UHFFFAOYSA-N;
+MW          120.064;      // g/mol
+Tc          793.64;      // K
+Pc          86.694;      // bar
+omega       2.0063;      // -
+Tb          616.73;      // K
+HvapTb      46970.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4505417  1839.7083  -82.6775);
+    Trange        (200.0  636.7);
+}
+surfaceTension
+{
+    A     0.12432889;
+    B     0;
+    Tc    948.81;
+    n     1.82675;
+    Tmin  200.0;
+    Tmax  616.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -555109.0;      // J/mol ideal gas
+    s_298     306.802;      // J/(mol K) absolute
+    vaporisation { dH_298 100802.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

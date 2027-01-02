@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Di-1-naphthylurea  (C21H16N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDi1Naphthylurea;
+formula     C21H16N2O;
+InChIKey    OAXACVUBJMHKTD-UHFFFAOYSA-N;
+MW          312.372;      // g/mol
+surfaceTension
+{
+    A     0.080818594;
+    B     0;
+    Tc    1153.85;
+    n     2.43831;
+    Tmin  570.0;
+    Tmax  600.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

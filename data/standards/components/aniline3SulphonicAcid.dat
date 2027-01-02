@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aniline-3-sulphonic acid  (C6H7NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3SulphonicAcid;
+formula     C6H7NO3S;
+InChIKey    ZAJAQTYSTDTMCU-UHFFFAOYSA-N;
+MW          173.186;      // g/mol
+Tb          660.70;      // K
+HvapTb      71821.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4995865  2349.8932  -137.791);
+    Trange        (200.0  680.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

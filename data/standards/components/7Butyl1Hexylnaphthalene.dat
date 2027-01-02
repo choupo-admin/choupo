@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-butyl-1-hexylnaphthalene  (C20H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Butyl1Hexylnaphthalene;
+formula     C20H28;
+CAS         55000-55-0;
+InChIKey    LPEFBGSLSJQKAH-UHFFFAOYSA-N;
+MW          268.444;      // g/mol
+Tc          850.92;      // K
+Pc          14.884;      // bar
+omega       0.7960;      // -
+Tb          662.11;      // K
+HvapTb      65073.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2361543  2308.2103  -116.49);
+    Trange        (200.0  682.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1207.4063 -0.99669272 0.00031368817);
+    Trange        (200.0  662.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.857209  0.0011554  0);
+    Trange        (200.0  662.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.196575;
+        B     2992.5134;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  662.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8017346;
+        D     -0.00052372;
+        E     0;
+        Tmin  200.0;
+        Tmax  662.1;
+    }
+}
+surfaceTension
+{
+    A     0.056814991;
+    B     0;
+    Tc    1018.63;
+    n     1.66691;
+    Tmin  200.0;
+    Tmax  662.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-104.52 1.9832252 -0.0013883217 4.018356e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -74725.5;      // J/mol ideal gas
+    s_298     727.775;      // J/(mol K) absolute
+    vaporisation { dH_298 98490.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7-butyl-1-hexyl-naphthalene" "naphthalene, 7-butyl-1-hexyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

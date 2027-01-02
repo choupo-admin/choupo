@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyltrimethoxysilane  (C9H14O3Si, CAS 2996-92-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenyltrimethoxysilane;
+formula     C9H14O3Si;
+CAS         2996-92-1;
+InChIKey    ZNOCGWVLWPVKAO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          198.293;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH3O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(phenyl)silane" "trimethoxyphenylsilane" "silane, trimethoxyphenyl-" "silane, phenyltrimethoxy-" "benzene, (trimethoxysilyl)-" "(trimethoxysilyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

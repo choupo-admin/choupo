@@ -372,6 +372,18 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
         if (heatSource == "none" || heatSource == "unpriced")
             unknownHeat += (unknownHeat.empty() ? "" : "\n    ") + heatCtx + ": "
                 + unknownReactionHeat(thermo, r.comps, r.nu, "liquid", whyUnpriced);
+        //  The canonical vessel balance prices every species on the formation
+        //  route; it cannot hold a declared heat against a PREDICTED datum.
+        if (heatSource == "dict-override")
+            for (std::size_t s = 0, priced = 0; s < r.comps.size(); ++s)
+                if (thermo.comp(r.comps[s]).hasGibbsData() && ++priced == r.comps.size())
+                    for (std::size_t c : r.comps)
+                        if (thermo.comp(c).hasPredictedFormation())
+                            throw std::runtime_error(heatCtx + ": the reaction declares its heat,"
+                                " and the vessel balance is written on the formation route, where"
+                                " the datum of " + thermo.comp(c).name() + " is a PREDICTION.  A"
+                                " prediction never replaces a declared heat: give the record a"
+                                " measured formation datum.");
         reactions_.push_back(std::move(r));
     }
 

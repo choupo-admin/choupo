@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-2-methyl-5-nitroso-  (C10H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy2Methyl5Nitroso;
+formula     C10H8N2O2;
+InChIKey    QSQNAANHYDBULV-UHFFFAOYSA-N;
+MW          188.186;      // g/mol
+Tc          885.52;      // K
+Pc          44.444;      // bar
+omega       0.9432;      // -
+Tb          647.90;      // K
+HvapTb      66523.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3588503  2289.2406  -122.015);
+    Trange        (200.0  667.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3402646  0.00142585  0);
+    Trange        (200.0  647.9);
+}
+surfaceTension
+{
+    A     0.080360794;
+    B     0;
+    Tc    996.77;
+    n     1.54957;
+    Tmin  200.0;
+    Tmax  647.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

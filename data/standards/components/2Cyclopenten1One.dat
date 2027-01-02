@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-cyclopenten-1-one  (C5H6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Cyclopenten1One;
+formula     C5H6O;
+CAS         930-30-3;
+InChIKey    BZKFMUIJRXWWQK-UHFFFAOYSA-N;
+MW          82.102;      // g/mol
+Tc          671.83;      // K
+Pc          50.015;      // bar
+omega       0.2888;      // -
+Tb          431.54;      // K
+HvapTb      41021.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4195317  1693.1688  -47.93);
+    Trange        (230.0  451.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1313.0313 -1.0933811 0.00036542547);
+    Trange        (230.0  431.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5067647  0.00155832  0);
+    Trange        (230.0  431.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.630594;
+        B     1155.8878;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  431.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4449554;
+        D     -0.00119403;
+        E     0;
+        Tmin  230.0;
+        Tmax  431.5;
+    }
+}
+surfaceTension
+{
+    A     0.064055558;
+    B     0;
+    Tc    671.83;
+    n     0.873473;
+    Tmin  230.0;
+    Tmax  431.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.87 0.4127 -0.00017428 7.2e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH2CO; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopent-2-en-1-one" "2-cyclopentenone" "cyclopentenone" "cyclopent-2-enone" "cyclopenten-3-one" "2-cyclopentene-1-one" "1-cyclopent-2-enone" "3-cyclopenten-2-one" "3-oxocyclopent-1-ene" "cyclopent-1-en-3-one" "cyclopent-2-ene-1-one" "agn-pc-00kgfc" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

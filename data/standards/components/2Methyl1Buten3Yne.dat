@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-1-buten-3-yne  (C5H6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl1Buten3Yne;
+formula     C5H6;
+CAS         78-80-8;
+InChIKey    BOFLDKIFLIFLJA-UHFFFAOYSA-N;
+MW          66.103;      // g/mol
+Tc          504.58;      // K
+Pc          44.267;      // bar
+omega       0.1506;      // -
+Tb          314.15;      // K
+HvapTb      29615.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1766547  1109.851  -48.0565);
+    Trange        (200.0  334.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1203.0016 -2.0719034 0.0013001415);
+    Trange        (200.0  314.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3948181  0.00188019  0);
+    Trange        (200.0  314.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.071041;
+        B     814.44995;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  314.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.1863588;
+        D     -0.00309011;
+        E     0;
+        Tmin  200.0;
+        Tmax  314.1;
+    }
+}
+surfaceTension
+{
+    A     0.12575388;
+    B     0;
+    Tc    504.58;
+    n     2.18441;
+    Tmin  200.0;
+    Tmax  314.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.542835 0.58294584 -0.00045817132 1.5122295e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   251545.5;      // J/mol ideal gas
+    s_298     311.976;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylbut-1-en-3-yne" "1-buten-3-yne, 2-methyl-" "2-methyl-1-buten-1-yne" "2-methyl-1-butene-3-yne" "2-methyl-1-butenyne" "2-methylbutenyne" "3-methyl-3-buten-1-yne" "3-methyl-3-butene-1-yne" "isopropenylacetylene" "valylene" "BRN 0969175" "ai3-25132" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

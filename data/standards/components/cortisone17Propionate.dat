@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cortisone 17-propionate  (C24H32O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cortisone17Propionate;
+formula     C24H32O6;
+InChIKey    XIEAPUDJDFQBKR-NSICTAEPSA-N;
+MW          416.514;      // g/mol
+Tc          646.95;      // K
+Pc          15.295;      // bar
+omega       1.3229;      // -
+Tb          527.20;      // K
+HvapTb      23227.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1905075  1093.476  -26.7015);
+    Trange        (200.0  547.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.766132  -0.00018856  0);
+    Trange        (200.0  527.2);
+}
+surfaceTension
+{
+    A     0.093017555;
+    B     0;
+    Tc    811.07;
+    n     1.71605;
+    Tmin  200.0;
+    Tmax  527.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

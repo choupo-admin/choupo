@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,6,7,8,9-hexahydro-1,6,6-trimethylphenanthro[1,2-b]furan-10,11-dione  (C19H20O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        126789Hexahydro166Trimethylphenanthro12BFuran1011Dione;
+formula     C19H20O3;
+InChIKey    GVKKJJOMQCNPGB-UHFFFAOYSA-N;
+MW          296.366;      // g/mol
+Tc          944.94;      // K
+Pc          21.217;      // bar
+omega       0.9498;      // -
+Tb          728.15;      // K
+HvapTb      60910.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6933066  2266.1573  -113.617);
+    Trange        (460.0  748.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8554035  0.00103777  0);
+    Trange        (460.0  728.2);
+}
+surfaceTension
+{
+    A     0.050195866;
+    B     0;
+    Tc    1120.24;
+    n     1.41052;
+    Tmin  460.0;
+    Tmax  728.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyltrimethylsilane  (C6H14Si, CAS 762-72-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyltrimethylsilane;
+formula     C6H14Si;
+CAS         762-72-1;
+InChIKey    HYWCXWRMUZYRPH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          114.263;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH2=CH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(prop-2-enyl)silane" "silane, trimethyl-2-propenyl-" "silane, allyltrimethyl-" "allytrimethylsilane" "silane, trimethyl-2-propen-1-yl-" "allyl(trimethyl)silane" "3-(trimethylsilyl)propene" "allyl trimethylsilane" "trimethyl-prop-2-enylsilane" "silane,allyltrimethyl- (6ci,8ci);silane, trimethyl-2-propenyl- (9ci);3-(trimethylsilyl)-1-propene;3-(trimethylsilyl)propene;trimethyl(2-propenyl)silane;trimethylallylsilane;trimethyl(prop-2-en-1-yl)silane;2-propenyltrimethylsilane;silane, allyltrimethyl-;silane, trimethyl-2-propen-1-yl-;trimethyl(prop-2-en-1-yl)silan;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

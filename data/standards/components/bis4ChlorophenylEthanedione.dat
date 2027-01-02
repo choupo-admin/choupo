@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-chlorophenyl)-ethanedione  (C14H8Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenylEthanedione;
+formula     C14H8Cl2O2;
+InChIKey    XMAWUPHYEABFDR-UHFFFAOYSA-N;
+MW          279.116;      // g/mol
+Tc          875.77;      // K
+Pc          28.354;      // bar
+omega       0.8705;      // -
+Tb          654.89;      // K
+HvapTb      67267.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4373769  2397.3017  -113.946);
+    Trange        (480.0  674.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.451075  0.00145791  0);
+    Trange        (480.0  654.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.710402;
+        B     2680.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  654.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.028951;
+        D     -0.0001512;
+        E     0;
+        Tmin  480.0;
+        Tmax  654.9;
+    }
+}
+surfaceTension
+{
+    A     0.057918496;
+    B     0;
+    Tc    1007.53;
+    n     1.35062;
+    Tmin  480.0;
+    Tmax  654.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

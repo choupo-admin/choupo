@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-diethyltetrahydroimidazo[4,5-d]imidazole-2,5(1H,3H)-dione  (C8H14N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Diethyltetrahydroimidazo45DImidazole251H3HDione;
+formula     C8H14N4O2;
+InChIKey    UBCFQFJAAWZFGX-UHFFFAOYSA-N;
+MW          198.226;      // g/mol
+Tc          618.21;      // K
+Pc          38.579;      // bar
+omega       0.9686;      // -
+Tb          458.03;      // K
+HvapTb      20573.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.116713  869.96808  -45.9203);
+    Trange        (310.0  478.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

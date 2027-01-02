@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methylaminopropyltrimethoxysilane  (C7H19NO3Si, CAS 3069-25-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylaminopropyltrimethoxysilane;
+formula     C7H19NO3Si;
+CAS         3069-25-8;
+InChIKey    DVYVMJLSUSGYMH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          193.318;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH3O; count 3; } { group CH3NH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group O; count 3; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-3-trimethoxysilyl-propan-1-amine" "n-methyl-3-(trimethoxysilyl)propan-1-amine" "n-methyl-3-(trimethoxysilyl)propylamine" "trimethoxy[3-(methylamino)propyl]silane" "(3-methylaminopropyl)-trimethoxysilane" "1-propanamine, n-methyl-3-(trimethoxysilyl)-" "methyl[3-(trimethoxysilyl)propyl]amine" "n-methyl-3-aminopropyltrimethoxysilane" "[3-(methylamino)propyl]trimethoxysilane" "n-methyl-3-trimethoxysilylpropan-1-amine" "u751" "n-methyl-3-aminopropyl-trimethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

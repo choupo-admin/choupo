@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Aminocarbonyl)-2-bromo-3-methylbutanamide  (C6H11BrN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAminocarbonyl2Bromo3Methylbutanamide;
+formula     C6H11BrN2O2;
+InChIKey    CMCCHHWTTBEZNM-UHFFFAOYSA-N;
+MW          223.070;      // g/mol
+Tc          848.50;      // K
+Pc          43.684;      // bar
+omega       1.0188;      // -
+Tb          627.30;      // K
+HvapTb      72062.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7281279  2331.3924  -133.611);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1985.2835 -1.9416949 0.00070419986);
+    Trange        (200.0  627.3);
+}
+surfaceTension
+{
+    A     0.077347551;
+    B     0;
+    Tc    965.07;
+    n     1.36245;
+    Tmin  200.0;
+    Tmax  627.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.047849 0.66181508 -0.0003741733 6.8312702e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

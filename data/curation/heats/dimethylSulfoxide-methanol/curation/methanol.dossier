@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      methanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  1.75;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -1.71;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -510;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  241;   // +/- 50 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  1.75;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -1.71;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -510;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  241;   // +/- 50 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  3.6;   // +/- 1.4 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -2.98;   // +/- 0.76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -940;   // +/- 330 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  520;   // +/- 180 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  3.6;   // +/- 1.4 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -2.98;   // +/- 0.76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -940;   // +/- 330 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  520;   // +/- 180 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  0.89;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -1.077;   // +/- 0.098 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -316;   // +/- 36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  110;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij  0.89;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji  -1.077;   // +/- 0.098 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij  -316;   // +/- 36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji  110;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "34cb49c26161ab72";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+            doi       "10.1016/j.fluid.2015.08.014";
+            sha256    "f711cc43785d80abfcbcfcbcc97c69c7bd92d30e55b3d0978192c2953104dd3b";
+            provenance measured;
+            archiveFile "j.fluid.2015.08.014.xml";
+            system    "methanol + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";
+            doi       "10.1016/j.tca.2006.10.025";
+            sha256    "2fcf51e77a01b31cbff1efff86698aee134adbcf60ad15d9379a14a684508119";
+            provenance measured;
+            archiveFile "j.tca.2006.10.025.xml";
+            system    "methanol + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.004; max 0.9824; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

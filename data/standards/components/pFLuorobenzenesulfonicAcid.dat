@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-f luorobenzenesulfonic acid  (C6H5FO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pFLuorobenzenesulfonicAcid;
+formula     C6H5FO3S;
+InChIKey    WVSYONICNIDYBE-UHFFFAOYSA-N;
+MW          176.161;      // g/mol
+Tb          567.48;      // K
+HvapTb      61216.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6443343  2167.0116  -100.312);
+    Trange        (200.0  587.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2047.0954 -2.0220626 0.00075176998);
+    Trange        (200.0  567.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,8,13-trioxa-4,7,9,12-tetrasilapentadecane, 4,12-diethoxy-4,7,7,9,9,12-hexamethyl-  (C18H46O5Si4, CAS 227754-04-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3813Trioxa47912Tetrasilapentadecane412Diethoxy4779912Hexamet;
+formula     C18H46O5Si4;
+CAS         227754-04-3;
+InChIKey    UTJOKVDTJFBVPH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          454.901;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 10; } { group CH2; count 4; } { group CH2O; count 4; } { group Si; count 3; } { group SiO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group CH2; count 8; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[diethoxy(methyl)silyl]ethyl-[2-[diethoxy(methyl)silyl]ethyl-dimethyl-silyl]oxy-dimethyl-silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

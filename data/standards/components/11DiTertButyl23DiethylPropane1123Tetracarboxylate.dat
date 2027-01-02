@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-di-tert-butyl 2,3-diethyl propane-1,1,2,3-tetracarboxylate  (C19H32O8, CAS 5467-28-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11DiTertButyl23DiethylPropane1123Tetracarboxylate;
+formula     C19H32O8;
+CAS         5467-28-7;
+InChIKey    SAGNCZZFOBVZCS-UHFFFAOYSA-N;
+MW          388.457;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.943 1.85316 -0.0009814 1.293e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group CH2COO; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 8; } { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group CH2COO; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 8; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "o1,o1-ditert-butyl o2,o3-diethyl propane-1,1,2,3-tetracarboxylate" "1-o,1-o-ditert-butyl 2-o,3-o-diethyl propane-1,1,2,3-tetracarboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1732670.0;      // J/mol ideal-gas
+    s_298     1004.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1131580.0"; }
+}

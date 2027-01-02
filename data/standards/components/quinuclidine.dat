@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinuclidine  (C7H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinuclidine;
+formula     C7H13N;
+CAS         100-76-5;
+InChIKey    SBYHFKPVCBCYGV-UHFFFAOYSA-N;
+MW          111.188;      // g/mol
+Tc          633.13;      // K
+Pc          40.364;      // bar
+omega       0.3329;      // -
+Tb          419.16;      // K
+HvapTb      36696.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8033126  1321.9004  -71.0712);
+    Trange        (270.0  439.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7483282  0.0017031  0);
+    Trange        (270.0  419.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.419975;
+        B     1401.9021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  419.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.50793;
+        D     -0.00184;
+        E     0;
+        Tmin  270.0;
+        Tmax  419.2;
+    }
+}
+surfaceTension
+{
+    A     0.064107627;
+    B     0;
+    Tc    644.86;
+    n     1.18842;
+    Tmin  270.0;
+    Tmax  419.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.61589 0.54730268 -0.00035716242 9.4175485e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   39500.0;      // J/mol ideal-gas
+    s_298     326.5;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-azabicyclo[2.2.2]octane" "1,4-ethanopiperidine" "1,4-ethylenepiperidine" "quinuclidinehydrochloride" "1-azabicyclo(2.2.2)octane" "chinuclidin" "quinuclidine hcl" "abco" "azabicyclo[2.2.2]octane" "quinuclidinone hydrochloride" "4-azabicyclo[2.2.2]octane" "1-azoniabicyclo[2.2.2]octane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=235950.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

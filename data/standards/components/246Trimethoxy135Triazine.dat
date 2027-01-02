@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trimethoxy-1,3,5-triazine  (C6H9N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Trimethoxy135Triazine;
+formula     C6H9N3O3;
+InChIKey    DFUGJTBMQKRCPI-UHFFFAOYSA-N;
+MW          171.156;      // g/mol
+Tc          719.71;      // K
+Pc          42.111;      // bar
+omega       0.7360;      // -
+Tb          513.52;      // K
+HvapTb      49601.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2525411  1835.707  -81.2684);
+    Trange        (400.0  533.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1675.7868 -1.5271124 0.00051447962);
+    Trange        (400.0  513.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2712009  0.00111431  0);
+    Trange        (400.0  513.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.841398;
+        B     2191.4199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  513.5;
+    }
+}
+surfaceTension
+{
+    A     0.058208508;
+    B     0;
+    Tc    790.03;
+    n     0.946007;
+    Tmin  400.0;
+    Tmax  513.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

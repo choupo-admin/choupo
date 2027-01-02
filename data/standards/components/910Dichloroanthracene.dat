@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-dichloroanthracene  (C14H8Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        910Dichloroanthracene;
+formula     C14H8Cl2;
+CAS         605-48-1;
+InChIKey    FKDIWXZNKAZCBY-UHFFFAOYSA-N;
+MW          247.118;      // g/mol
+Tc          957.40;      // K
+Pc          28.905;      // bar
+omega       0.6190;      // -
+Tb          689.95;      // K
+HvapTb      60782.3;      // J/mol
+Tm          486.60;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8943889  2267.2835  -106.898);
+    Trange        (486.6  709.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.462609;
+        B     2605.9888;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  486.6;
+        Tmax  689.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2507288;
+        D     0.00036589;
+        E     0;
+        Tmin  486.6;
+        Tmax  689.9;
+    }
+}
+surfaceTension
+{
+    A     0.052066622;
+    B     0;
+    Tc    1061.46;
+    n     1.02826;
+    Tmin  486.6;
+    Tmax  689.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.012513 1.2975358 -0.0011095969 3.8300771e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   150170.5;      // J/mol ideal gas
+    s_298     448.624;      // J/(mol K) absolute
+    vaporisation { dH_298 94056.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 6; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9,10-bis(chloranyl)anthracene" "anthracene, 9,10-dichloro-" "anthracene,10-dichloro-" "9,10-dichloro-anthracene" "anthracene,9,10-dichloro-" "9.10-dichloroanthracene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je5008795"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

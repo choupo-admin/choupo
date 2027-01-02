@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2-mercapto-  (C8H6N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline2Mercapto;
+formula     C8H6N2S;
+InChIKey    INQXGZFDGDSRIF-UHFFFAOYSA-N;
+MW          162.210;      // g/mol
+Tb          664.71;      // K
+HvapTb      66280.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2388652  2286.9354  -124.462);
+    Trange        (200.0  684.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1904269  0.00150603  0);
+    Trange        (200.0  664.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.927533;
+        B     3661.4214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

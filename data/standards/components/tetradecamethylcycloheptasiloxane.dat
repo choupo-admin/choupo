@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecamethylcycloheptasiloxane  (C14H42O7Si7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecamethylcycloheptasiloxane;
+formula     C14H42O7Si7;
+CAS         107-50-6;
+InChIKey    GSANOGQCVHBHIF-UHFFFAOYSA-N;
+MW          519.078;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          555.40;      // K
+HvapTb      56707.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7916352  2385.3663  -56.9897);
+    Trange        (240.0  575.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3747069  0.00132155  0);
+    Trange        (240.0  555.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.765645;
+        B     2401.1582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  555.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7484446;
+        D     -0.00114847;
+        E     0;
+        Tmin  240.0;
+        Tmax  555.4;
+    }
+}
+surfaceTension
+{
+    A     0.063749081;
+    B     0;
+    Tc    854.47;
+    n     2.3484;
+    Tmin  240.0;
+    Tmax  555.4;
+}
+groups
+{
+    unifac ( { group CH3; count 14; } { group SiO; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 14; } { group O_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethyl-1,3,5,7,9,11,13-heptaoxa-2,4,6,8,10,12,14-heptasilacyclotetradecane" "2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethylcycloheptasiloxane" "cycloheptasiloxane,2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethyl-" "cycloheptasiloxane,tetradecamethyl- (6ci,7ci,8ci,9ci); tetradecamethylcycloheptasiloxane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je100835n"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

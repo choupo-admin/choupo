@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 2-ethyl-  (C5H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione2Ethyl;
+formula     C5H7N3O2;
+InChIKey    OZQFXJWREVGCAU-UHFFFAOYSA-N;
+MW          141.130;      // g/mol
+Tc          962.56;      // K
+Pc          66.206;      // bar
+omega       0.8221;      // -
+Tb          674.50;      // K
+HvapTb      65004.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.119019  2266.9833  -123.361);
+    Trange        (200.0  694.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.5619323 0.52718501 -0.00029764034 4.7885022e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-(p-chlorophenyl)-6-ethyl-  (C12H13ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5PChlorophenyl6Ethyl;
+formula     C12H13ClN4;
+InChIKey    WKSAUQYGYAYLPV-UHFFFAOYSA-N;
+MW          248.714;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.889731 1.1917643 -0.00082697653 2.1985687e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

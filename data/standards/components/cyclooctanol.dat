@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclooctanol  (C8H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclooctanol;
+formula     C8H16O;
+CAS         696-71-9;
+InChIKey    FHADSMKORVFYOS-UHFFFAOYSA-N;
+MW          128.215;      // g/mol
+Tc          668.36;      // K
+Pc          37.226;      // bar
+omega       0.6510;      // -
+Tb          474.80;      // K
+HvapTb      52058.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6260956  1769.8664  -91.7458);
+    Trange        (300.0  494.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1158.9227 -0.81668795 0.0002314181);
+    Trange        (300.0  474.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  3.2840436  0.012266904  -1.42186e-05);
+    Trange        (300.0  474.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.476604;
+        B     4013.4272;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  474.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.577468;
+        D     -0.00126005;
+        E     0;
+        Tmin  300.0;
+        Tmax  474.8;
+    }
+}
+surfaceTension
+{
+    A     0.045279705;
+    B     0;
+    Tc    730.47;
+    n     0.680396;
+    Tmin  300.0;
+    Tmax  474.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -307734.5;      // J/mol ideal gas
+    s_298     401.298;      // J/(mol K) absolute
+    vaporisation { dH_298 68254.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.94 0.9007 -0.00043 4.36e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 7; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 7; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclooctyl alcohol" "fhadsmkorvfyos-uhfffaoysa-" "1-hydroxycyclooctane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.10.002"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

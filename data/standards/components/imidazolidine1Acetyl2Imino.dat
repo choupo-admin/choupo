@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 1-acetyl-2-imino-  (C5H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine1Acetyl2Imino;
+formula     C5H9N3O;
+InChIKey    UBBCLFIJJNYOGW-UHFFFAOYSA-N;
+MW          127.147;      // g/mol
+Tb          619.06;      // K
+HvapTb      64664.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4783803  2269.8202  -111.577);
+    Trange        (200.0  639.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1655.2188 -1.6498542 0.00060861098);
+    Trange        (200.0  619.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9334222  0.00175817  0);
+    Trange        (200.0  619.1);
+}
+surfaceTension
+{
+    A     0.085378708;
+    B     0;
+    Tc    952.41;
+    n     1.36026;
+    Tmin  200.0;
+    Tmax  619.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

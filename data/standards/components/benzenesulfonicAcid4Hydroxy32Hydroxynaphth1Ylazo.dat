@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 4-hydroxy-3-(2-hydroxynaphth-1-ylazo)-  (C16H12N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid4Hydroxy32Hydroxynaphth1Ylazo;
+formula     C16H12N2O5S;
+InChIKey    IGLJWNJJOFKOTF-UHFFFAOYSA-N;
+MW          344.341;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2060.4327 -2.3120185 0.00095405971);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

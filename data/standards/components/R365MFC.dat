@@ -15,6 +15,7 @@ name        R365MFC;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C4F5H5;
+InChIKey    WZLFPVPRZGTCKP-UHFFFAOYSA-N;
 CAS         406-58-6;
 
 MW          148.0745;        // kg/kmol  [CoolProp]
@@ -71,7 +72,9 @@ uniquac
     q   3.6880;
 }
 
-groups { unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 1; } ); joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 2; } { group F; count 5; } ); }
+groups { unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 1; } ); joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 2; } { group F; count 5; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 surfaceTension
 {
@@ -83,8 +86,37 @@ surfaceTension
     Tmax  308.31;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.30758;
+        B     1073.2524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  313.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6759188;
+        D     -0.00319651;
+        E     0;
+        Tmin  240.0;
+        Tmax  313.3;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

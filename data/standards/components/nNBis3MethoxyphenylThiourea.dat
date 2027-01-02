@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis(3-methoxyphenyl)thiourea  (C15H16N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis3MethoxyphenylThiourea;
+formula     C15H16N2O2S;
+InChIKey    WLMNJMSBFLPIOD-UHFFFAOYSA-N;
+MW          288.365;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7280814  0.00127442  0);
+    Trange        (410.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9589146;
+        D     0.00017643;
+        E     0;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.081098753;
+    B     0;
+    Tc    1153.85;
+    n     1.97455;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

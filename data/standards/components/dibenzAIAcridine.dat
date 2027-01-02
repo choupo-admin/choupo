@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibenz[a, i]acridine  (C21H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzAIAcridine;
+formula     C21H13N;
+InChIKey    MRXMZJQYYWLOCW-UHFFFAOYSA-N;
+MW          279.342;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.744218  0.00098823  0);
+    Trange        (490.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.214178;
+        B     3182.3762;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.06977385;
+    B     0;
+    Tc    1153.85;
+    n     1.83404;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-130.37401 1.8257793 -0.0015066985 5.0096936e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   397496.5;      // J/mol ideal gas
+    s_298     540.617;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

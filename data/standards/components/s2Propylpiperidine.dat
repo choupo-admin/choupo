@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (s)-2-propylpiperidine  (C8H17N, CAS 458-88-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s2Propylpiperidine;
+formula     C8H17N;
+CAS         458-88-8;
+InChIKey    NDNUANOUGZGEPO-QMMMGPOBSA-N;
+MW          127.231;      // g/mol
+Tc          659.66;      // K
+Pc          32.430;      // bar
+omega       0.3866;      // -
+Tb          450.74;      // K
+HvapTb      40589.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.068 0.87252 -0.0004318 6.07e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-propylpiperidine" "(+)-coniine" "(s)-(+)-coniine" "(s)-beta-propylpiperidine" "coniine" "cicutine" "coniin" "koniin" "(s)-coniine" "piperidine, 2-propyl-, (2s)-" "piperidine, 2-propyl-,hydrochloride (1:1), (2s)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -116320.0;      // J/mol ideal-gas
+    s_298     430.9;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=128640.0"; }
+}

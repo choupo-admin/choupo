@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2,3-dichloro-  (C4H4Cl2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid23Dichloro;
+formula     C4H4Cl2O4;
+InChIKey    XSCRWBSKSVOZOK-UHFFFAOYSA-N;
+MW          186.972;      // g/mol
+Tc          819.15;      // K
+Pc          45.531;      // bar
+omega       1.0926;      // -
+Tb          609.15;      // K
+HvapTb      74464.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9451084  2327.5311  -137.931);
+    Trange        (200.0  629.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2101.162 -1.94776 0.00068094746);
+    Trange        (200.0  609.1);
+}
+surfaceTension
+{
+    A     0.070634254;
+    B     0;
+    Tc    937.15;
+    n     1.00945;
+    Tmin  200.0;
+    Tmax  609.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (66.694594 0.32044116 -0.00016972004 2.1124275e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Piperidinecarbodithioic acid  (C6H11NS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        piperidinecarbodithioicAcid;
+formula     C6H11NS2;
+InChIKey    FAIPQCJQEAURIB-UHFFFAOYSA-N;
+MW          161.281;      // g/mol
+Tb          559.89;      // K
+HvapTb      56087.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5199441  2180.4704  -76.8647);
+    Trange        (200.0  579.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1424.3902 -0.9133615 0.00023986546);
+    Trange        (200.0  559.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.436262;
+        B     2481.6184;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  559.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.671734;
+        D     -0.0008229;
+        E     0;
+        Tmin  200.0;
+        Tmax  559.9;
+    }
+}
+surfaceTension
+{
+    A     0.062310357;
+    B     0;
+    Tc    861.36;
+    n     0.869866;
+    Tmin  200.0;
+    Tmax  559.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

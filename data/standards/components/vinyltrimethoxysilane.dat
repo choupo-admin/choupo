@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyltrimethoxysilane  (C5H12O3Si, CAS 2768-02-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinyltrimethoxysilane;
+formula     C5H12O3Si;
+CAS         2768-02-7;
+InChIKey    NKSJNEHGWDZZQF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          148.233;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH3O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl(trimethoxy)silane" "trimethoxyvinylsilane" "silane, ethenyltrimethoxy-" "ethenyltrimethoxysilane" "trimethoxy(vinyl)silane" "(trimethoxysilyl)ethene" "vinyl trimethoxy silane" "vts-m" "(trimethoxysilyl)ethylene" "silane, trimethoxyvinyl-" "a 171 (silane derivative)" "ethenyl-trimethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

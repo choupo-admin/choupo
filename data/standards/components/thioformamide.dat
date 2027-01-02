@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thioformamide  (CH3NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thioformamide;
+formula     CH3NS;
+InChIKey    CYEBJEDOHLIWNP-UHFFFAOYSA-N;
+MW          61.102;      // g/mol
+Tb          406.41;      // K
+HvapTb      41002.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6536698  1666.0629  -47.9574);
+    Trange        (310.0  426.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1522.2228 -1.1426852 0.0003459111);
+    Trange        (310.0  406.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3389635  0.00150259  0);
+    Trange        (310.0  406.4);
+}
+surfaceTension
+{
+    A     0.05460481;
+    B     0;
+    Tc    625.24;
+    n     0.254983;
+    Tmin  310.0;
+    Tmax  406.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.616522 0.17485558 -9.5752264e-05 1.4904928e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

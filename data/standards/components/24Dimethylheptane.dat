@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dimethylheptane  (C9H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dimethylheptane;
+formula     C9H20;
+CAS         2213-23-2;
+InChIKey    AUKVIBNBLXQNIZ-UHFFFAOYSA-N;
+MW          128.259;      // g/mol
+Tc          575.57;      // K
+Pc          23.428;      // bar
+omega       0.3881;      // -
+Tb          404.91;      // K
+HvapTb      36549.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8247593  1252.5625  -76.9357);
+    Trange        (200.0  424.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1053.2516 -1.3130733 0.00061766864);
+    Trange        (200.0  404.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.070766  0.00184497  0);
+    Trange        (200.0  404.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.052418;
+        B     1071.2319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5349892;
+        D     -0.00223704;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.9;
+    }
+}
+surfaceTension
+{
+    A     0.066623453;
+    B     0;
+    Tc    622.94;
+    n     1.74823;
+    Tmin  200.0;
+    Tmax  404.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.928494 1.0282102 -0.00064096089 1.6344342e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -239979.0;      // J/mol ideal gas
+    s_298     485.083;      // J/(mol K) absolute
+    vaporisation { dH_298 43560.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "agn-pc-04t8ru" "aukvibnblxqniz-uhfffaoysa-" "(?a'a a'a currency)-2,4-dimethylheptane;2,4-dimethylheptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

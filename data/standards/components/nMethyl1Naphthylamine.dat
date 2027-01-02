@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 1-methylamino-  (C11H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyl1Naphthylamine;
+formula     C11H11N;
+CAS         2216-68-4;
+InChIKey    AKEYUWUEAXIBTF-UHFFFAOYSA-N;
+MW          157.216;      // g/mol
+Tc          812.02;      // K
+Pc          34.602;      // bar
+omega       0.5502;      // -
+Tb          570.16;      // K
+HvapTb      56977.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3695527  2080.0857  -93.4975);
+    Trange        (450.0  590.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1868766  0.00137454  0);
+    Trange        (450.0  570.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.128477;
+        B     2580.4329;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  570.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9158216;
+        D     -4.407e-05;
+        E     0;
+        Tmin  450.0;
+        Tmax  570.2;
+    }
+}
+surfaceTension
+{
+    A     0.049328058;
+    B     0;
+    Tc    877.17;
+    n     0.646031;
+    Tmin  450.0;
+    Tmax  570.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   155914.5;      // J/mol ideal gas
+    s_298     411.276;      // J/(mol K) absolute
+    vaporisation { dH_298 77290.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.37 0.98292 -0.00072408 2.119e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylnaphthalen-1-amine" "1-naphthalenamine, n-methyl-" "1-methylaminonaphthalene" "1-naphthylamine, n-methyl" "methyl(1-naphthyl)amine" "n-methyl-alpha-naphthylamine" "n-methyl-.alpha.-naphthylamine" "methylnaphthylamine" "1-naphthylamine, n-methyl-" "n-methyl-1-naftylamin" "n-methyl-n-1-naphthylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

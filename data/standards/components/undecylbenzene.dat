@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecylbenzene  (C17H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        undecylbenzene;
+formula     C17H28;
+CAS         6742-54-7;
+InChIKey    XBEADGFTLHRJRB-UHFFFAOYSA-N;
+MW          232.411;      // g/mol
+Tc          759.01;      // K
+Pc          15.760;      // bar
+omega       0.7101;      // -
+Tb          581.85;      // K
+HvapTb      59072.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.331297  2052.9219  -107.246);
+    Trange        (260.0  601.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1090.2599 -0.87606271 0.00027160894);
+    Trange        (260.0  581.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7460639  0.00126006  0);
+    Trange        (260.0  581.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.31346;
+        B     2040.5906;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  581.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6453046;
+        D     -0.00106947;
+        E     0;
+        Tmin  260.0;
+        Tmax  581.8;
+    }
+}
+surfaceTension
+{
+    A     0.053097199;
+    B     0;
+    Tc    895.15;
+    n     1.45331;
+    Tmin  260.0;
+    Tmax  581.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.47 1.53992 -0.0009322 2.166e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157680.0;      // J/mol ideal-gas
+    s_298     711.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene, undecyl-" "undecane, 1-phenyl-" "undecanylbenzene" "n-undecylbenzene" "undecyl-benzene" "benzene, c10-13-alkyl derivs." "benzene, mono-c10-13-alkyl derivs." "undecane, 1-phenyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500936"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=204670.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

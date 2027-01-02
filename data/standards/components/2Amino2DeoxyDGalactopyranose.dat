@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-2-deoxy-D-galactopyranose  (C6H13NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino2DeoxyDGalactopyranose;
+formula     C6H13NO5;
+InChIKey    MSWZFWKMSRAUBD-GASJEMHNSA-N;
+MW          179.172;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2255.9448 -3.0509394 0.001450589);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.18313984;
+    B     0;
+    Tc    1153.85;
+    n     3.15895;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

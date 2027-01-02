@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, 4-amino-N-phenyl-  (C12H12N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide4AminoNPhenyl;
+formula     C12H12N2O2S;
+InChIKey    YBUXKQSCKVQATK-UHFFFAOYSA-N;
+MW          248.300;      // g/mol
+surfaceTension
+{
+    A     0.10873639;
+    B     0;
+    Tc    1153.85;
+    n     2.49425;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -74895.5;      // J/mol ideal gas
+    s_298     490.901;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

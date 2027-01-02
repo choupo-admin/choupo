@@ -1,0 +1,46 @@
+# A record with a formation enthalpy and NO `s_298` loads, serves its enthalpy, and
+# is refused BY NAME wherever an entropy or a Gibbs energy is asked.
+# The defect: Component.cpp read `s_298` as required, so glycine, alanine,
+# asparticAcid, glutamicAcid and citricAcid stopped every run that listed them,
+# with a message that named no component.
+#  LOADS      arginine (no `s_298` in the catalogue) in the list: the ammonia rows run.
+#  ENTHALPY   NH3 without its `s_298`: H_ig(298.15 K) is its dHf_298, -45940 J/mol.
+#  REFUSAL-1  a reaction that burns arginine; REFUSAL-2 the ammonia synthesis with
+#             that NH3.  Never a zero, never a NaN.
+group      entropy-absent
+row        entropy-absent
+binary     choupoProps
+base       tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff
+strip      expected
+ok_head    "entropy_absent: OK -- "
+fail_head  "entropy_absent: FAIL"
+ok         a record without `s_298` loads and serves its enthalpy, and a Gibbs energy asked of it
++          is refused by the component's name and the field
+
+control    LOADS
+  edit     constant/thermoPhysPropDict	components ( glucose	components ( arginine glucose
+  match    haberT
+  nomatch  is missing from
+
+control    ENTHALPY
+  copy     constant/components/NH3.dat	data/standards/components/NH3.dat
+  edit     constant/components/NH3.dat	re:^\s*s_298\s+[-0-9.]+;	
+  edit     constant/components/NH3.dat	name        NH3;	name        NH3;\nvariationOf NH3;\nvariationReason "the catalogue record with its s_298 removed, to probe the refusal";
+  edit     system/propsDict	re:^operations[\s\S]*\Z	operations ( { name h; type propertyPoint; state { T 298.15 K; P 1 bar; composition { NH3 1.0; } } properties ( H_ig ); } );\n
+  match    H_ig\s*[:=]\s*-45940
+  match    Remedy: add the missing `s_298`
+
+probe      REFUSAL-1 (the crystal in a reaction)
+  edit     constant/thermoPhysPropDict	components ( glucose	components ( arginine glucose
+  edit     constant/reactions	re:\Z	\nburn { stoichiometry ( { component arginine; nu -1; } { component O2; nu -8.5; } { component CO2; nu 6; } { component water; nu 7; } { component N2; nu 2; } ); }\n
+  edit     system/propsDict	reactions    ( haberBosch );	reactions    ( burn );
+  edit     system/propsDict	phases       {	phases       { arginine pureSolid; O2 idealGas; CO2 idealGas; water pureLiquid;
+  edit     system/propsDict	re:temperatures \( [^)]*\)	temperatures ( 298.15 )
+  match    Component 'arginine': `s_298` is missing from standardThermochemistry
+  match    Add `s_298 <J/\(mol K\)>;`
+
+probe      REFUSAL-2 (the gas in the ammonia synthesis)
+  copy     constant/components/NH3.dat	data/standards/components/NH3.dat
+  edit     constant/components/NH3.dat	re:^\s*s_298\s+[-0-9.]+;	
+  edit     constant/components/NH3.dat	name        NH3;	name        NH3;\nvariationOf NH3;\nvariationReason "the catalogue record with its s_298 removed, to probe the refusal";
+  match    Component 'NH3': `s_298` is missing from standardThermochemistry

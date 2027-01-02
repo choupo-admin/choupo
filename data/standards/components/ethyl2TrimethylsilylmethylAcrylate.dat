@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-(trimethylsilylmethyl)acrylate  (C9H18O2Si, CAS 74976-84-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2TrimethylsilylmethylAcrylate;
+formula     C9H18O2Si;
+CAS         74976-84-4;
+InChIKey    HSEYTIDQGJXPIF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          186.326;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH2=C; count 1; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-(trimethylsilylmethyl)prop-2-enoate" "ethyl 2-(trimethylsilylmethyl)propenoate" "2-(trimethylsilylmethyl)acrylic acid ethyl ester" "2-propenoic acid,2-[(trimethylsilyl)methyl]-, ethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

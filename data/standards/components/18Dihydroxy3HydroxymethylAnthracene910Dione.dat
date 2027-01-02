@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-dihydroxy-3-(hydroxymethyl)anthracene-9,10-dione  (C15H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Dihydroxy3HydroxymethylAnthracene910Dione;
+formula     C15H10O5;
+InChIKey    YDQWDHRMZQUTBA-UHFFFAOYSA-N;
+MW          270.240;      // g/mol
+surfaceTension
+{
+    A     0.10821327;
+    B     0;
+    Tc    1153.85;
+    n     2.62324;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

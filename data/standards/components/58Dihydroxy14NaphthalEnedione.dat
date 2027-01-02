@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,8-Dihydroxy-1,4-naphthal-enedione  (C10H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        58Dihydroxy14NaphthalEnedione;
+formula     C10H6O4;
+InChIKey    RQNVIKXOOKXAJQ-UHFFFAOYSA-N;
+MW          190.154;      // g/mol
+Tc          913.21;      // K
+Pc          62.000;      // bar
+omega       1.1456;      // -
+Tb          670.33;      // K
+HvapTb      66188.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1778916  2262.3808  -128.072);
+    Trange        (520.0  690.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

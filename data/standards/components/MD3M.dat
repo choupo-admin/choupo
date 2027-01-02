@@ -15,6 +15,7 @@ name        MD3M;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C12H36O4Si5;
+InChIKey    FBZANXDWQAVSTQ-UHFFFAOYSA-N;
 CAS         141-63-9;
 
 MW          384.8390;        // kg/kmol  [CoolProp]
@@ -66,8 +67,37 @@ uniquac
     q   12.1286;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.159987;
+        B     1443.3813;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6341066;
+        D     -0.00172122;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.1;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     uniquac
     {
         origin        predicted;

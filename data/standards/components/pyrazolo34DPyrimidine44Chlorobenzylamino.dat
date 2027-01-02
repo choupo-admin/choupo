@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-(4-chlorobenzylamino)-  (C12H10ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine44Chlorobenzylamino;
+formula     C12H10ClN5;
+InChIKey    HIJAYGQGZJIOQK-UHFFFAOYSA-N;
+MW          259.697;      // g/mol
+surfaceTension
+{
+    A     0.1608971;
+    B     0;
+    Tc    1153.85;
+    n     3.89772;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

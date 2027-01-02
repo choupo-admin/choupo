@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexadecamethylcyclooctasiloxane  (C16H48O8Si8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclooctasiloxaneHexadecamethyl;
+formula     C16H48O8Si8;
+CAS         556-68-3;
+InChIKey    XKJMJYZFAWYREL-UHFFFAOYSA-N;
+MW          593.232;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          594.15;      // K
+HvapTb      62547.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8637754  2550.1375  -69.224);
+    Trange        (200.0  614.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1377.9963 -1.4910768 0.00059024169);
+    Trange        (200.0  594.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5397177  0.00122583  0);
+    Trange        (200.0  594.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.140942;
+        B     2633.9226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.786268;
+        D     -0.0009577;
+        E     0;
+        Tmin  200.0;
+        Tmax  594.2;
+    }
+}
+groups
+{
+    unifac ( { group CH3; count 16; } { group SiO; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 16; } { group O_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4,6,6,8,8,10,10,12,12,14,14,16,16-hexadecamethyl-1,3,5,7,9,11,13,15-octaoxa-2,4,6,8,10,12,14,16-octasilacyclohexadecane" "hexadecamethylcyclooctasiloxane" "hexadecamethyl-cyclooctasioxane" "cyclooctasiloxane,2,2,4,4,6,6,8,8,10,10,12,12,14,14,16,16-hexadecamethyl-" "cyclooctasiloxane,hexadecamethyl- (7ci,8ci,9ci); hexadecamethylcyclooctasiloxane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

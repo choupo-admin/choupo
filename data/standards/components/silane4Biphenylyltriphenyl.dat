@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane, 4-biphenylyltriphenyl-  (C30H24Si, CAS 3172-34-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silane4Biphenylyltriphenyl;
+formula     C30H24Si;
+CAS         3172-34-7;
+InChIKey    KIKBAQXCRQQWGH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          412.607;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 24; } { group AC; count 6; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 24; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triphenyl-(4-phenylphenyl)silane" "triphenyl(biphenyl)silane" "1,1'-biphenyl, 4-(triphenylsilyl)-" "silane, (1,1'-biphenyl)-4-yltriphenyl-" "silane, [1,1'-biphenyl]-4-yltriphenyl-" "triphenyl-p-biphenyl-silane" "biphenyl-4-yltriphenylsilane" "biphenyl-4-yl(triphenyl)silane" "silane, 4-biphenylyltriphenyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

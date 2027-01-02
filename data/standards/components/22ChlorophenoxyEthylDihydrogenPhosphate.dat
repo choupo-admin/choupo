@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-Chlorophenoxy)ethyl dihydrogen phosphate  (C8H10ClO5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22ChlorophenoxyEthylDihydrogenPhosphate;
+formula     C8H10ClO5P;
+InChIKey    RMXANCMGCRWLQV-UHFFFAOYSA-N;
+MW          252.587;      // g/mol
+Tb          703.10;      // K
+HvapTb      73614.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2902731  2360.1208  -152.258);
+    Trange        (200.0  723.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1913.425 -2.0277922 0.0007652904);
+    Trange        (200.0  703.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.069322 0.6252887 -0.00032004147 4.1696265e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594575.5;      // J/mol ideal gas
+    s_298     506.370;      // J/(mol K) absolute
+    vaporisation { dH_298 116343.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(2H)-one, 3,4-dihydro-4-methyl-3-thioxo-  (C4H5N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin52HOne34Dihydro4Methyl3Thioxo;
+formula     C4H5N3OS;
+InChIKey    FJPGYWQFJZNUBK-UHFFFAOYSA-N;
+MW          143.164;      // g/mol
+Tc          1101.40;      // K
+Pc          65.777;      // bar
+omega       0.5770;      // -
+Tb          740.17;      // K
+HvapTb      52844.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2643305  2107.5577  -93.4062);
+    Trange        (200.0  760.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0451231  0.00155627  0);
+    Trange        (200.0  740.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.856365;
+        B     3056.5505;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  740.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

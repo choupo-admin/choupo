@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, 4-bromo-  (C7H8BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromobenzylamine;
+formula     C7H8BrN;
+CAS         3959-07-7;
+InChIKey    XRNVSPDQTPVECU-UHFFFAOYSA-N;
+MW          186.052;      // g/mol
+Tc          758.80;      // K
+Pc          47.694;      // bar
+omega       0.5433;      // -
+Tb          518.92;      // K
+HvapTb      52355.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6024122  2080.5908  -66.2973);
+    Trange        (200.0  538.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1882.281 -1.672042 0.00057941215);
+    Trange        (200.0  518.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0123089  0.0013767  0);
+    Trange        (200.0  518.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.117057;
+        B     1970.5632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9325524;
+        D     -0.00051568;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.9;
+    }
+}
+surfaceTension
+{
+    A     0.072192404;
+    B     0;
+    Tc    798.35;
+    n     1.07367;
+    Tmin  200.0;
+    Tmax  518.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.105603 0.69532198 -0.0005241211 1.602906e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   113827.5;      // J/mol ideal gas
+    s_298     379.097;      // J/(mol K) absolute
+    vaporisation { dH_298 63165.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-bromophenyl)methanamine" "p-bromobenzylamine" "4-bromo-benzylamine" "benzenemethanamine, 4-bromo-" "(4-bromophenyl)methylamine" "1-(4-bromophenyl)methanamine" "4-bromobenzylaminehydrochloride" "pzh" "p625" "(4-bromophenyl)methanamine;p-bromobenzenemethanamine" "benzylamine,p-bromo- (7ci,8ci); (4-bromophenyl)methanamine; 1-(4-bromophenyl)methanamine;4-bromobenzenemethanamine; 4-bromobenzylamine; p-bromobenzenemethanamine;p-bromobenzylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

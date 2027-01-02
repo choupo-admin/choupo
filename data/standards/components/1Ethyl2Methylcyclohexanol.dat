@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethyl-2-methylcyclohexanol  (C9H18O, CAS 32296-45-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethyl2Methylcyclohexanol;
+formula     C9H18O;
+CAS         32296-45-0;
+InChIKey    YIXMIPVWEWDXSJ-UHFFFAOYSA-N;
+MW          142.242;      // g/mol
+Tc          708.47;      // K
+Pc          31.811;      // bar
+omega       0.6947;      // -
+Tb          512.82;      // K
+HvapTb      51276.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-109.659 1.28034 -0.0010544 3.851e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethyl-2-methyl-cyclohexan-1-ol" "1-ethyl-2-methyl cyclohexanol" "1-ethyl-2-methylcyclohexan-1-ol" "cyclohexanol,1-ethyl-2-methyl-, trans- (8ci,9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -332100.0;      // J/mol ideal-gas
+    s_298     554.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-100670.0"; }
+}

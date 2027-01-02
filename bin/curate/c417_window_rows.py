@@ -98,13 +98,14 @@ EO_ALL = ("C H O", {"ethylene": "2 4 0", "O2": "0 0 2", "ethyleneOxide": "2 4 1"
 METHANOL = ("C H", {"CO": "1 0", "H2": "0 2", "methanol": "1 4"})                    # O follows C in all three
 
 BED = "{ from 1.2e5; to 1.2e5; n 1; }"
-ONE, TWO = "{ from 1.0e5; to 1.0e5; n 1; }", "{ from 1.0e5; to 1.0e6; n 2; log true; }"
+ONE, TEN, TWO = "{ from 1.0e5; to 1.0e5; n 1; }", "{ from 1.0e6; to 1.0e6; n 1; }", "{ from 1.0e5; to 1.0e6; n 2; log true; }"
 MAPS = {      # name: (species, feed, (from, to, n) in K, pressures)
     "so2": (SULFUR, {"SO2": 10, "O2": 11, "N2": 79}, (600, 1000, 5), TWO),
     "so2bed": (SULFUR, {"SO2": 10, "O2": 11, "N2": 79}, (640, 980, 35), BED),
     "so2source": (SULFUR, {"SO2": 9, "O2": 12, "N2": 79}, (693.15, 713.15, 3), TWO),
     "no2": (NOX2, {"NO": 10, "O2": 6, "N2": 84}, (350, 1000, 27), TWO),                     # below 325 K at 10 bar NO2 condenses out of the gas
-    "cumene": (CUMENE, {"benzene": 1, "propylene": 1}, (400, 800, 17), TWO),
+    "cumene": (CUMENE, {"benzene": 1, "propylene": 1}, (425, 800, 16), ONE),                # below 425 K at 1 bar, and below 550 K at 10 bar,
+    "cumene10": (CUMENE, {"benzene": 1, "propylene": 1}, (550, 800, 11), TEN),              # a liquid forms (C1067); the two are one table
     "eoOnly": (EO_ONLY, {"ethylene": 1, "O2": 0.5}, (400, 700, 4), TWO),
     "eoAll": (EO_ALL, {"ethylene": 1, "O2": 0.5}, (400, 700, 4), TWO),
     "air": (AIR, {"N2": 79, "O2": 21}, (1000, 3000, 21), TWO),
@@ -235,6 +236,8 @@ def gas_map(name):
     bad = [q for q in rows if q["converged"] != "1"]
     if bad:
         sys.exit("gibbsMap %s: %d cells did not converge, the first at T = %s K, P = %s Pa" % (name, len(bad), bad[0]["T_K"], bad[0]["P_Pa"]))
+    if res["operationResults"][0]["diagnostics"].get("n_mixed_liquid"):
+        sys.exit("gibbsMap %s: a liquid forms in some cells, and the chapter calls these maps a gas; start its grid above them" % name)
     if feed is None:
         d = res["operationResults"][0]["diagnostics"]
         return name, {"anchor": d}
@@ -464,6 +467,7 @@ def build():
     refused = {(t, p) for (t, p, m), v in meoh.items() if v is None and m == "SRK"}
     if refused != LIQUID or any(v is None for (_, _, m), v in meoh.items() if m == "idealGas"):
         sys.exit("the methanol cells in which a liquid forms changed: %s, expected %s; figure and text name them" % (sorted(refused), sorted(LIQUID)))
+    maps["cumene"] = sorted(maps["cumene"] + maps.pop("cumene10"), key=lambda q: (q["T"], q["bar"]))
     anchor = maps.pop("ammonia")["anchor"]["metric_T25C_P1atm"]
     lnk = ln_k(sorted({*T_LNK, *(q["T"] for m in maps.values() for q in m), *(r6(t + K) for t in T_NH3)}))
     for name, cells in maps.items():

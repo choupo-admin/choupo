@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pandurol  (C6H8Br2O4, CAS 3785-34-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pandurol;
+formula     C6H8Br2O4;
+CAS         3785-34-0;
+InChIKey    WGHAPLWNJPAJDE-UHFFFAOYSA-N;
+MW          303.934;      // g/mol
+Tc          795.61;      // K
+Pc          36.910;      // bar
+omega       0.8922;      // -
+Tb          585.64;      // K
+HvapTb      56634.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (64.634 0.5406 -0.0002562 1.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2COO; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2COO; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group Br; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-bromanylethanoyloxy)ethyl 2-bromanylethanoate" "1,2-bis(bromoacetoxy)ethane" "ethylene bromoacetate" "ethylene bis(bromoacetate)" "ethylene glycol, bis(bromoacetate)" "bromoacetic acid 1,2-ethanediyl ester" "ethane-1,2-diyl bis(2-bromoacetate)" "1,2-ethanediyl bromoacetate" "s 13" "bromoacetic acid ethylene ester" "bromoacetic acid, ethylene ester" "1,2-bis-(bromoacetoxy)-ethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -749070.0;      // J/mol ideal-gas
+    s_298     594.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-592460.0"; }
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-chloro-3-pyridazinamine  (C4H4ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Chloro3Pyridazinamine;
+formula     C4H4ClN3;
+InChIKey    DTXVKPOKPFWSFF-UHFFFAOYSA-N;
+MW          129.547;      // g/mol
+Tb          662.14;      // K
+HvapTb      68560.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3802671  2342.8508  -126.58);
+    Trange        (500.0  682.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0091037  0.00161929  0);
+    Trange        (500.0  662.1);
+}
+surfaceTension
+{
+    A     0.071282344;
+    B     0;
+    Tc    1018.68;
+    n     1.34167;
+    Tmin  500.0;
+    Tmax  662.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

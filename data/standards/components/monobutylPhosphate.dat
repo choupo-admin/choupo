@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: monobutyl phosphate  (C4H11O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        monobutylPhosphate;
+formula     C4H11O4P;
+InChIKey    BNMJSBUIDQYHIN-UHFFFAOYSA-N;
+MW          154.102;      // g/mol
+Tb          558.43;      // K
+HvapTb      64322.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8537636  2181.5142  -108.451);
+    Trange        (200.0  578.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1589.1344 -1.4352653 0.00049850106);
+    Trange        (200.0  558.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.448702 0.36145153 -0.00010189423 -2.5784209e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -603944.0;      // J/mol ideal gas
+    s_298     396.327;      // J/(mol K) absolute
+    vaporisation { dH_298 81704.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

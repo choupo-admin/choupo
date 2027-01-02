@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (diisobutylamino)acetonitrile  (C10H20N2, CAS 25553-97-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diisobutylaminoAcetonitrile;
+formula     C10H20N2;
+CAS         25553-97-3;
+InChIKey    ADEQPGWHCPALGB-UHFFFAOYSA-N;
+MW          168.284;      // g/mol
+Tc          728.69;      // K
+Pc          20.869;      // bar
+omega       0.6563;      // -
+Tb          542.04;      // K
+HvapTb      49599.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.257 1.02438 -0.0006082 1.379e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[bis(2-methylpropyl)amino]ethanenitrile" "2-[bis(2-methylpropyl)amino]acetonitrile" "acetonitrile, diisobutylamino-" "acetonitrile, diisobutylamino-," "acetonitrile,2-[bis(2-methylpropyl)amino]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -27880.0;      // J/mol ideal-gas
+    s_298     548.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=272400.0"; }
+}

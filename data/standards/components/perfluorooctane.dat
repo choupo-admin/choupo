@@ -97,6 +97,7 @@ groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 6; } );
     joback ( { group C; count 8; } { group F; count 18; } );
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 6; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 surfaceTension
@@ -108,6 +109,8 @@ surfaceTension
     Tmin  288.05;
     Tmax  323.85;
 }
+
+InChIKey    YVBBRRALBYAZBM-UHFFFAOYSA-N;
 
 provenance
 {

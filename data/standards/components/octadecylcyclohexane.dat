@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecylcyclohexane  (C24H48)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecylcyclohexane;
+formula     C24H48;
+CAS         4445-06-1;
+InChIKey    MWWVNZNVTGBKQO-UHFFFAOYSA-N;
+MW          336.648;      // g/mol
+Tc          858.79;      // K
+Pc          9.089;      // bar
+omega       0.7872;      // -
+Tb          695.28;      // K
+HvapTb      65055.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8029178  2051.228  -155.084);
+    Trange        (320.0  715.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1065.6756 -0.88409196 0.00026997993);
+    Trange        (320.0  695.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1994114  0.00123586  0);
+    Trange        (320.0  695.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.91748;
+        B     2591.9021;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  695.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5670736;
+        D     -0.00107642;
+        E     0;
+        Tmin  320.0;
+        Tmax  695.3;
+    }
+}
+surfaceTension
+{
+    A     0.052599843;
+    B     0;
+    Tc    1069.66;
+    n     1.91388;
+    Tmin  320.0;
+    Tmax  695.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.48551 2.563724 -0.0015947277 3.9983273e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -494118.5;      // J/mol ideal gas
+    s_298     1022.657;      // J/(mol K) absolute
+    vaporisation { dH_298 119623.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 22; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexane, octadecyl-" "1-cyclohexyloctadecane" "stearylcyclohexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

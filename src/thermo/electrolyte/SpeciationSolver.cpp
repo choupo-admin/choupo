@@ -36,6 +36,8 @@ License
 #include <memory>
 #include <set>
 #include "solver/NewtonND.H"
+#include "thermo/ComponentIndex.H"
+#include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoAnnounce.H"
 #include "thermo/electrolyte/AqueousActivity.H"
@@ -361,6 +363,18 @@ void setSolidToAnalytic(const SetSolids& set, const SetSolid& s,
                         const std::vector<std::pair<std::string, double>>& masters,
                         double nuWater, KTcorrection& kt, double& logK25)
 {
+    if (s.form == "phreeqcAnalytic")
+    {
+        //  log10 K = A1 + A2 T + A3/T + A4 log10 T + A5/T^2 + A6 T^2, the
+        //  engine's analytic form term for term; logK25 is the curve's own
+        //  value at 298.15 K (the anchored form then IS the printed curve).
+        if (s.coefficients.size() != 6)
+            throw std::runtime_error("phreeqcAnalytic: needs six coefficients A1..A6");
+        kt.hasAnalytic = true;
+        for (std::size_t i = 0; i < 6; ++i) kt.a[i] = s.coefficients[i];
+        logK25 = SpeciationSolver::analyticLogK(kt.a, 298.15);
+        return;
+    }
     if (s.form != "formationProperties")
     {
         toner32ToAnalytic(s.coefficients, kt, logK25);
@@ -1290,8 +1304,17 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
             if (!cdir.empty() && fs::exists(cdir))
             {
                 std::vector<fs::path> cfiles;
-                for (const auto& f : fs::directory_iterator(cdir))
-                    if (f.path().extension() == ".dat") cfiles.push_back(f.path());
+                //  The catalogue's solids are named by its index; a case's own
+                //  folder holds a handful of records and is read whole.
+                if (cdir == fs::path(Database::currentRoot()) / "standards" / "components"
+                    && !componentIndex(Database::currentRoot()).empty())
+                {
+                    for (const auto& r : componentIndex(Database::currentRoot()))
+                        if (r.carries("solidPhases")) cfiles.push_back(cdir / (r.name + ".dat"));
+                }
+                else
+                    for (const auto& f : fs::directory_iterator(cdir))
+                        if (f.path().extension() == ".dat") cfiles.push_back(f.path());
                 std::sort(cfiles.begin(), cfiles.end());
                 for (const auto& f : cfiles)
                 {
@@ -2223,6 +2246,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                    << ": log K(25 C) " << sc.logK
                    << (sc.form == "formationProperties"
                            ? ", from the formation G, H and Cp(T) of its solids.dat; "
+                           : sc.form == "phreeqcAnalytic"
+                           ? ", the printed six-term log10 K(T) of its solids.dat; "
                            : ", eq 32 through toner32ToAnalytic; ");
                 const SetSolid* ss = activity_->setSolids()->solid(sc.solid);
                 if (ss && (ss->alpha != 0.0 || ss->beta != 0.0))

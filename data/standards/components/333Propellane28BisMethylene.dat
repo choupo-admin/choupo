@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3.3.3)propellane, 2,8-bis(methylene)-  (C13H18, CAS 112112-57-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333Propellane28BisMethylene;
+formula     C13H18;
+CAS         112112-57-9;
+InChIKey    WOEZXEPTVDIMMB-UHFFFAOYSA-N;
+MW          174.287;      // g/mol
+Tc          764.55;      // K
+Pc          28.750;      // bar
+omega       0.3984;      // -
+Tb          529.27;      // K
+HvapTb      42940.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-231.24 2.0476 -0.002187 9.476e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group C; count 2; } { group CH2=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 2; } { group c-CH2; count 7; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 2; } { group CH2_ring; count 7; } { group C_ring; count 2; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[3.3.3]propellane, 2,8-bis(methylene)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   113730.0;      // J/mol ideal-gas
+    s_298     560.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=319520.0"; }
+}

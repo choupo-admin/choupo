@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octanenitrile  (C8H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octanenitrile;
+formula     C8H15N;
+CAS         124-12-9;
+InChIKey    YSIMAPNUZAVQER-UHFFFAOYSA-N;
+MW          125.215;      // g/mol
+Tc          656.63;      // K
+Pc          24.727;      // bar
+omega       0.5664;      // -
+Tb          475.10;      // K
+HvapTb      47602.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5624823  1884.9513  -61.4393);
+    Trange        (230.0  495.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1131.173 -1.1572014 0.00045088388);
+    Trange        (230.0  475.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0720288  0.00165831  0);
+    Trange        (230.0  475.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.528296;
+        B     1496.3113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  475.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4178362;
+        D     -0.00172969;
+        E     0;
+        Tmin  230.0;
+        Tmax  475.1;
+    }
+}
+surfaceTension
+{
+    A     0.061742042;
+    B     0;
+    Tc    730.92;
+    n     1.44141;
+    Tmin  230.0;
+    Tmax  475.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.58745 0.9175639 -0.00059363708 1.5489249e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43570.0;      // J/mol ideal-gas
+    s_298     473.72;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "caprylonitrile" "arneel 8" "caprylnitrile" "octanonitrile" "1-cyanoheptane" "heptyl cyanide" "n-heptyl cyanide" "q532" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=149660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

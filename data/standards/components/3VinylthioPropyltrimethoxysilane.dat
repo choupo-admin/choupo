@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(vinylthio)propyltrimethoxysilane  (C8H18O3SSi, CAS 63823-06-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3VinylthioPropyltrimethoxysilane;
+formula     C8H18O3SSi;
+CAS         63823-06-3;
+InChIKey    XIOWFGAZSNMDKS-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          222.374;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2=CH; count 1; } { group CH3O; count 3; } { group Si; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethenylsulfanylpropyl(trimethoxy)silane" "3-(trimethoxysilyl)propylvinyl thioether" "silane,[3-(ethenylthio)propyl]trimethoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

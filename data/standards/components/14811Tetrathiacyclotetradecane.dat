@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,11-tetrathiacyclotetradecane  (C10H20S4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14811Tetrathiacyclotetradecane;
+formula     C10H20S4;
+InChIKey    WMVHWZHZRYGGOO-UHFFFAOYSA-N;
+MW          268.510;      // g/mol
+Tc          1018.01;      // K
+Pc          32.137;      // bar
+omega       0.3376;      // -
+Tb          688.44;      // K
+HvapTb      68341.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2426792  2383.423  -125.906);
+    Trange        (400.0  708.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.185017;
+        B     4076.7456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  688.4;
+    }
+}
+surfaceTension
+{
+    A     0.06347331;
+    B     0;
+    Tc    1059.13;
+    n     1.30931;
+    Tmin  400.0;
+    Tmax  688.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

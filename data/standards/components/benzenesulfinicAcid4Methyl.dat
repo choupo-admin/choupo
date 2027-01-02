@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfinic acid, 4-methyl-  (C7H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid4Methyl;
+formula     C7H8O2S;
+InChIKey    FXJVNINSOKCNJP-UHFFFAOYSA-N;
+MW          156.199;      // g/mol
+Tb          537.29;      // K
+HvapTb      58722.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8122021  2174.2951  -84.9233);
+    Trange        (360.0  557.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1701.0946 -1.5091458 0.00049974822);
+    Trange        (360.0  537.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

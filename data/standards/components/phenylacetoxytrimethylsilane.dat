@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylacetoxytrimethylsilane  (C11H16O2Si, CAS 2078-18-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylacetoxytrimethylsilane;
+formula     C11H16O2Si;
+CAS         2078-18-4;
+InChIKey    WWCXSUHALKENOU-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          208.332;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethylsilyl 2-phenylethanoate" "benzeneacetic acid, trimethylsilyl ester" "acetic acid, phenyl-, trimethylsilyl ester" "trimethylsilyl 2-phenylacetate" "benzeneacetic acid,trimethylsilyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

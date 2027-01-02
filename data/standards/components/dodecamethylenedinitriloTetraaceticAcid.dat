@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Dodecamethylenedinitrilo)tetraacetic acid  (C20H36N2O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecamethylenedinitriloTetraaceticAcid;
+formula     C20H36N2O8;
+InChIKey    BHJMJLHFAKLJHP-UHFFFAOYSA-N;
+MW          432.514;      // g/mol
+surfaceTension
+{
+    A     0.20179959;
+    B     0;
+    Tc    1153.85;
+    n     4.60727;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

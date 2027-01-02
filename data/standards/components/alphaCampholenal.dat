@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .alpha.-campholenal  (C10H16O, CAS 91819-58-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaCampholenal;
+formula     C10H16O;
+CAS         91819-58-8;
+InChIKey    OGCGGWYLHSJRFY-UHFFFAOYSA-N;
+MW          152.237;      // g/mol
+Tc          698.03;      // K
+Pc          27.965;      // bar
+omega       0.4771;      // -
+Tb          492.05;      // K
+HvapTb      44325.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-77.259 1.20996 -0.00103804 3.943e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH=C; count 1; } { group CHO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2,2,3-trimethylcyclopent-3-en-1-yl)ethanal" ".alpha.-campholene aldehyde" "camphonealdehyde" ".alpha.-campholenaldehyde" ".gamma.-campholene aldehyde" "2,2,3-trimethyl-3-cyclopenten-1-acetaldehyde" "campholenic aldehyde" "(2,2,3-trimethylcyclopent-3-en-1-yl)acetaldehyde" ".alpha.-campholenic aldehyde" "2-(2,2,3-trimethyl-1-cyclopent-3-enyl)acetaldehyde" "2-(2,2,3-trimethylcyclopent-3-en-1-yl)acetaldehyde" "3-cyclopentene-1-acetaldehyde, 2,2,3-trimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -233620.0;      // J/mol ideal-gas
+    s_298     497.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-22520.0"; }
+}

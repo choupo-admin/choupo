@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-6-chloro-  (C4H4ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino6Chloro;
+formula     C4H4ClN3;
+InChIKey    DUKKRSPKJMHASP-UHFFFAOYSA-N;
+MW          129.547;      // g/mol
+Tb          686.27;      // K
+HvapTb      71439.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3394908  2370.4463  -139.297);
+    Trange        (200.0  706.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0317551  0.00159212  0);
+    Trange        (200.0  686.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

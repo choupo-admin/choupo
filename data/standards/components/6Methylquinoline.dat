@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 6-methyl-  (C10H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Methylquinoline;
+formula     C10H9N;
+CAS         91-62-3;
+InChIKey    LUYISICIYVKBTA-UHFFFAOYSA-N;
+MW          143.189;      // g/mol
+Tc          775.66;      // K
+Pc          38.293;      // bar
+omega       0.4399;      // -
+Tb          528.63;      // K
+HvapTb      51681.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4317085  2027.8931  -70.4562);
+    Trange        (260.0  548.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1427.4791 -1.2936705 0.000447416);
+    Trange        (260.0  528.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0084994  0.00136824  0);
+    Trange        (260.0  528.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.65064;
+        B     1718.5901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  528.6;
+    }
+}
+surfaceTension
+{
+    A     0.063132422;
+    B     0;
+    Tc    813.28;
+    n     1.079;
+    Tmin  260.0;
+    Tmax  528.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.085784 0.8841404 -0.0006898423 2.1890504e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   170790.5;      // J/mol ideal gas
+    s_298     395.731;      // J/(mol K) absolute
+    vaporisation { dH_298 66567.5; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group ACCH3; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 3; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "quinoline, 6-methyl-" "p-toluquinoline" "tolliquinoline, p-" "6-methyl-quinoline" "agn-pc-0cw4qo" "quinoline, 6-methyl- (8ci,9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

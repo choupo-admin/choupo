@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-glycero-D-gulo-Heptonic acid, gamma-lactone  (C7H12O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlyceroDGuloHeptonicAcidGammaLactone;
+formula     C7H12O7;
+InChIKey    VIVCRCODGMFTFY-DVKNGEFBSA-N;
+MW          208.166;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2505.0877 -3.6632801 0.0018458981);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (58.374861 0.67817073 -0.00029553743 1.2182037e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

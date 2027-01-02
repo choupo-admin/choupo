@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecanediamide  (C12H24N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecanediamide;
+formula     C12H24N2O2;
+InChIKey    FTZSDHHWPWGCDI-UHFFFAOYSA-N;
+MW          228.336;      // g/mol
+Tc          844.75;      // K
+Pc          22.041;      // bar
+omega       1.2095;      // -
+Tb          665.90;      // K
+HvapTb      76371.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5611126  2306.6546  -159.54);
+    Trange        (470.0  685.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8480303  0.00121668  0);
+    Trange        (470.0  665.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.398928;
+        B     4575.5322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  665.9;
+    }
+}
+surfaceTension
+{
+    A     0.068696036;
+    B     0;
+    Tc    1024.46;
+    n     1.71178;
+    Tmin  470.0;
+    Tmax  665.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

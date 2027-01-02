@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3ʹ,5,5ʹ-Tetrachlorobiphenyl  (C12H6Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        kanechlor400;
+formula     C12H6Cl4;
+CAS         33284-52-5;
+InChIKey    UTMWFJSRHLYRPY-UHFFFAOYSA-N;
+MW          291.980;      // g/mol
+Tc          899.44;      // K
+Pc          27.240;      // bar
+omega       0.6141;      // -
+Tb          650.72;      // K
+HvapTb      61090.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1848685  2317.6121  -96.1551);
+    Trange        (200.0  670.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3795628  0.00125066  0);
+    Trange        (200.0  650.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.290565;
+        B     2342.1177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0950416;
+        D     -0.00037907;
+        E     0;
+        Tmin  200.0;
+        Tmax  650.7;
+    }
+}
+surfaceTension
+{
+    A     0.076102823;
+    B     0;
+    Tc    1001.11;
+    n     1.72485;
+    Tmin  200.0;
+    Tmax  650.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.799018 1.1806353 -0.0010345829 3.6286516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73210.0;      // J/mol ideal-gas
+    s_298     519.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[3,5-bis(chloranyl)phenyl]-3,5-bis(chloranyl)benzene" "3,3',5,5'-tetrachlorobiphenyl" "3,3',5,5'-tetrachlorodiphenyl" "3,5,3',5'-tetrachlorobiphenyl" "biphenyl, 3,3',5,5'-tetrachloro-" "biphenyl, 3,3',5,5'-tetrachloro- (8ci)" "1,1'-biphenyl, 3,3',5,5'-tetrachloro- (9ci)" "pcb 80" "3,5,5'-tetrachlorobiphenyl" "3,5,5'-tetrachlorodiphenyl" "3,3',5'-tetrachlorobiphenyl" "biphenyl,3',5,5'-tetrachloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=188740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

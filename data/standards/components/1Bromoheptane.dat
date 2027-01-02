@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromoheptane  (C7H15Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromoheptane;
+formula     C7H15Br;
+CAS         629-04-9;
+InChIKey    LSXKDWGTSHCFPP-UHFFFAOYSA-N;
+MW          179.101;      // g/mol
+Tc          645.63;      // K
+Pc          30.156;      // bar
+omega       0.4740;      // -
+Tb          451.97;      // K
+HvapTb      42726.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1793808  1594.4694  -69.9419);
+    Trange        (220.0  472.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1410.0526 -0.79139263 -0.00046287481);
+    Trange        (220.0  452.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0100617  0.001957552  -8.378e-07);
+    Trange        (220.0  452.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.105205;
+        B     1314.8259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  452.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7905858;
+        D     -0.00147071;
+        E     0;
+        Tmin  220.0;
+        Tmax  452.0;
+    }
+}
+surfaceTension
+{
+    A     0.063818837;
+    B     0;
+    Tc    695.34;
+    n     1.40907;
+    Tmin  220.0;
+    Tmax  452.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.530815 0.82255351 -0.00053069324 1.4147617e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -161480.0;      // J/mol ideal-gas
+    s_298     479.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylheptane" "n-heptyl bromide" "heptane, 1-bromo-" "bromoheptane" "1-bromo-heptane" "1-bromo heptane" "lsxkdwgtshcfpp-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je700015t doi:10.1021/je900227j"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-016-2064-y doi:10.1021/je049652j"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=22380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

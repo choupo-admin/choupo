@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triiodobenzene  (C6H3I3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triiodobenzene;
+formula     C6H3I3;
+CAS         608-29-7;
+InChIKey    RIWAPWDHHMWTRA-UHFFFAOYSA-N;
+MW          455.802;      // g/mol
+Tc          976.52;      // K
+Pc          41.144;      // bar
+omega       0.3338;      // -
+Tb          645.58;      // K
+HvapTb      59538.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1319549  2281.6776  -92.6092);
+    Trange        (390.0  665.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.990894;
+        B     2270.9329;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  645.6;
+    }
+}
+surfaceTension
+{
+    A     0.093881327;
+    B     0;
+    Tc    993.20;
+    n     1.85056;
+    Tmin  390.0;
+    Tmax  645.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.4837986 0.70388697 -0.00069838502 2.6670871e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   277030.0;      // J/mol ideal-gas
+    s_298     437.81;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group I; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group I; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3-tris(iodanyl)benzene" "triiodobenzene" "benzene, 1,2,3-triiodo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=267150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

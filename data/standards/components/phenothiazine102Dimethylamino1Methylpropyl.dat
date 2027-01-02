@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-dimethylamino-1-methylpropyl)-  (C18H22N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Dimethylamino1Methylpropyl;
+formula     C18H22N2S;
+InChIKey    UDIWKEMMLZHSIU-UHFFFAOYSA-N;
+MW          298.448;      // g/mol
+Tc          970.22;      // K
+Pc          20.755;      // bar
+omega       0.8335;      // -
+Tb          738.99;      // K
+HvapTb      60562.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5839196  2210.3324  -121.27);
+    Trange        (200.0  759.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1370.8302 -0.98154546 0.00027102219);
+    Trange        (200.0  739.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8986646  0.00088384  0);
+    Trange        (200.0  739.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.911871;
+        B     3892.0522;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  739.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0833376;
+        D     0.00017178;
+        E     0;
+        Tmin  200.0;
+        Tmax  739.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

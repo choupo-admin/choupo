@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-carboxymethyl-2-hydroxymethyl-  (C7H11NO7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Carboxymethyl2Hydroxymethyl;
+formula     C7H11NO7;
+InChIKey    HYYXZCHMGNWJQL-UHFFFAOYSA-N;
+MW          221.165;      // g/mol
+Tc          911.77;      // K
+Pc          42.999;      // bar
+omega       2.1446;      // -
+Tb          738.75;      // K
+HvapTb      85130.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.458818  2433.7882  -192.209);
+    Trange        (200.0  758.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (62.571666 0.65998968 -0.00027846384 8.6843051e-10);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

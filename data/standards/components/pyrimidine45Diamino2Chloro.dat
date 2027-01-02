@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-2-chloro-  (C4H5ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino2Chloro;
+formula     C4H5ClN4;
+InChIKey    QDUJVEOOSNUDDW-UHFFFAOYSA-N;
+MW          144.562;      // g/mol
+Tb          701.99;      // K
+HvapTb      61839.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8106335  2208.6644  -121.51);
+    Trange        (200.0  722.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2854896  0.00138833  0);
+    Trange        (200.0  702.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.7703725 0.43828911 -0.00026874481 5.0875241e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

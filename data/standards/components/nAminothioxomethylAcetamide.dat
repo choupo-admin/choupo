@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Aminothioxomethyl)-acetamide  (C3H6N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAminothioxomethylAcetamide;
+formula     C3H6N2OS;
+InChIKey    IPCRBOOJBPETMF-UHFFFAOYSA-N;
+MW          118.154;      // g/mol
+Tb          617.01;      // K
+HvapTb      70978.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7971629  2357.484  -124.995);
+    Trange        (440.0  637.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7523764  0.00192681  0);
+    Trange        (440.0  617.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.677637;
+        B     3547.4937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  617.0;
+    }
+}
+surfaceTension
+{
+    A     0.0657271;
+    B     0;
+    Tc    949.25;
+    n     0.88258;
+    Tmin  440.0;
+    Tmax  617.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

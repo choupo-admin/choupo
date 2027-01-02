@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxetanone, 4-(8z)-8-heptadecenylidene-3-(7z)-7-hexadecenyl-  (C36H64O2, CAS 56000-16-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxetanone48z8Heptadecenylidene37z7Hexadecenyl;
+formula     C36H64O2;
+CAS         56000-16-9;
+InChIKey    YOZPNLKELYIIKS-UHFFFAOYSA-N;
+MW          528.906;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.814 3.49204 -0.0022427 5.85e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 26; } { group CH; count 1; } { group CH=CH; count 2; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } { group CH=CH; count 2; } { group CH=C; count 1; } { group COO; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 26; } { group dCH; count 5; } { group CH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-heptadec-8-enylidene-3-hexadec-7-enyl-oxetan-2-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -714220.0;      // J/mol ideal-gas
+    s_298     1458.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=220620.0"; }
+}

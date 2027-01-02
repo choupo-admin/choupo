@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl orthovalerate  (C8H18O3, CAS 13820-09-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylOrthovalerate;
+formula     C8H18O3;
+CAS         13820-09-2;
+InChIKey    XUXVVQKJULMMKX-UHFFFAOYSA-N;
+MW          162.229;      // g/mol
+Tc          621.00;      // K
+Pc          24.556;      // bar
+omega       0.5280;      // -
+Tb          446.67;      // K
+HvapTb      39336.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.643 0.70008 -0.0002502 -8.5e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1-trimethoxypentane" "pentane, 1,1,1-trimethoxy-" "orthovaleric acid, trimethyl ester" "1,1,1-trimethoxy-pentane" "orthovaleric acid trimethyl ester" "orthovalericacid, trimethyl ester (6ci,7ci,8ci);1,1,1-trimethoxypentane;trimethylorthopentanoate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -613860.0;      // J/mol ideal-gas
+    s_298     462.57;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-295680.0"; }
+}

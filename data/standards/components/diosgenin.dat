@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diosgenin  (C27H42O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diosgenin;
+formula     C27H42O3;
+CAS         512-04-9;
+InChIKey    WQLVFSAGQJTQCK-VKROHFNGSA-N;
+MW          414.630;      // g/mol
+Tc          670.22;      // K
+Pc          12.847;      // bar
+omega       1.0468;      // -
+Tb          540.78;      // K
+HvapTb      22836.6;      // J/mol
+Tm          480.24;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.0529399  1027.5232  -38.87);
+    Trange        (480.2  560.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.9076249  -0.00063583  0);
+    Trange        (480.2  540.8);
+}
+surfaceTension
+{
+    A     0.048223395;
+    B     0;
+    Tc    831.97;
+    n     1.2331;
+    Tmin  480.2;
+    Tmax  540.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-417.22 4.06278 -0.00368504 1.4213e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -632830.0;      // J/mol ideal-gas
+    s_298     707.09;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 7; } { group C; count 3; } { group CH=C; count 1; } { group OH; count 1; } { group CH-O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2_ring; count 10; } { group CH_ring; count 8; } { group C_ring; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nitogenin" "diosgenin," "(20r,25r)-spirost-5-en-3beta-ol" "dha, 512-04-9" "3beta-hydroxy-5-spirostene" "(25r)-5-spirosten-3beta-ol" "22alpha-spirost-5-en-3beta-ol" "nitrogenin" "sp 37" "spirost-5-en-3-beta-ol, (25r)-" "spirost-5-en-3-ol, (3-beta,25r)-" "disogenin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.12.020"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=112510.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

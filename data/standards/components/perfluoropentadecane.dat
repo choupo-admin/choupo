@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoropentadecane  (C15F32)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoropentadecane;
+formula     C15F32;
+InChIKey    QKYNDPROJKKCEU-UHFFFAOYSA-N;
+MW          788.1139;      // g/mol
+Tc          601.29;      // K
+Pc          6.878;      // bar
+omega       0.6193;      // -
+Tb          490.71;      // K
+HvapTb      46987.6;      // J/mol
+Tm          388.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8270316  1432.6531  -115.798);
+    Trange        (388.1  510.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.860514;
+        B     1924.7744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.1;
+        Tmax  490.7;
+    }
+}
+surfaceTension
+{
+    A     0.025103007;
+    B     0;
+    Tc    754.94;
+    n     0.842755;
+    Tmin  388.1;
+    Tmax  490.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je300504f"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

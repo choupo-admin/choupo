@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-phosphonooxy-  (C7H7O6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Phosphonooxy;
+formula     C7H7O6P;
+InChIKey    FFKUDWZICMJVPA-UHFFFAOYSA-N;
+MW          218.101;      // g/mol
+Tb          708.72;      // K
+HvapTb      78469.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4131702  2380.5377  -168.604);
+    Trange        (200.0  728.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2179.862 -2.5854843 0.001059389);
+    Trange        (200.0  708.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

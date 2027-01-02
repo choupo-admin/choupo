@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphonous acid, 3-cyano-  (C7H6NO2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphonousAcid3Cyano;
+formula     C7H6NO2P;
+InChIKey    RXUYOYWQOWQJMU-UHFFFAOYSA-N;
+MW          167.104;      // g/mol
+Tb          670.21;      // K
+HvapTb      63576.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0684381  2232.6312  -120.673);
+    Trange        (200.0  690.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1769.6168 -1.6773862 0.00058680755);
+    Trange        (200.0  670.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1767851  0.0016232  0);
+    Trange        (200.0  670.2);
+}
+surfaceTension
+{
+    A     0.084877669;
+    B     0;
+    Tc    1031.10;
+    n     1.50468;
+    Tmin  200.0;
+    Tmax  670.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

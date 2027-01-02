@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-hydroxytropinone  (C8H13NO2, CAS 5932-53-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Hydroxytropinone;
+formula     C8H13NO2;
+CAS         5932-53-6;
+InChIKey    UOHSTKWPZWFYTF-UHFFFAOYSA-N;
+MW          155.197;      // g/mol
+Tc          770.85;      // K
+Pc          38.627;      // bar
+omega       0.9270;      // -
+Tb          568.16;      // K
+HvapTb      56060.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.02 1.01912 -0.000649 1.587e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } { group CH2CO; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group CH3N; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group OH; count 1; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "8-methyl-6-oxidanyl-8-azabicyclo[3.2.1]octan-3-one" "6-hydroxy-8-methyl-8-azabicyclo[3.2.1]octan-3-one" "6-hydroxy tropinone" "(+/-)-exo-6-hydroxytropinone" "(+/-)-exo-6-hydroxy-3-tropanone" "7-hydroxy-8-methylazabicyclo(3.2.1)octan-3-one" "8-azabicyclo[3.2.1]octan-3-one, 6-hydroxy-8-methyl-, exo-" "(+/-)-exo-6-hydroxy-8-methyl-8-azabicyclo[3.2.1]octan-3-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

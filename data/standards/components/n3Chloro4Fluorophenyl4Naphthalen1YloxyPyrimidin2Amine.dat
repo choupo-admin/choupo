@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-4-fluorophenyl)-4-(naphthalen-1-yloxy)pyrimidin-2-amine  (C20H13ClFN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro4Fluorophenyl4Naphthalen1YloxyPyrimidin2Amine;
+formula     C20H13ClFN3O;
+InChIKey    GRDBGJVPXVPNGD-UHFFFAOYSA-N;
+MW          365.792;      // g/mol
+Tm          420.42;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1722.6545 -1.6531231 0.00057150712);
+    Trange        (420.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1922786  0.00081055  0);
+    Trange        (420.4  550.0);
+}
+surfaceTension
+{
+    A     0.095971255;
+    B     0;
+    Tc    1153.85;
+    n     2.74769;
+    Tmin  420.4;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5003626"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

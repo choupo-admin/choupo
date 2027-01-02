@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/solutionPair.schema.json",
+  "title": "solution pair record",
+  "description": "Properties of one solute in one solvent at infinite dilution or as a solution law. Read by SolutionPair and the solution-law reader.",
+  "x-choupo": {
+    "home": "data/standards/parameters/solution/<solute>-<solvent>.dat",
+    "caseHome": "constant/parameters/solution/<file>.dat",
+    "reader": "src/thermo/solution/SolutionPair.cpp",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "solute",
+    "solvent"
+  ],
+  "properties": {
+    "solute": {
+      "type": "string",
+      "description": "Solute component.",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:38",
+      "x-whenMissing": "refuse"
+    },
+    "solvent": {
+      "type": "string",
+      "description": "Solvent component.",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:39",
+      "x-whenMissing": "refuse"
+    },
+    "dHsoln": {
+      "type": "number",
+      "description": "Enthalpy of solution at infinite dilution.",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:45",
+      "x-whenMissing": "refuse",
+      "x-note": "required unless the record carries liquidDensity or dedicatedFormulation (SolutionRegistry.cpp:75)."
+    },
+    "Cp": {
+      "type": "number",
+      "description": "Apparent heat capacity of the solute in solution.",
+      "unit": "J/mol/K",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:47",
+      "x-whenMissing": "ignore",
+      "x-note": "absent: no aqueous Cp from this record."
+    },
+    "Trange": {
+      "type": "array",
+      "description": "Validity span (2 values).",
+      "unit": "K",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:57",
+      "x-whenMissing": "ignore",
+      "x-note": "another count is ignored without a message."
+    },
+    "dHsoln_provenance": {
+      "type": "object",
+      "description": "Provenance of dHsoln.",
+      "x-reader": "src/thermo/solution/SolutionPair.cpp:64",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "Method.",
+          "x-reader": "src/thermo/solution/SolutionPair.cpp:65",
+          "x-whenMissing": "default",
+          "x-default": ""
+        },
+        "origin": {
+          "type": "string",
+          "description": "Origin word; not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-readBy": "bin/curate/check_origin_vocabulary.py"
+        }
+      },
+      "additionalProperties": {
+        "x-open": true
+      }
+    },
+    "Cp_provenance": {
+      "type": "object",
+      "description": "Provenance of Cp; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "liquidDensity": {
+      "type": "object",
+      "description": "Solution density law (returns, form, variable, coefficients, domain, provenance).",
+      "x-reader": "src/thermo/liquidProperty/SolutionLaw.cpp:138",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "dedicatedFormulation": {
+      "type": "object",
+      "description": "A named formulation for this pair (`model <name>`).",
+      "x-reader": "src/thermo/DedicatedFormulation.cpp:127",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

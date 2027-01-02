@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-carboxymethylamino-  (C6H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Carboxymethylamino;
+formula     C6H8N4O2;
+InChIKey    CSHYXPOXLYVKGH-UHFFFAOYSA-N;
+MW          168.156;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.1513324 0.57145386 -0.000321461 4.9709067e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -150341.5;      // J/mol ideal gas
+    s_298     437.527;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

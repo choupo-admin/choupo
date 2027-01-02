@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-allo-threonine  (C4H9NO3, CAS 24830-94-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dAlloThreonine;
+formula     C4H9NO3;
+CAS         24830-94-2;
+InChIKey    AYFVYJQAPQTCCC-PWNYCUMCSA-N;
+MW          119.12;      // g/mol
+Tc          800.41;      // K
+Pc          55.033;      // bar
+omega       1.2844;      // -
+Tb          600.46;      // K
+HvapTb      68206.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.27 0.54232 -0.0003466 8.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3r)-2-azanyl-3-oxidanyl-butanoic acid" "d-allothreonine" "(r)-allothreonine" "d(-)-allo-threonine" "(2r,3r)-allothreonine" "(r)-allo-threonine" "dl-allo-threonine" "h-d-allo-thr-oh" "threonine" "threonine, allo-" "2-amino-3-hydroxy-butyric acid" "(2r,3r)-2-amino-3-hydroxybutanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -605160.0;      // J/mol ideal-gas
+    s_298     448.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-436360.0"; }
+}

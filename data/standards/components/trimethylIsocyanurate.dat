@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl isocyanurate  (C6H9N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylIsocyanurate;
+formula     C6H9N3O3;
+InChIKey    AHWDQDMGFXRVFB-UHFFFAOYSA-N;
+MW          171.156;      // g/mol
+Tc          902.64;      // K
+Pc          42.607;      // bar
+omega       0.8441;      // -
+Tb          653.70;      // K
+HvapTb      64470.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2225097  2256.3486  -118.611);
+    Trange        (460.0  673.7);
+}
+surfaceTension
+{
+    A     0.072074524;
+    B     0;
+    Tc    1005.69;
+    n     1.58222;
+    Tmin  460.0;
+    Tmax  653.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

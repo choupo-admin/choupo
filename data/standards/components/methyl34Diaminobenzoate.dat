@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 3,4-diaminobenzoate  (C8H10N2O2, CAS 36692-49-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl34Diaminobenzoate;
+formula     C8H10N2O2;
+CAS         36692-49-6;
+InChIKey    IOPLHGOSNCJOOO-UHFFFAOYSA-N;
+MW          166.18;      // g/mol
+Tc          859.57;      // K
+Pc          40.777;      // bar
+omega       0.8228;      // -
+Tb          622.56;      // K
+HvapTb      65691.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.7 0.63492 -0.00030072 2.46e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,4-bis(azanyl)benzoate" "3,4-diaminobenzoic acid methyl ester" "methyl3,4-diaminobenzoate" "3,4-diamino-benzoic acid methyl ester" "methyl-3,4-diaminobenzoate" "methyl 3,4-diaminobenzenecarboxylate" "benzoic acid, 3,4-diamino-, methyl ester" "buttpark 96\50-24" "4-(methoxycarbonyl)benzene-1,2-diamine" "4-(methoxycarbonyl)phenylene-1,2-diamine" "s370" "3,4-diaminobenzoic acid methyl ester;buttpark 96\\50-24;methyl 3,4-diaminobenzenecarboxylate;methyl 3,4-diaminobenzoate;methyldibromobenzoate;3,4-diaminobenzoic acid methyl ester 97%;3 5-diamino-2-methyl benzoic acid 97%;benzoicacid,3,4-diamino-,methylester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -244560.0;      // J/mol ideal-gas
+    s_298     503.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-67840.0"; }
+}

@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluorodithiophosphoric acid, methyl ester  (CH3F2PS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        difluorodithiophosphoricAcidMethylEster;
+formula     CH3F2PS2;
+InChIKey    IAFZHNQWYZJOGI-UHFFFAOYSA-N;
+MW          148.125;      // g/mol
+Tb          393.69;      // K
+HvapTb      34892.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2361743  1521.9114  -33.9361);
+    Trange        (200.0  413.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.89359;
+        B     1117.4108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6622364;
+        D     -0.00196828;
+        E     0;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+surfaceTension
+{
+    A     0.11607778;
+    B     0;
+    Tc    605.67;
+    n     2.01616;
+    Tmin  200.0;
+    Tmax  393.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

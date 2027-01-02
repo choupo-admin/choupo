@@ -1,0 +1,91 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-octacosanol  (C28H58O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Octacosanol;
+formula     C28H58O;
+CAS         557-61-9;
+InChIKey    CNNRPFQICPFDPO-UHFFFAOYSA-N;
+MW          410.771;      // g/mol
+Tm          355.90;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1101.3284 -0.93696997 0.00029961999);
+    Trange        (355.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4901708  0.00122889  0);
+    Trange        (355.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.670103;
+        B     3211.2288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  355.9;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2819074;
+        D     -0.00145388;
+        E     0;
+        Tmin  355.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.078285227;
+    B     0;
+    Tc    1153.85;
+    n     2.99626;
+    Tmin  355.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-108.85896 3.094122 -0.0018712729 4.4761269e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -768229.5;      // J/mol ideal gas
+    s_298     1296.474;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 27; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 27; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 27; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octacosan-1-ol" "octacosanol" "montanyl alcohol" "octacosyl alcohol" "cluytyl alcohol" "n-octacosanol" "octacosanol-1" "octacosyl" "polycosanol" "octanosol" "67905-27-5 (aluminum[1:3]salt)" "k972" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2017.02.025"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

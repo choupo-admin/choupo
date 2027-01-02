@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dirithromycin  (C42H78N2O14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dirithromycin;
+formula     C42H78N2O14;
+InChIKey    WLOHNSSYAXHWNR-DWIOZXRMSA-N;
+MW          835.086;      // g/mol
+Tm          467.51;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.12.044"; }
+}

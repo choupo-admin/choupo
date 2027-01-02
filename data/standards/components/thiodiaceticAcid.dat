@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Thiapentanedioic acid  (C4H6O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiodiaceticAcid;
+formula     C4H6O4S;
+CAS         123-93-3;
+InChIKey    UVZICZIVKIMRNE-UHFFFAOYSA-N;
+MW          150.148;      // g/mol
+Tc          866.16;      // K
+Pc          50.514;      // bar
+omega       1.1236;      // -
+Tb          642.17;      // K
+HvapTb      78985.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.883389  2378.1065  -154.622);
+    Trange        (410.0  662.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2008.4495 -2.234723 0.00084550056);
+    Trange        (410.0  642.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0018864  0.00174754  0);
+    Trange        (410.0  642.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.095198;
+        B     3650.6494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  642.2;
+    }
+}
+surfaceTension
+{
+    A     0.069068999;
+    B     0;
+    Tc    987.96;
+    n     1.18112;
+    Tmin  410.0;
+    Tmax  642.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.587063 0.35720061 -0.00015565696 3.2243461e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -784560.0;      // J/mol ideal-gas
+    s_298     479.47;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group COOH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group COOH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxy-2-oxoethylsulfanyl)ethanoic acid" "2,2'-thiodiacetic acid" "acetic acid, thiodi-" "2,2'-thiodiglycolic acid" "thiodi(acetic acid)" "mercaptodiacetic acid" "tdga" "(carboxymethylthio)acetic acid" "dicarboxymethyl sulfide" "acetic acid, 2,2'-thiobis-" "dicarboxydimethyl sulfide" "2,2'-thiobisacetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-671900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

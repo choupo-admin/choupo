@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Oxa-4-azacyclohexane-4-carbodithioic acid  (C5H9NOS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Oxa4Azacyclohexane4CarbodithioicAcid;
+formula     C5H9NOS2;
+InChIKey    NRMQMTQTYONMFY-UHFFFAOYSA-N;
+MW          163.253;      // g/mol
+Tb          567.74;      // K
+HvapTb      57814.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5506039  2204.7362  -82.6347);
+    Trange        (200.0  587.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.805613;
+        B     2574.5002;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  567.7;
+    }
+}
+surfaceTension
+{
+    A     0.07206078;
+    B     0;
+    Tc    873.44;
+    n     1.00409;
+    Tmin  200.0;
+    Tmax  567.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.845922 0.52838654 -0.00028712205 4.6253914e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

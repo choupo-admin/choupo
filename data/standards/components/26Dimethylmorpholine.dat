@@ -1,0 +1,107 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dimethylmorpholine  (C6H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethylmorpholine;
+formula     C6H13NO;
+CAS         141-91-3;
+InChIKey    HNVIQLPOGUDBSU-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          634.83;      // K
+Pc          38.771;      // bar
+omega       0.3489;      // -
+Tb          423.41;      // K
+HvapTb      42040.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3598049  1547.706  -67.9464);
+    Trange        (200.0  443.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1277.0316 -1.3134628 0.00052690928);
+    Trange        (200.0  423.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9206913  0.00177704  0);
+    Trange        (200.0  423.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.803429;
+        B     1981.0718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  423.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.502634;
+        D     -0.00156275;
+        E     0;
+        Tmin  200.0;
+        Tmax  423.4;
+    }
+}
+surfaceTension
+{
+    A     0.066723356;
+    B     0;
+    Tc    651.40;
+    n     1.30264;
+    Tmin  200.0;
+    Tmax  423.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220476.0;      // J/mol ideal gas
+    s_298     382.167;      // J/(mol K) absolute
+    vaporisation { dH_298 49131.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.99 0.65304 -0.0002537 -0.0);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH-O; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group O_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "morpholine, 2,6-dimethyl-" "dimethylmorpholine" "2,6-dimethyl morpholine" "2,6-dimethyl-2,3,5,6-tetrahydro-4h-1,4-oxazine" "2,6-dimethylmorfolin" "morpholine, 2,6-dimethyl-, cis-" "2,3,5,6-tetrahydro-4h-1,4-oxazine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

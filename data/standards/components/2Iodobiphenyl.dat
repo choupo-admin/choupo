@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Iodo-1,1'-biphenyl  (C12H9I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Iodobiphenyl;
+formula     C12H9I;
+CAS         2113-51-1;
+InChIKey    QFUYDAGNUJWBSM-UHFFFAOYSA-N;
+MW          280.108;      // g/mol
+Tc          879.58;      // K
+Pc          32.840;      // bar
+omega       0.4231;      // -
+Tb          605.08;      // K
+HvapTb      55259.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1021897  2128.6102  -85.4645);
+    Trange        (200.0  625.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1969.2453 -1.4058837 0.00039928927);
+    Trange        (200.0  605.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2042364  0.00145453  0);
+    Trange        (200.0  605.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.789088;
+        B     2073.9912;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  605.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3336144;
+        D     0.00019777;
+        E     0;
+        Tmin  200.0;
+        Tmax  605.1;
+    }
+}
+surfaceTension
+{
+    A     0.06661947;
+    B     0;
+    Tc    930.90;
+    n     1.04584;
+    Tmin  200.0;
+    Tmax  605.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.194897 1.1058253 -0.00092273737 3.1355609e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   247450.0;      // J/mol ideal-gas
+    s_298     460.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyl-2-phenyl-benzene" "o-iodobiphenyl" "2-iodo-1,1'-biphenyl" "1,1'-biphenyl, 2-iodo-" "o-phenyliodobenzene" "biphenyl, 2-iodo-" "1-iodo-2-phenylbenzene" "2-iodo-biphenyl" "2-iodo-1-phenylbenzene" "biphenyl, 2-iodo- (6ci,7ci,8ci)" "o-iododiphenyl" "1,1'-biphenyl, iodo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=323470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

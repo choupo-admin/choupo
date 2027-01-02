@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-t-butylcyclohexanone diethyl ketal  (C14H28O2, CAS 1900-58-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TButylcyclohexanoneDiethylKetal;
+formula     C14H28O2;
+CAS         1900-58-9;
+InChIKey    QTSXNUWFLGKEKB-UHFFFAOYSA-N;
+MW          228.376;      // g/mol
+Tc          779.47;      // K
+Pc          17.955;      // bar
+omega       0.5365;      // -
+Tb          576.65;      // K
+HvapTb      49251.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.968 1.7208 -0.0012458 3.971e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 1; } { group C; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group C; count 1; } { group CH2O; count 2; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-tert-butyl-1,1-diethoxy-cyclohexane" "4-tert-butylcyclohexanone diethyl acetal" "4-(tert-butyl)-1,1-diethoxycyclohexane" "4-tert-butyl-1,1-diethoxycyclohexane" "cyclohexane,4-(1,1-dimethylethyl)-1,1-diethoxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -556260.0;      // J/mol ideal-gas
+    s_298     681.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-128910.0"; }
+}

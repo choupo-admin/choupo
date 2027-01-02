@@ -30,6 +30,8 @@ import math
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -86,11 +88,11 @@ for p in sorted((STD / "parameters" / "Henry").glob("*.dat")):
 # component's name -- the gasOf contract's formula key (H2O -> water,
 # C2H4O2 -> aceticAcid).  Never element/similarity inference.
 formulaOf = {}
-for c in sorted((STD / "components").glob("*.dat")):
+for c in catalogue.paths():
     m = re.search(r'^\s*formula\s+(\S+)\s*;', strip(c.read_text()), re.M)
     if m:
         formulaOf.setdefault(m.group(1), []).append(c.stem)
-compNames = {c.stem for c in (STD / "components").glob("*.dat")}
+compNames = {c.stem for c in catalogue.paths()}
 
 
 def normGas(tok):
@@ -106,7 +108,7 @@ def normGas(tok):
 # equals the species' declared masters (z = 0) -- the typed stoichiometric
 # bridge, never lexical similarity (aceticAcid ~ CH3COOH via Acetate+H).
 compMapping = {}
-for c in sorted((STD / "components").glob("*.dat")):
+for c in catalogue.paths():
     tc = strip(c.read_text())
     am = re.findall(r'\{\s*species\s+([A-Za-z0-9_]+)\s*;\s*nu\s+(\d+)', tc)
     if am:

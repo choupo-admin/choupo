@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Piperidinemethanamine  (C6H14N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminomethylPiperidine;
+formula     C6H14N2;
+CAS         7144-05-0;
+InChIKey    LTEKQAPRXFBRNN-UHFFFAOYSA-N;
+MW          114.192;      // g/mol
+Tc          691.97;      // K
+Pc          44.033;      // bar
+omega       0.4613;      // -
+Tb          468.37;      // K
+HvapTb      46884.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3845232  1717.5135  -76.1333);
+    Trange        (300.0  488.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1270.9273 -1.1757043 0.00041583405);
+    Trange        (300.0  468.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0117654  0.00164453  0);
+    Trange        (300.0  468.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.522999;
+        B     2473.3345;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  468.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.601056;
+        D     -0.000766;
+        E     0;
+        Tmin  300.0;
+        Tmax  468.4;
+    }
+}
+surfaceTension
+{
+    A     0.052679831;
+    B     0;
+    Tc    720.56;
+    n     0.732207;
+    Tmin  300.0;
+    Tmax  468.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.759 0.7444 -0.0003664 4.79e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -41250.0;      // J/mol ideal-gas
+    s_298     404.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH2; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidin-4-ylmethanamine" "4-piperidinemethanamine" "4-aminomethylpiperidine" "4-piperidylmethylamine" "4-aminomethyl piperidine" "4-(amionomethyl)piperidine" "piperidine, 4-(aminomethyl)-" "4-(aminomethyl)-1-piperidine" "1-(piperidin-4-yl)methanamine" "(piperidin-4-yl)methanamine" "(piperidin-4-yl)methylamine" "4-amp" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=178250.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

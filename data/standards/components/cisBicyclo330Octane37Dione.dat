@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-bicyclo[3.3.0]octane-3,7-dione  (C8H10O2, CAS 51716-63-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cisBicyclo330Octane37Dione;
+formula     C8H10O2;
+CAS         51716-63-3;
+InChIKey    HAFQHNGZPQYKFF-UHFFFAOYSA-N;
+MW          138.166;      // g/mol
+Tc          787.30;      // K
+Pc          38.771;      // bar
+omega       0.4784;      // -
+Tb          540.30;      // K
+HvapTb      42066.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.25 0.7098 -0.000271 -3.2e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group CH2CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 2; } { group c-CH2; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,3a,4,6,6a-hexahydropentalene-2,5-dione" "tetrahydropentalene-2,5(1h,3h)-dione" "tetrahydro-pentalene-2,5-dione" "tetrahydro-2,5(1h,3h)-pentalenedione" "cis-tetrahydropentalene-2,5(1h,3h)-dione" "2,5(1h,3h)-pentalenedione,tetrahydro-, cis-" "2,5(1h,3h)-pentalenedione, tetrahydro-, cis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

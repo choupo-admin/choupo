@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, 2-(benzoyloxy)-N,N-bis(2-hydroxypropyl)-  (C15H21NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2BenzoyloxyNNBis2Hydroxypropyl;
+formula     C15H21NO5;
+InChIKey    LDCFNNYCIXKMNJ-UHFFFAOYSA-N;
+MW          295.335;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1710.2003 -1.8221272 0.00072237573);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4038068;
+        D     -0.00070306;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.10487416;
+    B     0;
+    Tc    1153.85;
+    n     2.83521;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

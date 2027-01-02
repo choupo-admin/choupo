@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-octadecenoic acid  (C18H34O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        9OctadecenoicAcid;
+formula     C18H34O2;
+CAS         112-79-8;
+InChIKey    ZQPPMHVWECSIRJ-UHFFFAOYSA-N;
+MW          282.468;      // g/mol
+Tc          801.10;      // K
+Pc          12.710;      // bar
+omega       1.0400;      // -
+Tb          646.51;      // K
+HvapTb      81314.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7295302  2195.9261  -181.645);
+    Trange        (200.0  666.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1183.06 -1.0719235 0.0003644138);
+    Trange        (200.0  646.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9543062  0.00146039  0);
+    Trange        (200.0  646.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.989937;
+        B     2779.1709;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  646.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3235494;
+        D     -0.00150583;
+        E     0;
+        Tmin  200.0;
+        Tmax  646.5;
+    }
+}
+surfaceTension
+{
+    A     0.0600124;
+    B     0;
+    Tc    994.63;
+    n     1.7809;
+    Tmin  200.0;
+    Tmax  646.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.16034 1.9366945 -0.0011931568 2.908163e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -647900.0;      // J/mol ideal-gas
+    s_298     903.69;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadec-9-enoic acid" "red oil" "odorless" "mangrove" "d9-octadecenoic acid" "okic acid" "agn-pc-00kg6f" "elaidic acid, reag." "oleic acid_gurudeebansatyavani" "c18:1" "d 100;d 100 (fatty acid);edenor atio5;edenor ftio5;emersol 205;emersol 211;emersol 213nf;emersol 214nf;emersol 233;emersol 6313nf;extra oleic 80r;extra oleic 90;extra oleic 99;extra olein 80;extra olein 90;extra olein 90r;extra olein a 1981;industrene 105;lunac o-ca;lunac o-ll;lunac o-p;lunac o-v;lunac oa;naa 35;neo-fat 92-04;oleine 7503;priolene 6906;priolene 6907;priolene 6928;priolene 6930;priolene 6933;vopcolene 27;wecoline oo;z-9-octadecenoic acid;cis-9-octadecenoic acid;cis-oleic acid;cis-d9-octadecenoic acid;d9-cis-octadecenoic acid;d9-cis-oleic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300902c"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-163010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

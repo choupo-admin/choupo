@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromophos  (C8H8BrCl2O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromophos;
+formula     C8H8BrCl2O3PS;
+InChIKey    NYQDCVLCJXRDSK-UHFFFAOYSA-N;
+MW          365.987;      // g/mol
+Tb          599.89;      // K
+HvapTb      52447.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8074579  1898.593  -100.49);
+    Trange        (200.0  619.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9997694;
+        D     -0.00053503;
+        E     0;
+        Tmin  200.0;
+        Tmax  599.9;
+    }
+}
+surfaceTension
+{
+    A     0.085159388;
+    B     0;
+    Tc    922.91;
+    n     1.87737;
+    Tmin  200.0;
+    Tmax  599.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

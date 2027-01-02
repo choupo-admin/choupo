@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-nitrobenzamide  (C7H6N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pNitrobenzamide;
+formula     C7H6N2O3;
+InChIKey    ZESWUEBPRPGMTP-UHFFFAOYSA-N;
+MW          166.136;      // g/mol
+Tc          888.88;      // K
+Pc          48.092;      // bar
+omega       0.8371;      // -
+Tb          637.78;      // K
+HvapTb      51180.7;      // J/mol
+Tm          473.47;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8776447  2281.1103  -48.6437);
+    Trange        (473.5  657.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7896751  0.00205687  0);
+    Trange        (473.5  637.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.856865;
+        B     1393.9816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  473.5;
+        Tmax  637.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.07.006 doi:10.1021/acs.jced.9b00065"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

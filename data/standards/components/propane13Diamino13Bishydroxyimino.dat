@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1,3-diamino-1,3-bishydroxyimino-  (C3H8N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane13Diamino13Bishydroxyimino;
+formula     C3H8N4O2;
+InChIKey    USZCEMAXQGZEEK-UHFFFAOYSA-N;
+MW          132.123;      // g/mol
+Tb          730.90;      // K
+HvapTb      81644.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4088033  2428.5873  -179.335);
+    Trange        (200.0  750.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

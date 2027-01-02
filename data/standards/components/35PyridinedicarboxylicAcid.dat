@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,5-dicarboxy-  (C7H5NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35PyridinedicarboxylicAcid;
+formula     C7H5NO4;
+CAS         499-81-0;
+InChIKey    MPFLRYZEEAQMLQ-UHFFFAOYSA-N;
+MW          167.120;      // g/mol
+Tc          949.01;      // K
+Pc          51.387;      // bar
+omega       1.2139;      // -
+Tb          709.72;      // K
+HvapTb      79140.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4222243  2376.7406  -171.569);
+    Trange        (600.0  729.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.436538 0.64665989 -0.00044023323 1.0767057e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630500.0;      // J/mol ideal-gas
+    s_298     435.03;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C5H3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group AC2H2N; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyridine-3,5-dicarboxylic acid" "dinicotinic acid" "5-carboxynicotinic acid" "3,5-pyridindicarbons" "3,5-pyridinedicarboxylicacid" "3,5-dipyridinecarboxylic acid" "pyridine carboxylate, 6f" "l461" "t882" "dinicotinic acid-3,5-pyridinedicarboxylic acid" "dinicotinic acid;5-carboxynicotinic acid;3,5-pyridine dicarboxylic acid;pyridine-3,5-dicarbonic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-499930.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

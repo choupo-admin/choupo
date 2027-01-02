@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -difluoroethylamine  (C2H5F2N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDifluoroethylamine;
+formula     C2H5F2N;
+InChIKey    IAUJKTVVMRFADH-UHFFFAOYSA-N;
+MW          81.065;      // g/mol
+Tc          440.11;      // K
+Pc          44.326;      // bar
+omega       0.2843;      // -
+Tb          285.36;      // K
+HvapTb      26102.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2265933  1064.0344  -33.2709);
+    Trange        (200.0  305.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1922.3702 -3.9717205 0.0029032401);
+    Trange        (200.0  285.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.279385;
+        B     896.26733;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  285.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2284264;
+        D     -0.00323728;
+        E     0;
+        Tmin  200.0;
+        Tmax  285.4;
+    }
+}
+surfaceTension
+{
+    A     0.22636759;
+    B     0;
+    Tc    440.11;
+    n     2.46282;
+    Tmin  200.0;
+    Tmax  285.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

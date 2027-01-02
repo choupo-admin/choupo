@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Triazophos  (C12H16N3O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triazophos;
+formula     C12H16N3O3PS;
+InChIKey    AMFGTOFWMRQMEM-UHFFFAOYSA-N;
+MW          313.312;      // g/mol
+Tb          499.78;      // K
+HvapTb      35239.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.271958  1447.656  -56.5595);
+    Trange        (200.0  519.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.0716 -1.7357726 0.00067967112);
+    Trange        (200.0  499.8);
+}
+surfaceTension
+{
+    A     0.081190937;
+    B     0;
+    Tc    768.89;
+    n     1.47507;
+    Tmin  200.0;
+    Tmax  499.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

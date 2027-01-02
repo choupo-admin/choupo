@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octamethylenimine  (C8H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azonane;
+formula     C8H17N;
+CAS         5661-71-2;
+InChIKey    NRHDCQLCSOWVTF-UHFFFAOYSA-N;
+MW          127.231;      // g/mol
+Tc          688.32;      // K
+Pc          36.820;      // bar
+omega       0.3189;      // -
+Tb          457.80;      // K
+HvapTb      41459.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8135302  1403.2093  -89.289);
+    Trange        (300.0  477.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.1118 -0.92348497 0.00029255913);
+    Trange        (300.0  457.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9759919  0.00187356  0);
+    Trange        (300.0  457.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6836504;
+        D     -0.00118853;
+        E     0;
+        Tmin  300.0;
+        Tmax  457.8;
+    }
+}
+surfaceTension
+{
+    A     0.048091922;
+    B     0;
+    Tc    704.30;
+    n     0.726692;
+    Tmin  300.0;
+    Tmax  457.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.37 0.8702 -0.000348 -8e-10);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114460.0;      // J/mol ideal-gas
+    s_298     533.03;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 8; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octamethyleneimine" "azacyclononane" "perhydroazonine" "1h-azonine, octahydro-" "octamethylenimine" "octahydro-1h-azonine" "octahydroazonine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=100050.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

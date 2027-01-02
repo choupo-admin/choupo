@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxabicyclo[2.2.2]octan-3-one  (C7H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxabicyclo222Octan3One;
+formula     C7H10O2;
+CAS         4350-84-9;
+InChIKey    NVORRKXXHHFWDH-UHFFFAOYSA-N;
+MW          126.155;      // g/mol
+Tc          808.37;      // K
+Pc          37.870;      // bar
+omega       0.4245;      // -
+Tb          549.61;      // K
+HvapTb      55647.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5927931  2186.731  -72.899);
+    Trange        (400.0  569.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8754072  0.00158024  0);
+    Trange        (400.0  549.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.502617;
+        B     2202.4402;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  549.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.635586;
+        D     -0.00080725;
+        E     0;
+        Tmin  400.0;
+        Tmax  549.6;
+    }
+}
+surfaceTension
+{
+    A     0.055304717;
+    B     0;
+    Tc    845.56;
+    n     0.874803;
+    Tmin  400.0;
+    Tmax  549.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.55 0.9158 -0.0007028 2.136e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -359490.0;      // J/mol ideal-gas
+    s_298     299.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-oxabicyclo[2.2.2]octan-2-one" "2-oxabicyclo(2.2.2)octan-3-one" "3,6-ethanotetrahydropyran-2-one" "4-hydroxy-1-cyclohexanecarboxylic acid delta-lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-180810.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

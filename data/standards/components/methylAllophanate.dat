@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl allophanate  (C3H6N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylAllophanate;
+formula     C3H6N2O3;
+InChIKey    ICYIIEFSHYSYRV-UHFFFAOYSA-N;
+MW          118.092;      // g/mol
+Tc          771.27;      // K
+Pc          53.435;      // bar
+omega       0.8034;      // -
+Tb          546.75;      // K
+HvapTb      64111.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9634265  2194.1092  -104.186);
+    Trange        (490.0  566.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7064369  0.00211664  0);
+    Trange        (490.0  546.8);
+}
+surfaceTension
+{
+    A     0.06515854;
+    B     0;
+    Tc    841.15;
+    n     0.679472;
+    Tmin  490.0;
+    Tmax  546.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.426852 0.3292114 -0.00013266808 -5.6939737e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

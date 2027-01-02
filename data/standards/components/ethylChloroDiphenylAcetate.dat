@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl chloro(diphenyl)acetate  (C16H15ClO2, CAS 52460-86-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylChloroDiphenylAcetate;
+formula     C16H15ClO2;
+CAS         52460-86-3;
+InChIKey    MSBGLMWCKRSNHW-UHFFFAOYSA-N;
+MW          274.744;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.639 1.44382 -0.0010066 2.54e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COO; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-chloranyl-2,2-diphenyl-ethanoate" "ethyl 2-chloro-2,2-diphenylacetate" "ethyl 2-chloro-2,2-diphenyl-acetate" "benzeneacetic acid, a-chloro-a-phenyl-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242280.0;      // J/mol ideal-gas
+    s_298     612.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-10800.0"; }
+}

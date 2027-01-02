@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2,4-di-tert-butylphenyl)pentraerythritol diphosphite  (C33H50O6P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis24DiTertButylphenylPentraerythritolDiphosphite;
+formula     C33H50O6P2;
+InChIKey    AIBRSVLEQRWAEG-UHFFFAOYSA-N;
+MW          604.705;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1233253  -8.289e-05  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.097768397;
+    B     0;
+    Tc    1153.85;
+    n     3.5801;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

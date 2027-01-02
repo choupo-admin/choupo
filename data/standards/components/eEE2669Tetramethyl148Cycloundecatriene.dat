@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (E,E,E)-2,6,6,9-tetramethyl-1,4,8-cycloundecatriene  (C15H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        eEE2669Tetramethyl148Cycloundecatriene;
+formula     C15H24;
+InChIKey    FAMPSKZZVDUYOS-HRGUGZIWSA-N;
+MW          204.357;      // g/mol
+Tc          754.00;      // K
+Pc          20.568;      // bar
+omega       0.4036;      // -
+Tb          538.42;      // K
+HvapTb      53050.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3657287  1988.7358  -82.2898);
+    Trange        (260.0  558.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1117.7774 -0.88741753 0.00027542319);
+    Trange        (260.0  538.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.499804  0.00143111  0);
+    Trange        (260.0  538.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.101982;
+        B     1952.24;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  538.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.740074;
+        D     -0.0010319;
+        E     0;
+        Tmin  260.0;
+        Tmax  538.4;
+    }
+}
+surfaceTension
+{
+    A     0.049089863;
+    B     0;
+    Tc    828.34;
+    n     1.12704;
+    Tmin  260.0;
+    Tmax  538.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   32903.5;      // J/mol ideal gas
+    s_298     679.037;      // J/(mol K) absolute
+    vaporisation { dH_298 72635.9; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2018.06.017"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

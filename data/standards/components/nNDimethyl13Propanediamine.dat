@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-1,3-propanediamine  (C5H14N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl13Propanediamine;
+formula     C5H14N2;
+CAS         109-55-7;
+InChIKey    IUNMPGNGSSIWFP-UHFFFAOYSA-N;
+MW          102.181;      // g/mol
+Tc          593.13;      // K
+Pc          37.045;      // bar
+omega       0.4854;      // -
+Tb          409.13;      // K
+HvapTb      38813.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2426136  1482.1286  -59.3143);
+    Trange        (200.0  429.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1039.9181 -0.64587176 -0.00038928562);
+    Trange        (200.0  409.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9857621  0.00171307  0);
+    Trange        (200.0  409.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.199047;
+        B     1572.4012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  409.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3621678;
+        D     -0.00152116;
+        E     0;
+        Tmin  200.0;
+        Tmax  409.1;
+    }
+}
+surfaceTension
+{
+    A     0.045619455;
+    B     0;
+    Tc    629.43;
+    n     0.793236;
+    Tmin  200.0;
+    Tmax  409.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.094612 0.71114417 -0.00039141722 7.4948167e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -45210.0;      // J/mol ideal-gas
+    s_298     418.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH2; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH2; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "N',N'-dimethylpropane-1,3-diamine" "(3-aminopropyl)dimethylamine" "(3-Dimethylaminopropan-1-yl)amine" "1,3-propanediamine, n,n-dimethyl-" "1,3-propanediamine, n1,n1-dimethyl-" "1-(Dimethylamino)-3-aminopropane" "1-Amino-3-(dimethylamino)propane" "3-(dimethylamino)-1-aminopropane" "3-(Dimethylamino)-1-propanamine" "3-(Dimethylamino)-1-propylamine" "3-(dimethylamino)propanamine" "3-(Dimethylamino)propylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2011.11.004 doi:10.1016/j.jct.2015.08.023"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2006.04.016 doi:10.1021/acs.jced.7b00042"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00042"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00042"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=168450.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

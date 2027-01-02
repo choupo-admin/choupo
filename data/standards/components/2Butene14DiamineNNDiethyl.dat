@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butene-1,4-diamine, n,n'-diethyl-  (C8H18N2, CAS 112-21-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butene14DiamineNNDiethyl;
+formula     C8H18N2;
+CAS         112-21-0;
+InChIKey    YWWSWEIXJXYQJB-AATRIKPKSA-N;
+MW          142.246;      // g/mol
+Tc          666.92;      // K
+Pc          27.469;      // bar
+omega       0.6803;      // -
+Tb          487.14;      // K
+HvapTb      46232.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.986 0.93624 -0.0005924 1.524e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group dCH; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-n,n'-diethylbut-2-ene-1,4-diamine" "n,n'-diethyl-2-butene-1,4-diamine" "n,n'-diethylbut-2-ene-1,4-diamine" "2-butene-1,4-diamine, n1,n4-diethyl-" "ywwsweixjxyqjb-aatrikpksa-" "n,n'-diethylbut-2-enylenediamine" "ethyl[4-(ethylamino)but-2-en-1-yl]amine" "2-butene-1,4-diamine, trans-n,n-diethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15710.0;      // J/mol ideal-gas
+    s_298     542.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=275480.0"; }
+}

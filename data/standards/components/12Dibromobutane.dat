@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dibromobutane  (C4H8Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dibromobutane;
+formula     C4H8Br2;
+CAS         533-98-2;
+InChIKey    CZWSZZHGSNZRMW-UHFFFAOYSA-N;
+MW          215.916;      // g/mol
+Tc          657.60;      // K
+Pc          47.171;      // bar
+omega       0.4170;      // -
+Tb          438.34;      // K
+HvapTb      41174.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2834481  1634.8168  -56.1712);
+    Trange        (210.0  458.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2328.8295 -1.7479723 0.00053775117);
+    Trange        (210.0  438.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8642348  0.00105192  0);
+    Trange        (210.0  438.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.450884;
+        B     1560.2053;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  438.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.003241;
+        D     -0.00131365;
+        E     0;
+        Tmin  210.0;
+        Tmax  438.3;
+    }
+}
+surfaceTension
+{
+    A     0.073992839;
+    B     0;
+    Tc    674.37;
+    n     1.22677;
+    Tmin  210.0;
+    Tmax  438.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.952 0.46612 -0.0003398 1.041e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -78510.0;      // J/mol ideal-gas
+    s_298     404.37;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(bromanyl)butane" "butane, 1,2-dibromo-" ".alpha.-butylene dibromide" "alpha-butylene dibromide" "butane,2-dibromo-" "1,2-dibromo-butane" "alpha-butylene bromide" "1,2-butylene bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=9000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

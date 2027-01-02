@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Bromoaniline-m-sulfonic acid  (C6H6BrNO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pBromoanilineMSulfonicAcid;
+formula     C6H6BrNO3S;
+InChIKey    VNRYRGKXGDEENJ-UHFFFAOYSA-N;
+MW          252.082;      // g/mol
+Tb          705.45;      // K
+HvapTb      72255.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2428833  2367.328  -146.743);
+    Trange        (200.0  725.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

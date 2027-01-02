@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl orotate  (C7H8N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylOrotate;
+formula     C7H8N2O4;
+InChIKey    OQIITSDYUWKGGR-UHFFFAOYSA-N;
+MW          184.151;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1912.0974 -2.3117199 0.0010099971);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

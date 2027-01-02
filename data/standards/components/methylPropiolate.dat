@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl propiolate  (C4H4O2, CAS 922-67-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylPropiolate;
+formula     C4H4O2;
+CAS         922-67-8;
+InChIKey    IMAKHNTVDGLIRY-UHFFFAOYSA-N;
+MW          84.074;      // g/mol
+Tc          527.04;      // K
+Pc          47.628;      // bar
+omega       0.2832;      // -
+Tb          339.46;      // K
+HvapTb      31763.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.44 0.23512 -9.513e-05 -2.31e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl prop-2-ynoate" "methyl acetylenecarboxylate" "2-propynoic acid, methyl ester" "propiolic acid, methyl ester" "methyl propynoate" "methyl ethynecarboxylate" "propynoic acid methyl ester" "propynoic acid, methyl ester" "propargylic acid methyl ester" "acetylenecarboxylic acid methyl ester" "methyl propiolate," "propiolic acid methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -151270.0;      // J/mol ideal-gas
+    s_298     332.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-104500.0"; }
+}

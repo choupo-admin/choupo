@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl-3-pentynoate  (C7H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3PentynoicAcidEthylEster;
+formula     C7H10O2;
+CAS         52750-56-8;
+InChIKey    PEWKPKXRKGIKDO-UHFFFAOYSA-N;
+MW          126.155;      // g/mol
+Tb          450.25;      // K
+HvapTb      47822.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7816447  1851.1548  -62.648);
+    Trange        (230.0  470.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1314.9291 -1.3581764 0.00053731634);
+    Trange        (230.0  450.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.071305  0.00144635  0);
+    Trange        (230.0  450.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.823874;
+        B     1561.2522;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  450.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4072838;
+        D     -0.00169411;
+        E     0;
+        Tmin  230.0;
+        Tmax  450.2;
+    }
+}
+surfaceTension
+{
+    A     0.064490538;
+    B     0;
+    Tc    692.69;
+    n     1.34941;
+    Tmin  230.0;
+    Tmax  450.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.249865 0.70973802 -0.00047547746 1.28107e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -232790.0;      // J/mol ideal-gas
+    s_298     451.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group tC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl pent-3-ynoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-99510.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

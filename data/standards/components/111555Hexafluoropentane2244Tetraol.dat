@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,5,5,5-hexafluoropentane-2,2,4,4-tetraol  (C5H6F6O4, CAS 428-75-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111555Hexafluoropentane2244Tetraol;
+formula     C5H6F6O4;
+CAS         428-75-1;
+InChIKey    BZMWYBPDQWRVHE-UHFFFAOYSA-N;
+MW          244.087;      // g/mol
+Tc          820.13;      // K
+Pc          43.056;      // bar
+omega       2.1710;      // -
+Tb          665.42;      // K
+HvapTb      83354.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.839 1.1888 -0.0011554 4.087e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group C; count 2; } { group OH; count 4; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group C; count 2; } { group CF3; count 2; } { group OH_t; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 4; } { group F; count 6; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,5,5,5-hexakis(fluoranyl)pentane-2,2,4,4-tetrol" "1,1,1,5,5,5-hexafluoroacetylacetone dihydrate" "1,1,1,5,5,5-hexafluoro-2,2,4,4-pentanetetrol" "1,1,1,5,5,5-hexafluoropentane-2,2,4,4-tetrol" "2,2,4,4-pentanetetrol,1,1,1,5,5,5-hexafluoro-" "1,1,1,5,5,5-hexafluoro-2,2,4,4-pentane-t etrol" "1,1,1,5,5,5-hexafluoroacetylacetonedihydrate; 1,1,1,5,5,5-hexafluoropentane-2,2,4,4-tetrol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1967110.0;      // J/mol ideal-gas
+    s_298     589.01;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1713560.0"; }
+}

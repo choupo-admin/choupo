@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethyl-2-methyl-4-vinyldecahydro-4-quinolinol  (C14H25NO, CAS 38463-57-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethyl2Methyl4Vinyldecahydro4Quinolinol;
+formula     C14H25NO;
+CAS         38463-57-9;
+InChIKey    LKEYOSUGLGHCCU-UHFFFAOYSA-N;
+MW          223.36;      // g/mol
+Tc          835.42;      // K
+Pc          22.334;      // bar
+omega       0.9081;      // -
+Tb          638.41;      // K
+HvapTb      63383.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-172.189 1.98364 -0.0016267 5.705e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=CH; count 1; } { group CH2N; count 1; } { group c-CH2; count 5; } { group c-CH; count 3; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 3; } { group C_ring; count 1; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethenyl-1-ethyl-2-methyl-2,3,4a,5,6,7,8,8a-octahydroquinolin-4-ol" "4-quinolinol,4-ethenyl-1-ethyldecahydro-2-methyl-(2.alpha.,4.alpha.,4a.alpha.,8a.beta.)" "4-quinolinol,4-ethenyl-1-ethyldecahydro-2-methyl-(2.alpha.,4.alpha.,4a.beta.,8a.alpha." "4-quinolinol,4-ethenyl-1-ethyldecahydro-2-methyl-(2.alpha.,4.beta.,4a.alpha.,8a.beta.)" "4-quinolinol, 4-ethenyl-1-ethyldecahydro-2-methyl-, (2alpha,4beta,4aalpha,8abeta)-" "(2s,4s,4ar,8ar)-4-ethenyl-1-ethyl-2-methyl-2,3,4a,5,6,7,8,8a-octahydroquinolin-4-ol" "4-quinolinol, 4-ethenyl-1-ethyldecahydro-2-methyl-, (2alpha,4alpha,4aalpha,8abeta)-" "4-quinolinol, 4-ethenyl-1-ethyldecahydro-2-methyl-, (2alpha,4alpha,4abeta,8aalpha)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -189880.0;      // J/mol ideal-gas
+    s_298     627.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=193090.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-hydroxyethyl)pyridine  (C7H9NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridineethanol;
+formula     C7H9NO;
+CAS         103-74-2;
+InChIKey    BXGYBSJAZFGIPX-UHFFFAOYSA-N;
+MW          123.155;      // g/mol
+Tc          686.85;      // K
+Pc          46.530;      // bar
+omega       0.8219;      // -
+Tb          492.87;      // K
+HvapTb      51903.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6288226  1915.0754  -78.628);
+    Trange        (270.0  512.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1391.4743 -1.2391226 0.00042564085);
+    Trange        (270.0  492.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.939501  0.00191442  0);
+    Trange        (270.0  492.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.692822;
+        B     3019.7373;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  492.9;
+    }
+}
+surfaceTension
+{
+    A     0.061790005;
+    B     0;
+    Tc    758.26;
+    n     0.917276;
+    Tmin  270.0;
+    Tmax  492.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.193634 0.67387366 -0.00046903836 1.3045892e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -70720.0;      // J/mol ideal-gas
+    s_298     385.83;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 3; } { group OH_p; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group OH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-pyridin-2-ylethanol" "2-(2-hydroxyethyl)pyridine" "pyridine-2-ethanol" "2-(2-pyridyl)ethanol" "2-pyridylethanol" "2-pyridine ethanol" "2-(pyridin-2-yl)ethanol" "2-(2-hydroxyethyl)-pyridine" "2-(beta-hydroxyethyl)pyridine" "2-(pyridin-2-yl)ethan-1-ol" "pyridine, 2-(2-hydroxyethyl)-" "2-pyridinethanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=60700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Etiocholanolone  (C19H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        etiocholanolone;
+formula     C19H30O2;
+InChIKey    QGXBDMJGAMFCBF-BNSUEQOYSA-N;
+MW          290.447;      // g/mol
+Tc          823.33;      // K
+Pc          19.254;      // bar
+omega       0.9966;      // -
+Tb          642.02;      // K
+HvapTb      29303.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2024341  1299.5136  -50.4501);
+    Trange        (200.0  662.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2938904  0.00011417  0);
+    Trange        (200.0  642.0);
+}
+surfaceTension
+{
+    A     0.05796728;
+    B     0;
+    Tc    987.72;
+    n     1.43739;
+    Tmin  200.0;
+    Tmax  642.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl (+)-mandelate  (C10H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylMandelate;
+formula     C10H12O3;
+CAS         4358-88-7;
+InChIKey    SAXHIDRUJXPDOD-UHFFFAOYSA-N;
+MW          180.203;      // g/mol
+Tc          702.21;      // K
+Pc          32.954;      // bar
+omega       0.9994;      // -
+Tb          527.70;      // K
+HvapTb      56188.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6794131  2072.4885  -84.2592);
+    Trange        (310.0  547.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1445.2018 -1.1924292 0.00037825453);
+    Trange        (310.0  527.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3029921  0.00153173  0);
+    Trange        (310.0  527.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.783268;
+        B     2679.5522;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  527.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7954622;
+        D     -0.00040664;
+        E     0;
+        Tmin  310.0;
+        Tmax  527.7;
+    }
+}
+surfaceTension
+{
+    A     0.055101616;
+    B     0;
+    Tc    811.84;
+    n     0.935526;
+    Tmin  310.0;
+    Tmax  527.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.7788 0.89807946 -0.00061235992 1.6609753e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -515527.0;      // J/mol ideal gas
+    s_298     518.787;      // J/(mol K) absolute
+    vaporisation { dH_298 77984.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-oxidanyl-2-phenyl-ethanoate" "ethyl phenylglycolate" "mandelic acid, ethyl ester" "mandelic acid ethyl ester" "ethyl dl-mandelate" "ethyl hydroxy(phenyl)acetate" "ethyld-(-)-mandelate" "dl-mandelic acid ethyl ester" "mandelsaeureaethylester [german]" "ethyl 2-hydroxy-2-phenylacetate" "benzeneacetic acid, .alpha.-hydroxy-, ethyl ester" "benzeneacetic acid, .alpha.-hydroxy-, ethyl ester, (r)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

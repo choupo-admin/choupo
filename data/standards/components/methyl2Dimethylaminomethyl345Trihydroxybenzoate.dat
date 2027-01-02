@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2-dimethylaminomethyl-3,4,5-trihydroxybenzoate  (C11H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2Dimethylaminomethyl345Trihydroxybenzoate;
+formula     C11H15NO5;
+InChIKey    XGUZPDXLNAXJOD-UHFFFAOYSA-N;
+MW          241.243;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1814.5185 -2.0316188 0.00083693774);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10363906;
+    B     0;
+    Tc    1153.85;
+    n     2.71255;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

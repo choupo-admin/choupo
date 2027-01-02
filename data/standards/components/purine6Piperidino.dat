@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-piperidino-  (C10H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Piperidino;
+formula     C10H13N5;
+InChIKey    OXCZAXJFRBPQRP-UHFFFAOYSA-N;
+MW          203.249;      // g/mol
+Tc          1032.86;      // K
+Pc          48.292;      // bar
+omega       0.8224;      // -
+Tb          739.33;      // K
+HvapTb      44305.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8153404  1864.525  -75.7135);
+    Trange        (200.0  759.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

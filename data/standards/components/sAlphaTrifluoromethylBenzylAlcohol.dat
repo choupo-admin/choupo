@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (s)-(+)-alpha-(trifluoromethyl)benzyl alcohol  (C8H7F3O, CAS 340-06-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sAlphaTrifluoromethylBenzylAlcohol;
+formula     C8H7F3O;
+CAS         340-06-7;
+InChIKey    VNOMEAQPOMDWSR-ZETCQYMHSA-N;
+MW          176.137;      // g/mol
+Tc          680.10;      // K
+Pc          35.814;      // bar
+omega       0.8015;      // -
+Tb          495.64;      // K
+HvapTb      48222.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.88 0.886 -0.0006972 2.075e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CF3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1s)-2,2,2-tris(fluoranyl)-1-phenyl-ethanol" "(s)-1-phenyl-2,2,2-trifluoroethanol" "(1s)-2,2,2-trifluoro-1-phenylethanol" "(s)-(+)-1-phenyl-2,2,2-trifluoroethanol" "(+)-phenyl(trifluoromethyl)carbinol" "(s)-a-(trifluoromethyl)benzyl alcohol" "s-(+)-1-phenyl-2,2,2-trifluoroethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -726510.0;      // J/mol ideal-gas
+    s_298     458.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-591960.0"; }
+}

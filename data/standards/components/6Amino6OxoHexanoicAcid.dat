@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adipamic acid  (C6H11NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino6OxoHexanoicAcid;
+formula     C6H11NO3;
+CAS         334-25-8;
+InChIKey    NOIZJQMZRULFFO-UHFFFAOYSA-N;
+MW          145.158;      // g/mol
+Tc          837.07;      // K
+Pc          39.805;      // bar
+omega       1.0484;      // -
+Tb          624.72;      // K
+HvapTb      79499.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.050536  2391.8979  -150.587);
+    Trange        (440.0  644.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1704.8956 -1.7957153 0.00065064188);
+    Trange        (440.0  624.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1517369  0.00161003  0);
+    Trange        (440.0  624.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.428255;
+        B     3827.1602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  624.7;
+    }
+}
+surfaceTension
+{
+    A     0.065463127;
+    B     0;
+    Tc    961.10;
+    n     1.13895;
+    Tmin  440.0;
+    Tmax  624.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.4343894 0.62213885 -0.00034269579 6.1060223e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -596230.0;      // J/mol ideal-gas
+    s_298     521.14;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-azanyl-6-oxidanylidene-hexanoic acid" "6-amino-6-oxohexanoic acid" "adipamic acid" "adipic acid monoamide" "5-carbamoylpentanoic acid" "hexanoic acid,6-amino-6-oxo-" "hexanoic acid, 6-amino-6-oxo-" "adipamicacid (6ci,8ci);adipic acid monoamide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-406740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl .alpha.-D-xylopyranoside  (C6H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2s3r4s5r2Methoxyoxane345Triol;
+formula     C6H12O5;
+CAS         91-09-8;
+InChIKey    ZBDGHWFPLXXWRD-MOJAZDJTSA-N;
+MW          164.157;      // g/mol
+Tc          840.68;      // K
+Pc          48.360;      // bar
+omega       1.8463;      // -
+Tb          664.96;      // K
+HvapTb      61646.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0249191  2218.2893  -113.04);
+    Trange        (430.0  685.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5361788  0.00110066  0);
+    Trange        (430.0  665.0);
+}
+surfaceTension
+{
+    A     0.070404201;
+    B     0;
+    Tc    1023.02;
+    n     1.08856;
+    Tmin  430.0;
+    Tmax  665.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.98668 0.64546588 -0.00030578094 3.2017608e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894780.0;      // J/mol ideal-gas
+    s_298     344.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 3; } { group CH3O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 3; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "beta-methyl-d-xyloside" "methyl alpha-d-xylopyranoside" "alpha methyl-d-xyloside" "methyl a-d-xylopyranoside" "a-d-xylopyranoside, methyl" "alpha-d-xylopyranoside, methyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-600620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

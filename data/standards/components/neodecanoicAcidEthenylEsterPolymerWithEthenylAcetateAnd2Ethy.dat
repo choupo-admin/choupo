@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: neodecanoic acid, ethenyl ester, polymer with ethenyl acetate and 2-ethylhexyl 2-propenoate  (C27H48O6, CAS 96247-27-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        neodecanoicAcidEthenylEsterPolymerWithEthenylAcetateAnd2Ethy;
+formula     C27H48O6;
+CAS         96247-27-7;
+InChIKey    DQCRWECKHKFBHL-UHFFFAOYSA-N;
+MW          468.675;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (101.08 2.06382 -0.0005753 -1.72e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 9; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 9; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 3; } { group CH3COO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 10; } { group CH; count 1; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl 7,7-dimethyloctanoate;ethenyl ethanoate;2-ethylhexyl prop-2-enoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1413430.0;      // J/mol ideal-gas
+    s_298     1514.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-700250.0"; }
+}

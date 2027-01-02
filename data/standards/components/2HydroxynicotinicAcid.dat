@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxynicotinic acid  (C6H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxynicotinicAcid;
+formula     C6H5NO3;
+InChIKey    UEYQJQVBUVAELZ-UHFFFAOYSA-N;
+MW          139.110;      // g/mol
+Tc          831.50;      // K
+Pc          66.748;      // bar
+omega       0.9771;      // -
+Tb          595.25;      // K
+HvapTb      69097.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7878312  2245.0366  -125.781);
+    Trange        (200.0  615.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1816.313 -1.7947732 0.00066212665);
+    Trange        (200.0  595.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8218935  0.00195181  0);
+    Trange        (200.0  595.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

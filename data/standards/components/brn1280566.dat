@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dimethyl-2,6,7-trioxabicyclo[2.2.2]octane  (C7H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1280566;
+formula     C7H12O3;
+CAS         27761-61-1;
+InChIKey    GDZAVHGIQPTDDN-UHFFFAOYSA-N;
+MW          144.170;      // g/mol
+Tc          628.80;      // K
+Pc          43.454;      // bar
+omega       0.3930;      // -
+Tb          419.67;      // K
+HvapTb      39076.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2412929  1548.0663  -54.1835);
+    Trange        (380.0  439.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1425.8141 -1.3064108 0.00045500745);
+    Trange        (380.0  419.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0686051  0.00121944  0);
+    Trange        (380.0  419.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.571083;
+        B     1558.9597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  419.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.647566;
+        D     -0.00150865;
+        E     0;
+        Tmin  380.0;
+        Tmax  419.7;
+    }
+}
+surfaceTension
+{
+    A     0.051440142;
+    B     0;
+    Tc    645.65;
+    n     0.951702;
+    Tmin  380.0;
+    Tmax  419.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-162.22 1.52624 -0.0017281 7.808e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 2; } { group FCH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 3; } { group C_ring; count 2; } { group O_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dimethyl-3,5,8-trioxabicyclo[2.2.2]octane" "2,6,7-trioxabicyclo(2.2.2)octane, 1,4-dimethyl-" "2,6,7-trioxabicyclo[2.2.2]octane, 1,4-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

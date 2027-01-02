@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: TATP  (C9H18O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tATP;
+formula     C9H18O6;
+InChIKey    ZTLXICJMNFREPA-UHFFFAOYSA-N;
+MW          222.237;      // g/mol
+Tc          663.68;      // K
+Pc          31.315;      // bar
+omega       0.5697;      // -
+Tb          471.35;      // K
+HvapTb      47042.1;      // J/mol
+Tm          370.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5432909  1861.6427  -61.0766);
+    Trange        (370.1  491.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1413.8847 -1.2503715 0.00041889852);
+    Trange        (370.1  471.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5633453  0.00121404  0);
+    Trange        (370.1  471.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2013.08.009"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2013.08.009"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

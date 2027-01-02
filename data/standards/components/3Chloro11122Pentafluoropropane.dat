@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-1,1,1,2,2-pentafluoropropane  (C3H2ClF5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro11122Pentafluoropropane;
+formula     C3H2ClF5;
+CAS         422-02-6;
+InChIKey    XTRPJEPJFXGYCI-UHFFFAOYSA-N;
+MW          168.4910;      // g/mol
+Tc          446.91;      // K
+Pc          33.412;      // bar
+omega       0.3086;      // -
+Tb          299.07;      // K
+HvapTb      27717.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1717202  1072.2331  -41.6965);
+    Trange        (200.0  319.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2813.9216 -5.93585 0.0043762579);
+    Trange        (200.0  299.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6906996  0.00187918  0);
+    Trange        (200.0  299.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.117838;
+        B     1016.328;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  299.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6288018;
+        D     -0.00334331;
+        E     0;
+        Tmin  200.0;
+        Tmax  299.1;
+    }
+}
+surfaceTension
+{
+    A     0.27254193;
+    B     0;
+    Tc    460.11;
+    n     2.95549;
+    Tmin  200.0;
+    Tmax  299.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.4713327 0.59364648 -0.00059751099 2.2817425e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1167353.0;      // J/mol ideal gas
+    s_298     401.998;      // J/(mol K) absolute
+    vaporisation { dH_298 30251.0; }
+}
+groups
+{
+    unifac ( { group CH2Cl; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 2; } { group F; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-1,1,1,2,2-pentakis(fluoranyl)propane" "chloropentafluoropropane" "propane, 3-chloro-1,1,1,2,2-pentafluoro-" "2,2,3,3,3-pentafluoropropyl chloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -27,16 +27,16 @@ not this system): S/F 1.5, 28 stages, R 4, recovery column 16 stages, R 2; this
 case uses S/F 1.2, 40 and 20 stages, R 1.5 and 2.
 
 Nothing is validated against a measured plant. Both glycol pairs are
-auto-promoted NRTL regressions, not reviewed by a person, fitted to bubble
-temperature only (in-sample): water/ethylene glycol is graded SEVERE (max
-bubble-T deviation 2.49 K), ethanol/ethylene glycol `warning` (max 1.43 K, rms
-0.38 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
+auto-promoted NRTL regressions, not reviewed by a person, judged on the data
+they were fitted to. Water/ethylene glycol, bubble temperatures only, is graded
+SEVERE (max deviation 2.49 K). Ethanol/ethylene glycol is fitted to bubble
+temperatures and heats of mixing (max 1.27 K, rms 0.37 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
 pair would move the solvent flow the purity needs, not the qualitative lesson.
 
 **Which energy model the columns use.** Both columns run `model fullMESH`, the
 rigorous Naphtali-Sandholm MESH: a stage energy balance is solved, so the
 vapour and liquid traffic are energy-consistent and the reboiler duty
-(2816.80<!--golden: kpi extractiveColumn Q_reboiler_kW--> kW; recovery column 779.21<!--golden: kpi recoveryColumn Q_reboiler_kW--> kW) equals the reboiler's own envelope on
+(2817.05<!--golden: kpi extractiveColumn Q_reboiler_kW--> kW; recovery column 778.92<!--golden: kpi recoveryColumn Q_reboiler_kW--> kW) equals the reboiler's own envelope on
 the solver's stage traffic to 2e-10 kW. The constant-molar-overflow (CMO)
 model, which this case used before, gave 2878.28 kW on the water and ethanol records of that day, on which the MESH gave 2878.78 kW: right to 0.02 %, because
 its plug is the column's overall first law minus the condenser duty. What CMO

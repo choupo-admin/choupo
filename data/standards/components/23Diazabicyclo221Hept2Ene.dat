@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-diazabicyclo[2.2.1]hept-2-ene  (C5H8N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Diazabicyclo221Hept2Ene;
+formula     C5H8N2;
+InChIKey    IJDUBDHNOXAHCQ-UHFFFAOYSA-N;
+MW          96.133;      // g/mol
+Tc          778.03;      // K
+Pc          52.893;      // bar
+omega       0.3383;      // -
+Tb          504.01;      // K
+HvapTb      50076.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5910672  2041.9203  -58.696);
+    Trange        (200.0  524.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.873185;
+        B     1763.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4650042;
+        D     -0.00116764;
+        E     0;
+        Tmin  200.0;
+        Tmax  504.0;
+    }
+}
+surfaceTension
+{
+    A     0.072629908;
+    B     0;
+    Tc    778.03;
+    n     1.1315;
+    Tmin  200.0;
+    Tmax  504.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

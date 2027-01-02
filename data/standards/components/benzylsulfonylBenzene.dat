@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Benzylsulfonyl)benzene  (C13H12O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylsulfonylBenzene;
+formula     C13H12O2S;
+InChIKey    FABCMLOTUSCWOR-UHFFFAOYSA-N;
+MW          232.297;      // g/mol
+Tb          689.14;      // K
+HvapTb      57916.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6922192  2133.4793  -110.412);
+    Trange        (420.0  709.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1591.0986 -1.3957237 0.00043615844);
+    Trange        (420.0  689.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4727496  0.00148094  0);
+    Trange        (420.0  689.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.946136;
+        B     3120.9336;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  689.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.990309;
+        D     0.00019555;
+        E     0;
+        Tmin  420.0;
+        Tmax  689.1;
+    }
+}
+surfaceTension
+{
+    A     0.061970742;
+    B     0;
+    Tc    1060.21;
+    n     1.29665;
+    Tmin  420.0;
+    Tmax  689.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.58468 1.1317733 -0.00083467115 2.4684427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -123071.5;      // J/mol ideal gas
+    s_298     496.008;      // J/(mol K) absolute
+    vaporisation { dH_298 112401.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

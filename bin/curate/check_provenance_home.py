@@ -42,6 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from record_reader import Block, PROPERTY_BLOCKS, parse_file   # noqa: E402
+import catalogue
 from debt_registry import (PROVENANCE_OUTSIDE_BLOCK,         # noqa: E402
                            PROVENANCE_OUTSIDE_BLOCK_DEBT)    # waivers have ONE home
 
@@ -54,7 +55,7 @@ PINNED = PROVENANCE_OUTSIDE_BLOCK
 
 
 def files():
-    yield from sorted((ROOT / "data/standards/components").glob("*.dat"))
+    yield from catalogue.paths()
     for base in ("tutorials", "data/curation"):
         yield from sorted((ROOT / base).glob("**/constant/components/*.dat"))
 

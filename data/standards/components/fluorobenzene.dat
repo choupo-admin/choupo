@@ -81,6 +81,7 @@ groups
 {
     unifac ( { group ACH; count 5; } { group ACF; count 1; } );
     joback ( { group arCH; count 5; } { group arC; count 1; } { group F; count 1; } );
+    unifacDortmund ( { group ACH; count 5; } { group ACF; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

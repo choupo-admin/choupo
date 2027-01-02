@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cetyl palmitate  (C32H64O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cetylPalmitate;
+formula     C32H64O2;
+CAS         540-10-3;
+InChIKey    PXDJXZJSCPSGGI-UHFFFAOYSA-N;
+MW          480.862;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1104.4763 -0.92361584 0.0002931287);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5881562  0.00115289  0);
+    Trange        (330.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.068163;
+        B     2442.7815;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5337626;
+        D     -0.00100277;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.075079025;
+    B     0;
+    Tc    1153.85;
+    n     2.92702;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-115.72464 3.4757048 -0.0021027851 5.0038531e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1013835.5;      // J/mol ideal gas
+    s_298     1455.523;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 29; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecyl hexadecanoate" "palmityl palmitate" "hexadecyl palmitate" "hexadecanoic acid, hexadecyl ester" "cetin" "n-hexadecyl hexadecanoate" "palmitic acid palmityl ester" "hexadecanyl hexadecanoate" "palmitic acid, hexadecyl ester" "we(16:0/16:0)" "n-hexadecanyl palmitate" "cetyl palmitate (nf)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

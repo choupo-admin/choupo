@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethanolamine formate  (C5H13NO4, CAS 68391-54-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethanolamineFormate;
+formula     C5H13NO4;
+CAS         68391-54-8;
+InChIKey    BOZAGLYGUSSJHG-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          151.162;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 3; } { group OH; count 2; } { group CH2NH; count 1; } { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 2; } { group CH2NH; count 1; } { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group OH; count 2; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxyethylamino)ethanol;methanoic acid" "formic acid, compd. with 2,2'-iminobis(ethanol) (1:1)" "formic acid, compound with 2,2'-iminobis(ethanol) (1:1)" "formic acid compd. with 2,2'-iminobis[ethanol] (1:1)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

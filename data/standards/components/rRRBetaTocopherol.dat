@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R,R,R)-.beta.-tocopherol  (C28H48O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rRRBetaTocopherol;
+formula     C28H48O2;
+InChIKey    WGVKWNUPNGFDFJ-DQCZWYHMSA-N;
+MW          416.690;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1263.752 -1.0482357 0.00032828127);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8176535  -0.00016081  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.063021489;
+    B     0;
+    Tc    1153.85;
+    n     2.59092;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

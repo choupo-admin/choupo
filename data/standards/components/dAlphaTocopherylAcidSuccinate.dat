@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-.alpha.-tocopheryl acid succinate  (C33H54O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dAlphaTocopherylAcidSuccinate;
+formula     C33H54O5;
+InChIKey    IELOKBJPULMYRW-NJQVLOCASA-N;
+MW          530.790;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1421.9928 -1.3750551 0.00048284294);
+    Trange        (380.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0676642  -0.0002643  0);
+    Trange        (380.0  550.0);
+}
+surfaceTension
+{
+    A     0.078317012;
+    B     0;
+    Tc    1153.85;
+    n     3.22387;
+    Tmin  380.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-100.68384 3.4466949 -0.0021601354 5.3164866e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

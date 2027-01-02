@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-5-(p-terphenyl-4-yl)oxazole  (C27H19NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl5PTerphenyl4YlOxazole;
+formula     C27H19NO;
+InChIKey    PXLLILWYUMSXHX-UHFFFAOYSA-N;
+MW          373.455;      // g/mol
+surfaceTension
+{
+    A     0.081550332;
+    B     0;
+    Tc    1153.85;
+    n     2.4378;
+    Tmin  510.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

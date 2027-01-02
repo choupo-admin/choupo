@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-acenaphthenol  (C12H10O, CAS 6306-07-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Acenaphthenol;
+formula     C12H10O;
+CAS         6306-07-6;
+InChIKey    MXUCIEHYJYRTLT-UHFFFAOYSA-N;
+MW          170.211;      // g/mol
+Tc          845.52;      // K
+Pc          37.777;      // bar
+omega       0.9308;      // -
+Tb          624.43;      // K
+HvapTb      63966.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-84.6 1.1367 -0.00095984 3.274e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-dihydroacenaphthylen-1-ol" "acenaphthenol" "acenaphthenol-1" "1-hydroxyacenaphthene" "7-acenaphthenol" "acenaphthen-1-ol" "acenaphthene-1-ol" "1-acenaphthalenol" "1-acenaphthylenol,2-dihydro-" "1,2-dihydro-1-acenaphthylenol" "mxuciehyjyrtlt-uhfffaoysa-" "1-acenaphthylenol, 1,2-dihydro- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   40380.0;      // J/mol ideal-gas
+    s_298     336.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=185990.0"; }
+}

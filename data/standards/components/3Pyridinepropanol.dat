@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-(3-hydroxypropyl)-  (C8H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Pyridinepropanol;
+formula     C8H11NO;
+CAS         2859-67-8;
+InChIKey    ZUGAIMFLQLPTKB-UHFFFAOYSA-N;
+MW          137.182;      // g/mol
+Tc          741.58;      // K
+Pc          40.986;      // bar
+omega       0.8745;      // -
+Tb          540.71;      // K
+HvapTb      60049.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7347522  2084.5904  -99.9054);
+    Trange        (200.0  560.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1394.3899 -1.257058 0.00043811639);
+    Trange        (200.0  540.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.074793  0.00186696  0);
+    Trange        (200.0  540.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.480045;
+        B     3551.1616;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  540.7;
+    }
+}
+surfaceTension
+{
+    A     0.067428229;
+    B     0;
+    Tc    831.86;
+    n     1.10905;
+    Tmin  200.0;
+    Tmax  540.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.661709 0.7906642 -0.00054038271 1.4770261e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -86559.5;      // J/mol ideal gas
+    s_298     461.175;      // J/(mol K) absolute
+    vaporisation { dH_298 79878.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group OH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 2; } { group ACCH2; count 1; } { group OH_p; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group OH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-pyridin-3-ylpropan-1-ol" "3-(3-hydroxypropyl)pyridine" "3-propanolpyridine" "3-(3-pyridyl)-1-propanol" "3-(3-pyridyl)propanol" "3-(3-pyridyl)propan-1-ol" "3-(pyridin-3-yl)propan-1-ol" "3-pyridin-3-yl-propan-1-ol" "3-piperidine-3-ylpropan-1-ol;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

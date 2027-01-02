@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dinaphtho[8,1,2-abc:8',1',2'-jkl]coronene  (C36H16, CAS 190-47-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dinaphtho812Abc812JklCoronene;
+formula     C36H16;
+CAS         190-47-6;
+InChIKey    OPFDXHGXFJIUOF-UHFFFAOYSA-N;
+MW          448.524;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-237.17 3.1484 -0.00325724 1.3076e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 16; } { group AC; count 20; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 20; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 20; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dinaphtho(8,1,2-abc:8',1',2'-jkl)coronene" "dinaphtho[8,1,2-abc:8a'a inverted exclamation marka'a ,1a'a inverted exclamation marka'a ,2a'a inverted exclamation marka'a -jkl]coronene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

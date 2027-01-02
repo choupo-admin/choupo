@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: prallethrin  (C19H24O3, CAS 23031-36-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        prallethrin;
+formula     C19H24O3;
+CAS         23031-36-9;
+InChIKey    SMKRKQBMYOFFMU-UHFFFAOYSA-N;
+MW          300.398;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.099 1.8583 -0.00137583 4.4719e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } { group C; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } { group CH_C; count 1; } { group C=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } { group CHtripleC; count 1; } { group C=C; count 1; } { group COO; count 1; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dC_ring; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2-methyl-4-oxidanylidene-3-prop-2-ynyl-cyclopent-2-en-1-yl) 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate" "rethrinpropargyl" "acetylene c permethrin" "agn-pc-00nc07" "cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2-methyl-1-propenyl)-, 2-methyl-4-oxo-3-(2-propynyl)-2-cyclopenten-1-yl ester" "m366" "(rs)-2-methyl-4-oxo-3-prop-2-ynylcyclopent-2-enyl (1rs,3rs;1rs,3sr)-2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropanecarboxylate" "[(1s)-2-methyl-4-oxo-3-prop-2-ynylcyclopent-2-en-1-yl] (1r)-2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate" "2,2-dimethyl-3-(2-methyl-1-propen-1-yl)cyclopropanecarboxylic acid 2-methyl-4-oxo-3-(2-propyn-1-yl)-2-cyclopenten-1-yl ester" "2-methyl-4-oxo-3-(prop-2-yn-1-yl)cyclopent-2-en-1-yl (1s,3r)-2,2-dimethyl-3-(2-methylprop-1-en-1-yl)cyclopropanecarboxylate" "2-methyl-4-oxo-3-prop-2-yn-1-ylcyclopent-2-en-1-yl 2,2-dimethyl-3-(2-methylprop-1-en-1-yl)cyclopropanecarboxylate" "trans-( inverted exclamation marka)-4-hydroxy-3-methyl-2-(2-propynyl)-2-cyclopenten-1-one 2,2-dimethyl-3-(2-methylpropenyl)cyclopropanecarboxylate, (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -348460.0;      // J/mol ideal-gas
+    s_298     621.76;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=57970.0"; }
+}

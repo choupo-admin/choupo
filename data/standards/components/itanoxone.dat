@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Itanoxone  (C17H13ClO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        itanoxone;
+formula     C17H13ClO3;
+InChIKey    HJWLWNLAIBFKDO-UHFFFAOYSA-N;
+MW          300.738;      // g/mol
+Tc          900.58;      // K
+Pc          23.657;      // bar
+omega       1.1535;      // -
+Tb          703.02;      // K
+HvapTb      77176.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4973742  2473.513  -152.33);
+    Trange        (200.0  723.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8481546  0.00108628  0);
+    Trange        (200.0  703.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8381442;
+        D     -0.00018684;
+        E     0;
+        Tmin  200.0;
+        Tmax  703.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.811119 1.5602529 -0.0011985231 3.7019655e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

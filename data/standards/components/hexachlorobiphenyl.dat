@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexachlorobiphenyl  (C12H4Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexachlorobiphenyl;
+formula     C12H4Cl6;
+InChIKey    RUEIBQJFGMERJD-UHFFFAOYSA-N;
+MW          360.864;      // g/mol
+Tc          965.47;      // K
+Pc          24.507;      // bar
+omega       0.7349;      // -
+Tb          717.02;      // K
+HvapTb      59204.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6693375  2231.4046  -107.946);
+    Trange        (200.0  737.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1601162;
+        D     -0.00025489;
+        E     0;
+        Tmin  200.0;
+        Tmax  717.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.87026473 1.2175271 -0.0011247391 4.0730134e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

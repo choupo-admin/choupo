@@ -1,0 +1,291 @@
+// [imported] origin "data/standards/components/acetonitrile.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetonitrile  (CAS 75-05-8)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
+\*---------------------------------------------------------------------------*/
+
+name        acetonitrile;
+CAS         75-05-8;
+formula     C2H3N;      // counted from the ChemSep v8.3 structure formula "CH3CN" (derived 2026-09-03; reproduces MW to 0.003 %)
+reviewStatus interim;
+MW          41.05192;      // kg/kmol [origin=ChemSep v8.3]
+Tc          545.5;      // K [origin=ChemSep v8.3]
+Pc          48.3;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.337886;      // [-] [origin=ChemSep v8.3]
+Tb          354.75;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   74040;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     243.29;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  33.15 kJ/mol = 33.05 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 229.32-545.5 K)
+    //  + 0.10 from it to the ideal gas, Psat (T dB/dT - B), Psat 1.216e+04 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1016/j.jct.2011.09.022,
+    //  doi:10.1021/je025660t,
+    //  doi:10.1021/je034144f
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   33150;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value 40255; tolerance 994; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (4.626137191  1582.265086  -12.319);
+    Trange        (329.17  478.94);
+}
+
+Vliq        5.28577e-05;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      31061.5;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (41.003  -679.99  4.670244721  0.00010104  -4.1014e-08);
+    Trange        (100  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (78.687  635.92  -5.160455279  0.02389  -1.7421e-05);
+    Trange        (229.32  354.75);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -31.531;
+        B     1522.1;
+        C     3.3306;
+        D     -5.9061e-06;
+        E     2;
+        Tmin  229.32;
+        Tmax  436.4;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0.18265;
+        B     8401.9;
+        C     -103.1;
+        D     0.40559;
+        E     -0.00056286;
+        Tmin  229.32;
+        Tmax  383.15;
+    }
+}
+solubilityParameter 24050;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Acetonitrile";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+surfaceTension
+{
+    A     0.05281450543;
+    B     0;
+    Tc    545.5;
+    n     0.7839813499;
+    Tmin  278.15;
+    Tmax  313.15;
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (1 CH3CN), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   1.8701;
+    q   1.7240;
+}
+
+groups
+{
+    unifac ( { group CH3CN; count 1; } );   // derived from structure CC#N by bin/curate/unifac_groups.py
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row N01 "Acetonitrile":
+//  delta_d = 7.50, delta_p = 8.8, delta_h = 3.0 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    15341.1;        // Pa^0.5   = 7.50 (cal/cm3)^0.5, Table I row N01
+    dP    18000.2;        // Pa^0.5   = 8.8
+    dH    6136.4;        // Pa^0.5   = 3.0
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 1.8701, q = sum nu_k Q_k = 1.7240 over the record's unifac groups (1 CH3CN)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    unifacGroups
+    {
+        origin        definition;
+        method        "cut from the molecular structure CC#N (atom count reproduces the record's formula) into 1 CH3CN by the rules of bin/curate/unifac_groups.py; no table of decompositions was consulted";
+        citation      "Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (the subgroup definitions, data/standards/parameters/UNIFAC/groups.dat)";
+        reviewStatus  interim;
+    }
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row N01 (Acetonitrile); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row N01; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 2.346204;
+        Trange        (278.15 313.15);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1007/s10765-009-0581-7"; articleSha256 "c5112427a030412c1eeef55ae210eb54de0a8d826e64e433df28f4bac6bc7ce9"; pointsKept 8; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2010.09.003"; articleSha256 "af418740f9a2d90df5f9d6a0d4a77d4cc8515bbe7418ea29d132ffd168209ad3"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2013.02.021"; articleSha256 "88b252e347c16cc941d4aa9f733d001f82bdc76cb699c0e16e116ecd19caf5ca"; pointsKept 5; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2013.12.009"; articleSha256 "2b8e0c2bc13c08ad28c344eed11c7a2c2b09cd9c8d571331b46eb13bf5305762"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je050519g"; articleSha256 "34f63043a57a854ef49d720f1fe02e2067b14e70edc25747ae33150b979ddf22"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je1001329"; articleSha256 "2f3c50c0936e840296bf1eb65b4e3beaf43b0bd482044fb1706c65f532fbb546"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je101146f"; articleSha256 "a1be5489727ab153a89c83efefa326caa5f776fd3af02ab79c6ff3b64a342226"; pointsKept 5; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     7;
+            pointsKept  26;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     1.202450;
+            max_pct     2.346204;
+        }
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (33.05 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.10 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+    }
+}
+
+cosmo
+{
+    LVPP-HFTZVP-2018
+    {
+        model       COSMOSAC;
+        variant     "LVPP-HFTZVP-2018";
+        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
+        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file ACETONITRILE.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey WEVYAHXRMPXWCK-UHFFFAOYSA-N (full match); formula C2H3N; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
+        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
+        licence     MIT;
+        installed   true;
+        area        82.194744;   // sum of the profile below; GAMESS prints 82.19
+        volume      63.67;
+        sigmaProfile  (
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     1.461990     8.004739     7.152644
+               4.254735     7.926518     5.914915     7.030180     5.278380     0.823586
+               0.000000     1.026956     4.685845     1.402440     0.224824     1.370201
+               1.418869     1.028587     1.873361     2.014247     4.308885     1.651648
+               4.885255     1.366286     3.518465     1.556257     1.852326     0.162605
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000
+        );
+    }
+}

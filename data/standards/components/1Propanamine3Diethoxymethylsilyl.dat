@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propanamine, 3-(diethoxymethylsilyl)-  (C8H21NO2Si, CAS 3179-76-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Propanamine3Diethoxymethylsilyl;
+formula     C8H21NO2Si;
+CAS         3179-76-8;
+InChIKey    HXLAEGYMDGUSBD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          191.346;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2O; count 2; } { group CH2NH2; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[diethoxy(methyl)silyl]propan-1-amine" "3-(diethoxymethylsilyl)propylamine" "3-aminopropyl(diethoxy)methylsilane" "3-aminopropyl-methyl-diethoxysilane" "gamma-aminopropylmethyldiethoxysilane" "propylamine, 3-(diethoxymethylsilyl)-" "(3-aminopropyl)diethoxymethylsilane" "silane, (3-aminopropyl)diethoxymethyl-" "aminopropylmethyldiethoxy silane" "3-aminopropylmethyldiethoxysilane" "3-aminopropylmethyl diethoxysilane" "l369" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

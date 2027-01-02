@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-Arabinose oxime  (C5H11NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lArabinoseOxime;
+formula     C5H11NO5;
+InChIKey    OKDOWAAKOUUJPX-VAYJURFESA-N;
+MW          165.145;      // g/mol
+Tb          733.06;      // K
+HvapTb      70922.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9696647  2279.3214  -158.051);
+    Trange        (420.0  753.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2262.2714 -3.0310962 0.0012783126);
+    Trange        (420.0  733.1);
+}
+surfaceTension
+{
+    A     0.13116667;
+    B     0;
+    Tc    1127.79;
+    n     2.46221;
+    Tmin  420.0;
+    Tmax  733.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.694801 0.57547377 -0.0002266003 -5.3588705e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-((dibutylamino)thioxomethyl)-2-thiophenecarboxamide  (C14H22N2OS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nDibutylaminoThioxomethyl2Thiophenecarboxamide;
+formula     C14H22N2OS2;
+InChIKey    RXBVDJIFHKGLAJ-UHFFFAOYSA-N;
+MW          298.463;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1517.3103 -1.4887577 0.00052993485);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0193003  0.00101842  0);
+    Trange        (370.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5223152;
+        D     -0.00085309;
+        E     0;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079867313;
+    B     0;
+    Tc    1153.85;
+    n     2.60179;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

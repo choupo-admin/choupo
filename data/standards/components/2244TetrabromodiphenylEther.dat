@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',4,4'-tetrabromodiphenyl ether  (C12H6Br4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2244TetrabromodiphenylEther;
+formula     C12H6Br4O;
+InChIKey    XYBSIYMGXVUVGY-UHFFFAOYSA-N;
+MW          485.795;      // g/mol
+Tc          922.24;      // K
+Pc          43.916;      // bar
+omega       1.0275;      // -
+Tb          682.27;      // K
+HvapTb      66701.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2763809  2436.7769  -111.685);
+    Trange        (360.0  702.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.275985;
+        B     2974.3174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  682.3;
+    }
+}
+surfaceTension
+{
+    A     0.087328727;
+    B     0;
+    Tc    1049.65;
+    n     2.11023;
+    Tmin  360.0;
+    Tmax  682.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.547565 1.1344603 -0.0010072694 3.5066374e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

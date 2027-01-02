@@ -28,6 +28,10 @@ License
 
 /// <reference types="vite/client" />
 
+declare module "virtual:component-records" {
+  const bodies: string[];
+  export default bodies;
+}
 declare module "virtual:local-component-catalogue" {
   const bodies: string[];
   export default bodies;

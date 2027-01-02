@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,7,8-pentachlorodibenzo[b,e][1,4]dioxin  (C12H3Cl5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12478PentachlorodibenzoBE14Dioxin;
+formula     C12H3Cl5O2;
+InChIKey    QUPLGUUISJOUPJ-UHFFFAOYSA-N;
+MW          356.404;      // g/mol
+Tc          936.42;      // K
+Pc          28.354;      // bar
+omega       0.9022;      // -
+Tb          702.97;      // K
+HvapTb      58416.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6399488  2139.0305  -114.396);
+    Trange        (200.0  723.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1526004;
+        D     -0.00027243;
+        E     0;
+        Tmin  200.0;
+        Tmax  703.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

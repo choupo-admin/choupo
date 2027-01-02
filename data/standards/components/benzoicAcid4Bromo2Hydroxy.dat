@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-bromo-2-hydroxy-  (C7H5BrO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Bromo2Hydroxy;
+formula     C7H5BrO3;
+InChIKey    FYAKLZKQJDBBKW-UHFFFAOYSA-N;
+MW          217.018;      // g/mol
+Tc          820.79;      // K
+Pc          62.294;      // bar
+omega       1.0729;      // -
+Tb          597.24;      // K
+HvapTb      66904.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7304961  2278.5678  -114.986);
+    Trange        (200.0  617.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2161.9136 -1.7865483 0.00057211204);
+    Trange        (200.0  597.2);
+}
+surfaceTension
+{
+    A     0.072736881;
+    B     0;
+    Tc    918.84;
+    n     1.04466;
+    Tmin  200.0;
+    Tmax  597.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446971.0;      // J/mol ideal gas
+    s_298     403.075;      // J/(mol K) absolute
+    vaporisation { dH_298 92469.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

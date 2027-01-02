@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonanohydroxamic acid, 9-ureido-  (C10H21N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonanohydroxamicAcid9Ureido;
+formula     C10H21N3O3;
+InChIKey    AKDMXOHUOLQRBL-UHFFFAOYSA-N;
+MW          231.296;      // g/mol
+Tc          859.73;      // K
+Pc          28.384;      // bar
+omega       1.7257;      // -
+Tb          693.99;      // K
+HvapTb      73710.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1864906  2186.4624  -171.013);
+    Trange        (200.0  714.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-mercapto-  (C4H5N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Mercapto;
+formula     C4H5N3S;
+InChIKey    GFVZMGHCWGEFQF-UHFFFAOYSA-N;
+MW          127.165;      // g/mol
+Tb          676.88;      // K
+HvapTb      67588.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2536903  2341.8617  -125.589);
+    Trange        (200.0  696.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.929941  0.00168201  0);
+    Trange        (200.0  676.9);
+}
+surfaceTension
+{
+    A     0.097378806;
+    B     0;
+    Tc    1041.35;
+    n     1.70604;
+    Tmin  200.0;
+    Tmax  676.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Bromopropyne  (C3H3Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propyne1Bromo;
+formula     C3H3Br;
+CAS         2003-82-9;
+InChIKey    XXFUZSHTIOFGNV-UHFFFAOYSA-N;
+MW          118.961;      // g/mol
+Tb          338.51;      // K
+HvapTb      31513.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1640371  1203.7117  -49.0352);
+    Trange        (200.0  358.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5194558  0.00083288  0);
+    Trange        (200.0  338.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.559046;
+        B     835.41296;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  338.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5629332;
+        D     -0.00242354;
+        E     0;
+        Tmin  200.0;
+        Tmax  338.5;
+    }
+}
+surfaceTension
+{
+    A     0.11604682;
+    B     0;
+    Tc    520.78;
+    n     1.76113;
+    Tmin  200.0;
+    Tmax  338.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.91 0.17722 -0.00011866 3.758e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   193380.0;      // J/mol ideal-gas
+    s_298     295.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group Br; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group Br; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tC; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylprop-1-yne" "1-bromoprop-1-yne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=191500.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

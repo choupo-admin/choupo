@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(4-methoxyphenyl)phosphine oxide  (C21H21O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris4MethoxyphenylPhosphineOxide;
+formula     C21H21O4P;
+InChIKey    KSTMQPBYFFFVFI-UHFFFAOYSA-N;
+MW          368.369;      // g/mol
+Tm          417.25;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2438551  0.00084899  0);
+    Trange        (417.2  550.0);
+}
+surfaceTension
+{
+    A     0.096804925;
+    B     0;
+    Tc    1153.85;
+    n     2.85653;
+    Tmin  417.2;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je050377q doi:10.1021/je100341q"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

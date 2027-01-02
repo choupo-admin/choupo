@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexyl isocyanate  (C7H11NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylIsocyanate;
+formula     C7H11NO;
+CAS         3173-53-3;
+InChIKey    KQWGXHWJMSMDJJ-UHFFFAOYSA-N;
+MW          125.171;      // g/mol
+Tc          649.65;      // K
+Pc          38.531;      // bar
+omega       0.3915;      // -
+Tb          437.86;      // K
+HvapTb      43276.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4803772  1698.2215  -58.3443);
+    Trange        (200.0  457.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1322.3012 -1.283303 0.00048904149);
+    Trange        (200.0  437.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9014869  0.00143343  0);
+    Trange        (200.0  437.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.167248;
+        B     1342.7296;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.502082;
+        D     -0.0018143;
+        E     0;
+        Tmin  200.0;
+        Tmax  437.9;
+    }
+}
+surfaceTension
+{
+    A     0.073923795;
+    B     0;
+    Tc    673.64;
+    n     1.42015;
+    Tmin  200.0;
+    Tmax  437.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.820553 0.67574554 -0.00044428956 1.1562363e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group dCd; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isocyanatocyclohexane" "cyclohexane, isocyanato-" "cyclohexylisocyanate" "isocyanato-cyclohexane" "isocyanic acid, cyclohexyl ester" "isocyanic acid cyclohexyl ester" "cyclohexanisocyanate" "chi" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

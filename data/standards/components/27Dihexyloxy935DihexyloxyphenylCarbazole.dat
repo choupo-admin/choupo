@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-dihexyloxy-9-(3,5-dihexyloxyphenyl)carbazole  (C42H61NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27Dihexyloxy935DihexyloxyphenylCarbazole;
+formula     C42H61NO4;
+InChIKey    SUWUCRUFNADCGH-UHFFFAOYSA-N;
+MW          643.953;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1356.4742 -1.308315 0.00046074305);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0214835  0.0004737  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.10759216;
+    B     0;
+    Tc    1153.85;
+    n     4.08135;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

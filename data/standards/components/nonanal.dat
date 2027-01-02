@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonanal  (C9H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonanal;
+formula     C9H18O;
+CAS         124-19-6;
+InChIKey    GYHFUZHODSMOHU-UHFFFAOYSA-N;
+MW          142.242;      // g/mol
+Tc          643.59;      // K
+Pc          24.801;      // bar
+omega       0.6050;      // -
+Tb          468.45;      // K
+HvapTb      46552.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.427802  1764.806  -69.3657);
+    Trange        (260.0  488.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1126.0565 -1.1329463 0.0004328802);
+    Trange        (260.0  468.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1780504  0.00177431  0);
+    Trange        (260.0  468.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.793317;
+        B     1574.4939;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  468.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4453556;
+        D     -0.00167097;
+        E     0;
+        Tmin  260.0;
+        Tmax  468.5;
+    }
+}
+surfaceTension
+{
+    A     0.055486962;
+    B     0;
+    Tc    720.70;
+    n     1.34163;
+    Tmin  260.0;
+    Tmax  468.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.107 0.83332 -0.0004588 9.38e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314670.0;      // J/mol ideal-gas
+    s_298     525.22;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pelargonaldehyde" "1-nonanal" "nonanaldehyde" "n-nonaldehyde" "nonaldehyde" "nonyl aldehyde" "n-nonanal" "nonylic aldehyde" "1-nonaldehyde" "aldehyde c-9" "nonylaldehyde" "nonanoic aldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0502344"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0502344"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-74620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

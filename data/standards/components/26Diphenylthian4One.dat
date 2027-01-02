@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydro-2,6-diphenyl-4H -thiopyran-4-one  (C17H16OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Diphenylthian4One;
+formula     C17H16OS;
+CAS         37014-01-0;
+InChIKey    PPJHHCQGZVIWAR-UHFFFAOYSA-N;
+MW          268.374;      // g/mol
+Tc          1029.07;      // K
+Pc          25.328;      // bar
+omega       0.6209;      // -
+Tb          749.65;      // K
+HvapTb      59700.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5234128  2230.0375  -115.707);
+    Trange        (200.0  769.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7337527  0.00112023  0);
+    Trange        (200.0  749.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.651989;
+        B     3595.6602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  749.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.124209;
+        D     0.0005322;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.7;
+    }
+}
+surfaceTension
+{
+    A     0.06623652;
+    B     0;
+    Tc    1153.32;
+    n     1.4421;
+    Tmin  200.0;
+    Tmax  749.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38768.5;      // J/mol ideal gas
+    s_298     579.246;      // J/(mol K) absolute
+    vaporisation { dH_298 117294.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-81.79 1.40271 -0.0007637 1.193e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2CO; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-diphenyl-thiacyclohexanone-4" "2,6-diphenyl-tetrahydro-thiopyran-4-one" "cis-2,6-diphenyl-4-tetrahydrothiopyranone" "2,6-diphenyltetrahydro-4h-thiopyran-4-one" "2,6-diphenyldihydro-2h-thiopyran-4(3h)-one" "4h-thiopyran-4-one,tetrahydro-2,6-diphenyl-" "4h-thiopyran-4-one, tetrahydro-, 2,6-diphenyl-(trans)" "2,6-diphenyl-1-thiacyclohexan-4-one;2,6-diphenyltetrahydrothiopyran-4-one; tetrahydro-2,6-diphenyl-4h-thiopyran-4-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

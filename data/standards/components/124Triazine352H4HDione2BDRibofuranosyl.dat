@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 2-(B-D-ribofuranosyl)-  (C8H11N3O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione2BDRibofuranosyl;
+formula     C8H11N3O6;
+InChIKey    WYXSYVWAUAUWLD-SHUUEZRQSA-N;
+MW          245.191;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (49.564396 0.75801399 -0.00035678262 2.0275062e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

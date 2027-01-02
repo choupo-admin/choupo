@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Phenylamino)-benzenesulfonic acid  (C12H11NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4PhenylaminoBenzenesulfonicAcid;
+formula     C12H11NO3S;
+InChIKey    HYKDWGUFDOYDGV-UHFFFAOYSA-N;
+MW          249.284;      // g/mol
+Tb          723.84;      // K
+HvapTb      75495.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.243331  2385.8922  -160.808);
+    Trange        (480.0  743.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

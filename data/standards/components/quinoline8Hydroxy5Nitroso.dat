@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-5-nitroso-  (C9H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy5Nitroso;
+formula     C9H6N2O2;
+InChIKey    RZWRYPGAUIOOMK-UHFFFAOYSA-N;
+MW          174.159;      // g/mol
+Tc          903.59;      // K
+Pc          51.832;      // bar
+omega       0.8928;      // -
+Tb          650.10;      // K
+HvapTb      66056.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3093295  2268.6208  -122.958);
+    Trange        (200.0  670.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1943078  0.00156583  0);
+    Trange        (200.0  650.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

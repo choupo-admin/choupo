@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Iodooctadecane  (C18H37I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodooctadecane;
+formula     C18H37I;
+CAS         629-93-6;
+InChIKey    ZNJOCVLVYVOUGB-UHFFFAOYSA-N;
+MW          380.398;      // g/mol
+Tc          833.08;      // K
+Pc          11.352;      // bar
+omega       0.8170;      // -
+Tb          664.07;      // K
+HvapTb      66343.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1436031  2178.886  -137.498);
+    Trange        (310.0  684.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1298.0111 -1.069301 0.00032783042);
+    Trange        (310.0  664.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1168188  0.00120765  0);
+    Trange        (310.0  664.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.435253;
+        B     2354.019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  664.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8011438;
+        D     -0.00073641;
+        E     0;
+        Tmin  310.0;
+        Tmax  664.1;
+    }
+}
+surfaceTension
+{
+    A     0.05332775;
+    B     0;
+    Tc    1021.64;
+    n     1.66032;
+    Tmin  310.0;
+    Tmax  664.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.954215 2.0344702 -0.0012713174 3.2119015e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -339244.5;      // J/mol ideal gas
+    s_298     920.445;      // J/(mol K) absolute
+    vaporisation { dH_298 109592.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 17; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanyloctadecane" "octadecyl iodide" "octadecane, 1-iodo-" "stearyl iodide" "iodooctadecane" "u365" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

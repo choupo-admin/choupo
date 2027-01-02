@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-tetracosafluoro-12-iodo-2-(trifluoromethyl)dodecane  (C13F27I, CAS 3248-61-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111233445566778899101011111212Tetracosafluoro12Iodo2Trifluor;
+formula     C13F27I;
+CAS         3248-61-1;
+InChIKey    UHFPYSDLCDSLDC-UHFFFAOYSA-N;
+MW          796.0044;      // g/mol
+Tc          653.33;      // K
+Pc          8.372;      // bar
+omega       0.7079;      // -
+Tb          528.48;      // K
+HvapTb      14998.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-150.93 3.2318 -0.003441 1.2693e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 2; } { group CF2; count 10; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 2; } { group CF2; count 10; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 13; } { group F; count 27; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-tetracosakis(fluoranyl)-12-iodanyl-2-(trifluoromethyl)dodecane" "dodecane, 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-tetracosafluoro-12-iodo-2-(trifluoromethyl)-" "dodecane, tetracosafluoro-1-iodo-11-(trifluoromethyl)-" "dodecane,tetracosafluoro-1-iodo-11-(trifluoromethyl)- (7ci,8ci)" "dodecane,1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-tetracosafluoro-12-iodo-2-(trifluoromethyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5643500.0;      // J/mol ideal-gas
+    s_298     1068.54;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-5106250.0"; }
+}

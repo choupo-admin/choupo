@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,6-pentachloronaphthalene  (C10H3Cl5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12346Pentachloronaphthalene;
+formula     C10H3Cl5;
+InChIKey    BAOLNVSMVTYGDA-UHFFFAOYSA-N;
+MW          300.384;      // g/mol
+Tc          927.35;      // K
+Pc          28.843;      // bar
+omega       0.6437;      // -
+Tb          671.03;      // K
+HvapTb      57532.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8461766  2209.9942  -95.5814);
+    Trange        (200.0  691.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1272714;
+        D     -0.00040018;
+        E     0;
+        Tmin  200.0;
+        Tmax  671.0;
+    }
+}
+surfaceTension
+{
+    A     0.076179933;
+    B     0;
+    Tc    1032.36;
+    n     1.75445;
+    Tmin  200.0;
+    Tmax  671.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.6673622 1.0171023 -0.00095801261 3.5222933e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

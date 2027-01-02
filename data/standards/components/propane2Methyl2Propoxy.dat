@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-propoxypropane  (C7H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane2Methyl2Propoxy;
+formula     C7H16O;
+CAS         29072-93-3;
+InChIKey    FITVQUMLGWRKKG-UHFFFAOYSA-N;
+MW          116.204;      // g/mol
+Tc          547.04;      // K
+Pc          28.054;      // bar
+omega       0.3321;      // -
+Tb          374.03;      // K
+HvapTb      33048.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8465257  1195.4842  -62.7677);
+    Trange        (200.0  394.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1151.0105 -1.5494905 0.00078314398);
+    Trange        (200.0  374.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9568292  0.00183344  0);
+    Trange        (200.0  374.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.104694;
+        B     1050.4619;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  374.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.494629;
+        D     -0.00232665;
+        E     0;
+        Tmin  200.0;
+        Tmax  374.0;
+    }
+}
+surfaceTension
+{
+    A     0.079471445;
+    B     0;
+    Tc    575.42;
+    n     1.84435;
+    Tmin  200.0;
+    Tmax  374.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.333309 0.81160358 -0.00048711186 1.1608785e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -358261.5;      // J/mol ideal gas
+    s_298     426.382;      // J/(mol K) absolute
+    vaporisation { dH_298 36721.1; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-propoxy-propane" "2-methyl-2-propoxypropane" "propyl tert-butyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

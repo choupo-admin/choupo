@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7H-Dibenzo[c,g]carbazole  (C20H13N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7HDibenzoCGCarbazole;
+formula     C20H13N;
+InChIKey    STJXCDGCXVZHDU-UHFFFAOYSA-N;
+MW          267.331;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8629969  0.00071527  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.075488504;
+    B     0;
+    Tc    1153.85;
+    n     2.00118;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tricyclopentylmethane  (C16H28)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111Methanetriyltricyclopentane;
+formula     C16H28;
+CAS         3752-92-9;
+InChIKey    NOTANCVPTDLROZ-UHFFFAOYSA-N;
+MW          220.400;      // g/mol
+Tc          811.94;      // K
+Pc          20.549;      // bar
+omega       0.4547;      // -
+Tb          585.42;      // K
+HvapTb      53475.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9767806  1934.8358  -98.1878);
+    Trange        (200.0  605.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1145.926 -0.79405386 0.00022108833);
+    Trange        (200.0  585.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5015752  0.00150113  0);
+    Trange        (200.0  585.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.218431;
+        B     2979.2749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8930496;
+        D     -0.00066667;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+surfaceTension
+{
+    A     0.053317806;
+    B     0;
+    Tc    900.65;
+    n     1.27584;
+    Tmin  200.0;
+    Tmax  585.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-194.79 1.9248 -0.001232 2.972e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -197410.0;      // J/mol ideal-gas
+    s_298     618.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group c-CH2; count 12; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dicyclopentylmethylcyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=191050.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

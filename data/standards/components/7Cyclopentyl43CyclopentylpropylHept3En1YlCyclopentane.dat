@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-dicyclopentyl-4-(3-cyclopentylpropyl)-3-heptene  (C25H44)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Cyclopentyl43CyclopentylpropylHept3En1YlCyclopentane;
+formula     C25H44;
+CAS         66374-93-4;
+InChIKey    CNULMYGHHREGAN-UHFFFAOYSA-N;
+MW          344.627;      // g/mol
+Tc          913.35;      // K
+Pc          10.957;      // bar
+omega       0.7554;      // -
+Tb          725.45;      // K
+HvapTb      67822.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8086314  2148.4724  -160.498);
+    Trange        (200.0  745.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1135.6532 -0.84967462 0.00024368231);
+    Trange        (200.0  725.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1744364  0.00105095  0);
+    Trange        (200.0  725.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.499638;
+        B     3298.926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  725.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7657722;
+        D     -0.00059229;
+        E     0;
+        Tmin  200.0;
+        Tmax  725.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-215.162 2.7938 -0.0018045 4.54e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -270460.0;      // J/mol ideal-gas
+    s_298     967.81;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 20; } { group CH; count 3; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH=C; count 1; } { group c-CH2; count 12; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[7-cyclopentyl-4-(3-cyclopentylpropyl)hept-3-enyl]cyclopentane" "cyclopentane,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis-" "cyclopentane,1,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=340940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -54,10 +54,11 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { Box, Button, Code, Stack, Text } from "@mantine/core";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { rawRecordFor } from "../../case/catalogue.js";
 import { readComponentRecord } from "../../case/componentRecord.js";
+import { packagedRecord } from "../../case/componentPackages.js";
 import { ComponentInspector } from "./ComponentInspector.js";
 
 /** The component name carried by the tab's URL, or "" when absent. */
@@ -70,11 +71,22 @@ export function ComponentTab() {
     () => (typeof window === "undefined" ? "" : componentTabName(window.location.search)),
     [],
   );
+  //  A record the page does not carry is fetched, one at a time.
+  const [predicted, setPredicted] = useState<string | null>(null);
+  const [looking, setLooking] = useState(() => !!name && !rawRecordFor(name));
+  useEffect(() => {
+    if (!looking) return;
+    let live = true;
+    packagedRecord(name).then((raw) => { if (live) setPredicted(raw); }, () => { /* refused below */ })
+      .finally(() => { if (live) setLooking(false); });
+    return () => { live = false; };
+  }, [name, looking]);
   const record = useMemo(() => {
-    const raw = name ? rawRecordFor(name) : null;
+    const raw = name ? rawRecordFor(name) ?? predicted : null;
     return raw ? readComponentRecord(raw) : null;
-  }, [name]);
+  }, [name, predicted]);
 
+  if (!record && looking) return <Text size="sm" c="dimmed" p={24}>looking for {name}…</Text>;
   if (!record) {
     return (
       <Box style={{ padding: 24, maxWidth: 640 }}>

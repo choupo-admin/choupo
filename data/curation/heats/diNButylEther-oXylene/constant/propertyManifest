@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/diNButylEther.dat"
+        {
+            type          imported;
+            sha256        "a1dc949a464c29ab6df08d286b4fc00a6eb36c7bfdc1100c11496013d02a0614";
+            computationalSha256 "e48b4384426f3722ffe10e8a79e7c1a92e17c5afa1b6187b396f19dfd0a380ea";
+            origin        "data/standards/components/diNButylEther.dat";
+            originSha256  "e11e52e23917951eeecc516772f46a7995bcafa742d15b130916d59298b1672a";
+            release       Choupo-2608;
+        }
+        "components/oXylene.dat"
+        {
+            type          imported;
+            sha256        "262ccc15d288c6c1e195bcdf417e8b3004e456570f4b5f278d833b42bc194875";
+            computationalSha256 "0498db872a7658e3e7551a1537872f84bc01c04f2d89ba5b03540ba3bdf6e619";
+            origin        "data/standards/components/oXylene.dat";
+            originSha256  "08cbcc41a53d7d82f20bfda61234403b631fff6353663ced5bf43cf5f5540d89";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/diNButylEther-oXylene.dat"
+        {
+            type          imported;
+            sha256        "ac82d19d224bfe8a88501359955d50bcf308618e32573f956ddc717f35948815";
+            computationalSha256 "73deeadf086c4e1151c482fc6ddf1ecdab00b4a79dc540d2698335c29f8fb573";
+            origin        "data/standards/parameters/NRTL/diNButylEther-oXylene.dat";
+            originSha256  "32824ac98db2a69a2c1b7a7b6321d1b7fcd278a5c64f5ac3e26c0c0be665b442";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/diNButylEther-oXylene.dat"
+        {
+            type          imported;
+            sha256        "f90231b5c342dc36f16c1bf41d779d5e389063a507a7ac8a6bff59075a3d7abf";
+            computationalSha256 "e71c47ad6f20a634d40d26711dced24cbe32d1c10c59977ef1bbf96c980d82f7";
+            origin        "data/standards/parameters/UNIQUAC/diNButylEther-oXylene.dat";
+            originSha256  "7f2fd952513d10963dad1d8d46a1ea8ce6c4f165ed827cee4d3c5083ff8cd542";
+            release       Choupo-2608;
+        }
+    }
+}

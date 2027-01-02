@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: agn-pc-030p96  (C14H24O8, CAS 72829-16-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agnPc030p96;
+formula     C14H24O8;
+CAS         72829-16-4;
+InChIKey    SGYWYFVTGBVUJD-UHFFFAOYSA-N;
+MW          320.338;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.984 1.63184 -0.0010976 2.716e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group C; count 2; } { group CH=CH; count 1; } { group OH; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group C; count 2; } { group CH=CH; count 1; } { group OH_p; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group C; count 2; } { group dCH; count 2; } { group OH; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis[2-(hydroxymethyl)-2-methyl-3-oxidanyl-propyl] but-2-enedioate" "2-butenedioic acid (2z)-, bis[3-hydroxy-2-(hydroxymethyl)-2-methylpropyl] ester" "bis[3-hydroxy-2-(hydroxymethyl)-2-methylpropyl] (z)-but-2-enedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1476050.0;      // J/mol ideal-gas
+    s_298     923.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1015120.0"; }
+}

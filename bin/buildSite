@@ -258,6 +258,9 @@ try:
         "runnableCases": "{:,}".format(inv["tutorials"]["runnableCases"]),
         "unitOperations": "{:,}".format(inv["engine"]["unitOperations"]),
         "components": "{:,}".format(inv["catalogue"]["components"]),
+        #  one figure for the catalogue, to the nearest thousand
+        "compounds": "{:,}".format(round(inv["catalogue"]["componentsWithProperties"], -3)),
+        "forDistillation": "{:,}".format(inv["catalogue"]["componentsForDistillation"]),
         "aqueousSpecies": "{:,}".format(inv["catalogue"]["aqueousSpecies"]),
         "mixtureParameterRecords": "{:,}".format(inv["totals"]["mixtureParameterRecords"]),
     }

@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-2-propene  (C3H5Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromopropene;
+formula     C3H5Br;
+CAS         557-93-7;
+InChIKey    PHMRPWPDDRGGGF-UHFFFAOYSA-N;
+MW          120.977;      // g/mol
+Tc          508.57;      // K
+Pc          51.757;      // bar
+omega       0.2329;      // -
+Tb          320.45;      // K
+HvapTb      28818.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.078393  1131.4964  -42.6228);
+    Trange        (200.0  340.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1940.2088 -2.2687878 0.0010458634);
+    Trange        (200.0  320.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.336254;
+        B     734.16565;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  320.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.650879;
+        D     -0.00233655;
+        E     0;
+        Tmin  200.0;
+        Tmax  320.4;
+    }
+}
+surfaceTension
+{
+    A     0.10024512;
+    B     0;
+    Tc    508.57;
+    n     1.64487;
+    Tmin  200.0;
+    Tmax  320.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.936042 0.38747797 -0.0002999835 9.8403548e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   34101.5;      // J/mol ideal gas
+    s_298     295.567;      // J/(mol K) absolute
+    vaporisation { dH_298 34068.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylprop-1-ene" "isopropenyl bromide" "2-bromo-1-propene" "1-propene, 2-bromo-" "propene, 2-bromo-" "2-bromopropylene" "isopropylene bromide" "2-bromoprop-1-ene" "alpha-methylvinyl bromide" ".alpha.-methylvinyl bromide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

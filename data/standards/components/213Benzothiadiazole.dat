@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,1,3-benzothiadiazole  (C6H4N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        213Benzothiadiazole;
+formula     C6H4N2S;
+InChIKey    PDQRQJVPEFGVRK-UHFFFAOYSA-N;
+MW          136.172;      // g/mol
+Tc          847.37;      // K
+Pc          60.750;      // bar
+omega       0.4294;      // -
+Tb          555.06;      // K
+HvapTb      56312.1;      // J/mol
+Tm          316.96;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5606301  2173.1619  -77.9597);
+    Trange        (317.0  575.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1618.3555 -1.518193 0.00052816905);
+    Trange        (317.0  555.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9391571  0.00143167  0);
+    Trange        (317.0  555.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.756135;
+        B     2280.8289;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.0;
+        Tmax  555.1;
+    }
+}
+surfaceTension
+{
+    A     0.069903572;
+    B     0;
+    Tc    853.94;
+    n     1.12627;
+    Tmin  317.0;
+    Tmax  555.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.02.005"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

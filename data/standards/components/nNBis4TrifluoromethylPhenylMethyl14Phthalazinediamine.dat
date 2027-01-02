@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis[[4-(trifluoromethyl)phenyl]methyl]-1,4-phthalazinediamine  (C24H18F6N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis4TrifluoromethylPhenylMethyl14Phthalazinediamine;
+formula     C24H18F6N4;
+InChIKey    GQJZHSXGVKZPIB-UHFFFAOYSA-N;
+MW          476.424;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1739.6422 -1.8384215 0.0006872553);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6236723  0.00048363  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.094739273;
+    B     0;
+    Tc    1153.85;
+    n     3.0922;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

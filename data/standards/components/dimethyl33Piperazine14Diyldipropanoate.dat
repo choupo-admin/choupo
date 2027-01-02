@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 3,3'-piperazine-1,4-diyldipropanoate  (C12H22N2O4, CAS 4038-90-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl33Piperazine14Diyldipropanoate;
+formula     C12H22N2O4;
+CAS         4038-90-8;
+InChIKey    ZNYIVYFFZCEWDY-UHFFFAOYSA-N;
+MW          258.318;      // g/mol
+Tc          816.24;      // K
+Pc          21.119;      // bar
+omega       0.9791;      // -
+Tb          631.16;      // K
+HvapTb      61600.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.886 1.44984 -0.0008942 1.898e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 2; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 2; } { group CH2N; count 2; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH2_ring; count 4; } { group COO; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3-[4-(3-methoxy-3-oxidanylidene-propyl)piperazin-1-yl]propanoate" "1,4-piperazinedipropionic acid, dimethyl ester" "dimethyl piperazine-1,4-dipropionate" "1,4-piperazinedipropanoicacid, 1,4-dimethyl ester" "methyl 3-[4-(3-methoxy-3-oxopropyl)piperazin-1-yl]propanoate" "1,4-piperazinedipropanoicacid, dimethyl ester (9ci); 1,4-piperazinedipropionic acid, dimethyl ester(7ci,8ci); 1,4-bis[2-(methoxycarbonyl)ethyl]piperazine;1,4-bismethoxycarbonylethylpiperazine; dimethyl piperazine-1,4-dipropanoate;n,n'-bis(2-methoxycarbonylethyl)piperazine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -703530.0;      // J/mol ideal-gas
+    s_298     730.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-292660.0"; }
+}

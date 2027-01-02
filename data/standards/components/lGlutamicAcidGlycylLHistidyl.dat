@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Glutamic acid, glycyl-L-histidyl-  (C13H19N5O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lGlutamicAcidGlycylLHistidyl;
+formula     C13H19N5O6;
+InChIKey    ORXZVPZCPMKHNR-IUCAKERBSA-N;
+MW          341.324;      // g/mol
+Tc          782.01;      // K
+Pc          32.028;      // bar
+omega       2.0275;      // -
+Tb          638.74;      // K
+HvapTb      26873.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9505011  1099.2856  -73.4871);
+    Trange        (200.0  658.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

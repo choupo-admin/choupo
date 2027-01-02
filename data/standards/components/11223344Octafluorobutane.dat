@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,3,3,4,4-octafluorobutane  (C4H2F8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11223344Octafluorobutane;
+formula     C4H2F8;
+InChIKey    LKLFXAVIFCLZQS-UHFFFAOYSA-N;
+MW          202.0472;      // g/mol
+Tc          456.00;      // K
+Pc          27.469;      // bar
+omega       0.4053;      // -
+Tb          317.40;      // K
+HvapTb      29922.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0917688  1076.1285  -54.0306);
+    Trange        (210.0  337.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3016.2041 -6.1886228 0.0044070303);
+    Trange        (210.0  317.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8562792  0.0021542  0);
+    Trange        (210.0  317.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.731762;
+        B     1344.8928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  317.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7842986;
+        D     -0.00312372;
+        E     0;
+        Tmin  210.0;
+        Tmax  317.4;
+    }
+}
+surfaceTension
+{
+    A     0.23236131;
+    B     0;
+    Tc    488.30;
+    n     3.09677;
+    Tmin  210.0;
+    Tmax  317.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je0497653"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0497653"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

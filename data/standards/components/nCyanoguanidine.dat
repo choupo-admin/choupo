@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-cyanoguanidine  (C2H4N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nCyanoguanidine;
+formula     C2H4N4;
+InChIKey    QGBSISYHAICWAH-UHFFFAOYSA-N;
+MW          84.082;      // g/mol
+Tb          617.05;      // K
+HvapTb      70278.7;      // J/mol
+Tm          482.65;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7814992  2365.718  -121.698);
+    Trange        (482.6  637.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4787576  0.00197658  0);
+    Trange        (482.6  617.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.276984;
+        B     2460.3589;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  482.6;
+        Tmax  617.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.12.001"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

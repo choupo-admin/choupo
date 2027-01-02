@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-nonadecanone  (C19H38O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10Nonadecanone;
+formula     C19H38O;
+CAS         504-57-4;
+InChIKey    YUPOCHDBBHTUBJ-UHFFFAOYSA-N;
+MW          282.512;      // g/mol
+Tc          778.80;      // K
+Pc          11.268;      // bar
+omega       0.8955;      // -
+Tb          626.03;      // K
+HvapTb      64458.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2642406  2110.9473  -130.328);
+    Trange        (330.0  646.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1091.6664 -0.95733631 0.00030953238);
+    Trange        (330.0  626.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0167161  0.00126573  0);
+    Trange        (330.0  626.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.372883;
+        B     2200.4253;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  626.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4871662;
+        D     -0.00128899;
+        E     0;
+        Tmin  330.0;
+        Tmax  626.0;
+    }
+}
+surfaceTension
+{
+    A     0.049385389;
+    B     0;
+    Tc    963.12;
+    n     1.62091;
+    Tmin  330.0;
+    Tmax  626.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-74.20104 2.0957439 -0.0012892437 3.1645835e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -550769.0;      // J/mol ideal gas
+    s_298     920.104;      // J/(mol K) absolute
+    vaporisation { dH_298 103382.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonadecan-10-one" "di-n-nonyl ketone" "dinonyl ketone" "caprinone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

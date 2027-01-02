@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Diazaspiro[4.5]decan-4-one, 2-thioxo-  (C8H12N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Diazaspiro45Decan4One2Thioxo;
+formula     C8H12N2OS;
+InChIKey    QJQBNOHDDLCTFR-UHFFFAOYSA-N;
+MW          184.257;      // g/mol
+Tc          900.67;      // K
+Pc          50.875;      // bar
+omega       0.5892;      // -
+Tb          618.30;      // K
+HvapTb      62995.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4012844  2244.746  -107.615);
+    Trange        (200.0  638.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2100834  0.00167889  0);
+    Trange        (200.0  618.3);
+}
+surfaceTension
+{
+    A     0.073677095;
+    B     0;
+    Tc    951.23;
+    n     1.23889;
+    Tmin  200.0;
+    Tmax  618.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

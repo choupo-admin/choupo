@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: g-cyanopropyldimethylmethoxysilane  (C7H15NOSi, CAS 143203-47-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gCyanopropyldimethylmethoxysilane;
+formula     C7H15NOSi;
+CAS         143203-47-8;
+InChIKey    XMFCIYUZZWZEHI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          157.288;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3O; count 1; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[methoxy(dimethyl)silyl]butanenitrile" "butanenitrile,4-(methoxydimethylsilyl)-" "(3-cyanopropyl)dimethylmethoxysilane" "4-(methoxydimethylsilyl)butanenitrile" "4-[methoxy(dimethyl)silyl]butanenitrile;(3-cyanopropyl)dimethylmethoxyilane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

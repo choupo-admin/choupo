@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-5-fluoroanisole  (C7H6ClFO, CAS 450-89-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro5Fluoroanisole;
+formula     C7H6ClFO;
+CAS         450-89-5;
+InChIKey    ULVPJKKERHMKLS-UHFFFAOYSA-N;
+MW          160.572;      // g/mol
+Tc          664.60;      // K
+Pc          35.096;      // bar
+omega       0.4323;      // -
+Tb          455.52;      // K
+HvapTb      40754.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (35.7 0.42632 -0.00017992 7.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group CH3O; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CH3O; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-4-fluoranyl-2-methoxy-benzene" "1-chloro-4-fluoro-2-methoxybenzene" "benzene, 1-chloro-4-fluoro-2-methoxy-" "1-chloro-4-fluoro-2-methoxy-benzene" "anisole,6-chloro-3-fluoro- (8ci);1-chloro-4-fluoro-2-methoxybenzene;" "1-chloro-2-methoxy-4-fluorobenzene;2-chloro-5-fluoroanisole1-chloro-4-fluoro-2-methoxybenzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -318290.0;      // J/mol ideal-gas
+    s_298     386.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-210530.0"; }
+}

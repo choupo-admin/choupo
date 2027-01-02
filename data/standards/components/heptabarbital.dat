@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Heptabarbital  (C13H18N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptabarbital;
+formula     C13H18N2O3;
+InChIKey    PAZQYDJGLKSCSI-UHFFFAOYSA-N;
+MW          250.298;      // g/mol
+Tc          919.48;      // K
+Pc          31.668;      // bar
+omega       0.9406;      // -
+Tb          688.11;      // K
+HvapTb      75354.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4640139  2391.0901  -151.788);
+    Trange        (200.0  708.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7101849  0.00134  0);
+    Trange        (200.0  688.1);
+}
+surfaceTension
+{
+    A     0.080056162;
+    B     0;
+    Tc    1058.63;
+    n     1.74404;
+    Tmin  200.0;
+    Tmax  688.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

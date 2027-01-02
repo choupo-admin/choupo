@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,7-Dihydroxy-3-(4-methoxyphenyl)-4H-1-benzopyran-4-one  (C16H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        57Dihydroxy34Methoxyphenyl4H1Benzopyran4One;
+formula     C16H12O5;
+InChIKey    WUADCCWRTIWANL-UHFFFAOYSA-N;
+MW          284.267;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1155371  0.00051523  0);
+    Trange        (490.0  550.0);
+}
+surfaceTension
+{
+    A     0.10532466;
+    B     0;
+    Tc    1153.85;
+    n     2.42677;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

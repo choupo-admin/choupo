@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl (E)-2-butenoate  (C8H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButenoicAcidButylEster;
+formula     C8H14O2;
+CAS         7299-91-4;
+InChIKey    GWCTUKHUBWMAMI-GQCTYLIASA-N;
+MW          142.198;      // g/mol
+Tc          642.23;      // K
+Pc          26.874;      // bar
+omega       0.5134;      // -
+Tb          457.29;      // K
+HvapTb      44329.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4035549  1746.6809  -60.118);
+    Trange        (220.0  477.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1247.5807 -1.2825323 0.00050584762);
+    Trange        (220.0  457.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1358794  0.00160394  0);
+    Trange        (220.0  457.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.650099;
+        B     1465.814;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  457.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4326104;
+        D     -0.00177443;
+        E     0;
+        Tmin  220.0;
+        Tmax  457.3;
+    }
+}
+surfaceTension
+{
+    A     0.064132745;
+    B     0;
+    Tc    703.52;
+    n     1.50368;
+    Tmin  220.0;
+    Tmax  457.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.865258 0.84092439 -0.00052895832 1.3181489e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -408510.0;      // J/mol ideal-gas
+    s_298     512.32;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl (e)-but-2-enoate" "crotonic acid, butyl ester" "n-butyl crotonate" "butyl 2-butenoate" "butyl 2-butenoate, (e)" "butyl crotonate" "butyl (e)-2-butenoate" "crotonic acid butyl ester" "(e)-but-2-enoic acid butyl ester" "2-butenoic acid, butyl ester (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-213670.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

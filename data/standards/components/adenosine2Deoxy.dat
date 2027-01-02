@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adenosine, 2'-deoxy-  (C10H13N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine2Deoxy;
+formula     C10H13N5O3;
+InChIKey    OLXZPDWKRNYJJZ-RRKCRQDMSA-N;
+MW          251.246;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.9720312 1.0079352 -0.00057819233 9.8876212e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

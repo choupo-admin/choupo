@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-6-ethoxycarbonyl-  (C7H10N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino6Ethoxycarbonyl;
+formula     C7H10N4O2;
+InChIKey    JYFFIUHBHGZXBG-UHFFFAOYSA-N;
+MW          182.183;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.1796679 0.71339847 -0.00040626789 6.8636795e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

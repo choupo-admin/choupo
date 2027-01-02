@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-2-methyl-1,3-  propanediol  (C6H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl2Methyl13Propanediol;
+formula     C6H14O2;
+CAS         77-84-9;
+InChIKey    VNAWKNVDKFZFSU-UHFFFAOYSA-N;
+MW          118.176;      // g/mol
+Tc          656.50;      // K
+Pc          39.506;      // bar
+omega       1.1879;      // -
+Tb          497.56;      // K
+HvapTb      58014.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8482451  1915.8197  -101.938);
+    Trange        (320.0  517.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1325.8576 -1.1595355 0.0003872487);
+    Trange        (320.0  497.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0285238  0.0021706  0);
+    Trange        (320.0  497.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.372886;
+        D     -0.00106575;
+        E     0;
+        Tmin  320.0;
+        Tmax  497.6;
+    }
+}
+surfaceTension
+{
+    A     0.054029686;
+    B     0;
+    Tc    765.48;
+    n     0.934505;
+    Tmin  320.0;
+    Tmax  497.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.110182 0.70733583 -0.00039978042 8.3945429e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491587.0;      // J/mol ideal gas
+    s_298     455.615;      // J/(mol K) absolute
+    vaporisation { dH_298 81002.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-ethyl-2-methyl-propane-1,3-diol" "2-methyl-2-ethyl-1,3-propanediol" "2-ethyl-2-methylpropane-1,3-diol" "2,2-bis(hydroxymethyl)butane" "1,3-propanediol,2-ethyl-2-methyl-" "2-methyl-2-ethyl-1,3-propanediol;" "1,3-propanediol, 2-ethyl-2-methyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

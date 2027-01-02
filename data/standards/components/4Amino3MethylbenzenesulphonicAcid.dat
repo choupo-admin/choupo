@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-3-methylbenzenesulphonic acid  (C7H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino3MethylbenzenesulphonicAcid;
+formula     C7H9NO3S;
+InChIKey    WQTCZINVPXJNEL-UHFFFAOYSA-N;
+MW          187.213;      // g/mol
+Tb          678.02;      // K
+HvapTb      72580.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4327968  2376.5792  -141.196);
+    Trange        (200.0  698.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3-trifluoro-3-(trifluoromethyl)oxirane  (C3F6O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        223Trifluoro3TrifluoromethylOxirane;
+formula     C3F6O;
+InChIKey    PGFXOWRDDHCDTE-UHFFFAOYSA-N;
+MW          166.0224;      // g/mol
+Tc          368.47;      // K
+Pc          40.108;      // bar
+omega       0.3422;      // -
+Tb          244.64;      // K
+HvapTb      22898.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2465848  899.9063  -32.4395);
+    Trange        (200.0  264.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6680642  0.00199874  0);
+    Trange        (200.0  244.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.070683;
+        B     879.59875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  244.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4356296;
+        D     -0.00446102;
+        E     0;
+        Tmin  200.0;
+        Tmax  244.6;
+    }
+}
+surfaceTension
+{
+    A     0.61640271;
+    B     0;
+    Tc    376.37;
+    n     3.25442;
+    Tmin  200.0;
+    Tmax  244.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.2409269 0.57828523 -0.00062996461 2.4630244e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2016.05.004 doi:10.1021/je400919u doi:10.1021/je401123k doi:10.1021/je5006938 doi:10.1021/je900400v"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

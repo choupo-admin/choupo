@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H,5H-Imidazo[1,2-a]pyrimidine, 2,3,6,7-tetrahydro-5-oxo-  (C6H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1H5HImidazo12APyrimidine2367Tetrahydro5Oxo;
+formula     C6H9N3O;
+InChIKey    KXOXEIRPXQUVET-UHFFFAOYSA-N;
+MW          139.158;      // g/mol
+Tc          923.37;      // K
+Pc          55.858;      // bar
+omega       0.6244;      // -
+Tb          633.61;      // K
+HvapTb      58621.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0904715  2187.6223  -98.0539);
+    Trange        (200.0  653.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9863095  0.00166416  0);
+    Trange        (200.0  633.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4725478;
+        D     -0.00075416;
+        E     0;
+        Tmin  200.0;
+        Tmax  633.6;
+    }
+}
+surfaceTension
+{
+    A     0.08768005;
+    B     0;
+    Tc    974.79;
+    n     1.45127;
+    Tmin  200.0;
+    Tmax  633.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

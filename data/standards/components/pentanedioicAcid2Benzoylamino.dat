@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 2-benzoylamino-  (C12H13NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid2Benzoylamino;
+formula     C12H13NO5;
+InChIKey    LPJXPACOXRZCCP-UHFFFAOYSA-N;
+MW          251.238;      // g/mol
+Tc          610.24;      // K
+Pc          31.668;      // bar
+omega       1.5947;      // -
+Tb          485.21;      // K
+HvapTb      36290.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1913569  1260.4059  -89.5563);
+    Trange        (200.0  505.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2044.4814 -2.5548509 0.001170154);
+    Trange        (200.0  485.2);
+}
+surfaceTension
+{
+    A     0.10407849;
+    B     0;
+    Tc    746.47;
+    n     1.47256;
+    Tmin  200.0;
+    Tmax  485.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

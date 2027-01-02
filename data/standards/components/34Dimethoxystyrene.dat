@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dimethoxystyrene  (C10H12O2, CAS 6380-23-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethoxystyrene;
+formula     C10H12O2;
+CAS         6380-23-0;
+InChIKey    NJXYTXADXSRFTJ-UHFFFAOYSA-N;
+MW          164.204;      // g/mol
+Tc          714.91;      // K
+Pc          28.627;      // bar
+omega       0.5155;      // -
+Tb          506.56;      // K
+HvapTb      45604.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.5 0.60954 -0.00021822 -8.7e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethenyl-1,2-dimethoxy-benzene" "benzene, 4-ethenyl-1,2-dimethoxy-" "4-ethenyl-1,2-dimethoxybenzene" "4-vinylveratrole" "veratrole, 4-vinyl-" "styrene, 3,4-dimethoxy-" "1,2-dimethoxy-4-vinylbenzene" "4-vinyl-1,2-dimethoxybenzene" "benzene,4-ethenyl-1,2-dimethoxy-" "3,4-dimethoxy-1-vinylbenzene" "styrene,3,4-dimethoxy- (7ci,8ci);veratrole, 4-vinyl- (6ci);1,2-dimethoxy-4-vinylbenzene;3,4-dimethoxystyrene;3,4-dimethoxystyrol;4-vinyl-1,2-dimethoxybenzene;4-vinylveratrole;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -175150.0;      // J/mol ideal-gas
+    s_298     444.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=4310.0"; }
+}

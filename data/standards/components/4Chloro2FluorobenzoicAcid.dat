@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloro-2-fluorobenzoic acid  (C7H4ClFO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro2FluorobenzoicAcid;
+formula     C7H4ClFO2;
+CAS         446-30-0;
+InChIKey    ZLPXBWMVZANJJQ-UHFFFAOYSA-N;
+MW          174.555;      // g/mol
+Tc          810.90;      // K
+Pc          39.956;      // bar
+omega       0.7527;      // -
+Tb          582.24;      // K
+HvapTb      65245.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7460964  2235.2906  -110.702);
+    Trange        (440.0  602.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1824.6036 -1.4306791 0.00041820252);
+    Trange        (440.0  582.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9313262  0.00173707  0);
+    Trange        (440.0  582.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.529037;
+        B     2563.4685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  582.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.825731;
+        D     -0.0005671;
+        E     0;
+        Tmin  440.0;
+        Tmax  582.2;
+    }
+}
+surfaceTension
+{
+    A     0.055669604;
+    B     0;
+    Tc    895.76;
+    n     0.890101;
+    Tmin  440.0;
+    Tmax  582.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.4637806 0.71414441 -0.00059734883 1.9748302e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -497066.5;      // J/mol ideal gas
+    s_298     398.055;      // J/(mol K) absolute
+    vaporisation { dH_298 80284.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-chloranyl-2-fluoranyl-benzoic acid" "2-fluoro-4-chlorobenzoic acid" "benzoic acid, 4-chloro-2-fluoro-" "4-chloro-2-fluorobenzoicacid" "benzoicacid, 4-chloro-2-fluoro-" "buttpark 19\01-70" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

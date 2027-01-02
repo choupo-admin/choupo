@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-1,2,3-Triazolo[4,5-d]pyrimidin-7(6H)-one, 2-methyl-5-methylthio-  (C6H7N5OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2H123Triazolo45DPyrimidin76HOne2Methyl5Methylthio;
+formula     C6H7N5OS;
+InChIKey    UWJKFAFQNCSWSW-UHFFFAOYSA-N;
+MW          197.216;      // g/mol
+Tc          1033.32;      // K
+Pc          75.483;      // bar
+omega       1.0876;      // -
+Tb          744.53;      // K
+HvapTb      54899.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3009541  2099.0086  -107.543);
+    Trange        (200.0  764.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,37 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- methylFormate(i) + 2Methyl2Propanol(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair methylFormate 2Methyl2Propanol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 9.483 -> 0.148 K
+  (95th percentile 16.269 -> 0.332, max 16.506 -> 0.372) over 36 bubble
+  points of 1 article(s); mean |dH| 1165 -> 21 J/mol (max 1661 -> 50)
+  over 16 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0.
+
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
 
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: severe in-sample, 2.1870 K; one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles records it in the `review {}` block (by,
-  reviewer, date, checked, verdict; DEV.md 4c C297).  Revert with
-  `bin/choupo-curate revert 2Methyl2Propanol-methylFormate`.
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/2Methyl2Propanol-methylFormate (the git history keeps it; that case still regresses it).
 
-  REPRODUCE: run data/curation/pairs/2Methyl2Propanol-methylFormate (after `bin/choupo-curate fetch` on it); its fit
-  writes 2Methyl2Propanol-methylFormate.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/2Methyl2Propanol-methylFormate`, then run the case; it
+  writes 2Methyl2Propanol-methylFormate.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,30 +55,27 @@ parameters
 {
     i           methylFormate;
     j           2Methyl2Propanol;
-    a_ij        0.00000000;
-    b_ij        228.17547888;
-    a_ji        0.00000000;
-    b_ji        353.40382636;
+    a_ij        -5.15454740;
+    b_ij        1560.44324636;
+    a_ji        2.67648168;
+    b_ji        -498.78710495;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/2Methyl2Propanol-methylFormate";
+    fittedInCase  "data/curation/heats/2Methyl2Propanol-methylFormate";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-    fitGrade      severe;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 2.1870;
-    fitGradeIdealMaxTemperatureError_K 24.0407;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 2.1870 K < 24.0407 K
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-12";
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -83,21 +89,30 @@ provenance
             system    "methylFormate + 2Methyl2Propanol";
             pressure  "101320.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylFormate-2Methyl2Propanol-HE-je034290l-b16.dat";
+            doi       "10.1021/je034290l";
+            sha256    "11374a5c6eabe81413021cb4686da1042c7e789f9f0da53b4f7142a3e54933b5";
+            provenance measured;
+            archiveFile "je034290l.xml";
+            system    "methylFormate + 2Methyl2Propanol";
+        }
     );
-    fingerprint "eac09b51f58f9ee9";   // of the declaration, frozen before the fit
+    fingerprint "7e848c40ebc1ef16";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1349.08578850;
-    rms_K         1.53041263;
-    nDataPoints   36;
-    identifiable  true;
-    maxAbsCorr    0.96067076;
+    chi2          19.48578506;
+    rms_K         0.17706959;
+    nDataPoints   52;
+    identifiable  false;
+    maxAbsCorr    0.99625633;
 
     validity
     {
-        temperature { min 305.34 K; max 351.71 K; }
+        temperature { min 299.15 K; max 351.71 K; }
         pressure    { min 101320 Pa; max 101320 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -115,18 +130,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      36;
-    noBubblePoint   0;
-    maxAbsError     2.1870 K;
-    meanAbsError    1.3827 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           severe;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/2Methyl2Propanol-methylFormate";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        82.87 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   36;
+    meanAbsError                   0.1481 K;
+    meanAbsErrorBefore             9.4833 K;
+    p95AbsError                    0.3324 K;
+    p95AbsErrorBefore              16.2693 K;
+    maxAbsError                    0.3723 K;
+    maxAbsErrorBefore              16.5065 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     16;
+    heatMeanAbsError               21.1 J/mol;
+    heatMeanAbsErrorBefore         1165.0 J/mol;
+    heatMaxAbsError                49.6 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

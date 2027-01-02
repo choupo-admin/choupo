@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-Tetrabromo-6-methyl-phenol  (C7H4Br4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetrabromo6Methylphenol;
+formula     C7H4Br4O;
+CAS         576-55-6;
+InChIKey    GGIDUULRWQOXLR-UHFFFAOYSA-N;
+MW          423.724;      // g/mol
+Tc          927.39;      // K
+Pc          70.144;      // bar
+omega       1.0857;      // -
+Tb          671.00;      // K
+HvapTb      63538.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1619582  2343.4507  -107.16);
+    Trange        (490.0  691.0);
+}
+surfaceTension
+{
+    A     0.07082155;
+    B     0;
+    Tc    1032.31;
+    n     1.64738;
+    Tmin  490.0;
+    Tmax  671.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.66 0.65932 -0.000662 2.675e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69150.0;      // J/mol ideal-gas
+    s_298     528.2;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group AC; count 4; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 4; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Br; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5-tetrakis(bromanyl)-6-methyl-phenol" "3,4,5,6-tetrabromo-o-cresol" "satinasept" "tetrabromo-o-cresol" "o-cresol, tetrabromo-" "desderman" "remanol" "deodorant richter/k" "phenol, 2,3,4,5-tetrabromo-6-methyl-" "o-cresol, 3,4,5,6-tetrabromo-" "2-methyl-3,4,5,6-tetrabromophenol" "3,4,5,6-tetrabromo-2-methylphenol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-15390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

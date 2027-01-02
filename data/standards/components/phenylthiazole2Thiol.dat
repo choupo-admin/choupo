@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenylthiazole-2-thiol  (C9H7NS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylthiazole2Thiol;
+formula     C9H7NS2;
+InChIKey    CYCKHTAVNBPQDB-UHFFFAOYSA-N;
+MW          193.282;      // g/mol
+Tc          933.73;      // K
+Pc          48.427;      // bar
+omega       0.4826;      // -
+Tb          630.03;      // K
+HvapTb      54198.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8831689  2108.065  -86.361);
+    Trange        (410.0  650.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.173692  0.0013946  0);
+    Trange        (410.0  630.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.49514;
+        B     2327.6035;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  630.0;
+    }
+}
+surfaceTension
+{
+    A     0.063349863;
+    B     0;
+    Tc    969.28;
+    n     1.12574;
+    Tmin  410.0;
+    Tmax  630.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -81,6 +81,9 @@ Potential price(const Component& c, scalar T, const PhaseWord& ph)
         throw std::runtime_error("reactionGibbs: component '" + c.name()
             + "' carries no standardThermochemistry block; nothing here can"
               " price it and nothing here invents a datum.");
+    if (c.hasPredictedFormation())
+        throw std::runtime_error("reactionGibbs: "
+            + c.predictedFormationRefusal("its Gibbs energy of formation"));
     const bool atDatum = std::abs(T - 298.15) < 1.0e-6;
     if (atDatum && c.hasRung(ph.rung))
     {
@@ -88,8 +91,7 @@ Potential price(const Component& c, scalar T, const PhaseWord& ph)
         //  pair IS the potential -- no heat capacity is asked for, which is
         //  what lets a record with a datum and no Cp block answer HERE and
         //  nowhere else.
-        const auto& r = c.rung(ph.rung);
-        return { r.Hf298, r.S298, "datum" };
+        return { c.rung(ph.rung).Hf298, c.S298(ph.rung), "datum" };
     }
     //  Everywhere else: the phase-aware walk.  It refuses by name where the
     //  record lacks what the walk needs, and that refusal is the answer.

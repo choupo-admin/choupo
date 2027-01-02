@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-Diethyldodecanamide  (C16H33NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethyldodecanamide;
+formula     C16H33NO;
+CAS         3352-87-2;
+InChIKey    CWNSVVHTTQBGQB-UHFFFAOYSA-N;
+MW          255.446;      // g/mol
+Tc          781.54;      // K
+Pc          13.789;      // bar
+omega       0.9012;      // -
+Tb          618.73;      // K
+HvapTb      65211.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3656136  2136.3887  -128.72);
+    Trange        (200.0  638.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1139.663 -1.0296984 0.0003518991);
+    Trange        (200.0  618.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8679106  0.00134101  0);
+    Trange        (200.0  618.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.261068;
+        B     2530.6909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  618.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4942802;
+        D     -0.00126514;
+        E     0;
+        Tmin  200.0;
+        Tmax  618.7;
+    }
+}
+surfaceTension
+{
+    A     0.057192037;
+    B     0;
+    Tc    951.89;
+    n     1.78928;
+    Tmin  200.0;
+    Tmax  618.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.363372 1.7444727 -0.0010479101 2.4446301e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418620.0;      // J/mol ideal-gas
+    s_298     822.01;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyllauramide" "dodecanamide, n,n-diethyl-" "n,n-diethyllauramide" "n,n-diethyllaurylamide" "nopcogen 14-l" "dodecanamide,n-diethyl-" "n-lauroyldiethylamine" "n-dodecanoyldiethylamine" "dedoa n,n-diethyldodecanamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=65700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

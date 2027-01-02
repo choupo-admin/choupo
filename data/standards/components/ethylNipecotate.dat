@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 3-piperidine-carboxylate  (C8H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylNipecotate;
+formula     C8H15NO2;
+CAS         5006-62-2;
+InChIKey    XIWBSOUNZWSFKU-UHFFFAOYSA-N;
+MW          157.213;      // g/mol
+Tc          706.18;      // K
+Pc          32.616;      // bar
+omega       0.5368;      // -
+Tb          496.99;      // K
+HvapTb      48395.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3267885  1824.3939  -74.781);
+    Trange        (200.0  517.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1310.0737 -1.063364 0.00034454502);
+    Trange        (200.0  497.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1869859  0.00153517  0);
+    Trange        (200.0  497.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.041866;
+        B     2332.7715;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  497.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.639525;
+        D     -0.00106805;
+        E     0;
+        Tmin  200.0;
+        Tmax  497.0;
+    }
+}
+surfaceTension
+{
+    A     0.05948178;
+    B     0;
+    Tc    764.60;
+    n     1.13745;
+    Tmin  200.0;
+    Tmax  497.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439823.0;      // J/mol ideal gas
+    s_298     491.860;      // J/(mol K) absolute
+    vaporisation { dH_298 65621.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.659 0.81772 -0.0003372 3.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group CH2NH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2NH; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COO; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl piperidine-3-carboxylate" "ethyl 3-piperidinecarboxylate" "nipecotic acid ethyl ester" "(r)-ethyl piperidine-3-carboxylate" "3-piperidinecarboxylic acid ethyl ester" "piperidine-3-carboxylic acid ethyl ester" "(r)-piperidine-3-carboxylicacidethylester" "nipecotinic acid ethyl ester" "3-(ethoxycarbonyl)piperidine" "ethylpiperidine-3-carboxylate" "ethyl piperidine-3-carboxylate (+-)-" "m396" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

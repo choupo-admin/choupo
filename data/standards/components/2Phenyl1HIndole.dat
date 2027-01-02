@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-1H-indole  (C14H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl1HIndole;
+formula     C14H11N;
+InChIKey    KLLLJCACIRKBDT-UHFFFAOYSA-N;
+MW          193.249;      // g/mol
+Tc          915.35;      // K
+Pc          34.359;      // bar
+omega       0.5917;      // -
+Tb          647.80;      // K
+HvapTb      62890.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1569117  2201.3681  -117.5);
+    Trange        (470.0  667.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.354268  0.00127226  0);
+    Trange        (470.0  647.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.14382;
+        B     2825.1055;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  647.8;
+    }
+}
+surfaceTension
+{
+    A     0.053699753;
+    B     0;
+    Tc    996.61;
+    n     0.826042;
+    Tmin  470.0;
+    Tmax  647.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

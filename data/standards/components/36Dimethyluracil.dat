@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-dimethyluracil  (C6H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Dimethyluracil;
+formula     C6H8N2O2;
+InChIKey    CFADSIBRSRZBQO-UHFFFAOYSA-N;
+MW          140.142;      // g/mol
+Tc          1039.01;      // K
+Pc          55.609;      // bar
+omega       0.7521;      // -
+Tb          728.77;      // K
+HvapTb      64869.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8381604  2302.2139  -128.054);
+    Trange        (480.0  748.8);
+}
+surfaceTension
+{
+    A     0.065491703;
+    B     0;
+    Tc    1121.19;
+    n     1.67926;
+    Tmin  480.0;
+    Tmax  728.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.0256906 0.63462276 -0.00039400758 8.6199546e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -201695.5;      // J/mol ideal gas
+    s_298     406.164;      // J/(mol K) absolute
+    vaporisation { dH_298 82813.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

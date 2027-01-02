@@ -1,0 +1,553 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      1Pentanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -1.54;   // +/- 0.68 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  1.93;   // +/- 0.99 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  175;   // +/- 35 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  632;   // +/- 80 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -1.54;   // +/- 0.68 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  1.93;   // +/- 0.99 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  175;   // +/- 35 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  632;   // +/- 80 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -2.59;   // +/- 0.87 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  3.9;   // +/- 1.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  151;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  530;   // +/- 110 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -2.59;   // +/- 0.87 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  3.9;   // +/- 1.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  151;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  530;   // +/- 110 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -1.05;   // +/- 0.41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  0.01;   // +/- 0.43 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  272;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  916;   // +/- 63 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -1.05;   // +/- 0.41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  0.01;   // +/- 0.43 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  272;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  916;   // +/- 63 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -14;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  270;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  -0.69;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  0.83;   // +/- 0.37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ij  -14;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.a_ji  270;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ij  -0.69;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nHexane.b_ji  0.83;   // +/- 0.37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "12627e84e5d15f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
+            doi       "10.1016/j.fluid.2016.05.031";
+            sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
+            provenance measured;
+            archiveFile "j.fluid.2016.05.031.xml";
+            system    "1Pentanol + nHexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0106; max 0.9499; n 69; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

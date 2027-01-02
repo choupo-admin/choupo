@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-(hexylimino)diethanol  (C10H23NO2, CAS 6752-33-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22HexyliminoDiethanol;
+formula     C10H23NO2;
+CAS         6752-33-6;
+InChIKey    GIACMWUKBLHAAG-UHFFFAOYSA-N;
+MW          189.299;      // g/mol
+Tc          782.42;      // K
+Pc          25.100;      // bar
+omega       1.4781;      // -
+Tb          625.20;      // K
+HvapTb      73255.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.311 1.14572 -0.0006936 1.648e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group OH_p; count 2; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[hexyl(2-hydroxyethyl)amino]ethanol" "n-hexyl-2,2'-iminodiethanol" "2,2'-(n-hexylamino)diethanol" "ethanol, 2,2'-(hexylimino)bis-" "n-hexyl-2,2'-iminodiethanol;" "ethanol,2,2'-(hexylimino)bis-" "2-[hexyl(2-hydroxyethyl)amino]ethan-1-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486660.0;      // J/mol ideal-gas
+    s_298     663.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-129540.0"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,3-diamino-6-chloro-  (C5H6ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine23Diamino6Chloro;
+formula     C5H6ClN3;
+InChIKey    QEIRYIILFUVXAM-UHFFFAOYSA-N;
+MW          143.574;      // g/mol
+Tc          887.93;      // K
+Pc          57.479;      // bar
+omega       0.6701;      // -
+Tb          612.98;      // K
+HvapTb      63527.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5037206  2291.0192  -103.642);
+    Trange        (200.0  633.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1281321  0.00162536  0);
+    Trange        (200.0  613.0);
+}
+surfaceTension
+{
+    A     0.10218155;
+    B     0;
+    Tc    943.05;
+    n     1.57272;
+    Tmin  200.0;
+    Tmax  613.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

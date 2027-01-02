@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5,6,7,8-tetrahydro-2-hydroxy-  (C6H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5678Tetrahydro2Hydroxy;
+formula     C6H8N4O;
+InChIKey    PNJKVWQSMVGHOF-UHFFFAOYSA-N;
+MW          152.157;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.303773  0.00134603  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

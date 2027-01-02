@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Methyluridine  (C10H14N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyluridine;
+formula     C10H14N2O6;
+InChIKey    DWRXFEITVBNRMK-JXOAFFINSA-N;
+MW          258.230;      // g/mol
+surfaceTension
+{
+    A     0.19428471;
+    B     0;
+    Tc    1153.85;
+    n     4.02177;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

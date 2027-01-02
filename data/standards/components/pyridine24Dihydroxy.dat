@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,4-dihydroxy-  (C5H5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine24Dihydroxy;
+formula     C5H5NO2;
+InChIKey    ZEZJPIDPVXJEME-UHFFFAOYSA-N;
+MW          111.100;      // g/mol
+Tc          855.00;      // K
+Pc          90.187;      // bar
+omega       0.7427;      // -
+Tb          579.54;      // K
+HvapTb      68678.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8975067  2240.4247  -121.543);
+    Trange        (540.0  599.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1754.306 -1.6519455 0.0005439037);
+    Trange        (540.0  579.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8148358  0.00182393  0);
+    Trange        (540.0  579.5);
+}
+surfaceTension
+{
+    A     0.060966886;
+    B     0;
+    Tc    891.60;
+    n     0.576461;
+    Tmin  540.0;
+    Tmax  579.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

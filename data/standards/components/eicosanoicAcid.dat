@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: eicosanoic acid  (C20H40O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        eicosanoicAcid;
+formula     C20H40O2;
+CAS         506-30-9;
+InChIKey    VKOBVWXKNCXXDE-UHFFFAOYSA-N;
+MW          312.538;      // g/mol
+Tc          822.73;      // K
+Pc          10.757;      // bar
+omega       0.9998;      // -
+Tb          670.02;      // K
+HvapTb      73366.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3591543  2220.2198  -160.031);
+    Trange        (350.0  690.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1152.5586 -0.99880782 0.00031526122);
+    Trange        (350.0  670.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0857108  0.00142635  0);
+    Trange        (350.0  670.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.121059;
+        B     2929.1243;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  670.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3256134;
+        D     -0.00147798;
+        E     0;
+        Tmin  350.0;
+        Tmax  670.0;
+    }
+}
+surfaceTension
+{
+    A     0.052556885;
+    B     0;
+    Tc    1030.81;
+    n     1.73208;
+    Tmin  350.0;
+    Tmax  670.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.68044 2.1729758 -0.0013127506 3.1115058e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -806400.0;      // J/mol ideal-gas
+    s_298     988.18;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 18; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosanoic acid" "arachic acid" "arachidic acid" "c 20" "c20 fatty acid" "peanut acid" "n-eicosanic acid" "n-eicosanoic acid" "arachidinic acid" "arachidate" "eicosanoate" "arachinsaeure" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300902c"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-226390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

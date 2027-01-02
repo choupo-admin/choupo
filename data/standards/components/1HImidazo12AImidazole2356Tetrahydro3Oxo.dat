@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[1,2-a]imidazole, 2,3,5,6-tetrahydro-3-oxo-  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo12AImidazole2356Tetrahydro3Oxo;
+formula     C5H7N3O;
+InChIKey    HLRBTYSERGQBHH-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tc          909.74;      // K
+Pc          62.294;      // bar
+omega       0.6091;      // -
+Tb          617.59;      // K
+HvapTb      59427.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2451811  2208.4564  -96.6642);
+    Trange        (200.0  637.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8774681  0.00163849  0);
+    Trange        (200.0  617.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4091248;
+        D     -0.00079501;
+        E     0;
+        Tmin  200.0;
+        Tmax  617.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

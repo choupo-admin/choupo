@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,4,4-Tetraphenylbutane  (C28H26)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1144Tetraphenylbutane;
+formula     C28H26;
+CAS         1483-64-3;
+InChIKey    RYRPAXUFKAJVQC-UHFFFAOYSA-N;
+MW          362.516;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1356.3871 -1.0533562 0.00031042205);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2536109  0.00059547  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.518885;
+        B     4404.5283;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1788468;
+        D     0.00066184;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.062834569;
+    B     0;
+    Tc    1153.85;
+    n     1.89268;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-161.548 2.36 -0.0016306 4.23e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   314310.0;      // J/mol ideal-gas
+    s_298     801.94;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 20; } { group AC; count 2; } { group ACCH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 20; } { group AC; count 2; } { group ACCH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 2; } { group dCH_ring; count 20; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,4-triphenylbutylbenzene" "benzene, 1,1',1'',1'''-(1,4-butanediylidene)tetrakis-" "(1,4,4-triphenylbutyl)benzene" "1,1',1'',1'''-butane-1,1,4,4-tetrayltetrabenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=629640.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-4,6-dimethyl-  (C8H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro46Dimethyl;
+formula     C8H10N4;
+InChIKey    PLILKFWTAUQFAD-UHFFFAOYSA-N;
+MW          162.196;      // g/mol
+Tc          899.60;      // K
+Pc          47.694;      // bar
+omega       0.6808;      // -
+Tb          630.56;      // K
+HvapTb      66240.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5109329  2332.4748  -112.835);
+    Trange        (200.0  650.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

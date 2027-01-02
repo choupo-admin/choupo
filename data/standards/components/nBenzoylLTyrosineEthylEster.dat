@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Benzoyl-L-tyrosine ethyl ester  (C18H19NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzoylLTyrosineEthylEster;
+formula     C18H19NO4;
+InChIKey    SRLROPAFMUDDRC-INIZCTEOSA-N;
+MW          313.353;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1745.4657 -1.8002493 0.00066072165);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2747871  0.0004139  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.091106569;
+    B     0;
+    Tc    1153.85;
+    n     2.50951;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -503131.5;      // J/mol ideal gas
+    s_298     751.432;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-p-Fluorophenyl-D-glucosylamine-  (C12H16FNO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nPFluorophenylDGlucosylamine;
+formula     C12H16FNO5;
+InChIKey    FDZNUEUIZPIJEN-OZRWLHRGSA-N;
+MW          273.260;      // g/mol
+surfaceTension
+{
+    A     0.22132954;
+    B     0;
+    Tc    1153.85;
+    n     3.98814;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.5809351 1.2335293 -0.0007673254 1.7380603e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

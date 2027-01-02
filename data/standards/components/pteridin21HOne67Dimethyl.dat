@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-2(1H)-one, 6,7-dimethyl-  (C8H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin21HOne67Dimethyl;
+formula     C8H8N4O;
+InChIKey    FDUJKFABVNHUAS-UHFFFAOYSA-N;
+MW          176.179;      // g/mol
+Tc          1006.94;      // K
+Pc          50.086;      // bar
+omega       0.8137;      // -
+Tb          718.07;      // K
+HvapTb      64638.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8400209  2245.256  -132.5);
+    Trange        (200.0  738.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.197747 0.80081289 -0.0005343982 1.2760046e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

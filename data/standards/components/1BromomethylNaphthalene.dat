@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Bromomethyl)naphthalene  (C11H9Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1BromomethylNaphthalene;
+formula     C11H9Br;
+CAS         3163-27-7;
+InChIKey    RZJGKPNCYQZFGR-UHFFFAOYSA-N;
+MW          221.097;      // g/mol
+Tc          848.64;      // K
+Pc          37.000;      // bar
+omega       0.5185;      // -
+Tb          589.22;      // K
+HvapTb      57359.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3247574  2161.574  -88.7401);
+    Trange        (330.0  609.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1755.9767 -1.2445008 0.00034309281);
+    Trange        (330.0  589.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.161961  0.00134801  0);
+    Trange        (330.0  589.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.996065;
+        B     2106.9019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  589.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1600446;
+        D     1.118e-05;
+        E     0;
+        Tmin  330.0;
+        Tmax  589.2;
+    }
+}
+surfaceTension
+{
+    A     0.059673858;
+    B     0;
+    Tc    906.49;
+    n     0.926583;
+    Tmin  330.0;
+    Tmax  589.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.506774 1.0023562 -0.00082050079 2.7469467e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   140645.0;      // J/mol ideal gas
+    s_298     430.264;      // J/(mol K) absolute
+    vaporisation { dH_298 73029.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromomethylnaphthalene" "1-bromomethyl naphthalene" "naphthalene, 1-(bromomethyl)-" "1-(bromomethy)naphthalene" "naphthalene, (bromomethyl)-" "k941" "naphthalene, 1-(bromomethyl)-;1-naphthylmethyl bromide;a-(bromomethyl)naphthalene;(1-naphtyl)bromomethane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

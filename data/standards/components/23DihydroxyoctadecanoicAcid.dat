@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxyoctadecanoic acid  (C18H36O4, CAS 68601-97-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydroxyoctadecanoicAcid;
+formula     C18H36O4;
+CAS         68601-97-8;
+InChIKey    UAZFXPRZXKJSFJ-UHFFFAOYSA-N;
+MW          316.482;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.656 1.84442 -0.0010952 2.496e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 2; } { group COOH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)octadecanoic acid" "2,3-dihydroxystearic acid" "2,3-dihydroxy stearic acid" "2,3-dihydroxy-octadecanoic acid" "octadecanoic acid, 2,3-dihydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1080140.0;      // J/mol ideal-gas
+    s_298     992.99;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-521750.0"; }
+}

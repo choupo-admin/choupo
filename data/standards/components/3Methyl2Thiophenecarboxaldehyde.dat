@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-2-thiophenecarboxaldehyde  (C6H6OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl2Thiophenecarboxaldehyde;
+formula     C6H6OS;
+CAS         5834-16-2;
+InChIKey    BSQKBHXYEKVKMN-UHFFFAOYSA-N;
+MW          126.173;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          713.84;      // K
+Pc          46.214;      // bar
+omega       0.4301;      // -
+Tb          478.03;      // K
+HvapTb      47087.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5503499  1918.8678  -55.8004);
+    Trange        (290.0  498.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1525.8441 -1.3146663 0.00043933867);
+    Trange        (290.0  478.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8645307  0.0014736  0);
+    Trange        (290.0  478.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.349363;
+        B     1550.6726;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  478.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5780238;
+        D     -0.00081151;
+        E     0;
+        Tmin  290.0;
+        Tmax  478.0;
+    }
+}
+surfaceTension
+{
+    A     0.064377076;
+    B     0;
+    Tc    735.43;
+    n     0.85028;
+    Tmin  290.0;
+    Tmax  478.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.063757 0.58939637 -0.00043699161 1.3012998e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CHO; count 1; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACCH3; count 1; } { group CHO; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylthiophene-2-carbaldehyde" "3-methylthiophene-2-carboxaldehyde" "3-methylthiophene-2-aldehyde" "2-formyl-3-methylthiophene" "3-methyl-2-thiophene carboxaldehyde" "thiophenecarboxaldehyde, methyl-" "3-methyl-2-thiophenecarbaldehyde" "u420" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

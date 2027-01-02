@@ -28,6 +28,8 @@ import re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sys
+import catalogue
 from debt_registry import TB_ANTOINE_PINNED as PINNED   # waivers have ONE home
 
 repo = Path(__file__).resolve().parents[2]
@@ -39,7 +41,7 @@ fails, n_both, healed = [], 0, []
 if not cdir.is_dir():
     print("tb-antoine GATE FAILED: components/ missing"); sys.exit(1)
 
-for f in sorted(cdir.glob("*.dat")):
+for f in catalogue.paths():
     txt = f.read_text(encoding="utf-8", errors="replace")
     name = f.stem
     mtb = re.search(r'^\s*Tb\s+([0-9.eE+-]+)\s*;', txt, re.M)

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-carboxybenzaldehyde  (C8H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4FormylbenzoicAcid;
+formula     C8H6O3;
+CAS         619-66-9;
+InChIKey    GOUHYARYYWKXHS-UHFFFAOYSA-N;
+MW          150.133;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          846.65;      // K
+Pc          44.033;      // bar
+omega       0.8618;      // -
+Tb          613.25;      // K
+HvapTb      69887.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6897311  2260.282  -130.699);
+    Trange        (530.0  633.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1716.769 -1.4976396 0.00046307556);
+    Trange        (530.0  613.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8670043  0.0019955  0);
+    Trange        (530.0  613.3);
+}
+surfaceTension
+{
+    A     0.058854957;
+    B     0;
+    Tc    943.46;
+    n     0.705242;
+    Tmin  530.0;
+    Tmax  613.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.301809 0.72658665 -0.00054790654 1.6383785e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methanoylbenzoic acid" "4-carboxybenzaldehyde" "benzoic acid, 4-formyl-" "terephthalaldehydic acid" "p-carboxybenzaldehyde" "p-formylbenzoic acid" "terephthaldehydic acid" "4-carboxybenzaladehyde" "4-formyl-benzoic acid" "4-formylbenzoicacid" "benzaldehyde-4-carboxylic acid" "p-cba" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

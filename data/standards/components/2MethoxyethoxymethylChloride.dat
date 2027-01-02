@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methoxyethoxymethyl chloride  (C4H9ClO2, CAS 3970-21-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethoxyethoxymethylChloride;
+formula     C4H9ClO2;
+CAS         3970-21-6;
+InChIKey    BIAAQBNMRITRDV-UHFFFAOYSA-N;
+MW          124.564;      // g/mol
+Tc          547.75;      // K
+Pc          35.728;      // bar
+omega       0.4138;      // -
+Tb          373.39;      // K
+HvapTb      33703.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.143 0.26422 7.8e-06 -6.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group Cl; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(chloromethyloxy)-2-methoxy-ethane" "mem chloride" "mem-chloride" "1-(chloromethoxy)-2-methoxyethane" "beta-methoxyethoxymethyl chloride" ".beta.-methoxyethoxymethyl chloride" "ethane, 1-(chloromethoxy)-2-methoxy-" "2-methoxyethoxy methyl chloride" "methoxyethoxymethyl chloride" "1-chloro-2,5-dioxahexane" "2-methoxyethoxy chloromethane" "1-chloromethoxy-2-methoxyethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -406070.0;      // J/mol ideal-gas
+    s_298     367.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-239130.0"; }
+}

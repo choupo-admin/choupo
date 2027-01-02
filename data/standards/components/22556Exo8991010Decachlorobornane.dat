@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,5,5,6-exo,8,9,9,10,10-decachlorobornane  (C10H8Cl10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22556Exo8991010Decachlorobornane;
+formula     C10H8Cl10;
+InChIKey    DGYUTICLLXPLLK-MOXNOQEZSA-N;
+MW          482.674;      // g/mol
+Tc          928.07;      // K
+Pc          20.680;      // bar
+omega       0.6285;      // -
+Tb          688.07;      // K
+HvapTb      68586.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2461579  2376.3016  -127.684);
+    Trange        (390.0  708.1);
+}
+surfaceTension
+{
+    A     0.066382769;
+    B     0;
+    Tc    1058.58;
+    n     1.99791;
+    Tmin  390.0;
+    Tmax  688.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Propynal  (C3H2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propiolaldehyde;
+formula     C3H2O;
+CAS         624-67-9;
+InChIKey    IJNJLGFTSIAHEA-UHFFFAOYSA-N;
+MW          54.048;      // g/mol
+Tc          542.00;      // K
+Pc          60.655;      // bar
+omega       0.2434;      // -
+Tb          337.83;      // K
+HvapTb      32051.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.337361  1279.088  -42.5388);
+    Trange        (200.0  357.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1397.8418 -1.8247268 0.00091286188);
+    Trange        (200.0  337.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3353137  0.00115348  0);
+    Trange        (200.0  337.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.965723;
+        B     966.70349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2432184;
+        D     -0.00172498;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.8;
+    }
+}
+surfaceTension
+{
+    A     0.078903337;
+    B     0;
+    Tc    542.00;
+    n     1.29359;
+    Tmin  200.0;
+    Tmax  337.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.306294 0.35057483 -0.00030482698 1.0717503e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   101070.0;      // J/mol ideal-gas
+    s_298     261.0;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CHO; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tCH; count 1; } { group tC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-ynal" "2-propynal" "propioaldehyde" "propargylaldehyde" "propynal" "propiolaldehye" "propyn-3-al" "2-propyn-1-al" "formylacetylene" "hc.equiv.ccho" "agn-pc-0d7cfg" "hc.$.ccho" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=97930.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

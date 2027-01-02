@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (l)-rhamnose didecyl dithioacetal  (C26H54O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lRhamnoseDidecylDithioacetal;
+formula     C26H54O4S2;
+InChIKey    XLXLCRSUYQNACR-CXSMSNRLSA-N;
+MW          494.834;      // g/mol
+surfaceTension
+{
+    A     0.11291853;
+    B     0;
+    Tc    1153.85;
+    n     3.64365;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.508086 2.9441444 -0.0016591525 3.3841396e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Glutamic acid, L-seryl-  (C8H14N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lGlutamicAcidLSeryl;
+formula     C8H14N2O6;
+InChIKey    LAFKUZYWNCHOHT-WHFBIAKZSA-N;
+MW          234.208;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2658.6951 -4.2442293 0.0022807618);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.20703326;
+    B     0;
+    Tc    1153.85;
+    n     3.8134;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.81525 0.7954074 -0.00036358158 2.2225091e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

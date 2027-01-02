@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexylmethanethiol  (C7H14S, CAS 2550-37-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylmethanethiol;
+formula     C7H14S;
+CAS         2550-37-0;
+InChIKey    FWBXAOOHHILPSR-UHFFFAOYSA-N;
+MW          130.249;      // g/mol
+Tc          671.82;      // K
+Pc          38.057;      // bar
+omega       0.2894;      // -
+Tb          442.17;      // K
+HvapTb      38342.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.189 0.8182 -0.0004604 8.73e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2SH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexanemethanethiol" "cyclohexylmethyl mercaptan" "alpha-toluolthiol;alpha-toluenethiol;toluene-a'a" "afa-thiol;benzylmercaptan;benzyl mercaptan 96%;r-toluenethiol;toluene-alpha-thiol;alpha-tolyl mercaptan;benzyl hydrosulfide;benzylthiol;.alpha.-mercaptotoluene;alpha-mercaptotoluene;.alpha.-toluenethiol;toluene, alpha-mercapto-;(mercaptomethyl)benzene;benzylhydrosulfide;benzenemethanethiol;thiobenzyl alcohol;phenylmethanethiol;methanethiol, phenyl-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -95010.0;      // J/mol ideal-gas
+    s_298     460.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=61900.0"; }
+}

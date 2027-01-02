@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-ethanediamine, n,n,n',n'-tetrapropyl-  (C14H32N2, CAS 68555-41-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12EthanediamineNNNNTetrapropyl;
+formula     C14H32N2;
+CAS         68555-41-9;
+InChIKey    HVBXZPOGJMBMLN-UHFFFAOYSA-N;
+MW          228.424;      // g/mol
+Tc          702.54;      // K
+Pc          15.188;      // bar
+omega       0.7805;      // -
+Tb          544.80;      // K
+HvapTb      50844.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.22 1.58168 -0.000963 2.302e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group CH2N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 10; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n,n',n'-tetrapropylethane-1,2-diamine" "n,n,n',n'-tetrapropylethylenediamine" "1,2-ethanediamine, n1,n1,n2,n2-tetrapropyl-" "n,n,n',n'-tetrapropyl-ethane-1,2-diamine" "n,n,n',n'-tetra (2-hydropropyl)ethylene diamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -197230.0;      // J/mol ideal-gas
+    s_298     733.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=288560.0"; }
+}

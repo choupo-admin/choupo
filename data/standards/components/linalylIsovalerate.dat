@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: linalyl isovalerate  (C15H26O2, CAS 1118-27-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        linalylIsovalerate;
+formula     C15H26O2;
+CAS         1118-27-0;
+InChIKey    WCDGWAIZRYMVOW-UHFFFAOYSA-N;
+MW          238.371;      // g/mol
+Tc          785.45;      // K
+Pc          15.660;      // bar
+omega       0.6542;      // -
+Tb          598.07;      // K
+HvapTb      54075.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.357 1.5057 -0.0009816 2.482e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 2; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,7-dimethylocta-1,6-dien-3-yl 3-methylbutanoate" "butanoic acid,3-methyl-, 1-ethenyl-1,5-dimethyl-4-hexen-1-yl ester" "butanoicacid, 3-methyl-, 1-ethenyl-1,5-dimethyl-4-hexenyl ester (9ci); isovaleric acid,1,5-dimethyl-1-vinyl-4-hexenyl ester (7ci,8ci); isovaleric acid, linalyl ester(6ci); 1,6-octadien-3-ol, 3,7-dimethyl-, isovalerate (8ci); linalylisovalerate; linalyl-3-methylbutanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -451380.0;      // J/mol ideal-gas
+    s_298     727.83;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-75040.0"; }
+}

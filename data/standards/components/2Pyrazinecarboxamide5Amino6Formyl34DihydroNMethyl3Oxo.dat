@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazinecarboxamide, 5-amino-6-formyl-3,4-dihydro-N-methyl-3-oxo-  (C7H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazinecarboxamide5Amino6Formyl34DihydroNMethyl3Oxo;
+formula     C7H8N4O3;
+InChIKey    OUOLWFGROUZEHX-UHFFFAOYSA-N;
+MW          196.166;      // g/mol
+Tb          643.71;      // K
+HvapTb      30102.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2649147  1345.0377  -48.3516);
+    Trange        (200.0  663.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

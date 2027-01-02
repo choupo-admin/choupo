@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Aminobenzoic acid, 4-fluoro-  (C7H6FNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino4FluorobenzoicAcid;
+formula     C7H6FNO2;
+CAS         446-32-2;
+InChIKey    LGPVTNAJFDUWLF-UHFFFAOYSA-N;
+MW          155.128;      // g/mol
+Tc          840.36;      // K
+Pc          45.164;      // bar
+omega       0.8969;      // -
+Tb          610.53;      // K
+HvapTb      69143.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7182642  2292.0358  -124.159);
+    Trange        (200.0  630.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1841.9814 -1.8571028 0.00069283175);
+    Trange        (200.0  610.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0154823  0.00178935  0);
+    Trange        (200.0  610.5);
+}
+surfaceTension
+{
+    A     0.077657514;
+    B     0;
+    Tc    939.27;
+    n     1.17844;
+    Tmin  200.0;
+    Tmax  610.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -475319.5;      // J/mol ideal gas
+    s_298     388.441;      // J/(mol K) absolute
+    vaporisation { dH_298 88813.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.4 0.5954 -0.00038652 9.24e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-4-fluoranyl-benzoic acid" "4-fluoroanthranilic acid" "2-amino-4-fluorobenzoicacid" "fa0" "2-amino-4-fluoro benzoic acid" "2-amino-4-fluoro-benzoic acid" "2-amino-4-fluorobenzoic acid," "benzoicacid, 2-amino-4-fluoro-" "buttpark 15\04-96" "2-amino-4-fluorbenzoic acid" "benzoic acid, 2-amino-4-fluoro-" "2-amino-4-fluorobenzoic acid(or 4-fluoroanthranilic acid)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

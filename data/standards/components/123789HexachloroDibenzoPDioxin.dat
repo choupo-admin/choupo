@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,7,8,9-Hexachloro-dibenzo-p-dioxin  (C12H2Cl6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123789HexachloroDibenzoPDioxin;
+formula     C12H2Cl6O2;
+InChIKey    LGIRBUBHIWTVCK-UHFFFAOYSA-N;
+MW          390.846;      // g/mol
+Tc          975.63;      // K
+Pc          26.846;      // bar
+omega       0.9632;      // -
+Tb          740.47;      // K
+HvapTb      59991.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5637653  2215.1648  -117.895);
+    Trange        (520.0  760.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1187432;
+        D     -0.00033374;
+        E     0;
+        Tmin  520.0;
+        Tmax  740.5;
+    }
+}
+surfaceTension
+{
+    A     0.058185617;
+    B     0;
+    Tc    1139.19;
+    n     1.99873;
+    Tmin  520.0;
+    Tmax  740.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

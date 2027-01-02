@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hypoglycine  (C7H11NO2, CAS 156-56-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hypoglycine;
+formula     C7H11NO2;
+CAS         156-56-9;
+InChIKey    OOJZCXFXPZGUBJ-UHFFFAOYSA-N;
+MW          141.17;      // g/mol
+Tc          799.87;      // K
+Pc          39.705;      // bar
+omega       0.8587;      // -
+Tb          583.26;      // K
+HvapTb      58665.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.019 0.8208 -0.000604 1.808e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3-(2-methylidenecyclopropyl)propanoic acid" "hypoglycine a" "hypoglycin a" "cyclopropanealanine, 2-methylene-" "hypoglycin" "a-amino-b-(2-methylenecyclopropyl)propionic acid" ".alpha.-amino-2-methylenecyclopropanepropionic acid" "2-methylenecyclopropanylalanine" ".alpha.-amino-.beta.-(2-methylenecyclopropyl)propionic acid" "2-methylenecyclopropanealanine" "beta-(methylenecyclopropyl)alanine" "(s)-2-amino-3-(2-methylenecyclopropyl)propanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -352530.0;      // J/mol ideal-gas
+    s_298     407.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-158010.0"; }
+}

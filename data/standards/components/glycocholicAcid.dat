@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycocholic acid  (C26H43NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycocholicAcid;
+formula     C26H43NO6;
+CAS         475-31-0;
+InChIKey    RFDAIACWWDREDC-FRVQLJSFSA-N;
+MW          465.631;      // g/mol
+Tc          588.66;      // K
+Pc          13.437;      // bar
+omega       0.8038;      // -
+Tb          462.21;      // K
+HvapTb      12976.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.4679943  673.96916  -1.3053);
+    Trange        (200.0  482.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-286.727 3.66116 -0.0029691 1.03106e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1282480.0;      // J/mol ideal-gas
+    s_298     1055.83;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 9; } { group C; count 2; } { group OH; count 3; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group c-CH2; count 7; } { group c-CH; count 8; } { group c-C; count 2; } { group OH_s; count 3; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2_ring; count 7; } { group CH_ring; count 8; } { group C_ring; count 2; } { group OH; count 3; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[[(4r)-4-[(3r,5s,7r,8r,9s,10s,12s,13r,14s,17r)-10,13-dimethyl-3,7,12-tris(oxidanyl)-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthren-17-yl]pentanoyl]amino]ethanoic acid" "glycocholate" "cholylglycine" "n-choloylglycine" "glycine, n-choloyl-" "glycine, n-((3alpha,5beta,7alpha,12alpha)-3,7,12-trihydroxy-24-oxocholan-24-yl)-" "3alpha,7alpha,12alpha-trihydroxy-5beta-cholan-24-oylglycine" "n-(3alpha,7alpha,12alpha-trihydroxy-5beta-cholan-24-oyl)glycine" "n-[(3alpha,5beta,7alpha,12alpha)-3,7,12-trihydroxy-24-oxocholan-24-yl]glycine" "gch" "glycine, n-[(3alpha,5beta,7alpha,12alpha)-3,7,12-trihydroxy-24-oxocholan-24-yl]-" "n-((3alpha,5beta,7alpha,12alpha)-3,7,12-trihydroxy-24-oxocholan-24-yl)glycine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-503040.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

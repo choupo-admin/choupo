@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylcyclohexanol  (C7H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylcyclohexanol;
+formula     C7H14O;
+CAS         583-59-5;
+InChIKey    NDVWOBYBJYUSMF-UHFFFAOYSA-N;
+MW          114.188;      // g/mol
+Tc          620.53;      // K
+Pc          37.823;      // bar
+omega       0.6376;      // -
+Tb          439.32;      // K
+HvapTb      47077.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.623135  1673.3834  -76.9129);
+    Trange        (270.0  459.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1196.9451 -1.0825046 0.00038205439);
+    Trange        (270.0  439.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7473981  0.00264334  0);
+    Trange        (270.0  439.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.229176;
+        B     3887.2419;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  439.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5891066;
+        D     -0.00135887;
+        E     0;
+        Tmin  270.0;
+        Tmax  439.3;
+    }
+}
+surfaceTension
+{
+    A     0.05010119;
+    B     0;
+    Tc    675.88;
+    n     0.8546;
+    Tmin  270.0;
+    Tmax  439.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.709702 0.71432209 -0.00044995059 1.1478528e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306060.0;      // J/mol ideal-gas
+    s_298     406.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylcyclohexan-1-ol" "cyclohexanol, 2-methyl-" "1-methyl-2-cyclohexanol" "2-methyl-1-cyclohexanol" "cis-2-methylcyclohexanol" "o-methylcyclohexanol" "cyclohexanol, o-methyl-" "2-methylcyclohexyl alcohol" "'methylhexaline'" "cyclohexanol, 2-methyl-, cis-" "2-methylcyclohexanol, mixed isomers" "cis-2-methylcyclohexan-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je600559q"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je049919e"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-112020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

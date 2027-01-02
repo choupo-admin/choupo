@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [1,1'-Biphenyl]-2,5-diol  (C12H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylhydroquinone;
+formula     C12H10O2;
+CAS         1079-21-6;
+InChIKey    XCZKKZXWDBOGPA-UHFFFAOYSA-N;
+MW          186.210;      // g/mol
+Tc          876.24;      // K
+Pc          50.299;      // bar
+omega       0.8801;      // -
+Tb          630.59;      // K
+HvapTb      67166.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4274324  2216.0222  -129.421);
+    Trange        (380.0  650.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1642.2767 -1.4779212 0.0004814875);
+    Trange        (380.0  630.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.550746  0.00100034  0);
+    Trange        (380.0  630.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.702915;
+        D     -7.55e-05;
+        E     0;
+        Tmin  380.0;
+        Tmax  630.6;
+    }
+}
+surfaceTension
+{
+    A     0.059945485;
+    B     0;
+    Tc    970.14;
+    n     0.788317;
+    Tmin  380.0;
+    Tmax  630.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-93.67 1.2952 -0.00120412 4.488e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172570.0;      // J/mol ideal-gas
+    s_298     463.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylbenzene-1,4-diol" "2-phenylhydroquinone" "2,5-dihydroxybiphenyl" "biphenyl-2,5-diol" "[1,1'-biphenyl]-2,5-diol" "1,4-benzenediol, phenyl-" "hydroquinone, phenyl-" "2,5-biphenyldiol" "o-phenylhydroquinone" "(1,1'-biphenyl)-2,5-diol" "1, phenyl-" "[1,5-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-34260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

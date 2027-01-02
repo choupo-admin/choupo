@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Quinazolinecarboxylic acid, 2-amino-3,4,5,6,7,8-hexahydro-  (C9H13N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4QuinazolinecarboxylicAcid2Amino345678Hexahydro;
+formula     C9H13N3O2;
+InChIKey    ATBMOBBCUKZAQO-UHFFFAOYSA-N;
+MW          195.222;      // g/mol
+Tb          707.27;      // K
+HvapTb      80822.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5327644  2428.3597  -170.854);
+    Trange        (200.0  727.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

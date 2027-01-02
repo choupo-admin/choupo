@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Noruron  (C13H22N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        noruron;
+formula     C13H22N2O;
+CAS         18530-56-8;
+InChIKey    YGLMVCVJLXREAK-UHFFFAOYSA-N;
+MW          222.332;      // g/mol
+Tc          766.29;      // K
+Pc          23.959;      // bar
+omega       0.7937;      // -
+Tb          574.55;      // K
+HvapTb      45202.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1899554  1417.5887  -129.357);
+    Trange        (200.0  594.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1346.3972 -0.96115839 0.00027493521);
+    Trange        (200.0  574.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5525105  0.001247  0);
+    Trange        (200.0  574.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.712055;
+        B     4143.3818;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  574.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8313668;
+        D     -0.00048366;
+        E     0;
+        Tmin  200.0;
+        Tmax  574.5;
+    }
+}
+surfaceTension
+{
+    A     0.05937043;
+    B     0;
+    Tc    883.92;
+    n     1.26799;
+    Tmin  200.0;
+    Tmax  574.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-157.44 1.80104 -0.0013293 3.9396e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -131670.0;      // J/mol ideal-gas
+    s_298     410.23;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "norea" "herban" "narea" "nores" "asepta herban" "noruron [iso]" "norea [ansi]" "3-(hexahydro-4,7-methanoindan-5-yl)-1,1-dimethylurea" "urea, n,n-dimethyl-n'-(octahydro-4,7-methano-1h-inden-5-yl)-" "1,1-dimethyl-3-tetrahydrodicyclopentadienylurea" "n,n-dimethyl-n'-tetrahydrodicyclopentadienylurea" "1-(tetrahydrodicyclopentadienyl)-3,3-dimethylurea" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=284560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

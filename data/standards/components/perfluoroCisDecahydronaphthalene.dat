@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro(cis-decahydronaphthalene)  (C10F18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroCisDecahydronaphthalene;
+formula     C10F18;
+InChIKey    UWEYRJFJVCLAGH-XIXRPRMCSA-N;
+MW          462.0813;      // g/mol
+Tc          545.98;      // K
+Pc          16.769;      // bar
+omega       0.6715;      // -
+Tb          414.33;      // K
+HvapTb      38314.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8541163  1270.3982  -84.217);
+    Trange        (290.0  434.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2712.3475 -2.9923448 0.0012388686);
+    Trange        (290.0  414.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7049122  0.00136903  0);
+    Trange        (290.0  414.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1839144;
+        D     -0.00163993;
+        E     0;
+        Tmin  290.0;
+        Tmax  414.3;
+    }
+}
+surfaceTension
+{
+    A     0.045499439;
+    B     0;
+    Tc    637.43;
+    n     1.37282;
+    Tmin  290.0;
+    Tmax  414.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050056e"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050056e"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060199g"; }
+}

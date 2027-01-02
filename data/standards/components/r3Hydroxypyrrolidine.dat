@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (r)-3-hydroxypyrrolidine  (C4H9NO, CAS 2799-21-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        r3Hydroxypyrrolidine;
+formula     C4H9NO;
+CAS         2799-21-5;
+InChIKey    JHHZLHWJQPUNKB-SCSAIBSYSA-N;
+MW          87.122;      // g/mol
+Tc          646.09;      // K
+Pc          58.719;      // bar
+omega       0.6933;      // -
+Tb          447.13;      // K
+HvapTb      48192.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.02 0.5361 -0.000291 5.28e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3r)-pyrrolidin-3-ol" "(r)-3-pyrrolidinol" "(r)-pyrrolidin-3-ol" "(3r)-3-pyrrolidinol" "(r)-(+)-3-hydroxypyrrolidine" "3r-pyrrolidinol" "r-hp" "(r)-hydroxypyrrolidine" "r-(-)-3-pyrrolidinol" "3-pyrrolidinol, (3r)-" "(3r)-3-hydroxypyrrolidine" "(r)-3-hydroxy-pyrrolidine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179830.0;      // J/mol ideal-gas
+    s_298     306.05;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-29760.0"; }
+}

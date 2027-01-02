@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-dimethyl-3-(trimethoxysilyl)propan-1-amine  (C8H21NO3Si, CAS 2530-86-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl3TrimethoxysilylPropan1Amine;
+formula     C8H21NO3Si;
+CAS         2530-86-1;
+InChIKey    QIOYHIUHPGORLS-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          207.345;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3O; count 3; } { group CH3N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group O; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-3-trimethoxysilyl-propan-1-amine" "(n,n-dimethylaminopropyl)trimethoxysilane" "1-propanamine, n,n-dimethyl-3-(trimethoxysilyl)-" "n,n-dimethyl-3-(trimethoxysilyl)propylamine" "n,n-dimethyl-3-trimethoxysilylpropan-1-amine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

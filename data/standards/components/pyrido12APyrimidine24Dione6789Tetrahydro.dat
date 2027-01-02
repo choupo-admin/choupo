@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrido[1,2-a]pyrimidine-2,4-dione, 6,7,8,9-tetrahydro-  (C8H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrido12APyrimidine24Dione6789Tetrahydro;
+formula     C8H10N2O2;
+InChIKey    YXBUKPIPZXYOGQ-UHFFFAOYSA-N;
+MW          166.180;      // g/mol
+Tc          882.33;      // K
+Pc          44.742;      // bar
+omega       0.6783;      // -
+Tb          621.08;      // K
+HvapTb      64456.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4497621  2262.7603  -111.915);
+    Trange        (200.0  641.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1351725  0.00164769  0);
+    Trange        (200.0  621.1);
+}
+surfaceTension
+{
+    A     0.081560224;
+    B     0;
+    Tc    955.51;
+    n     1.40165;
+    Tmin  200.0;
+    Tmax  621.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.408303 0.63078527 -0.00040954499 9.891238e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-4-(1-methylethenyl)cyclohexene  (C10H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipentene;
+formula     C10H16;
+CAS         138-86-3;
+InChIKey    XMGQYMWWDOXHJM-UHFFFAOYSA-N;
+MW          136.238;      // g/mol
+Tc          659.39;      // K
+Pc          27.556;      // bar
+omega       0.3167;      // -
+Tb          449.98;      // K
+HvapTb      43245.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3055533  1657.2531  -64.5535);
+    Trange        (200.0  470.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1019.364 -0.43731726 -0.00056141955);
+    Trange        (200.0  450.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0261009  0.00175566  0);
+    Trange        (200.0  450.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.272597;
+        B     1268.264;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.489141;
+        D     -0.0019487;
+        E     0;
+        Tmin  200.0;
+        Tmax  450.0;
+    }
+}
+surfaceTension
+{
+    A     0.065808518;
+    B     0;
+    Tc    692.27;
+    n     1.49803;
+    Tmin  200.0;
+    Tmax  450.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.41 0.94034 -0.00054664 1.159e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -33460.0;      // J/mol ideal-gas
+    s_298     462.73;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CH=C; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-4-prop-1-en-2-yl-cyclohexene" "limonene" "cajeputene" "p-mentha-1,8-diene" "cinene" "dl-limonene" "dipenten" "kautschin" "eulimen" "nesol" "d-limonene" "cajeputen" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je300347z doi:10.1021/je8007414"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.03.001 doi:10.1016/j.fluid.2013.10.036 doi:10.1016/j.fluid.2015.04.022 doi:10.1016/j.jct.2005.10.018 doi:10.1016/j.jct.2013.09.044 doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.7b00944 doi:10.1021/acs.jced.8b00939 doi:10.1021/je300347z doi:10.1021/je8007414"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.04.022"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2010.03.001 doi:10.1016/j.fluid.2015.04.022 doi:10.1016/j.jct.2013.09.044 doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.7b00944 doi:10.1021/acs.jced.8b00086 doi:10.1021/acs.jced.8b00939 doi:10.1021/je8007414"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=157390.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

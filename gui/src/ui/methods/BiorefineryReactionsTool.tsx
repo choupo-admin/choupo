@@ -217,7 +217,7 @@ function DataCard(): JSX.Element {
         ["lactic and succinic acid", "measured, crystal", "heats at 25 °C by hand; no entropy, so no Gibbs energy"],
         ["ethanol, butanol, acetic acid, furfural, glycerol, alkanes", "gas value and heat of vaporization", "heats and Gibbs energies"],
         ["methyl oleate", "group estimate", "heats, with the error of the estimate"],
-        ["cellulose, xylose, HMF, levulinic acid, triolein, lignin", "none", "place on the map, electrons, carbon ceiling, hydrogen bill"]]} />
+        ["cellulose, xylose, HMF, levulinic acid, triolein, lignin", "no measured value", "place on the map, electrons, carbon ceiling, hydrogen bill"]]} />
     </Card>
   );
 }

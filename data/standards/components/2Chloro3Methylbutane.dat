@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-3-methylbutane  (C5H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro3Methylbutane;
+formula     C5H11Cl;
+CAS         631-65-2;
+InChIKey    JMTRCXPSDMMAGM-UHFFFAOYSA-N;
+MW          106.593;      // g/mol
+Tc          550.67;      // K
+Pc          33.841;      // bar
+omega       0.2554;      // -
+Tb          363.04;      // K
+HvapTb      32705.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9776879  1217.2078  -56.5942);
+    Trange        (200.0  383.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1184.9368 -1.1835886 0.00047277645);
+    Trange        (200.0  363.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.870853  0.00112068  0);
+    Trange        (200.0  363.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.744552;
+        B     937.31451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  363.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6187844;
+        D     -0.00207623;
+        E     0;
+        Tmin  200.0;
+        Tmax  363.0;
+    }
+}
+surfaceTension
+{
+    A     0.06449943;
+    B     0;
+    Tc    558.53;
+    n     1.34613;
+    Tmin  200.0;
+    Tmax  363.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.956426 0.58867075 -0.00038038382 1.0284879e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172830.0;      // J/mol ideal-gas
+    s_298     365.13;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-3-methyl-butane" "butane, 2-chloro-3-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-25590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Methyl-3-heptene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Heptene4Methyl;
+formula     C8H16;
+CAS         4485-16-9;
+InChIKey    KKVVJQGDNYIIMN-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          559.72;      // K
+Pc          26.874;      // bar
+omega       0.3422;      // -
+Tb          385.08;      // K
+HvapTb      35093.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8927546  1222.276  -70.6348);
+    Trange        (200.0  405.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1095.489 -1.4784343 0.00074550208);
+    Trange        (200.0  385.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9854375  0.00167509  0);
+    Trange        (200.0  385.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.805223;
+        B     883.58057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  385.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.36952;
+        D     -0.002424;
+        E     0;
+        Tmin  200.0;
+        Tmax  385.1;
+    }
+}
+surfaceTension
+{
+    A     0.078914271;
+    B     0;
+    Tc    592.44;
+    n     1.80936;
+    Tmin  200.0;
+    Tmax  385.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.524035 0.87226146 -0.00056862402 1.5391195e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -105562.5;      // J/mol ideal gas
+    s_298     458.726;      // J/(mol K) absolute
+    vaporisation { dH_298 40250.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylhept-3-ene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

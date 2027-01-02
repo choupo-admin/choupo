@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-1,1,2-trifluoroethyl butyl ether  (C6H10ClF3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro112TrifluoroethylButylEther;
+formula     C6H10ClF3O;
+InChIKey    RAIRJHMHXFZQEO-UHFFFAOYSA-N;
+MW          190.589;      // g/mol
+Tc          578.30;      // K
+Pc          26.137;      // bar
+omega       0.4789;      // -
+Tb          410.15;      // K
+HvapTb      38555.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2490581  1504.0289  -55.7007);
+    Trange        (200.0  430.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1739.9363 -2.0714116 0.00093788333);
+    Trange        (200.0  410.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2052226  0.00132842  0);
+    Trange        (200.0  410.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.576931;
+        B     1392.3104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7344484;
+        D     -0.00197178;
+        E     0;
+        Tmin  200.0;
+        Tmax  410.1;
+    }
+}
+surfaceTension
+{
+    A     0.084354924;
+    B     0;
+    Tc    630.99;
+    n     1.99784;
+    Tmin  200.0;
+    Tmax  410.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.4021205 0.81167339 -0.00058661139 1.7282929e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -937938.5;      // J/mol ideal gas
+    s_298     501.703;      // J/(mol K) absolute
+    vaporisation { dH_298 43544.5; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

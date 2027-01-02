@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/224Trimethylpentane.dat"
+        {
+            type          imported;
+            sha256        "8fb9bf521f4bf2064d29939ef5311ecfcdbef2faa5a568dbebd8a79e11ae167a";
+            computationalSha256 "dd6ffcb2c4c43337cfa1480642ed37c50f70bb4bb794ec4c2d2d4b82687c1130";
+            origin        "data/standards/components/224Trimethylpentane.dat";
+            originSha256  "b7a332e86637ab5c62afef97614e682fe609e2d6b3411b8dac1141d80e875bcb";
+            release       Choupo-2608;
+        }
+        "components/diNButylEther.dat"
+        {
+            type          imported;
+            sha256        "a1dc949a464c29ab6df08d286b4fc00a6eb36c7bfdc1100c11496013d02a0614";
+            computationalSha256 "e48b4384426f3722ffe10e8a79e7c1a92e17c5afa1b6187b396f19dfd0a380ea";
+            origin        "data/standards/components/diNButylEther.dat";
+            originSha256  "e11e52e23917951eeecc516772f46a7995bcafa742d15b130916d59298b1672a";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/224Trimethylpentane-diNButylEther.dat"
+        {
+            type          imported;
+            sha256        "8e2d08ebdc43aa52a08610640240960009306442c8abd340e92077d421633a5f";
+            computationalSha256 "cbd41f2b77189becfacb9e5c9dc881f285966eec297e5d728e35110a4c6e3984";
+            origin        "data/standards/parameters/NRTL/224Trimethylpentane-diNButylEther.dat";
+            originSha256  "cde8648c1aff63d5483bcd304f206fc030a37cf1b9a7f4c2a00e9352649ae5d8";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/224Trimethylpentane-diNButylEther.dat"
+        {
+            type          imported;
+            sha256        "d226de00347f5ddded213823f760c308c13a4874ef8715f6ec05aa9cfa1c69b7";
+            computationalSha256 "4d44588860bfff5a62320fddd8e42c42060914c4510753d96e93b13ad7792b18";
+            origin        "data/standards/parameters/UNIQUAC/224Trimethylpentane-diNButylEther.dat";
+            originSha256  "1e7f95a57565657860fd08a21aa10d7c2b7976f4485751ce30c81cee71aa2929";
+            release       Choupo-2608;
+        }
+    }
+}

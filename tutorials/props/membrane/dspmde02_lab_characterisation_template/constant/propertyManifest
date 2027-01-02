@@ -24,10 +24,10 @@ propertyManifest
         "components/MgCl2.dat"  "ab9fc26661eff1a6f5477b1945cc1f3cb7dabc9aaf14a0c48e77f7e0c71696e7";
         "components/Na2SO4.dat"  "0c03010c27c0dc2dbeb12b111f928fcf9f637322ae39a6e5f668eb65292175a2";
         "components/NaCl.dat"  "04bc866025433acbc7298f9ea385d0d0beea85a57c5cf9ee2a6500fefb75fbe7";
-        "components/glucose.dat"  "db72cbe9d5a7e163c13152cb5e1bb33de8edf242703b689ac814fb5bdc0d432e";
-        "components/glycerol.dat"  "d09e4f3884eeae726ebbe5515dab8c75820157ae72edbbf9e6b7ced66b575e74";
-        "components/sucrose.dat"  "0f672de68a751fafd5257f7c55a79aa9203ea02d8d641a03b44b506c12d96901";
-        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "components/glucose.dat"  "68fa4e814c03075cc0f85472367762b01a293ce6779da68466a2d695558a7f25";
+        "components/glycerol.dat"  "ccc8d9bfe878dcec2cfa016e3cd2c6ad8dd9f644cd640e255df40718e87e9598";
+        "components/sucrose.dat"  "568d396652abe5d0b5c21dfdeaeed2b8cbf1c20f219fd164acc94346ddf3028a";
+        "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Helmholtz/SetzmannWagner1991.dat"  "2d75e1bff7b606847ff65b4854ca906f0f653cabb28036d87d7330109cf49b10";
         "parameters/Helmholtz/Span2000.dat"  "ff57a1c162fb3e3d2b93332832d5472106b988a43db93d6537f5a1e8751dd032";

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Galipine  (C20H21NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        galipine;
+formula     C20H21NO3;
+InChIKey    XYXVQWAPEQXRET-UHFFFAOYSA-N;
+MW          323.392;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1447.2816 -1.1407019 0.00034085622);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0835617  0.00085831  0);
+    Trange        (390.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.429491;
+        B     4278.019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.071919258;
+    B     0;
+    Tc    1153.85;
+    n     2.1232;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

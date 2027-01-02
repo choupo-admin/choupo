@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylthio-2-butanone  (C5H10OS, CAS 34047-39-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylthio2Butanone;
+formula     C5H10OS;
+CAS         34047-39-7;
+InChIKey    DRGHCRKOWMAZAO-UHFFFAOYSA-N;
+MW          118.194;      // g/mol
+Tc          639.86;      // K
+Pc          38.198;      // bar
+omega       0.4451;      // -
+Tb          436.65;      // K
+HvapTb      40287.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.302 0.44523 -0.0001893 1.166e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH3CO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3CO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylsulfanylbutan-2-one" "4-(methylthio)-2-butanone" "2-butanone, 4-(methylthio)-" "4-(methylthio)butan-2-one" "4-(methylmercapto)-2-butanone" "l760" "4-(methylthio)-2-butanone;4-methylsulfanylbutan-2-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -217240.0;      // J/mol ideal-gas
+    s_298     438.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-104580.0"; }
+}

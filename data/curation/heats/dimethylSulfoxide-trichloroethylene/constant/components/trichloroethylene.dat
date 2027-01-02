@@ -1,0 +1,216 @@
+// [imported] origin "data/standards/components/trichloroethylene.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloroethylene  (CAS 79-01-6)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
+\*---------------------------------------------------------------------------*/
+
+name        trichloroethylene;
+CAS         79-01-6;
+formula     C2HCl3;      // counted from the ChemSep v8.3 structure formula "CHClCCl2" (derived 2026-09-03; reproduces MW to 0.006 %)
+reviewStatus interim;
+MW          131.3883;      // kg/kmol [origin=ChemSep v8.3]
+Tc          571;      // K [origin=ChemSep v8.3]
+Pc          49.1;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.21662;      // [-] [origin=ChemSep v8.3]
+Tb          360.1;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   -9620;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     325.09;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  33.94 kJ/mol = 33.86 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 188.4-571 K)
+    //  + 0.08 from it to the ideal gas, Psat (T dB/dT - B), Psat 9541 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of ChemSep's vapour pressure (eq. 101), 34.36.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   33940;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of ChemSep's vapour pressure, eq. 101
+            liquidHf298 { value -43981; tolerance 1018; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (4.273490072  1376.409501  -37.488);
+    Trange        (343.15  510.59);
+}
+
+Vliq        9.01371e-05;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      31372.1;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (56.305  -500.68  4.985244721  -0.00053611  1.6998e-07);
+    Trange        (100  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (111.11  1042.6  -10.00905528  0.043029  -4.0867e-05);
+    Trange        (188.4  419.9);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.947;
+        B     1157.4;
+        C     0.95533;
+        D     1.2051e-06;
+        E     2;
+        Tmin  225;
+        Tmax  471;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0.079767;
+        B     522.46;
+        C     -9.4979;
+        D     0.032021;
+        E     -5.769e-05;
+        Tmin  188.4;
+        Tmax  419.47;
+    }
+}
+solubilityParameter 18800;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Trichloroethylene";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row H07 "Trichloroethylene":
+//  delta_d = 8.78, delta_p = 1.5, delta_h = 2.6 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    17959.3;        // Pa^0.5   = 8.78 (cal/cm3)^0.5, Table I row H07
+    dP    3068.2;        // Pa^0.5   = 1.5
+    dH    5318.3;        // Pa^0.5   = 2.6
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
+provenance
+{
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row H07 (Trichloroethylene); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row H07; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (33.86 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.08 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+    }
+}
+
+cosmo
+{
+    LVPP-HFTZVP-2018
+    {
+        model       COSMOSAC;
+        variant     "LVPP-HFTZVP-2018";
+        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
+        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file TRICHLOROETHYLENE.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey XSTXAVWGXDQKEL-UHFFFAOYSA-N (full match); formula C2HCl3; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
+        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
+        licence     MIT;
+        installed   true;
+        area        129.238177;   // sum of the profile below; GAMESS prints 129.24
+        volume      118.94;
+        sigmaProfile  (
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.476943
+               2.482635     1.263966     1.309146     1.241697     0.737213     0.732361
+               0.662012     2.057172     3.069064     8.248510     8.029583     7.951136
+              15.020628     8.325647     7.486252    17.251520    21.021329    17.587236
+               4.284127     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000
+        );
+    }
+}

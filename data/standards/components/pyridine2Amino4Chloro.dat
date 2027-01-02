@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-amino-4-chloro-  (C5H5ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Amino4Chloro;
+formula     C5H5ClN2;
+InChIKey    RQMWVVBHJMUJNZ-UHFFFAOYSA-N;
+MW          128.559;      // g/mol
+Tb          623.80;      // K
+HvapTb      69719.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6931737  2347.8187  -122.932);
+    Trange        (200.0  643.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1818.6494 -1.9937619 0.00079004859);
+    Trange        (200.0  623.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8917407  0.0017454  0);
+    Trange        (200.0  623.8);
+}
+surfaceTension
+{
+    A     0.082480502;
+    B     0;
+    Tc    959.70;
+    n     1.25452;
+    Tmin  200.0;
+    Tmax  623.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

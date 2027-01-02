@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Succinyl acetaminophen  (C20H20N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        succinylAcetaminophen;
+formula     C20H20N2O6;
+InChIKey    BWXDHLOJHMEYCH-UHFFFAOYSA-N;
+MW          384.388;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.79864 1.7742869 -0.0011883333 3.0101694e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

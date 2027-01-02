@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-benzyloxy-4-methoxybenzoic acid  (C15H14O4, CAS 58452-00-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Benzyloxy4MethoxybenzoicAcid;
+formula     C15H14O4;
+CAS         58452-00-9;
+InChIKey    YPDXIGBSOBESNI-UHFFFAOYSA-N;
+MW          258.273;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.641 1.07642 -0.00057112 8.69e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-3-phenylmethoxy-benzoic acid" "benzoic acid, 4-methoxy-3-(phenylmethoxy)-" "3-benzyloxy-p-anisic acid" "4-methoxy-3-phenylmethoxybenzoic acid" "4-methoxy-3-(phenylmethoxy)benzoic acid" "benzoic acid,4-methoxy-3-(phenylmethoxy)-" "3-benzyloxy-4-methoxybenzoic acid, 98%" "benzoicacid, 3-(benzyloxy)-4-methoxy- (6ci); 3-benzyloxy-4-methoxybenzoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -517520.0;      // J/mol ideal-gas
+    s_298     590.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-272930.0"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlordimeform  (C10H13ClN2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlordimeform;
+formula     C10H13ClN2;
+InChIKey    STUSTWKEFDQFFZ-UHFFFAOYSA-N;
+MW          196.678;      // g/mol
+Tc          802.29;      // K
+Pc          24.483;      // bar
+omega       0.5539;      // -
+Tb          579.75;      // K
+HvapTb      58002.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4559573  2197.1219  -86.0439);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1429.7759 -1.1466355 0.00036007267);
+    Trange        (200.0  579.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

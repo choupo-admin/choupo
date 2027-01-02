@@ -16,6 +16,7 @@
 import type * as T from "three";
 import type { Kit } from "../../glassLab/mountGlassLab.js";
 import { rampRgb } from "../../glassLab/colourRamp.js";
+import { DIAGRAM_INK } from "../../../theme/tokens.generated.js";
 import { alongBed, fmtMillimetres } from "../../../case/glassBed.js";
 import { BED, yOfZ, zoneTexts, type BedOverlay } from "./sceneParams.js";
 
@@ -23,6 +24,8 @@ const RO = BED.boreD / 2 + BED.wall;
 const STRIP = { x: RO + 0.012, w: 0.01, rows: 60 } as const;
 const BRACKET_X = -(RO + 0.013);
 const TAG_H = 0.028;
+/** The two rings with a label; the text of the label is a tint of its ring. */
+const FRONT = 0xff1f9a, PICK = 0x12d66a;
 
 export interface Overlay {
   /** `w` is the weight of the augmented mode, `zPick` the picked height (m from the inlet) or null. */
@@ -46,7 +49,7 @@ export function buildOverlay(kit: Kit): Overlay {
     const m = put(new T3.Mesh(keep(new T3.TorusGeometry(RO + tube + 0.0006, tube, 10, 72)), flat({ color: colour })));
     m.rotation.x = Math.PI / 2; return m;
   };
-  const trailing = ring(0xffffff, 0.0014), leading = ring(0xffffff, 0.0014), front = ring(0xff1f9a, 0.0011), pick = ring(0x12d66a, 0.0016);
+  const trailing = ring(0xffffff, 0.0014), leading = ring(0xffffff, 0.0014), front = ring(FRONT, 0.0011), pick = ring(PICK, 0.0016);
 
   // the bracket: a post and two feet, scaled to the zone
   const barMat = flat({ color: 0xffffff });
@@ -77,7 +80,7 @@ export function buildOverlay(kit: Kit): Overlay {
         const g = cv.getContext("2d");
         if (!g) return;
         g.clearRect(0, 0, cv.width, cv.height);
-        g.fillStyle = `rgba(${[10, 16, 22].join(",")}, 0.88)`; g.fillRect(0, 0, cv.width, cv.height);
+        g.globalAlpha = 0.88; g.fillStyle = DIAGRAM_INK.dark.paper; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1;
         g.fillStyle = colour; g.textAlign = "center"; g.textBaseline = "middle";
         const lines = text.split("\n"), dy = cv.height / lines.length;
         let px = dy * 0.86;
@@ -88,7 +91,8 @@ export function buildOverlay(kit: Kit): Overlay {
       },
     };
   };
-  const zoneTag = tag(0.082, "white", 2), frontTag = tag(0.125, "#ff8ccb", 2), pickTag = tag(0.105, "#7dffb4"), gasTag = tag(0.105, "white");
+  const tint = (ring: number): string => new T3.Color(ring).lerp(new T3.Color(0xffffff), 0.3).getStyle();
+  const zoneTag = tag(0.082, "white", 2), frontTag = tag(0.125, tint(FRONT), 2), pickTag = tag(0.105, tint(PICK)), gasTag = tag(0.105, "white");
   gasTag.set("gas c/c_in", STRIP.x + 0.054, BED.y0 + BED.L + 0.02);
 
   kit.see(group, 20);

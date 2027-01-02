@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,6,6-tetrapropyl-1,2,4,5-tetraoxacyclohexane  (C14H28O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3366Tetrapropyl1245Tetraoxacyclohexane;
+formula     C14H28O4;
+InChIKey    RNUOEHJMGLWQPM-UHFFFAOYSA-N;
+MW          260.374;      // g/mol
+Tc          723.27;      // K
+Pc          18.325;      // bar
+omega       0.7921;      // -
+Tb          553.40;      // K
+HvapTb      54921.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2673766  1938.843  -98.4515);
+    Trange        (200.0  573.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1263.4209 -1.1188375 0.00038308007);
+    Trange        (200.0  553.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7860468  0.0012113  0);
+    Trange        (200.0  553.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.051766 1.4229402 -0.00081281828 1.7029191e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

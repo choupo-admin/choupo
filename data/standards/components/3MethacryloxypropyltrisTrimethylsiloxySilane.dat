@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methacryloxypropyltris(trimethylsiloxy)silane  (C16H38O5Si4, CAS 17096-07-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3MethacryloxypropyltrisTrimethylsiloxySilane;
+formula     C16H38O5Si4;
+CAS         17096-07-0;
+InChIKey    BESKSSIEODQWBP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          422.815;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 10; } { group CH2; count 3; } { group CH2=C; count 1; } { group COO; count 1; } { group Si; count 1; } { group SiO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-tris(trimethylsilyloxy)silylpropyl 2-methylprop-2-enoate" "(3-methacryloyloxypropyl)tris(trimethylsiloxy)silane" "3-[tris(trimethylsiloxy)silyl]propyl methacrylate" "3-(methacryloyloxy)propyltris(trimethylsiloxy)silane" "3-[tris(trimethylsilyloxy)silyl]propyl methacrylate" "beskssieodqwbp-uhfffaoysa-" "tris(trimethylsiloxy)-3-methacryloxypropylsilane" "3-(methacryloyloxy)propyltris(trimethyls iloxy)silane" "3-(methacryloyloxy)propyltris(trimethylsilyloxy)silane" "methacrylic acid 3-[tris(trimethylsilyloxy)silyl]propyl ester" "3-(3,3,3-trimethyl-1,1-bis((trimethylsilyl)oxy)disiloxanyl)propyl methacrylate" "2-propenoic acid, 2-methyl-, 3-[3,3,3-trimethyl-1,1-bis[(trimethylsilyl)oxy]disiloxanyl]propyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

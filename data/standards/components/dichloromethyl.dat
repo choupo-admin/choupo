@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichloromethyl  (CHCl2, CAS 3474-12-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dichloromethyl;
+formula     CHCl2;
+CAS         3474-12-2;
+InChIKey    ZJULYDCRWUEPTK-UHFFFAOYSA-N;
+role        gasOnly;
+MW          83.919;      // g/mol
+Tc          486.42;      // K
+Pc          53.907;      // bar
+omega       0.1720;      // -
+Tb          299.42;      // K
+HvapTb      26569.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.67 0.1224 -0.0001133 4.24e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group dCH; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(chloranyl)methane" "methyl, dichloro-" "dichloromethyl radical" "chcl2" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(piperidin-1-yl)propane-1,2-diol  (C8H17NO2, CAS 4847-93-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Piperidin1YlPropane12Diol;
+formula     C8H17NO2;
+CAS         4847-93-2;
+InChIKey    MECNWXGGNCJFQJ-UHFFFAOYSA-N;
+MW          159.229;      // g/mol
+Tc          776.49;      // K
+Pc          39.906;      // bar
+omega       1.3812;      // -
+Tb          598.95;      // K
+HvapTb      68981.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-72.598 1.1198 -0.0007708 2.082e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 5; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-piperidin-1-ylpropane-1,2-diol" "3-piperidino-1,2-propanediol" "1-n-piperidino-2,3-propanediol" "3-piperidylpropane-1,2-diol" "3-piperidinopropane-1,2-diol" "1,2-propanediol,3-(1-piperidinyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -369840.0;      // J/mol ideal-gas
+    s_298     567.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-104560.0"; }
+}

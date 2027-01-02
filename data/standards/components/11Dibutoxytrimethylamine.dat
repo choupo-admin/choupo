@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dibutoxytrimethylamine  (C11H25NO2, CAS 18503-90-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dibutoxytrimethylamine;
+formula     C11H25NO2;
+CAS         18503-90-7;
+InChIKey    GSFFXKGTGPMVLM-UHFFFAOYSA-N;
+MW          203.326;      // g/mol
+Tc          671.77;      // K
+Pc          18.871;      // bar
+omega       0.7191;      // -
+Tb          508.12;      // K
+HvapTb      46555.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.516 1.05228 -0.0004684 4.7e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH2O; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 1; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dibutoxy-n,n-dimethyl-methanamine" "n,n-dimethylformamide dibutyl acetal" "1,1-dibutoxy-n,n-dimethylmethanamine" "1,1-dibutoxy-n,n-dimethylmethylamine" "gsffxkgtgpmvlm-uhfffaoysa-" "n,n-dimethylformamide di-n-butylacetal" "n,n-dimethylformamide di-n-butyl acetal" "methanamine,1,1-dibutoxy-n,n-dimethyl-" "m716" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -472560.0;      // J/mol ideal-gas
+    s_298     613.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-59920.0"; }
+}

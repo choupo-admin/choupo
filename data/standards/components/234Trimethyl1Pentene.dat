@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4-trimethyl-1-pentene  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Trimethyl1Pentene;
+formula     C8H16;
+CAS         565-76-4;
+InChIKey    FAWUHEYSSPPNSH-UHFFFAOYSA-N;
+MW          112.216;      // g/mol
+Tc          559.33;      // K
+Pc          27.042;      // bar
+omega       0.2926;      // -
+Tb          380.17;      // K
+HvapTb      34202.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8987032  1226.0422  -65.2307);
+    Trange        (200.0  400.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1061.0209 -1.2729719 0.0005861496);
+    Trange        (200.0  380.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0144727  0.00147733  0);
+    Trange        (200.0  380.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.688707;
+        B     871.09283;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.545727;
+        D     -0.0022488;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.2;
+    }
+}
+surfaceTension
+{
+    A     0.066721231;
+    B     0;
+    Tc    584.87;
+    n     1.59199;
+    Tmin  200.0;
+    Tmax  380.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-39.962032 0.90482061 -0.00058984922 1.5965707e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -101880.5;      // J/mol ideal gas
+    s_298     431.472;      // J/(mol K) absolute
+    vaporisation { dH_298 38460.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 2; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4-trimethylpent-1-ene" "1-pentene, 2,3,4-trimethyl-" "agn-pc-0cpr2x" "pentene, 2,3,4-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

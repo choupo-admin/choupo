@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, glutaminyl-  (C7H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineGlutaminyl;
+formula     C7H13N3O4;
+InChIKey    JEFZIKRIDLHOIF-BYPYZUCNSA-N;
+MW          203.198;      // g/mol
+Tc          813.15;      // K
+Pc          42.166;      // bar
+omega       1.6498;      // -
+Tb          638.94;      // K
+HvapTb      43991.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0935451  1693.9695  -90.3431);
+    Trange        (200.0  658.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.783726 0.73400963 -0.00035040555 2.9733732e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

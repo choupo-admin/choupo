@@ -78,6 +78,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin" / "curate"))
 from record_reader import Block, parse_file, strip_comments  # noqa: E402
+import catalogue
 
 STD = ROOT / "data" / "standards"
 PAR = STD / "parameters"
@@ -176,10 +177,14 @@ DECLARED = [
     ("UNIQUAC-predicted", "feeds", "activity:UNIQUAC", "the predicted tier: read only for a pair no record holds",
      "src/thermo/PredictedPairs.H", 52, '"parameters/UNIQUAC-predicted.dat"'),
     ("Wilson", "feeds", "activity:Wilson", "", "src/thermo/activityCoefficient/Wilson.cpp", 77, '"Wilson"'),
-    ("UNIFAC", "feeds", "activity:UNIFAC", "", "src/thermo/activityCoefficient/UNIFAC.cpp", 61,
-     '"parameters/UNIFAC/groups.dat"'),
+    ("UNIFAC", "feeds", "activity:UNIFAC", "",
+     "src/thermo/activityCoefficient/UNIFAC.cpp", 62, '"parameters/" + table + "/groups.dat"'),
+    ("UNIFAC2", "feeds", "activity:UNIFAC2", "",
+     "src/thermo/activityCoefficient/UNIFAC.cpp", 62, '"parameters/" + table + "/groups.dat"'),
     ("UNIFACDortmund", "feeds", "activity:UNIFACDortmund", "",
-     "src/thermo/activityCoefficient/UNIFACDortmund.cpp", 56, '"parameters/UNIFACDortmund/groups.dat"'),
+     "src/thermo/activityCoefficient/UNIFACDortmund.cpp", 57, '"parameters/" + table + "/groups.dat"'),
+    ("UNIFACDortmund2", "feeds", "activity:UNIFACDortmund2", "",
+     "src/thermo/activityCoefficient/UNIFACDortmund.cpp", 57, '"parameters/" + table + "/groups.dat"'),
     ("SRK", "feeds", "eos:SRK", "kij by name", "src/thermo/ThermoPackageBuilder.cpp", 3666, "kijDir"),
     ("PengRobinson", "feeds", "eos:PengRobinson", "kij by name",
      "src/thermo/ThermoPackageBuilder.cpp", 3666, "kijDir"),
@@ -551,13 +556,13 @@ def tdep(fam, f, text):
         return nonzero(f, "parameters.b_ij", "parameters.b_ji", "parameters.c_ij", "parameters.c_ji")
     if fam == "UNIQUAC-predicted":
         return True   # every row is a + bT (+ cT^2), fitted over 5 isotherms
-    if fam in ("Wilson", "SRK", "PengRobinson", "LKP", "solution", "UNIFAC"):
+    if fam in ("Wilson", "SRK", "PengRobinson", "LKP", "solution", "UNIFAC", "UNIFAC2"):
         return False
     if fam == "Henry":
         return nonzero(f, "enthalpy")
     if fam == "adsorption/equilibria":
         return nonzero(f, "parameters.dH_ads")
-    if fam in ("Helmholtz", "OlssonNaOH", "UNIFACDortmund"):
+    if fam in ("Helmholtz", "OlssonNaOH", "UNIFACDortmund", "UNIFACDortmund2"):
         return True
     if fam in ("Joback", "vanKrevelen", "Yang2020"):
         return None
@@ -732,7 +737,7 @@ def read_species():
 def read_salt_components():
     out = {}
     names = set()
-    for fpath in sorted((STD / "components").glob("*.dat")):
+    for fpath in catalogue.paths():
         names.add(fpath.stem)
         t = strip_comments(fpath.read_text(encoding="utf-8"))
         m = re.search(r"^\s*dissociatesTo\s*\{([^}]*)\}", t, re.M)

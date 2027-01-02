@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Piperidinecarboxylic acid  (C6H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isonipecoticAcid;
+formula     C6H11NO2;
+CAS         498-94-2;
+InChIKey    SRJOCJYGOFTFLH-UHFFFAOYSA-N;
+MW          129.159;      // g/mol
+Tc          758.97;      // K
+Pc          45.964;      // bar
+omega       0.6774;      // -
+Tb          533.12;      // K
+HvapTb      60847.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8871848  2130.896  -96.5949);
+    Trange        (390.0  553.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.594258;
+        B     3138.9192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  533.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5971952;
+        D     -0.00090574;
+        E     0;
+        Tmin  390.0;
+        Tmax  533.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.65 0.7333 -0.0003956 6.49e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -425310.0;      // J/mol ideal-gas
+    s_298     406.12;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidine-4-carboxylic acid" "4-piperidinecarboxylic acid" "hexahydroisonicotinic acid" "4-carboxypiperidine" "isonicotinic acid, hexahydro-" "dl-isopipecolinic acid" "h-pic(4)-oh" "4-hexahydroisonicotinic acid" "acide isonipecotique [french]" "acide piperidine-carboxylique-4 [french]" "4-piperidinecarboxylic acid; hexahydroisonicotinic acid" "h-inp-oh" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-232110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

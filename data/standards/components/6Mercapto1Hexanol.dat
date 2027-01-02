@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-mercapto-1-hexanol  (C6H14OS, CAS 1633-78-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Mercapto1Hexanol;
+formula     C6H14OS;
+CAS         1633-78-9;
+InChIKey    UGZAJZLUKVKCBM-UHFFFAOYSA-N;
+MW          134.237;      // g/mol
+Tc          672.39;      // K
+Pc          37.271;      // bar
+omega       0.8506;      // -
+Tb          491.92;      // K
+HvapTb      52366.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.616 0.6351 -0.0003554 7.56e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group OH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group OH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-sulfanylhexan-1-ol" "6-sulfanyl-1-hexanol" "6-mercaptohexan-1-ol" "1-hexanol, 6-mercapto-" "6-mercaptohexanol" "6-hydroxy-1-hexanethiol" "6-mch" "6-hydroxy-1-hexanethiol;6-mercapto-1-hexanol;6-mercaptohexanol;mercaptohexanol;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -280920.0;      // J/mol ideal-gas
+    s_298     503.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-107790.0"; }
+}

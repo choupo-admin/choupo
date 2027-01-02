@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2R,3R,4R,5S)-6-(methylamino)hexane-1,2,3,4,5-pentaol  (C7H17NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylDGlucamine;
+formula     C7H17NO5;
+CAS         6284-40-8;
+InChIKey    MBBZMMPHUWSWHV-BDVNFPICSA-N;
+MW          195.215;      // g/mol
+Tm          402.05;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3530902  0.0003802  0);
+    Trange        (402.1  550.0);
+}
+surfaceTension
+{
+    A     0.17398654;
+    B     0;
+    Tc    1153.85;
+    n     3.31765;
+    Tmin  402.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.042 0.93862 -0.0005704 1.296e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -916610.0;      // J/mol ideal-gas
+    s_298     685.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 5; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group OH_p; count 1; } { group CH3NH; count 1; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 4; } { group OH; count 5; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3r,4r,5s)-6-(methylamino)hexane-1,2,3,4,5-pentol" "meglumine" "n-methylglucamine" "meglumin" "1-deoxy-1-methylaminosorbitol" "megluminum" "methylglucamin" "meglumina" "n-methyl-d(-)-glucamine" "1-deoxy-1-(methylamino)-d-glucitol" "glucantime" "n-methylsorbitylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je200950f"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00816"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-596410.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

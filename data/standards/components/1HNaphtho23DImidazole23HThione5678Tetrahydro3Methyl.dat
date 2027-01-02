@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphtho[2,3-d]imidazole-2(3H)-thione, 5,6,7,8-tetrahydro-3-methyl-  (C12H14N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphtho23DImidazole23HThione5678Tetrahydro3Methyl;
+formula     C12H14N2S;
+InChIKey    PFINJAXCPFKIBL-UHFFFAOYSA-N;
+MW          218.318;      // g/mol
+Tc          1037.83;      // K
+Pc          35.685;      // bar
+omega       0.7113;      // -
+Tb          746.68;      // K
+HvapTb      56156.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3873735  2173.5764  -103.924);
+    Trange        (200.0  766.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5345582  0.00120726  0);
+    Trange        (200.0  746.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.403154;
+        B     3750.6494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  746.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.70908 1.231192 -0.00086228814 2.3822877e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

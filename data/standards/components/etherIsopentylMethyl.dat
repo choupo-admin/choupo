@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl isoamyl ether  (C6H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        etherIsopentylMethyl;
+formula     C6H14O;
+CAS         626-91-5;
+InChIKey    ZQAYBCWERYRAMF-UHFFFAOYSA-N;
+MW          102.177;      // g/mol
+Tc          537.78;      // K
+Pc          30.762;      // bar
+omega       0.3477;      // -
+Tb          365.96;      // K
+HvapTb      33378.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9413561  1189.7837  -63.6455);
+    Trange        (200.0  386.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1175.4404 -1.6584766 0.00087231759);
+    Trange        (200.0  366.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8622409  0.00169597  0);
+    Trange        (200.0  366.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.131971;
+        B     999.42358;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  366.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3217322;
+        D     -0.00266119;
+        E     0;
+        Tmin  200.0;
+        Tmax  366.0;
+    }
+}
+surfaceTension
+{
+    A     0.088995784;
+    B     0;
+    Tc    563.01;
+    n     1.89424;
+    Tmin  200.0;
+    Tmax  366.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.360712 0.71039808 -0.00042569156 1.0137142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -287671.5;      // J/mol ideal gas
+    s_298     418.954;      // J/(mol K) absolute
+    vaporisation { dH_298 35764.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methoxy-3-methyl-butane" "butane, 1-methoxy-3-methyl-" "1-methoxy-3-methylbutane" "methyl isoamyl ether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

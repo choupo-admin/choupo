@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butanol, 3-chloro-  (C4H9ClO, CAS 563-84-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butanol3Chloro;
+formula     C4H9ClO;
+CAS         563-84-8;
+InChIKey    XKEHIUIIEXXHJX-UHFFFAOYSA-N;
+MW          108.565;      // g/mol
+Tc          596.97;      // K
+Pc          42.663;      // bar
+omega       0.6520;      // -
+Tb          419.85;      // K
+HvapTb      44786.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.07 0.43644 -0.000251 5.42e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group OH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CHCl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 2; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranylbutan-2-ol" "3-chlorobutan-2-ol" "3-chloro-2-butanol" ".beta.-butylene chlorohydrin" "2-butanol, 3-chloro-, threo-" "2-butanol, 3-chloro-, erythro-" "2-butanol, 3-chloro-, (r*,r*)-" "2-butanol, 3-chloro-, (r*,s*)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -304420.0;      // J/mol ideal-gas
+    s_298     377.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-170830.0"; }
+}

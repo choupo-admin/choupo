@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-propanetriyl tri(tetradecanoate)  (C45H86O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimyristin;
+formula     C45H86O6;
+CAS         555-45-3;
+InChIKey    DUXYWXYOBMKGIN-UHFFFAOYSA-N;
+MW          723.177;      // g/mol
+Tc          925.00;      // K
+Tm          330.25;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1161.1362 -0.96578844 0.00030519632);
+    Trange        (330.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8198357  0.00149675  0);
+    Trange        (330.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.259466;
+        B     3005.4741;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5530974;
+        D     -0.00060968;
+        E     0;
+        Tmin  330.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.083372525;
+    B     0;
+    Tc    925.00;
+    n     2.54356;
+    Tmin  330.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.528 4.12036 -0.0021436 3.525e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1929250.0;      // J/mol ideal-gas
+    s_298     2053.18;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 38; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-di(tetradecanoyloxy)propyl tetradecanoate" "glycerol trimyristate" "glyceryl trimyristate" "myristin" "myristic acid triglyceride" "propane-1,2,3-triyl tritetradecanoate" "1,2,3-tritetradecanoylglycerol" "tetradecanoic acid, 1,2,3-propanetriyl ester" "1,2,3-tritetradecanoyl-rac-glycerol" "tetradecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "myristin, tri-" "myristin, tri- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2017.07.006"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00355 doi:10.1021/acs.jced.8b01200"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.07.006"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-605530.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

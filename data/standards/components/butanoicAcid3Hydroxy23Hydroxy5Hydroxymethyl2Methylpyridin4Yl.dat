@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 3-hydroxy-2-(3-hydroxy-5-hydroxymethyl-2-methylpyridin-4-yl)methyleneamino-  (C12H16N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid3Hydroxy23Hydroxy5Hydroxymethyl2Methylpyridin4Yl;
+formula     C12H16N2O5;
+InChIKey    FBZDGLIQBGBNIQ-XCBNKYQSSA-N;
+MW          268.269;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2188.9677 -3.1492734 0.0015678846);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.8233428 1.2405855 -0.00073476495 1.4812556e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

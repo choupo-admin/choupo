@@ -1,36 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- cyclohexane(i) + tetrahydrofuran(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair cyclohexane tetrahydrofuran --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  reviewStatus autoPromoted; humanReviewed false: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: clean, 0.3343 K; one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles marks it `reviewStatus reviewed; humanReviewed
-  true;`.  Revert with `bin/choupo-curate revert cyclohexane-tetrahydrofuran`.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.136 -> 0.086 K
+  (95th percentile 0.292 -> 0.320, max 0.334 -> 0.353) over 20 bubble
+  points of 1 article(s); mean |dH| 283 -> 6 J/mol (max 397 -> 12) over
+  19 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
 
-  REPRODUCE: run data/curation/pairs/cyclohexane-tetrahydrofuran (after `bin/choupo-curate fetch` on it); its fit
-  writes cyclohexane-tetrahydrofuran.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/cyclohexane-tetrahydrofuran (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/cyclohexane-tetrahydrofuran`, then run the case; it
+  writes cyclohexane-tetrahydrofuran.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -45,30 +55,27 @@ parameters
 {
     i           cyclohexane;
     j           tetrahydrofuran;
-    a_ij        0.00000000;
-    b_ij        71.97284626;
-    a_ji        0.00000000;
-    b_ji        106.16022018;
+    a_ij        -1.04040748;
+    b_ij        395.89321004;
+    a_ji        0.44721892;
+    b_ji        -7.75650212;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/cyclohexane-tetrahydrofuran";
+    fittedInCase  "data/curation/heats/cyclohexane-tetrahydrofuran";
     reviewStatus  autoPromoted;
-    humanReviewed false;
-    fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.3343;
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-10";
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-10";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -82,21 +89,30 @@ provenance
             system    "cyclohexane + tetrahydrofuran";
             pressure  "101300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/cyclohexane-tetrahydrofuran-HE-je020159m-b5.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "cyclohexane + tetrahydrofuran";
+        }
     );
-    fingerprint "bae0d4e3256df57c";   // of the declaration, frozen before the fit
+    fingerprint "0d320b8f5a045858";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          9.14674367;
-    rms_K         0.16428537;
-    nDataPoints   20;
+    chi2          4.95918817;
+    rms_K         0.13387123;
+    nDataPoints   39;
     identifiable  true;
-    maxAbsCorr    0.99819775;
+    maxAbsCorr    0.99505792;
 
     validity
     {
-        temperature { min 339.04 K; max 351.31 K; }
+        temperature { min 298.15 K; max 351.31 K; }
         pressure    { min 101300 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -114,18 +130,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      20;
-    noBubblePoint   0;
-    maxAbsError     0.3343 K;
-    meanAbsError    0.1356 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/cyclohexane-tetrahydrofuran";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        35.57 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   20;
+    meanAbsError                   0.0863 K;
+    meanAbsErrorBefore             0.1356 K;
+    p95AbsError                    0.3199 K;
+    p95AbsErrorBefore              0.2920 K;
+    maxAbsError                    0.3532 K;
+    maxAbsErrorBefore              0.3343 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               5.6 J/mol;
+    heatMeanAbsErrorBefore         283.2 J/mol;
+    heatMaxAbsError                11.6 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dcvc  (C5H7Cl2NO2S, CAS 13419-46-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dcvc;
+formula     C5H7Cl2NO2S;
+CAS         13419-46-0;
+InChIKey    PJIHCWJOTSJIPQ-RJRFIUFISA-N;
+MW          216.076;      // g/mol
+Tc          924.39;      // K
+Pc          41.947;      // bar
+omega       0.9471;      // -
+Tb          679.28;      // K
+HvapTb      69766.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.261 0.62529 -0.0004541 1.264e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 2; } { group COOH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3-[(e)-1,2-bis(chloranyl)ethenyl]sulfanyl-propanoic acid" "s-(trans-1,2-dichlorovinyl)-l-cysteine" "(e)-s-(1,2-dichloroethenyl)-l-cysteine" "l-cysteine, s-((1e)-1,2-dichloroethenyl)-" "alanine, 3-((1,2-dichlorovinyl)thio)-, (e)-l-" "l-cysteine, s-(1,2-dichloroethenyl)-, (e)-" "l-cysteine, s-(1,2-dichloroethenyl)-, (e)- (9ci)" "2-amino-3-[(e)-1,2-dichloroethenyl]sulfanylpropanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -350470.0;      // J/mol ideal-gas
+    s_298     563.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-207750.0"; }
+}

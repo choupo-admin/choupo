@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-3-hexenyl tiglate  (C11H18O2, CAS 67883-79-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cis3HexenylTiglate;
+formula     C11H18O2;
+CAS         67883-79-8;
+InChIKey    JNWQKXUWZWKUAY-UHFFFAOYSA-N;
+MW          182.263;      // g/mol
+Tc          703.80;      // K
+Pc          21.433;      // bar
+omega       0.5959;      // -
+Tb          517.70;      // K
+HvapTb      47483.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.757 1.03396 -0.0006499 1.592e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH=CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH; count 3; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hex-3-enyl 2-methylbut-2-enoate" "2-butenoic acid, 2-methyl-, 3-hexenyl ester, (2e)-" "(z,z)-3-hexenyl 2-methyl-2-butenoate" "cis-3-hexen-1-yl tiglate" "agn-pc-00pbh0" "2-butenoic acid, 2-methyl-, (3z)-3-hexen-1-yl ester, (2e)-" "[(z)-hex-3-enyl] (e)-2-methylbut-2-enoate" "2-butenoicacid, 2-methyl-, (3z)-3-hexenyl ester, (2e)- (9ci); 2-butenoic acid, 2-methyl-,3-hexenyl ester, (e,z)-; (z)-3-hexenyl tiglate; z-3-hexenyl tiglate;cis-3-hexenyl tiglate" "cis-3-hexenyl angelate;[(e)-hex-3-enyl] (e)-2-methylbut-2-enoate;(e,z)-2-methyl-2-butenoic acid 3-hexenyl ester;2-butenoic acid, 2-methyl-, 3-hexenyl ester, (e,z)-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363000.0;      // J/mol ideal-gas
+    s_298     618.44;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-116740.0"; }
+}

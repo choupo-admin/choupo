@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl tartrate  (C8H14O6, CAS 168979-76-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylTartrate;
+formula     C8H14O6;
+CAS         168979-76-8;
+InChIKey    YSAVZVORKRDODB-UHFFFAOYSA-N;
+MW          206.194;      // g/mol
+Tc          855.98;      // K
+Pc          31.704;      // bar
+omega       1.6359;      // -
+Tb          682.56;      // K
+HvapTb      80798.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.652 0.73404 -0.0002894 -1.16e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,3-bis(oxidanyl)butanedioate" "ethyl tartrate" "ethyl tartarate" "(+)-diethyl l-tartrate" "tartaric acid, diethyl ester" "diethyl 2,3-dihydroxysuccinate" "diethyl (+)-tartrate" "diethyl (2r,3r)-tartrate" "diethyl (r,r)(+)tartrate" "(+)-tartaric acid diethyl ester" "[-]-tartaric acid diethyl ester" "diethyl 2,3-dihydroxybutanedioate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1158030.0;      // J/mol ideal-gas
+    s_298     652.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-882780.0"; }
+}

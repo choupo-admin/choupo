@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butyl-1-octanol  (C12H26O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butyl1Octanol;
+formula     C12H26O;
+CAS         3913-02-8;
+InChIKey    XMVBHZBLHNOQON-UHFFFAOYSA-N;
+MW          186.339;      // g/mol
+Tc          669.29;      // K
+Pc          19.407;      // bar
+omega       0.9959;      // -
+Tb          521.56;      // K
+HvapTb      58388.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6014116  1883.8214  -111.655);
+    Trange        (280.0  541.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1110.2285 -1.0370581 0.00036617823);
+    Trange        (280.0  521.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4643331  0.00214866  0);
+    Trange        (280.0  521.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.298235;
+        B     3600.7036;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  521.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.421476;
+        D     -0.00142925;
+        E     0;
+        Tmin  280.0;
+        Tmax  521.6;
+    }
+}
+surfaceTension
+{
+    A     0.047838086;
+    B     0;
+    Tc    802.41;
+    n     1.31124;
+    Tmin  280.0;
+    Tmax  521.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.08436 1.3529722 -0.00081540339 1.9471751e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -447558.0;      // J/mol ideal gas
+    s_298     665.348;      // J/(mol K) absolute
+    vaporisation { dH_298 92177.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butyloctan-1-ol" "1-octanol, 2-butyl-" "2-butyloctanol" "2-butyloctyl alcohol" "5-(Hydroxymethyl)undecane" "butyloctanol" "butyloctyl alcohol" "guerbet c12" "guerbet dodecanol" "isofol 12" "jarcol i 12" "2-butyl-1-n-octanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

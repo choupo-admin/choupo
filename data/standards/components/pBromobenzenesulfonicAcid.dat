@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Bromobenzenesulfonic acid  (C6H5BrO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pBromobenzenesulfonicAcid;
+formula     C6H5BrO3S;
+InChIKey    PXACTUVBBMDKRW-UHFFFAOYSA-N;
+MW          237.067;      // g/mol
+Tb          608.03;      // K
+HvapTb      64307.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5338324  2256.7103  -109.654);
+    Trange        (370.0  628.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

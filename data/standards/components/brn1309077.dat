@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 1309077  (C13H25NO, CAS 3116-33-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1309077;
+formula     C13H25NO;
+CAS         3116-33-4;
+InChIKey    OQQCTKXMRYGFFX-UHFFFAOYSA-N;
+MW          211.349;      // g/mol
+Tc          776.58;      // K
+Pc          20.965;      // bar
+omega       0.7235;      // -
+Tb          582.86;      // K
+HvapTb      53499.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.366 1.49884 -0.0009633 2.3906e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group c-CH2; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2_ring; count 5; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-piperidin-1-yl-2-propyl-pentan-1-one" "1-(2-propylvaleryl)piperidine" "piperidine, 1-(2-propylvaleryl)-" "1-piperidin-1-yl-2-propylpentan-1-one" "1-pentanone,1-(1-piperidinyl)-2-propyl-" "piperidine,1-(2-propylvaleryl)- (7ci,8ci)" "1-(1-piperidyl)-2-propyl-pentan-1-one" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -281160.0;      // J/mol ideal-gas
+    s_298     687.57;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=82260.0"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(5-(m-tolylamino)-1,2,4-thiadiazol-3-yl)propan-2-ol  (C12H15N3OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15MTolylamino124Thiadiazol3YlPropan2Ol;
+formula     C12H15N3OS;
+InChIKey    ARZGIXKJINVOBM-UHFFFAOYSA-N;
+MW          249.332;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1623.0643 -1.721311 0.00065011198);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9563019  0.00087471  0);
+    Trange        (370.0  550.0);
+}
+surfaceTension
+{
+    A     0.085613973;
+    B     0;
+    Tc    1153.85;
+    n     2.4838;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

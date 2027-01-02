@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Benzoylamino)-2-hydroxy-benzoic acid  (C14H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Benzoylamino2HydroxyBenzoicAcid;
+formula     C14H11NO4;
+InChIKey    GNZCRYWFWKFIDM-UHFFFAOYSA-N;
+MW          257.245;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2028.194 -2.3533949 0.00090640308);
+    Trange        (540.0  570.0);
+}
+surfaceTension
+{
+    A     0.09220192;
+    B     0;
+    Tc    1153.85;
+    n     2.34007;
+    Tmin  540.0;
+    Tmax  570.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

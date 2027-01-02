@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6a,12,12a-tetrahydro-8,9-dimethoxy-2-(1-methylethenyl)-[1]benzopyrano[3,4-b]furo[2,3-h][1]benzopyran-6(1H)-one  (C23H22O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26a1212aTetrahydro89Dimethoxy21Methylethenyl1Benzopyrano34BF;
+formula     C23H22O6;
+InChIKey    JUVIOZPCNVVQFO-UHFFFAOYSA-N;
+MW          394.423;      // g/mol
+Tm          435.89;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4904307  0.00025775  0);
+    Trange        (435.9  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b01165"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

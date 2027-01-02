@@ -215,6 +215,7 @@ class CaseTexts:
 
     def __init__(self, root: Path, cases, normalise=None):
         self.raw, self._files, self._stripped = {}, {}, {}
+        self._tokens = None
         self.normalise = normalise
         for c in cases:
             fs = []
@@ -249,7 +250,20 @@ class CaseTexts:
             self._stripped[c] = "\n".join(parts)
         return self._stripped[c]
 
+    def _having(self, word):
+        """The cases whose raw text holds `word` between word boundaries, from one
+        index of every token: the same answer as the pattern, for a diff of
+        thousands of records.  Only for a word made of word characters."""
+        if self._tokens is None:
+            self._tokens = {}
+            for c, t in self.raw.items():
+                for w in set(re.findall(r"\w+", t)):
+                    self._tokens.setdefault(w, set()).add(c)
+        return self._tokens.get(word, set())
+
     def naming(self, *words, stripped=False):
+        if words and not stripped and all(re.fullmatch(r"\w+", w) for w in words):
+            return set.intersection(*(self._having(w) for w in words))
         pats = [re.compile(r"\b" + re.escape(w) + r"\b") for w in words]
         out = {c for c, t in self.raw.items() if all(p.search(t) for p in pats)}
         if stripped:
@@ -342,6 +356,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         return ks
 
     cases, gui, fast, full, why = set(), [], [], [], []
+    pins = None
     lesson_text = None
     for f in files:
         p = Path(f)
@@ -431,8 +446,14 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                     _m = importlib.util.module_from_spec(_sp)
                     _sp.loader.exec_module(_m)
                     sys.modules["case_records"] = _m
-                pinned = sys.modules["case_records"].cases_pinning(
-                    root, f[len("data/standards/"):])
+                records = sys.modules["case_records"]
+                sub = f[len("data/standards/"):]
+                if "-" in p.stem:          # a pair: the relevant-set rule reads the cases' dicts
+                    pinned = records.cases_pinning(root, sub)
+                else:
+                    if pins is None:
+                        pins = records.pin_index(root)
+                    pinned = pins.get(sub, [])
             except Exception:
                 pinned = []
             if pinned:
@@ -572,10 +593,13 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         lits = path_literals(raw) if (path_only or case_only) else ""
         #  Whole-token matches only: `integrate` must not reach a gate that
         #  says "integrates" (measured on this slice's own branch).
+        #  `t in src` first: the pattern holds `t` literally, so it cannot
+        #  match where `t` is absent, and a diff of 41 000 records spent two
+        #  hours here (2026-12-31).
         hit = [f for f, ts in tokens.items()
-               if any((lpats[t].search(lits)
+               if any((t in lits and lpats[t].search(lits)
                        if t in path_only.get(f, ()) or t in case_only.get(f, ())
-                       else pats[t].search(src)) for t in ts)]
+                       else t in src and pats[t].search(src)) for t in ts)]
         rel = g.relative_to(root).as_posix()
         if g.stem in rt_gates and "bin/runTests" not in hit:
             hit.append("bin/runTests (its own block)")

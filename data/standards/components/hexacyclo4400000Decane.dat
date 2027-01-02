@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexacyclo[4.4.0.0.0.0.0]decane  (C10H10, CAS 4572-17-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexacyclo4400000Decane;
+formula     C10H10;
+CAS         4572-17-2;
+InChIKey    TXSUZIHPJIZTJT-UHFFFAOYSA-N;
+MW          130.19;      // g/mol
+Tc          605.67;      // K
+Pc          33.412;      // bar
+omega       0.4226;      // -
+Tb          416.00;      // K
+HvapTb      34720.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-242.93 1.83 -0.001991 8.3e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexacyclo(4.4.0.02,5.03,9.04,8.07,10)decane" "hexacyclo[4.4.0.02,5.03,9.04,8.07,10]decane" "hexacyclo[5.3.0.02,6.03,10.04,9.05,8]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

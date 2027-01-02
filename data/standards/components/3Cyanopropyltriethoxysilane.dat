@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-cyanopropyltriethoxysilane  (C10H21NO3Si, CAS 1067-47-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Cyanopropyltriethoxysilane;
+formula     C10H21NO3Si;
+CAS         1067-47-6;
+InChIKey    VGIURMCNTDVGJM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          231.367;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2O; count 3; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group O; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-triethoxysilylbutanenitrile" "butanenitrile, 4-(triethoxysilyl)-" "4-(triethoxysilyl)butyronitrile" "butyronitrile, 4-(triethoxysilyl)-" "(3-cyanopropyl) triethoxysilane" "silane, triethoxy(3-cyanopropyl)-" "silane, (3-cyanopropyl)triethoxy-" "triethoxy-3-kyanpropylsilan" "butanenitrile,4-(triethoxysilyl)-" "butyronitrile,4-(triethoxysilyl)- (6ci,7ci,8ci); 3-cyanopropyltriethoxysilane;4-(triethoxysilyl)butanenitrile; 4-(triethoxysilyl)butyronitrile; gh 520; g-cyanopropyltriethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

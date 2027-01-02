@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di(2-chloroethyl)acetal  (C6H12Cl2O2, CAS 14689-97-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        di2ChloroethylAcetal;
+formula     C6H12Cl2O2;
+CAS         14689-97-5;
+InChIKey    KHNOWHUSVXGGLG-UHFFFAOYSA-N;
+MW          187.06;      // g/mol
+Tc          639.52;      // K
+Pc          27.877;      // bar
+omega       0.5402;      // -
+Tb          456.14;      // K
+HvapTb      42152.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (72.534 0.46692 -0.0001246 -3.19e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-bis(2-chloroethyloxy)ethane" "1,1-bis(2-chloroethoxy)ethane" "di(2-chloroethyl) acetal" "2,2'-dichlorodiethyl ethanol" "1,1'-(ethylidene)bis(oxy)bis(2-chloroethane)" "acetaldehyde, bis(2-chloroethyl) acetal" "ethane, 1,1'-(ethylidene)bis(oxy)bis(2-chloro-" "acetaldehyde, bis(2-chloroethyl) acetal (6ci,7ci,8ci)" "ethane, bis(2-chloroethoxy)-" "ethane, 1,1-bis(2-choroethoxy)-" "ethane, 1,1-bis(2-choroethoxy)- (9ci)" "ethane,1'-(ethylidene)bis(oxy)bis(2-chloro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -468370.0;      // J/mol ideal-gas
+    s_298     469.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-236660.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

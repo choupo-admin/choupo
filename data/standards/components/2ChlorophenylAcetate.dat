@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorophenyl acetate  (C8H7ClO2, CAS 4525-75-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChlorophenylAcetate;
+formula     C8H7ClO2;
+CAS         4525-75-1;
+InChIKey    CJPVPOYTTALCNX-UHFFFAOYSA-N;
+MW          170.592;      // g/mol
+Tc          733.29;      // K
+Pc          34.521;      // bar
+omega       0.4976;      // -
+Tb          509.95;      // K
+HvapTb      48132.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.31 0.57742 -0.00030136 3.65e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH3COO; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH3COO; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2-chlorophenyl) ethanoate" "o-acetoxychlorobenzene" "o-chlorophenyl acetate" "phenol, o-chloro-, acetate" "acetic acid 2-chlorophenyl ester" "acetic acid, 2-chlorophenyl ester" "o-chloro-phenol acetate" "(2-chlorophenyl) acetate" "1-acetoxy-2-chlorobenzene" "o-chlorfenylester kyseliny octove" "acetic acid, 2-chlorophenyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -316410.0;      // J/mol ideal-gas
+    s_298     439.74;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-203040.0"; }
+}

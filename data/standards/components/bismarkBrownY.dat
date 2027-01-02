@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bismark Brown Y  (C21H24N8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bismarkBrownY;
+formula     C21H24N8;
+InChIKey    SOJKLCSQJMPLCK-UHFFFAOYSA-N;
+MW          388.479;      // g/mol
+Tc          496.60;      // K
+Pc          14.165;      // bar
+omega       1.2739;      // -
+Tb          405.28;      // K
+HvapTb      16877.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1742375  876.18795  -1.23373);
+    Trange        (200.0  425.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

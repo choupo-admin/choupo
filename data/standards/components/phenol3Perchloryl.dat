@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 3-perchloryl-  (C10H10N4OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol3Perchloryl;
+formula     C10H10N4OS;
+InChIKey    MMFNEBRFAGTUHY-UHFFFAOYSA-N;
+MW          234.277;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   151278.0;      // J/mol ideal gas
+    s_298     463.213;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

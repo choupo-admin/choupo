@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-(2-butoxyethoxy)ethyl) ethanedioate  (C18H34O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis22ButoxyethoxyEthylEthanedioate;
+formula     C18H34O8;
+InChIKey    SPPRCJUFTATEQB-UHFFFAOYSA-N;
+MW          378.462;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1374.5141 -1.1326952 0.00036203305);
+    Trange        (250.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2115278  0.00123263  0);
+    Trange        (250.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.853413;
+        B     2974.9412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7940656;
+        D     -0.00034922;
+        E     0;
+        Tmin  250.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.067555248;
+    B     0;
+    Tc    1153.85;
+    n     2.15138;
+    Tmin  250.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.847299 1.8677518 -0.0010032716 1.7570301e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

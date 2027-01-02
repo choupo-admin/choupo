@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (11.beta.,16.alpha.)-9-fluoro-11,17,21-trihydroxy-16-methylpregna-1.4-diene-3,20-dione  (C22H29FO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Beta16Alpha9Fluoro111721Trihydroxy16Methylpregna14Diene320;
+formula     C22H29FO5;
+InChIKey    UREBDLICKHMUKA-CXSFZGCWSA-N;
+MW          392.467;      // g/mol
+Tc          756.88;      // K
+Pc          19.736;      // bar
+omega       1.5773;      // -
+Tb          617.83;      // K
+HvapTb      18837.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5589846  935.94903  -15.2577);
+    Trange        (540.0  637.8);
+}
+surfaceTension
+{
+    A     0.06001714;
+    B     0;
+    Tc    950.50;
+    n     1.65492;
+    Tmin  540.0;
+    Tmax  617.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "04a27ddb2e536a6bc6fcb8b6867b5cdceeb1bc12ac58e1805c4038130472c859";
+            computationalSha256 "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
+            origin        "data/standards/components/cyclohexane.dat";
+            originSha256  "6d87032b0d852c7bc802ddf010b655331b0ab82d32333253a683f1f883647ded";
+            release       Choupo-2608;
+        }
+        "components/nButylAcetate.dat"
+        {
+            type          imported;
+            sha256        "c0a5c63a2aadfa7c9f98cc3e935ab1300504d83173b16074220496babfdceacb";
+            computationalSha256 "29a62b8ef7fdbbe3badd2f7cce9e55dc7d9104d91ebe454b399fce0eb4a0e855";
+            origin        "data/standards/components/nButylAcetate.dat";
+            originSha256  "74129e3fe5bdbeff9a745f260b0b067434000c0e063ee6851c2603a9fe13fce9";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/cyclohexane-nButylAcetate.dat"
+        {
+            type          imported;
+            sha256        "3313435b4c6ba5882d6729666aa95e3a611a482e71123b83f3903f252ccce15d";
+            computationalSha256 "9868972b6d79c063754dbd558a041aba9f4f32153d2ee2557178e1173a3dde49";
+            origin        "data/standards/parameters/NRTL/cyclohexane-nButylAcetate.dat";
+            originSha256  "ce2b540fb0673faeb0766118c7ed878b52915ab7dc60d7556f3f7822bfb6a00a";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/cyclohexane-nButylAcetate.dat"
+        {
+            type          imported;
+            sha256        "5c4cafcb7fa1b8adfedb0428cafee1683f0f4b0ddd242ae450f9a7bd3becada0";
+            computationalSha256 "7b5c3a11a5bf16bb0e555d10ffb89d6f9718e0442a57372c6f3403dc7f315ade";
+            origin        "data/standards/parameters/UNIQUAC/cyclohexane-nButylAcetate.dat";
+            originSha256  "1b11ed7bc1832577e8fdb1cb371002d8d4e6bb59ae0b2ed86f7838eace516b95";
+            release       Choupo-2608;
+        }
+    }
+}

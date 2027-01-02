@@ -125,7 +125,10 @@ uniquac
 groups
 {
     unifac ( { group C4H4S; count 1; } );   // derived from structure S1C=CC=C1 by bin/curate/unifac_groups.py
+    unifacDortmund ( { group ACH; count 2; } { group AC2H2S; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    YTPLMLYBLZKORZ-UHFFFAOYSA-N;
 
 provenance
 {

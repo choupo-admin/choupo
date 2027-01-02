@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-bis(methylamino)-3,6-dioxaoctane  (C8H20N2O2, CAS 55952-31-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18BisMethylamino36Dioxaoctane;
+formula     C8H20N2O2;
+CAS         55952-31-3;
+InChIKey    MRULVAADQTWBTF-UHFFFAOYSA-N;
+MW          176.26;      // g/mol
+Tc          698.96;      // K
+Pc          25.151;      // bar
+omega       0.8800;      // -
+Tb          527.82;      // K
+HvapTb      51094.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (44.196 0.78984 -0.0002866 -4.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2O; count 2; } { group CH3NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2O; count 2; } { group CH3NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group O; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-2-[2-[2-(methylamino)ethoxy]ethoxy]ethanamine" "2,2'-[ethane-1,2-diylbis(oxy)]bis(n-methylethanamine)" "poly(oxy-1,2-ethanediyl), alpha-(2-(methylamino)ethyl)-omega-(2-(methylamino)ethoxy)-" "n-methyl-2-[2-(2-methylaminoethoxy)ethoxy]ethanamine" "alpha-(2-(methylaminoethyl))-omega-(2-(methylaminoethoxy)poly(oxy-1,2-ethanediyl)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -365950.0;      // J/mol ideal-gas
+    s_298     571.5;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-14740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diguanide, N^1-(4-chlorophenyl)-N^5-isopropyl-N^2-methyl-  (C12H18ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diguanideN14ChlorophenylN5IsopropylN2Methyl;
+formula     C12H18ClN5;
+InChIKey    LXYFCEQWZRDWDC-UHFFFAOYSA-N;
+MW          267.761;      // g/mol
+surfaceTension
+{
+    A     0.13493384;
+    B     0;
+    Tc    1153.85;
+    n     3.37677;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

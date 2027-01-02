@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tri-m-tolyl phosphate  (C21H21O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triMTolylPhosphate;
+formula     C21H21O4P;
+InChIKey    RMLPZKRPSQVRAB-UHFFFAOYSA-N;
+MW          368.369;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1536.5334 -1.4333772 0.00049923546);
+    Trange        (300.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0890409  0.00105905  0);
+    Trange        (300.0  550.0);
+}
+surfaceTension
+{
+    A     0.076999257;
+    B     0;
+    Tc    1153.85;
+    n     2.35435;
+    Tmin  300.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-54.245155 1.8040051 -0.0012539752 3.4605908e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

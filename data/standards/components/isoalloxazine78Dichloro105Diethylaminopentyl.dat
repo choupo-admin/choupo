@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoalloxazine, 7,8-dichloro-10-(5-diethylaminopentyl)-  (C19H23Cl2N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoalloxazine78Dichloro105Diethylaminopentyl;
+formula     C19H23Cl2N5O2;
+InChIKey    SAYVFJRTDHCLAM-UHFFFAOYSA-N;
+MW          424.326;      // g/mol
+surfaceTension
+{
+    A     0.12628489;
+    B     0;
+    Tc    1153.85;
+    n     3.91346;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

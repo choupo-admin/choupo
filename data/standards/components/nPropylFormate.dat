@@ -104,7 +104,10 @@ uniquac
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3; count 1; } { group HCOO; count 1; } );   // derived from structure CCCOC(=O) by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group HCOO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    KFNNIILCVOLYIR-UHFFFAOYSA-N;
 
 provenance
 {

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-carboxy)phenyl-  (C7H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2CarboxyPhenyl;
+formula     C7H8N2O2;
+InChIKey    KFGVDCBVGNMCJC-UHFFFAOYSA-N;
+MW          152.153;      // g/mol
+Tc          903.68;      // K
+Pc          49.944;      // bar
+omega       1.0276;      // -
+Tb          663.07;      // K
+HvapTb      75710.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6053654  2352.1355  -151.697);
+    Trange        (200.0  683.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1800.1594 -1.995176 0.00078789186);
+    Trange        (200.0  663.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2692739  0.00125612  0);
+    Trange        (200.0  663.1);
+}
+surfaceTension
+{
+    A     0.087221891;
+    B     0;
+    Tc    1020.11;
+    n     1.64491;
+    Tmin  200.0;
+    Tmax  663.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenyl-1-nonyne  (C15H20, CAS 57718-18-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Phenyl1Nonyne;
+formula     C15H20;
+CAS         57718-18-0;
+InChIKey    ZRQWNFWWPPYNFA-UHFFFAOYSA-N;
+MW          200.325;      // g/mol
+Tc          793.13;      // K
+Pc          21.295;      // bar
+omega       0.5393;      // -
+Tb          578.48;      // K
+HvapTb      53412.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.094 1.20012 -0.00073126 1.7178e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group ACH; count 5; } { group AC; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group ACH; count 5; } { group AC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group tC; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "non-1-ynylbenzene" "1-nonynylbenzene" "non-1-yn-1-ylbenzene" "benzene, 1-nonyn-1-yl-" "1-heptyl-2-phenylacetylene" "benzene,1-nonynyl- (9ci); 1-phenyl-1-nonyne" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   155900.0;      // J/mol ideal-gas
+    s_298     605.61;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=390630.0"; }
+}

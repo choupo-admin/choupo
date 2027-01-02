@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 3-(4-chlorophenylazo)-4-hydroxy-  (C16H11ClN2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid34Chlorophenylazo4Hydroxy;
+formula     C16H11ClN2O4S;
+InChIKey    AJSSRZYKMOYCNJ-UHFFFAOYSA-N;
+MW          362.784;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2014.2049 -2.1902097 0.00088212649);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

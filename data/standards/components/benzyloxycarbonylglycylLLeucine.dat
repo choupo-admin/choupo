@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzyloxycarbonylglycyl-L-leucine  (C16H22N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzyloxycarbonylglycylLLeucine;
+formula     C16H22N2O5;
+InChIKey    MRRLFGAIRAUOCS-ZDUSSCGKSA-N;
+MW          322.361;      // g/mol
+Tc          615.78;      // K
+Pc          20.218;      // bar
+omega       1.4771;      // -
+Tb          498.49;      // K
+HvapTb      37270.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1244603  1241.5362  -100.406);
+    Trange        (380.0  518.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1867.6093 -2.2022786 0.00091167791);
+    Trange        (380.0  498.5);
+}
+surfaceTension
+{
+    A     0.07718081;
+    B     0;
+    Tc    766.91;
+    n     1.35175;
+    Tmin  380.0;
+    Tmax  498.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

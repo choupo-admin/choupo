@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3,5-dihydroxybenzoate  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl35Dihydroxybenzoate;
+formula     C8H8O4;
+CAS         2150-44-9;
+InChIKey    RNVFYQUEEMZKLR-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          889.91;      // K
+Pc          54.707;      // bar
+omega       0.9659;      // -
+Tb          644.21;      // K
+HvapTb      75865.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7389948  2346.3273  -148.503);
+    Trange        (440.0  664.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1926.2183 -1.9624935 0.0006904082);
+    Trange        (440.0  644.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3762245  0.00129399  0);
+    Trange        (440.0  644.2);
+}
+surfaceTension
+{
+    A     0.074798402;
+    B     0;
+    Tc    991.09;
+    n     1.06998;
+    Tmin  440.0;
+    Tmax  644.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.3135521 0.79433102 -0.00053546867 1.3825665e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643820.0;      // J/mol ideal-gas
+    s_298     465.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 3,5-bis(oxidanyl)benzoate" "3,5-dihydroxybenzoic acid methyl ester" "benzoic acid, 3,5-dihydroxy-, methyl ester" "methyl alpha-resorcylate" "alpha-resorcinol carboxylic acid methyl ester" "methyl .alpha.-resorcylate" "alpha-resorcylic acid methyl ester" "alpha-resorcylic acid, methyl ester" ".alpha.-resorcylic acid, methyl ester" "benzoic acid,5-dihydroxy-, methyl ester" "u409" ".alpha.-resorcinol carboxylic acid methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-490720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

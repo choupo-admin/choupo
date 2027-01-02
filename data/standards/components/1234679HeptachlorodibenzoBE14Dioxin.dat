@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,6,7,9-heptachlorodibenzo[b,e][1,4]dioxin  (C12HCl7O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234679HeptachlorodibenzoBE14Dioxin;
+formula     C12HCl7O2;
+InChIKey    KTJJIBIRZGQFQZ-UHFFFAOYSA-N;
+MW          425.288;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0975634;
+        D     -0.00045163;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

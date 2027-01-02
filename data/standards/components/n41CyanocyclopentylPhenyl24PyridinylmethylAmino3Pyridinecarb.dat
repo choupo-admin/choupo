@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[4-(1-cyanocyclopentyl)phenyl]-2-[(4-pyridinylmethyl)amino]-3-pyridinecarboxamide  (C24H23N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n41CyanocyclopentylPhenyl24PyridinylmethylAmino3Pyridinecarb;
+formula     C24H23N5O;
+InChIKey    WPEWQEMJFLWMLV-UHFFFAOYSA-N;
+MW          397.482;      // g/mol
+surfaceTension
+{
+    A     0.16746711;
+    B     0;
+    Tc    1153.85;
+    n     4.32094;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (amidinomethyl)-  (C8H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneAmidinomethyl;
+formula     C8H10N2;
+InChIKey    JTNCEQNHURODLX-UHFFFAOYSA-N;
+MW          134.182;      // g/mol
+Tb          586.61;      // K
+HvapTb      66510.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8118616  2288.0088  -110.552);
+    Trange        (200.0  606.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1577.7988 -1.6387066 0.00062994565);
+    Trange        (200.0  586.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.994551 0.80676887 -0.00056909209 1.5959942e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

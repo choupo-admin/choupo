@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: meso-3,4-di-1-cyclohexen-1-yl-2,2,5,5-tetramethylhexane  (C22H38, CAS 62678-54-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        meso34Di1Cyclohexen1Yl2255Tetramethylhexane;
+formula     C22H38;
+CAS         62678-54-0;
+InChIKey    XIRWMTOAKDZMDH-FIWHBWSRSA-N;
+MW          302.546;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-168.35 2.42352 -0.00163628 4.276e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 8; } { group CH; count 2; } { group C; count 2; } { group CH=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH; count 2; } { group C; count 2; } { group CH=C; count 2; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH; count 2; } { group C; count 2; } { group CH2_ring; count 8; } { group dCH_ring; count 2; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[(3r)-4-(cyclohexen-1-yl)-2,2,5,5-tetramethyl-hexan-3-yl]cyclohexene" "1-[(3r)-4-(cyclohexen-1-yl)-2,2,5,5-tetramethylhexan-3-yl]cyclohexene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283530.0;      // J/mol ideal-gas
+    s_298     852.8;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=240140.0"; }
+}

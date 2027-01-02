@@ -72,7 +72,10 @@ groups
 {
     unifac ( { group CH2; count 6; } { group OH; count 2; } );
     joback ( { group CH2; count 6; } { group OH; count 2; } );
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    XXMIOPMDWAUFGU-UHFFFAOYSA-N;
 
 provenance
 {

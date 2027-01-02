@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (hydroxymethyl)(4-methoxyphenyl)phosphinic acid  (C8H11O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxymethyl4MethoxyphenylPhosphinicAcid;
+formula     C8H11O4P;
+InChIKey    HHXCXARWWRZMBB-UHFFFAOYSA-N;
+MW          202.146;      // g/mol
+Tb          713.49;      // K
+HvapTb      74697.9;      // J/mol
+Tm          429.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2871679  2391.63  -154.883);
+    Trange        (429.1  733.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je050377q"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

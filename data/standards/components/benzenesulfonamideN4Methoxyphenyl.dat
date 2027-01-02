@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, N-(4-methoxyphenyl)-  (C13H13NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamideN4Methoxyphenyl;
+formula     C13H13NO3S;
+InChIKey    UZUQLWPXATZCDY-UHFFFAOYSA-N;
+MW          263.311;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1816.941 -1.9235756 0.00075883462);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6725352  0.00138842  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11073944;
+    B     0;
+    Tc    1153.85;
+    n     2.57281;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -223832.0;      // J/mol ideal gas
+    s_298     559.890;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

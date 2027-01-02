@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-diketopiperazine  (C4H6N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Diketopiperazine;
+formula     C4H6N2O2;
+InChIKey    BXRNXXXXHLBUKK-UHFFFAOYSA-N;
+MW          114.104;      // g/mol
+Tc          1045.57;      // K
+Pc          64.619;      // bar
+omega       0.5750;      // -
+Tb          703.29;      // K
+HvapTb      64821.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9506391  2273.3781  -127.006);
+    Trange        (490.0  723.3);
+}
+surfaceTension
+{
+    A     0.084283858;
+    B     0;
+    Tc    1081.98;
+    n     1.36135;
+    Tmin  490.0;
+    Tmax  703.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

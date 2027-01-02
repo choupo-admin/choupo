@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid, chloro-  (CH4ClO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcidChloro;
+formula     CH4ClO3P;
+InChIKey    MOFCYHDQWIZKMY-UHFFFAOYSA-N;
+MW          130.464;      // g/mol
+Tb          618.55;      // K
+HvapTb      66882.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5519772  2263.6048  -120.647);
+    Trange        (370.0  638.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

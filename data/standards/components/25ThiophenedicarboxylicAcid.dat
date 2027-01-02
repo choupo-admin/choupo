@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-thiophenedicarboxylic acid  (C6H4O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25ThiophenedicarboxylicAcid;
+formula     C6H4O4S;
+CAS         4282-31-9;
+InChIKey    YCGAZNXXGKTASZ-UHFFFAOYSA-N;
+MW          172.154;      // g/mol
+Tc          928.87;      // K
+Pc          53.513;      // bar
+omega       1.1366;      // -
+Tb          687.23;      // K
+HvapTb      79151.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5612741  2370.7205  -166.829);
+    Trange        (640.0  707.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.19 0.61701 -0.00048978 1.513e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649010.0;      // J/mol ideal-gas
+    s_298     450.99;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group COOH; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group COOH; count 2; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 2; } { group COOH; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiophene-2,5-dicarboxylic acid" "2,5-dicarboxythiophene" "2,5-thiophene dicarboxylic acid" "2,5-thiophenedicarboxylicacid, monomethyl ester (9ci); 5-(methoxycarbonyl)thiophene-2-carboxylic acid;methyl thiophene-2,5-dicarboxylate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-563400.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

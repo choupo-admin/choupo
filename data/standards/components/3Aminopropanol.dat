@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-1-propanol  (C3H9NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Aminopropanol;
+formula     C3H9NO;
+CAS         156-87-6;
+InChIKey    WUGQZFFCHPXWKQ-UHFFFAOYSA-N;
+MW          75.111;      // g/mol
+Tc          645.62;      // K
+Pc          54.305;      // bar
+omega       0.8176;      // -
+Tb          458.14;      // K
+HvapTb      53914.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9931014  1853.9204  -86.4212);
+    Trange        (290.0  478.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1257.3418 -1.0119936 0.00032174801);
+    Trange        (290.0  458.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9791597  0.00113  0);
+    Trange        (290.0  458.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.554333;
+        B     4193.1997;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  458.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2389388;
+        D     -0.00080001;
+        E     0;
+        Tmin  290.0;
+        Tmax  458.1;
+    }
+}
+surfaceTension
+{
+    A     0.11334816;
+    B     0;
+    Tc    704.84;
+    n     1.77596;
+    Tmin  290.0;
+    Tmax  458.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.62138528 0.42083396 -0.00022137207 3.8013397e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220109.0;      // J/mol ideal gas
+    s_298     366.747;      // J/(mol K) absolute
+    vaporisation { dH_298 62632.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azanylpropan-1-ol" "1-propanol, 3-amino-" "3-amino-1-propanol" "propanolamine" "3-aminopropan-1-ol" "3-aminopropyl alcohol" "3-propanolamine" ".beta.-alaninol" "3-hydroxypropylamine" "1-amino-3-propanol" "beta-alaninol" "n-propanolamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2011.12.008 doi:10.1016/j.jct.2012.02.036 doi:10.1021/acs.jced.5b00412 doi:10.1021/acs.jced.7b00042 doi:10.1021/acs.jced.7b00321 doi:10.1021/acs.jced.8b01097 doi:10.1021/je900739x"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0604232"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2011.12.008 doi:10.1016/j.jct.2012.02.036 doi:10.1021/acs.jced.7b00042 doi:10.1021/acs.jced.7b00321 doi:10.1021/acs.jced.7b01035 doi:10.1021/acs.jced.8b01097"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00042 doi:10.1021/je020048n"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

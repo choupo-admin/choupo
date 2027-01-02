@@ -1,0 +1,12 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_uniquac_caloric (lote 56): the same ternary, every pair marked: the switch is on.
+  Inline numbers are a fixture (temperature-dependent tau so h^E is not
+  zero), NOT a regression and never a value's origin.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components ( ethanol benzene toluene );
+equilibrium { formulation gammaPhi; liquid { activityModel { model UNIQUAC; binaryParameters {
+    ethanol-benzene { i ethanol; j benzene; a_ij -107.8465; b_ij 0.17196; c_ij 0; a_ji 727.6148; b_ji -1.04804; c_ji 0; calorimetricFit true; }
+    benzene-toluene { i benzene; j toluene; a_ij 20; b_ij 0.1; c_ij 0; a_ji -15; b_ji -0.05; c_ji 0; calorimetricFit true; }
+    ethanol-toluene { i ethanol; j toluene; a_ij -100; b_ij 0.2; c_ij 0; a_ji 650; b_ji -0.9; c_ji 0; calorimetricFit true; } } } } vapour { fugacityModel idealGas; } }

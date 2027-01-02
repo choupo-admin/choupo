@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecan-6-one  (C11H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Undecanone;
+formula     C11H22O;
+CAS         927-49-1;
+InChIKey    ZPQAKYPOZRXKFA-UHFFFAOYSA-N;
+MW          170.296;      // g/mol
+Tc          670.26;      // K
+Pc          20.456;      // bar
+omega       0.6702;      // -
+Tb          500.37;      // K
+HvapTb      50160.4;      // J/mol
+Tm          286.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4663656  1901.3434  -74.1176);
+    Trange        (286.0  520.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1109.9817 -1.0745686 0.00039191441);
+    Trange        (286.0  500.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4983324  0.00132792  0);
+    Trange        (286.0  500.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.583675;
+        B     1544.7072;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  286.0;
+        Tmax  500.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4550322;
+        D     -0.00168679;
+        E     0;
+        Tmin  286.0;
+        Tmax  500.4;
+    }
+}
+surfaceTension
+{
+    A     0.051933148;
+    B     0;
+    Tc    769.79;
+    n     1.4164;
+    Tmin  286.0;
+    Tmax  500.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.617799 1.2210148 -0.00075880958 1.894244e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382950.0;      // J/mol ideal-gas
+    s_298     611.17;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-6-one" "dipentyl ketone" "amyl ketone" "diamyl ketone" "pentyl ketone" "6-oxoundecane" "ketones, c11" "di-n-amyl ketone" "(c11) ketones" "l866" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b01026"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b01026"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-87180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

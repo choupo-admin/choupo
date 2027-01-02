@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-butylamino-2,9-dimethyl-  (C11H17N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Butylamino29Dimethyl;
+formula     C11H17N5;
+InChIKey    NLJYRBBAGNJCRN-UHFFFAOYSA-N;
+MW          219.292;      // g/mol
+Tc          944.87;      // K
+Pc          26.625;      // bar
+omega       0.9289;      // -
+Tb          714.74;      // K
+HvapTb      63345.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8210179  2247.4057  -125.686);
+    Trange        (200.0  734.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7255947  0.00118781  0);
+    Trange        (200.0  714.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.935755;
+        B     4621.4858;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  714.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

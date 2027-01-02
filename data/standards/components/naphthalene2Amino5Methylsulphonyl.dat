@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 2-amino-5-methylsulphonyl-  (C11H11NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene2Amino5Methylsulphonyl;
+formula     C11H11NO2S;
+InChIKey    QMHWFKGHIYSRNL-UHFFFAOYSA-N;
+MW          221.274;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5925347  0.00126209  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11666834;
+    B     0;
+    Tc    1153.85;
+    n     2.49422;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dioxin  (C4H4O2, CAS 290-67-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dioxin;
+formula     C4H4O2;
+CAS         290-67-5;
+InChIKey    KVGZZAHHUNAVKZ-UHFFFAOYSA-N;
+MW          84.074;      // g/mol
+Tc          581.75;      // K
+Pc          58.272;      // bar
+omega       0.2772;      // -
+Tb          367.56;      // K
+HvapTb      34840.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.09 0.4144 -0.00027696 6.52e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group dCH_ring; count 4; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dioxine" "p-dioxin" "p-dioxin(6ci,7ci,8ci); 1,4-dioxacyclohexa-2,5-diene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

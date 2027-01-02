@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dichlorobenzamide  (C7H5Cl2NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichlorobenzamide;
+formula     C7H5Cl2NO;
+CAS         2008-58-4;
+InChIKey    JHSPCUHPSIUQRB-UHFFFAOYSA-N;
+MW          190.023;      // g/mol
+Tc          808.99;      // K
+Pc          42.002;      // bar
+omega       0.6748;      // -
+Tb          571.78;      // K
+HvapTb      55888.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3646768  2127.896  -83.6124);
+    Trange        (480.0  591.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.541573;
+        B     2519.1204;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  571.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8575996;
+        D     -0.00049522;
+        E     0;
+        Tmin  480.0;
+        Tmax  571.8;
+    }
+}
+surfaceTension
+{
+    A     0.055947882;
+    B     0;
+    Tc    879.66;
+    n     0.830818;
+    Tmin  480.0;
+    Tmax  571.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9335519 0.71144476 -0.00055732495 1.72385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69141.0;      // J/mol ideal gas
+    s_298     415.204;      // J/(mol K) absolute
+    vaporisation { dH_298 89250.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(chloranyl)benzamide" "benzamide, 2,6-dichloro-" "2,6-bam" "benzamide,6-dichloro-" "2,6-dichlorobenzoic acid amide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Isoleucine (2-amino-3-methylpentanoic acid), crystal (C6H13NO2).  MW 131.175 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -640.8 +/- 1.2 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper
+              & Hunt, J. Phys. Chem. 62 (1958) 1594; the original was not read); read from page images).  Status in
+              that work: the value the authors recommend (bold in Table 3, repeated in Table 7).  It is the only value
+              printed there.
+              one crystal heat capacity, 187.0 J/(mol K) at 298.15 K (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, Table 1, p. 324; their ref. 57, Pokorny et al., J. Chem. Eng. Data 65 (2020) 1833, not read).  It
+              is written as a constant with Trange 298 to 299 K, so any use at another temperature is announced; the
+              crystals measured over a range rise by about 0.3 % per K.
+              the crystal entropy s_298 = 208.0 J/(mol K), printed as 49.71 cal/(mol K) (Hutchens, in Handbook of
+              Biochemistry, 2nd ed. (Sober, ed.), Chemical Rubber Co., 1970, pp. B60-B61, as reproduced in AAindex
+              9.2, entry HUTJ700102; the handbook itself was not seen, no uncertainty is given there).  The heat
+              capacity of the same table, 188.3 J/(mol K) (entry HUTJ700101), agrees with the one above, so both
+              describe the same solid.
+              the heat of solution of the pair file parameters/solution/isoleucine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (595 K, 43 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        isoleucine;
+formula     C6H13NO2;
+MW          131.175;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -640800;        // J/mol  crystalline [-640.8 +/- 1.2 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     208.0;           // J/(mol K)  crystalline [Hutchens 1970, 49.71 cal/(mol K), as reproduced in AAindex 9.2]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 187.0 );             // J/(mol K) at 298.15 K, one value
+    Trange        ( 298  299 );        // [Zaitsau et al. 2026, Table 1]
+    check         { T 298.15 K; value 187.0 J/mol/K; tolerance 0.00027; }   // printed there
+}
+
+CAS         443-79-8;
+InChIKey    AGPKZVBTJJNPAG-UHFFFAOYSA-N;
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
+provenance
+{
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-640.8 +/- 1.2 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper & Hunt, J. Phys. Chem. 62 (1958) 1594; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "absolute entropy of the crystal at 298.15 K, 49.71 cal/(mol K) x 4.184";
+        citation      "Hutchens, in Handbook of Biochemistry, 2nd ed. (Sober, ed.), Chemical Rubber Co., 1970, pp. B60-B61, as reproduced in AAindex 9.2, entry HUTJ700102; the handbook was not seen";
+    }
+    solidHeatCapacity
+    {
+        origin        literature;
+        method        "crystal heat capacity at 298.15 K, one value held constant";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 1, p. 324 (their ref. 57, Pokorny et al., J. Chem. Eng. Data 65 (2020) 1833; the original was not read); read from a page image";
+    }
+}

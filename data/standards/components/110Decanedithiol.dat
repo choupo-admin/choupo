@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-decanedithiol  (C10H22S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        110Decanedithiol;
+formula     C10H22S2;
+CAS         1191-67-9;
+InChIKey    UOQACRNTVQWTFF-UHFFFAOYSA-N;
+MW          206.406;      // g/mol
+Tc          781.58;      // K
+Pc          23.795;      // bar
+omega       0.6399;      // -
+Tb          573.89;      // K
+HvapTb      59725.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4834933  2116.7371  -101.165);
+    Trange        (200.0  593.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1212.2926 -0.99328363 0.00031782244);
+    Trange        (200.0  573.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5611102  0.00137283  0);
+    Trange        (200.0  573.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.472735;
+        B     2201.363;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.634623;
+        D     -0.00099335;
+        E     0;
+        Tmin  200.0;
+        Tmax  573.9;
+    }
+}
+surfaceTension
+{
+    A     0.057059417;
+    B     0;
+    Tc    882.90;
+    n     1.29819;
+    Tmin  200.0;
+    Tmax  573.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.24052 1.1874897 -0.00069330952 1.5371977e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -174383.5;      // J/mol ideal gas
+    s_298     670.880;      // J/(mol K) absolute
+    vaporisation { dH_298 83526.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 10; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decane-1,10-dithiol" "1,10-dimercaptodecane" "1,10-didecyl mercaptan" "decamethylene dimercaptan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

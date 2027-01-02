@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3-amino-1-phenyl-  (C9H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole3Amino1Phenyl;
+formula     C9H9N3;
+InChIKey    BQQFSUKXGGGGLV-UHFFFAOYSA-N;
+MW          159.192;      // g/mol
+Tb          709.46;      // K
+HvapTb      66813.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9788418  2276.6932  -136.437);
+    Trange        (200.0  729.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3414045  0.00126681  0);
+    Trange        (200.0  709.5);
+}
+surfaceTension
+{
+    A     0.089202559;
+    B     0;
+    Tc    1091.48;
+    n     1.71447;
+    Tmin  200.0;
+    Tmax  709.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

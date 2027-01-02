@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(1-carboxycyclohexyl)-  (C11H17NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid31Carboxycyclohexyl;
+formula     C11H17NO6;
+InChIKey    FOLCGNMPUKNAMA-UHFFFAOYSA-N;
+MW          259.258;      // g/mol
+Tc          873.56;      // K
+Pc          32.320;      // bar
+omega       1.6660;      // -
+Tb          697.30;      // K
+HvapTb      87797.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8273677  2464.9007  -186.084);
+    Trange        (200.0  717.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2018.5703 -2.425289 0.0010067227);
+    Trange        (200.0  697.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.360457 1.0487774 -0.00057535453 9.8469211e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

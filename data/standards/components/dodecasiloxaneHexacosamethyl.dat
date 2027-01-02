@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexacosamethyldodecasiloxane  (C26H78O11Si12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecasiloxaneHexacosamethyl;
+formula     C26H78O11Si12;
+CAS         2471-08-1;
+InChIKey    CJRWALLMSORFIV-UHFFFAOYSA-N;
+MW          903.919;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          691.60;      // K
+HvapTb      72641.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8875913  3004.3269  -76.1967);
+    Trange        (200.0  711.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1372843  0.00079061  0);
+    Trange        (200.0  691.6);
+}
+groups
+{
+    unifac ( { group CH3; count 26; } { group Si; count 1; } { group SiO; count 11; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 26; } { group O; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[dimethyl(trimethylsilyloxy)silyl]oxy-[[[[[[[[dimethyl(trimethylsilyloxy)silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silane" "agn-pc-02komq" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

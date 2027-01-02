@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 2203152  (C7H19NOSi, CAS 16654-64-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn2203152;
+formula     C7H19NOSi;
+CAS         16654-64-1;
+InChIKey    HSFUOEGYCLVWCE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          161.32;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-2-trimethylsilyloxy-ethanamine" "(2-dimethylaminoethoxy)trimethylsilane" "silane, (2-dimethylaminoethoxy)trimethyl-" "ethanamine, n,n-dimethyl-2-[(trimethylsilyl)oxy]-" "n,n-dimethyl-2-trimethylsilyloxyethanamine" "n,n-dimethyl-2-[(trimethylsilyl)oxy]ethanamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

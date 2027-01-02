@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brompheniramine  (C16H19BrN2, CAS 86-22-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brompheniramine;
+formula     C16H19BrN2;
+CAS         86-22-6;
+InChIKey    ZDIGNSYAACHWNL-UHFFFAOYSA-N;
+MW          319.246;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.288 1.5083 -0.00103842 2.781e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 7; } { group AC; count 1; } { group ACCH; count 1; } { group CH3N; count 1; } { group AC2HN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group Br; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(4-bromophenyl)-n,n-dimethyl-3-pyridin-2-yl-propan-1-amine" "dimetane" "bromfeniramina" "brompheniraminum" "bromfenex" "bromfed" "parabromdylamine" "p-bromdylamine" "para-bromdylamine" "ilvin" "lodrane" "brompheniramine [inn:ban]" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   209390.0;      // J/mol ideal-gas
+    s_298     630.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=498740.0"; }
+}

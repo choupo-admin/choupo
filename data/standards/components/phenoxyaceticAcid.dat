@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxyacetic acid  (C8H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxyaceticAcid;
+formula     C8H8O3;
+CAS         122-59-8;
+InChIKey    LCPDWSOZIOUXRV-UHFFFAOYSA-N;
+MW          152.149;      // g/mol
+Tc          760.80;      // K
+Pc          39.906;      // bar
+omega       0.7633;      // -
+Tb          547.18;      // K
+HvapTb      61906.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8159088  2142.3726  -101.796);
+    Trange        (380.0  567.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1576.8504 -1.3870885 0.00045304959);
+    Trange        (380.0  547.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0303674  0.00183148  0);
+    Trange        (380.0  547.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.017172;
+        B     2675.2407;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  547.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7121806;
+        D     -0.00037872;
+        E     0;
+        Tmin  380.0;
+        Tmax  547.2;
+    }
+}
+surfaceTension
+{
+    A     0.057640884;
+    B     0;
+    Tc    841.81;
+    n     0.772885;
+    Tmin  380.0;
+    Tmax  547.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.668904 0.70696403 -0.00050003373 1.4021839e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -454410.0;      // J/mol ideal-gas
+    s_298     425.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenoxyethanoic acid" "acetic acid, phenoxy-" "phenoxyethanoic acid" "phenoxyacetate" "2-phenoxyacetic acid" "glycolic acid phenyl ether" "glycol acid phenyl ether" "phenoxy acetic acid" "phenoxyessigsaeure" "glycolic acid, phenyl ether" "o-phenylglycolic acid" "phenylglycolic acid, o-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-320020.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

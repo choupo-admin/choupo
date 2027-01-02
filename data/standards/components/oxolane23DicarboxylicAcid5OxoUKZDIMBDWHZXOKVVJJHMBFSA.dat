@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxolane-2,3-dicarboxylic acid, 5-oxo-  (C6H6O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxolane23DicarboxylicAcid5OxoUKZDIMBDWHZXOKVVJJHMBFSA;
+formula     C6H6O6;
+InChIKey    UKZDIMBDWHZXOK-VVJJHMBFSA-N;
+MW          174.108;      // g/mol
+Tc          903.47;      // K
+Pc          43.626;      // bar
+omega       1.2546;      // -
+Tb          685.14;      // K
+HvapTb      66111.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1046369  2283.8393  -127.957);
+    Trange        (200.0  705.1);
+}
+surfaceTension
+{
+    A     0.090210383;
+    B     0;
+    Tc    1054.06;
+    n     1.48374;
+    Tmin  200.0;
+    Tmax  685.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (40.682889 0.43502673 -0.00023330542 3.1550808e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

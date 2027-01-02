@@ -100,7 +100,9 @@ uniquac
     q   2.7720;
 }
 
-groups { unifac ( { group CH3; count 3; } { group CH; count 1; } ); joback ( { group CH3; count 3; } { group CH; count 1; } ); }
+groups { unifac ( { group CH3; count 3; } { group CH; count 1; } ); joback ( { group CH3; count 3; } { group CH; count 1; } );
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 surfaceTension
 {
@@ -112,8 +114,40 @@ surfaceTension
     Tmax  350.12;
 }
 
+InChIKey    NNPPMTNAJDCUHE-UHFFFAOYSA-N;
+Tm          113.71;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.312597;
+        B     775.85324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3397842;
+        D     -0.00338479;
+        E     0;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/je9001575"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2009.12.029"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     uniquac
     {
         origin        definition;

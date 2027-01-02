@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Butyl dihydrogen phosphorothioate  (C4H11O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sButylDihydrogenPhosphorothioate;
+formula     C4H11O3PS;
+InChIKey    SJAKBWJQBPPBSI-UHFFFAOYSA-N;
+MW          170.163;      // g/mol
+Tb          613.32;      // K
+HvapTb      71148.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7941667  2320.8693  -128.643);
+    Trange        (200.0  633.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1654.9199 -1.5545257 0.00054849189);
+    Trange        (200.0  613.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

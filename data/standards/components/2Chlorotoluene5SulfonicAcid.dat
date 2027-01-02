@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chlorotoluene-5-sulfonic acid  (C7H7ClO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chlorotoluene5SulfonicAcid;
+formula     C7H7ClO3S;
+InChIKey    HKCFHDMLRDLQSN-UHFFFAOYSA-N;
+MW          206.640;      // g/mol
+Tb          608.57;      // K
+HvapTb      65097.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5806762  2279.7438  -110.262);
+    Trange        (360.0  628.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1949.5713 -1.832523 0.00062337497);
+    Trange        (360.0  608.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

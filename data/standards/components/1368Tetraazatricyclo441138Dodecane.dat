@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,6,8-tetraazatricyclo[4.4.1.1(3,8)]dodecane  (C8H16N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1368Tetraazatricyclo441138Dodecane;
+formula     C8H16N4;
+CAS         51-46-7;
+InChIKey    YHNNUDUEGSHVGJ-UHFFFAOYSA-N;
+MW          168.244;      // g/mol
+Tc          753.36;      // K
+Pc          42.719;      // bar
+omega       0.6640;      // -
+Tb          530.85;      // K
+HvapTb      46685.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9269649  1776.9306  -77.6998);
+    Trange        (500.0  550.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5635866;
+        D     -0.00085697;
+        E     0;
+        Tmin  500.0;
+        Tmax  530.9;
+    }
+}
+surfaceTension
+{
+    A     0.047787958;
+    B     0;
+    Tc    816.70;
+    n     0.732867;
+    Tmin  500.0;
+    Tmax  530.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-210.57 1.8012 -0.001735 6.46e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   347250.0;      // J/mol ideal-gas
+    s_298     368.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2N; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 4; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 8; } { group N; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,6,8-tetraazatricyclo[4.4.1.13,8]dodecane" "1,3,6,8-tetraazatricyclo(4.4.1.1(sup 3,8))dodecane" "1,3,6,8-tetraazatricyclo(4.4.1.13,8)dodecane" "1,4,6,9-tetrazatricyclo(4.4.1.1.4,9)dodecane" "1,4,6,9-tetraaza-tricyclo-(4.4.1.1(sup 9,4))dodecan [german]" "1,3,6,8-tetraazatricyclo[4.4.1.1(3,8)]dodecane" "dezant" "1,6,8-tetraazatricyclo[4.4.1.13,8]dodecane" "1,6,9-tetrazatricyclo[4.4.1.1.4,9]dodecane" "1,4,6,9-tetraazatricyclo-(4.4.1.19,4)dodecan" "1,6,8-tetraazatricyclo(4.4.1.1(3,8))dodecane" "1,3,6,8-tetraazatricyclo[4.4.1.1<3,8>]dodecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=677080.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

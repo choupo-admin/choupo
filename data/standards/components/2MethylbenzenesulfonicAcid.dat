@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methylbenzenesulfonic acid  (C7H8O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylbenzenesulfonicAcid;
+formula     C7H8O3S;
+InChIKey    LBLYYCQCTBFVLH-UHFFFAOYSA-N;
+MW          172.198;      // g/mol
+Tb          589.70;      // K
+HvapTb      64898.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6844904  2245.6424  -109.735);
+    Trange        (350.0  609.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1797.1298 -1.6804599 0.00057341307);
+    Trange        (350.0  589.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid, diethylamino-  (C5H14NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcidDiethylamino;
+formula     C5H14NO3P;
+InChIKey    NOLRDOPZWRKPSO-UHFFFAOYSA-N;
+MW          167.145;      // g/mol
+Tb          619.51;      // K
+HvapTb      69067.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6669558  2311.3725  -123.635);
+    Trange        (200.0  639.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1552.4453 -1.5338223 0.00056189041);
+    Trange        (200.0  619.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

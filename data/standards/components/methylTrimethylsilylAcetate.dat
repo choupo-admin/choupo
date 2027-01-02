@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl(trimethylsilyl)acetate  (C6H14O2Si, CAS 2916-76-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylTrimethylsilylAcetate;
+formula     C6H14O2Si;
+CAS         2916-76-9;
+InChIKey    JIHUZDFFYVRXKP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          146.261;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-trimethylsilylethanoate" "methyl (trimethylsilyl)acetate" "methyl trimethylsilylacetate" "methyl 2-trimethylsilylacetate" "jihuzdffyvrxkp-uhfffaoysa-" "methyl 2-(trimethylsilyl)acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

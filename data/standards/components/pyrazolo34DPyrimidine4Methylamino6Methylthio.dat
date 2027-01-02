@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-methylamino-6-methylthio-  (C7H9N5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Methylamino6Methylthio;
+formula     C7H9N5S;
+InChIKey    TYXJRBVEHKTNBE-UHFFFAOYSA-N;
+MW          195.244;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5977872  0.00119983  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12623123;
+    B     0;
+    Tc    1153.85;
+    n     3.20134;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

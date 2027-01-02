@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Iodopentane  (C5H11I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Iodopentane;
+formula     C5H11I;
+CAS         1809-05-8;
+InChIKey    VRQDQJYBWZERBW-UHFFFAOYSA-N;
+MW          198.047;      // g/mol
+Tc          623.31;      // K
+Pc          34.119;      // bar
+omega       0.2744;      // -
+Tb          412.71;      // K
+HvapTb      37852.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1200166  1458.2601  -58.2714);
+    Trange        (200.0  432.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1906.5716 -1.6235118 0.00056005761);
+    Trange        (200.0  412.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9698481  0.0010169  0);
+    Trange        (200.0  412.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.943836;
+        B     1213.9982;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  412.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0043526;
+        D     -0.00145762;
+        E     0;
+        Tmin  200.0;
+        Tmax  412.7;
+    }
+}
+surfaceTension
+{
+    A     0.070782906;
+    B     0;
+    Tc    634.94;
+    n     1.35785;
+    Tmin  200.0;
+    Tmax  412.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.463433 0.62303467 -0.00041685042 1.171882e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72507.0;      // J/mol ideal gas
+    s_298     403.241;      // J/(mol K) absolute
+    vaporisation { dH_298 43710.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-iodanylpentane" "3-iodo-pentane" "3-iodopentane;" "pentane, 3-iodo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

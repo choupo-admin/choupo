@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isobutoxycyclododecane  (C16H32O, CAS 2986-50-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isobutoxycyclododecane;
+formula     C16H32O;
+CAS         2986-50-7;
+InChIKey    ZKLBAFOZTKRQFK-UHFFFAOYSA-N;
+MW          240.431;      // g/mol
+Tc          857.02;      // K
+Pc          17.246;      // bar
+omega       0.5027;      // -
+Tb          632.83;      // K
+HvapTb      54693.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-84.169 1.53104 -0.0005414 -4.59e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group c-CH2; count 11; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 11; } { group CH_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpropoxycyclododecane" "cyclododecane, (2-methylpropoxy)-" "cyclododecyl isobutyl ether" "(2-methylpropoxy)cyclododecane" "cyclododecane,(2-methylpropoxy)-" "ether,cyclododecyl isobutyl (7ci,8ci); (2-methylpropoxy)cyclododecane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -493710.0;      // J/mol ideal-gas
+    s_298     870.03;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-71750.0"; }
+}

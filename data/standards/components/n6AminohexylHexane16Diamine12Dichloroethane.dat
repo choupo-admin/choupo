@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-(6-aminohexyl)hexane-1,6-diamine; 1,2-dichloroethane  (C14H33Cl2N3, CAS 67924-07-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n6AminohexylHexane16Diamine12Dichloroethane;
+formula     C14H33Cl2N3;
+CAS         67924-07-6;
+InChIKey    JSCQUJVRUMNPEQ-UHFFFAOYSA-N;
+MW          314.339;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (68.534 1.3412 -0.0004992 -1.13e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH2NH2; count 2; } { group CH2NH; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2NH2; count 2; } { group CH2NH; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 14; } { group Cl; count 2; } { group NH2; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n'-(6-azanylhexyl)hexane-1,6-diamine;1,2-bis(chloranyl)ethane" "bishexamethylenetriamine, ethylene dichloride copolymer" "1,6-hexanediamine, n-(6-aminohexyl)-, polymer with 1,2-dichloroethane" "1,6-hexanediamine, n1-(6-aminohexyl)-, polymer with 1,2-dichloroethane" "n'-(6-aminohexyl)hexane-1,6-diamine; 1,2-dichloroethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354340.0;      // J/mol ideal-gas
+    s_298     1019.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=160670.0"; }
+}

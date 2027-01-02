@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine, 2,4-diamino-6-diethylamino-  (C7H14N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine24Diamino6Diethylamino;
+formula     C7H14N6;
+InChIKey    LLOVZIWCKUWRTA-UHFFFAOYSA-N;
+MW          182.231;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   162714.5;      // J/mol ideal gas
+    s_298     454.126;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-diamino-1,2-bishydroxyimino-  (C2H6N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12Diamino12Bishydroxyimino;
+formula     C2H6N4O2;
+InChIKey    BFXWFQSYMVKOCJ-UHFFFAOYSA-N;
+MW          118.096;      // g/mol
+Tc          801.50;      // K
+Pc          58.094;      // bar
+omega       1.6454;      // -
+Tb          618.88;      // K
+HvapTb      77055.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9153453  2293.8561  -151.669);
+    Trange        (200.0  638.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2293.7449 -3.2454492 0.0015579287);
+    Trange        (200.0  618.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

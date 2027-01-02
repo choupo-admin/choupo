@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl) disulfate  (C2F6O7S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylDisulfate;
+formula     C2F6O7S2;
+InChIKey    OMUHQLUVODHINC-UHFFFAOYSA-N;
+MW          314.123;      // g/mol
+Tb          378.61;      // K
+HvapTb      35648.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1636641  1330.9442  -58.5157);
+    Trange        (200.0  398.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4314573  0.0011756  0);
+    Trange        (200.0  378.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.859474;
+        D     -0.0016025;
+        E     0;
+        Tmin  200.0;
+        Tmax  378.6;
+    }
+}
+surfaceTension
+{
+    A     0.084224158;
+    B     0;
+    Tc    582.48;
+    n     1.54545;
+    Tmin  200.0;
+    Tmax  378.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

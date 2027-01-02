@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl acetate, 2-methyl-2-propenoic acid, 1,4-butanediyl ester polymer  (C16H24O6, CAS 67970-04-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinylAcetate2Methyl2PropenoicAcid14ButanediylEsterPolymer;
+formula     C16H24O6;
+CAS         67970-04-1;
+InChIKey    RVXNHOHJYISKFL-UHFFFAOYSA-N;
+MW          312.362;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (97.034 1.09306 -0.0002213 -1.535e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2=C; count 2; } { group CH3COO; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2=C; count 2; } { group CH3COO; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group dCH2; count 3; } { group dCH; count 1; } { group dC; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl ethanoate;4-(2-methylprop-2-enoyloxy)butyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 1,1'-(1,4-butanediyl) ester, polymer with ethenyl acetate" "ethenyl acetate; 4-(2-methylprop-2-enoyloxy)butyl 2-methylprop-2-enoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1080320.0;      // J/mol ideal-gas
+    s_298     1018.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-705610.0"; }
+}

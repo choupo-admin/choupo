@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chlorocyclopentanone  (C5H7ClO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chlorocyclopentanone;
+formula     C5H7ClO;
+CAS         694-28-0;
+InChIKey    AXDZFGRFZOQVBV-UHFFFAOYSA-N;
+MW          118.560;      // g/mol
+Tc          686.04;      // K
+Pc          43.283;      // bar
+omega       0.3188;      // -
+Tb          449.82;      // K
+HvapTb      41975.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3650117  1753.7735  -47.5183);
+    Trange        (200.0  469.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1414.0649 -0.93608122 0.00025893874);
+    Trange        (200.0  449.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7846231  0.00128724  0);
+    Trange        (200.0  449.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.867528;
+        B     1329.0369;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  449.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5842258;
+        D     -0.00127051;
+        E     0;
+        Tmin  200.0;
+        Tmax  449.8;
+    }
+}
+surfaceTension
+{
+    A     0.062808963;
+    B     0;
+    Tc    692.04;
+    n     0.880476;
+    Tmin  200.0;
+    Tmax  449.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.82 0.449 -0.000152 -1.62e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group CHCl; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group Cl; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylcyclopentan-1-one" "cyclopentanone, 2-chloro-" "2-chloro-1-cyclopentanone" "2-chlorocyclopentan-one" "alpha-chlorocyclopentanone" "2-chlorocyclopentan-1-one" ".alpha.-chlorocyclopentanone" "2-chloro-cyclopentan-1-one" "2-chloro-1-cyclopentanone; " "a-chlorocyclopentanone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

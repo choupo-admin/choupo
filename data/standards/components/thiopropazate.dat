@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiopropazate  (C23H28ClN3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiopropazate;
+formula     C23H28ClN3O2S;
+InChIKey    AIUHRQHVWSUTGJ-UHFFFAOYSA-N;
+MW          446.006;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1491.6753 -1.3101518 0.00044606157);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4693905  0.00066993  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10424302;
+    B     0;
+    Tc    1153.85;
+    n     3.35435;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

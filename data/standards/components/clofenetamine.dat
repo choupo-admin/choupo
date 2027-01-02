@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: clofenetamine  (C20H26ClNO, CAS 511-46-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        clofenetamine;
+formula     C20H26ClNO;
+CAS         511-46-6;
+InChIKey    IKFQEQVEOQNTRJ-UHFFFAOYSA-N;
+MW          331.884;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.576 1.87986 -0.00125336 3.164e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 2; } { group CH2O; count 1; } { group CH2N; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group ACH; count 9; } { group AC; count 2; } { group CH2O; count 1; } { group CH2N; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Cl; count 1; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[1-(4-chlorophenyl)-1-phenyl-ethoxy]-n,n-diethyl-ethanamine" "keithon" "clofenetaminum [inn-latin]" "kt 5" "2-(1-(4-chlorophenyl)-1-phenylethoxy)-n,n-diethylethanamine" "triethylamine, 2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-" "2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-n,n-diethylethylamine" "ethylamine, 2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-n,n-diethyl-" "clofenetamina" "clofenetaminum" "kaithon" "2-[1-(4-chlorophenyl)-1-phenylethoxy]-n,n-diethylethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -83720.0;      // J/mol ideal-gas
+    s_298     737.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=329400.0"; }
+}

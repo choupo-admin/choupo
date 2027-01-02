@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2'-deoxycytidine  (C9H13N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Deoxycytidine;
+formula     C9H13N3O4;
+InChIKey    CKTSBUTUHBMZGZ-KYVYOHOSSA-N;
+MW          227.220;      // g/mol
+surfaceTension
+{
+    A     0.27626841;
+    B     0;
+    Tc    1153.85;
+    n     4.61621;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

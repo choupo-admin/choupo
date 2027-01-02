@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5,1,7-[1,2,3,4]butanetetraylnaphthalen-1(2H)-ol, octahydro-  (C14H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diamantan1Ol;
+formula     C14H20O;
+CAS         30545-14-3;
+InChIKey    ZTONXKOBHDGNKB-UHFFFAOYSA-N;
+MW          204.313;      // g/mol
+Tc          768.95;      // K
+Pc          27.730;      // bar
+omega       0.8796;      // -
+Tb          576.58;      // K
+HvapTb      40089.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0158277  1438.4933  -98.6943);
+    Trange        (490.0  596.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6173393  0.00086368  0);
+    Trange        (490.0  576.6);
+}
+surfaceTension
+{
+    A     0.041850812;
+    B     0;
+    Tc    887.05;
+    n     0.686952;
+    Tmin  490.0;
+    Tmax  576.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-282.81 2.3443 -0.002282 9.05e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 7; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 7; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 7; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecan-1-ol (non-preferred name)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

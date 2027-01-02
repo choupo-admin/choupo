@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methyl-  (C6H6N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methyl;
+formula     C6H6N4;
+InChIKey    UZQYFLWZKIMYKS-UHFFFAOYSA-N;
+MW          134.142;      // g/mol
+Tc          932.07;      // K
+Pc          62.393;      // bar
+omega       0.6144;      // -
+Tb          633.30;      // K
+HvapTb      59191.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1314594  2208.0961  -98.105);
+    Trange        (200.0  653.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1184907  0.00149385  0);
+    Trange        (200.0  633.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.9206;
+        B     3783.9937;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  633.3;
+    }
+}
+surfaceTension
+{
+    A     0.084571936;
+    B     0;
+    Tc    974.31;
+    n     1.66552;
+    Tmin  200.0;
+    Tmax  633.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

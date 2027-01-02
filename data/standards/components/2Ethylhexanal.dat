@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethylhexanal  (C8H16O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylhexanal;
+formula     C8H16O;
+CAS         123-05-7;
+InChIKey    LGYNIFWIKSEESD-UHFFFAOYSA-N;
+MW          128.215;      // g/mol
+Tc          606.70;      // K
+Pc          27.585;      // bar
+omega       0.5219;      // -
+Tb          431.71;      // K
+HvapTb      41585.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3210181  1597.7725  -61.4509);
+    Trange        (210.0  451.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1122.1138 -1.1384825 0.00044920934);
+    Trange        (210.0  431.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1071629  0.00165447  0);
+    Trange        (210.0  431.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.595116;
+        B     1389.475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  431.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4584016;
+        D     -0.00183782;
+        E     0;
+        Tmin  210.0;
+        Tmax  431.7;
+    }
+}
+surfaceTension
+{
+    A     0.060592797;
+    B     0;
+    Tc    664.17;
+    n     1.41361;
+    Tmin  210.0;
+    Tmax  431.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.445266 0.90659672 -0.00056844421 1.4395808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -299310.0;      // J/mol ideal-gas
+    s_298     476.74;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanal, 2-ethyl-" "2-ethylhexaldehyde" "3-formylheptane" "2-ethylcaproaldehyde" "2-ethylhexylaldehyde" "butylethylacetaldehyde" "ethylbutylacetaldehyde" "ethylhexaldehyde" ".alpha.-ethylcaproaldehyde" "alpha-ethylcaproaldehyde" "butyl ethyl acetaldehyde" "beta-propyl-alpha-ethylacrolein" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-85480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

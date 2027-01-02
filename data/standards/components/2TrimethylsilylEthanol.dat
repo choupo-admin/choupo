@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(trimethylsilyl)ethanol  (C5H14OSi, CAS 2916-68-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TrimethylsilylEthanol;
+formula     C5H14OSi;
+CAS         2916-68-9;
+InChIKey    ZNGINKJHQQQORD-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          118.251;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-trimethylsilylethanol" "(2-hydroxyethyl)trimethylsilane" "ethanol, 2-(trimethylsilyl)-" "silane, (2-hydroxyethyl)trimethyl-" "2-trimethylsilanyl-ethanol" "2-(trimethylsilyl) ethanol" "2-(trimethylsilyl)ethan-1-ol" "3,3-dimethyl-3-silabutan-1-ol" "3,5-dimethyl-4-isoxazolemethanol" "(3,5-dimethylisoxazol-4-yl)methanol;3,5-dimethylisoxazole-4-methanol;3,5-dimethyl-4-hydroxymethylisoxazole" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

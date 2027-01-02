@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Aminohexanoic acid, N-methylsulphonylethyl-  (C9H19NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6AminohexanoicAcidNMethylsulphonylethyl;
+formula     C9H19NO4S;
+InChIKey    CTCXYUROOCBROE-UHFFFAOYSA-N;
+MW          237.314;      // g/mol
+Tb          728.39;      // K
+HvapTb      67066.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8503736  2238.6243  -146.117);
+    Trange        (200.0  748.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.364765;
+        B     5252.4575;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  728.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

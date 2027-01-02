@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2,4-dihydroxybenzoate  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl24Dihydroxybenzoate;
+formula     C8H8O4;
+CAS         2150-47-2;
+InChIKey    IIFCLXHRIYTHPV-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          811.38;      // K
+Pc          54.707;      // bar
+omega       0.9659;      // -
+Tb          587.36;      // K
+HvapTb      67317.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8388083  2291.8174  -113.168);
+    Trange        (390.0  607.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1715.2053 -1.4494329 0.00045346386);
+    Trange        (390.0  587.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1941305  0.00162589  0);
+    Trange        (390.0  587.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6351908;
+        D     -0.00028741;
+        E     0;
+        Tmin  390.0;
+        Tmax  587.4;
+    }
+}
+surfaceTension
+{
+    A     0.060787708;
+    B     0;
+    Tc    903.63;
+    n     0.69653;
+    Tmin  390.0;
+    Tmax  587.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.72 0.93932 -0.00086072 3.186e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -643820.0;      // J/mol ideal-gas
+    s_298     465.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2,4-bis(oxidanyl)benzoate" "benzoic acid, 2,4-dihydroxy-, methyl ester" "2,4-dihydroxybenzoic acid methyl ester" "methyl beta-resorcylate" ".beta.-resorcylic acid, methyl ester" "methyl-2,4-dihydroxybenzoate" "beta-resorcylic acid methyl ester" "m645" "2,4-dihydroxybenzoic acid methyl ester;methyl b-resorcylate;b-resorcylic acid, methyl ester(6ci,7ci,8ci);" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-490720.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -104,8 +104,12 @@ groups
     unifac ( { group ACCH3; count 1; } { group ACH; count 2; } { group ACNO2; count 3; } );   // derived from structure c1(N(=O)=O)c(C)c(N(=O)=O)cc(N(=O)=O)c1 by bin/curate/unifac_groups.py
 }
 
+InChIKey    SPSSULHKWOKEEL-UHFFFAOYSA-N;
+Tm          353.75;      // K
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.03.018 doi:10.1016/j.tca.2018.06.006"; }
     uniquac
     {
         origin        definition;

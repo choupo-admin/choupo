@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (10xi)-3,17-dioxoestr-4-en-10-yl formate  (C19H24O4, CAS 86831-65-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        10xi317Dioxoestr4En10YlFormate;
+formula     C19H24O4;
+CAS         86831-65-4;
+InChIKey    HPRLLPRHJQYFQS-WYDHKZDJSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          316.397;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 3; } { group C; count 2; } { group CH=C; count 1; } { group CH2CO; count 2; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group CH2CO; count 2; } { group HCOO; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(8s,9s,13s,14s)-13-methyl-3,17-bis(oxidanylidene)-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-10-yl] methanoate" "10-hedf" "10beta-hydroxy-4-estrene-3,17-dione formate" "estr-4-ene-3,17-dione, 10-(formyloxy)-" "[(8s,9s,13s,14s)-13-methyl-3,17-dioxo-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-10-yl] formate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

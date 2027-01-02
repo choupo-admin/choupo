@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2,4-dione, 5-(3-aminopropyl)-  (C6H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine24Dione53Aminopropyl;
+formula     C6H11N3O2;
+InChIKey    SSCQGFVQZYZZSY-UHFFFAOYSA-N;
+MW          157.173;      // g/mol
+Tc          980.20;      // K
+Pc          48.427;      // bar
+omega       0.8943;      // -
+Tb          708.55;      // K
+HvapTb      71446.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1477945  2308.0449  -151.329);
+    Trange        (200.0  728.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -106,3 +106,10 @@ cosmo
         );
     }
 }
+
+InChIKey    CURLTUGMZLYLDI-UHFFFAOYSA-N;
+Tm          216.56;      // K
+provenance
+{
+    Tm { origin measured; source "doi:10.1007/s10765-008-0511-0 doi:10.1016/j.fluid.2013.06.019 doi:10.1021/je0603067 doi:10.1021/je700384e"; }
+}

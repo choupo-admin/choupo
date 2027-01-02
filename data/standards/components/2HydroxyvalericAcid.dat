@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanoic acid, 2-hydroxy-  (C5H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyvalericAcid;
+formula     C5H10O3;
+CAS         617-31-2;
+InChIKey    JRHWHSJDIILJAT-UHFFFAOYSA-N;
+MW          118.132;      // g/mol
+Tc          662.80;      // K
+Pc          43.916;      // bar
+omega       1.1336;      // -
+Tb          496.23;      // K
+HvapTb      60459.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1114253  2032.6765  -98.1129);
+    Trange        (310.0  516.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1405.2595 -1.2128918 0.00040197599);
+    Trange        (310.0  496.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.802346  0.00228237  0);
+    Trange        (310.0  496.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4825402;
+        D     -0.00115149;
+        E     0;
+        Tmin  310.0;
+        Tmax  496.2;
+    }
+}
+surfaceTension
+{
+    A     0.050620162;
+    B     0;
+    Tc    763.43;
+    n     0.874495;
+    Tmin  310.0;
+    Tmax  496.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -656631.0;      // J/mol ideal gas
+    s_298     460.484;      // J/(mol K) absolute
+    vaporisation { dH_298 81472.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.552 0.56952 -0.0003544 8.56e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylpentanoic acid" "2-hydroxypentanoic acid" "2-hydroxy-pentanoic acid" "dl-2-hydroxy valeric acid" "pentanoic acid, 2-hydroxy-" "(+-)-2-hydroxypentanoic acid" "2-hydroxyvalerate" "2-hydroxypentanoate" "(s)-2-hydroxyvaleric acid" "2-hydroxy-pentanoate" "alpha-hydroxyvaleric acid" "(+-)-2-hydroxypentanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

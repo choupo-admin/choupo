@@ -1,0 +1,102 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butynoic acid  (C4H4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButynoicAcid;
+formula     C4H4O2;
+CAS         590-93-2;
+InChIKey    LUEHNHVFDCZTGL-UHFFFAOYSA-N;
+MW          84.074;      // g/mol
+Tb          459.60;      // K
+HvapTb      55277.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0576397  1867.1664  -90.009);
+    Trange        (360.0  479.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1485.8589 -1.5200636 0.00057397835);
+    Trange        (360.0  459.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4221341  0.0022193  0);
+    Trange        (360.0  459.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.403025;
+        B     1613.6827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  459.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4131864;
+        D     -0.00145858;
+        E     0;
+        Tmin  360.0;
+        Tmax  459.6;
+    }
+}
+surfaceTension
+{
+    A     0.051751549;
+    B     0;
+    Tc    707.08;
+    n     0.956374;
+    Tmin  360.0;
+    Tmax  459.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9152859 0.38698033 -0.00028362978 8.3382071e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -163661.5;      // J/mol ideal gas
+    s_298     353.004;      // J/(mol K) absolute
+    vaporisation { dH_298 62489.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group COOH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tC; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "but-2-ynoic acid" "tetrolic acid" "3-methylpropiolic acid" "1-propynecarboxylic acid" "2-butynoicacid" "tetrolic acid (8ci)" "b187" "l220" "tetrolicacid (6ci,7ci,8ci);1-propynecarboxylic acid;3-methylpropiolic acid;methylacetylenecarboxylic acid;methylpropynoic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

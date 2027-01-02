@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl prop-2-enoate;methyl 2-methylprop-2-enoate;3-trimethoxysilylpropyl 2-methylprop-2-enoate  (C20H36O9Si, CAS 58258-13-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylProp2EnoateMethyl2Methylprop2Enoate3Trimethoxysilylprop;
+formula     C20H36O9Si;
+CAS         58258-13-2;
+InChIKey    VAFFOSWFBZJALR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          448.584;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2=C; count 2; } { group CH3O; count 3; } { group COO; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 7; } { group CH2; count 4; } { group dCH2; count 3; } { group dCH; count 1; } { group dC; count 2; } { group O; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl prop-2-enoate; methyl 2-methylprop-2-enoate; 3-trimethoxysilylpropyl 2-methylprop-2-enoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

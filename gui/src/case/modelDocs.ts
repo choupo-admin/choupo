@@ -384,6 +384,9 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   Wilson:   { guide: "theory", dest: "ch:activity" },     // no LLE -- single-liquid only
   UNIQUAC:  { guide: "theory", dest: "ch:activity" },     // combinatorial + residual, r/q
   UNIFAC:   { guide: "theory", dest: "ch:activity" },     // PREDICTIVE group contribution
+  COGNAC: { guide: "theory", dest: "sec:cognac-table" }, // per-atom modified UNIFAC, predicted table in the case
+  UNIFAC2: { guide: "theory", dest: "sec:unifac-completed" }, // the completed tables, Hayer et al. 2025
+  UNIFACDortmund2: { guide: "theory", dest: "sec:unifac-completed" },
   UNIFACDortmund: { guide: "theory", dest: "sec:unifac-dortmund" }, // modified UNIFAC (Dortmund), Gmehling 1993 Tables III-IV
   // electrolyte activity (options of the activity slot; ElectrolyteModel iface)
   pitzer:   { guide: "theory", dest: "ch:pitzer-hmw" },   // ion-interaction (HMW virial)
@@ -456,6 +459,8 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   pHSolve:            { guide: "theory", dest: "sec:aqueous-split-ph" },      // `pH solve;` of the boron split: the stream's solved pH
   sameAs:             { guide: "theory", dest: "sec:constant-rejection-sameas" }, // ( sameAs <solute> ): ions tied to one rejection
   ionVolume:          { guide: "theory", dest: "sec:aqueous-density-ions" },  // liquid density of ions from V0 in the unit door
+  recordLaw:          { guide: "theory", dest: "sec:nonvolatile-liquid-density" },
+  assumedEnthalpyDatum: { guide: "theory", dest: "sec:assumed-enthalpy-datum" }, // a conserved non-volatile liquid's assumed h = 0 // a record's own liquidDensity law rho(T) (non-volatile liquids)
   installedCount:     { guide: "theory", dest: "sec:px-energy" },             // declared installed rotor count (installed { count; })
   pxAdiabatic:        { guide: "theory", dest: "sec:px-energy" },             // the exchanger's adiabatic energy balance
   DechadilokDeen2006: { guide: "theory", dest: "eq:dspmde-H" },  // hindrance polynomials

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(2-carboxyphenyl)thio-  (C9H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid22CarboxyphenylThio;
+formula     C9H8O4S;
+InChIKey    GMBZSYUPMWCDGK-UHFFFAOYSA-N;
+MW          212.219;      // g/mol
+Tc          926.45;      // K
+Pc          40.518;      // bar
+omega       1.2711;      // -
+Tb          706.82;      // K
+HvapTb      81584.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5517392  2422.8165  -173.866);
+    Trange        (200.0  726.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2009.9403 -2.3246345 0.00093546189);
+    Trange        (200.0  706.8);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -625799.5;      // J/mol ideal gas
+    s_298     526.940;      // J/(mol K) absolute
+    vaporisation { dH_298 127034.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

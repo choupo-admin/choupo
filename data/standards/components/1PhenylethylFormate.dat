@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenylethyl formate  (C9H10O2, CAS 7775-38-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PhenylethylFormate;
+formula     C9H10O2;
+CAS         7775-38-4;
+InChIKey    RUDZCBJWUDOPTP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          150.177;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenylethyl methanoate" "styralyl formate" "alpha-phenylethyl formate" "alpha-methylbenzyl formate" "1-phenyl-1-ethyl formate" "methylphenylcarbinyl formate" "alpha-methylbenzyl methanoate" ".alpha.-methylbenzyl formate" "1-phenyl-1-ethyl methanoate" "alpha-methylbenzenemethanol formate" "alpha-methylbenzyl alcohol formate" "benzenemethanol, ?-methyl-, formate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

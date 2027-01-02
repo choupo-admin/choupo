@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-diethoxytriethylamine  (C10H23NO2, CAS 3616-57-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Diethoxytriethylamine;
+formula     C10H23NO2;
+CAS         3616-57-7;
+InChIKey    HNFUIXOBWCFVAJ-UHFFFAOYSA-N;
+MW          189.299;      // g/mol
+Tc          649.81;      // K
+Pc          20.549;      // bar
+omega       0.6748;      // -
+Tb          485.24;      // K
+HvapTb      44329.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.425 0.95728 -0.000414 3.51e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 1; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-diethoxy-n,n-diethyl-ethanamine" "2,2-diethoxy-n,n-diethylethanamine" "2,2-diethoxyethyl(diethyl)amine" "diethylaminoacetaldehyde diethylacetal" "diethylaminoacetaldehyde diethyl acetal" "(diethylamino)acetaldehyde diethyl acetal" "ethanamine, 2,2-diethoxy-n,n-diethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -451920.0;      // J/mol ideal-gas
+    s_298     574.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-68340.0"; }
+}

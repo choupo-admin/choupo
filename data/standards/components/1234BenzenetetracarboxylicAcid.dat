@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mellophanic acid  (C10H6O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234BenzenetetracarboxylicAcid;
+formula     C10H6O8;
+CAS         476-73-3;
+InChIKey    GCAIEATUVJFSMC-UHFFFAOYSA-N;
+MW          254.150;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.19 0.8996 -0.00064068 1.706e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1448690.0;      // J/mol ideal-gas
+    s_298     633.11;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 4; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 4; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,2,3,4-tetracarboxylic acid" "mellophanicacid" "benzenetetracarboxylic acid" "1,2,3,4-benzenetetracarboxylicacid" "1,2,3,4-benzene-tetracarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1258800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

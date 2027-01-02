@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecamethylcyclohexasiloxane  (C12H36O6Si6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecamethylcyclohexasiloxane;
+formula     C12H36O6Si6;
+CAS         540-97-6;
+InChIKey    IUMSDRXLFWAGNT-UHFFFAOYSA-N;
+MW          444.924;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          527.54;      // K
+HvapTb      53111.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6772829  2189.2401  -58.9082);
+    Trange        (270.0  547.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1402.9205 -1.6280578 0.00068066495);
+    Trange        (270.0  527.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.194146  0.00140786  0);
+    Trange        (270.0  527.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.415991;
+        B     2161.7173;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  527.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7004064;
+        D     -0.00138908;
+        E     0;
+        Tmin  270.0;
+        Tmax  527.5;
+    }
+}
+surfaceTension
+{
+    A     0.064435042;
+    B     0;
+    Tc    811.60;
+    n     2.30797;
+    Tmin  270.0;
+    Tmax  527.5;
+}
+groups
+{
+    unifac ( { group CH3; count 12; } { group SiO; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 12; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4,6,6,8,8,10,10,12,12-dodecamethyl-1,3,5,7,9,11-hexaoxa-2,4,6,8,10,12-hexasilacyclododecane" "cyclohexasiloxane, dodecamethyl-" "cyclohexasiloxane, 2,2,4,4,6,6,8,8,10,10,12,12-dodecamethyl-" "dodecamethyl-cyclohexasiloxane" "iumsdrxlfwagnt-uhfffaoysa-" "cyclohexasiloxane,2,2,4,4,6,6,8,8,10,10,12,12-dodecamethyl-" "2,2,4,4,6,6,8,8,10,10,12,12-dodecamethyl-1,3,5,7,9,11-hexaoxa-2,4,6,8,10,12-hexa" "cyclohexasiloxane,dodecamethyl- (6ci,7ci,8ci,9ci);dc 246;dc 246 fluid;dodecamethylcyclohexasiloxane;dodecamethylhexacyclosiloxane;dow corning 246;dow corning 246 fluid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je100835n"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

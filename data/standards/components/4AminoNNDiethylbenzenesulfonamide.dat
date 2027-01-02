@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N,N-diethylbenzenesulfonamide  (C10H16N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoNNDiethylbenzenesulfonamide;
+formula     C10H16N2O2S;
+InChIKey    LTFVELCIFWEGGA-UHFFFAOYSA-N;
+MW          228.310;      // g/mol
+Tb          671.28;      // K
+HvapTb      62360.1;      // J/mol
+Tm          378.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0252588  2235.1402  -115.212);
+    Trange        (378.8  691.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1633.3942 -1.5902113 0.00054466105);
+    Trange        (378.8  671.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5254593  0.00147874  0);
+    Trange        (378.8  671.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6515732;
+        D     -0.00055409;
+        E     0;
+        Tmin  378.8;
+        Tmax  671.3;
+    }
+}
+surfaceTension
+{
+    A     0.067210935;
+    B     0;
+    Tc    1032.74;
+    n     1.63751;
+    Tmin  378.8;
+    Tmax  671.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-p-menthen-1-yl formate  (C11H18O2, CAS 67893-03-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8PMenthen1YlFormate;
+formula     C11H18O2;
+CAS         67893-03-2;
+InChIKey    WQRJOCPPRFYRBF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          182.263;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2=C; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group HCOO; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1-methyl-4-prop-1-en-2-yl-cyclohexyl) methanoate" "1-methyl-4-(1-methylvinyl)cyclohexyl formate" "cyclohexanol, 1-methyl-4-(1-methylethenyl)-, formate" "cyclohexanol, 1-methyl-4-(1-methylethenyl)-, 1-formate" "(1-methyl-4-prop-1-en-2-ylcyclohexyl) formate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

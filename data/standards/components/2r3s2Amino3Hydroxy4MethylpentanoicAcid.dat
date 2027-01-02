@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2r,3s)-2-amino-3-hydroxy-4-methylpentanoic acid  (C6H13NO3, CAS 87421-23-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2r3s2Amino3Hydroxy4MethylpentanoicAcid;
+formula     C6H13NO3;
+CAS         87421-23-6;
+InChIKey    ZAYJDMWJYCTABM-UHNVWZDZSA-N;
+MW          147.174;      // g/mol
+Tc          844.15;      // K
+Pc          42.607;      // bar
+omega       1.3320;      // -
+Tb          645.78;      // K
+HvapTb      72270.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.77 0.73824 -0.0004586 1.075e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 3; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3s)-2-azanyl-4-methyl-3-oxidanyl-pentanoic acid" "(2r,3s)-(-)-2-amino-3-hydroxy-4-methylpentanoic acid" "d-threo-hydroxyleucine" "d-threo-" "a-hydroxyleucine" "threo-3-hydroxy-d-leucine" "(3s)-3-hydroxy-d-leucine" "(2r,3s)-" "a-hydroxyleucine" "d-leucine, 3-hydroxy-,(3s)-" "q390" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -651720.0;      // J/mol ideal-gas
+    s_298     516.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-421960.0"; }
+}

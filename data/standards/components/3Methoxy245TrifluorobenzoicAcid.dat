@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methoxy-2,4,5-trifluorobenzoic acid  (C8H5F3O3, CAS 112811-65-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methoxy245TrifluorobenzoicAcid;
+formula     C8H5F3O3;
+CAS         112811-65-1;
+InChIKey    YVJHZWWMKFQKDC-UHFFFAOYSA-N;
+MW          206.119;      // g/mol
+Tc          793.87;      // K
+Pc          31.633;      // bar
+omega       0.9523;      // -
+Tb          594.98;      // K
+HvapTb      55449.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (67.28 0.46992 -0.00018524 -1e-10);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 1; } { group AC; count 2; } { group CH3O; count 1; } { group COOH; count 1; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group CH3O; count 1; } { group COOH; count 1; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 3; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,5-tris(fluoranyl)-3-methoxy-benzoic acid" "2,4,5-trifluoro-3-methoxybenzoic acid" "2,4,5-trifluoro-m-anisic acid" "2,4,5-trifluoro-3-methoxy-benzoic acid" "3-methoxy-2,4,5-trifluorobenzoicacid" "2,4,5-trifluoro-3-methoxy benzoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1088620.0;      // J/mol ideal-gas
+    s_298     496.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-942970.0"; }
+}

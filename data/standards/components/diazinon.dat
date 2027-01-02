@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diazinon  (C12H21N2O3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diazinon;
+formula     C12H21N2O3PS;
+InChIKey    FHIVAFMUCKRCQO-UHFFFAOYSA-N;
+MW          304.345;      // g/mol
+Tb          622.16;      // K
+HvapTb      56416.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0192373  2115.9502  -94.9593);
+    Trange        (200.0  642.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1512.1982 -1.4510131 0.0005192512);
+    Trange        (200.0  622.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8697938  0.00111199  0);
+    Trange        (200.0  622.2);
+}
+surfaceTension
+{
+    A     0.065885732;
+    B     0;
+    Tc    957.18;
+    n     1.86486;
+    Tmin  200.0;
+    Tmax  622.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(4-Chlorophenoxy)ethyl dihydrogen phosphate  (C8H10ClO5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24ChlorophenoxyEthylDihydrogenPhosphate;
+formula     C8H10ClO5P;
+InChIKey    LBCLJKUNNKNOBH-UHFFFAOYSA-N;
+MW          252.587;      // g/mol
+Tb          717.22;      // K
+HvapTb      72708.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1777895  2357.6236  -152.124);
+    Trange        (200.0  737.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.769166 0.6213013 -0.00031800059 4.1430372e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

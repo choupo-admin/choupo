@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: asparagine, glycyl-  (C6H11N3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        asparagineGlycyl;
+formula     C6H11N3O4;
+InChIKey    FUESBOMYALLFNI-VKHMYHEASA-N;
+MW          189.171;      // g/mol
+Tc          724.81;      // K
+Pc          47.959;      // bar
+omega       1.6232;      // -
+Tb          564.44;      // K
+HvapTb      40674.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2519132  1580.203  -77.651);
+    Trange        (490.0  584.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.437406 0.62435075 -0.00028315118 1.319422e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

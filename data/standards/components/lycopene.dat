@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .psi.,.psi.-carotene  (C40H56)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lycopene;
+formula     C40H56;
+CAS         502-65-8;
+InChIKey    OAIJSZIZWZSQBC-GYZMGTAESA-N;
+MW          536.888;      // g/mol
+Tm          450.00;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1331.1861 -1.313961 0.0004608204);
+    Trange        (450.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7593648  0.00047652  0);
+    Trange        (450.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4686364;
+        D     -0.00101113;
+        E     0;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069602372;
+    B     0;
+    Tc    1153.85;
+    n     2.79082;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-215.366 4.0632 -0.00326 1.0954e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   576610.0;      // J/mol ideal-gas
+    s_298     1595.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 10; } { group CH2; count 4; } { group CH=CH; count 5; } { group CH=C; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 10; } { group CH2; count 4; } { group CH=CH; count 5; } { group CH=C; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 10; } { group CH2; count 4; } { group dCH; count 18; } { group dC; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(6e,8e,10e,12e,14e,16e,18e,20e,22e,24e,26e)-2,6,10,14,19,23,27,31-octamethyldotriaconta-2,6,8,10,12,14,16,18,20,22,24,26,30-tridecaene" "all-trans-lycopene" "psi,psi-carotene" "trans-lycopene" "lycopene 7" "lycopene (van)" "lycopene, all-trans-" ".psi.,.psi.-carotene" "lyc" "lyco vit" "lycopene all-trans-" "ambotz502-65-8" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2006.05.031"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1260380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

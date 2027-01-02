@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycine, N-[[[2-(acetyloxy)benzoyl]oxy]acetyl]-, ethyl ester  (C15H17NO7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineN2AcetyloxyBenzoylOxyAcetylEthylEster;
+formula     C15H17NO7;
+InChIKey    RENNXOTVYDMFOD-UHFFFAOYSA-N;
+MW          323.301;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1800.9977 -1.9487773 0.00078190839);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1316399  0.00095908  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10610352;
+    B     0;
+    Tc    1153.85;
+    n     2.76;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.615594 1.3278901 -0.00082073164 1.8045206e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1173636.0;      // J/mol ideal gas
+    s_298     789.254;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

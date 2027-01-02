@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-(5-chloro-2-methylphenyl)benzenesulfonamide  (C13H13ClN2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN5Chloro2MethylphenylBenzenesulfonamide;
+formula     C13H13ClN2O2S;
+InChIKey    PGWAMIHTVMBZDQ-UHFFFAOYSA-N;
+MW          296.769;      // g/mol
+Tm          422.70;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1954.4016 -2.186472 0.00084820051);
+    Trange        (422.7  550.0);
+}
+surfaceTension
+{
+    A     0.10585375;
+    B     0;
+    Tc    1153.85;
+    n     2.66613;
+    Tmin  422.7;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

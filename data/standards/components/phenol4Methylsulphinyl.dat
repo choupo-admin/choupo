@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-methylsulphinyl-  (C7H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Methylsulphinyl;
+formula     C7H8O2S;
+InChIKey    ZCQSJUGIZGMDDA-UHFFFAOYSA-N;
+MW          156.199;      // g/mol
+Tb          610.99;      // K
+HvapTb      70872.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8276508  2344.6384  -124.742);
+    Trange        (200.0  631.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1794.1953 -1.8053321 0.00067239447);
+    Trange        (200.0  611.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1648064  0.00163716  0);
+    Trange        (200.0  611.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5329594;
+        D     -0.00041323;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.0;
+    }
+}
+surfaceTension
+{
+    A     0.081895758;
+    B     0;
+    Tc    939.98;
+    n     1.16499;
+    Tmin  200.0;
+    Tmax  611.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

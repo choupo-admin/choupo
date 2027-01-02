@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, N,N-diethyl-  (C4H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazineNNDiethyl;
+formula     C4H12N2;
+InChIKey    IFZHGQSUNAKKSN-UHFFFAOYSA-N;
+MW          88.154;      // g/mol
+Tc          554.57;      // K
+Pc          41.785;      // bar
+omega       0.4352;      // -
+Tb          374.86;      // K
+HvapTb      35335.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1639107  1316.4229  -58.2778);
+    Trange        (200.0  394.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1177.6831 -1.4750017 0.00070409945);
+    Trange        (200.0  374.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8640674  0.00174763  0);
+    Trange        (200.0  374.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

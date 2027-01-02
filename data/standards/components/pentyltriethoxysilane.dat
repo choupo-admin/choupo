@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentyltriethoxysilane  (C11H26O3Si, CAS 2761-24-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentyltriethoxysilane;
+formula     C11H26O3Si;
+CAS         2761-24-2;
+InChIKey    FHVAUDREWWXPRW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          234.411;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 7; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethoxy(pentyl)silane" "amyltriethoxysilane" "triethoxypentylsilane" "silane, triethoxypentyl-" "n-pentyltriethoxysilane" "silane, pentyltriethoxy-" "triethoxy-pentyl-silane" "silane,triethoxypentyl-" "fhvaudrewwxprw-uhfffaoysa-" "a 16; a 16(silane derivative); amyltriethoxysilane; ls 4230; pentyltriethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

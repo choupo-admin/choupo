@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-2-methoxy-  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino2Methoxy;
+formula     C5H7N3O;
+InChIKey    DHYLZDVDOQLEAQ-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tb          681.62;      // K
+HvapTb      70272.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3290695  2365.8921  -134.389);
+    Trange        (200.0  701.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1848.9321 -2.2868981 0.00097448878);
+    Trange        (200.0  681.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0263895  0.00160922  0);
+    Trange        (200.0  681.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.4125724 0.49305645 -0.00030177961 6.1992152e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

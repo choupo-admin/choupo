@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-acetylphenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C15H18N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Acetylphenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C15H18N2OS;
+InChIKey    OPRUPDOTLDZNGN-UHFFFAOYSA-N;
+MW          274.382;      // g/mol
+Tc          988.30;      // K
+Pc          23.293;      // bar
+omega       0.8343;      // -
+Tb          746.37;      // K
+HvapTb      75080.6;      // J/mol
+Tm          398.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1686163  2461.6324  -155.044);
+    Trange        (398.3  766.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2014.06.014"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

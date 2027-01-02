@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethenyl[tris(prop-2-en-1-yloxy)]silane  (C11H18O3Si, CAS 17988-31-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethenylTrisProp2En1YloxySilane;
+formula     C11H18O3Si;
+CAS         17988-31-7;
+InChIKey    QGBISTZTHSLEDF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          226.347;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2=CH; count 4; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 3; } { group dCH2; count 4; } { group dCH; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl-tris(prop-2-enoxy)silane" "silane, tris(allyloxy)vinyl-" "silane,ethenyltris(2-propen-1-yloxy)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

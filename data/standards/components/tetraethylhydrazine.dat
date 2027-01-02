@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraethylhydrazine  (C8H20N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethylhydrazine;
+formula     C8H20N2;
+InChIKey    LFIAAOPREBAQSI-UHFFFAOYSA-N;
+MW          144.262;      // g/mol
+Tc          598.80;      // K
+Pc          25.252;      // bar
+omega       0.5194;      // -
+Tb          429.04;      // K
+HvapTb      38304.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9127383  1404.3954  -69.5894);
+    Trange        (200.0  449.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1140.1447 -1.2955751 0.00056170814);
+    Trange        (200.0  429.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3349218  0.0013113  0);
+    Trange        (200.0  429.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

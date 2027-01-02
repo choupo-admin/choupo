@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ascofuranone  (C23H29ClO5, CAS 38462-04-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ascofuranone;
+formula     C23H29ClO5;
+CAS         38462-04-3;
+InChIKey    VGYPZLGWVQQOST-JUERRSSISA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          420.93;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group CH=C; count 2; } { group AC; count 1; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group ACOH; count 2; } { group CH2CO; count 1; } { group CHO; count 1; } { group CH-O; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group dCH; count 2; } { group dC; count 2; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } { group dC_ring; count 6; } { group Cl; count 1; } { group OH_phenol; count 2; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-5-[(2e,6e)-7-[(2s)-5,5-dimethyl-4-oxidanylidene-oxolan-2-yl]-3-methyl-octa-2,6-dienyl]-2-methyl-4,6-bis(oxidanyl)benzaldehyde" "ascofuranon" "benzaldehyde, 3-chloro-4,6-dihydroxy-2-methyl-5-(3-methyl-7-(tetrahydro-5,5-dimethyl-4-oxo-2-furanyl)-2,6-octadienyl)-, (s-(e,e))-" "5-chloro-3-[(2e,6e)-7-[(2s)-5,5-dimethyl-4-oxooxolan-2-yl]-3-methylocta-2,6-dienyl]-2,4-dihydroxy-6-methylbenzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethoxy(isobutyl)dimethoxysilane  (C8H20O3Si, CAS 70776-22-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxyIsobutylDimethoxysilane;
+formula     C8H20O3Si;
+CAS         70776-22-6;
+InChIKey    LVOWCACORNECCX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          192.33;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH3O; count 2; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethoxy-dimethoxy-(2-methylpropyl)silane" "silane, ethoxydimethoxy(2-methylpropyl)-" "dimethoxyethoxy(2-methylpropyl)silane" "ethoxydimethoxy(2-methylpropyl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

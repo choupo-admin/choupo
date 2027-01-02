@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethyldodecahydro-1h-benzo[g]isochromene  (C15H26O, CAS 50526-52-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethyldodecahydro1hBenzoGIsochromene;
+formula     C15H26O;
+CAS         50526-52-8;
+InChIKey    LASFLQOBUGTTCJ-UHFFFAOYSA-N;
+MW          222.372;      // g/mol
+Tc          836.68;      // K
+Pc          21.178;      // bar
+omega       0.4600;      // -
+Tb          602.22;      // K
+HvapTb      52324.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-207.87 2.06944 -0.0016287 5.486e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 4; } { group C; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 4; } { group C_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dimethyl-3,4,4a,5,5a,6,7,8,9,9a,10,10a-dodecahydrobenzo[g]isochromene" "1h-naphtho[2,3-c]pyran, dodecahydro-1,1-dimethyl-" "dodecahydro-1,1-dimethyl-1h-naphtho(2,3-c)pyran" "dodecahydro-1,1-dimethyl-1h-naphtho[2,3-c]pyran" "1h-naphtho(2,3-c)pyran, dodecahydro-1,1-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -322770.0;      // J/mol ideal-gas
+    s_298     502.6;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=90140.0"; }
+}

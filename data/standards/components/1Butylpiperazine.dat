@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-butylpiperazine  (C8H18N2, CAS 5610-49-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Butylpiperazine;
+formula     C8H18N2;
+CAS         5610-49-1;
+InChIKey    YKSVXVKIYYQWBB-UHFFFAOYSA-N;
+MW          142.246;      // g/mol
+Tc          662.28;      // K
+Pc          32.653;      // bar
+omega       0.5081;      // -
+Tb          463.58;      // K
+HvapTb      42769.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.577 1.03252 -0.0006462 1.562e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH; count 1; } { group CH2N; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 4; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-butylpiperazine" "1-(1-butyl)piperazine" "1-(n-butyl)piperazine" "butylpiperazine" "1-n-butylpiperazine" "1-n-butyl piperazine" "1-n-butyl-piperazine" "piperazine, 1-butyl-" "1-(1-butyl)-piperazine" "1-butylpiperazine;n-butylpiperazine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -22290.0;      // J/mol ideal-gas
+    s_298     469.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=259230.0"; }
+}

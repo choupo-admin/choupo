@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 3-oxoadipate  (C8H12O5, CAS 5457-44-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl3Oxoadipate;
+formula     C8H12O5;
+CAS         5457-44-3;
+InChIKey    CMGTZMRSJJKAPM-UHFFFAOYSA-N;
+MW          188.179;      // g/mol
+Tc          739.80;      // K
+Pc          27.326;      // bar
+omega       0.8453;      // -
+Tb          552.95;      // K
+HvapTb      54962.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.793 0.62624 -0.0002035 -3.924e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 3-oxidanylidenehexanedioate" "dimethyl 3-oxohexanedioate" "hexanedioic acid, 3-oxo-, dimethyl ester" "dimethyl " "a-ketoadipate" "dimethyl beta-ketoadipate" "3-oxo-hexanedioic acid dimethyl ester" "hexanedioic acid,3-oxo-, 1,6-dimethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -955590.0;      // J/mol ideal-gas
+    s_298     596.88;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-733180.0"; }
+}

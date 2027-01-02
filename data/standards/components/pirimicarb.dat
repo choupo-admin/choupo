@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pirimicarb  (C11H18N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pirimicarb;
+formula     C11H18N4O2;
+InChIKey    YFGYUFNIOHWBOB-UHFFFAOYSA-N;
+MW          238.291;      // g/mol
+Tc          921.35;      // K
+Pc          25.379;      // bar
+omega       0.9213;      // -
+Tb          698.69;      // K
+HvapTb      67865.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1242705  2335.926  -131.521);
+    Trange        (200.0  718.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1513.6659 -1.4356901 0.00049866189);
+    Trange        (200.0  698.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6739325  0.00130984  0);
+    Trange        (200.0  698.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6112582;
+        D     -0.00068019;
+        E     0;
+        Tmin  200.0;
+        Tmax  698.7;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

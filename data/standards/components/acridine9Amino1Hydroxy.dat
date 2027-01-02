@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-1-hydroxy-  (C13H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino1Hydroxy;
+formula     C13H10N2O;
+InChIKey    GQVZAMDJPPXZMH-UHFFFAOYSA-N;
+MW          210.236;      // g/mol
+surfaceTension
+{
+    A     0.10895643;
+    B     0;
+    Tc    1153.85;
+    n     2.50833;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

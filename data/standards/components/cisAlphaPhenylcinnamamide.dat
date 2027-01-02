@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-.alpha.-phenylcinnamamide  (C15H13NO, CAS 20432-29-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cisAlphaPhenylcinnamamide;
+formula     C15H13NO;
+CAS         20432-29-5;
+InChIKey    VTOAFAPBGXLGME-SDNWHVSQSA-N;
+MW          223.275;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.58 1.3248 -0.0009654 2.6946e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-2,3-diphenylprop-2-enamide" "alpha-phenyl-trans-cinnamamide" "(2e)-2,3-diphenyl-2-propenamide" "(2e)-2,3-diphenylprop-2-enamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148770.0;      // J/mol ideal-gas
+    s_298     595.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=309440.0"; }
+}

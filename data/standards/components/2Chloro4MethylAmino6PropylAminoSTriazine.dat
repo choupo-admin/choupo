@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloro-4-methyl amino-6-propyl amino-s-triazine  (C7H12ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro4MethylAmino6PropylAminoSTriazine;
+formula     C7H12ClN5;
+InChIKey    NJXQZHJXLYQLQM-UHFFFAOYSA-N;
+MW          201.658;      // g/mol
+Tc          919.30;      // K
+Pc          28.505;      // bar
+omega       0.7896;      // -
+Tb          680.05;      // K
+HvapTb      57063.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6847506  2100.0929  -109.223);
+    Trange        (200.0  700.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5468875  0.00133947  0);
+    Trange        (200.0  680.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.208229;
+        B     4445.5293;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  680.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

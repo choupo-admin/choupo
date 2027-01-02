@@ -184,7 +184,7 @@ void emitGapReport(const ThermoPackage& thermo, std::ostream& os)
     {
         const auto& c = comps[i];
         const bool criticals = c.Tc() > 0.0 && c.Pc() > 0.0;
-        const bool psat = c.hasVaporPressure();
+        const bool psat = c.recordsVaporPressure();
         const bool cpig = c.hasCpIdealGas();
         const bool gibbs = c.hasGibbsData();
         const bool vliq = c.Vliq() > 0.0;
@@ -197,6 +197,7 @@ void emitGapReport(const ThermoPackage& thermo, std::ostream& os)
         if (!psat && !nonvol && !c.isGasOnly()) missing.push_back("vaporPressure");   // C458: gas-only asks none
         if (!cpig)                 missing.push_back("cpIdealGas");
         if (!gibbs)                missing.push_back("standardThermochemistry");
+        else if (!c.hasS298())     missing.push_back("standardThermochemistry.s_298");
         if (!missing.empty() || unverified) anyGap = true;
         os << "      { \"name\": \"" << js(c.name()) << "\""
            << ", \"unverified\": " << (unverified ? "true" : "false")
@@ -1432,10 +1433,10 @@ try
         auto b = [](bool v){ return v ? "true" : "false"; };
         std::cout << (i ? "," : "") << "\n    { \"name\": \"" << c.name() << "\""
                   << ", \"criticals\": "   << b(c.Tc() > 0.0 && c.Pc() > 0.0)
-                  << ", \"psat\": "        << b(c.hasVaporPressure())
+                  << ", \"psat\": "        << b(c.recordsVaporPressure())
                   << ", \"vliq\": "        << b(c.Vliq() > 0.0)
                   << ", \"cpIdealGas\": "  << b(c.hasCpIdealGas())
-                  << ", \"gibbs\": "       << b(c.hasGibbsData())
+                  << ", \"gibbs\": "       << b(c.hasS298())
                   << ", \"nonvolatile\": " << b(c.isNonvolatile()) << " }";
     }
     std::cout << "\n  ]";

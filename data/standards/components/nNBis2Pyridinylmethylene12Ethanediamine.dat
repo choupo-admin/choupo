@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-bis(2-pyridinylmethylene)-1,2-ethanediamine  (C14H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2Pyridinylmethylene12Ethanediamine;
+formula     C14H14N4;
+InChIKey    LFLIOYNYGXICME-UHFFFAOYSA-N;
+MW          238.294;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1524.9746 -1.4945977 0.00052639327);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7361089  0.0011827  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.87473;
+        B     3928.1614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.085020651;
+    B     0;
+    Tc    1153.85;
+    n     2.3714;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tridecanethiol  (C13H28S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Tridecanethiol;
+formula     C13H28S;
+CAS         19484-26-5;
+InChIKey    IPBROXKVGHZHJV-UHFFFAOYSA-N;
+MW          216.427;      // g/mol
+Tc          744.45;      // K
+Pc          17.332;      // bar
+omega       0.7025;      // -
+Tb          565.73;      // K
+HvapTb      56552.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2616383  1962.4555  -104.617);
+    Trange        (200.0  585.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1099.4989 -0.97973766 0.00033598044);
+    Trange        (200.0  565.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.687402  0.0013818  0);
+    Trange        (200.0  565.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.217395;
+        B     1989.5515;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  565.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5478472;
+        D     -0.00131459;
+        E     0;
+        Tmin  200.0;
+        Tmax  565.7;
+    }
+}
+surfaceTension
+{
+    A     0.054651739;
+    B     0;
+    Tc    870.35;
+    n     1.4909;
+    Tmin  200.0;
+    Tmax  565.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.470648 1.4895976 -0.00089979944 2.1489077e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -272917.5;      // J/mol ideal gas
+    s_298     727.091;      // J/(mol K) absolute
+    vaporisation { dH_298 80569.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridecane-1-thiol" "tridecyl mercaptan" "1-tridecanthiol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

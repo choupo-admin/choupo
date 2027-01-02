@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-diaminobenzidine  (C12H14N4, CAS 91-95-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Diaminobenzidine;
+formula     C12H14N4;
+CAS         91-95-2;
+InChIKey    HSTOKWSFWGCZMH-UHFFFAOYSA-N;
+MW          214.272;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.33 0.9956 -0.00059684 1.27e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[3,4-bis(azanyl)phenyl]benzene-1,2-diamine" "3,3',4,4'-tetraaminobiphenyl" "3,3',4,4'-tetraaminodiphenyl" "3,3'-diaminobenzidene" "[1,1'-biphenyl]-3,3',4,4'-tetramine" "4-(3,4-diaminophenyl)benzene-1,2-diamine" "3,3',4,4'-diphenyltetramine" "3,3',4,4'-tetraminobiphenyl" "3,3'4,4'-biphenyltetramine" "biphenyl-3,3',4,4'-tetrayltetraamine" "(1,1'-biphenyl)-3,3',4,4'-tetramine" "3,3',4,4'-biphenyltetramine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   271330.0;      // J/mol ideal-gas
+    s_298     592.3;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=502260.0"; }
+}

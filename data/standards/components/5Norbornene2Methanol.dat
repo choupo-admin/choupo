@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-norbornene-2-methanol  (C8H12O, CAS 95-12-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Norbornene2Methanol;
+formula     C8H12O;
+CAS         95-12-5;
+InChIKey    LUMNWCHHXDUKFI-UHFFFAOYSA-N;
+MW          124.183;      // g/mol
+Tc          679.65;      // K
+Pc          38.771;      // bar
+omega       0.7254;      // -
+Tb          487.06;      // K
+HvapTb      50062.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.979 1.0075 -0.00076768 2.385e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 3; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 1; } { group OH_p; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-bicyclo[2.2.1]hept-2-enylmethanol" "cyclol" "2-hydroxymethyl-5-norbornene" "bicyclo[2.2.1]hept-5-ene-2-methanol" "bicyclo[2.2.1]hept-5-en-2-ylmethanol" "5-norbornene 2-methanol" "5-hydroxymethyl-2-norbornene" "bicyclo(2.2.1)hept-5-ene-2-methanol" "5-hydroxymethylbicyclo(2.2.1)hept-2-ene" "5-hydroxymethylbicyclo[2.2.1]hept-2-ene" "2-(hydroxymethyl)bicyclo(2.2.1)hept-5-ene" "2-(hydroxymethyl)bicyclo[2.2.1]hept-5-ene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

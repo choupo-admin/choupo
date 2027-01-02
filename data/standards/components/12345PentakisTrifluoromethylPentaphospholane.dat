@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,5-pentakis(trifluoromethyl)pentaphospholane  (C5F15P5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12345PentakisTrifluoromethylPentaphospholane;
+formula     C5F15P5;
+InChIKey    ZSZKJOZHKWSTCX-UHFFFAOYSA-N;
+MW          499.895;      // g/mol
+Tb          423.20;      // K
+HvapTb      40676.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1762108  1466.1251  -71.6514);
+    Trange        (200.0  443.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8142392  0.00138138  0);
+    Trange        (200.0  423.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0905808;
+        D     -0.00179506;
+        E     0;
+        Tmin  200.0;
+        Tmax  423.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

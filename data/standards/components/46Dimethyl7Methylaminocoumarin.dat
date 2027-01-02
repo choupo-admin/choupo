@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-dimethyl-7-methylaminocoumarin  (C12H13NO2, CAS 26078-24-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        46Dimethyl7Methylaminocoumarin;
+formula     C12H13NO2;
+CAS         26078-24-0;
+InChIKey    RIZOSFDXIXBLIP-UHFFFAOYSA-N;
+MW          203.241;      // g/mol
+Tc          852.06;      // K
+Pc          27.498;      // bar
+omega       0.8315;      // -
+Tb          635.45;      // K
+HvapTb      61415.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.81 0.97936 -0.00065532 1.725e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3NH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3NH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 5; } { group COO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4,6-dimethyl-7-(methylamino)chromen-2-one" "4,6-dimethyl-7-(methylamino)-2-benzopyrone" "coumarin, 4,6-dimethyl-7-methylamino-" "coumarin,6-dimethyl-7-methylamino-" "coumarin, 4,6-dimethyl-7-(methylamino)-" "4,6-dimethyl-7-(methylamino)-2h-chromen-2-one" "2h-1-benzopyran-2-one,6-dimethyl-7-(methylamino)-" "2h-1-benzopyran-2-one, 4,6-dimethyl-7-(methylamino)-" "2h-1-benzopyran-2-one,4,6-dimethyl-7-(methylamino)-" "2h-1-benzopyran-2-one, 4,6-dimethyl-7-(methylamino)- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -207090.0;      // J/mol ideal-gas
+    s_298     479.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=13590.0"; }
+}

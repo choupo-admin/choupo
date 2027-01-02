@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, N-[4-(3-hydroxy-3-phenyltriazeno)phenyl]-  (C14H14N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN43Hydroxy3PhenyltriazenoPhenyl;
+formula     C14H14N4O2;
+InChIKey    HEPCYZQZHVKOQZ-UHFFFAOYSA-N;
+MW          270.292;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1738.8481 -1.869948 0.00074669887);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12130175;
+    B     0;
+    Tc    1153.85;
+    n     3.01227;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

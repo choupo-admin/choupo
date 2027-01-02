@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl 2-chloroacrylate  (C7H11ClO2, CAS 13401-85-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyl2Chloroacrylate;
+formula     C7H11ClO2;
+CAS         13401-85-9;
+InChIKey    JJFAJTXZGDAWTR-UHFFFAOYSA-N;
+MW          162.613;      // g/mol
+Tc          638.52;      // K
+Pc          28.444;      // bar
+omega       0.5070;      // -
+Tb          451.97;      // K
+HvapTb      42378.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.143 0.60072 -0.000308 4.32e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl 2-chloranylprop-2-enoate" "butyl .alpha.-chloroacrylate" "butyl 2-chloroprop-2-enoate" "2-propenoic acid,2-chloro-, butyl ester" "2-propenoic acid, 2-chloro-, butyl ester" "acrylicacid, 2-chloro-, butyl ester (6ci,7ci,8ci); 2-chloroacrylic acid butyl ester;butyl 2-chloroacrylate; butyl a-chloroacrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -405190.0;      // J/mol ideal-gas
+    s_298     504.61;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-234950.0"; }
+}

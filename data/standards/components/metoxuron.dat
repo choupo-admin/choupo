@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Metoxuron  (C10H13ClN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        metoxuron;
+formula     C10H13ClN2O2;
+InChIKey    DSRNRYQBBJQVCW-UHFFFAOYSA-N;
+MW          228.676;      // g/mol
+Tc          919.37;      // K
+Pc          28.999;      // bar
+omega       0.8931;      // -
+Tb          688.32;      // K
+HvapTb      71599.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3276267  2366.3099  -140.806);
+    Trange        (200.0  708.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1684.1784 -1.6046179 0.00056082145);
+    Trange        (200.0  688.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5367859  0.00139385  0);
+    Trange        (200.0  688.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6471248;
+        D     -0.00053036;
+        E     0;
+        Tmin  200.0;
+        Tmax  688.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

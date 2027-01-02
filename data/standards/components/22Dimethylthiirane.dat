@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dimethylthiirane  (C4H8S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethylthiirane;
+formula     C4H8S;
+CAS         3772-13-2;
+InChIKey    HGJOFJDIHKHKAU-UHFFFAOYSA-N;
+MW          88.168;      // g/mol
+Tc          582.01;      // K
+Pc          48.698;      // bar
+omega       0.1883;      // -
+Tb          363.63;      // K
+HvapTb      32446.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0325184  1265.1098  -49.4582);
+    Trange        (200.0  383.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1279.2777 -1.3803846 0.00058710602);
+    Trange        (200.0  363.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5175774  0.00141962  0);
+    Trange        (200.0  363.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.532833;
+        B     900.15393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  363.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5359774;
+        D     -0.00209143;
+        E     0;
+        Tmin  200.0;
+        Tmax  363.6;
+    }
+}
+surfaceTension
+{
+    A     0.077704531;
+    B     0;
+    Tc    582.01;
+    n     1.50164;
+    Tmin  200.0;
+    Tmax  363.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   42067.0;      // J/mol ideal gas
+    s_298     311.182;      // J/(mol K) absolute
+    vaporisation { dH_298 36251.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.16 0.84105 -0.0009653 4.425e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group c-C; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 1; } { group C_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isobutylene sulfide" "thiirane, 2,2-dimethyl-" "2-methylpropylene sulfide" "2,2-dimethylethylene sulfide" "propane,1,2-epithio-2-methyl- (7ci,8ci); 2,2-dimethylthiirane; 2-methylpropene sulfide;isobutenylene sulfide; isobutylene sulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

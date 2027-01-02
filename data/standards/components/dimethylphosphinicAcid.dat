@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethylphosphinic acid  (C2H7O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylphosphinicAcid;
+formula     C2H7O2P;
+InChIKey    GOJNABIZVJCYFL-UHFFFAOYSA-N;
+MW          94.050;      // g/mol
+Tb          561.78;      // K
+HvapTb      62823.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7862656  2197.9714  -102.011);
+    Trange        (360.0  581.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1444.3522 -1.1979566 0.00037409909);
+    Trange        (360.0  561.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

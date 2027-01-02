@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacontane  (C50H102)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentacontane;
+formula     C50H102;
+InChIKey    PFLUOWJPZLHUEA-UHFFFAOYSA-N;
+MW          703.366;      // g/mol
+Tm          364.95;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.0967969  0.00102456  0);
+    Trange        (364.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.796617;
+        B     2588.7632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.9;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.218748;
+        D     -0.00158535;
+        E     0;
+        Tmin  364.9;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-212.57386 5.4993115 -0.0033529305 8.1330895e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1068478.0;      // J/mol ideal gas
+    s_298     2100.499;      // J/(mol K) absolute
+}
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 48; } );   // modified UNIFAC (Dortmund) groups
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.10.003"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

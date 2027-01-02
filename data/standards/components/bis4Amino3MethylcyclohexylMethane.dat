@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(4-amino-3-methylcyclohexyl)methane  (C15H30N2, CAS 6864-37-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis4Amino3MethylcyclohexylMethane;
+formula     C15H30N2;
+CAS         6864-37-5;
+InChIKey    IGSBHTZEJMPDSZ-UHFFFAOYSA-N;
+MW          238.419;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-105.219 1.69084 -0.0008194 9.57e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 4; } { group CHNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CHNH2; count 2; } { group c-CH2; count 6; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 6; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[(4-azanyl-3-methyl-cyclohexyl)methyl]-2-methyl-cyclohexan-1-amine" "4,4'-methylenebis(2-methylcyclohexanamine)" "cyclohexanamine, 4,4'-methylenebis[2-methyl-" "cyclohexanamine, 4,4'-methylenebis(2-methyl-" "3,3'-dimethyl-4,4'-diaminodicyclohexylmethane" "2,2'-dimethyl-4,4'-methylenebis(cyclohexylamine)" "4-[(4-amino-3-methylcyclohexyl)methyl]-2-methylcyclohexan-1-amine" "4,4'-methylenebis(2-methylcyclohexylamine)" "cyclohexanamine,4,4'-methylenebis[2-methyl-" "4,4'-diamino-3,3'-dimethyldicyclohexylmethane" "4,4'-methylenebis(1-amino-2-methylcyclohexane)" "4,4'-methylenebis(2-methylcyclohexylamine), mixture of isomers" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258070.0;      // J/mol ideal-gas
+    s_298     613.05;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=226380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

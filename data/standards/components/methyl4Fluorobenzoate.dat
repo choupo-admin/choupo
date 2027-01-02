@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl p-fluorobenzoate  (C8H7FO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl4Fluorobenzoate;
+formula     C8H7FO2;
+CAS         403-33-8;
+InChIKey    MSEBQGULDWDIRW-UHFFFAOYSA-N;
+MW          154.140;      // g/mol
+Tc          676.24;      // K
+Pc          34.199;      // bar
+omega       0.4968;      // -
+Tb          470.56;      // K
+HvapTb      46409.1;      // J/mol
+Tm          273.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5187398  1860.3882  -58.3289);
+    Trange        (273.7  490.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1623.48 -1.5573488 0.0005705203);
+    Trange        (273.7  470.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0028328  0.00145236  0);
+    Trange        (273.7  470.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.770351;
+        B     1693.3374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  273.7;
+        Tmax  470.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6880794;
+        D     -0.00098288;
+        E     0;
+        Tmin  273.7;
+        Tmax  470.6;
+    }
+}
+surfaceTension
+{
+    A     0.068143902;
+    B     0;
+    Tc    723.93;
+    n     1.16253;
+    Tmin  273.7;
+    Tmax  470.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.133444 0.79521286 -0.00061711494 1.9288672e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -464260.5;      // J/mol ideal gas
+    s_298     404.737;      // J/(mol K) absolute
+    vaporisation { dH_298 55048.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACF; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACF; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 4-fluoranylbenzoate" "methyl p-fluorobenzoate" "4-fluorobenzoic acid methyl ester" "methyl 4-fluorobenzoic acid" "benzoic acid, 4-fluoro-, methyl ester" "methyl-4-fluorobenzoate" "4-fluorobenzoic methyl ester" "p-fluorobenzoic acid methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2012.07.027"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2012.07.027"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

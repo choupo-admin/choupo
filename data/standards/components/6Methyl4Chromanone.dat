@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-methyl-4-chromanone  (C10H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Methyl4Chromanone;
+formula     C10H10O2;
+CAS         39513-75-2;
+InChIKey    RJHXEPLSJAVTFW-UHFFFAOYSA-N;
+MW          162.188;      // g/mol
+Tc          814.80;      // K
+Pc          36.159;      // bar
+omega       0.5475;      // -
+Tb          569.84;      // K
+HvapTb      58411.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5690254  2216.2552  -84.1747);
+    Trange        (310.0  589.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1431.7631 -1.0328295 0.00029127909);
+    Trange        (310.0  569.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1225023  0.00147903  0);
+    Trange        (310.0  569.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.224023;
+        B     2211.1084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  569.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.78597;
+        D     -0.0003719;
+        E     0;
+        Tmin  310.0;
+        Tmax  569.8;
+    }
+}
+surfaceTension
+{
+    A     0.060422697;
+    B     0;
+    Tc    876.68;
+    n     0.948798;
+    Tmin  310.0;
+    Tmax  569.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-35.911692 0.90535714 -0.00066894538 2.0077687e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CH2CO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-methyl-2,3-dihydrochromen-4-one" "6-methylchroman-4-one" "6-methyl-2,3-dihydro-4h-chromen-4-one" "6-methyl-2,3-dihydro-1-benzopyran-4-one" "4h-1-benzopyran-4-one, 2,3-dihydro-6-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

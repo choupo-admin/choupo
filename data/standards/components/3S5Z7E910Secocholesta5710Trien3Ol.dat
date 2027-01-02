@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3S,5Z,7E)-9,10-secocholesta-5,7,10-trien-3-ol  (C27H44O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3S5Z7E910Secocholesta5710Trien3Ol;
+formula     C27H44O;
+InChIKey    QYSXJUFSXHHAJI-YRZJJWOYSA-N;
+MW          384.648;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1262.7189 -0.9432828 0.00027188714);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6822068  -0.00013862  0);
+    Trange        (360.0  550.0);
+}
+surfaceTension
+{
+    A     0.061212738;
+    B     0;
+    Tc    1153.85;
+    n     2.41346;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

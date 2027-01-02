@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,4,5-tricarboxy-  (C8H5NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine345Tricarboxy;
+formula     C8H5NO6;
+InChIKey    LMPAEFPOWZGJDY-UHFFFAOYSA-N;
+MW          211.129;      // g/mol
+Tc          952.91;      // K
+Pc          49.804;      // bar
+omega       1.7644;      // -
+Tb          748.35;      // K
+HvapTb      81052.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2810773  2417.943  -182.801);
+    Trange        (540.0  768.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5-hydroxy-  (C8H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5Hydroxy;
+formula     C8H6N2O;
+InChIKey    ATQUABCIJINPMX-UHFFFAOYSA-N;
+MW          146.149;      // g/mol
+Tc          875.33;      // K
+Pc          63.088;      // bar
+omega       0.6962;      // -
+Tb          603.04;      // K
+HvapTb      61773.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4140995  2190.2718  -106.198);
+    Trange        (200.0  623.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0705706  0.00156589  0);
+    Trange        (200.0  603.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.15845;
+        B     3191.7754;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.0;
+    }
+}
+surfaceTension
+{
+    A     0.075582118;
+    B     0;
+    Tc    927.76;
+    n     1.16652;
+    Tmin  200.0;
+    Tmax  603.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

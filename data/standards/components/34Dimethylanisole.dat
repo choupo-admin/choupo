@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dimethyl-1-methoxybenzene  (C9H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethylanisole;
+formula     C9H12O;
+CAS         4685-47-6;
+InChIKey    LVUBSVWMOWKPDJ-UHFFFAOYSA-N;
+MW          136.194;      // g/mol
+Tc          691.69;      // K
+Pc          30.933;      // bar
+omega       0.4140;      // -
+Tb          477.37;      // K
+HvapTb      47587.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5625375  1903.6264  -59.6131);
+    Trange        (200.0  497.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1287.3008 -1.150152 0.00040515211);
+    Trange        (200.0  477.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0770539  0.00135136  0);
+    Trange        (200.0  477.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.371997;
+        B     1475.5192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  477.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6149856;
+        D     -0.00118107;
+        E     0;
+        Tmin  200.0;
+        Tmax  477.4;
+    }
+}
+surfaceTension
+{
+    A     0.060897313;
+    B     0;
+    Tc    734.41;
+    n     1.12364;
+    Tmin  200.0;
+    Tmax  477.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.194607 0.90739502 -0.00064403895 1.8852583e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -133056.5;      // J/mol ideal gas
+    s_298     439.803;      // J/(mol K) absolute
+    vaporisation { dH_298 57716.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-1,2-dimethyl-benzene" "4-methoxy-1,2-dimethylbenzene" "4-methoxy-o-xylene" "benzene, 4-methoxy-1,2-dimethyl-" "1,2-dimethyl-4-methoxybenzene" "3,4-dimethylphenyl methyl ether" "lvubsvwmowkpdj-uhfffaoysa-" "anisole,3,4-dimethyl- (6ci,7ci,8ci);1,2-dimethyl-4-methoxybenzene;1-methoxy-3,4-dimethylbenzene;2-methyl-4-methoxytoluene;3,4-dimethylanisole;3,4-dimethylphenol methyl ether;4-methoxy-1,2-dimethylbenzene;4-methoxy-o-xylene;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

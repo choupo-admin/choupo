@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-6,7-dimethyl-  (C8H9N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino67Dimethyl;
+formula     C8H9N5;
+InChIKey    GRMUOCOPYREGEW-UHFFFAOYSA-N;
+MW          175.195;      // g/mol
+Tc          952.96;      // K
+Pc          51.461;      // bar
+omega       0.8621;      // -
+Tb          683.04;      // K
+HvapTb      58449.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7986217  2198.4245  -103.43);
+    Trange        (200.0  703.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-26.506693 0.85316379 -0.00055986585 1.2999381e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

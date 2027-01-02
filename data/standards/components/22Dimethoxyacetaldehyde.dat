@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dimethoxyacetaldehyde  (C4H8O3, CAS 51673-84-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethoxyacetaldehyde;
+formula     C4H8O3;
+CAS         51673-84-8;
+InChIKey    OGFKTAMJLKHRAZ-UHFFFAOYSA-N;
+MW          104.105;      // g/mol
+Tc          562.85;      // K
+Pc          41.409;      // bar
+omega       0.4779;      // -
+Tb          384.18;      // K
+HvapTb      35650.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (59.97 0.23784 3.2e-05 -7.58e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group CHO; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CHO; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group O; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethoxyethanal" "dimethoxyacetaldehyde" "acetaldehyde, dimethoxy-" "acetaldehyde, 2,2-dimethoxy-" "glyoxal dimethylacetal" "glyoxal dimethyl acetal" "2,2-dimethoxy-acetaldehyde" "2,2-dimethoxy acetaldehyde" "acetaldehyde,2,2-dimethoxy-" "glyoxal 1-(dimethyl acetal)" "2,2-dimethoxyacetaldehyde solution" "2,2-dimethoxyacetaldehyde(60 wt. % in h2o)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481190.0;      // J/mol ideal-gas
+    s_298     343.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-329160.0"; }
+}

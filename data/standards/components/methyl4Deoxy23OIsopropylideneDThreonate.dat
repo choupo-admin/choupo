@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 4-deoxy-2,3-o-isopropylidene-d-threonate  (C8H14O4, CAS 38410-80-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl4Deoxy23OIsopropylideneDThreonate;
+formula     C8H14O4;
+CAS         38410-80-9;
+InChIKey    AELKYRWKHKGMAD-RITPCOANSA-N;
+MW          174.196;      // g/mol
+Tc          707.50;      // K
+Pc          29.537;      // bar
+omega       0.5256;      // -
+Tb          500.94;      // K
+HvapTb      48317.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.93 1.07368 -0.0008382 2.906e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group CH-O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH_ring; count 2; } { group C_ring; count 1; } { group O_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl (4s,5r)-2,2,5-trimethyl-1,3-dioxolane-4-carboxylate" "(4s,5r)-methyl 2,2,5-trimethyl-1,3-dioxolane-4-carboxylate" "methyl (4s)-trans-2,2,5-trimethyl-1,3-dioxolane-4-carboxylate" "4-deoxy-2,3-o-isopropylidene-d-threonic acid methyl ester" "methyl (2s,3r)-2,3-o-isopropylidene-2,3-dihydroxybutyrate" "1,3-dioxolane-4-carboxylicacid, 2,2,5-trimethyl-, methyl ester, (4s-trans)-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -754690.0;      // J/mol ideal-gas
+    s_298     350.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-450490.0"; }
+}

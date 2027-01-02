@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-aminobutyramide  (C4H10N2O, CAS 3251-08-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminobutyramide;
+formula     C4H10N2O;
+CAS         3251-08-9;
+InChIKey    WCVPFJVXEXJFLB-UHFFFAOYSA-N;
+MW          102.137;      // g/mol
+Tc          698.33;      // K
+Pc          49.246;      // bar
+omega       0.7019;      // -
+Tb          490.05;      // K
+HvapTb      52526.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.593 0.4796 -0.0002619 4.936e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group CdO; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-azanylbutanamide" "4-aminobutanamide" "gaba amide" "gamma-aminobutyric acid amide" "butyramide, 4-amino-" "butanamide, 4-amino-" "butanamide, 4-amino- (9ci)" "10.14272/wcvpfjvxexjflb-uhfffaoysa-n" "doi:10.14272/wcvpfjvxexjflb-uhfffaoysa-n" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -170890.0;      // J/mol ideal-gas
+    s_298     441.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-13220.0"; }
+}

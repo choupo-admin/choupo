@@ -18,6 +18,7 @@
 
 name        pyrrole;
 CAS         109-97-7;
+InChIKey    KAESVJOAVNADME-UHFFFAOYSA-N;
 formula     C4H5N;
 reviewStatus autoPromoted;
 review      { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
@@ -79,8 +80,35 @@ uniquac
     q   2.3042;
 }
 
+Tm          249.65;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.552671;
+        B     1422.5559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  249.6;
+        Tmax  403.1;
+    }
+}
+surfaceTension
+{
+    A     0.069182664;
+    B     0;
+    Tc    638.50;
+    n     0.966659;
+    Tmin  249.6;
+    Tmax  403.1;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/je100526j"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

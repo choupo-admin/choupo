@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl tetradecanamide  (C15H31NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylTetradecanamide;
+formula     C15H31NO;
+CAS         7438-09-7;
+InChIKey    QUBGMQIUQXZHBL-UHFFFAOYSA-N;
+MW          241.419;      // g/mol
+Tc          792.83;      // K
+Pc          15.000;      // bar
+omega       0.9593;      // -
+Tb          627.29;      // K
+HvapTb      64096.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1368924  2005.8455  -141.75);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1166.6149 -1.0540508 0.00035939318);
+    Trange        (200.0  627.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8151209  0.00151164  0);
+    Trange        (200.0  627.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.225851;
+        B     3185.2849;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  627.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3564014;
+        D     -0.00139778;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.3;
+    }
+}
+surfaceTension
+{
+    A     0.05955522;
+    B     0;
+    Tc    965.06;
+    n     1.72709;
+    Tmin  200.0;
+    Tmax  627.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -487985.0;      // J/mol ideal gas
+    s_298     776.901;      // J/(mol K) absolute
+    vaporisation { dH_298 111200.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.598 1.47704 -0.0008221 1.6876e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyltetradecanamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

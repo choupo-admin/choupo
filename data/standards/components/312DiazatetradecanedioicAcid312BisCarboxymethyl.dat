@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,12-Diazatetradecanedioic acid, 3,12-bis(carboxymethyl)-  (C16H28N2O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        312DiazatetradecanedioicAcid312BisCarboxymethyl;
+formula     C16H28N2O8;
+InChIKey    GWTCYDOFEZQSAB-UHFFFAOYSA-N;
+MW          376.406;      // g/mol
+surfaceTension
+{
+    A     0.20445204;
+    B     0;
+    Tc    1153.85;
+    n     4.44226;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

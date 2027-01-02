@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxacarbazepine  (C15H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxacarbazepine;
+formula     C15H12N2O2;
+InChIKey    CTRLABGOLIVAIY-UHFFFAOYSA-N;
+MW          252.273;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6231464  0.00126451  0);
+    Trange        (500.0  550.0);
+}
+surfaceTension
+{
+    A     0.082959333;
+    B     0;
+    Tc    1153.85;
+    n     2.1889;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

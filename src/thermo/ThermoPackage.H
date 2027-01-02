@@ -1386,7 +1386,7 @@ public:
     // ---- What the liquid-property door reads (C378 slice 0) -------------
     //  The route the liquid density takes for ONE component -- the same
     //  decision liquidMolarVolumeOf() switches on (one home).
-    enum class LiquidVolumeRoute { anchoredRackett, flatVliq, bareRackett, none };
+    enum class LiquidVolumeRoute { anchoredRackett, flatVliq, bareRackett, none, recordLaw };
     LiquidVolumeRoute liquidVolumeRouteOf(std::size_t i) const;
     //  The liquid molar volume of ONE component at T [m3/mol], by the route
     //  the liquid density takes for it (its `Vliq` anchored on Rackett at the

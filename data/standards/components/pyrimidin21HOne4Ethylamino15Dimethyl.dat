@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidin-2(1H)-one, 4-ethylamino-1,5-dimethyl-  (C8H13N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidin21HOne4Ethylamino15Dimethyl;
+formula     C8H13N3O;
+InChIKey    UKDLMYNFIRTYRF-UHFFFAOYSA-N;
+MW          167.212;      // g/mol
+Tc          993.51;      // K
+Pc          34.765;      // bar
+omega       0.7944;      // -
+Tb          724.87;      // K
+HvapTb      66580.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9166395  2310.8894  -133.985);
+    Trange        (200.0  744.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3586478  0.00140352  0);
+    Trange        (200.0  724.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.538918;
+        B     4086.3955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.9;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -50626.0;      // J/mol ideal gas
+    s_298     491.373;      // J/(mol K) absolute
+    vaporisation { dH_298 77834.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

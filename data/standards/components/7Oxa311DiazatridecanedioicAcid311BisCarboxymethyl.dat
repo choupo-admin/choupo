@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Oxa-3,11-diazatridecanedioic acid, 3,11-bis(carboxymethyl)-  (C14H24N2O9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Oxa311DiazatridecanedioicAcid311BisCarboxymethyl;
+formula     C14H24N2O9;
+InChIKey    XCASOKLMCZYKSE-UHFFFAOYSA-N;
+MW          364.351;      // g/mol
+surfaceTension
+{
+    A     0.23553126;
+    B     0;
+    Tc    1153.85;
+    n     4.58903;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

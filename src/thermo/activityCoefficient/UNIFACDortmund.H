@@ -65,7 +65,10 @@ namespace Choupo {
 class UNIFACDortmund : public ActivityModel
 {
 public:
-    UNIFACDortmund(const DictPtr& dict, const std::vector<std::string>& componentNames);
+    //  `table`: "UNIFACDortmund" (Gmehling 1993) or "UNIFACDortmund2" (the
+    //  completed matrix of Hayer, Hasse & Jirasek 2025); see UNIFAC.H.
+    UNIFACDortmund(const DictPtr& dict, const std::vector<std::string>& componentNames,
+                   const std::string& table = "UNIFACDortmund");
 
     std::size_t n() const override { return names_.size(); }
     sVector gamma(scalar T_K, const sVector& x) const override;
@@ -77,7 +80,30 @@ public:
     void lnGammaDerivatives(scalar T_K, const sVector& x,
                             sVector& dlng_dn, sVector& dlng_dT) const override;
 
+protected:
+    //  The modified-UNIFAC equations evaluated on a table the caller supplies
+    //  instead of the printed Dortmund tables: G groups, each with its R, Q
+    //  and main-group id (a pair of groups with the same id has Psi = 1), the
+    //  directed a, b, c (row m, column k, dense G x G) and nu[i][k].  Used by
+    //  CognacTable (one group per atom, each its own main group); the
+    //  equations are these, not a copy.
+    struct GroupTable
+    {
+        std::vector<std::string> groups;
+        std::vector<double> R, Q;
+        std::vector<int> mainGroup;
+        std::vector<double> a, b, c;
+        std::vector<std::vector<int>> nu;
+    };
+    UNIFACDortmund(std::string modelName, const std::vector<std::string>& componentNames,
+                   GroupTable table);
+    const std::vector<std::string>& names() const { return names_; }
+    const std::vector<std::string>& subgroups() const { return subgroupList_; }
+
 private:
+    // r_i, q_i, r_i^(3/4) and the pure-component group fractions, from nu_.
+    void componentSums();
+
     // ln Gamma_k for a group composition X at the temperature whose Psi
     // matrix (row-major G x G) is `psi`.
     std::vector<double> lnGammaGroups(const std::vector<double>& X,

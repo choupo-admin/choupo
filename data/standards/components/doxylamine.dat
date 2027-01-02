@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: doxylamine  (C17H22N2O, CAS 469-21-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        doxylamine;
+formula     C17H22N2O;
+CAS         469-21-6;
+InChIKey    HCFDWZZGGLSKEP-UHFFFAOYSA-N;
+MW          270.376;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-79.978 1.68132 -0.00114606 2.984e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 8; } { group AC; count 1; } { group CH2O; count 1; } { group CH3N; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group O; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-2-(1-phenyl-1-pyridin-2-yl-ethoxy)ethanamine" "dossilamina" "doxilminio" "doxylaminum" "dossilamina [dcit]" "doxylaminum [inn-latin]" "doxilamina" "doxylamine (inn)" "2-dimethylaminoethoxyphenylmethyl-2-picoline" "doxylamine [inn:ban]" "phenyl-2-pyridylmethyl-beta-n,n-dimethylaminoethyl ether" "n,n-dimethyl-2-(1-phenyl-1-(2-pyridinyl)ethoxy)ethanamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38200.0;      // J/mol ideal-gas
+    s_298     606.52;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=402750.0"; }
+}

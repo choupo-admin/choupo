@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-N-(5-isopentyl-1,3,4-thiadiazol-2-yl)benzenesulfonamide  (C13H18N4O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN5Isopentyl134Thiadiazol2YlBenzenesulfonamide;
+formula     C13H18N4O2S2;
+InChIKey    JBWDIAWWVJJHDB-UHFFFAOYSA-N;
+MW          326.433;      // g/mol
+surfaceTension
+{
+    A     0.14828519;
+    B     0;
+    Tc    1153.85;
+    n     3.68668;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

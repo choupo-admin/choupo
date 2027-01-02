@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl icosa-5,8,11,14-tetraenoate  (C21H34O2, CAS 2566-89-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylIcosa581114Tetraenoate;
+formula     C21H34O2;
+CAS         2566-89-4;
+InChIKey    OFIDNKMQBYGNIW-UHFFFAOYSA-N;
+MW          318.501;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.52 2.02404 -0.0013592 3.712e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH=CH; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH=CH; count 4; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group dCH; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "agn-pc-00b9q5" "5,8,11,14-eicosatetraenoic acid, methyl ester" "5,8,11,14-eicosatetraenoicacid, methyl ester, (5z,8z,11z,14z)-" "5,8,11,14-eicosatetraenoicacid, methyl ester, (all-z)- (8ci); arachidonic acid, methyl ester (6ci,7ci);methyl 5z,8z,11z,14z-eicosatetraenoate; methylall-cis-5,8,11,14-eicosatetraenoate; methyl arachidonate; methylcis,cis,cis,cis-eicosa-5,8,11,14-tetraenoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325170.0;      // J/mol ideal-gas
+    s_298     998.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=136450.0"; }
+}

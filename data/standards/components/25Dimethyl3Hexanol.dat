@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethyl-3-hexanol  (C8H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl3Hexanol;
+formula     C8H18O;
+CAS         19550-07-3;
+InChIKey    SNKTZHPOKPYBPT-UHFFFAOYSA-N;
+MW          130.231;      // g/mol
+Tc          583.74;      // K
+Pc          28.597;      // bar
+omega       0.7563;      // -
+Tb          429.75;      // K
+HvapTb      45151.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3179233  1456.1663  -92.0656);
+    Trange        (200.0  449.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1144.2957 -1.2537735 0.00052796999);
+    Trange        (200.0  429.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0182479  0.00264418  0);
+    Trange        (200.0  429.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6214552;
+        D     -0.00143369;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.8;
+    }
+}
+surfaceTension
+{
+    A     0.051394485;
+    B     0;
+    Tc    661.15;
+    n     1.25376;
+    Tmin  200.0;
+    Tmax  429.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.848636 0.93314817 -0.00056074356 1.3371496e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -386529.0;      // J/mol ideal gas
+    s_298     478.379;      // J/(mol K) absolute
+    vaporisation { dH_298 62275.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-dimethylhexan-3-ol" "3-hexanol, 2,5-dimethyl-" "3-hexanol,2,5-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

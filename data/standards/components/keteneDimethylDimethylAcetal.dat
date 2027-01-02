@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ketene, dimethyl-, dimethyl acetal  (C6H12O2, CAS 5634-54-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        keteneDimethylDimethylAcetal;
+formula     C6H12O2;
+CAS         5634-54-8;
+InChIKey    XRKJKGHUGRBZRE-UHFFFAOYSA-N;
+MW          116.16;      // g/mol
+Tc          566.64;      // K
+Pc          32.064;      // bar
+omega       0.3643;      // -
+Tb          385.64;      // K
+HvapTb      33888.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.87 0.46728 -0.000169 1.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH3O; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH3O; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dC; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-dimethoxy-2-methyl-prop-1-ene" "1,1-dimethoxy-2-methylprop-1-ene" "1-propene, 1,1-dimethoxy-2-methyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -333970.0;      // J/mol ideal-gas
+    s_298     397.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-147240.0"; }
+}

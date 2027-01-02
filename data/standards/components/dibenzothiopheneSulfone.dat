@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzothiophene sulfone  (C12H8O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzothiopheneSulfone;
+formula     C12H8O2S;
+InChIKey    IKJFYINYNJYDTA-UHFFFAOYSA-N;
+MW          216.254;      // g/mol
+Tb          666.85;      // K
+HvapTb      56037.1;      // J/mol
+Tm          509.20;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7194186  2095.2976  -102.643);
+    Trange        (509.2  686.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je700234e"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}
