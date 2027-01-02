@@ -48,6 +48,9 @@ export const KINETIC_OPENING =
 
 const Ts = COLL.gases.N2.Tstar, om = COLL.gases.N2.Omega, sound = Math.sqrt(8 / (Math.PI * 1.4));
 const hotAr = noble("Ar", 573.15), hottest = noble("Ar", 973.15), eq = mixed(T0, 0.5);
+/** The gases whose critical point does not obey quantum mechanics, and the worst of the estimates made from it. */
+const CHUNG_PLAIN = Object.entries(AT25.gases).filter(([q]) => q !== "He" && q !== "H2").map(([, q]) => Math.abs(q.deviation_Chung ?? 0));
+const chungWorst = Math.max(...CHUNG_PLAIN);
 const twice = mu("N2", 600) / mu("N2", 300);
 
 export const KINETIC_STEPS: readonly LessonStep[] = [
@@ -186,6 +189,7 @@ export const KINETIC_STEPS: readonly LessonStep[] = [
       + "The drawing below sends five molecules past a sixth one, each at another distance from a head-on hit.  In a cold gas even the ones that would have missed are pulled in and turned.  In a hot gas they are too fast to be held, and pass almost straight.  So a molecule looks larger to slow neighbors than to fast ones.\n\n"
       + "Chapman and Enskog, working apart about a century ago, summed the turns of all such paths over all the speeds of a gas.  The sum is a single number, the collision integral.  It is 1 for hard spheres, larger than 1 for a cold gas and smaller for a hot one.  As it falls with temperature, the viscosity rises faster than \\( \\sqrt{T} \\).\n\n"
       + "The temperature that counts is measured against the depth of the pull.  Each gas needs two constants, a size and a depth.  They were fitted to viscosities measured before 1962, so an agreement with a viscosity near room temperature shows a good fit, not a prediction.  For helium the depth was taken from quantum mechanics.\n\n"
+      + `Few gases have such a pair of constants in a table.  Where a gas has none, they are estimated from its {@critical-point|critical point}, because the same pull that turns a flight also makes the gas condense: the depth divided by \\( k_B \\) is about the critical temperature divided by 1.26, and the size is about 0.81 times the cube root of the critical volume in cm³/mol.  The engine does this with a small correction for the shape.  At 25 °C it comes within ${f(chungWorst, 1)} % for ${CHUNG_PLAIN.length} of the gases held against reference values in section 9, and misses helium by ${f(Math.abs(AT25.gases.He!.deviation_Chung ?? 0), 0)} % and hydrogen by ${f(Math.abs(AT25.gases.H2!.deviation_Chung ?? 0), 0)} %, whose critical points obey quantum mechanics.\n\n`
       + `The formula is the first approximation of the theory.  For hard spheres the complete solution is only 1.6 % higher.`,
     formula: String.raw`\mu = 2.6693\times 10^{-6}\,\frac{\sqrt{M_g\,T}}{\sigma^2\,\Omega}, \qquad T^* = \frac{k_B\,T}{\varepsilon}`,
     where: [
@@ -230,6 +234,7 @@ export const KINETIC_STEPS: readonly LessonStep[] = [
       + `At 25 °C the engine is within ${f(Math.max(...Object.values(AT25.gases).map((q) => Math.abs(q.deviation_ChapmanEnskog ?? 0))), 1)} % for every gas of the table.  That is a test of the fit, since the constants came from viscosities.\n\n`
       + `Hot gases show the age of the constants.  For argon the engine is ${f(-hotAr.mu.deviation, 1)} % low at ${f(hotAr.T, 0)} K and ${f(-hottest.mu.deviation, 1)} % low at ${f(hottest.T, 0)} K.  The form of the theory is right, and the constants of 1962 are old.\n\n`
       + "Two tests ask for something that was never fitted.  The first is the conductivity of helium and argon: at 300 K it is within 1 %.  The second is a mixture of the two.  A mixture rule of Wilke takes only the pure viscosities, and it finds the strange fact that half helium and half argon is more viscous than either.  A collision with a light atom hardly turns a heavy one, so helium adds carriers of its own while slowing argon's little.\n\n"
+      + "So a mixture of gases needs nothing fitted to the pair: two molecules meet in empty space, and their masses and sizes tell what happens.  A liquid is different.  Each molecule is always held by several neighbors, and how strongly water holds an alcohol cannot be read from water alone and alcohol alone.  A rule for the viscosity of a liquid mixture needs one more number for each pair, and that number is measured.\n\n"
       + `For the conductivity of the same mixture the rule is not good: the equal mixture comes out ${f(eq.kappa.deviation, 1)} % too high.  The rule weighs the two gases for heat with the same factors as for momentum, and that is the first suspect.  The question is still open.`,
     formula: String.raw`\mu_\mathrm{mix} = \sum_i \frac{y_i\,\mu_i}{\sum_j y_j\,\phi_{ij}}`,
     where: [
@@ -245,9 +250,10 @@ export const KINETIC_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Where it stops",
-    body: "The theory is for a dilute gas: molecules that fly far, meet two at a time and are round.  Five things break it.\n\n"
+    body: "The theory is for a dilute gas: molecules that fly far, meet two at a time and are round.  Six things break it.\n\n"
       + "A dense gas.  Near the {@critical-point|critical point}, or at a hundred bar, molecules are always near each other.  The viscosity then rises with pressure, and the engine's value does not.\n\n"
       + `Molecules with a charge at one end.  Water, ammonia and alcohols pull harder from one side.  For steam at ${POLAR.T} K two methods of the engine give ${uPas(POLAR.ChapmanEnskog)} and ${uPas(POLAR.Chung)} µPa s, far apart.  Neither of them takes that charge into account, so neither is to be trusted there.\n\n`
+      + "Molecules that travel in pairs.  Acetic acid vapor at its boiling point is largely made of double molecules held by hydrogen bonds.  The mass, the size and the number of carriers are then all wrong, unless the pairs are counted as a gas of their own.\n\n"
       + "Very light molecules in the cold.  Hydrogen and helium at a few tens of kelvin follow quantum mechanics.\n\n"
       + "A channel as narrow as the path.  That is the Knudsen number of section 6.\n\n"
       + "A hot gas with old constants.  Section 9 shows several per cent above 600 K.\n\n"
