@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dibromononane  (C9H18Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Dibromononane;
+formula     C9H18Br2;
+CAS         62168-27-8;
+InChIKey    FSTKSTMFMLANPA-UHFFFAOYSA-N;
+MW          286.051;      // g/mol
+Tc          737.87;      // K
+Pc          26.680;      // bar
+omega       0.6695;      // -
+Tb          539.31;      // K
+HvapTb      53523.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4181176  2025.4926  -80.2653);
+    Trange        (200.0  559.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4728974  0.00112957  0);
+    Trange        (200.0  539.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.155287;
+        B     1972.5222;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  539.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0091996;
+        D     -0.00089792;
+        E     0;
+        Tmin  200.0;
+        Tmax  539.3;
+    }
+}
+surfaceTension
+{
+    A     0.059076158;
+    B     0;
+    Tc    829.71;
+    n     1.32767;
+    Tmin  200.0;
+    Tmax  539.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.192609 1.0661465 -0.00069473489 1.8580138e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -162720.0;      // J/mol ideal gas
+    s_298     604.348;      // J/(mol K) absolute
+    vaporisation { dH_298 73125.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-bis(bromanyl)nonane" "nonane, 1,1-dibromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

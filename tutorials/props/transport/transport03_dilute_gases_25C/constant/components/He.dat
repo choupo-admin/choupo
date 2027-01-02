@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Helium  (He, CAS 7440-59-7)
+
+  Monatomic noble gas; the lowest-Tc substance on the periodic table
+  (Tc = 5.19 K).  Used as a tracer gas, a low-temperature refrigerant,
+  and a process inert in semiconductor manufacturing.  In Choupo,
+  most relevant as a true inert in high-T GibbsReactor cases.
+  Sources: constants (Tc, Pc, omega, MW, Tb) cross-checked against the
+  CoolProp 7.2.0 reference equation of state (MIT-licensed); ideal-gas
+  formation properties (dHf_298, s_298) from NASA TM-4513 (McBride-
+  Gordon-Reno 1993).
+\*---------------------------------------------------------------------------*/
+
+name        He;
+formula     He;
+CAS         7440-59-7;
+
+MW          4.0026;            // kg/kmol
+Tc          5.19;               // K
+Pc          2.27;               // bar
+omega       -0.390;             // [-]  (the most negative omega in the periodic table)
+Tb          4.22;               // K
+HvapTb      83;                 // J/mol
+Vliq        3.20e-5;            // m^3/mol
+VliqT       4.22;        // K -- the temperature Vliq belongs to: the stored value is a volume at the normal boiling point: batch vliq_datum_temperature (evidence.tsv; the value is unchanged)
+//  ANCHOR, never an input.  The engine DERIVES the Hildebrand
+//  parameter from HvapTb and Vliq (the tree stores no derivative);
+//  this is what ChemSep v8.3 computed independently, so the
+//  derivation has something to be wrong against.
+solubilityParameter 1222;   // Pa^0.5  [anchor, ChemSep v8.3, Artistic-2.0]
+
+standardThermochemistry
+{
+    dHf_298    0.0;             // J/mol  -- element in its standard state
+    s_298      126.15;          // J/(mol·K)
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // CURATION FIT (2026-08-23): least-squares Antoine to the Perry 8e form
+    // over 2.2-5.1 K, max dev 2.4% (quantum fluid; via the MIT-licensed
+    // `chemicals` 1.5.2 data distribution; INTERIM pending primary review
+    // (Vitor))
+    coefficients  (2.28233   12.765   1.4);
+    Trange        (2.2  5.1);
+}
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    // Monatomic: Cp = 5/2 R = 20.79 J/(mol·K) independent of T.
+    coefficients  (20.79   0.0   0.0   0.0);
+    Trange        (250  6000);
+}
+
+// Lennard-Jones (12-6) force constants, CASE-LOCAL (the transport02 precedent): the block
+// below is the fragment bin/curate/propose_lennard_jones.py drafts from the committed
+// transcription bin/curate/svehla1962/ -- Svehla (1962)
+// NASA TR R-132 Table I(a), the row fitted to VISCOSITY.  Helium is the one gas of this case
+// whose pair is not a least-squares fit of both constants: sigma was determined graphically
+// from measured viscosities (his method 2) at an epsilon/k calculated from quantum-mechanical
+// formulas (his method 22).
+// The public catalogue record carries no such block until it is promoted by review.
+lennardJones
+{
+    sigma      [0 1 0 0 0] 2.551e-10;    // m  (printed: 2.551 A)
+    epsOverK   10.22 K;
+
+    provenance
+    {
+        sigma
+        {
+            origin   measuredFit;
+            method   "Svehla 1962 method 2: Graphically determined using experimental viscosity data";
+        }
+        epsOverK
+        {
+            origin   estimated;
+            method   "Svehla 1962 method 22: Calculated using quantum mechanical formulas (ref. 1, p. 1110)";
+        }
+        source   "Svehla, R. A. (1962). Estimated viscosities and thermal conductivities of gases at high temperatures. NASA TR R-132, Table I(a), report page 22 (PDF page 24), row 'He'";
+        licence  publicDomain;    // US government work (NASA), 17 U.S.C. 105
+    }
+}
+
+variationOf He;
+variationReason "the case's own record adds the Lennard-Jones block (Svehla 1962, NASA TR R-132) that Chapman-Enskog gas viscosity needs; the catalogue record carries none.";

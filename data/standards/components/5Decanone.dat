@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-decanone  (C10H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Decanone;
+formula     C10H20O;
+CAS         820-29-1;
+InChIKey    JDPQWHLMBJZURR-UHFFFAOYSA-N;
+MW          156.269;      // g/mol
+Tc          653.62;      // K
+Pc          22.355;      // bar
+omega       0.6235;      // -
+Tb          481.17;      // K
+HvapTb      47551.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4386259  1831.7063  -67.9598);
+    Trange        (280.0  501.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1119.0707 -1.1184574 0.00042121908);
+    Trange        (280.0  481.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.336059  0.00149328  0);
+    Trange        (280.0  481.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.452544;
+        B     1441.1075;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  481.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4435742;
+        D     -0.00176564;
+        E     0;
+        Tmin  280.0;
+        Tmax  481.2;
+    }
+}
+surfaceTension
+{
+    A     0.053780728;
+    B     0;
+    Tc    740.26;
+    n     1.42497;
+    Tmin  280.0;
+    Tmax  481.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.417579 1.111641 -0.00069248865 1.7354248e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -364119.0;      // J/mol ideal gas
+    s_298     568.530;      // J/(mol K) absolute
+    vaporisation { dH_298 58960.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decan-5-one" "n-pentyl n-butyl ketone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

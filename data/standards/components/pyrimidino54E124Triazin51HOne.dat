@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrimidino[5,4-e]-1,2,4-triazin-5(1H)-one-  (C5H3N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidino54E124Triazin51HOne;
+formula     C5H3N5O;
+InChIKey    XQEVSVVNWHUODM-UHFFFAOYSA-N;
+MW          149.113;      // g/mol
+Tc          1069.88;      // K
+Pc          106.721;      // bar
+omega       0.9168;      // -
+Tb          737.76;      // K
+HvapTb      52947.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2537641  2076.236  -98.53);
+    Trange        (200.0  757.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.733765;
+        B     3939.1252;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  737.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

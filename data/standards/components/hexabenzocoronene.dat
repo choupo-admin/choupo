@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexabenzocoronene  (C48H24, CAS 1065-80-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexabenzocoronene;
+formula     C48H24;
+CAS         1065-80-1;
+InChIKey    XHJPOZDMDBETDO-UHFFFAOYSA-N;
+MW          600.72;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-287.29 4.0116 -0.00383836 1.4516e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 24; } { group AC; count 24; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 24; } { group AC; count 24; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 24; } { group dC_ring; count 24; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexabenzo[a,d,g,j,m,p]coronene" "hexabenzo(a,d,g,j,m,p)coronene" "1:2,3:4,5:6,7:8,9:10,11:12-hexabenzocoronene;hexabenzocoronene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   1232770.0;      // J/mol ideal-gas
+    s_298     537.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1622280.0"; }
+}

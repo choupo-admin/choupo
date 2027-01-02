@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl decanoate  (C13H26O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propylDecanoate;
+formula     C13H26O2;
+CAS         30673-60-0;
+InChIKey    OVFMRFMJVFDSAA-UHFFFAOYSA-N;
+MW          214.349;      // g/mol
+Tc          693.78;      // K
+Pc          16.511;      // bar
+omega       0.7727;      // -
+Tb          533.95;      // K
+HvapTb      53701.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2863036  1862.4006  -98.871);
+    Trange        (200.0  554.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1136.0202 -1.0295236 0.00036100364);
+    Trange        (200.0  534.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6833418  0.00124952  0);
+    Trange        (200.0  534.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.77042;
+        B     1709.4856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  534.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5104348;
+        D     -0.00150351;
+        E     0;
+        Tmin  200.0;
+        Tmax  534.0;
+    }
+}
+surfaceTension
+{
+    A     0.056620919;
+    B     0;
+    Tc    821.46;
+    n     1.6105;
+    Tmin  200.0;
+    Tmax  534.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.295086 1.4070924 -0.00084829411 1.9990727e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -622514.5;      // J/mol ideal gas
+    s_298     719.479;      // J/(mol K) absolute
+    vaporisation { dH_298 73577.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 10; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "decanoic acid, propyl ester" "propyl caprate (natural)" "capric acid propyl ester" "decanoic acid, propylester" "propyl caprate (decanoate)" "propylcaprate;propyl decanoate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

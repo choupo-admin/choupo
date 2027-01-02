@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo(ghi)naphth(2',1',8',7':5,6,7)aceanthrylene(10,1,2-abcd)perylene  (C38H16, CAS 76748-63-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoGhiNaphth2187567Aceanthrylene1012AbcdPerylene;
+formula     C38H16;
+CAS         76748-63-5;
+InChIKey    AFECLTNBDNMWBV-UHFFFAOYSA-N;
+MW          472.546;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-253.67 3.3504 -0.00354124 1.4432e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 16; } { group AC; count 22; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 22; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo[ghi]naphth[2',1',8',7':5,6,7]aceanthrylene[10,1,2-abcd]perylene" "benzo[ghi]naphtho[2',1',8',7':5,6,7]aceanthryleno[10,1,2-abcd]perylene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

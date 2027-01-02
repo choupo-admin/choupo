@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydrofuran-2-carbaldehyde  (C5H8O2, CAS 7681-84-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrofuran2Carbaldehyde;
+formula     C5H8O2;
+CAS         7681-84-7;
+InChIKey    BBNYLDSWVXSNOQ-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          611.00;      // K
+Pc          47.366;      // bar
+omega       0.3930;      // -
+Tb          404.89;      // K
+HvapTb      38211.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.42 0.582 -0.0003547 7.7e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CHO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxolane-2-carbaldehyde" "tetrahydro-2-furancarboxaldehyde" "tetrahydrofurfural" "usaf q-4" "2-furaldehyde, tetrahydro-" "2-furancarboxaldehyde, tetrahydro-" "tetrahydro-2-furancarbaldehyde" "tetrahydro-furan-2-carbaldehyde" "2-furancarboxaldehyde, tetrahydro- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

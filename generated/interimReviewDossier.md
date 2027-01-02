@@ -327,6 +327,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/24Dinitrotoluene.dat` -- **reviewStatus interim**
 * `components/25Dimethylhexane.dat` -- **reviewStatus interim**
 * `components/25Dinitrotoluene.dat` -- **reviewStatus interim**
+* `components/26Dimethylpyridine.dat` -- **reviewStatus interim**
 * `components/26Dinitrotoluene.dat` -- **reviewStatus interim**
 * `components/2Amino2Methyl1Propanol.dat` -- **reviewStatus autoPromoted**
 * `components/2Butanamine.dat` -- **reviewStatus interim**
@@ -363,6 +364,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/2Methyloctane.dat` -- **reviewStatus interim**
 * `components/2Methylpropanal.dat` -- **reviewStatus interim**
 * `components/2MethylpropanoicAcid.dat` -- **reviewStatus interim**
+* `components/2Methylpyridine.dat` -- **reviewStatus interim**
 * `components/2Methyltetrahydrofuran.dat` -- **reviewStatus autoPromoted**
 * `components/2Nitropropane.dat` -- **reviewStatus interim**
 * `components/2Pentanol.dat` -- **reviewStatus interim**
@@ -410,6 +412,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
     * L43: // distribution; INTERIM pending primary review (Vitor))
 * `components/C4H2.dat` -- **reviewStatus interim**
 * `components/C4H4.dat` -- **reviewStatus interim**
+* `components/C6mimNTf2.dat` -- **reviewStatus interim**
 * `components/CH4.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L9: literature value, primary re-citation pending (IST review).
 * `components/CO.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
@@ -419,7 +422,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/CS2.dat` -- **reviewStatus interim**
 * `components/CaCl2.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L10: primary re-citation pending (IST review).  The VALUE is kept (physically
-* `components/Cl2.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
+* `components/Cl2.dat` -- **reviewStatus unreviewed**
     * L13: re-citation pending (IST review).
     * L49: // distribution; INTERIM pending primary review (Vitor))
 * `components/D2.dat` -- **reviewStatus interim**
@@ -430,12 +433,12 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/H2S.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L11: literature value, primary re-citation pending (IST review).
     * L49: // distribution; INTERIM pending primary review (Vitor)); consistent with
-* `components/HCHO.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
+* `components/HCHO.dat` -- **reviewStatus unreviewed**
     * L8: Sources: individual literature values -- primary re-citation pending
-    * L41: // `chemicals` 1.5.2 data distribution; INTERIM pending primary review
-* `components/HCN.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
-    * L10: individual literature values, primary re-citation pending (IST review).
     * L42: // `chemicals` 1.5.2 data distribution; INTERIM pending primary review
+* `components/HCN.dat` -- **reviewStatus unreviewed**
+    * L10: individual literature values, primary re-citation pending (IST review).
+    * L43: // `chemicals` 1.5.2 data distribution; INTERIM pending primary review
 * `components/HCl.dat` -- **reviewStatus interim**
     * L27: // INTERIM until the owner's review of this line.
     * L56: // MIT-licensed `chemicals` 1.5.2 data distribution; INTERIM pending
@@ -463,9 +466,9 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/N2O.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L11: literature value, primary re-citation pending (IST review).
     * L43: // distribution; INTERIM pending primary review (Vitor))
-* `components/NH3.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
+* `components/NH3.dat` -- **reviewStatus unreviewed**
     * L15: literature value, primary re-citation pending (IST review);
-    * L119: vaporPressure  "individual literature value -- primary re-citation pending (IST review)";
+    * L140: vaporPressure  "individual literature value -- primary re-citation pending (IST review)";
 * `components/NMethyl13Diaminopropane.dat` -- **reviewStatus autoPromoted**
 * `components/NO.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L9: individual literature values, primary re-citation pending (IST review).
@@ -502,6 +505,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/RC318.dat` -- **reviewStatus interim**
 * `components/S2.dat` -- **reviewStatus interim**
 * `components/SF6.dat` -- **reviewStatus interim**
+* `components/SO2.dat` -- **reviewStatus unreviewed**
 * `components/SO3.dat` -- **reviewStatus interim**
 * `components/Xe.dat` -- **reviewStatus interim**
 * `components/acenaphthene.dat` -- **reviewStatus interim**
@@ -511,7 +515,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/aceticAnhydride.dat` -- **reviewStatus interim**
 * `components/acetone.dat` -- **reviewStatus interim**
     * L6: re-citation pending (IST review).
-    * L132: standardThermochemistry "individual literature value -- primary re-citation pending (IST review)";
+    * L148: standardThermochemistry "individual literature value -- primary re-citation pending (IST review)";
 * `components/acetonitrile.dat` -- **reviewStatus interim**
 * `components/acetylChloride.dat` -- **reviewStatus interim**
 * `components/acetylene.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
@@ -523,6 +527,8 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/allylAlcohol.dat` -- **reviewStatus autoPromoted**
 * `components/aniline.dat` -- **reviewStatus interim**
 * `components/anisole.dat` -- **reviewStatus interim**
+* `components/arginine.dat` -- **reviewStatus interim**
+* `components/asparagine.dat` -- **reviewStatus interim**
 * `components/benzene.dat` -- **reviewStatus interim**
     * L7: primary re-citation pending (IST review).
 * `components/benzoBThiophene.dat` -- **reviewStatus autoPromoted**
@@ -531,6 +537,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/bromine.dat` -- **reviewStatus interim**
 * `components/bromobenzene.dat` -- **reviewStatus interim**
 * `components/butanal.dat` -- **reviewStatus interim**
+* `components/butylEthylEther.dat` -- **reviewStatus interim**
 * `components/butylVinylEther.dat` -- **reviewStatus interim**
 * `components/calciumNitrate.dat` -- **reviewStatus interim**
 * `components/calciumTartrate.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
@@ -559,8 +566,10 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
     * L67: s_298     292.9;      // J/(mol*K) third-law absolute (TRC class; primary re-citation pending IST review)
 * `components/cyclopentanol.dat` -- **reviewStatus autoPromoted**
 * `components/cyclopentanone.dat` -- **reviewStatus autoPromoted**
+* `components/cyclopentylMethylEther.dat` -- **reviewStatus interim**
 * `components/cyclopropane.dat` -- **reviewStatus interim**
     * L60: s_298     237.45;      // J/(mol*K) third-law absolute (TRC class; primary re-citation pending IST review)
+* `components/cysteine.dat` -- **reviewStatus interim**
 * `components/diButylCarbonate.dat` -- **reviewStatus interim**
 * `components/diEthylCarbonate.dat` -- **reviewStatus interim**
 * `components/diIsobutylEther.dat` -- **reviewStatus autoPromoted**
@@ -642,6 +651,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/fluoroethane.dat` -- **reviewStatus autoPromoted**
 * `components/furan.dat` -- **reviewStatus autoPromoted**
 * `components/furfural.dat` -- **reviewStatus interim**
+* `components/glutamine.dat` -- **reviewStatus interim**
 * `components/glycerol.dat` -- **reviewStatus interim**
 * `components/graphite.dat` -- **reviewStatus interim**
 * `components/heavyWater.dat` -- **reviewStatus reviewed**
@@ -650,6 +660,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/hexamethyldisiloxane.dat` -- **reviewStatus interim**
 * `components/hexanal.dat` -- **reviewStatus interim**
 * `components/hfe143m.dat` -- **reviewStatus interim**
+* `components/histidine.dat` -- **reviewStatus interim**
 * `components/hydrogenIodide.dat` -- **reviewStatus interim**
 * `components/indane.dat` -- **reviewStatus interim**
 * `components/indene.dat` -- **reviewStatus interim**
@@ -660,6 +671,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/isobutylMercaptan.dat` -- **reviewStatus interim**
 * `components/isobutylbenzene.dat` -- **reviewStatus interim**
 * `components/isohexane.dat` -- **reviewStatus interim**
+* `components/isoleucine.dat` -- **reviewStatus interim**
 * `components/isopentane.dat` -- **reviewStatus interim**
 * `components/isopentylAcetate.dat` -- **reviewStatus autoPromoted**
 * `components/isoprene.dat` -- **reviewStatus interim**
@@ -669,6 +681,8 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/isopropylMercaptan.dat` -- **reviewStatus interim**
 * `components/isopropylcyclopentane.dat` -- **reviewStatus interim**
 * `components/krypton.dat` -- **reviewStatus interim**
+* `components/leucine.dat` -- **reviewStatus interim**
+* `components/lysine.dat` -- **reviewStatus interim**
 * `components/mCresol.dat` -- **reviewStatus interim**
 * `components/mCymene.dat` -- **reviewStatus interim**
 * `components/mDichlorobenzene.dat` -- **reviewStatus interim**
@@ -683,6 +697,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/methacrylonitrile.dat` -- **reviewStatus interim**
 * `components/methanol.dat` -- **reviewStatus interim**
     * L6: values -- primary re-citation pending (IST review).  Viscosity:
+* `components/methionine.dat` -- **reviewStatus interim**
 * `components/methylAcetate.dat` -- **reviewStatus interim**
 * `components/methylAcrylate.dat` -- **reviewStatus interim**
 * `components/methylButanoate.dat` -- **reviewStatus autoPromoted**
@@ -813,11 +828,13 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/perfluorooctane.dat` -- **reviewStatus autoPromoted**
 * `components/phenanthrene.dat` -- **reviewStatus interim**
 * `components/phenol.dat` -- **reviewStatus interim**
+* `components/phenylalanine.dat` -- **reviewStatus interim**
 * `components/phosgene.dat` -- **reviewStatus interim**
 * `components/phthalicAcid.dat` -- **reviewStatus interim**
 * `components/piperazine.dat` -- **reviewStatus interim**
 * `components/potassiumBitartrate.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L17: order of magnitude -- primary re-citation pending (IST review:
+* `components/proline.dat` -- **reviewStatus interim**
 * `components/propadiene.dat` -- **reviewStatus interim**
 * `components/propanal.dat` -- **reviewStatus interim**
 * `components/propane.dat` -- **reviewStatus autoPromoted**
@@ -836,12 +853,13 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/salicylicAcid.dat` -- **reviewStatus interim**
 * `components/secButylMercaptan.dat` -- **reviewStatus interim**
 * `components/secButylbenzene.dat` -- **reviewStatus interim**
+* `components/serine.dat` -- **reviewStatus interim**
 * `components/silica.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L17: silica / sand) -- primary re-citation pending (IST review).
 * `components/squalane.dat` -- **reviewStatus interim**
 * `components/styrene.dat` -- **reviewStatus interim**
 * `components/sucrose.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
-    * L62: // re-citation pending (IST review).
+    * L63: // re-citation pending (IST review).
 * `components/sulfolane.dat` -- **reviewStatus interim**
 * `components/terephthalicAcid.dat` -- **reviewStatus interim**
 * `components/tertButylAcetate.dat` -- **reviewStatus autoPromoted**
@@ -849,11 +867,13 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/tertButylMercaptan.dat` -- **reviewStatus interim**
 * `components/tertButylbenzene.dat` -- **reviewStatus interim**
 * `components/tertButylcyclohexane.dat` -- **reviewStatus interim**
+* `components/tetrachloroethylene.dat` -- **reviewStatus interim**
 * `components/tetradecanoicAcid.dat` -- **reviewStatus autoPromoted**
 * `components/tetraethyleneGlycol.dat` -- **reviewStatus interim**
 * `components/tetrahydrofuran.dat` -- **reviewStatus interim**
 * `components/tetrahydropyran.dat` -- **reviewStatus autoPromoted**
 * `components/thiophene.dat` -- **reviewStatus interim**
+* `components/threonine.dat` -- **reviewStatus interim**
 * `components/toluene.dat` -- **reviewStatus interim**
     * L6: values -- primary re-citation pending (IST review).  Viscosity:
 * `components/trans12Dimethylcyclohexane.dat` -- **reviewStatus interim**
@@ -872,12 +892,15 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/triethylamine.dat` -- **reviewStatus interim**
 * `components/triethyleneGlycol.dat` -- **reviewStatus interim**
 * `components/trimethylamine.dat` -- **reviewStatus interim**
+* `components/tryptophan.dat` -- **reviewStatus interim**
+* `components/tyrosine.dat` -- **reviewStatus interim**
+* `components/valine.dat` -- **reviewStatus interim**
 * `components/vinylAcetate.dat` -- **reviewStatus interim**
 * `components/vinylChloride.dat` -- **reviewStatus interim**
 * `components/vinylPropionate.dat` -- **reviewStatus autoPromoted**
 * `components/water.dat` -- **reviewStatus interim**
     * L25: values -- primary re-citation pending (IST review).  K_b/K_f
-    * L144: // Reference: individual literature values -- primary re-citation pending (IST review).
+    * L145: // Reference: individual literature values -- primary re-citation pending (IST review).
 * `conventions/MilleroConventional-v1.dat` -- **reviewStatus interim**
 * `kinetics/1CH2+CH4=CH3+CH3/MillerBowman1989.dat` -- **reviewStatus interim**
 * `kinetics/1CH2+CO=H+HCCO/MillerBowman1989.dat` -- **reviewStatus interim**
@@ -1791,7 +1814,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/NRTL/acetone-anisole.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/acetone-diEthylCarbonate.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/acetone-dimethylCarbonate.dat` -- **reviewStatus autoPromoted**
-* `parameters/NRTL/acetone-ethanol.dat` -- **reviewStatus interim**
+* `parameters/NRTL/acetone-ethanol.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/acetone-furfural.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/acetone-hexamethyldisiloxane.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/acetone-methanol.dat` -- **reviewStatus autoPromoted**
@@ -2005,7 +2028,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/NRTL/dimethylSulfoxide-toluene.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/dimethylSulfoxide-trichloroethylene.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/dimethylSulfoxide-water.dat` -- **reviewStatus autoPromoted**
-* `parameters/NRTL/ethanol-ethylAcetate.dat` -- **reviewStatus interim**
+* `parameters/NRTL/ethanol-ethylAcetate.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethanol-ethylHexanoate.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethanol-ethylPropionate.dat` -- **reviewStatus autoPromoted**
 * `parameters/NRTL/ethanol-ethylTertPentylEther.dat` -- **reviewStatus autoPromoted**
@@ -2659,6 +2682,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/UNIQUAC/propanal-propionicAcid.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/tertButylEthylEther-toluene.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/vinylAcetate-vinylPropionate.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC-predicted.dat` -- **reviewStatus unreviewed**
 * `parameters/Wilson/1122Tetrachloroethane-1Hexanol.dat` -- **reviewStatus autoPromoted**
 * `parameters/Wilson/1122Tetrachloroethane-acrylonitrile.dat` -- **reviewStatus autoPromoted**
 * `parameters/Wilson/1122Tetrachloroethane-cyclohexane.dat` -- **reviewStatus autoPromoted**
@@ -3766,7 +3790,6 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `thermoTables/NASA-TP-2002-211556/C2CL.dat` -- **reviewStatus interim**
 * `thermoTables/NASA-TP-2002-211556/C2CL2.dat` -- **reviewStatus interim**
 * `thermoTables/NASA-TP-2002-211556/C2CL3.dat` -- **reviewStatus interim**
-* `thermoTables/NASA-TP-2002-211556/C2CL4.dat` -- **reviewStatus interim**
 * `thermoTables/NASA-TP-2002-211556/C2CL6.dat` -- **reviewStatus interim**
 * `thermoTables/NASA-TP-2002-211556/C2F.dat` -- **reviewStatus interim**
 * `thermoTables/NASA-TP-2002-211556/C2F2.dat` -- **reviewStatus interim**
@@ -4486,4 +4509,4 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `thermoTables/RRHO-computed/HOCN.dat` -- **reviewStatus interim**
 * `thermoTables/RRHO-computed/NNH.dat` -- **reviewStatus interim**
 
-Totals: 4176 record(s) with structured review metadata, 30 detected by text marker only (legacy fallback -- migrate on touch/review).
+Totals: 4203 record(s) with structured review metadata, 26 detected by text marker only (legacy fallback -- migrate on touch/review).

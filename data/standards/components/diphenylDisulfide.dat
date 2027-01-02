@@ -8,6 +8,7 @@
 
 name        diphenylDisulfide;
 CAS         882-33-7;
+InChIKey    GUUVPOWQJOLRAS-UHFFFAOYSA-N;
 formula     C12H10S2;      // counted from the ChemSep v8.3 structure formula "(C6H5)SS(C6H5)" (derived 2026-09-03; reproduces MW to 0.003 %)
 reviewStatus interim;
 MW          218.3378;      // kg/kmol [origin=ChemSep v8.3]
@@ -95,8 +96,19 @@ uniquac
     q   5.8734;
 }
 
+surfaceTension
+{
+    A     0.060133627;
+    B     0;
+    Tc    996.22;
+    n     1.14885;
+    Tmin  340.0;
+    Tmax  647.5;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

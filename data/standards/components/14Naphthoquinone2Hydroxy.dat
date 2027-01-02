@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Naphthoquinone, 2-hydroxy-  (C10H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Naphthoquinone2Hydroxy;
+formula     C10H6O3;
+InChIKey    CSFWPUWCSPOLJW-UHFFFAOYSA-N;
+MW          174.155;      // g/mol
+Tc          835.82;      // K
+Pc          44.983;      // bar
+omega       1.1039;      // -
+Tb          622.80;      // K
+HvapTb      63240.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3697946  2236.371  -110.353);
+    Trange        (200.0  642.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0857502  0.00165766  0);
+    Trange        (200.0  622.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

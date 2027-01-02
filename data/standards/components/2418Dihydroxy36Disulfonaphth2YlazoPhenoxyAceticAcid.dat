@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[4-(1,8-dihydroxy-3,6-disulfonaphth-2-ylazo)phenoxy]- Acetic acid  (C18H14N2O11S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2418Dihydroxy36Disulfonaphth2YlazoPhenoxyAceticAcid;
+formula     C18H14N2O11S2;
+InChIKey    SCRYLGNAGBRSKS-UHFFFAOYSA-N;
+MW          498.433;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (4439.0208 -9.5010376 0.0062945614);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11.alpha.-hydroxy-16.alpha.,17.alpha.-epoxyprogesterone  (C21H28O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11AlphaHydroxy16Alpha17AlphaEpoxyprogesterone;
+formula     C21H28O4;
+InChIKey    XPOFTPYDSZJRKX-VOVZHTNUSA-N;
+MW          344.451;      // g/mol
+Tc          589.43;      // K
+Pc          19.389;      // bar
+omega       1.2683;      // -
+Tb          470.90;      // K
+HvapTb      18420.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9753193  894.0481  -16.9766);
+    Trange        (330.0  490.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5868488  -0.00028061  0);
+    Trange        (330.0  470.9);
+}
+surfaceTension
+{
+    A     0.068541165;
+    B     0;
+    Tc    724.46;
+    n     1.07644;
+    Tmin  330.0;
+    Tmax  470.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

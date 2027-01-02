@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-mentha-1,5-dien-8-ol  (C10H16O, CAS 1686-20-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pMentha15Dien8Ol;
+formula     C10H16O;
+CAS         1686-20-0;
+InChIKey    FQEXRDMYDXBXEO-UHFFFAOYSA-N;
+MW          152.237;      // g/mol
+Tc          742.21;      // K
+Pc          30.693;      // bar
+omega       0.7133;      // -
+Tb          540.20;      // K
+HvapTb      54912.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.13 1.06426 -0.00071092 1.826e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(4-methylcyclohexa-2,4-dien-1-yl)propan-2-ol" "2,4-cyclohexadiene-1-methanol, .alpha.,.alpha.,4-trimethyl-" "2-(4-methyl-2,4-cyclohexadienyl)-2-propanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -252300.0;      // J/mol ideal-gas
+    s_298     446.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-25920.0"; }
+}

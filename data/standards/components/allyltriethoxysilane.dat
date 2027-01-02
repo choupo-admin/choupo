@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyltriethoxysilane  (C9H20O3Si, CAS 2550-04-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyltriethoxysilane;
+formula     C9H20O3Si;
+CAS         2550-04-1;
+InChIKey    UMFJXASDGBJDEB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          204.341;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethoxy(prop-2-enyl)silane" "triethoxyallylsilane" "silane, triethoxy-2-propenyl-" "allytriethoxysilane" "silane, allyltriethoxy-" "silane, triethoxy-2-propen-1-yl-" "3-(triethoxysilyl)prop-1-ene" "triethoxy(prop-2-en-1-yl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

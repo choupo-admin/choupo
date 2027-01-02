@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-1-propanesulfonic acid  (C3H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino1PropanesulfonicAcid;
+formula     C3H9NO3S;
+InChIKey    SNKZJIOFVMKAOJ-UHFFFAOYSA-N;
+MW          139.169;      // g/mol
+Tb          658.12;      // K
+HvapTb      73216.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5829841  2372.8243  -139.728);
+    Trange        (460.0  678.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

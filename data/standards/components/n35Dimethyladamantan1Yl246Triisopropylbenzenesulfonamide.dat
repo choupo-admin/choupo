@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3,5-dimethyladamantan-1-yl)-2,4,6-triisopropylbenzenesulfonamide  (C27H43NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl246Triisopropylbenzenesulfonamide;
+formula     C27H43NO2S;
+InChIKey    ZPTDHEMYMQQNIE-UHFFFAOYSA-N;
+MW          445.706;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7526443  -0.00012125  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.072487894;
+    B     0;
+    Tc    1153.85;
+    n     2.73614;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

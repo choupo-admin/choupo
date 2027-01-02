@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Glucose, 6-benzoate  (C13H16O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucose6Benzoate;
+formula     C13H16O7;
+InChIKey    VKUVHQLMDOUYND-IRCOFANPSA-N;
+MW          284.264;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2244.4651 -3.0172166 0.0013484792);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.14542125;
+    B     0;
+    Tc    1153.85;
+    n     2.99649;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.189418 1.28473 -0.00077376854 1.6478054e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

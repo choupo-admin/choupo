@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,4,4,5,6,6,7,8,8,9,10,10-tetradecafluoro-3,5,7,9,10- pentachlorodecanoic acid  (C10HCl5F14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2234456678891010Tetradecafluoro357910PentachlorodecanoicAcid;
+formula     C10HCl5F14O2;
+InChIKey    ADMOCDJEQJUWJY-UHFFFAOYSA-N;
+MW          596.338;      // g/mol
+Tc          733.62;      // K
+Pc          13.388;      // bar
+omega       0.9662;      // -
+Tb          585.82;      // K
+HvapTb      62441.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4868213  2112.8694  -114.31);
+    Trange        (200.0  605.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.117363;
+        D     -0.0006295;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.8;
+    }
+}
+surfaceTension
+{
+    A     0.041470246;
+    B     0;
+    Tc    901.26;
+    n     1.10502;
+    Tmin  200.0;
+    Tmax  585.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

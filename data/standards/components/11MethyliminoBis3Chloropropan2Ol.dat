@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-(methylimino)bis(3-chloropropan-2-ol)  (C7H15Cl2NO2, CAS 68140-75-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11MethyliminoBis3Chloropropan2Ol;
+formula     C7H15Cl2NO2;
+CAS         68140-75-0;
+InChIKey    QRSIATZYIUKISS-UHFFFAOYSA-N;
+MW          216.102;      // g/mol
+Tc          801.64;      // K
+Pc          32.064;      // bar
+omega       1.4616;      // -
+Tb          630.54;      // K
+HvapTb      74571.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.834 0.88612 -0.0005776 1.461e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group Cl; count 2; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3-[(3-chloranyl-2-oxidanyl-propyl)-methyl-amino]propan-2-ol" "2-propanol, 1,1'-(methylimino)bis(3-chloro-" "2-propanol, 1,1'-(methylimino)bis[3-chloro-" "bis(3-chloro-2-hydroxypropyl)methylamine" "1-chloro-3-[(3-chloro-2-hydroxypropyl)-methylamino]propan-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466780.0;      // J/mol ideal-gas
+    s_298     594.31;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-183540.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Azinphos-ethyl  (C12H16N3O3PS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azinphosEthyl;
+formula     C12H16N3O3PS2;
+InChIKey    RQVGAIADHNPSME-UHFFFAOYSA-N;
+MW          345.372;      // g/mol
+Tb          476.77;      // K
+HvapTb      32333.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1531898  1333.3116  -53.1547);
+    Trange        (200.0  496.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.4565 -1.7418302 0.00068870085);
+    Trange        (200.0  476.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0242976  0.00108991  0);
+    Trange        (200.0  476.8);
+}
+surfaceTension
+{
+    A     0.091541833;
+    B     0;
+    Tc    733.49;
+    n     1.51487;
+    Tmin  200.0;
+    Tmax  476.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

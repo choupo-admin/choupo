@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,5-Pentabromo-6-chlorocyclohexane  (C6H6Br5Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12345Pentabromo6Chlorocyclohexane;
+formula     C6H6Br5Cl;
+CAS         87-84-3;
+InChIKey    UZOSVZSBPTTWIG-UHFFFAOYSA-N;
+MW          513.084;      // g/mol
+Tc          953.82;      // K
+Pc          47.826;      // bar
+omega       0.7299;      // -
+Tb          673.76;      // K
+HvapTb      58701.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.821192  2155.2873  -108.88);
+    Trange        (480.0  693.8);
+}
+surfaceTension
+{
+    A     0.083540726;
+    B     0;
+    Tc    1036.55;
+    n     1.91354;
+    Tmin  480.0;
+    Tmax  673.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (52.989944 0.67836844 -0.00058309007 1.990063e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -98640.0;      // J/mol ideal-gas
+    s_298     436.04;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH; count 5; } { group CHCl; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group Br; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 6; } { group Cl; count 1; } { group Br; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-chloranyl-cyclohexane" "chloropentabromocyclohexane" "pentabromochlorocyclohexane" "cyclohexane, 1,2,3,4,5-pentabromo-6-chloro-" "cyclohexane, 1-chloro-2,3,4,5,6-pentabromo-" "1-chloro-2,3,4,5,6-pentabromo cyclohexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=45210.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

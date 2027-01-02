@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-2,5-piperazinedione  (C5H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl25Piperazinedione;
+formula     C5H8N2O2;
+InChIKey    ICCHEGCKVBMSTF-UHFFFAOYSA-N;
+MW          128.131;      // g/mol
+Tc          1038.59;      // K
+Pc          53.047;      // bar
+omega       0.5923;      // -
+Tb          711.17;      // K
+HvapTb      63483.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8172217  2215.8129  -129.823);
+    Trange        (550.0  731.2);
+}
+surfaceTension
+{
+    A     0.068605309;
+    B     0;
+    Tc    1094.11;
+    n     1.30416;
+    Tmin  550.0;
+    Tmax  711.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

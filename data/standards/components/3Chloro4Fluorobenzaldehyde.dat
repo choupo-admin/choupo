@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-4-fluorobenzaldehyde  (C7H4ClFO, CAS 34328-61-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro4Fluorobenzaldehyde;
+formula     C7H4ClFO;
+CAS         34328-61-5;
+InChIKey    GVORVQPNNSASDM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          158.556;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group CHO; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CHO; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-4-fluoranyl-benzaldehyde" "3-chloro-4-fluorobenzaldehyde," "benzaldehyde, 3-chloro-4-fluoro-" "l510" "34328-61-5 3-chloro-4-fluorobenzaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

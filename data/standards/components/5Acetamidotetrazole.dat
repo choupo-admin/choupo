@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-acetamidotetrazole  (C3H5N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Acetamidotetrazole;
+formula     C3H5N5O;
+InChIKey    JDVYHWSDERZPMV-UHFFFAOYSA-N;
+MW          127.107;      // g/mol
+Tc          1020.67;      // K
+Pc          78.038;      // bar
+omega       0.8447;      // -
+Tb          710.01;      // K
+HvapTb      70638.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1562177  2353.6343  -142.937);
+    Trange        (200.0  730.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1360324  0.00147273  0);
+    Trange        (200.0  710.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.723633;
+        B     4556.1597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  710.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

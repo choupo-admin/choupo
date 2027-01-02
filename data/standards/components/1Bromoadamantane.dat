@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromotricyclo[3.3.1.1(3,7)]decane  (C10H15Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromoadamantane;
+formula     C10H15Br;
+CAS         768-90-1;
+InChIKey    VQHPRVYDKRESCL-UHFFFAOYSA-N;
+MW          215.134;      // g/mol
+Tc          772.94;      // K
+Pc          35.347;      // bar
+omega       0.4056;      // -
+Tb          526.44;      // K
+HvapTb      45709.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8940362  1754.9545  -75.0975);
+    Trange        (400.0  546.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1606.7037 -0.95024231 0.000225892);
+    Trange        (400.0  526.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.697825  0.00011009  0);
+    Trange        (400.0  526.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.999357;
+        B     2453.4197;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  526.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0971094;
+        D     -0.00067793;
+        E     0;
+        Tmin  400.0;
+        Tmax  526.4;
+    }
+}
+surfaceTension
+{
+    A     0.050068745;
+    B     0;
+    Tc    809.90;
+    n     0.879066;
+    Tmin  400.0;
+    Tmax  526.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-197.91 1.7005 -0.001683 6.797e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -16260.0;      // J/mol ideal-gas
+    s_298     372.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 3; } { group C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyladamantane" "1-adamantyl bromide" "adamantyl bromide" "1-bromo-adamantane" "bromoadamantane" "1-bromotricyclo(3.3.1.13,7)decane" "tricyclo[3.3.1.1(3,7)-]decane, 1-bromo-" "adamantane, 1-bromo-" "1-bromo adamantane" "adamantane,1-bromo" "ambap768-90-1" "(3s,5s,7s)-1-bromoadamantane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2004.10.005"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=204590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

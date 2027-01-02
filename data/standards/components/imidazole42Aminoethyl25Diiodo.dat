@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(2-aminoethyl)-2,5-diiodo-  (C5H7I2N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole42Aminoethyl25Diiodo;
+formula     C5H7I2N3;
+InChIKey    CNXCMMFQJUDXOB-UHFFFAOYSA-N;
+MW          362.940;      // g/mol
+Tc          982.84;      // K
+Pc          49.663;      // bar
+omega       0.6866;      // -
+Tb          687.57;      // K
+HvapTb      58424.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7855  2213.1812  -102.036);
+    Trange        (200.0  707.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

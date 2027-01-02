@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 1-(2-aminoethyl)amino-2,2-bis(2-aminoethyl)aminomethyl-  (C12H32N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butane12AminoethylAmino22Bis2AminoethylAminomethyl;
+formula     C12H32N6;
+InChIKey    KSGVMYLLZLMYDY-UHFFFAOYSA-N;
+MW          260.430;      // g/mol
+Tc          834.79;      // K
+Pc          21.816;      // bar
+omega       1.4538;      // -
+Tb          671.52;      // K
+HvapTb      45193.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0284439  1745.3694  -94.1028);
+    Trange        (200.0  691.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1527.4457 -1.8470539 0.00077645991);
+    Trange        (200.0  671.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.196114;
+        D     -0.0009769;
+        E     0;
+        Tmin  200.0;
+        Tmax  671.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

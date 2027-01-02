@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 2'-benzyl-1,6-dihydro-  (C11H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine2Benzyl16Dihydro;
+formula     C11H11N5;
+InChIKey    UKTUSMPABPAKCL-UHFFFAOYSA-N;
+MW          213.244;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.651926  0.00115104  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11755857;
+    B     0;
+    Tc    1153.85;
+    n     3.01041;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

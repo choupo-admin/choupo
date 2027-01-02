@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-d3-dimethyl ether  (C2H3D3O, CAS 13725-27-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        111D3DimethylEther;
+formula     C2H3D3O;
+CAS         13725-27-4;
+InChIKey    LCGLNKUTAGEVQW-FIBGUPNXSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          49.087;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trideuterio(methoxy)methane" "methoxy(2h3)methane" "acetone-1,1,1-d3" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

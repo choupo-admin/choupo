@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1′-binaphthyl  (C20H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Binaphthyl;
+formula     C20H14;
+CAS         604-53-5;
+InChIKey    ZDZHCHYQNPQSGG-UHFFFAOYSA-N;
+MW          254.332;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7068404  0.00091729  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.258129;
+        B     3146.7932;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3048694;
+        D     0.00091982;
+        E     0;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.06045393;
+    B     0;
+    Tc    1153.85;
+    n     1.36748;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-122.79397 1.7083675 -0.0014013867 4.6832382e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   376130.0;      // J/mol ideal-gas
+    s_298     492.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-naphthalen-1-ylnaphthalene" "1,1'-binaphthalene" "1,1'-dinaphthyl" "binaphthalene" "binaphthyl" "naphthylnaphthalene" "di-alpha-naphthol" "di-.alpha.-naphthol" "alpha,alpha'-dinaphthylene" "1-naphthalen-1-ylnaphthalin" "1-(naphthalen-1-yl)naphthalene" "k838" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=536380.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

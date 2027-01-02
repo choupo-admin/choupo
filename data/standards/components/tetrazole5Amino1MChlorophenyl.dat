@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-amino-1-(m-chlorophenyl)-  (C7H6ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Amino1MChlorophenyl;
+formula     C7H6ClN5;
+InChIKey    FKGBDTAREVJBGX-UHFFFAOYSA-N;
+MW          195.610;      // g/mol
+surfaceTension
+{
+    A     0.13351339;
+    B     0;
+    Tc    1153.85;
+    n     3.14239;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.041126 0.75426234 -0.00051033122 1.193386e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

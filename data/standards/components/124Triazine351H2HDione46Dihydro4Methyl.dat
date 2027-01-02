@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(1H,2H)-dione, 4,6-dihydro-4-methyl-  (C4H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine351H2HDione46Dihydro4Methyl;
+formula     C4H7N3O2;
+InChIKey    NTBWHUYPCPEVSR-UHFFFAOYSA-N;
+MW          129.119;      // g/mol
+Tc          999.49;      // K
+Pc          61.903;      // bar
+omega       0.6819;      // -
+Tb          687.79;      // K
+HvapTb      41658.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8054354  1704.0591  -79.1369);
+    Trange        (200.0  707.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The viscosity of eight gases at 25 C and ZERO density: reference values, with
+  one standard uncertainty (k = 1, 68 % confidence).
+
+  WHAT THE VALUES ARE.  Berg and Moldover fitted 235 ratios of viscosities
+  measured with 18 instruments and tied the ratios to helium.  HELIUM'S VALUE
+  IS NOT A MEASUREMENT: it is calculated from first principles (note a of the
+  table).  The other seven are measured ratios to it.
+
+  mu, u   recommended viscosity and its standard uncertainty (column A)
+  B, uB   isothermal density derivative (d mu / d rho) / mu and its uncertainty
+          (column B)
+  b       exponent of mu = mu(298.15 K) (T / 298.15 K)^b near 25 C (column C)
+  The authors took B and b from the references named in the table and used them
+  to bring measurements to zero density and to 25 C.
+
+  Read in the text layer and in the page image of the copy served by NIST
+  (srd.nist.gov/jpcrdreprint/1.4765368.pdf); the text layer drops the minus
+  sign of helium's B.  Eight of the eleven gases of the table, one line each.
+
+  NOT READ BY THE ENGINE: transportBench takes no reference value.  The
+  comparison is the `anchor` rows of this case's golden; the recorder
+  bin/curate/c1088_kinetic_rows.py reads this file.
+\*---------------------------------------------------------------------------*/
+
+provenance
+{
+    //  sha256 is of the `data ( );` block of THIS file as transcribed.
+    sha256       "4c3105274a6d7d26afbf250bb606c4b18a96ac24f183e5349b10e5dc43cf42e6";
+    origin       literature;
+    kind         adopted;
+    basis        "evaluated: fit of 235 measured viscosity ratios, 18 instruments, tied to helium calculated from first principles";
+    citation     "Berg, R. F.; Moldover, M. R. (2012). Recommended Viscosities of 11 Dilute Gases at 25 C. J. Phys. Chem. Ref. Data 41, 043104, Table 1, page 043104-2. doi:10.1063/1.4765368";
+}
+
+property    gasViscosity;
+system      ( He H2 CH4 N2 Ar neon krypton Xe );
+
+columns
+(
+    { name T; unit K; }
+    { name mu[He]; unit uPa.s; }  { name u[He]; unit uPa.s; }  { name B[He]; unit m3/kg; }  { name uB[He]; unit m3/kg; }  { name b[He]; unit -; }
+    { name mu[H2]; unit uPa.s; }  { name u[H2]; unit uPa.s; }  { name B[H2]; unit m3/kg; }  { name uB[H2]; unit m3/kg; }  { name b[H2]; unit -; }
+    { name mu[CH4]; unit uPa.s; }  { name u[CH4]; unit uPa.s; }  { name B[CH4]; unit m3/kg; }  { name uB[CH4]; unit m3/kg; }  { name b[CH4]; unit -; }
+    { name mu[N2]; unit uPa.s; }  { name u[N2]; unit uPa.s; }  { name B[N2]; unit m3/kg; }  { name uB[N2]; unit m3/kg; }  { name b[N2]; unit -; }
+    { name mu[Ar]; unit uPa.s; }  { name u[Ar]; unit uPa.s; }  { name B[Ar]; unit m3/kg; }  { name uB[Ar]; unit m3/kg; }  { name b[Ar]; unit -; }
+    { name mu[neon]; unit uPa.s; }  { name u[neon]; unit uPa.s; }  { name B[neon]; unit m3/kg; }  { name uB[neon]; unit m3/kg; }  { name b[neon]; unit -; }
+    { name mu[krypton]; unit uPa.s; }  { name u[krypton]; unit uPa.s; }  { name B[krypton]; unit m3/kg; }  { name uB[krypton]; unit m3/kg; }  { name b[krypton]; unit -; }
+    { name mu[Xe]; unit uPa.s; }  { name u[Xe]; unit uPa.s; }  { name B[Xe]; unit m3/kg; }  { name uB[Xe]; unit m3/kg; }  { name b[Xe]; unit -; }
+);
+data
+(
+    298.15
+    19.8253  0.0002  -1.1e-4  1.3e-4  0.69    // He
+    8.8997   0.0030  19.2e-4  4.7e-4  0.69    // H2
+    11.0631  0.0035  19.2e-4  1.9e-4  0.88    // CH4
+    17.7494  0.0048  6.3e-4   0.6e-4  0.77    // N2
+    22.5666  0.0060  4.9e-4   0.5e-4  0.85    // Ar
+    31.7088  0.0100  1.4e-4   0.1e-4  0.68    // neon
+    25.3062  0.0080  3.6e-4   0.5e-4  0.92    // krypton
+    23.0183  0.0072  2.7e-4   0.2e-4  0.98    // Xe
+);

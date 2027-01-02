@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, diamide  (C4H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        succinamide;
+formula     C4H8N2O2;
+CAS         110-14-5;
+InChIKey    SNCZNSNPXMPCGN-UHFFFAOYSA-N;
+MW          116.120;      // g/mol
+Tc          895.85;      // K
+Pc          53.907;      // bar
+omega       0.8602;      // -
+Tb          639.95;      // K
+HvapTb      77422.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9094015  2435.0707  -143.366);
+    Trange        (530.0  659.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1966.3477 -2.4471589 0.00097714838);
+    Trange        (530.0  639.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9589409  0.00169  0);
+    Trange        (530.0  639.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.952 0.4516 -0.0002432 4.032e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283470.0;      // J/mol ideal-gas
+    s_298     468.4;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanediamide" "succindiamide" "succinic amide" "succinic acid diamide" "succinic diamide" "ethane-1,2-dicarboxamide" "succinamide(6ci,8ci);succindiamide;succinic acid diamide;succinic amide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-142140.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

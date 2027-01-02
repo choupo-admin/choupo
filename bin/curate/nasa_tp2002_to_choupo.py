@@ -61,6 +61,8 @@ import os
 import re
 import subprocess
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -509,10 +511,10 @@ def cmd_table():
     ad, b1 = parse(lines)
     page = page_of(lines)
     comp_dir = os.path.join(ROOT, "data", "standards", "components")
-    have = {f[:-4] for f in os.listdir(comp_dir) if f.endswith(".dat")}
+    have = {f[:-4] for f in [p.name for p in catalogue.paths()] if f.endswith(".dat")}
     #  a curated record already transcribed from this report names its entry
     have_entries = set()
-    for f in os.listdir(comp_dir):
+    for f in [p.name for p in catalogue.paths()]:
         if f.endswith(".dat"):
             t = open(os.path.join(comp_dir, f), errors="ignore").read()
             m = _ENTRY.search(t)
@@ -523,7 +525,7 @@ def cmd_table():
     #  formula components/ already carries is left out and named (isomers
     #  included -- telling cyclopropane from propylene is a curator's call).
     by_formula = {}
-    for f in os.listdir(comp_dir):
+    for f in [p.name for p in catalogue.paths()]:
         if f.endswith(".dat"):
             m = re.search(r"(?m)^formula\s+([A-Za-z0-9]+)\s*;", open(os.path.join(comp_dir, f), errors="ignore").read())
             if m:

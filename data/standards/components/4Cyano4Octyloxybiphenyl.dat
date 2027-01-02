@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Cyano-4ʹ-octyloxybiphenyl  (C21H25NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyano4Octyloxybiphenyl;
+formula     C21H25NO;
+InChIKey    GPGGNNIMKOVSAG-UHFFFAOYSA-N;
+MW          307.437;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1322.2257 -1.0454615 0.00032703213);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9762887  0.00107771  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.397436;
+        B     3283.3142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9003638;
+        D     -9.881e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07553293;
+    B     0;
+    Tc    1153.85;
+    n     2.28941;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.94314 2.1094189 -0.0014995718 4.3326106e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

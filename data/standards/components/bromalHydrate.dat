@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromal hydrate  (C2H3Br3O2, CAS 507-42-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromalHydrate;
+formula     C2H3Br3O2;
+CAS         507-42-6;
+InChIKey    NJHVMXFNIZTTBV-UHFFFAOYSA-N;
+MW          298.756;      // g/mol
+Tc          840.32;      // K
+Pc          101.619;      // bar
+omega       1.5373;      // -
+Tb          624.53;      // K
+HvapTb      71025.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (10.07 0.5081 -0.000535 2.059e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 1; } { group C; count 1; } { group OH; count 2; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group C; count 1; } { group Br; count 3; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 1; } { group Br; count 3; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-tris(bromanyl)ethane-1,1-diol" "2,2,2-tribromoethane-1,1-diol" "tribromoaldehyde hydrate" "acetaldehyde, tribromo-, hydrate" "1,1,1-tribromo-2,2-ethanediol" "1,1-ethanediol, 2,2,2-tribromo-" "1,1-ethanediol,2,2,2-tribromo-" "acetaldehyde,tribromo-, hydrate (7ci); bromal hydrate (6ci); tribromoaldehyde hydrate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -324110.0;      // J/mol ideal-gas
+    s_298     440.4;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-264320.0"; }
+}

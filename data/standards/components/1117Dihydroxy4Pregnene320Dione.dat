@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11β,17α-Dihydroxy-4-pregnene-3,20-dione  (C21H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1117Dihydroxy4Pregnene320Dione;
+formula     C21H30O4;
+InChIKey    KTPNTAOLZMSACI-UJPCIWJBSA-N;
+MW          346.467;      // g/mol
+Tc          705.66;      // K
+Pc          19.753;      // bar
+omega       1.4944;      // -
+Tb          572.76;      // K
+HvapTb      19669.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.754732  976.78936  -14.2821);
+    Trange        (200.0  592.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8175771  -0.00071319  0);
+    Trange        (200.0  572.8);
+}
+surfaceTension
+{
+    A     0.081312673;
+    B     0;
+    Tc    881.17;
+    n     1.65144;
+    Tmin  200.0;
+    Tmax  572.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-stilbenamine  (C14H13N, CAS 834-24-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Stilbenamine;
+formula     C14H13N;
+CAS         834-24-2;
+InChIKey    VFPLSXYJYAKZCT-VOTSOKGWSA-N;
+MW          195.265;      // g/mol
+Tc          913.28;      // K
+Pc          30.659;      // bar
+omega       0.6175;      // -
+Tb          654.95;      // K
+HvapTb      62571.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-71.04 1.1984 -0.00086036 2.399e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[(e)-2-phenylethenyl]aniline" "4-aminostilbene" "p-aminostilbene" "p-styrylaniline" "4-n-stilbenamine" "trans-4-stilbene" "benzenamine, 4-(2-phenylethenyl)-" "4-stilbenamine, (e)-" "trans-4-aminostilbene" "(e)-4-styrylaniline" "trans-4-n-stilbenamine" "4-(2-phenylethenyl)benzenamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   280310.0;      // J/mol ideal-gas
+    s_298     527.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=428860.0"; }
+}

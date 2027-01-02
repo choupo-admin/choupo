@@ -71,6 +71,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } );
     joback ( { group CH3; count 1; } { group eCH; count 1; } { group eCH2; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 // Friendly-name aliases -- resolved to this file via the generated ALIASES index.
@@ -111,8 +112,24 @@ cosmo
     }
 }
 
+InChIKey    QQONPFPTGQHPMA-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.25474;
+        B     600.56299;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

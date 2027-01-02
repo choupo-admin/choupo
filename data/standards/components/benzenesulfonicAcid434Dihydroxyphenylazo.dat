@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 4-(3,4-dihydroxyphenylazo)-  (C12H10N2O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid434Dihydroxyphenylazo;
+formula     C12H10N2O5S;
+InChIKey    QYZCERHWWXAYMY-UHFFFAOYSA-N;
+MW          294.281;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2327.3485 -3.1516926 0.0014999831);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

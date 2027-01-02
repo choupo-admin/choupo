@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Bromoquinoline  (C9H6BrN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Bromoquinoline;
+formula     C9H6BrN;
+CAS         5332-25-2;
+InChIKey    IFIHYLCUKYCKRH-UHFFFAOYSA-N;
+MW          208.058;      // g/mol
+Tc          836.10;      // K
+Pc          47.497;      // bar
+omega       0.5198;      // -
+Tb          569.33;      // K
+HvapTb      54387.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3231644  2126.841  -76.7174);
+    Trange        (300.0  589.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1974.3381 -1.6363956 0.00051683085);
+    Trange        (300.0  569.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9988044  0.00132576  0);
+    Trange        (300.0  569.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.563648;
+        B     1841.0142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  569.3;
+    }
+}
+surfaceTension
+{
+    A     0.068701158;
+    B     0;
+    Tc    875.90;
+    n     1.12173;
+    Tmin  300.0;
+    Tmax  569.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.988761 0.79165975 -0.00066009785 2.2011229e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   223395.5;      // J/mol ideal gas
+    s_298     380.580;      // J/(mol K) absolute
+    vaporisation { dH_298 70607.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group C5H3N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group AC2HN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group Br; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-bromanylquinoline" "quinoline, 6-bromo-" "6-bromo-quinoline" "6-bromchinolin" "5332-25-2 6-bromoquinoline" "wt600" "6-bromo-quinolin;quinoline, 6-bromo-" "n527" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

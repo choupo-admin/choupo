@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Bis(acetoacetamido)-3,3'-dimethyl-1,1'-biphenyl  (C22H24N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44BisAcetoacetamido33Dimethyl11Biphenyl;
+formula     C22H24N2O4;
+InChIKey    CRRLDLPBQWRVGN-UHFFFAOYSA-N;
+MW          380.444;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4252823  0.00039382  0);
+    Trange        (490.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

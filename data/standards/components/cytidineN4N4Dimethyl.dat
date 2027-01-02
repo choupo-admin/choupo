@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cytidine, N(4),N(4)-dimethyl-  (C11H17N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cytidineN4N4Dimethyl;
+formula     C11H17N3O5;
+InChIKey    GFCDNWCHLZESES-PEBGCTIMSA-N;
+MW          271.273;      // g/mol
+surfaceTension
+{
+    A     0.20451184;
+    B     0;
+    Tc    1153.85;
+    n     4.11209;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

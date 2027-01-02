@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylhydrazine  (CH6N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylhydrazine;
+formula     CH6N2;
+InChIKey    HDZGCSFEDULWCS-UHFFFAOYSA-N;
+MW          46.073;      // g/mol
+Tc          552.36;      // K
+Pc          64.619;      // bar
+omega       0.3852;      // -
+Tb          356.23;      // K
+HvapTb      37423.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6640829  1408.7099  -53.8209);
+    Trange        (230.0  376.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1305.6501 -1.8321234 0.00095258137);
+    Trange        (230.0  356.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3656374  0.00187407  0);
+    Trange        (230.0  356.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

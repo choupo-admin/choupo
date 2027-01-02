@@ -1326,9 +1326,9 @@
     "databank": [
       {
         "key": "components",
-        "name": "Pure-component property records",
+        "name": "Components, one record each: measured, fitted and predicted properties, each with its origin and confidence",
         "source": "data/standards/components/",
-        "count": 674,
+        "count": 41061,
         "since": "Choupo-2612"
       },
       {
@@ -1391,7 +1391,7 @@
         "key": "parameters.Pitzer",
         "name": "Pitzer (Harvie-Moller-Weare) ion-interaction pairs",
         "source": "data/standards/parameters/Pitzer/",
-        "count": 301,
+        "count": 393,
         "since": "Choupo-2612"
       },
       {
@@ -1433,7 +1433,7 @@
         "key": "parameters.solution",
         "name": "Solution-property parameter records",
         "source": "data/standards/parameters/solution/",
-        "count": 14,
+        "count": 30,
         "since": "Choupo-2612"
       },
       {
@@ -1455,13 +1455,6 @@
         "name": "Plant utility services",
         "source": "data/standards/utilities/",
         "count": 10,
-        "since": "Choupo-2612"
-      },
-      {
-        "key": "groupEstimative",
-        "name": "Choupo's own open group-contribution estimates (Joback / Lee-Kesler), flagged as estimates",
-        "source": "data/groupEstimative/",
-        "count": 28563,
         "since": "Choupo-2612"
       }
     ]

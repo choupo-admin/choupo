@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-biphenyl, 2,2',3,3',4,4',5,6-octachloro-  (C12H2Cl8, CAS 52663-78-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Biphenyl22334456Octachloro;
+formula     C12H2Cl8;
+CAS         52663-78-2;
+InChIKey    JAHJITLFJSDRCG-UHFFFAOYSA-N;
+MW          429.748;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (141.69 0.5644 -0.00031828 5.54e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCl; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 10; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-[2,3,4-tris(chloranyl)phenyl]benzene" "2,2',3,3',4,4',5,6-octachlorobiphenyl" "2,2',3,3',4,4',5,6-octachloro-1,1'-biphenyl" "tetrachloro(tetrachlorophenyl)benzene" "1,1'-biphenyl,2,2',3,3',4,4',5,6-octachloro-" "1,2,3,4,5-pentachloro-6-(2,3,4-trichlorophenyl)benzene" "2,2',3,3',4,4',5,6-octachlorobiphenyl;2,3,4,2',3',4',5',6'-octachlorobiphenyl;2,3,4,5,6,2',3',4'-octachlorobiphenyl;pcb 195;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -35630.0;      // J/mol ideal-gas
+    s_298     628.59;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=102500.0"; }
+}

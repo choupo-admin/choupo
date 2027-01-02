@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      Dichloroethane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  -0.23;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  0.24;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  655;   // +/- 28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -413;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  -0.23;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  0.24;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  655;   // +/- 28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -413;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  0.21;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  -0.06;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  728;   // +/- 41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -469;   // +/- 37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  0.21;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  -0.06;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  728;   // +/- 41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -469;   // +/- 37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  -0.62;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  0.518;   // +/- 0.093 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  591;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -373;   // +/- 20 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ij  -0.62;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.a_ji  0.518;   // +/- 0.093 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ij  591;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.Dichloroethane-nPropylAcetate.b_ji  -373;   // +/- 20 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b0c06e33c03ac6d3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-bubble-acs.jced.8b00434.dat";
+            doi       "10.1021/acs.jced.8b00434";
+            sha256    "cbace68858a4ada5a5ae27901d85bfeabd512a228bad811c3fe6096adc148d46";
+            provenance measured;
+            archiveFile "acs.jced.8b00434.xml";
+            system    "Dichloroethane + nPropylAcetate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/Dichloroethane-nPropylAcetate-HE-j.jct.2008.10.007-b14.dat";
+            doi       "10.1016/j.jct.2008.10.007";
+            sha256    "a48ffb3fbef5a3bafcb7f0f0998775ff0de283f9b163128f594d381dbc8b7d2c";
+            provenance measured;
+            archiveFile "j.jct.2008.10.007.xml";
+            system    "Dichloroethane + nPropylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0537; max 0.9528; n 32; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

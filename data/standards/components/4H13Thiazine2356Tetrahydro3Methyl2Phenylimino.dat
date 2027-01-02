@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-1,3-Thiazine, 2,3,5,6-tetrahydro-3-methyl-2-phenylimino-  (C11H14N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4H13Thiazine2356Tetrahydro3Methyl2Phenylimino;
+formula     C11H14N2S;
+InChIKey    KEFQXDIEUHYWEF-UHFFFAOYSA-N;
+MW          206.307;      // g/mol
+Tc          881.65;      // K
+Pc          28.719;      // bar
+omega       0.5401;      // -
+Tb          627.30;      // K
+HvapTb      63922.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4052929  2281.2516  -108.786);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1462.4808 -1.1825697 0.00036935054);
+    Trange        (200.0  627.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

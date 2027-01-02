@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Oxabicyclo[2.2.1]heptane-2,3-dicarbohydroxamic acid  (C8H12N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Oxabicyclo221Heptane23DicarbohydroxamicAcid;
+formula     C8H12N2O5;
+InChIKey    PYBPGFOEWOQYHO-UHFFFAOYSA-N;
+MW          216.193;      // g/mol
+surfaceTension
+{
+    A     0.14464463;
+    B     0;
+    Tc    1153.85;
+    n     3.1257;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

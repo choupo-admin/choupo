@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methylbicyclo[2,2,1]hept-2-ene  (C8H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylbicyclo221Hept2Ene;
+formula     C8H12;
+CAS         694-92-8;
+InChIKey    HTENSGOZPYEMCG-UHFFFAOYSA-N;
+MW          108.184;      // g/mol
+Tc          606.49;      // K
+Pc          35.431;      // bar
+omega       0.2959;      // -
+Tb          402.43;      // K
+HvapTb      36682.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0207586  1362.5215  -63.0737);
+    Trange        (250.0  422.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1216.605 -1.3138185 0.00054340517);
+    Trange        (250.0  402.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7068576  0.00173018  0);
+    Trange        (250.0  402.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.081059;
+        B     1178.3674;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  402.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.451946;
+        D     -0.00210685;
+        E     0;
+        Tmin  250.0;
+        Tmax  402.4;
+    }
+}
+surfaceTension
+{
+    A     0.069746472;
+    B     0;
+    Tc    619.12;
+    n     1.36543;
+    Tmin  250.0;
+    Tmax  402.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-34.795253 0.64438663 -0.00046020778 1.3774839e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 2; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-2-norbornene" "2-methylnorbornene" "2-norbornene, 2-methyl-" "bicyclo[2.2.1]hept-2-ene, 2-methyl-" "Bicyclo(2.2.1)hept-2-ene, 2-methyl-" "2-Methylbicyclo(2.2.1)heptene" "2-methylbicyclo[2.2.1]heptene" "2-methylnorborn-2-ene" "NSC135006" "DB-217492" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

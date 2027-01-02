@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-amino-2-chloro-  (C2H6ClN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloroethylamine;
+formula     C2H6ClN;
+CAS         689-98-5;
+InChIKey    VKPPFDPXZWFDFA-UHFFFAOYSA-N;
+MW          79.527;      // g/mol
+Tc          579.07;      // K
+Pc          51.757;      // bar
+omega       0.3372;      // -
+Tb          375.70;      // K
+HvapTb      36847.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4030346  1418.0491  -53.2161);
+    Trange        (200.0  395.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1357.3878 -1.2600597 0.00047198253);
+    Trange        (200.0  375.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7483591  0.00108501  0);
+    Trange        (200.0  375.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.187688;
+        B     1273.4679;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.402623;
+        D     -0.0009997;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.7;
+    }
+}
+surfaceTension
+{
+    A     0.065766848;
+    B     0;
+    Tc    579.07;
+    n     0.807185;
+    Tmin  200.0;
+    Tmax  375.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.732458 0.32534807 -0.00019140563 4.285147e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -74113.5;      // J/mol ideal gas
+    s_298     315.470;      // J/(mol K) absolute
+    vaporisation { dH_298 42460.0; }
+}
+groups
+{
+    unifac ( { group CH2NH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylethanamine" "2-chloroethanamine" "ethanamine, 2-chloro-" "ethanamine, 2-chloro-(9ci)" "2-aminoethyl hydrochloride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

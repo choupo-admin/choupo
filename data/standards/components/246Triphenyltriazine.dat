@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-triphenyltriazine  (C21H15N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Triphenyltriazine;
+formula     C21H15N3;
+InChIKey    HBQUOLGAXBYZGR-UHFFFAOYSA-N;
+MW          309.372;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.674988;
+        B     3079.7769;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  540.0;
+        Tmax  570.0;
+    }
+}
+surfaceTension
+{
+    A     0.069230952;
+    B     0;
+    Tc    1153.85;
+    n     2.11312;
+    Tmin  540.0;
+    Tmax  570.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

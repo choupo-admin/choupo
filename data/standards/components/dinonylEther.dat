@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dinonyl ether  (C18H38O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dinonylEther;
+formula     C18H38O;
+CAS         2456-27-1;
+InChIKey    DKZRLCHWDNEKRH-UHFFFAOYSA-N;
+MW          270.501;      // g/mol
+Tc          756.79;      // K
+Pc          11.390;      // bar
+omega       0.8372;      // -
+Tb          604.34;      // K
+HvapTb      58986.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0486069  1937.4975  -125.104);
+    Trange        (200.0  624.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.5306 -0.97047508 0.00033358441);
+    Trange        (200.0  604.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9888745  0.001239  0);
+    Trange        (200.0  604.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.106916;
+        B     1991.7839;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5194936;
+        D     -0.00132037;
+        E     0;
+        Tmin  200.0;
+        Tmax  604.3;
+    }
+}
+surfaceTension
+{
+    A     0.055063163;
+    B     0;
+    Tc    929.75;
+    n     1.76415;
+    Tmin  200.0;
+    Tmax  604.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.075265 2.0047274 -0.001210639 2.8938157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -537332.0;      // J/mol ideal gas
+    s_298     891.040;      // J/(mol K) absolute
+    vaporisation { dH_298 92144.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 16; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-nonoxynonane" "nonane, 1-(nonyloxy)-" "nonane,1,1'-oxybis- (9ci);nonyl ether (6ci,7ci,8ci);di-n-nonyl ether;dinonyl ether;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(C-amino-C-hydroxyiminomethyl)-4-methyl-  (C8H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1CAminoCHydroxyiminomethyl4Methyl;
+formula     C8H10N2O;
+InChIKey    NKJXMLIWSJATEE-UHFFFAOYSA-N;
+MW          150.181;      // g/mol
+Tc          861.74;      // K
+Pc          38.057;      // bar
+omega       0.9863;      // -
+Tb          640.40;      // K
+HvapTb      76032.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7699396  2343.9043  -148.423);
+    Trange        (200.0  660.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1642.8709 -1.7457016 0.0006721955);
+    Trange        (200.0  640.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.330855 0.783687 -0.00053156921 1.3951258e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

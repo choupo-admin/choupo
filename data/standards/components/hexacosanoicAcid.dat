@@ -1,0 +1,91 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexacosanoic acid  (C26H52O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexacosanoicAcid;
+formula     C26H52O2;
+CAS         506-46-7;
+InChIKey    XMHIUKTWLZUKEX-UHFFFAOYSA-N;
+MW          396.700;      // g/mol
+Tm          356.55;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.5924 -1.0067711 0.00032927024);
+    Trange        (356.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4003036  0.00121062  0);
+    Trange        (356.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.966954;
+        B     2996.853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  356.6;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.294329;
+        D     -0.0014868;
+        E     0;
+        Tmin  356.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.073150013;
+    B     0;
+    Tc    1153.85;
+    n     2.776;
+    Tmin  356.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.850186 2.8287731 -0.0017104497 4.0640613e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -927963.5;      // J/mol ideal gas
+    s_298     1233.586;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 24; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 24; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 24; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cerotic acid" "ceric acid" "ceratinic acid" "cerinic acid" "cerylic acid" "hexacosanic acid" "n-hexacosanoic acid" "cerotinic acid" "cerate" "ceratinate" "cerinate" "n-hexacosanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je5009729"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

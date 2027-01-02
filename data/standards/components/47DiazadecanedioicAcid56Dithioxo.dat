@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-Diazadecanedioic acid, 5,6-dithioxo-  (C8H12N2O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        47DiazadecanedioicAcid56Dithioxo;
+formula     C8H12N2O4S2;
+InChIKey    OSVTYGLLKQHSQV-UHFFFAOYSA-N;
+MW          264.314;      // g/mol
+surfaceTension
+{
+    A     0.20096704;
+    B     0;
+    Tc    1153.85;
+    n     3.92451;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -17,6 +17,9 @@ Source csv: bin/curate/refs/obigt_inorganic_cr.csv (fetched from CHNOSZ, public)
 Usage:  python3 bin/curate/import_solid_thermochemistry.py [--emit]
 """
 import csv, os, re, sys
+import sys
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(REPO, "data/standards/components")
@@ -67,7 +70,7 @@ def main():
     emit = "--emit" in sys.argv
     obigt = load_obigt()
     n = 0
-    for fn in sorted(os.listdir(COMP)):
+    for fn in [p.name for p in catalogue.paths()]:
         if not fn.endswith(".dat"): continue
         path = os.path.join(COMP, fn)
         txt = open(path).read()

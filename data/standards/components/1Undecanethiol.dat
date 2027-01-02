@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-undecanethiol  (C11H24S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Undecanethiol;
+formula     C11H24S;
+CAS         5332-52-5;
+InChIKey    CCIDWXHLGNEQSL-UHFFFAOYSA-N;
+MW          188.373;      // g/mol
+Tc          717.54;      // K
+Pc          20.475;      // bar
+omega       0.6145;      // -
+Tb          531.31;      // K
+HvapTb      53000.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3238779  1901.3665  -90.9944);
+    Trange        (280.0  551.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1105.7297 -1.0013816 0.00034416094);
+    Trange        (280.0  531.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5120688  0.00145215  0);
+    Trange        (280.0  531.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.980061;
+        B     1803.9692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  531.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5530256;
+        D     -0.00140497;
+        E     0;
+        Tmin  280.0;
+        Tmax  531.3;
+    }
+}
+surfaceTension
+{
+    A     0.05048475;
+    B     0;
+    Tc    817.40;
+    n     1.31806;
+    Tmin  280.0;
+    Tmax  531.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.064869 1.271197 -0.00076734635 1.8316481e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -231815.5;      // J/mol ideal gas
+    s_298     649.216;      // J/(mol K) absolute
+    vaporisation { dH_298 70533.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecane-1-thiol" "undecyl mercaptan" "1-udt" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

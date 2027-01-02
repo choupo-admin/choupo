@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,6-dimethyl-3-sulpho-  (C7H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine26Dimethyl3Sulpho;
+formula     C7H9NO3S;
+InChIKey    BLFGITBDEIUSLI-UHFFFAOYSA-N;
+MW          187.213;      // g/mol
+Tb          631.96;      // K
+HvapTb      65646.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4254724  2275.1666  -117.188);
+    Trange        (200.0  652.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1823.7189 -1.8707058 0.0007028883);
+    Trange        (200.0  632.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

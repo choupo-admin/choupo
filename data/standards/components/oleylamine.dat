@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oleylamine  (C18H37N, CAS 112-90-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oleylamine;
+formula     C18H37N;
+CAS         112-90-3;
+InChIKey    QGLWBTPVKHMVHM-UHFFFAOYSA-N;
+MW          267.501;      // g/mol
+Tc          861.63;      // K
+Pc          12.425;      // bar
+omega       0.9078;      // -
+Tb          688.13;      // K
+HvapTb      66261.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.165 1.79572 -0.0010826 2.614e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group dCH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadec-9-en-1-amine" "9-octadecen-1-amine" "9-octadecen-1-amine, (e)-" "oleylamine technical grade" "armeen o;armeenod;armeen old-c;arosurf aa 60;corsamine pod-v;genamin ol 100d;kemamine p989;kemamine p 989d;noram o;noram od;oleamine;oleinamine;9-octadecen-1-amine,(9z)-;sk-flot;cis-9-octadecenylamine;90015-00-2;9-octadecen-1-amine,(z)-;9-octadecenylamine, (z)- (8ci);((z)-9-octadecenyl)amine;9-(z)-octadecen-1-amine;adogen 172d;alamine 11;amine ob;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -263840.0;      // J/mol ideal-gas
+    s_298     902.16;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=247350.0"; }
+}

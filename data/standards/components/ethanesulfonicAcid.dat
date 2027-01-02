@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethanesulfonic acid  (C2H6O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanesulfonicAcid;
+formula     C2H6O3S;
+InChIKey    CCIVGXIOQKPBKL-UHFFFAOYSA-N;
+MW          110.127;      // g/mol
+Tb          581.59;      // K
+HvapTb      64415.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7573807  2269.8149  -103.905);
+    Trange        (260.0  601.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1807.28 -1.716741 0.00060728965);
+    Trange        (260.0  581.6);
+}
+surfaceTension
+{
+    A     0.071187257;
+    B     0;
+    Tc    894.76;
+    n     1.04066;
+    Tmin  260.0;
+    Tmax  581.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

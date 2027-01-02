@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-dimethyl-2-butanol  (C6H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pinacolylAlcohol;
+formula     C6H14O;
+CAS         464-07-3;
+InChIKey    DFOXKPDFWGNLJU-UHFFFAOYSA-N;
+MW          102.177;      // g/mol
+Tc          560.06;      // K
+Pc          35.643;      // bar
+omega       0.6161;      // -
+Tb          396.88;      // K
+HvapTb      41491.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3554181  1375.0537  -80.7508);
+    Trange        (280.0  416.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1135.7396 -1.1988206 0.00048338854);
+    Trange        (280.0  396.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6917913  0.00296745  0);
+    Trange        (280.0  396.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.716804;
+        D     -0.0013282;
+        E     0;
+        Tmin  280.0;
+        Tmax  396.9;
+    }
+}
+surfaceTension
+{
+    A     0.045667795;
+    B     0;
+    Tc    610.58;
+    n     1.01754;
+    Tmin  280.0;
+    Tmax  396.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.417822 0.712735 -0.00042709192 1.0170489e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -347349.0;      // J/mol ideal gas
+    s_298     395.764;      // J/(mol K) absolute
+    vaporisation { dH_298 49513.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethylbutan-2-ol" "3,3-dimethyl-2-butanol" "tert-butyl methyl carbinol" "2,2-dimethyl-3-butanol" "2-butanol, 3,3-dimethyl-" "(s)-3,3-dimethyl-2-butanol" "3,3-dimethylbutane-2-ol" "2-butanol, 3,3-dimethyl-, (s)-" "pinacoline alcohol" "2-butanol,3,3-dimethyl-" "tert-butyl methylcarbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

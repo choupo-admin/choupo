@@ -585,6 +585,9 @@ const ExcessPropertiesTool = lazy(() =>
 const TwoElectrolyteRulersTool = lazy(() =>
   import("./methods/TwoElectrolyteRulersTool.js")
     .then((m) => ({ default: m.TwoElectrolyteRulersTool })));
+const KineticTheoryTool = lazy(() =>
+  import("./methods/KineticTheoryTool.js")
+    .then((m) => ({ default: m.KineticTheoryTool })));
 const HeatOfReactionTool = lazy(() =>
   import("./methods/HeatOfReactionTool.js")
     .then((m) => ({ default: m.HeatOfReactionTool })));
@@ -830,7 +833,7 @@ export function MethodsWorkspace() {
         {/* C719 S2: "Back to ..." while a concept link or a "continue to" has left a chapter. */}
         <ReturnLine />
         {/* THE ORIGIN LEGEND (DEV.md 4c C112, points 15 and 18), drawn here
-            once for every tool: which of the four origins this page's numbers
+            once for every tool: which of the five origins this page's numbers
             have -- read from the tool's own registry entry -- and what each
             word means.  Every result panel inside the tool carries its own
             OriginMark; tests/methodOrigins.test.ts holds the two together. */}
@@ -1002,6 +1005,7 @@ export function MethodsWorkspace() {
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "calorimetry" ? <CalorimetryTool />
               : tool === "heat-of-reaction" ? <HeatOfReactionTool />
+              : tool === "kinetic-theory" ? <KineticTheoryTool />
               : tool === "excess-properties" ? <ExcessPropertiesTool />
               : tool === "electrolyte-property-ledger" ? <ElectrolytePropertyLedgerTool />
               : tool === "two-electrolyte-rulers" ? <TwoElectrolyteRulersTool />

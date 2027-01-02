@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraallylsilane  (C12H20Si, CAS 1112-66-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraallylsilane;
+formula     C12H20Si;
+CAS         1112-66-9;
+InChIKey    AKRQMTFHUVDMIL-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          192.377;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2=CH; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 4; } { group dCH2; count 4; } { group dCH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakis(prop-2-enyl)silane" "silane, tetraallyl-" "tetra(2-propenyl)silane" "silane, tetra-2-propenyl-" "silane,tetra-2-propen-1-yl-" "tetrakis(prop-2-en-1-yl)silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

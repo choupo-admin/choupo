@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Fluoronaphthalene  (C10H7F)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoronaphthalene;
+formula     C10H7F;
+CAS         323-09-1;
+InChIKey    BAGQBTMEEISJLK-UHFFFAOYSA-N;
+MW          146.164;      // g/mol
+Tc          718.13;      // K
+Pc          36.202;      // bar
+omega       0.4015;      // -
+Tb          487.67;      // K
+HvapTb      45577.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.215369  1770.3127  -67.1367);
+    Trange        (340.0  507.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1536.6296 -1.4185512 0.00049321785);
+    Trange        (340.0  487.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.909195  0.0014021  0);
+    Trange        (340.0  487.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.06646;
+        B     1429.3271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  487.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.895856;
+        D     -0.00057975;
+        E     0;
+        Tmin  340.0;
+        Tmax  487.7;
+    }
+}
+surfaceTension
+{
+    A     0.059955367;
+    B     0;
+    Tc    750.27;
+    n     1.00215;
+    Tmin  340.0;
+    Tmax  487.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-64.268618 0.92242867 -0.00078404155 2.7051628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -44110.5;      // J/mol ideal gas
+    s_298     360.023;      // J/(mol K) absolute
+    vaporisation { dH_298 56657.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-fluoranylnaphthalene" "naphthalene, 2-fluoro-" ".beta.-fluoronaphthalene" "2-fluoro-naphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

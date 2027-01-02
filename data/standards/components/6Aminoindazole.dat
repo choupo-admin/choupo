@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-aminoindazole  (C7H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Aminoindazole;
+formula     C7H7N3;
+InChIKey    KEJFADGISRFLFO-UHFFFAOYSA-N;
+MW          133.154;      // g/mol
+Tc          1033.63;      // K
+Pc          58.539;      // bar
+omega       0.6456;      // -
+Tb          709.57;      // K
+HvapTb      69157.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1037223  2340.7196  -138.388);
+    Trange        (470.0  729.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1711269  0.00138556  0);
+    Trange        (470.0  709.6);
+}
+surfaceTension
+{
+    A     0.076496501;
+    B     0;
+    Tc    1091.65;
+    n     1.57724;
+    Tmin  470.0;
+    Tmax  709.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

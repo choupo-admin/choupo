@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl ethyl succinate  (C7H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcidEthylMethylEster;
+formula     C7H12O4;
+CAS         627-73-6;
+InChIKey    HXXRQBBSGZDQNP-UHFFFAOYSA-N;
+MW          160.169;      // g/mol
+Tc          660.22;      // K
+Pc          28.293;      // bar
+omega       0.6550;      // -
+Tb          479.30;      // K
+HvapTb      51658.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8130898  1967.5771  -70.0137);
+    Trange        (260.0  499.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1431.6475 -1.3464811 0.00048617437);
+    Trange        (260.0  479.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2801732  0.00134985  0);
+    Trange        (260.0  479.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.269857;
+        B     1867.5365;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  479.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4816548;
+        D     -0.00135951;
+        E     0;
+        Tmin  260.0;
+        Tmax  479.3;
+    }
+}
+surfaceTension
+{
+    A     0.059738043;
+    B     0;
+    Tc    737.38;
+    n     1.16511;
+    Tmin  260.0;
+    Tmax  479.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.782049 0.70085636 -0.00039479217 7.6444551e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -810531.0;      // J/mol ideal gas
+    s_298     539.113;      // J/(mol K) absolute
+    vaporisation { dH_298 64889.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "o4-ethyl o1-methyl butanedioate" "ethyl methyl ester of butanedioic acid" "butanedioic acid, 1-ethyl 4-methyl ester" "4-o-ethyl 1-o-methyl butanedioate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

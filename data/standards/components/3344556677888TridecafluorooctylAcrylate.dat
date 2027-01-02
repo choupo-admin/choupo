@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl acrylate  (C11H7F13O2, CAS 17527-29-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3344556677888TridecafluorooctylAcrylate;
+formula     C11H7F13O2;
+CAS         17527-29-6;
+InChIKey    VPKQPPJQTZJZDB-UHFFFAOYSA-N;
+MW          418.1542;      // g/mol
+Tc          610.76;      // K
+Pc          13.738;      // bar
+omega       0.7775;      // -
+Tb          477.31;      // K
+HvapTb      28420.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.348 1.8822 -0.0017469 5.842e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 13; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,4,4,5,5,6,6,7,7,8,8,8-tridecakis(fluoranyl)octyl prop-2-enoate" "2-propenoic acid, 3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl ester" "1h,1h,2h,2h-perfluorooctyl acrylate" "1,1,2,2-tetrahydroperfluorooctyl acrylate" "3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl prop-2-enoate" "2-(perfluorohexyl)ethyl acrylate" "2-(perfluorohex-1-yl)ethyl acrylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3064150.0;      // J/mol ideal-gas
+    s_298     810.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2696280.0"; }
+}

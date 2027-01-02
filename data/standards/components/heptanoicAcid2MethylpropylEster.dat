@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isobutyl heptanoate  (C11H22O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptanoicAcid2MethylpropylEster;
+formula     C11H22O2;
+CAS         7779-80-8;
+InChIKey    HXJOYVPESRRCDB-UHFFFAOYSA-N;
+MW          186.295;      // g/mol
+Tc          654.40;      // K
+Pc          19.561;      // bar
+omega       0.6585;      // -
+Tb          489.50;      // K
+HvapTb      48551.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3206785  1759.143  -81.8118);
+    Trange        (200.0  509.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1153.6355 -1.0980935 0.0004056252);
+    Trange        (200.0  489.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5082286  0.00132178  0);
+    Trange        (200.0  489.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.619556;
+        B     1545.2826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  489.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5170808;
+        D     -0.00167911;
+        E     0;
+        Tmin  200.0;
+        Tmax  489.5;
+    }
+}
+surfaceTension
+{
+    A     0.057945406;
+    B     0;
+    Tc    753.07;
+    n     1.57862;
+    Tmin  200.0;
+    Tmax  489.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.042478 1.1942751 -0.00071921007 1.6897385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -589241.0;      // J/mol ideal gas
+    s_298     631.631;      // J/(mol K) absolute
+    vaporisation { dH_298 61960.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpropyl heptanoate" "isobutyl heptanoate" "isobutyl heptoate" "isobutyl heptylate" "2-methyl-1-propyl heptanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

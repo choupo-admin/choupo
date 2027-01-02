@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dicyanoimidazole  (C5H2N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        45Dicyanoimidazole;
+formula     C5H2N4;
+InChIKey    XGDRLCRGKUCBQL-UHFFFAOYSA-N;
+MW          118.099;      // g/mol
+Tc          880.01;      // K
+Pc          46.466;      // bar
+omega       0.7605;      // -
+Tb          625.84;      // K
+HvapTb      60063.2;      // J/mol
+Tm          449.00;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2135749  2210.5318  -100.511);
+    Trange        (449.0  645.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8648552  0.00161029  0);
+    Trange        (449.0  625.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2011.08.017"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

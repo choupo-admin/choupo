@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2-carbethoxyethyl)triethoxysilane  (C11H24O5Si, CAS 6439-39-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2CarbethoxyethylTriethoxysilane;
+formula     C11H24O5Si;
+CAS         6439-39-0;
+InChIKey    FSTSIHBJBSLSQV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          264.393;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH2COO; count 1; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-triethoxysilylpropanoate" "triethoxy(2-ethoxycarbonylethyl) silane" "silane, ((2-ethoxycarbonyl)ethyl)triethoxy-" "propionic acid, 3-(triethoxysilyl)-, ethyl ester" "3-(triethoxysilyl)propanoic acid, ethyl ester" "ethyl 3-(triethoxysilyl)propanoate" "triethoxy (2-ethoxycarbonylethyl) silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

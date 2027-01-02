@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-2,2,2-trifluoroethane  (C2H2ClF3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro111Trifluoroethane;
+formula     C2H2ClF3;
+CAS         75-88-7;
+InChIKey    CYXIKYKBLDZZNW-UHFFFAOYSA-N;
+MW          118.4832;      // g/mol
+Tc          431.99;      // K
+Pc          40.934;      // bar
+omega       0.2462;      // -
+Tb          279.13;      // K
+HvapTb      25603.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.224609  1036.9545  -33.3422);
+    Trange        (200.0  299.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2659.5926 -5.829562 0.0044696944);
+    Trange        (200.0  279.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4674096  0.00161141  0);
+    Trange        (200.0  279.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.94907;
+        B     879.19983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  279.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.465846;
+        D     -0.0034274;
+        E     0;
+        Tmin  200.0;
+        Tmax  279.1;
+    }
+}
+surfaceTension
+{
+    A     0.28973116;
+    B     0;
+    Tc    431.99;
+    n     2.77788;
+    Tmin  200.0;
+    Tmax  279.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.761 0.3618 -0.0003264 1.103e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -697430.0;      // J/mol ideal-gas
+    s_298     323.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2Cl; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-1,1,1-tris(fluoranyl)ethane" "chlorotrifluoroethane" "ethane, 2-chloro-1,1,1-trifluoro-" "hcfc-133a" "genetron 133a" "forane 133a" "2,2,2-trifluoroethyl chloride" "freon 133a" "hcfc 133a" "cfc 133a" "2,2,2-trifluorochloroethane" "f 133a" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-627560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

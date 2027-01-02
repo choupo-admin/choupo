@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyl(dimethyl)(octadecyloxy)silane  (C24H52OSi, CAS 65598-00-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylDimethylOctadecyloxySilane;
+formula     C24H52OSi;
+CAS         65598-00-7;
+InChIKey    FLXIDOPWVJYZFM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          384.764;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 16; } { group C; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 17; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tert-butyl-dimethyl-octadecoxy-silane" "silane, (1,1-dimethylethyl)dimethyl(octadecyloxy)-" "tert-butyl-dimethyl-octadecoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

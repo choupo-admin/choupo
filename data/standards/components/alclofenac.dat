@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Alclofenac  (C11H11ClO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alclofenac;
+formula     C11H11ClO3;
+CAS         22131-79-9;
+InChIKey    ARHWPKZXBHOEEE-UHFFFAOYSA-N;
+MW          226.656;      // g/mol
+Tc          838.66;      // K
+Pc          27.818;      // bar
+omega       0.9505;      // -
+Tb          634.02;      // K
+HvapTb      71155.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6862332  2369.3915  -127.798);
+    Trange        (200.0  654.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1612.689 -1.4681419 0.00050264356);
+    Trange        (200.0  634.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4965252  0.0014491  0);
+    Trange        (200.0  634.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.592399;
+        B     3493.4375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  634.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7016526;
+        D     -0.00053527;
+        E     0;
+        Tmin  200.0;
+        Tmax  634.0;
+    }
+}
+surfaceTension
+{
+    A     0.070352864;
+    B     0;
+    Tc    975.42;
+    n     1.4778;
+    Tmin  200.0;
+    Tmax  634.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.371665 1.083156 -0.00077213472 2.1972108e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -403229.5;      // J/mol ideal gas
+    s_298     597.306;      // J/(mol K) absolute
+    vaporisation { dH_298 106375.0; }
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(3-chloranyl-4-prop-2-enoxy-phenyl)ethanoic acid" "prinalgin" "mervan" "alclofenaco" "alclofenacum" "allopydin" "medifenac" "neosten" "neoston" "reufenac" "zumaril" "alclophenac" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

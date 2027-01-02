@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6,10,14-tetraazapentadecane  (C13H32N4, CAS 123-67-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        661014Tetraazapentadecane;
+formula     C13H32N4;
+CAS         123-67-1;
+InChIKey    XRTKMBBIDHUQNP-UHFFFAOYSA-N;
+MW          244.427;      // g/mol
+Tc          787.50;      // K
+Pc          16.742;      // bar
+omega       1.0291;      // -
+Tb          622.26;      // K
+HvapTb      61490.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.731 1.63908 -0.0010058 2.393e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH3NH; count 2; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH3NH; count 2; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 9; } { group NH; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n'-dimethyl-n'-[3-[methyl-[3-(methylamino)propyl]amino]propyl]propane-1,3-diamine" "6,10-dimethyl-2,6,10,14-tetraazapentadecane" "2,6,10,14-tetraazapentadecane, 6,10-dimethyl-" "n,n'-dimethyl-n,n'-bis(3-methylaminopropyl)trimethylenediamine" "n,n'-dimethyl-n,n'-bis(3-methylaminopropyl)trimeth" "1,3-propanediamine, n,n'-dimethyl-n,n'-bis(3-(methylamino)propyl)-" "1,3-propanediamine, n,n'-dimethyl-n,n'-bis[3-(methylamino)propyl]-" "1,3-propanediamine, n1,n3-dimethyl-n1,n3-bis(3-(methylamino)propyl)-" "1,3-propanediamine, n1,n3-dimethyl-n1,n3-bis[3-(methylamino)propyl]-" "2,10,14-tetraazapentadecane, 6,10-dimethyl-" "2,6,10,14-tetraazapentadecane, 6,10-dimethyl- (8ci)(9ci)" "n1,n1'-(propane-1,3-diyl)bis(n1,n3-dimethylpropane-1,3-diamine)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69650.0;      // J/mol ideal-gas
+    s_298     775.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=458920.0"; }
+}

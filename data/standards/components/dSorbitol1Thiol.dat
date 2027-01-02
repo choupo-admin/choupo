@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Sorbitol, 1-thiol-  (C6H14O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dSorbitol1Thiol;
+formula     C6H14O5S;
+InChIKey    DYIOSHGVFJTOAR-JGWLITMVSA-N;
+MW          198.233;      // g/mol
+surfaceTension
+{
+    A     0.20735623;
+    B     0;
+    Tc    1153.85;
+    n     3.45326;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (59.174015 0.72861194 -0.0002906322 -1.4118526e-11);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

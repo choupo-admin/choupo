@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(1s,6r)-2,2,6-trimethylcyclohexyl]ethanone  (C11H20O, CAS 52842-33-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11s6r226TrimethylcyclohexylEthanone;
+formula     C11H20O;
+CAS         52842-33-8;
+InChIKey    LGEFCQRTSXYJAD-PSASIEDQSA-N;
+MW          168.28;      // g/mol
+Tc          728.01;      // K
+Pc          24.338;      // bar
+omega       0.4390;      // -
+Tb          515.60;      // K
+HvapTb      45486.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.47 1.38188 -0.0010587 3.6186e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group C; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH3CO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethanone, 1-((1r,6s)-2,2,6-trimethylcyclohexyl)-, rel-" "trans-1-(2,2,6-trimethylcyclohexyl)ethanone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354070.0;      // J/mol ideal-gas
+    s_298     565.48;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-83640.0"; }
+}

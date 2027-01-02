@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylaniline-m-sulfonic acid  (C10H15NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylanilineMSulfonicAcid;
+formula     C10H15NO3S;
+InChIKey    TYXZQVMCGZKDEK-UHFFFAOYSA-N;
+MW          229.294;      // g/mol
+Tb          662.26;      // K
+HvapTb      69752.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4001956  2324.7054  -133.258);
+    Trange        (550.0  682.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

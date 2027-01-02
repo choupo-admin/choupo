@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzenediol  (C6H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        catechol;
+formula     C6H6O2;
+CAS         120-80-9;
+InChIKey    YCIMNLLNPGFGHC-UHFFFAOYSA-N;
+MW          110.112;      // g/mol
+Tc          769.47;      // K
+Pc          75.614;      // bar
+omega       0.6734;      // -
+Tb          521.39;      // K
+HvapTb      60787.6;      // J/mol
+Tm          378.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9193986  2067.1887  -100.693);
+    Trange        (378.1  541.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1538.7126 -1.3274522 0.00042991173);
+    Trange        (378.1  521.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7392676  0.00204121  0);
+    Trange        (378.1  521.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.727375;
+        D     -0.0001772;
+        E     0;
+        Tmin  378.1;
+        Tmax  521.4;
+    }
+}
+surfaceTension
+{
+    A     0.052106723;
+    B     0;
+    Tc    802.14;
+    n     0.470844;
+    Tmin  378.1;
+    Tmax  521.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.61 0.8636 -0.00091356 3.768e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273790.0;      // J/mol ideal-gas
+    s_298     342.4;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,2-diol" "pyrocatechol" "1,2-benzenediol" "1,2-dihydroxybenzene" "pyrocatechin" "2-hydroxyphenol" "o-benzenediol" "o-dihydroxybenzene" "pyrocatechine" "o-dioxybenzene" "o-hydroquinone" "o-hydroxyphenol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2017.05.009 doi:10.1016/j.jct.2013.10.032 doi:10.1016/j.tca.2008.02.016 doi:10.1021/acs.jced.6b00280 doi:10.1021/je5005559"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2008.02.016 doi:10.1021/je0602465"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-187560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

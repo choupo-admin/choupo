@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl botryodiplodin  (C8H14O3, CAS 81910-05-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylBotryodiplodin;
+formula     C8H14O3;
+CAS         81910-05-6;
+InChIKey    WARLUHIUVCVFPU-UHFFFAOYSA-N;
+MW          158.197;      // g/mol
+Tc          694.11;      // K
+Pc          29.698;      // bar
+omega       0.5323;      // -
+Tb          491.82;      // K
+HvapTb      46707.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.81 0.74836 -0.0002844 -5.44e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 3; } { group CH3CO; count 1; } { group CH3O; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group O; count 1; } { group O_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(4-methoxy-3-methyl-oxolan-2-yl)ethanone" "2-methoxy-3-methyl-4-acetyltetrahydrofuran" "2-acetyl-4-methoxy-3-methyl-tetrahydrofuran" "tetrahydro-2-acetyl-4-methoxy-3-methylfuran" "furan, tetrahydro-2-acetyl-4-methoxy-3-methyl-" "1-(4-methoxy-3-methyloxolan-2-yl)ethanone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -565450.0;      // J/mol ideal-gas
+    s_298     319.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-282430.0"; }
+}

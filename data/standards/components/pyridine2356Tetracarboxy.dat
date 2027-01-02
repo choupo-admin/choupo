@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,3,5,6-tetracarboxy-  (C9H5NO8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2356Tetracarboxy;
+formula     C9H5NO8;
+InChIKey    JRDBISOHUUQXHE-UHFFFAOYSA-N;
+MW          255.138;      // g/mol
+surfaceTension
+{
+    A     0.28211439;
+    B     0;
+    Tc    1153.85;
+    n     4.44426;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

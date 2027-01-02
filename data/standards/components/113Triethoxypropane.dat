@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,3-triethoxypropane  (C9H20O3, CAS 7789-92-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        113Triethoxypropane;
+formula     C9H20O3;
+CAS         7789-92-6;
+InChIKey    LGICWIVABSMSDK-UHFFFAOYSA-N;
+MW          176.256;      // g/mol
+Tc          639.14;      // K
+Pc          22.145;      // bar
+omega       0.6444;      // -
+Tb          472.34;      // K
+HvapTb      42470.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.525 0.67516 -0.000136 -6.9e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethoxypropionaldehyde diethyl acetal" "propane, 1,1,3-triethoxy-" "3-ethoxypropanal diethyl acetal" "1,3,3-triethoxypropane" ".beta.-ethoxypropionaldehyde diethyl acetal" "3-ethoxypropionaldehydediethylacetal" "propane, 1,3,3-triethoxy-" "beta-ethoxypropionaldehyde diethyl acetal" "1,3-triethoxypropane" "propane,3,3-triethoxy-" "1,1,3-triethoxy-propane" "propionaldehyde, 3-ethoxy-, diethyl acetal" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -631030.0;      // J/mol ideal-gas
+    s_298     530.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-292540.0"; }
+}

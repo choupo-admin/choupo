@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycine, glycylglycylglycyl-, ethyl ester  (C10H18N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineGlycylglycylglycylEthylEster;
+formula     C10H18N4O5;
+InChIKey    DXECASJWYMMPEY-UHFFFAOYSA-N;
+MW          274.277;      // g/mol
+Tc          523.08;      // K
+Pc          28.054;      // bar
+omega       1.7117;      // -
+Tb          422.13;      // K
+HvapTb      17993.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.1304445  855.94215  -19.2824);
+    Trange        (200.0  442.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

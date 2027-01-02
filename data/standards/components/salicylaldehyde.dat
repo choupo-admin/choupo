@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxybenzaldehyde  (C7H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salicylaldehyde;
+formula     C7H6O2;
+CAS         90-02-8;
+InChIKey    SMQUZDBALVYZAC-UHFFFAOYSA-N;
+MW          122.123;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          680.91;      // K
+Pc          56.026;      // bar
+omega       0.6385;      // -
+Tb          468.32;      // K
+HvapTb      45368.8;      // J/mol
+Tm          272.30;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3974239  1785.0186  -61.8671);
+    Trange        (272.3  488.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1489.1793 -1.2117493 0.00038936554);
+    Trange        (272.3  468.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7868295  0.00176785  0);
+    Trange        (272.3  468.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.448942;
+        B     1617.252;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  272.3;
+        Tmax  468.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7383706;
+        D     -0.00037572;
+        E     0;
+        Tmin  272.3;
+        Tmax  468.3;
+    }
+}
+surfaceTension
+{
+    A     0.059553957;
+    B     0;
+    Tc    720.49;
+    n     0.710502;
+    Tmin  272.3;
+    Tmax  468.3;
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylbenzaldehyde" "2-hydroxybenzaldehyde" "benzaldehyde, 2-hydroxy-" "o-hydroxybenzaldehyde" "salicylal" "2-formylphenol" "o-formylphenol" "salicylic aldehyde" "salicyladehyde" "2-hydroxy-benzaldehyde" "salicylaldehyd" "salizylaldehyd" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00227"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/acs.jced.7b00227"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2019.04.002"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

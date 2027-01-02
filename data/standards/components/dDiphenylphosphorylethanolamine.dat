@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Diphenylphosphorylethanolamine  (C14H16NO2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dDiphenylphosphorylethanolamine;
+formula     C14H16NO2P;
+InChIKey    PBVWPFPRYIFFKN-UHFFFAOYSA-N;
+MW          261.261;      // g/mol
+Tb          703.85;      // K
+HvapTb      66060.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9924869  2281.9751  -131.465);
+    Trange        (200.0  723.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1589.2388 -1.5533612 0.00055130227);
+    Trange        (200.0  703.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7289668  0.00125789  0);
+    Trange        (200.0  703.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8771766;
+        D     -5.052e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  703.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Dithiobisbenzoic acid  (C14H10O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DithiobisbenzoicAcid;
+formula     C14H10O4S2;
+InChIKey    LBEMXJWGHIEXRA-UHFFFAOYSA-N;
+MW          306.350;      // g/mol
+surfaceTension
+{
+    A     0.076766187;
+    B     0;
+    Tc    1153.85;
+    n     2.13032;
+    Tmin  570.0;
+    Tmax  600.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -480665.0;      // J/mol ideal gas
+    s_298     582.639;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

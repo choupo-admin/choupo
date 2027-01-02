@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetyl dihydrogen phosphate  (C2H5O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetylDihydrogenPhosphate;
+formula     C2H5O5P;
+InChIKey    LIPOUNRJVLNBCD-UHFFFAOYSA-N;
+MW          140.031;      // g/mol
+Tb          561.73;      // K
+HvapTb      60394.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6454348  2153.277  -97.6371);
+    Trange        (200.0  581.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (55.863357 0.09797683 5.6472928e-05 -6.5550096e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

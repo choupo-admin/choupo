@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 3,3-dimethyl-  (C7H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dimethylpiperidine;
+formula     C7H15N;
+CAS         1193-12-0;
+InChIKey    CDODDZJCEADUQQ-UHFFFAOYSA-N;
+MW          113.204;      // g/mol
+Tc          608.85;      // K
+Pc          38.340;      // bar
+omega       0.2975;      // -
+Tb          401.30;      // K
+HvapTb      36784.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.861627  1246.1888  -78.1124);
+    Trange        (200.0  421.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1166.17 -1.2581934 0.00052832401);
+    Trange        (200.0  401.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8948278  0.00180482  0);
+    Trange        (200.0  401.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.503826;
+        B     1420.875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  401.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6511086;
+        D     -0.00160492;
+        E     0;
+        Tmin  200.0;
+        Tmax  401.3;
+    }
+}
+surfaceTension
+{
+    A     0.061082992;
+    B     0;
+    Tc    617.39;
+    n     1.2435;
+    Tmin  200.0;
+    Tmax  401.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -102187.5;      // J/mol ideal gas
+    s_298     383.014;      // J/(mol K) absolute
+    vaporisation { dH_298 45100.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-102.15 1.06944 -0.00091 3.468e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidine, 3,3-dimethyl-" "3,3-dimethyl-piperidine" "3,3-dimethyl piperidine" "piperidine, 3,3-dimethyl-;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3-(triethoxysilyl)propyl)amine  (C18H43NO6Si2, CAS 13497-18-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis3TriethoxysilylPropylAmine;
+formula     C18H43NO6Si2;
+CAS         13497-18-2;
+InChIKey    RWLDCNACDPTRMY-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          425.713;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 5; } { group CH2O; count 6; } { group CH2NH; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 12; } { group O; count 6; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-triethoxysilyl-n-(3-triethoxysilylpropyl)propan-1-amine" "bis[3-(triethoxysilyl)propyl]amine" "1-propanamine, 3-(triethoxysilyl)-n-[3-(triethoxysilyl)propyl]-" "bis(triethoxysilylpropyl)amine" "1-propanamine, 3-(triethoxysilyl)-n-(3-(triethoxysilyl)propyl)-" "bis(3-triethoxysilylpropyl)amine" "3-triethoxysilyl-n-(3-triethoxysilylpropyl)-1-propanamine" "1-propanamine,3-(triethoxysilyl)-n-[3-(triethoxysilyl)propyl]-" "3,13-dioxa-8-aza-4,12-disilapentadecane,4,4,12,12-tetraethoxy- (6ci,8ci);silane, [iminobis(trimethylene)]bis[triethoxy-(8ci);3,3'-bis(triethoxysilyl)propylamine;bis(3-methoxysilylpropyl)amine;bis(triethoxysilylpropyl)amine;dynasylan1122;g 402;g 402 (coupling agent);si 252;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

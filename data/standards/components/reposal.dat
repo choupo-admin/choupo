@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Reposal  (C14H18N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        reposal;
+formula     C14H18N2O3;
+InChIKey    MKELYWOVSPVORM-UHFFFAOYSA-N;
+MW          262.309;      // g/mol
+Tc          990.17;      // K
+Pc          29.992;      // bar
+omega       0.9926;      // -
+Tb          748.27;      // K
+HvapTb      69027.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8714655  2320.6577  -147.956);
+    Trange        (200.0  768.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

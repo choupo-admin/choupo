@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Cyanobutanoic acid  (C5H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4CyanobutanoicAcid;
+formula     C5H7NO2;
+CAS         39201-33-7;
+InChIKey    YXBVMSQDRLXPQV-UHFFFAOYSA-N;
+MW          113.116;      // g/mol
+Tc          795.65;      // K
+Pc          37.454;      // bar
+omega       0.8222;      // -
+Tb          579.66;      // K
+HvapTb      67498.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.910023  2292.2707  -112.265);
+    Trange        (320.0  599.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1512.0363 -1.3961545 0.00047637579);
+    Trange        (320.0  579.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7639884  0.00204431  0);
+    Trange        (320.0  579.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.59967;
+        B     2333.7366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  579.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.366096;
+        D     -0.0011124;
+        E     0;
+        Tmin  320.0;
+        Tmax  579.7;
+    }
+}
+surfaceTension
+{
+    A     0.060657944;
+    B     0;
+    Tc    891.79;
+    n     0.879927;
+    Tmin  320.0;
+    Tmax  579.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.3296064 0.53839966 -0.00034166861 8.0511448e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -326693.0;      // J/mol ideal gas
+    s_298     423.117;      // J/(mol K) absolute
+    vaporisation { dH_298 84295.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2CN; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2CN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group COOH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-cyanobutanoicacid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

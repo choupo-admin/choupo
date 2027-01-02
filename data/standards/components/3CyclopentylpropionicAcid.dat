@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclopentanepropanoic acid  (C8H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3CyclopentylpropionicAcid;
+formula     C8H14O2;
+CAS         140-77-2;
+InChIKey    ZRPLANDPDWYOMZ-UHFFFAOYSA-N;
+MW          142.198;      // g/mol
+Tc          728.62;      // K
+Pc          33.920;      // bar
+omega       0.6788;      // -
+Tb          523.58;      // K
+HvapTb      58976.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8876582  2120.8975  -89.1418);
+    Trange        (200.0  543.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1294.2245 -1.0312904 0.00032686019);
+    Trange        (200.0  523.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9419316  0.00205288  0);
+    Trange        (200.0  523.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.708147;
+        B     2438.3406;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.600552;
+        D     -0.0012132;
+        E     0;
+        Tmin  200.0;
+        Tmax  523.6;
+    }
+}
+surfaceTension
+{
+    A     0.055284473;
+    B     0;
+    Tc    805.51;
+    n     1.09733;
+    Tmin  200.0;
+    Tmax  523.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.715339 0.73972689 -0.00046530306 1.1595219e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -496680.0;      // J/mol ideal gas
+    s_298     481.790;      // J/(mol K) absolute
+    vaporisation { dH_298 79273.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-cyclopentylpropanoic acid" "cyclopentanepropionic acid" "cyclopentanepropanoic acid" "cyclopentylpropionic acid" "cypionic acid" "3-cylcopentylpropanoic acid" "3-cyclopentylpropionicacid" "propionic acid, 3-cyclopentyl-" "cipionate" "cypionate" "3-cyclopentyl-propionic acid" "3-(cyclopentyl)propanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

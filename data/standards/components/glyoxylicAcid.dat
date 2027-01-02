@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-oxo-  (C2H2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glyoxylicAcid;
+formula     C2H2O3;
+CAS         298-12-4;
+InChIKey    HHLFWLYXYJOTON-UHFFFAOYSA-N;
+MW          74.035;      // g/mol
+Tc          664.72;      // K
+Pc          64.308;      // bar
+omega       0.6564;      // -
+Tb          454.15;      // K
+HvapTb      48132.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.738729  1837.7536  -65.8666);
+    Trange        (380.0  474.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1760.7343 -1.5482812 0.00051737185);
+    Trange        (380.0  454.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3682469  0.00161454  0);
+    Trange        (380.0  454.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4776554;
+        D     -0.00058208;
+        E     0;
+        Tmin  380.0;
+        Tmax  454.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.647227 0.16676579 -9.4986753e-05 1.525269e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -495747.5;      // J/mol ideal gas
+    s_298     320.070;      // J/(mol K) absolute
+    vaporisation { dH_298 58484.0; }
+}
+groups
+{
+    unifac ( { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group OdCH_al; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxaldehydic acid" "oxoacetic acid" "oxoethanoic acid" "formylformic acid" "acetic acid, oxo-" "glyoxalic acid" "oxalaldehydic acid" "glyoxylate" "alpha-ketoacetic acid" "glyoxalate" "formic acid, formyl-" "2-oxoacetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

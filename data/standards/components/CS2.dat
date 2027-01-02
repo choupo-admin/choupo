@@ -19,6 +19,7 @@
 
 name           CS2;
 formula        CS2;
+InChIKey    QGJOPFRUJISHPQ-UHFFFAOYSA-N;
 CAS            75-15-0;
 
 MW             76.131;       // kg/kmol
@@ -58,6 +59,7 @@ uniquac
 groups
 {
     unifac ( { group CS2; count 1; } );   // added from data/groupEstimative (UNIFAC decomposition; vocab-checked vs groups.dat)
+    unifacDortmund ( { group CS2; count 1; } );   // the molecule is one group of the table
 }
 
 cosmo

@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Hydroxymethyl)-1,4-benzenediol  (C7H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gentisylAlcohol;
+formula     C7H8O3;
+CAS         495-08-9;
+InChIKey    PUZSUVGRVHEUQO-UHFFFAOYSA-N;
+MW          140.138;      // g/mol
+Tc          829.98;      // K
+Pc          73.176;      // bar
+omega       1.3334;      // -
+Tb          615.62;      // K
+HvapTb      73271.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8212693  2296.3261  -138.765);
+    Trange        (380.0  635.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1814.2716 -1.8638564 0.0006738395);
+    Trange        (380.0  615.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3807606  0.00109714  0);
+    Trange        (380.0  615.6);
+}
+surfaceTension
+{
+    A     0.076355259;
+    B     0;
+    Tc    947.11;
+    n     0.98743;
+    Tmin  380.0;
+    Tmax  615.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.4096428 0.69847602 -0.0004736228 1.2598185e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -458130.0;      // J/mol ideal-gas
+    s_298     426.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group OH; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group OH_p; count 1; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(hydroxymethyl)benzene-1,4-diol" "2,5-dihydroxybenzyl alcohol" "3,6-dihydroxybenzyl alcohol" "2-(hydroxymethyl)-1,4-benzenediol" "1,4-benzenediol, 2-(hydroxymethyl)-" "puzsuvgrvheuqo-uhfffaoysa-" "1,4-benzenediol,2-(hydroxymethyl)-" "2-(hydroxymethyl)-benzene-1,4-diol" "benzylalcohol, 2,5-dihydroxy- (7ci,8ci); 2,5-dihydroxybenzyl alcohol; be 53594b;gentisin alcohol; gentisyl alcohol; salirepol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-325590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

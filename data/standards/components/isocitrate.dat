@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Propanetricarboxylic acid, 1-hydroxy-  (C6H8O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isocitrate;
+formula     C6H8O7;
+CAS         320-77-4;
+InChIKey    ODBLHEXUDAPZAU-UHFFFAOYSA-N;
+MW          192.123;      // g/mol
+Tc          849.82;      // K
+Pc          49.663;      // bar
+omega       2.0992;      // -
+Tb          682.02;      // K
+HvapTb      87125.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8804936  2428.9408  -183.758);
+    Trange        (380.0  702.0);
+}
+surfaceTension
+{
+    A     0.087281525;
+    B     0;
+    Tc    1049.27;
+    n     1.58461;
+    Tmin  380.0;
+    Tmax  682.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (63.940259 0.51760171 -0.00022158059 1.8430637e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1380770.0;      // J/mol ideal-gas
+    s_298     580.94;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 2; } { group COOH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxidanylpropane-1,2,3-tricarboxylic acid" "isocitric acid" "1-hydroxypropane-1,2,3-tricarboxylic acid" "i-cit" "1-hydroxytricarballylic acid" "d-isocitrate" "1-hydroxy-1,2,3-propanetricarboxylic acid" "3-carboxy-2,3-dideoxy-1-hydroxypropan-1,2,3-tricarboxylic acid" "isocitric acid(8ci)" "1-hydroxytricarballylate" "isocitric acid (8ci)" "threo-d(s)-iso-citrate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1173790.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

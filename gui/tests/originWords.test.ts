@@ -66,7 +66,7 @@ describe("origin words: the pilot list", () => {
 
 describe("origin words: kinds mode is today's mark", () => {
   it("prints the kind names and ignores the new props", () => {
-    for (const k of ["engine", "page", "reference", "assumption"] as const) {
+    for (const k of ["engine", "page", "reference", "assumption", "simulation"] as const) {
       const plain = html("kinds", { of: k });
       const rich = html("kinds", { of: k, run: LIVE, arithmetic: "1 + 1 = 2",
         assumed: "75 %", set: ["x"] });
@@ -111,6 +111,7 @@ describe("origin words: words mode speaks the student's words", () => {
       .toContain("assumed: an efficiency of 75 %");
     expect(text(html("words", { of: "assumption", set: ["the humid room's humidity"] })))
       .toContain("set by the controls: the humid room's humidity");
+    expect(text(html("words", { of: "simulation" }))).toContain("recorded simulation");
   });
   it("engine + assumption says it is computed from the controls", () => {
     const t = text(html("words", { of: ["engine", "assumption"], run: LIVE,

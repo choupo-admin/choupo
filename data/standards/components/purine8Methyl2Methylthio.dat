@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methyl-2-methylthio-  (C7H8N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methyl2Methylthio;
+formula     C7H8N4S;
+InChIKey    IECSIYHEINZKEW-UHFFFAOYSA-N;
+MW          180.229;      // g/mol
+Tc          945.67;      // K
+Pc          54.066;      // bar
+omega       0.7471;      // -
+Tb          664.07;      // K
+HvapTb      59157.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9457368  2215.4473  -101.775);
+    Trange        (200.0  684.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3950762  0.00138664  0);
+    Trange        (200.0  664.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.496817;
+        B     4010.0718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrrolidinecarboxamide, 1-[(benzoyloxy)acetyl]-  (C14H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrrolidinecarboxamide1BenzoyloxyAcetyl;
+formula     C14H16N2O4;
+InChIKey    QUIKDFWIKDMXIO-UHFFFAOYSA-N;
+MW          276.292;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1866.3234 -2.1789499 0.00092695309);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9267434  0.00102643  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.1320829;
+    B     0;
+    Tc    1153.85;
+    n     3.10359;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.111318 1.1932326 -0.00077855193 1.9028263e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

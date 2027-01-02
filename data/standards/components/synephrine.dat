@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: synephrine  (C9H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        synephrine;
+formula     C9H13NO2;
+CAS         94-07-5;
+InChIKey    YRCWQPVGYLYSOX-UHFFFAOYSA-N;
+MW          167.208;      // g/mol
+Tc          815.27;      // K
+Pc          45.104;      // bar
+omega       1.2600;      // -
+Tb          617.34;      // K
+HvapTb      71580.1;      // J/mol
+Tm          463.53;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7594136  2303.4027  -132.791);
+    Trange        (463.5  637.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1638.6187 -1.6927175 0.00060233408);
+    Trange        (463.5  617.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6121171  0.00096786  0);
+    Trange        (463.5  617.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -21.500618;
+        B     6529.1445;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  463.5;
+        Tmax  617.3;
+    }
+}
+surfaceTension
+{
+    A     0.059692102;
+    B     0;
+    Tc    949.75;
+    n     1.00042;
+    Tmin  463.5;
+    Tmax  617.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.114726 0.91377658 -0.00059305125 1.4954942e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273910.0;      // J/mol ideal-gas
+    s_298     508.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 4; } { group ACCH; count 1; } { group ACOH; count 1; } { group CH3NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group OH_phenol; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[2-(methylamino)-1-oxidanyl-ethyl]phenol" "p-synephrine" "oxedrine" "sympatol" "parasympatol" "sympaethamine" "sympaethamin" "analeptin" "simpalon" "simpatol" "sympathol" "synephrin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.07.037"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-67180.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-biadamantane  (C20H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Biadamantane;
+formula     C20H30;
+CAS         3732-31-8;
+InChIKey    MPXKIFWZOQVOLN-UHFFFAOYSA-N;
+MW          270.460;      // g/mol
+Tc          921.59;      // K
+Pc          19.169;      // bar
+omega       0.5559;      // -
+Tb          680.04;      // K
+HvapTb      53202.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2954907  1801.0252  -132.581);
+    Trange        (570.0  700.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-415.09 3.3208 -0.003247 1.3024e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -41850.0;      // J/mol ideal-gas
+    s_298     487.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 6; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 12; } { group c-CH; count 6; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 12; } { group CH_ring; count 6; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(1-adamantyl)adamantane" "1,1'-bi(adamantane)" "ambap3732-31-8" "1-(adamantan-1-yl)adamantane" "1,1-biadamantane;1,1'-biadamantane;1,1'-diadamantyl;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=431420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

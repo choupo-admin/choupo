@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis[[(4-methoxyphenyl)methyl]thio]phthalazine  (C24H22N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis4MethoxyphenylMethylThioPhthalazine;
+formula     C24H22N2O2S2;
+InChIKey    ZYOWYKSXYNCUAZ-UHFFFAOYSA-N;
+MW          434.572;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1642.5953 -1.6414811 0.00058674161);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.470562  0.00073442  0);
+    Trange        (410.0  550.0);
+}
+surfaceTension
+{
+    A     0.11034199;
+    B     0;
+    Tc    1153.85;
+    n     3.327;
+    Tmin  410.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

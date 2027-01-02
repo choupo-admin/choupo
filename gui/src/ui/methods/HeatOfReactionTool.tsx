@@ -146,7 +146,7 @@ function DifferenceCard(): JSX.Element {
         √({u("methanol")}² + {u("methylAcetate")}² + {u("water")}²) = {f(ESTER_SPREAD, 2)} kJ/mol, more than the heat itself.  Acetic acid states none.</Text>
       <Text size="sm">Each record also carries a second value of the enthalpy of formation of the liquid.  With those of methanol, methyl acetate and water the sum becomes {f(ESTER_CHECK, 2)} kJ/mol, almost twice the first.  For the hydration the second values give {f(HYDRATION_CHECK, 2)} ± {f(HYDRATION_SPREAD, 2)} against {f(HYDRATION, 2)}: the
         same kind of error, and nobody would notice it.</Text>
-      <Box w={320} maw="100%"><KnobSlider knob={SHIFT_KNOB} value={raw} onChange={setShift} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={SHIFT_KNOB} value={raw} used={shift} onChange={setShift} showWhy /></Box>
       <ShiftFigure shift={shift} />
       <Text size="sm">An error of −5 kJ/mol in one substance out of four makes the heat {f(down.dH, 2)} kJ/mol.  An error of +5 makes it {f(up.dH, 2)}, and the same reactor would ask for a heater: its duty goes from {f(down.Q, 3)} to {f(up.Q, 3)} kW, while the conversion does not move.</Text>
     </Card>
@@ -194,7 +194,7 @@ function DeclaredCard(): JSX.Element {
           ["duty reported, kW", f(s.Q, 4), f(w.Q, 4)], ["duty corrected on this page, kW", f(q, 4), f(q318, 4)]]} />
       <Text size="sm">By hand, with the value placed at {T25} K: {f(DUTY, 4)} + {f(EXTENT, 5)} × ({f(s.difference, 3)}) = {f(q, 4)} kW, {pc(q / DUTY - 1)} more cooling than the engine reports.  The same value placed at 318 K gives {f(q318, 4)} kW.  Twenty kelvin in the label of a measurement are worth {pc((q318 - q) / DUTY)} of
         the duty, which is why the temperature is required.</Text>
-      <Box w={320} maw="100%"><KnobSlider knob={DECLARED_KNOB} value={raw} onChange={setValue} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={DECLARED_KNOB} value={raw} used={value} onChange={setValue} showWhy /></Box>
       <DeclaredFigure value={value} />
       <Text size="sm">With {f(value, 0)} kJ/mol declared, the engine prints {f(at.formation, 3)} from the enthalpies of formation and a difference of {f(at.difference, 3)}.  The correction on this page is {f(EXTENT, 5)} × ({f(at.difference, 3)}) = {f(EXTENT * at.difference, 4)} kW, and the duty becomes {f(corrected(at.difference), 4)} kW.</Text>
       <Text size="sm">In a copy of the tank set to run with insulated walls the same declaration stops the run.  The message names both values and offers two ways out: remove the block, or run the reactor at one temperature.</Text>

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -diethylhexadecylamine  (C20H43N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylhexadecan1Amine;
+formula     C20H43N;
+CAS         30951-88-3;
+InChIKey    AVOKRHSASDONRL-UHFFFAOYSA-N;
+MW          297.571;      // g/mol
+Tc          781.81;      // K
+Pc          10.142;      // bar
+omega       0.8404;      // -
+Tb          630.45;      // K
+HvapTb      60507.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.96501  1971.4119  -132.531);
+    Trange        (200.0  650.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1079.4621 -0.99927248 0.00034694764);
+    Trange        (200.0  630.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0884796  0.00124735  0);
+    Trange        (200.0  630.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.716528;
+        B     2284.5513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  630.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5511564;
+        D     -0.00119088;
+        E     0;
+        Tmin  200.0;
+        Tmax  630.5;
+    }
+}
+surfaceTension
+{
+    A     0.055657792;
+    B     0;
+    Tc    969.92;
+    n     1.87059;
+    Tmin  200.0;
+    Tmax  630.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.983 2.02776 -0.0011768 2.642e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -388600.0;      // J/mol ideal-gas
+    s_298     951.13;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 16; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 16; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 17; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethylhexadecylamine" "1-hexadecanamine,n,n-diethyl-" "1-hexadecanamine, n,n-diethyl-" "cetylamine,n,n-diethyl- (4ci); hexadecylamine, n,n-diethyl- (6ci,8ci);diethylhexadecylamine; hexadecyldiethylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=228300.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

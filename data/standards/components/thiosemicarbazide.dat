@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiosemicarbazide  (CH5N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiosemicarbazide;
+formula     CH5N3S;
+InChIKey    BRWIZMBXBAOCCF-UHFFFAOYSA-N;
+MW          91.132;      // g/mol
+Tb          558.34;      // K
+HvapTb      64482.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9878929  2297.4348  -97.2068);
+    Trange        (460.0  578.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

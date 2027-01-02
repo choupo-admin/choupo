@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiodiglycol dilaurate  (C28H54O4S, CAS 4275-31-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiodiglycolDilaurate;
+formula     C28H54O4S;
+CAS         4275-31-4;
+InChIKey    WPBODUUNDQPEQB-UHFFFAOYSA-N;
+MW          486.796;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.854 2.54863 -0.00127 1.802e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 21; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 21; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 24; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-dodecanoyloxyethylsulfanyl)ethyl dodecanoate" "sulfanediyldiethane-2,1-diyl didodecanoate" "dodecanoic acid, 1,1'-(thiodi-2,1-ethanediyl) ester" "dodecanoic acid, thiodi-2,1-ethanediyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1213940.0;      // J/mol ideal-gas
+    s_298     1410.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-402740.0"; }
+}

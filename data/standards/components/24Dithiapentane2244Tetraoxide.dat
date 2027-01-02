@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Dithiapentane-2,2,4,4-tetraoxide  (C3H8O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dithiapentane2244Tetraoxide;
+formula     C3H8O4S2;
+InChIKey    VDPDRYUUTXEEIE-UHFFFAOYSA-N;
+MW          172.213;      // g/mol
+Tb          698.16;      // K
+HvapTb      53270.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.423251  2045.9386  -99.4967);
+    Trange        (200.0  718.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2125.042 -2.5477219 0.0010555906);
+    Trange        (200.0  698.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

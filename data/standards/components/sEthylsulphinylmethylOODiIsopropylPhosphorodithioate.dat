@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Ethylsulphinylmethyl O,O-di-isopropyl phosphorodithioate  (C9H21O3PS3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sEthylsulphinylmethylOODiIsopropylPhosphorodithioate;
+formula     C9H21O3PS3;
+InChIKey    KOTOUBGHZHWCCJ-UHFFFAOYSA-N;
+MW          304.418;      // g/mol
+Tb          629.52;      // K
+HvapTb      58865.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0549054  2113.2267  -107.634);
+    Trange        (200.0  649.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8639961  0.00120912  0);
+    Trange        (200.0  629.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.769944;
+        D     -0.0005903;
+        E     0;
+        Tmin  200.0;
+        Tmax  629.5;
+    }
+}
+surfaceTension
+{
+    A     0.066800617;
+    B     0;
+    Tc    968.50;
+    n     1.77932;
+    Tmin  200.0;
+    Tmax  629.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (55.559354 0.90899436 -0.00037258283 8.5270726e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

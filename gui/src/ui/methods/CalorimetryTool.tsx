@@ -92,7 +92,7 @@ function MotionsCard(): JSX.Element {
   return (
     <Card id="motions" title="Example 1. Reading a molecule from its heat capacity"
       marks={<>{runMark("ideal-gas heat capacities of six records, 300 to 1000 K (propertyScan1D)")}{pageMark("Cp/R less 3/2, 1 and the rotation gives the share of the vibrations")}</>}>
-      <Box w={320} maw="100%"><KnobSlider knob={T_KNOB} value={raw} onChange={setT} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={T_KNOB} value={raw} used={temp} onChange={setT} showWhy /></Box>
       <MotionsFigure temp={temp} />
       <Text size="sm">At 300 K argon stands at {f(by("Ar", 300).cpR, 2)} R, the two terms of an atom.  Nitrogen stands at {f(n.cpR, 2)} R: one R more, a molecule that turns about two axes and hardly vibrates.  Water stands at {f(w.cpR, 2)} R,
         or 3R/2 more, a bent molecule with stiff bonds.  Carbon dioxide has three atoms too, and {f(c.cpR, 2)} R.  As a straight molecule it has {f(c.cpR - 3.5, 2)} R of vibration.  Cooled until

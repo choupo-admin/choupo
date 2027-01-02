@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridin-2(1H)-one, 4,6-dihydroxy-  (C5H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridin21HOne46Dihydroxy;
+formula     C5H5NO3;
+InChIKey    UQXMYBSUHYOBEK-UHFFFAOYSA-N;
+MW          127.099;      // g/mol
+Tc          937.14;      // K
+Pc          122.367;      // bar
+omega       1.0751;      // -
+Tb          655.40;      // K
+HvapTb      77700.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.700413  2332.6932  -158.525);
+    Trange        (510.0  675.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1963.6689 -2.0988678 0.0007510358);
+    Trange        (510.0  655.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1182278  0.00137831  0);
+    Trange        (510.0  655.4);
+}
+surfaceTension
+{
+    A     0.07528605;
+    B     0;
+    Tc    1008.31;
+    n     1.11199;
+    Tmin  510.0;
+    Tmax  655.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

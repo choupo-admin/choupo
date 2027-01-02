@@ -77,9 +77,10 @@
   lessonTex.ts for why `throwOnError: false` is the wrong shape here.
 \*---------------------------------------------------------------------------*/
 
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Anchor, Box, Text, Title } from "@mantine/core";
 
-import { renderTex, splitInlineTex } from "./lessonTex.js";
+import { displayPieces, renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
 import { ConceptLink, jumpWithReturn } from "./ConceptLink.js";
 import { UsedIn } from "./UsedIn.js";
@@ -176,6 +177,56 @@ const DISPLAY_SCROLL = {
   overflowX: "auto", overflowY: "hidden", maxWidth: "100%",
 } as const;
 
+/** The least part of its size to which a wide equation is drawn.  KaTeX draws
+ *  at 1.21 times the text around it, so 0.65 leaves letters of about 12 px. */
+export const LEAST_FIT = 0.65;
+
+/** The part of its size at which an equation of width `needs` fits in `has`:
+ *  1 when it fits as it is, never less than LEAST_FIT (then it scrolls). */
+export const fitScale = (needs: number, has: number): number =>
+  (has <= 0 || needs <= has ? 1 : Math.max(LEAST_FIT, Math.floor((100 * has) / needs) / 100));
+
+/** Before the paint in a browser; a test that renders to text has no layout. */
+const useFit = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** A displayed equation.  On a page too narrow for it, equations written side
+ *  by side go one below the other, and one still too wide is made smaller
+ *  (C1097). */
+function DisplayTex({ src }: { src: string }): JSX.Element {
+  const ref = useRef<HTMLElement>(null);
+  useFit(() => {
+    const el = ref.current;
+    if (el === null) return undefined;
+    let width = -1;
+    const fit = (): void => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      el.style.fontSize = "";
+      let s = fitScale(el.scrollWidth, width);
+      if (s === 1) return;
+      el.style.fontSize = `${s}em`;
+      // The letters round to whole pixels, so the first try may miss by one.
+      for (; s > LEAST_FIT && el.scrollWidth > width; s -= 0.01) el.style.fontSize = `${s - 0.01}em`;
+    };
+    fit();
+    // The fonts of the equation may land after the first measurement.
+    void document.fonts?.ready.then(() => { width = -1; fit(); });
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const seen = new ResizeObserver(fit);
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [src]);
+  const pieces = displayPieces(src);
+  return (
+    <Box ref={ref} component="span" display="block" data-tex-display="" style={DISPLAY_SCROLL}>
+      {pieces.map((p, i) => {
+        const r = renderTex(p, "display");
+        return r.ok && <Box key={i} component="span" display={pieces.length > 1 ? "inline-block" : "block"} dangerouslySetInnerHTML={{ __html: r.html }} />;
+      })}
+    </Box>
+  );
+}
+
 /** A piece of LaTeX, drawn -- or drawn as a FAILURE.
  *
  *  The failure branch is the whole reason this is a component rather than a
@@ -194,11 +245,9 @@ export function Tex(
 ): JSX.Element {
   const r = renderTex(src, mode);
   if (r.ok) {
-    return (
-      <Box component="span" display={mode === "display" ? "block" : "inline"}
-        style={mode === "display" ? DISPLAY_SCROLL : undefined}
-        dangerouslySetInnerHTML={{ __html: r.html }} />
-    );
+    return mode === "display"
+      ? <DisplayTex src={src} />
+      : <Box component="span" display="inline" dangerouslySetInnerHTML={{ __html: r.html }} />;
   }
   return (
     <Box my={4} px="xs" py={4}

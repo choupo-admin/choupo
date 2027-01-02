@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 346 records already exist
+## 1. Why an index, when 349 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 346 design records, **240 state a rejected alternative and 106 do not** —
+- Of 349 design records, **242 state a rejected alternative and 107 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -438,6 +438,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1062-heat-and-mass.md`](../design/c1062-heat-and-mass.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `condensing-through-air` for the empty node of simultaneous transport: the condensation curve of steam with air, the balance of two fluxes at the surface of the condensate (solved by the recorder, no unit of the engine has it), what 1 % of air costs behind four gas films at 0.1 and 1 bar, eight measured fluxes turned into film thicknesses, the wet bulb as the same balance where the film cancels, and the vent. No engine change; its last section says what the build changed. |
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006, the last removed on 2026-12-24) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
+| [`nonvolatile-liquid-records.md`](../design/nonvolatile-liquid-records.md) | DESIGN | no | **2026-12-26, ionic liquids** -- what a non-volatile liquid record must hold (liquid laws only, the new `liquidDensity` law, role and volatility class, per-law provenance, nothing on an ideal-gas route), written with its first record `C6mimNTf2`; OPEN: the energy report of a liquid with no formation enthalpy (data only, or a conserved-offset rule) awaits the owner |
 | [`c218-extractor-hardware.md`](../design/c218-extractor-hardware.md) | DESIGN | no | **2026-12-25, C218 and C219 DESIGNED and BUILT the same day** -- a chapter `extractor-hardware` after `hunter-nash`: from ideal extraction stages to a vessel, by the drop, the slip relation (held to seven measured runs of another pair of liquids), the flooding point, a diameter that stays a range (1.0 to 2.3 m, with the loads of seven test columns that ran with the same liquids as a second route), the height from read values, and the settler. The engine sizes no extractor; the arithmetic is the recorder's and each card says so. No engine change; its last section says what the build changed. |
 | [`c777-ejector-unit.md`](../design/c777-ejector-unit.md) | DESIGN | no | **2026-12-26, C777 DESIGNED, REVIEWED and BUILT** (unit operation `ejector`, cases ejector01 to 07, gate `check_ejector`) -- a steam jet as a balance: an isentropic nozzle, mixing at one pressure and a diffuser, each with an efficiency the case declares; the outlet pressure or the entrainment is the answer; every state priced on the property door, so wet steam is allowed and a dry perfect gas is not used (it understates the jet, 706 against 925 kJ/kg). No geometry, no curve of a tested machine; no measured ejector stands behind it. Review: [`2026-12-26-c777-ejector-review.md`](../reviews/2026-12-26-c777-ejector-review.md). |
 | [`c706-time-profiles.md`](../design/c706-time-profiles.md) | DESIGN | yes | **2026-12-26, C706 DESIGNED, REVIEWED and BUILT** -- each written instant of a fixed bed carries its profile along the bed in the `<t>/` directory (case batch30), read by the glass adsorption column; no golden moved. Review: [`2026-12-26-c706-review.md`](../reviews/2026-12-26-c706-review.md). |
@@ -448,6 +449,8 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1081-model-fitting.md`](../design/c1081-model-fitting.md) | DESIGN | yes | **2026-12-26, C1081 DESIGNED, in construction** (chapter `model-fitting`) -- how a thermodynamic model is fitted to many measurements as a neural network is trained: one table serving every kind of measurement, the chain rule by hand, families weighted alike, freedom kept only if it earns it on data never seen, whole salts and ions held out. Its small examples are its own; the slots of the real fit stay closed until that set and its case land. |
 | [`c645-relief-scenarios.md`](../design/c645-relief-scenarios.md) | DESIGN | yes | **2026-12-27, C645 DESIGNED, REVIEWED and BUILT** (S0 to S6; cases column17b, heatExchanger06b, letdown02; gate `check_relief_valve`, seven arms) -- every cause of overpressure of an item has a row, declared or not: fire, a blocked outlet, cooling failure of a column (an upper bound), a broken tube, a liquid shut in, a control valve failed open. A relieved vapor is at least at its dew point; a liquid that flashes in the valve is a lower bound, said so. No load is held to a measurement; two-phase relief (C646) is not built. Review: [`2026-12-27-c645-review.md`](../reviews/2026-12-27-c645-review.md). |
 | [`c288-heat-of-reaction.md`](../design/c288-heat-of-reaction.md) | DESIGN | no | **2026-12-27, C288 DESIGNED, BUILT IN PART** (chapter `heat-of-reaction`; gate arm `thermal`) -- it continues `c288-measured-heat-of-reaction.md`. Built: every reactor reads a declared heat of reaction, compares it with the formation route and says it does not apply it, or refuses; the chapter. NOT built, with the number: the named term in the duty and in the energy report (about 1 % where the heat is large), and the non-isothermal solvers. |
+| [`c1088-kinetic-theory.md`](../design/c1088-kinetic-theory.md) | DESIGN | yes | **2026-12-27, C1088 DESIGNED and REVIEWED, in construction** -- the EduTools chapter `kinetic-theory`: pressure, speeds, free path, one picture for three fluxes, Chapman-Enskog, and the engine held to reference viscosities at 25 C. The moving schemes replay recorded event-driven simulations of hard discs in a plane, checked against theory; a 3D projection was rejected because collisions look like misses. Svehla's constants were fitted to viscosity, so the comparison is a consistency check. Review: [`2026-12-27-c1088-review.md`](../reviews/2026-12-27-c1088-review.md). |
+| [`c1099-property-estimation.md`](../design/c1099-property-estimation.md) | DESIGN | yes | **2027-01-02, C1099 DESIGNED, in construction** -- teaching how to estimate a property with its error in sight: `property-origins` opens with the state of the compound, reads its records and says what a prediction in the catalogue is; a new chapter `mixture-properties` takes one binary, water and ethanol, through the rule for density, the rule for viscosity that cannot have a maximum, the pair term and what 30 % of viscosity does to a measured column (1.5 to 1.8 % of the point efficiency, 0.003 % of the product).  Rejected: one long chapter for all seven steps.  The measured curve waits for one article read in the original. |
 
 ### Historical
 
@@ -500,7 +503,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**106 of 346 records state no rejected alternative.**  For a FORUM or a STUDY
+**107 of 349 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

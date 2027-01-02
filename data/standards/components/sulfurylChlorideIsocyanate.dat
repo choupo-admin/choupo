@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfuryl chloride isocyanate  (CClNO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sulfurylChlorideIsocyanate;
+formula     CClNO3S;
+InChIKey    WRJWRGBVPUUDLA-UHFFFAOYSA-N;
+MW          141.525;      // g/mol
+Tb          419.22;      // K
+HvapTb      39567.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3878986  1633.0003  -46.5792);
+    Trange        (230.0  439.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2288.8597 -2.3130259 0.00090793728);
+    Trange        (230.0  419.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9737583  0.00036899  0);
+    Trange        (230.0  419.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.313629;
+        B     1206.5394;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  419.2;
+    }
+}
+surfaceTension
+{
+    A     0.056939933;
+    B     0;
+    Tc    644.96;
+    n     0.628466;
+    Tmin  230.0;
+    Tmax  419.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

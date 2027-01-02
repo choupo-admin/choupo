@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-1,2,3,4-tetrahydro-  (C13H14N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino1234Tetrahydro;
+formula     C13H14N2;
+InChIKey    YLJREFDVOIBQDA-UHFFFAOYSA-N;
+MW          198.269;      // g/mol
+Tb          695.48;      // K
+HvapTb      62104.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.862708  2218.1633  -120.38);
+    Trange        (200.0  715.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.521042  0.00113352  0);
+    Trange        (200.0  695.5);
+}
+surfaceTension
+{
+    A     0.06684802;
+    B     0;
+    Tc    1069.97;
+    n     1.40369;
+    Tmin  200.0;
+    Tmax  695.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

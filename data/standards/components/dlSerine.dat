@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (.+-.)-serine  (C3H7NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlSerine;
+formula     C3H7NO3;
+CAS         302-84-1;
+InChIKey    MTCFGRXMJLQNBG-UHFFFAOYSA-N;
+MW          105.093;      // g/mol
+Tc          766.23;      // K
+Pc          62.988;      // bar
+omega       1.2806;      // -
+Tb          570.13;      // K
+HvapTb      69177.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0341413  2274.5145  -117.794);
+    Trange        (520.0  590.1);
+}
+surfaceTension
+{
+    A     0.064783577;
+    B     0;
+    Tc    877.12;
+    n     0.691307;
+    Tmin  520.0;
+    Tmax  570.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.940206 0.36417047 -0.00015615023 4.9086549e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -572532.0;      // J/mol ideal gas
+    s_298     421.775;      // J/(mol K) absolute
+    vaporisation { dH_298 85811.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanyl-3-oxidanyl-propanoic acid" "serine, dl-" "serin" "3-hydroxyalanine" "serine dl-form" "serine, (l)" "serine, d-" "2-amino-3-hydroxypropanoic acid" "l-(1-13c)serine" "poly-l-serine" "dl-2-amino-3-hydroxypropionic acid" "l -2-amino-3-hydroxypropionic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -15,6 +15,7 @@ name        hexamethyldisiloxane;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C6H18O1Si2;
+InChIKey    UQEAIHBTYFGYIE-UHFFFAOYSA-N;
 CAS         107-46-0;
 
 MW          162.3775;        // kg/kmol  [CoolProp]
@@ -66,8 +67,47 @@ uniquac
     q   5.7210;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.374445;
+        B     1198.7133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  373.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5257536;
+        D     -0.00242972;
+        E     0;
+        Tmin  210.0;
+        Tmax  373.4;
+    }
+}
+surfaceTension
+{
+    A     0.076662289;
+    B     0;
+    Tc    574.51;
+    n     2.0729;
+    Tmin  210.0;
+    Tmax  373.4;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

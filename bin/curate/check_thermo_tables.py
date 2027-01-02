@@ -72,6 +72,9 @@ import case_records
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
@@ -154,7 +157,7 @@ def arm_b():
 
 def comp_index():
     by_name, by_formula = {}, {}
-    for p in COMP.glob("*.dat"):
+    for p in catalogue.paths():
         t = read(p)
         me = T_ENTRY.search(t) if "TP-2002-211556" in t else None
         ent = me.group(1) if me else None
@@ -163,6 +166,10 @@ def comp_index():
         if nm:
             by_name[nm.group(1)] = ent
         f = FORMULA_RE.search(t)
+        #  a record whose formation enthalpy is predicted (or absent) is no second home of the evaluated table
+        e = catalogue.entries(t)
+        if "confidence" in e.get("dHf_298", {}) or ("dHf_298" not in t and "confidence" in str(e)):
+            continue
         if f and not T_not_a_gas_home(t):
             by_formula.setdefault(f.group(1), []).append((p.stem, ent))
     return by_name, by_formula

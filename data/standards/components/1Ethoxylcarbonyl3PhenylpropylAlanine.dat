@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ((S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl)-L-alanine  (C15H21NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethoxylcarbonyl3PhenylpropylAlanine;
+formula     C15H21NO4;
+CAS         82717-96-2;
+InChIKey    CEIWXEQZZZHLDM-AAEUAGOBSA-N;
+MW          279.336;      // g/mol
+Tc          820.29;      // K
+Pc          20.586;      // bar
+omega       1.2334;      // -
+Tb          650.86;      // K
+HvapTb      77555.5;      // J/mol
+Tm          426.51;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.783351  2386.9397  -151.255);
+    Trange        (426.5  670.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1526.1129 -1.3899405 0.00045016616);
+    Trange        (426.5  650.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9341473  0.00100339  0);
+    Trange        (426.5  650.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5986024;
+        D     -0.00065983;
+        E     0;
+        Tmin  426.5;
+        Tmax  650.9;
+    }
+}
+surfaceTension
+{
+    A     0.051685315;
+    B     0;
+    Tc    1001.33;
+    n     1.24402;
+    Tmin  426.5;
+    Tmax  650.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-24.75248 1.414608 -0.00089598845 2.1637019e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -747522.0;      // J/mol ideal gas
+    s_298     772.665;      // J/(mol K) absolute
+    vaporisation { dH_298 117982.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group COO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-[[(2s)-1-ethoxy-1-oxidanylidene-4-phenyl-butan-2-yl]amino]propanoic acid" "(s)-2-(((s)-1-ethoxy-1-oxo-4-phenylbutan-2-yl)amino)propanoic acid" "n-[(s)-1-ethoxycarbonyl-3-phenylpropyl]-l-alanine" "n-[(s)-(+)-1-(ethoxycarbonyl)-3-phenylpropyl]-l-alanine" "(s,s)-n-(ethoxy carbonyl-3-phenylpropyl)alanine" "n-[1-(s)-ethoxycarbonyl-3-phenylpropyl]-l-alanine" "n-[(s)-1-carboxyethyl]-l-homophenylalanine ethyl ester" "n-(1-(s)-ethoxycarbonyl-3-phenylpropyl)-l-alanine" "(2s)-2-[[(2s)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino]propanoic acid" "(2s)-2-{[(1s)-1-(ethoxycarbonyl)-3-phenylpropyl]amino}propanoic acid" "(2s)-2-{[(2s)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoic acid" "(2s)-2-([(1s)-1-(ethoxycarbonyl)-3-phenylpropyl]amino)propanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00333"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

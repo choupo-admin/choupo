@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylthiourea  (C3H8N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylthiourea;
+formula     C3H8N2S;
+InChIKey    GMEHFXXZSWDEDB-UHFFFAOYSA-N;
+MW          104.171;      // g/mol
+Tb          525.59;      // K
+HvapTb      58726.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9075063  2163.8248  -84.1563);
+    Trange        (390.0  545.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1523.5685 -1.3273646 0.00043155419);
+    Trange        (390.0  525.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

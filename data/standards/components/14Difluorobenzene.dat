@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-difluorobenzene  (C6H4F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Difluorobenzene;
+formula     C6H4F2;
+CAS         540-36-3;
+InChIKey    QUGUFLJIAFISSW-UHFFFAOYSA-N;
+MW          114.094;      // g/mol
+Tc          543.39;      // K
+Pc          40.673;      // bar
+omega       0.3094;      // -
+Tb          357.38;      // K
+HvapTb      33059.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1599765  1276.4547  -50.1172);
+    Trange        (250.0  377.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1849.9417 -2.7916693 0.0015230437);
+    Trange        (250.0  357.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5973998  0.00148273  0);
+    Trange        (250.0  357.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.911989;
+        B     1015.2314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  357.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5742374;
+        D     -0.00193298;
+        E     0;
+        Tmin  250.0;
+        Tmax  357.4;
+    }
+}
+surfaceTension
+{
+    A     0.10945555;
+    B     0;
+    Tc    549.82;
+    n     1.82143;
+    Tmin  250.0;
+    Tmax  357.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.99 0.459 -0.00029956 7.2e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -334330.0;      // J/mol ideal-gas
+    s_298     340.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-bis(fluoranyl)benzene" "p-difluorobenzene" "benzene, 1,4-difluoro-" "benzene, p-difluoro-" "para-difluorobenzene" "qugufljiafissw-uhfffaoysa-" "1,4-difluorbenzol" "benzene,4-difluoro-" "1,4-difluoro-benzene" "benzene, 1,4-difluoro- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je8006474"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-287200.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

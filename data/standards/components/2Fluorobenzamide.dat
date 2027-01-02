@@ -1,0 +1,103 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-fluorobenzamide  (C7H6FNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorobenzamide;
+formula     C7H6FNO;
+CAS         445-28-3;
+InChIKey    KGGHWIKBOIQEAJ-UHFFFAOYSA-N;
+MW          139.129;      // g/mol
+Tc          782.74;      // K
+Pc          44.504;      // bar
+omega       0.6090;      // -
+Tb          544.72;      // K
+HvapTb      58953.1;      // J/mol
+Tm          388.49;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7075992  2130.2594  -91.6541);
+    Trange        (388.5  564.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8523115  0.00184369  0);
+    Trange        (388.5  544.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.574656;
+        B     2479.0945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.5;
+        Tmax  544.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7464486;
+        D     -0.00031722;
+        E     0;
+        Tmin  388.5;
+        Tmax  544.7;
+    }
+}
+surfaceTension
+{
+    A     0.062029727;
+    B     0;
+    Tc    838.03;
+    n     0.790972;
+    Tmin  388.5;
+    Tmax  544.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -210755.0;      // J/mol ideal gas
+    s_298     378.784;      // J/(mol K) absolute
+    vaporisation { dH_298 85021.6; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.14 0.5761 -0.00036226 8.026e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACF; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACF; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-fluoranylbenzamide" "o-fluorobenzamide" "benzamide, 2-fluoro-" "ortho-fluorobenzamide" "benzamide, o-fluoro-" "o-fluorobenzoic acid amide" "kgghwikboiqeaj-uhfffaoysa-" "r426" "benzamide,o-fluoro- (6ci,7ci,8ci);2-carbamoyl-1-fluorobenzene;2-fluorobenzamide;o-fluorobenzamide;o-fluorobenzoic acid amide;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je100801s"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je100801s"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

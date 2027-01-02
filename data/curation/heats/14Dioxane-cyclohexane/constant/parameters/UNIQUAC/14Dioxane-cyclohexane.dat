@@ -1,0 +1,160 @@
+/*---------------------------------------------------------------------------*\
+  UNIQUAC binary interaction parameters --- 14Dioxane(i) + cyclohexane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair 14Dioxane cyclohexane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
+  Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and
+  q each component's own record; a_ij, a_ji, b_ij, b_ji fitted, c = 0.
+  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.520 -> 0.395 K
+  (95th percentile 1.503 -> 0.894, max 2.041 -> 3.101) over 49 bubble
+  points of 2 article(s); mean |dH| 607 -> 21 J/mol (max 850 -> 67) over
+  19 heats of 2 article(s); the 1 discarded points 4.48 -> 5.26 K (max
+  4.48 -> 5.26); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 40 kPa: measured x 0.143, 325.16 K, x 0.177, 324.91 K -> x
+  0.180, 324.87 K.
+
+  NOT ACCEPTED (discardedWorse): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/14Dioxane-cyclohexane`, then run the case; it
+  writes 14Dioxane-cyclohexane.UNIQUAC.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i 14Dioxane; j cyclohexane; }
+
+components  ( 14Dioxane  cyclohexane );
+model       UNIQUAC;
+
+parameters
+{
+    i           14Dioxane;
+    j           cyclohexane;
+    a_ij        54.56241972;
+    b_ij        -0.09343131;
+    c_ij        0.00000000;
+    a_ji        274.22026809;
+    b_ji        -0.43241845;
+    c_ji        0.00000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/14Dioxane-cyclohexane";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/14Dioxane-cyclohexane-bubble-j.fluid.2005.09.010.dat";
+            doi       "10.1016/j.fluid.2005.09.010";
+            sha256    "3d608029b54f529f68fad74ed0fbf641e57ee081fd948e7d76ada2ff2a97c02b";
+            provenance measured;
+            archiveFile "j.fluid.2005.09.010.xml";
+            system    "14Dioxane + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/14Dioxane-cyclohexane-bubble-je020148t.dat";
+            doi       "10.1021/je020148t";
+            sha256    "d050eca5b9e079c12efbc563ccbe13ba0767c44a1d625df7ba1b8c73d98b46fa";
+            provenance measured;
+            archiveFile "je020148t.xml";
+            system    "14Dioxane + cyclohexane";
+            pressure  "94700.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/14Dioxane-cyclohexane-HE-j.fluid.2006.03.020-b2.dat";
+            doi       "10.1016/j.fluid.2006.03.020";
+            sha256    "198b22771ef0656cf445b3a9741b4eeb38d1dd3872607f1f87adfa180d9bfd12";
+            provenance measured;
+            archiveFile "j.fluid.2006.03.020.xml";
+            system    "14Dioxane + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/14Dioxane-cyclohexane-HE-je900077g-b0.dat";
+            doi       "10.1021/je900077g";
+            sha256    "13c853ffff6af7542ffe21fe6de94b85dc2144ed8171c706018331493a9a18ae";
+            provenance measured;
+            archiveFile "je900077g.xml";
+            system    "14Dioxane + cyclohexane";
+        }
+    );
+    fingerprint "97d0d2bd06d8a1fd";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          42.14702776;
+    rms_K         0.61168279;
+    nDataPoints   68;
+    identifiable  true;
+    maxAbsCorr    0.99181144;
+
+    validity
+    {
+        temperature { min 303.15 K; max 369.18 K; }
+        pressure    { min 40000 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  UNIQUAC;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        50.44 J/mol;
+    outliersDropped                1;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   49;
+    meanAbsError                   0.3949 K;
+    meanAbsErrorBefore             0.5204 K;
+    p95AbsError                    0.8942 K;
+    p95AbsErrorBefore              1.5027 K;
+    maxAbsError                    3.1014 K;
+    maxAbsErrorBefore              2.0414 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               21.1 J/mol;
+    heatMeanAbsErrorBefore         606.8 J/mol;
+    heatMaxAbsError                66.7 J/mol;
+    discardedMeanAbsError          5.2621 K;
+    discardedMeanAbsErrorBefore    4.4754 K;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( discardedWorse );
+    verdict                        notAccepted;
+}

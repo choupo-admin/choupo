@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl phenyl sulfide  (C8H10S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylPhenylSulfide;
+formula     C8H10S;
+CAS         622-38-8;
+InChIKey    AEHWKBXBXYNPCX-UHFFFAOYSA-N;
+MW          138.228;      // g/mol
+Tc          716.42;      // K
+Pc          37.271;      // bar
+omega       0.3577;      // -
+Tb          480.47;      // K
+HvapTb      44890.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.306672  1821.2262  -57.0247);
+    Trange        (250.0  500.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1365.4979 -1.2508564 0.00044327569);
+    Trange        (250.0  480.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0168664  0.00129044  0);
+    Trange        (250.0  480.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.409936;
+        B     1453.0566;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  480.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7164812;
+        D     -0.00094954;
+        E     0;
+        Tmin  250.0;
+        Tmax  480.5;
+    }
+}
+surfaceTension
+{
+    A     0.06166188;
+    B     0;
+    Tc    739.19;
+    n     1.12241;
+    Tmin  250.0;
+    Tmax  480.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.785668 0.76128382 -0.00055438668 1.6602385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   69950.0;      // J/mol ideal-gas
+    s_298     422.6;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethylsulfanylbenzene" "(ethylthio)benzene" "benzene, (ethylthio)-" "ethylthiobenzene" "sulfide, ethyl phenyl" "thiophenetole" "phenylethyl sulfide" "(phenylthio)ethane" "phenyl ethyl sulfide" "(ethylsulfanyl)benzene" "(1-thiapropyl)benzene" "ethylphenylsulfide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=162010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

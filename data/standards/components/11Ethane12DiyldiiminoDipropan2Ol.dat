@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-(ethane-1,2-diyldiimino)dipropan-2-ol  (C8H20N2O2, CAS 3270-73-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Ethane12DiyldiiminoDipropan2Ol;
+formula     C8H20N2O2;
+CAS         3270-73-3;
+InChIKey    NXNQLKPBPWLUSX-UHFFFAOYSA-N;
+MW          176.26;      // g/mol
+Tc          835.61;      // K
+Pc          32.283;      // bar
+omega       1.6533;      // -
+Tb          666.46;      // K
+HvapTb      78856.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.414 0.99604 -0.0005758 1.236e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CH2NH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2-(2-oxidanylpropylamino)ethylamino]propan-2-ol" "2-propanol, 1,1'-(1,2-ethanediyldiimino)bis-" "1,1'-(ethylenediimino)dipropan-2-ol" "2-propanol, 1,1'-(ethylenediimino)di-" "n,n'-bis(2-hydroxypropyl)-1,2-ethanediamine" "1-[2-(2-hydroxypropylamino)ethylamino]propan-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -416530.0;      // J/mol ideal-gas
+    s_298     631.67;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-83260.0"; }
+}

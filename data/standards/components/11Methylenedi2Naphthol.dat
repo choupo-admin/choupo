@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-methylenedi-2-naphthol  (C21H16O2, CAS 1096-84-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Methylenedi2Naphthol;
+formula     C21H16O2;
+CAS         1096-84-0;
+InChIKey    ZPANWZBSGMDWON-UHFFFAOYSA-N;
+MW          300.357;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-136.139 2.0238 -0.00183308 6.683e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 12; } { group AC; count 5; } { group ACCH2; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 5; } { group ACCH2; count 1; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 8; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[(2-oxidanylnaphthalen-1-yl)methyl]naphthalen-2-ol" "1,1'-methylenedi-2-naphthol" "squoxin" "2-naphthalenol, 1,1'-methylenebis-" "1,1'-methylenebis(2-naphthol)" "1,1'-methylenebis(naphthalen-2-ol)" "2-naphthol, 1,1'-methylenedi-" "2-naphthalenol,1'-methylenebis-" "1-[(2-hydroxynaphthyl)methyl]naphthalen-2-ol" "1,1'-methylene-di(2-naphthol)" "bis(2-hydroxy-1-naphthyl)methane" "2-naphthol, 1,1'-methylene-di-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   870.0;      // J/mol ideal-gas
+    s_298     583.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=235560.0"; }
+}

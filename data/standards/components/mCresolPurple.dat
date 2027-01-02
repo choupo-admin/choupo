@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Cresol Purple  (C21H18O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mCresolPurple;
+formula     C21H18O5S;
+InChIKey    OLQIKGSZDTXODA-UHFFFAOYSA-N;
+MW          382.430;      // g/mol
+surfaceTension
+{
+    A     0.14564933;
+    B     0;
+    Tc    1153.85;
+    n     3.30512;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

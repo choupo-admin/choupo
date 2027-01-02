@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aceclidine  (C9H15NO2, CAS 827-61-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceclidine;
+formula     C9H15NO2;
+CAS         827-61-2;
+InChIKey    WRJPSSPFHGNBMG-UHFFFAOYSA-N;
+MW          169.224;      // g/mol
+Tc          697.08;      // K
+Pc          31.071;      // bar
+omega       0.5529;      // -
+Tb          493.93;      // K
+HvapTb      45076.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-96.18 1.22012 -0.0008778 2.449e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group CH3COO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3COO; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 2; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-azabicyclo[2.2.2]octan-3-yl ethanoate" "3-acetoxyquinuclidine" "glaucostat" "3-quinuclidinol acetate (ester)" "3-quinuclidinol acetate" "aceclidine [usan:inn]" "quinuclidin-3-yl acetate" "aceclidinum [inn-latin]" "3-quinuclidinol, acetate (ester)" "1-azabicyclo(2.2.2)octan-3-ol, acetate (ester)" "1-azabicyclo(2.2.2)octan-3-ol, acetate" "aceclidin" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -339400.0;      // J/mol ideal-gas
+    s_298     413.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-65290.0"; }
+}

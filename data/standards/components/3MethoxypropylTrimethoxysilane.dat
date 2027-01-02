@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3-methoxypropyl)trimethoxysilane  (C7H18O4Si, CAS 33580-59-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3MethoxypropylTrimethoxysilane;
+formula     C7H18O4Si;
+CAS         33580-59-5;
+InChIKey    JPMBLOQPQSYOMC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          194.302;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH3O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(3-methoxypropyl)silane" "methyl (trimethoxysilylpropyl) ether" "ether, methyl (3-(trimethoxysilyl)propyl)" "silane, (3-methoxypropyl)trimethoxy-" "3-methoxypropyltrimethoxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

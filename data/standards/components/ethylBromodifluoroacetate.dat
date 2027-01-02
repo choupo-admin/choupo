@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl bromodifluoroacetate  (C4H5BrF2O2, CAS 667-27-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylBromodifluoroacetate;
+formula     C4H5BrF2O2;
+CAS         667-27-6;
+InChIKey    IRSJDVYTJUCXRV-UHFFFAOYSA-N;
+MW          202.982;      // g/mol
+Tc          597.30;      // K
+Pc          39.111;      // bar
+omega       0.4929;      // -
+Tb          410.81;      // K
+HvapTb      35410.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.561 0.51662 -0.0003752 9.65e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group F; count 2; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-bromanyl-2,2-bis(fluoranyl)ethanoate" "ethyl 2-bromo-2,2-difluoroacetate" "ethylbromodifluoroacetate" "ethylbrom(difluor)acetat" "bromodifluoroacetic acid ethyl ester" "acetic acid, bromodifluoro-, ethyl ester" "ethyl bromo difluoro acetate" "irsjdvytjucxrv-uhfffaoysa-" "bromo(difluoro)acetic acid ethyl ester" "2-bromo-2,2-difluoro-1-ethoxyethan-1-one" "2-bromo-2,2-difluoro-1-ethoxy-1-oxoethane" "ethyl 2-bromo-2,2-difluoro-acetate;bromodifluoroacetic acid ethyl ester;2-bromo-2,2-difluoroacetic acid ethyl ester;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -817810.0;      // J/mol ideal-gas
+    s_298     438.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-700030.0"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methoxy-3-methylbenzaldehyde  (C9H10O2, CAS 32723-67-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Methoxy3Methylbenzaldehyde;
+formula     C9H10O2;
+CAS         32723-67-4;
+InChIKey    MYLBIQHZWFWSMH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          150.177;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methoxy-3-methyl-benzaldehyde" "3-methyl-p-anisaldehyde" "3-methyl-4-anisaldehyde" "3-methyl-4-methoxybenzaldehyde" "benzaldehyde, 4-methoxy-3-methyl-" "4-methoxy-m-tolualdehyde" "mylbiqhzwfwsmh-uhfffaoysa-" "3-methoxy-3-methylbenzaldehyde" "4-methoxy-3-methylbenzylaldehyde" "32723-67-4 3-methyl-4-methoxybenzaldehyde" "p-anisaldehyde,3-methyl- (6ci,7ci,8ci);(4-methoxy-3-methylphenyl)formaldehyde;3-methyl-4-methoxybenzaldehyde;3-methyl-p-anisaldehyde;4-methoxy-3-methylbenzaldehyde;4-methoxy-3-tolualdehyde;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

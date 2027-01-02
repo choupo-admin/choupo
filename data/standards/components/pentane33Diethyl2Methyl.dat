@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-3,3-diethylpentane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentane33Diethyl2Methyl;
+formula     C10H22;
+CAS         52897-16-2;
+InChIKey    DSSAZLXYIQIXGW-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          607.65;      // K
+Pc          21.613;      // bar
+omega       0.3725;      // -
+Tb          429.27;      // K
+HvapTb      38537.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8687377  1366.1202  -75.634);
+    Trange        (200.0  449.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1021.7624 -0.96769156 0.00036248524);
+    Trange        (200.0  429.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2318592  0.00160298  0);
+    Trange        (200.0  429.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.049276;
+        B     1217.2705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7497944;
+        D     -0.00151338;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.3;
+    }
+}
+surfaceTension
+{
+    A     0.050709708;
+    B     0;
+    Tc    660.42;
+    n     1.2745;
+    Tmin  200.0;
+    Tmax  429.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.194632 1.1139613 -0.0006926666 1.7565869e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254786.5;      // J/mol ideal gas
+    s_298     492.535;      // J/(mol K) absolute
+    vaporisation { dH_298 46955.4; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-diethyl-2-methyl-pentane" "3,3-diethyl-2-methylpentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

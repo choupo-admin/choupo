@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1-Methyl-N1-2-thiazolyl-sulfanilamide  (C10H11N3O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n1MethylN12ThiazolylSulfanilamide;
+formula     C10H11N3O2S2;
+InChIKey    MLDZWLVATHRXRZ-UHFFFAOYSA-N;
+MW          269.337;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1999.6179 -2.423089 0.001060506);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.14506202;
+    B     0;
+    Tc    1153.85;
+    n     3.23393;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

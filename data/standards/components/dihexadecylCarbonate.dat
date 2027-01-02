@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dihexadecyl carbonate  (C33H66O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dihexadecylCarbonate;
+formula     C33H66O3;
+InChIKey    RAIOXDBEGGPDRH-UHFFFAOYSA-N;
+MW          510.888;      // g/mol
+Tm          320.15;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1120.6987 -0.92015911 0.00028848314);
+    Trange        (320.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6621509  0.00110581  0);
+    Trange        (320.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.237462;
+        B     2556.2773;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5367724;
+        D     -0.00094428;
+        E     0;
+        Tmin  320.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07916798;
+    B     0;
+    Tc    1153.85;
+    n     3.02341;
+    Tmin  320.1;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1202269.5;      // J/mol ideal gas
+    s_298     1479.659;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2017.10.003"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

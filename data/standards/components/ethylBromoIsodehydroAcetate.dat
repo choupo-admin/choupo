@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl bromo isodehydro acetate  (C10H11BrO4, CAS 18152-79-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylBromoIsodehydroAcetate;
+formula     C10H11BrO4;
+CAS         18152-79-9;
+InChIKey    YMOPMHLWTLUFGX-UHFFFAOYSA-N;
+MW          275.098;      // g/mol
+Tc          857.62;      // K
+Pc          27.730;      // bar
+omega       0.9033;      // -
+Tb          644.92;      // K
+HvapTb      62729.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (64.261 0.70026 -0.000338 3.41e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } { group C=C; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } { group C=C; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dC_ring; count 4; } { group Br; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 5-bromanyl-2,4-dimethyl-6-oxidanylidene-pyran-3-carboxylate" "3-bromo-5-carbethoxy-4,6-dimethyl-2-pyrone" "ethyl 3-bromo-4,6-dimethyl-2-oxo-2h-pyran-5-carboxylate" "ethyl 3-bromo-4,6-dimethyl-2h-pyran-5-carboxylate" "brd-k84505482-001-01-7" "ethyl 3-bromo-4,6-dimethyl-2-oxopyran-5-carboxylate" "ethyl 5-bromo-2,4-dimethyl-6-oxopyran-3-carboxylate" "2h-pyran-5-carboxylicacid, 3-bromo-4,6-dimethyl-2-oxo-, ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -701300.0;      // J/mol ideal-gas
+    s_298     571.73;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-495340.0"; }
+}

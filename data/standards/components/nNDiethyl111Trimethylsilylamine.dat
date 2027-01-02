@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-diethyl-1,1,1-trimethylsilylamine  (C7H19NSi, CAS 996-50-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethyl111Trimethylsilylamine;
+formula     C7H19NSi;
+CAS         996-50-9;
+InChIKey    JOOMLFKONHCLCJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          145.321;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH2N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethyl-n-trimethylsilyl-ethanamine" "n,n-diethyltrimethylsilylamine" "n-(trimethylsilyl)diethylamine" "(diethylamino)trimethylsilane" "n,n-diethylaminotrimethylsilane" "tms-dea" "diethylaminotrimethylsilane" "n-trimethylsilyldiethylamine" "n-trimethylsilyl diethylamine" "tmsdea" "n,n-diethyl-1,1,1-trimethylsilanamine" "silanamine, n,n-diethyl-1,1,1-trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclononane  (C9H18)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclononane;
+formula     C9H18;
+CAS         293-55-0;
+InChIKey    GPTJTTCOVDDHER-UHFFFAOYSA-N;
+MW          126.243;      // g/mol
+Tc          669.58;      // K
+Pc          31.955;      // bar
+omega       0.2549;      // -
+Tb          443.76;      // K
+HvapTb      38728.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.74139  1358.5124  -80.1039);
+    Trange        (290.0  463.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1095.3441 -0.965323 0.00033151817);
+    Trange        (290.0  443.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8266489  0.00219242  0);
+    Trange        (290.0  443.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.285322;
+        B     1604.9124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  443.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6105718;
+        D     -0.00173036;
+        E     0;
+        Tmin  290.0;
+        Tmax  443.8;
+    }
+}
+surfaceTension
+{
+    A     0.052643715;
+    B     0;
+    Tc    682.71;
+    n     1.00095;
+    Tmin  290.0;
+    Tmax  443.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.2 0.9786 -0.000463 4.4e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172910.0;      // J/mol ideal-gas
+    s_298     578.21;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "aromatic hydrocarbons, c9-17" "cyclononane." );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=20760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

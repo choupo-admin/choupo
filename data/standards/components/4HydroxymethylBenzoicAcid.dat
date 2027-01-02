@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(hydroxymethyl)benzoic acid  (C8H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4HydroxymethylBenzoicAcid;
+formula     C8H8O3;
+CAS         3006-96-0;
+InChIKey    WWYFPDXEIFBNKE-UHFFFAOYSA-N;
+MW          152.149;      // g/mol
+Tc          823.67;      // K
+Pc          45.104;      // bar
+omega       1.2277;      // -
+Tb          621.71;      // K
+HvapTb      73053.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7746621  2303.7507  -138.64);
+    Trange        (460.0  641.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1661.7953 -1.4751197 0.0004682545);
+    Trange        (460.0  621.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1130606  0.00159772  0);
+    Trange        (460.0  621.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.369657;
+        B     3719.6035;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  621.7;
+    }
+}
+surfaceTension
+{
+    A     0.059200952;
+    B     0;
+    Tc    956.48;
+    n     0.936065;
+    Tmin  460.0;
+    Tmax  621.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.096084 0.73284484 -0.00051833916 1.4535156e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -470070.5;      // J/mol ideal gas
+    s_298     419.075;      // J/(mol K) absolute
+    vaporisation { dH_298 108344.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-carboxybenzyl alcohol" "Benzoic acid, 4-(hydroxymethyl)-" "p-(hydroxymethyl)benzoic acid" "p-carboxybenzyl alcohol" "p-toluic acid, α-hydroxy-" "α-hydroxy-p-toluic acid" "4-hydroxymethylbenzoic acid" "4-hydroxymethyl-benzoic acid" "p-hydroxymethyl benzoic acid" "4-(hydroxymethyl)-benzoic acid" "CHEMBL4636837" ".alpha.-hydroxy-p-toluic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyl-6-tert-butylphenol  (C12H18O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButyl5Ethylphenol;
+formula     C12H18O;
+CAS         4237-25-6;
+InChIKey    NIKKCIWANYCKDL-UHFFFAOYSA-N;
+MW          178.275;      // g/mol
+Tc          721.94;      // K
+Pc          28.114;      // bar
+omega       0.6112;      // -
+Tb          520.75;      // K
+HvapTb      55219.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7335657  2101.6046  -76.2389);
+    Trange        (200.0  540.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1198.9708 -0.9727486 0.00031309473);
+    Trange        (200.0  520.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4101404  0.00160553  0);
+    Trange        (200.0  520.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7934942;
+        D     -0.00070504;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.8;
+    }
+}
+surfaceTension
+{
+    A     0.046485879;
+    B     0;
+    Tc    801.16;
+    n     0.925681;
+    Tmin  200.0;
+    Tmax  520.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.475119 1.2301192 -0.00083790602 2.3428611e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -240207.5;      // J/mol ideal gas
+    s_298     533.954;      // J/(mol K) absolute
+    vaporisation { dH_298 70884.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-tert-butyl-5-ethyl-phenol" "phenol, 2-(1,1-dimethylethyl)-5-ethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

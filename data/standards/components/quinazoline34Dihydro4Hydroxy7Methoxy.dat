@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-7-methoxy-  (C9H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy7Methoxy;
+formula     C9H10N2O2;
+InChIKey    NWGQYVPKLZYCOS-UHFFFAOYSA-N;
+MW          178.191;      // g/mol
+Tc          959.93;      // K
+Pc          45.104;      // bar
+omega       1.1029;      // -
+Tb          715.08;      // K
+HvapTb      62784.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8242673  2273.5354  -119.684);
+    Trange        (200.0  735.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: galactose pentaacetate  (C16H22O11)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        galactosePentaacetate;
+formula     C16H22O11;
+CAS         6763-46-8;
+InChIKey    UAOKXEHOENRFMP-JJXSEGSLSA-N;
+MW          390.341;      // g/mol
+Tc          784.75;      // K
+Pc          14.535;      // bar
+omega       1.2690;      // -
+Tb          639.10;      // K
+HvapTb      73398.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.712631  2360.3167  -137.638);
+    Trange        (200.0  659.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2473292  0.00109066  0);
+    Trange        (200.0  639.1);
+}
+surfaceTension
+{
+    A     0.075878866;
+    B     0;
+    Tc    983.22;
+    n     1.5184;
+    Tmin  200.0;
+    Tmax  639.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (120.061 1.248 -0.0003794 -1.104e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2066670.0;      // J/mol ideal-gas
+    s_298     1016.2;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 4; } { group CHO; count 1; } { group CH3COO; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 4; } { group CHO; count 1; } { group CH3COO; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 4; } { group OdCH_al; count 1; } { group COO; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(2r,3s,4s,5r)-2,3,4,5-tetraacetyloxy-6-oxidanylidene-hexyl] ethanoate" "(2r,3s,4s,5r)-6-oxohexane-1,2,3,4,5-pentayl pentaacetate" "d-galactose, 2,3,4,5,6-pentaacetate" "galactose peracetate" "d-galactose pentaacetate" "d-galactose,2,3,4,5,6-pentaacetate" "[(2r,3s,4s,5r)-2,3,4,5-tetraacetyloxy-6-oxohexyl] acetate" "galactose,2,3,4,5,6-pentaacetate, d- (8ci); 2,3,4,5,6-penta-o-acetyl-d-galactose" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1577290.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

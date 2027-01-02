@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-leucinol  (C6H15NO, CAS 53448-09-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dLeucinol;
+formula     C6H15NO;
+CAS         53448-09-2;
+InChIKey    VPSSPAXIFBTOHY-ZCFIWIBFSA-N;
+MW          117.192;      // g/mol
+Tc          680.86;      // K
+Pc          37.684;      // bar
+omega       0.8961;      // -
+Tb          500.71;      // K
+HvapTb      55494.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.852 0.68154 -0.0003828 8e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r)-2-azanyl-4-methyl-pentan-1-ol" "(r)-2-amino-4-methylpentan-1-ol" "(2r)-2-amino-4-methylpentan-1-ol" "(r)-2-amino-4-methyl-1-pentanol" "d-(-)-leucinol" "(2s)-(+)-leucinol" "(r)-(-)-2-amino-4-methyl-1-pentanol" "(r)-2-amino-4-methyl-1-pentanol; d-leucinol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -296170.0;      // J/mol ideal-gas
+    s_298     473.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-75610.0"; }
+}

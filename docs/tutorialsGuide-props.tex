@@ -141,7 +141,7 @@ how close does a component Choupo has never curated, priced by a model that saw 
 
 WHAT IS BEING TESTED, and it is a stack of three things at once -- said up front, because a single number that agrees can hide two errors that cancel:
 
-1. ISOPROPANOL IS A LAKE ESTIMATE. It is NOT in data/standards/. The record in this case's constant/components/ came from data/groupEstimative/, where every NUMBER is a Joback / Lee-Kesler estimate from the molecular structure -- including Tb, Tc, Pc, omega and hence the whole Ambrose-Walton vapour pressure. Its estimated Tb is 359.98 K; the measured normal boiling point Luyben quotes is 355.4 K. The pure component is already 4.6 K out before any mixture model is asked anything. 2. UNIFAC IS PREDICTIVE. No pair was fitted, because Choupo ships no UNIQUAC or NRTL pair for IPA-water and inventing one would convert `unsourced` into `falsely sourced`. gamma comes from the groups. 3. WATER IS CURATED. It is the one leg of the three that rests on reviewed data, which is what makes the comparison legible at all.
+1. ISOPROPANOL IS AN ESTIMATE HERE, on purpose. The record in this case's constant/components/ replaces the catalogue's: every NUMBER in it is a Joback / Lee-Kesler estimate from the molecular structure -- including Tb, Tc, Pc, omega and hence the whole Ambrose-Walton vapour pressure. Its estimated Tb is 359.98 K; the measured normal boiling point Luyben quotes is 355.4 K. The pure component is already 4.6 K out before any mixture model is asked anything. 2. UNIFAC IS PREDICTIVE. No pair was fitted, because Choupo ships no UNIQUAC or NRTL pair for IPA-water and inventing one would convert `unsourced` into `falsely sourced`. gamma comes from the groups. 3. WATER IS CURATED. It is the one leg of the three that rests on reviewed data, which is what makes the comparison legible at all.
 
 THE COMPARISON POINTS: W. L. Luyben, "Design and Control of the Acetone Process via Dehydrogenation of 2-Propanol", Ind. Eng. Chem. Res. 50 (2011) 1206-1218, DOI 10.1021/ie901923a. He states the IPA/water azeotrope as 67.32 mol \% IPA at 353.4 K and 1 atm, and normal boiling points IPA 355.4 K, water 373 K. Those numbers come out of his UNIQUAC model, fitted to VLE data neither this case nor its components have ever seen -- so for the predictive route here they are an INDEPENDENT target.
 
@@ -261,6 +261,49 @@ fit\_uniquac and fit\_nrtl: the same twenty numbers, composite fit with one LLE 
 \goldrow{diag}{fit\_uniquac}{penalised\_points}{0}
 \goldrow{diag}{fit\_uniquac}{rms}{0.0547298689334}
 \goldmore{282}
+\end{tutgolden}
+
+\clearpage
+\tutentry{cognac01\_ethylAcetate\_water}{tutorials/props/compare/cognac01\_ethylAcetate\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{tie\_343K}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{tie\_343K\_unifac}\\[-1pt]{\tiny propertyScanBinary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{hz\_esterLayer}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{hz\_waterLayer}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{hz\_esterLayer\_unifac}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{hz\_waterLayer\_unifac}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{ethyl acetate + water with COGNAC (predicted per-atom parameters) beside the original UNIFAC: two liquids, and the heteroazeotrope at 1 atm against Merriman 1913}
+\begin{tutnarrative}
+COGNAC beside the original UNIFAC. README.md has the question and the reading.
+
+tie\_343K, tie\_343K\_unifac: the liquid-liquid split (common tangent on g\_mix) with COGNAC (the system) and with the original UNIFAC (variant `unifac`). hz\_$\ast$: the two layers of each split (compositions copied from its printout) priced as bubble points at 343.55 K. A heteroazeotrope boils where both layers reach the system pressure together; the pressure is compared with the measured 101.325 kPa (Merriman 1913: 70.38 C at 760 mm) and y\_ethylAcetate with the measured 0.6885 (8.47 \% water by mass).
+
+\end{tutnarrative}
+\tutreadme{Status: ONE INDEPENDENT ANCHOR. Both models are PREDICTIONS from structure; the anchor is a measurement neither used as a fit target in this tree: the boiling point and vapour of the ethyl acetate + water heteroazeotrope at 760 mm (Merriman 1913), the same anchor as predictedPair01\_ethylAcetate\_water.}
+\tutreadme{COGNAC (M. Hoffmann, S. Schmitt, H. Hasse, F. Jirasek, 2026, arXiv:2610.36440, MIT licence) is a graph neural network that gives every atom of a molecule its own modified-UNIFAC (Dortmund) size parameters and every pair of atoms its own interaction parameters. Read from the case as a table, it is evaluated by the engine's modified-UNIFAC equations. How does it place the two liquids and the heteroazeotrope of ethyl acetate + water, beside the original UNIFAC of the engine?}
+\tutreadme{constant/thermoPhysPropDict: gammaGamma, two named liquid phases, activityModel \{ model COGNAC; \}, ideal-gas vapour; the variant unifac changes only the activity model to the original UNIFAC. The parameters are in constant/parameters/COGNAC/table.dat, written once by}
+\tutreadme{with a Python that has the COGNAC package and torch (--cognac <dir> or CHOUPO\_COGNAC). The run never calls the network. It says, before anything else:}
+\tutreadme{The 15 points are the checks the curation tool stored (ln gamma and h\textasciicircum{}E of the package's own evaluator); the engine re-evaluates them at load and refuses the table above 1e-8. Without the table, or with a component the table does not hold, the run stops and names the command that writes it.}
+\tutreadme{Both layers of each split give the same bubble pressure (iso-activity: the split is right). COGNAC is 1.7 \% low in pressure and 0.003 low in the vapour; the original UNIFAC is 1.3 \% and 0.0014 low. On this one anchor the two predictions are equal within their known error; one heteroazeotrope does not rank them.}
+\begin{tutgolden}
+\goldrow{diag}{tie\_343K}{T}{343.55}
+\goldrow{diag}{tie\_343K}{split}{1}
+\goldrow{diag}{tie\_343K\_unifac}{T}{343.55}
+\goldrow{diag}{tie\_343K\_unifac}{split}{1}
+\goldrow{diag}{hz\_esterLayer}{Cp\_ig}{101.437551825}
+\goldrow{diag}{hz\_esterLayer}{H\_R}{0}
+\goldrow{diag}{hz\_esterLayer}{H\_ig}{-388798.97953}
+\goldrow{diag}{hz\_esterLayer}{H\_real}{-388798.97953}
+\goldrow{diag}{hz\_esterLayer}{P}{101325}
+\goldrow{diag}{hz\_esterLayer}{P\_bubble}{99570.8310748}
+\goldrow{diag}{hz\_esterLayer}{S\_R}{0}
+\goldrow{diag}{hz\_esterLayer}{S\_ig}{335.669925418}
+\goldrow{diag}{hz\_esterLayer}{S\_real}{335.669925418}
+\goldrow{diag}{hz\_esterLayer}{T}{343.55}
+\goldmore{46}
 \end{tutgolden}
 
 \clearpage
@@ -1603,7 +1646,7 @@ WHAT IS NOT CLAIMED. The pair is correct at these pressures and in this frame (i
 \goldrow{diag}{fit\_nrtl}{iter}{6}
 \goldrow{diag}{fit\_nrtl}{max\_abs\_corr}{0.995865280749}
 \goldrow{diag}{fit\_nrtl}{max\_abs\_resid}{0.194183542276}
-\goldmore{70}
+\goldmore{82}
 \end{tutgolden}
 
 \clearpage
@@ -1801,7 +1844,7 @@ WHAT IS NOT CLAIMED. The pair is correct at these pressures and in this frame (i
 \goldrow{diag}{fit\_nrtl}{iter}{9}
 \goldrow{diag}{fit\_nrtl}{max\_abs\_corr}{0.996945998842}
 \goldrow{diag}{fit\_nrtl}{max\_abs\_resid}{0.212432153701}
-\goldmore{70}
+\goldmore{82}
 \end{tutgolden}
 
 \clearpage
@@ -4472,6 +4515,103 @@ The species table (the .csv) and the diagnostics I, aw, pH, m\_$\ast$ describe t
 \end{tutgolden}
 
 \clearpage
+\tutentry{usgsPitzer01\_halite\_bitterns}{tutorials/props/electrolyte/usgsPitzer01\_halite\_bitterns}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{halite\_NBT6\_25p66C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{halite\_NBT6\_38p42C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{halite\_NBT6\_52p31C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{halite\_NBT6\_70p85C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{halite\_NBT6\_88p62C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{halite\_NBT6\_99p36C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{halite\_WIPPA\_0p37C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{halite\_WIPPA\_21p07C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{halite\_WIPPA\_47p71C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{halite\_WIPPA\_74p26C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{halite\_WIPPA\_98p86C}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Halite in the Mg-Ca chloride bitterns NBT-6 and WIPP-A, 0-100 C, on the closed Pitzer set UsgsPitzer2025 (USGS pitzer.dat with temperature), against Clynne \& Potter (1984), USGS Open-File Report 84-217}
+\begin{tutnarrative}
+halite in two magnesium-calcium chloride bitterns from 0 to 100 C, on the closed Pitzer set UsgsPitzer2025 (the USGS Pitzer database with temperature), against the measured solubilities of Clynne \& Potter (1984), USGS Open-File Report 84-217, Table 2.
+
+Each operation is the starting bittern (Table 1) plus 2.5 mol/kg of NaCl more than dissolves; halite comes to equilibrium (`equilibrate`) and the sodium left in solution is the solubility. NBT-6 is NaCl 5, KCl 5, MgCl2 10, CaCl2 10 g per 100 g (I about 11 mol/kg at saturation); WIPP-A is NaCl 8.43, KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g (I about 8.5). The totals are mol per kg of water of the starting solution. The numbers, good and bad, are in README.md.
+
+\end{tutnarrative}
+\tutreadme{What it is. How much rock salt a concentrated chloride brine still dissolves, and how that changes from the freezing point to the boiling point: the question behind evaporation ponds, salt caverns, brine disposal and a crystalliser's mother liquor. Two bitterns measured by the U.S. Geological Survey (Clynne \& Potter 1984, Open-File Report 84-217, an open report):}
+\tutreadme{$\ast$ NBT-6: NaCl 5, KCl 5, MgCl2 10, CaCl2 10 g per 100 g; at halite saturation the ionic strength is about 11 mol/kg; $\ast$ WIPP-A: NaCl 8.43, KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g; about 8.5 mol/kg.}
+\tutreadme{The model is the Pitzer set UsgsPitzer2025, the USGS Pitzer database with its temperature functions (Appelo 2015), selected as one closed set: its pairs, theta and psi terms, its Debye-Hueckel slope and its own halite constant (Theory Guide sec:pitzer-usgs-set). Tier: witness.}
+\tutreadme{How. Each operation (speciate) holds 1 kg of the starting bittern's water with the bittern's salts and 2.5 mol of NaCl more than can dissolve; halite comes to equilibrium (equilibrate), and the sodium left in solution is the solubility.}
+\tutreadme{Measured: Table 2 of the report, "Experimental", S = g of NaCl dissolved beyond the bittern's own per 100 g of saturated solution. m\_Na is total sodium per kg of water, calculated from S and Table 1 (constant/experiments/).}
+\tutreadme{Mean deviation in m\_Na 4.5 \%, worst +9.6 \%. The measurement's own error is 0.1 to 0.2 \%.}
+\begin{tutgolden}
+\goldrow{diag}{halite\_NBT6\_25p66C}{I}{10.8706423209}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_bischofite}{-2.3234177816}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_brucite}{-2.86154980762}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_carnallite}{-1.37352315168}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_halite}{9.20019616046e-12}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_portlandite}{-9.0114155531}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_sylvite}{-0.116978875783}
+\goldrow{diag}{halite\_NBT6\_25p66C}{T\_K}{298.81}
+\goldrow{diag}{halite\_NBT6\_25p66C}{aw}{0.641377583861}
+\goldrow{diag}{halite\_NBT6\_25p66C}{chargeImposed}{0}
+\goldrow{diag}{halite\_NBT6\_25p66C}{chargeResidual}{-4.70304514382e-08}
+\goldrow{diag}{halite\_NBT6\_25p66C}{gamma\_Cl}{3.18126605448}
+\goldrow{diag}{halite\_NBT6\_25p66C}{gamma\_Na}{0.960736469913}
+\goldrow{diag}{halite\_NBT6\_25p66C}{m\_Cl}{8.08304192243}
+\goldmore{289}
+\end{tutgolden}
+
+\clearpage
+\tutentry{usgsPitzer02\_gypsum\_nacl\_T}{tutorials/props/electrolyte/usgsPitzer02\_gypsum\_nacl\_T}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gypsum\_25C\_NaCl\_0}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gypsum\_25C\_NaCl\_1p005}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gypsum\_25C\_NaCl\_2p024}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gypsum\_25C\_NaCl\_4p125}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{gypsum\_25C\_NaCl\_6p13}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{gypsum\_70C\_NaCl\_0p0441}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{gypsum\_70C\_NaCl\_0p3887}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{gypsum\_70C\_NaCl\_2p048}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{gypsum\_70C\_NaCl\_4p29}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{gypsum\_95C\_NaCl\_0}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{gypsum\_95C\_NaCl\_0p973}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{gypsum\_95C\_NaCl\_2p043}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Gypsum in NaCl solutions at 25, 70 and 95 C, 0-6 mol/kg, on the closed Pitzer set UsgsPitzer2025 (USGS pitzer.dat with temperature), against Marshall \& Slusher (1966)}
+\begin{tutnarrative}
+gypsum in NaCl solutions at 25, 70 and 95 C, from pure water to 6 mol/kg, on the closed Pitzer set UsgsPitzer2025 (the USGS Pitzer database with temperature), against the measured solubilities of Marshall \& Slusher (1966), Table I.
+
+Each operation puts 0.2 mol/kg of CaSO4 in the NaCl solution and lets gypsum alone come to equilibrium; the sulfate left in solution is the solubility. Above about 40 C gypsum is metastable with respect to anhydrite; the measurements are of gypsum, and so is the calculation (SI\_anhydrite is printed). The numbers, good and bad, are in README.md.
+
+\end{tutnarrative}
+\tutreadme{What it is. The scaling question of every evaporator, reverse-osmosis concentrate and produced water: how much calcium sulfate a sodium chloride brine holds before gypsum deposits, and how that moves with salt and temperature. Calcium sulfate is the classic odd one: its solubility rises with NaCl to a maximum near 3-4 mol/kg and falls again, and it changes little with temperature. Twelve measured points of Marshall \& Slusher (1966), Table I, from pure water to 6 mol/kg.}
+\tutreadme{The model is the Pitzer set UsgsPitzer2025, the USGS Pitzer database with its temperature functions (Appelo 2015), selected as one closed set: its Ca-SO4 and Na-Cl pairs, its mixing terms (theta Ca-Na, Cl-SO4; psi Ca-Na-Cl, Ca-Cl-SO4, Ca-Na-SO4, Na-Cl-SO4) and its gypsum constant (Theory Guide sec:pitzer-usgs-set). Tier: witness.}
+\tutreadme{How. Each operation (speciate) puts 0.2 mol of CaSO4 in a NaCl solution with 1 kg of water and lets gypsum alone come to equilibrium (equilibrate); the sulfate that stays dissolved is the solubility. Above about 40 C gypsum is metastable with respect to anhydrite: the authors measured gypsum, and the calculation equilibrates gypsum; the run prints SI\_anhydrite, positive at 70 and 95 C, as it should be.}
+\tutreadme{Mean absolute deviation 1.6 \%, worst -4.8 \% (6.13 mol/kg at 25 C, near halite saturation). The maximum of solubility near 4 mol/kg and the small change between 25 and 95 C are both reproduced.}
+\tutreadme{Not independent. Appelo (2015), the file's ref. 3, lists Marshall \& Slusher (1966) among the measurements his appendix compares with (Table 3); his Table 2 names other data for the gypsum and Ca-SO4 rows (Block \& Waters 1968, Blount \& Dickson 1969, Freyer \& Voigt 2004). The author of the fit has seen these points. For points the set has not seen, see usgsPitzer01\_halite\_bitterns. The measured values are anchors with a 6 \% tolerance; the model's own solubility is pinned to 1e-4 (n\_gypsum, expected).}
+\tutreadme{Measured here and in usgsPitzer01\_halite\_bitterns, and read in the records:}
+\begin{tutgolden}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{I}{0.0602145676226}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_anhydrite}{-0.348941968827}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_gypsum}{1.93052684949e-10}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_portlandite}{-11.0999268813}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{T\_K}{298.15}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{aw}{0.999623607988}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{chargeImposed}{0}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{chargeResidual}{8.6108974535e-07}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{gamma\_Ca}{0.332860234876}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{gamma\_SO4}{0.332859941785}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{m\_Ca}{0.0150536314523}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{m\_SO4}{0.0151}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{mass\_gypsum}{31841.8463801}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{n\_gypsum}{0.184946368548}
+\goldmore{216}
+\end{tutgolden}
+
+\clearpage
 \tutentry{volatileAcids01\_acetic\_formic}{tutorials/props/electrolyte/volatileAcids01\_acetic\_formic}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -6062,15 +6202,15 @@ WHAT THIS DOES NOT SAY. It does not say the constants are right outside the wind
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{c\_name}\\[-1pt]{\tiny componentLookup}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{c\_cas}\\[-1pt]{\tiny componentLookup}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{c\_lake}\\[-1pt]{\tiny componentLookup}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{c\_pred}\\[-1pt]{\tiny componentLookup}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{c\_none}\\[-1pt]{\tiny componentLookup}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{componentLookup: a catalogue record by name and by CAS, a group-estimate-lake compound, and an unknown}
+\tutwhat{componentLookup: a catalogue record by name and by CAS, a compound of predicted values, and an unknown}
 \begin{tutnarrative}
 WHAT IT IS. "Does Choupo have this compound, and what does its record carry?" as ONE operation with a fixed byte budget (2048 bytes) and the same evidence-card format as pairLookup (DEV.md 4c C227, slice a). The query resolves by RECORD -- a catalogue file name, a declared alias or a CAS -- never by name similarity. Four operations:
 
-c\_name ethanol the catalogue record, by name c\_cas 64-17-5 the SAME record, by CAS c\_lake 1Pentadecanol only in the group-estimate lake: identity and UNIFAC groups, NO values, "not reviewed" c\_none unobtainium "I do not have this compound"
+c\_name ethanol the catalogue record, by name c\_cas 64-17-5 the SAME record, by CAS c\_pred 1Pentadecanol a record of predicted values: the card says how sure each one is, and prints none c\_none unobtainium "I do not have this compound"
 
 The card lists which properties the record has and which it lacks; it never prints the values (they are in the record, and a case uses the name). Pinned: the tier word of each card and its byte count. The thermoPhysPropDict is a placeholder the bench requires; no op reads it.
 
@@ -6080,13 +6220,13 @@ The card lists which properties the record has and which it lacks; it never prin
 \goldrow{diag}{c\_name}{card\_bytes}{807}
 \goldrow{diag}{c\_cas}{budget\_bytes}{2048}
 \goldrow{diag}{c\_cas}{card\_bytes}{806}
-\goldrow{diag}{c\_lake}{budget\_bytes}{2048}
-\goldrow{diag}{c\_lake}{card\_bytes}{663}
+\goldrow{diag}{c\_pred}{budget\_bytes}{2048}
+\goldrow{diag}{c\_pred}{card\_bytes}{1174}
 \goldrow{diag}{c\_none}{budget\_bytes}{2048}
-\goldrow{diag}{c\_none}{card\_bytes}{535}
+\goldrow{diag}{c\_none}{card\_bytes}{506}
 \goldrow{verdict}{c\_name}{tier}{catalogue}
 \goldrow{verdict}{c\_cas}{tier}{catalogue}
-\goldrow{verdict}{c\_lake}{tier}{estimateLake}
+\goldrow{verdict}{c\_pred}{tier}{catalogue}
 \goldrow{verdict}{c\_none}{tier}{none}
 \end{tutgolden}
 
@@ -6655,7 +6795,7 @@ Nothing here is validated against measurement: every number is the engine's own 
 \begin{tutnarrative}
 WHAT IT IS. The student's FIRST question about a binary -- "what does Choupo have for this pair?" -- asked as ONE operation that answers in a fixed byte budget (2048 bytes of card text, held by check\_lookup\_budget) with an EVIDENCE CARD, never a number invented to fill a gap. The four operations walk the honesty ladder (DEV.md 4c C227, slice a):
 
-p\_curated ethanol + water a catalogue pair record: the paste-ready source entry, validity, provenance p\_regressed acetone + ethanol Choupo's own regression (fittedInCase, interim) with its held-out verdict p\_estimate acetone + cyclo- no pair record, both carry UNIFAC hexane groups: SAID to be an estimate, with the measured warning (DEV.md C219) p\_none 1Pentadecanol + a component only in the group- water estimate lake: "I do not have this pair"
+p\_curated ethanol + water a catalogue pair record: the paste-ready source entry, validity, provenance p\_regressed acetone + ethanol Choupo's own regression (fittedInCase, interim) with its held-out verdict p\_estimate acetone + cyclo- no pair record, both carry UNIFAC hexane groups: SAID to be an estimate, with the measured warning (DEV.md C219) p\_none acetoneOxime + no pair record, and one of the two has no water UNIFAC groups: "I do not have this pair"
 
 HOW IT READS. The operations read the INSTALLATION catalogue (a question about the catalogue), never the case's own constant/. The card carries what the records carry today; what the C16 chain will add (laboratories, archive sha256, extraction filter, fit AAD) is listed under announcedAbsent and never filled. The rung "servable from the measurement archive but not yet fitted" is slice (b) and the card says it does not exist yet. Pinned: the TIER WORD of each card and its byte count; the numbers a card quotes live in the records, which have their own gates. The thermoPhysPropDict is a placeholder the bench requires; no op reads it.
 
@@ -6665,13 +6805,13 @@ HOW IT READS. The operations read the INSTALLATION catalogue (a question about t
 \goldrow{diag}{p\_curated}{card\_bytes}{1517}
 \goldrow{diag}{p\_curated}{n\_records}{2}
 \goldrow{diag}{p\_regressed}{budget\_bytes}{2048}
-\goldrow{diag}{p\_regressed}{card\_bytes}{957}
+\goldrow{diag}{p\_regressed}{card\_bytes}{990}
 \goldrow{diag}{p\_regressed}{n\_records}{1}
 \goldrow{diag}{p\_estimate}{budget\_bytes}{2048}
 \goldrow{diag}{p\_estimate}{card\_bytes}{800}
 \goldrow{diag}{p\_estimate}{n\_records}{0}
 \goldrow{diag}{p\_none}{budget\_bytes}{2048}
-\goldrow{diag}{p\_none}{card\_bytes}{779}
+\goldrow{diag}{p\_none}{card\_bytes}{739}
 \goldrow{diag}{p\_none}{n\_records}{0}
 \goldrow{verdict}{p\_curated}{tier}{curated}
 \goldrow{verdict}{p\_regressed}{tier}{regressed}
@@ -10102,5 +10242,56 @@ WHAT THIS CASE DOES NOT DO. It does not say which viscosity is right for water o
 \goldrow{diag}{bench}{dev\_table}{9.02243745198e-16}
 \goldrow{diag}{bench}{k\_Eucken\_Ar}{0.0178116749867}
 \goldmore{38}
+\end{tutgolden}
+
+\clearpage
+\tutentry{transport03\_dilute\_gases\_25C}{tutorials/props/transport/transport03\_dilute\_gases\_25C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bench}\\[-1pt]{\tiny transportBench}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{He\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{Ar\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{HeAr\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{He\_973K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{Ar\_973K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Eight dilute gases at 25 C beside reference viscosities: Chapman-Enskog on constants that were FITTED to viscosities before 1962 (a fit-consistency check, not a prediction) and Chung from the critical point; then what was not fitted, the conductivity of He and Ar and their mixture, and argon at 700 C, where the fit is 6 \% low}
+\begin{tutnarrative}
+transport03 -- THE TRANSPORT PROPERTIES OF DILUTE GASES BESIDE REFERENCE VALUES.
+
+bench: eight gases at 298.15 K and 1 bar, each by two models of the gas viscosity. Chapman-Enskog reads Svehla's force constants (NASA TR R-132, one row per gas, cited by page in each record of constant/components/); Chung reads only Tc, Pc and omega. transport02 compares the same models with each other and with nothing outside.
+
+THE CHAPMAN-ENSKOG ROWS ARE A FIT-CONSISTENCY CHECK, NOT A PREDICTION. sigma and eps/k were fitted to VISCOSITIES, measured before 1962. Giving a viscosity back shows that the form and the old constants still hold at 25 C, and nothing about what the theory would say of a gas nobody had measured.
+
+THE REFERENCE AT 25 C. constant/experiments/ bergMoldover2012ViscosityAt25C.dat: J. Phys. Chem. Ref. Data 41 (2012) 043104, Table 1, zero density. Seven values are measured ratios to helium; helium's own value is CALCULATED from first principles. The bench takes no reference value, so the comparison is eight `anchor` rows of the golden, one band of 2 \% for all. Chung has none.
+
+He\_300K ... Ar\_973K: helium, argon and their equimolar mixture at 300 K, and the two gases at 700 C, beside constant/experiments/kestin1984HeliumArgon.dat (J. Phys. Chem. Ref. Data 13 (1984) 229, a correlation of measurements). Here are the numbers that nothing was fitted to: the conductivity of a monatomic gas from its viscosity: it holds; the viscosity of the mixture by Wilke's rule: it holds at 300 K, with the maximum above both pure gases that the reference also has; the conductivity of the mixture (Wassiljewa, Mason and Saxena): about a tenth too high. And at 700 C the fitted viscosity leaves the reference: argon is too low. Only the ones that hold have an `anchor`; the others are self-recorded and the README prints their deviations.
+
+THE STATE. The dilute-gas laws have no pressure in them; the references are at zero or low density. At 25 C and 1 bar the density term of the reference table is below 0.15 \% for every gas.
+
+\end{tutnarrative}
+\tutreadme{Eight gases at 25 C, then helium, argon and their mixture at 300 K and 700 C. The case separates what a model gives back because it was fitted to it from what it predicts.}
+\tutreadme{Run: runCase tutorials/props/transport/transport03\_dilute\_gases\_25C.}
+\tutreadme{Reference: Berg and Moldover, $\ast$J. Phys. Chem. Ref. Data$\ast$ 41 (2012) 043104, doi:10.1063/1.4765368, Table 1, at zero density. Helium's value is calculated from first principles, not measured; the other seven are measured ratios to it (235 ratios, 18 instruments, eleven gases). The uncertainty is one standard deviation.}
+\tutreadme{The Chapman-Enskog column is a fit-consistency check, not a prediction. The theory needs a diameter sigma and a depth eps/k per molecule. Those used here are Svehla's (1962, NASA TR R-132, Table I(a); each record in constant/components/ cites the page), and they were fitted to $\ast$viscosities$\ast$ measured before 1962. The column shows that the old constants still return the viscosity at 25 C within 2 \%. It does not show that the theory can predict a viscosity nobody has measured. For helium, eps/k came from quantum mechanics and sigma from a graph of measured viscosities.}
+\tutreadme{Chung reads only the critical temperature, the critical pressure and the acentric factor. Six gases are within 3 \%. Helium and hydrogen are far too low: their critical points are those of quantum fluids, and the size and the attraction deduced from them are wrong. The run does not announce this.}
+\tutreadme{Reference: Kestin, Knierim, Mason, Najafi, Ro and Waldman, $\ast$J. Phys. Chem. Ref. Data$\ast$ 13 (1984) 229, doi:10.1063/1.555703, Tables 1, 3 and 10. The tables are the authors' correlation of measurements, with an estimated accuracy of 0.3 to 0.4 \% in viscosity and 0.7 \% in conductivity from 50 to 1000 K.}
+\begin{tutgolden}
+\goldrow{diag}{bench}{allPass}{1}
+\goldrow{diag}{bench}{dev\_Andrade}{5.35123586857e-08}
+\goldrow{diag}{bench}{dev\_ChapmanEnskog}{0.00400952242196}
+\goldrow{diag}{bench}{dev\_Chung}{2.53636147631e-07}
+\goldrow{diag}{bench}{dev\_Eucken}{0}
+\goldrow{diag}{bench}{dev\_Fuller}{5.617814941e-08}
+\goldrow{diag}{bench}{dev\_SatoRiedel}{3.4111766641e-06}
+\goldrow{diag}{bench}{dev\_Vogel}{0}
+\goldrow{diag}{bench}{dev\_chemsepEq101}{0}
+\goldrow{diag}{bench}{dev\_chemsepEq16}{0}
+\goldrow{diag}{bench}{dev\_modifiedEucken}{0}
+\goldrow{diag}{bench}{dev\_table}{9.02243745198e-16}
+\goldrow{diag}{bench}{dev\_wilkePhi}{0}
+\goldrow{diag}{bench}{k\_Eucken\_Ar}{0.0177286092685}
+\goldmore{123}
 \end{tutgolden}
 

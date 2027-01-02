@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluoro-2-methylpropane  (C4H9F)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoro2Methylpropane;
+formula     C4H9F;
+CAS         353-61-7;
+InChIKey    GSMZLBOYBDRGBN-UHFFFAOYSA-N;
+MW          76.114;      // g/mol
+Tc          445.34;      // K
+Pc          37.730;      // bar
+omega       0.1800;      // -
+Tb          284.30;      // K
+HvapTb      25683.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1017215  1010.781  -37.5251);
+    Trange        (200.0  304.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1333.1737 -2.5804324 0.0017961426);
+    Trange        (200.0  284.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3651967  0.00223056  0);
+    Trange        (200.0  284.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.059519;
+        B     834.78601;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  284.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5311086;
+        D     -0.00312112;
+        E     0;
+        Tmin  200.0;
+        Tmax  284.3;
+    }
+}
+surfaceTension
+{
+    A     0.14783379;
+    B     0;
+    Tc    445.34;
+    n     2.38724;
+    Tmin  200.0;
+    Tmax  284.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.945569 0.50824234 -0.00035114204 1.0252706e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -327715.0;      // J/mol ideal gas
+    s_298     309.572;      // J/(mol K) absolute
+    vaporisation { dH_298 18483.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-fluoranyl-2-methyl-propane" "propane, 2-fluoro-2-methyl-" "tert-butyl fluoride" "t-butyl fluoride" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

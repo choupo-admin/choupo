@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(1H)-one, 7-methyl-  (C7H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin41HOne7Methyl;
+formula     C7H6N4O;
+InChIKey    ZFKCYEYVBSXGLU-UHFFFAOYSA-N;
+MW          162.152;      // g/mol
+Tc          968.71;      // K
+Pc          72.308;      // bar
+omega       0.8862;      // -
+Tb          681.37;      // K
+HvapTb      56018.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6826499  2145.1034  -97.9706);
+    Trange        (200.0  701.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2427131  0.00147259  0);
+    Trange        (200.0  681.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

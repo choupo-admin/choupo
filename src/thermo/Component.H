@@ -105,7 +105,8 @@ public:
     scalar MW()    const { return MW_;    }   // [kg/kmol]
     scalar Tc()    const { return Tc_;    }   // [K]
     scalar Pc()    const { return Pc_;    }   // [bar]
-    scalar omega() const { return omega_; }   // acentric factor [-]
+    scalar omega() const { if (!hasOmega_) refuseAbsentOmega_(); return omega_; }   // acentric factor [-]; refuses by name when absent
+    bool   hasOmega() const { return hasOmega_; }
     scalar Tb()    const { return Tb_;    }   // normal boiling point [K]
     scalar Hvap_Tb() const { return Hvap_Tb_; } // latent heat at Tb [J/mol]
     scalar Vliq()  const { return Vliq_;  }   // liquid molar volume at VliqT() [m³/mol]
@@ -118,6 +119,35 @@ public:
     //  replaces no value.
     scalar VliqT() const { return VliqT_; }
     bool   hasVliqT() const { return hasVliqT_; }   // declared, not defaulted
+    //  THE RECORD'S OWN LIQUID-DENSITY LAW (`liquidDensity { model
+    //  polynomial; ... }`, non-volatile liquids, 2026-12-26): rho in kg/m3
+    //  at T in K, evaluated as written (the window is soft; the density
+    //  route announces a state outside it).  With the law, `Vliq()` is the
+    //  law's volume at 298.15 K, derived.
+    //  AN ASSUMED ENTHALPY DATUM (`assumedEnthalpyDatum pureLiquid;`,
+    //  2026-12-26; docs/design/nonvolatile-liquid-records.md sec. 4): a
+    //  non-volatile liquid whose formation enthalpy was never measured is
+    //  placed at h = 0 for its pure liquid at 298.15 K.  An IDENTITY, not a
+    //  datum: every balance it enters is a difference over a unit that
+    //  conserves the component, where the constant cancels.  Valid only while
+    //  conserved: the flowsheet checks each unit, a reaction naming it is
+    //  refused (assumedDatumRefusal), and no gas, solid or entropy leg is
+    //  ever priced from it.
+    bool   hasAssumedEnthalpyDatum() const { return assumedEnthalpyDatum_; }
+    std::string assumedDatumRefusal(const std::string& what) const;
+
+    //  A PREDICTED FORMATION DATUM (`standardThermochemistry { origin
+    //  predictive; ... }`): a number estimated from the structure, not
+    //  measured.  It may price a heat, announced as predicted; it never
+    //  replaces a heat the case declares, and it is refused where the Gibbs
+    //  energy is read, because K is exponential in it: 14 kJ/mol is a factor
+    //  of nearly 300 at 298 K.
+    bool   hasPredictedFormation() const { return predictedFormation_; }
+    std::string predictedFormationRefusal(const std::string& what) const;
+    bool   hasLiquidDensityLaw() const { return !rhoLawCoeffs_.empty(); }
+    scalar liquidDensityLaw(scalar T_K) const;
+    scalar liquidDensityLawTlo() const { return rhoLawTlo_; }
+    scalar liquidDensityLawThi() const { return rhoLawThi_; }
 
     //  The PUBLISHED Hildebrand solubility parameter [Pa^0.5], when the
     //  record declares one.  It is an ANCHOR, never an input: the engine
@@ -203,7 +233,14 @@ public:
     // is detected by `hasGibbsData()` so that thermal unit ops without a
     // chemistry need can still load the component.
     scalar Hf298() const { return Hf298_; }
-    scalar S298()  const { return S298_;  }
+    //  THE ENTROPY MAY BE ABSENT.  A record may state a formation enthalpy and
+    //  no `s_298` (a crystal nobody measured to 0 K): it loads, and enthalpy
+    //  works.  Every reader of the entropy goes through S298(), which refuses
+    //  by the component's name and the field; hasS298() is for a reader that
+    //  reports what a record holds.
+    scalar S298()  const { return S298(refStateWord_); }
+    scalar S298(const std::string& rungWord) const;   // .cpp -- refuses by name
+    bool   hasS298() const { return S298_.has_value(); }
     bool   hasGibbsData() const { return hasGibbsData_; }
     // Phase in which Hf298_ is tabulated -- one of "gas" (default,
     // matches NIST/JANAF convention), "liquid" (some solvent
@@ -235,7 +272,7 @@ public:
     //  primitive (`ice-as-a-solid-phase-of-the-solvent.md` step 2): you
     //  cannot ask a species for mu0 on a phase until its record can answer
     //  for that phase.
-    struct Rung { scalar Hf298 = 0.0; scalar S298 = 0.0; };
+    struct Rung { scalar Hf298 = 0.0; std::optional<scalar> S298; };   // S298: read through S298(rung)
     bool hasRung(const std::string& r) const { return rungs_.count(r) != 0; }
     const Rung& rung(const std::string& r) const;   // .cpp -- throws by name
     std::vector<std::string> declaredRungs() const;  // .cpp
@@ -293,7 +330,12 @@ public:
     scalar g_formation(scalar T_K, const std::string& targetPhase) const;
 
     // ---- Pure-component models ---------------------------------------------
-    bool   hasVaporPressure() const { return vp_ != nullptr; }
+    //  A volatile component whose record has no vapour pressure may be loaded (its
+    //  UNIFAC groups or its heat capacity can still be used), but it is never
+    //  taken for a non-volatile one: asking for its vapour pressure, or whether
+    //  it has one, is refused by name.
+    bool   hasVaporPressure() const { if (!vp_) refuseMissingVaporPressure_(); return vp_ != nullptr; }
+    bool   recordsVaporPressure() const { return vp_ != nullptr; }   // what the record holds, for the audit
     const VaporPressureModel& vp() const;              // .cpp (fwd-decl model)
     bool   hasCpLiquid()   const { return cpLiq_  != nullptr; }
     bool   hasCpIdealGas() const { return cpGas_  != nullptr; }
@@ -373,9 +415,13 @@ public:
     // and the VLE machinery treats them as never going to vapour (K_i = 0).
     // `dissociation nu` is the van't Hoff factor used by the osmotic-pressure
     // calculation in membrane modules (NaCl → ν = 2, MgCl2 → ν = 3, glucose
-    // → ν = 1).  Default `nonvolatile = false`, `dissociation = 1`.
+    // → ν = 1).  Derived from `dissociatesTo` or the dissolution masters;
+    // otherwise read from `dissociation`; with neither it is ABSENT and
+    // dissociation() refuses by name (readDissociation, Component.cpp).
     bool   isNonvolatile() const { return role_ == "nonvolatile"; }
-    scalar dissociation() const { return nu_; }
+    scalar dissociation() const { if (!hasNu_) refuseAbsentDissociation_(); return nu_; }
+    bool   hasDissociation() const { return hasNu_; }
+    void   readDissociation(const DictPtr& d);   // after readAqueousMapping
 
     // ---- The SUBSTANCE's volatility, orthogonal to the case's `role` ------
     //  `role` says how THIS CASE models the component; `volatility` states
@@ -436,6 +482,8 @@ public:
     // that has one.  ONE parse, two callers.
     void   readIdentity(const DictPtr& d);
     void   readCubicAlpha(const DictPtr& d);   // C408 slice 0 (cubicAlpha {})
+    void readLiquidDensityLaw(const DictPtr& d);
+    void readAssumedEnthalpyDatum(const DictPtr& d);
     //  `VliqT`, the temperature of the `Vliq` datum (C378): one reader for
     //  both sites that read `Vliq`.
     void   readVliqT(const DictPtr& d);
@@ -955,6 +1003,7 @@ private:
     scalar      Tc_      = 0.0;
     scalar      Pc_      = 0.0;
     scalar      omega_   = 0.0;
+    bool        hasOmega_ = false;
     scalar      Tb_      = 0.0;
     scalar      Hvap_Tb_ = 0.0;
     mutable CacheGuard     bridgeGuard_;               // datumBridge298 is read by parallel Jacobians
@@ -974,6 +1023,10 @@ private:
     scalar hansenR0_ = 0;             // Pa^0.5, a solute's radius; 0 = none
     std::string reviewReason_;
     scalar      Vliq_    = 0.0;
+    bool        predictedFormation_ = false;     // `standardThermochemistry { origin predictive; }`
+    bool        assumedEnthalpyDatum_ = false;   // `assumedEnthalpyDatum pureLiquid;`
+    std::vector<scalar> rhoLawCoeffs_;   // liquidDensity law, kg/m3 = sum c_i T^i
+    scalar      rhoLawTlo_ = 0.0, rhoLawThi_ = 0.0;
     scalar      VliqT_   = 298.15;   // K, the datum's temperature (C378)
     bool        hasVliqT_ = false;
     scalar      solPar_  = 0.0;   // published Hildebrand delta [Pa^0.5]
@@ -984,7 +1037,7 @@ private:
     scalar gasLegH_(scalar T) const;
     scalar gasLegS_(scalar T) const;
     scalar      Hf298_   = 0.0;
-    scalar      S298_    = 0.0;
+    std::optional<scalar> S298_;          // the declared rung's s_298; empty = the record states none
     bool        hasGibbsData_ = false;
     std::string naturalPhase_ = "gas";   // gas | liquid | solid (default IG/NIST/JANAF)
     std::string refStateWord_ = "idealGas";   // the record's own word, verbatim
@@ -994,6 +1047,9 @@ private:
 
     // Solute support
     scalar      nu_          = 1.0;       // van't Hoff factor for osmotic pressure
+    bool        hasNu_       = false;     // ABSENT unless derived or written
+    [[noreturn]] void refuseAbsentDissociation_() const;
+    [[noreturn]] void refuseAbsentOmega_() const;
 
     // Role / category:  volatile (default), solute, nonvolatile, gasOnly, gasData.
     // Populated by readFromDict from either `role <word>;` directly or from
@@ -1061,6 +1117,7 @@ private:
     bool        associationFactorStated_ = false;
 
     std::unique_ptr<VaporPressureModel> vp_;
+    void refuseMissingVaporPressure_() const;   // throws for a volatile component or a dissolved gas
     std::unique_ptr<HeatCapacityModel>  cpLiq_;
     std::unique_ptr<HeatCapacityModel>  cpGas_;
     // Optional `solidHeatCapacity {}` (same factory as liquid/gas Cp).  When

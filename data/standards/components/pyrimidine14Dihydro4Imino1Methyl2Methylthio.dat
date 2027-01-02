@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4-dihydro-4-imino-1-methyl-2-methylthio-  (C6H9N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine14Dihydro4Imino1Methyl2Methylthio;
+formula     C6H9N3S;
+InChIKey    XVQMMTIYSAHYAQ-UHFFFAOYSA-N;
+MW          155.219;      // g/mol
+Tb          708.33;      // K
+HvapTb      61684.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.811314  2255.2357  -115.719);
+    Trange        (200.0  728.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1706.8036 -1.9037888 0.00074542803);
+    Trange        (200.0  708.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2284491  0.00149363  0);
+    Trange        (200.0  708.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.842209;
+        B     3866.0654;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  708.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.174735 0.63808179 -0.00039165576 8.267829e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

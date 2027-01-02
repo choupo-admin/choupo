@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 8-hydroxy-  (C10H8O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid8Hydroxy;
+formula     C10H8O4S;
+InChIKey    ZPLBZGGKAUXTRT-UHFFFAOYSA-N;
+MW          224.230;      // g/mol
+Tb          717.34;      // K
+HvapTb      73022.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1761361  2346.4286  -154.708);
+    Trange        (200.0  737.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2038.074 -2.2444601 0.00086823176);
+    Trange        (200.0  717.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

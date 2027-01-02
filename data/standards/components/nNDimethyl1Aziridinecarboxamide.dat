@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-dimethyl-1-aziridinecarboxamide  (C5H10N2O, CAS 3715-67-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl1Aziridinecarboxamide;
+formula     C5H10N2O;
+CAS         3715-67-1;
+InChIKey    ZCOGQSHZVSZAHH-UHFFFAOYSA-N;
+MW          114.148;      // g/mol
+Tc          583.44;      // K
+Pc          44.385;      // bar
+omega       0.5262;      // -
+Tb          399.89;      // K
+HvapTb      37606.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.74 0.88564 -0.0007767 2.7146e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2N; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CdO; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethylaziridine-1-carboxamide" "n-(dimethylcarbamoyl)aziridine" "n,n-dimethylethyleneurea" "1-(dimethylcarbamyl)aziridine" "n',n'-dimethyl-n,n-ethyleneurea" "n,n-ethylene-n',n'-dimethylurea" "1-aziridinecarboxamide, n,n-dimethyl-" "n',n-ethyleneurea" "1-aziridinecarboxamide,n-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -24750.0;      // J/mol ideal-gas
+    s_298     341.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=164420.0"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopilocarpine  (C11H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopilocarpine;
+formula     C11H16N2O2;
+InChIKey    QCHFTSOMWOSFHM-WCBMZHEXSA-N;
+MW          208.261;      // g/mol
+Tc          943.02;      // K
+Pc          26.902;      // bar
+omega       0.7562;      // -
+Tb          697.44;      // K
+HvapTb      62493.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8868682  2244.6383  -119.095);
+    Trange        (200.0  717.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1508.9986 -1.3497045 0.00044822939);
+    Trange        (200.0  697.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5537484  0.00124687  0);
+    Trange        (200.0  697.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.407154 1.0933506 -0.00069545254 1.6755553e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

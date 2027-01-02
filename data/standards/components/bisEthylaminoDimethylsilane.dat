@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(ethylamino)dimethylsilane  (C6H18N2Si, CAS 6143-68-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisEthylaminoDimethylsilane;
+formula     C6H18N2Si;
+CAS         6143-68-6;
+InChIKey    NGAVXENYOVMGDJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          146.309;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2NH; count 2; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-[ethylamino(dimethyl)silyl]ethanamine" "n,n'-diethyl-1,1-dimethylsilanediamine" "silanediamine, n,n'-diethyl-1,1-dimethyl-" "silanediamine,n,n'-diethyl-1,1-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

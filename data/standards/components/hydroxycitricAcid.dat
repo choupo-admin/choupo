@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydroxycitric acid  (C6H8O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxycitricAcid;
+formula     C6H8O8;
+InChIKey    ZMJBYMUCKBYSCP-UHFFFAOYSA-N;
+MW          208.122;      // g/mol
+Tc          895.52;      // K
+Pc          57.742;      // bar
+omega       2.4876;      // -
+Tb          728.76;      // K
+HvapTb      84641.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4929913  2418.8076  -189.723);
+    Trange        (440.0  748.8);
+}
+surfaceTension
+{
+    A     0.10219239;
+    B     0;
+    Tc    1121.17;
+    n     2.01656;
+    Tmin  440.0;
+    Tmax  728.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (81.350232 0.4969589 -0.00017730838 -2.3845041e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

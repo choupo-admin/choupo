@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 5-benzylidene-2-thioxo-  (C10H7NOS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One5Benzylidene2Thioxo;
+formula     C10H7NOS2;
+InChIKey    OONWCXLYKDWKOU-UHFFFAOYSA-N;
+MW          221.292;      // g/mol
+Tb          732.88;      // K
+HvapTb      60488.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5860476  2179.157  -124.23);
+    Trange        (200.0  752.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1820.753 -1.8140499 0.00064812175);
+    Trange        (200.0  732.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3521128  0.00166095  0);
+    Trange        (200.0  732.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.202653;
+        B     3089.9238;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  732.9;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

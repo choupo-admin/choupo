@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-t-butyl-  (C8H13N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4TButyl;
+formula     C8H13N3;
+InChIKey    OKLVXPSKPCTBGL-UHFFFAOYSA-N;
+MW          151.213;      // g/mol
+Tb          626.49;      // K
+HvapTb      72712.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7958448  2371.1898  -131.477);
+    Trange        (200.0  646.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1468.2864 -1.4311085 0.00051775839);
+    Trange        (200.0  626.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2922332  0.0014056  0);
+    Trange        (200.0  626.5);
+}
+surfaceTension
+{
+    A     0.06793527;
+    B     0;
+    Tc    963.84;
+    n     1.40719;
+    Tmin  200.0;
+    Tmax  626.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   100304.5;      // J/mol ideal gas
+    s_298     427.852;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(2-methylphenyl)thio-  (C9H10O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid22MethylphenylThio;
+formula     C9H10O2S;
+InChIKey    VTRSJSNKSMEVPO-UHFFFAOYSA-N;
+MW          182.237;      // g/mol
+Tc          830.75;      // K
+Pc          36.290;      // bar
+omega       0.8060;      // -
+Tb          605.23;      // K
+HvapTb      68877.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7674376  2308.5858  -120.41);
+    Trange        (200.0  625.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1605.6452 -1.4948308 0.00052492956);
+    Trange        (200.0  605.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2509182  0.00161588  0);
+    Trange        (200.0  605.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.402523;
+        B     3344.0645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  605.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.673619;
+        D     -0.00055115;
+        E     0;
+        Tmin  200.0;
+        Tmax  605.2;
+    }
+}
+surfaceTension
+{
+    A     0.068713058;
+    B     0;
+    Tc    931.13;
+    n     1.2827;
+    Tmin  200.0;
+    Tmax  605.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.526096 0.8368427 -0.00058222406 1.6033061e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -288957.0;      // J/mol ideal gas
+    s_298     501.084;      // J/(mol K) absolute
+    vaporisation { dH_298 96560.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

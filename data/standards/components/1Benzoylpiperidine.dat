@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Benzoylpiperidine  (C12H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzoylpiperidine;
+formula     C12H15NO;
+CAS         776-75-0;
+InChIKey    YXTROGRGRSPWKL-UHFFFAOYSA-N;
+MW          189.258;      // g/mol
+Tc          821.84;      // K
+Pc          32.100;      // bar
+omega       0.6036;      // -
+Tb          585.91;      // K
+HvapTb      57894.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3678342  2160.0671  -90.7226);
+    Trange        (330.0  605.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1348.7881 -1.0115681 0.00029200718);
+    Trange        (330.0  585.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2614141  0.00155394  0);
+    Trange        (330.0  585.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.684009;
+        B     2459.385;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  585.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.79543;
+        D     -0.0005394;
+        E     0;
+        Tmin  330.0;
+        Tmax  585.9;
+    }
+}
+surfaceTension
+{
+    A     0.05847517;
+    B     0;
+    Tc    901.40;
+    n     1.0769;
+    Tmin  330.0;
+    Tmax  585.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-46.352936 1.0630135 -0.00074580407 2.112745e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -18710.0;      // J/mol ideal-gas
+    s_298     551.73;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group c-CH2; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "phenyl(piperidin-1-yl)methanone" "benzoylpiperidine" "protectine i" "piperidine, 1-benzoyl-" "alpha-repellin" "benzoic acid, piperidide" "benzoic acid n-piperidide" "n-benzoylpiperidin" "n-benzoylpiperidin [german]" "phenyl-piperidin-1-ylmethanone" "benzoyl piperidine" ".alpha.-repellin" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=188690.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

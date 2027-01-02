@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl 2-ethylhexanoate  (C10H18O2, CAS 94-04-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinyl2Ethylhexanoate;
+formula     C10H18O2;
+CAS         94-04-2;
+InChIKey    IGBZOHMCHDADGY-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tc          659.01;      // K
+Pc          22.187;      // bar
+omega       0.5891;      // -
+Tb          482.86;      // K
+HvapTb      44203.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.534 0.88494 -0.0004517 6.76e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl 2-ethylhexanoate" "vinyl 2-ethylhexoate" "2-ethylhexoic acid, vinyl ester" "hexanoic acid, 2-ethyl-, ethenyl ester" "2-ethylhexanoic acid vinyl ester" "vynate 2eh" "vinyl-2-ethylhexoate" "vinyl-2-ethylhexanoate" "2-ethylhexanoic acid, vinyl ester" "hexanoic acid, 2-ethyl-, vinyl ester" "igbzohmchdadgy-uhfffaoysa-" "2-ethyl hexanoic acid vinyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446860.0;      // J/mol ideal-gas
+    s_298     582.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-191650.0"; }
+}

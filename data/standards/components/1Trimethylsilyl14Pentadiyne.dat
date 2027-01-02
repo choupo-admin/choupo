@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-trimethylsilyl-1,4-pentadiyne  (C8H12Si, CAS 71789-10-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Trimethylsilyl14Pentadiyne;
+formula     C8H12Si;
+CAS         71789-10-1;
+InChIKey    JKYMNPFNLMDSFG-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          136.269;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH_C; count 1; } { group C_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group tCH; count 1; } { group tC; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(penta-1,4-diynyl)silane" "silane,trimethyl-1,4-pentadiyn-1-yl-" "silane,trimethyl-1,4-pentadiynyl- (9ci); 1-(trimethylsilyl)-1,4-pentadiyne;trimethyl-1,4-pentadiynylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

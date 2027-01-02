@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-bis[(trifluoromethyl)sulfonyl]-1-propanol  (C5H6F6O5S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33BisTrifluoromethylSulfonyl1Propanol;
+formula     C5H6F6O5S2;
+InChIKey    YZLUNRKBPMSFBM-UHFFFAOYSA-N;
+MW          324.206;      // g/mol
+Tb          573.11;      // K
+HvapTb      58600.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2993754  1978.2355  -112.375);
+    Trange        (200.0  593.1);
+}
+surfaceTension
+{
+    A     0.082597328;
+    B     0;
+    Tc    881.71;
+    n     1.51667;
+    Tmin  200.0;
+    Tmax  573.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

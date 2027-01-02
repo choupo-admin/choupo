@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6,7-diamino-  (C6H6N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine67Diamino;
+formula     C6H6N6;
+InChIKey    PCPHNMZJBOYGSR-UHFFFAOYSA-N;
+MW          162.156;      // g/mol
+Tc          1049.37;      // K
+Pc          78.315;      // bar
+omega       0.9933;      // -
+Tb          745.40;      // K
+HvapTb      46684.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9345108  1954.5228  -78.0565);
+    Trange        (200.0  765.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

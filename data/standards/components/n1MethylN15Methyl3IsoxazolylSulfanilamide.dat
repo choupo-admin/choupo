@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1-Methyl-N1-(5-methyl-3-isoxazolyl)sulfanilamide  (C11H13N3O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n1MethylN15Methyl3IsoxazolylSulfanilamide;
+formula     C11H13N3O3S;
+InChIKey    JRNFDAGFYMJPGU-UHFFFAOYSA-N;
+MW          267.303;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1840.084 -2.0681419 0.00085449826);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12131962;
+    B     0;
+    Tc    1153.85;
+    n     2.90978;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

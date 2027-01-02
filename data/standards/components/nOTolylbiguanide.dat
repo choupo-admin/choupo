@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-o-Tolylbiguanide  (C9H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nOTolylbiguanide;
+formula     C9H13N5;
+InChIKey    SQZCAOHYQSOZCE-UHFFFAOYSA-N;
+MW          191.238;      // g/mol
+Tb          706.95;      // K
+HvapTb      81421.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5195102  2394.2939  -176.514);
+    Trange        (420.0  727.0);
+}
+surfaceTension
+{
+    A     0.1011317;
+    B     0;
+    Tc    1087.62;
+    n     2.17631;
+    Tmin  420.0;
+    Tmax  707.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

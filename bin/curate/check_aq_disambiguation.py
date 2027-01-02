@@ -39,6 +39,8 @@ Retire this gate when the F2 data campaign lands typed record references.
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -59,7 +61,7 @@ for base in (STD / "components", STD / "species", STD / "chemistry", SRC):
               f" absent tree would be the check_true_ions failure again.")
         sys.exit(1)
 
-components = {p.stem for p in (STD / "components").glob("*.dat")}
+components = {p.stem for p in catalogue.paths()}
 masters = set()
 nSpecies = 0
 for p in (STD / "species").glob("*.dat"):

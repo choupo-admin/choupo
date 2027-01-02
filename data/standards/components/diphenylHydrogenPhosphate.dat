@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenyl hydrogen phosphate  (C12H11O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylHydrogenPhosphate;
+formula     C12H11O4P;
+InChIKey    ASMQGLCHMVWBQR-UHFFFAOYSA-N;
+MW          250.190;      // g/mol
+Tb          650.41;      // K
+HvapTb      63489.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.213201  2258.1954  -113.698);
+    Trange        (200.0  670.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1688.2 -1.5540582 0.0005343294);
+    Trange        (200.0  650.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, 2-phenyl-  (C9H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline2Phenyl;
+formula     C9H10N2;
+InChIKey    BKCCAYLNRIRKDJ-UHFFFAOYSA-N;
+MW          146.193;      // g/mol
+Tc          854.54;      // K
+Pc          44.983;      // bar
+omega       0.4837;      // -
+Tb          580.12;      // K
+HvapTb      58354.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4367198  2167.7739  -90.8894);
+    Trange        (200.0  600.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1463.1197 -1.2549329 0.00041585183);
+    Trange        (200.0  580.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   294540.5;      // J/mol ideal gas
+    s_298     402.872;      // J/(mol K) absolute
+    vaporisation { dH_298 74549.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

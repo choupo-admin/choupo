@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-dichlorodian  (C15H14Cl2O2, CAS 79-98-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dichlorodian;
+formula     C15H14Cl2O2;
+CAS         79-98-1;
+InChIKey    XBQRPFBBTWXIFI-UHFFFAOYSA-N;
+MW          297.175;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.49 1.60064 -0.00144584 5.246e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 2; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-4-[2-(3-chloranyl-4-oxidanyl-phenyl)propan-2-yl]phenol" "3,3'-dichlorobisphenol a" "2,2-bis(3-chloro-4-hydroxyphenyl)propane" "2,2-bis(4-hydroxy-3-chlorophenyl)propane" "4,4'-isopropylidenebis(o-chlorophenol)" "4,4'-isopropylidenebis(2-chlorophenol)" "phenol, 4,4'-(1-methylethylidene)bis(2-chloro-" "phenol, 4,4'-(1-methylethylidene)bis[2-chloro-" "4,4'-isopropylidenebis[2-chlorophenol]" "trichlorobisphenol a" "2,2'-dichlorobisphenol a" "3,3',5-trichlorobisphenol a" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -297660.0;      // J/mol ideal-gas
+    s_298     596.01;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-49280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctanedioic acid, 3-benzyl-6-carboxymethyl-  (C15H20N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaoctanedioicAcid3Benzyl6Carboxymethyl;
+formula     C15H20N2O6;
+InChIKey    JUQMLGRFOBOBBJ-UHFFFAOYSA-N;
+MW          324.333;      // g/mol
+Tc          901.64;      // K
+Pc          23.474;      // bar
+omega       1.7092;      // -
+Tb          734.82;      // K
+HvapTb      89630.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6564085  2494.5277  -198.44);
+    Trange        (200.0  754.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

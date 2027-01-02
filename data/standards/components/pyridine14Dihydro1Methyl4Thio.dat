@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 1,4-dihydro-1-methyl-4-thio-  (C6H7NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine14Dihydro1Methyl4Thio;
+formula     C6H7NS;
+InChIKey    AXSKLZVLVONUIC-UHFFFAOYSA-N;
+MW          125.189;      // g/mol
+Tb          564.35;      // K
+HvapTb      55488.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4578043  2178.0738  -75.1277);
+    Trange        (200.0  584.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1546.5238 -1.415316 0.00049592629);
+    Trange        (200.0  564.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8278215  0.00159584  0);
+    Trange        (200.0  564.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.88266;
+        B     1945.9994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  564.4;
+    }
+}
+surfaceTension
+{
+    A     0.07367154;
+    B     0;
+    Tc    868.24;
+    n     1.10995;
+    Tmin  200.0;
+    Tmax  564.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

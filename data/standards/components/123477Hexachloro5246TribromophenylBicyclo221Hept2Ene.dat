@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,7,7-hexachloro-5-(2,4,6-tribromophenyl)bicyclo[2.2.1]hept-2-ene  (C13H5Br3Cl6, CAS 56890-89-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123477Hexachloro5246TribromophenylBicyclo221Hept2Ene;
+formula     C13H5Br3Cl6;
+CAS         56890-89-2;
+InChIKey    MVQRAJZAYJHOAS-UHFFFAOYSA-N;
+MW          613.595;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-105.34 2.0767 -0.00258428 1.2113e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH; count 1; } { group CCl2; count 1; } { group Br; count 3; } { group Cl_C=C_; count 2; } { group C=C; count 1; } { group CCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 4; } { group CCl; count 2; } { group CCl2; count 1; } { group Br; count 3; } { group Cl_C=C_; count 2; } { group C=C; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 3; } { group dCH_ring; count 2; } { group dC_ring; count 6; } { group Cl; count 6; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,7,7-hexakis(chloranyl)-5-[2,4,6-tris(bromanyl)phenyl]bicyclo[2.2.1]hept-2-ene" "bicyclo(2.2.1)hept-2-ene, 1,2,3,4,7,7-hexachloro-5-(tribromophenyl)-" "bicyclo[2.2.1]hept-2-ene, 1,2,3,4,7,7-hexachloro-5-(tribromophenyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   54340.0;      // J/mol ideal-gas
+    s_298     804.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=201690.0"; }
+}

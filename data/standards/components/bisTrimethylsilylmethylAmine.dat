@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trimethylsilylmethyl)amine  (C8H23NSi2, CAS 17882-91-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrimethylsilylmethylAmine;
+formula     C8H23NSi2;
+CAS         17882-91-6;
+InChIKey    BZJILDWKZIVTPE-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          189.449;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH2NH; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-trimethylsilyl-n-(trimethylsilylmethyl)methanamine" "methanamine, 1-(trimethylsilyl)-n-((trimethylsilyl)methyl)-" "methanamine, 1-(trimethylsilyl)-n-[(trimethylsilyl)methyl]-" "4-aza-2,6-disilaheptane,2,2,6,6-tetramethyl- (6ci)" "methanamine,1-(trimethylsilyl)-n-[(trimethylsilyl)methyl]-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

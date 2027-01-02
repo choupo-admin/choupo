@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-diethylthiourea  (C5H12N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylthiourea;
+formula     C5H12N2S;
+InChIKey    FLVIGYVXZHLUHP-UHFFFAOYSA-N;
+MW          132.225;      // g/mol
+Tc          716.03;      // K
+Pc          33.763;      // bar
+omega       0.4970;      // -
+Tb          498.79;      // K
+HvapTb      51943.3;      // J/mol
+Tm          351.28;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6658244  1991.3344  -71.4731);
+    Trange        (351.3  518.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1305.3159 -1.0927883 0.00034976393);
+    Trange        (351.3  498.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00854"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

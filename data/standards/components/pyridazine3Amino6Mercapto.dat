@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-amino-6-mercapto-  (C4H5N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Amino6Mercapto;
+formula     C4H5N3S;
+InChIKey    TYYPBSNYNAWEOC-UHFFFAOYSA-N;
+MW          127.165;      // g/mol
+Tb          674.24;      // K
+HvapTb      65499.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1833076  2318.9294  -119.149);
+    Trange        (200.0  694.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0239032  0.0016012  0);
+    Trange        (200.0  674.2);
+}
+surfaceTension
+{
+    A     0.096809498;
+    B     0;
+    Tc    1037.29;
+    n     1.62207;
+    Tmin  200.0;
+    Tmax  674.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

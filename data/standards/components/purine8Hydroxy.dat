@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-hydroxy-  (C5H4N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Hydroxy;
+formula     C5H4N4O;
+InChIKey    YPDSIEMYVQERLJ-UHFFFAOYSA-N;
+MW          136.114;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.6460387 0.54730032 -0.0003575875 7.5220972e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

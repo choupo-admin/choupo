@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: iodopentafluorobenzene  (C6F5I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        iodopentafluorobenzene;
+formula     C6F5I;
+CAS         827-15-6;
+InChIKey    OPYHNLNYCRZOGY-UHFFFAOYSA-N;
+MW          293.960;      // g/mol
+Tc          618.96;      // K
+Pc          31.385;      // bar
+omega       0.5291;      // -
+Tb          436.36;      // K
+HvapTb      41295.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1528653  1518.2213  -70.271);
+    Trange        (250.0  456.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2823.3312 -2.5196953 0.00088524862);
+    Trange        (250.0  436.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0959742  0.00132581  0);
+    Trange        (250.0  436.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0358428;
+        D     -0.00148531;
+        E     0;
+        Tmin  250.0;
+        Tmax  436.4;
+    }
+}
+surfaceTension
+{
+    A     0.090971061;
+    B     0;
+    Tc    671.32;
+    n     1.72065;
+    Tmin  250.0;
+    Tmax  436.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (77.17 0.2954 -0.000162 2.91e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -891670.0;      // J/mol ideal-gas
+    s_298     466.56;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group AC; count 1; } { group I; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 1; } { group I; count 1; } { group ACF; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group F; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-iodanyl-benzene" "pentafluoroiodobenzene" "benzene, pentafluoroiodo-" "1,2,3,4,5-pentafluoro-6-iodobenzene" "ibf" "pentafluorophenyl iodide" "1,3,4,5,6-pentafluoro-2-iodobenzene" "i113" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-852030.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

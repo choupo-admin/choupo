@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2s,3s)-2,3-bis((2r)-1,4-dioxaspiro[4.5]dec-2-yl)-1,4-dioxaspiro[4.5]decane  (C24H38O6, CAS 70167-57-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2s3s23Bis2r14Dioxaspiro45Dec2Yl14Dioxaspiro45Decane;
+formula     C24H38O6;
+CAS         70167-57-6;
+InChIKey    WGMZNGZBEGHRHH-XRXFAXGQSA-N;
+MW          422.562;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-421.94 3.9052 -0.0035052 1.325e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 15; } { group C; count 3; } { group CH-O; count 4; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 17; } { group CH_ring; count 4; } { group C_ring; count 3; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3r)-2,3-bis[(3r)-1,4-dioxaspiro[4.5]decan-3-yl]-1,4-dioxaspiro[4.5]decane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -942430.0;      // J/mol ideal-gas
+    s_298     646.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-170400.0"; }
+}

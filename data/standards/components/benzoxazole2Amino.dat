@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoxazole, 2-amino-  (C7H6N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoxazole2Amino;
+formula     C7H6N2O;
+InChIKey    JPBLHOJFMBOCAF-UHFFFAOYSA-N;
+MW          134.138;      // g/mol
+Tb          664.74;      // K
+HvapTb      68989.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.362752  2327.8577  -130.466);
+    Trange        (410.0  684.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1739.3468 -1.7742374 0.0006258612);
+    Trange        (410.0  664.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0210186  0.00155996  0);
+    Trange        (410.0  664.7);
+}
+surfaceTension
+{
+    A     0.070378947;
+    B     0;
+    Tc    1022.68;
+    n     1.18685;
+    Tmin  410.0;
+    Tmax  664.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

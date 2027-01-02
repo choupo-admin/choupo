@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis[4-(dimethylamino) phenyl]-methanethione  (C17H20N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis4DimethylaminoPhenylMethanethione;
+formula     C17H20N2S;
+InChIKey    KFUJUTFTRXYQMG-UHFFFAOYSA-N;
+MW          284.421;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8053803  0.0010518  0);
+    Trange        (480.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.928625;
+        D     -5.67e-05;
+        E     0;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.068087579;
+    B     0;
+    Tc    1153.85;
+    n     1.97808;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Cyclohexanetrione, trioxime, 5-methyl-  (C7H11N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123CyclohexanetrioneTrioxime5Methyl;
+formula     C7H11N3O3;
+InChIKey    GXFQUICZWSNYLG-UHFFFAOYSA-N;
+MW          185.183;      // g/mol
+Tc          840.09;      // K
+Pc          31.106;      // bar
+omega       1.8164;      // -
+Tb          678.69;      // K
+HvapTb      76407.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5496181  2382.9388  -154.265);
+    Trange        (200.0  698.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1710.9891 -1.7867653 0.00067152045);
+    Trange        (200.0  678.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

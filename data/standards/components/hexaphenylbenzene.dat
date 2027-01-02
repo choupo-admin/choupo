@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexaphenylbenzene  (C42H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexaphenylbenzene;
+formula     C42H30;
+CAS         992-04-1;
+InChIKey    QBHWPVJPWQGYDS-UHFFFAOYSA-N;
+MW          534.702;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-201.13 3.144 -0.0021442 5.426e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   688150.0;      // J/mol ideal-gas
+    s_298     1016.21;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 30; } { group AC; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 30; } { group AC; count 12; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 30; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6-hexakis-phenylbenzene" "benzene, hexaphenyl-" "ghl.pd_mitscher_leg0.890" "m-terphenyl,4',5',6'-tetraphenyl-" "3',4',5',6'-tetraphenyl-o-terphenyl" "1,1''-terphenyl, 3',4',5',6'-tetraphenyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1041480.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

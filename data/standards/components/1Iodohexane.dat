@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-iodohexane  (C6H13I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Iodohexane;
+formula     C6H13I;
+CAS         638-45-9;
+InChIKey    ANOOTOPTCJRUPK-UHFFFAOYSA-N;
+MW          212.074;      // g/mol
+Tc          663.30;      // K
+Pc          30.323;      // bar
+omega       0.3520;      // -
+Tb          452.40;      // K
+HvapTb      42780.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2712518  1666.444  -61.7206);
+    Trange        (200.0  472.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1785.6347 -1.0748008 -0.0003936371);
+    Trange        (200.0  452.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8574962  0.002230314  -1.5486e-06);
+    Trange        (200.0  452.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.016985;
+        B     1314.0283;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  452.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9597538;
+        D     -0.00136331;
+        E     0;
+        Tmin  200.0;
+        Tmax  452.4;
+    }
+}
+surfaceTension
+{
+    A     0.0714153;
+    B     0;
+    Tc    696.00;
+    n     1.4592;
+    Tmin  200.0;
+    Tmax  452.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.513666 0.72465096 -0.00047778043 1.3147356e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -94336.0;      // J/mol ideal gas
+    s_298     454.651;      // J/(mol K) absolute
+    vaporisation { dH_298 50734.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-iodanylhexane" "hexyl iodide" "n-hexyl iodide" "hexane, 1-iodo-" "1-hexyl iodide" "1-iodo-hexane" "hexane, iodo-" "hexane,1-iodo-" "iodohexane" "anootoptcjrupk-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je034013e doi:10.1021/je050069s"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je034013e"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl(trimethylsilylsilyl)silane  (C6H20Si3, CAS 5089-32-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylTrimethylsilylsilylSilane;
+formula     C6H20Si3;
+CAS         5089-32-7;
+InChIKey    OFFVKJINHUQURH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          176.481;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group SiH2; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

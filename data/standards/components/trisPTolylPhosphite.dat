@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tris(p-tolyl) phosphite  (C21H21O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisPTolylPhosphite;
+formula     C21H21O3P;
+InChIKey    FEVFLQDDNUQKRY-UHFFFAOYSA-N;
+MW          352.370;      // g/mol
+Tb          733.40;      // K
+HvapTb      70688.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0979979  2439.5589  -137.259);
+    Trange        (200.0  753.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1509.5805 -1.3933657 0.00046966382);
+    Trange        (200.0  733.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9815163  0.00111146  0);
+    Trange        (200.0  733.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.469023;
+        B     3266.75;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  733.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0253746;
+        D     1.818e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  733.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

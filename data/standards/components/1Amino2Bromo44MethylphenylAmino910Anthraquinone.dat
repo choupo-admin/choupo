@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-amino-2-bromo-4-[(4-methylphenyl)amino]-9,10-anthraquinone  (C21H15BrN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino2Bromo44MethylphenylAmino910Anthraquinone;
+formula     C21H15BrN2O2;
+InChIKey    SPDRRRCQUXHHLH-UHFFFAOYSA-N;
+MW          407.267;      // g/mol
+Tc          784.32;      // K
+Pc          25.405;      // bar
+omega       1.4475;      // -
+Tb          624.82;      // K
+HvapTb      24193.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9873115  1213.1043  -12.6358);
+    Trange        (200.0  644.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

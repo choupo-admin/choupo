@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Bis(2-chloroethylsulfonyl)-ethane  (C6H12Cl2O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Bis2ChloroethylsulfonylEthane;
+formula     C6H12Cl2O4S2;
+InChIKey    FQMRVYDYXSOKHL-UHFFFAOYSA-N;
+MW          283.178;      // g/mol
+Tb          732.97;      // K
+HvapTb      44776.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8242925  1824.8439  -85.532);
+    Trange        (480.0  753.0);
+}
+surfaceTension
+{
+    A     0.084029089;
+    B     0;
+    Tc    1127.64;
+    n     2.02178;
+    Tmin  480.0;
+    Tmax  733.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (95.164673 0.62646726 -0.00023844954 -1.1707561e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

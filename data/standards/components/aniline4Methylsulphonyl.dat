@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-methylsulphonyl-  (C7H9NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Methylsulphonyl;
+formula     C7H9NO2S;
+InChIKey    XJEVFFNOMKXBLU-UHFFFAOYSA-N;
+MW          171.214;      // g/mol
+Tb          683.62;      // K
+HvapTb      69074.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.267374  2352.4485  -131.615);
+    Trange        (200.0  703.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1884.3402 -2.1428245 0.00085740768);
+    Trange        (200.0  683.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2440218  0.00166886  0);
+    Trange        (200.0  683.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.045313;
+        B     3937.2803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  683.6;
+    }
+}
+surfaceTension
+{
+    A     0.099959353;
+    B     0;
+    Tc    1051.72;
+    n     1.7384;
+    Tmin  200.0;
+    Tmax  683.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-allyl-5-benzyl-  (C14H14N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Allyl5Benzyl;
+formula     C14H14N2O3;
+InChIKey    FPVBFOXOUWCOLX-UHFFFAOYSA-N;
+MW          258.277;      // g/mol
+Tc          969.83;      // K
+Pc          31.420;      // bar
+omega       1.0054;      // -
+Tb          731.64;      // K
+HvapTb      72680.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0773806  2337.6227  -157.524);
+    Trange        (200.0  751.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1653.799 -1.6276942 0.00057638264);
+    Trange        (200.0  731.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7437442  0.00127631  0);
+    Trange        (200.0  731.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

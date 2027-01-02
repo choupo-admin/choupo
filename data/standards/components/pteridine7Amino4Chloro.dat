@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-amino-4-chloro-  (C6H4ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Amino4Chloro;
+formula     C6H4ClN5;
+InChIKey    FCLLONQOWRHUOE-UHFFFAOYSA-N;
+MW          181.583;      // g/mol
+Tc          886.73;      // K
+Pc          66.748;      // bar
+omega       0.8295;      // -
+Tb          621.72;      // K
+HvapTb      48555.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6075691  1977.2047  -72.7802);
+    Trange        (200.0  641.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.565962;
+        B     3794.1357;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.9747503 0.6146861 -0.00042487399 9.8914652e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

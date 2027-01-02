@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cholic acid  (C24H40O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholicAcid;
+formula     C24H40O5;
+CAS         81-25-4;
+InChIKey    BHQCQFFYRZLCQQ-OELDTZBJSA-N;
+MW          408.579;      // g/mol
+Tc          578.35;      // K
+Pc          14.657;      // bar
+omega       1.1826;      // -
+Tb          467.57;      // K
+HvapTb      13808.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5354798  709.3138  -3.89664);
+    Trange        (320.0  487.6);
+}
+surfaceTension
+{
+    A     0.10990668;
+    B     0;
+    Tc    719.34;
+    n     1.81052;
+    Tmin  320.0;
+    Tmax  467.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-291.058 3.42296 -0.0028304 1.0058e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1182090.0;      // J/mol ideal-gas
+    s_298     910.56;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 9; } { group C; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group c-CH2; count 7; } { group c-CH; count 8; } { group c-C; count 2; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 7; } { group CH_ring; count 8; } { group C_ring; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4r)-4-[(3r,5s,7r,8r,9s,10s,12s,13r,14s,17r)-10,13-dimethyl-3,7,12-tris(oxidanyl)-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthren-17-yl]pentanoic acid" "cholate" "cholanic acid" "cholalin" "colalin" "cholalic acid" "3alpha,7alpha,12alpha-trihydroxy-5beta-cholanic acid" "cholsaeure" "3alpha,7alpha,12alpha-trihydroxy-5beta-cholan-24-oic acid" "chd" "3alpha,7alpha,12alpha-trihydroxy-5beta-cholanoic acid" "3alpha,7alpha,12alpha-trihydroxy-5beta-cholanate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-480350.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

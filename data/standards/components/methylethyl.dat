@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylethyl  (C3H7, CAS 2025-55-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylethyl;
+formula     C3H7;
+CAS         2025-55-0;
+InChIKey    HNUALPPJLMYHDK-UHFFFAOYSA-N;
+role        gasOnly;
+MW          43.089;      // g/mol
+Tc          434.62;      // K
+Pc          45.654;      // bar
+omega       0.1564;      // -
+Tb          270.32;      // K
+HvapTb      22251.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.93 0.29884 -0.0001813 4.82e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH3; count 2; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propane isopropyl radical" "i-propyl" "iso-c3h7" "methyl-ethyl" "propan-2-yl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -46640.0;      // J/mol ideal-gas
+    s_298     269.57;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=14490.0"; }
+}

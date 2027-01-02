@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-n-butyl-  (C5H12N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ureaONButyl;
+formula     C5H12N2O;
+InChIKey    RVBFJJRQNLWPJO-UHFFFAOYSA-N;
+MW          116.164;      // g/mol
+Tb          493.27;      // K
+HvapTb      53629.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8906461  2072.67  -68.9705);
+    Trange        (200.0  513.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1404.2599 -1.3205169 0.00048252732);
+    Trange        (200.0  493.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

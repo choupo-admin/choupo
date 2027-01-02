@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-amino-  (C7H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Amino;
+formula     C7H7N3;
+InChIKey    JWYUFVNJZUSCSM-UHFFFAOYSA-N;
+MW          133.154;      // g/mol
+Tb          697.75;      // K
+HvapTb      76758.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.448705  2397.0661  -158.238);
+    Trange        (510.0  717.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1909593  0.00125449  0);
+    Trange        (510.0  697.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

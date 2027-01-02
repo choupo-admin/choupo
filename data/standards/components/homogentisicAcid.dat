@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dihydroxybenzeneacetic acid  (C8H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        homogentisicAcid;
+formula     C8H8O4;
+CAS         451-13-8;
+InChIKey    IGMNYECMUMZDDF-UHFFFAOYSA-N;
+MW          168.148;      // g/mol
+Tc          861.44;      // K
+Pc          62.196;      // bar
+omega       1.2785;      // -
+Tb          641.30;      // K
+HvapTb      79801.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.928114  2390.6261  -155.635);
+    Trange        (430.0  661.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1927.8847 -2.0041147 0.00071782794);
+    Trange        (430.0  641.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4018989  0.00106662  0);
+    Trange        (430.0  641.3);
+}
+surfaceTension
+{
+    A     0.071202599;
+    B     0;
+    Tc    986.61;
+    n     1.03252;
+    Tmin  430.0;
+    Tmax  641.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.2391944 0.76880116 -0.00051825866 1.3381307e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -676810.0;      // J/mol ideal-gas
+    s_298     467.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2,5-bis(oxidanyl)phenyl]ethanoic acid" "2,5-dihydroxyphenylacetic acid" "homogentisate acid" "alcapton" "homogentisinic acid" "homogentisate" "benzeneacetic acid, 2,5-dihydroxy-" "2,5-dihydroxy-alpha-toluic acid" "2,5-dihydroxyphenylacetate" "acetic acid, (2,5-dihydroxyphenyl)-" "2,5-dihydroxybenzeneacetic acid" "(2,5-dihydroxyphenyl)acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-524260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, N-(p-acetylphenyl)-  (C14H13NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamideNPAcetylphenyl;
+formula     C14H13NO3S;
+InChIKey    UJRJGOBHYOBMPE-UHFFFAOYSA-N;
+MW          275.322;      // g/mol
+surfaceTension
+{
+    A     0.11903526;
+    B     0;
+    Tc    1153.85;
+    n     2.78581;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

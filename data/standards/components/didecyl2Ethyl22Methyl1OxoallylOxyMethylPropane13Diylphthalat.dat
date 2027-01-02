@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: didecyl 2-ethyl-2-(((2-methyl-1-oxoallyl)oxy)methyl)propane-1,3-diylphthalate  (C46H66O10, CAS 68443-43-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        didecyl2Ethyl22Methyl1OxoallylOxyMethylPropane13Diylphthalat;
+formula     C46H66O10;
+CAS         68443-43-6;
+InChIKey    XLWCDUFQDYZSAZ-UHFFFAOYSA-N;
+MW          779.024;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.752 3.92878 -0.00213092 3.43e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 22; } { group C; count 1; } { group CH2=C; count 1; } { group ACH; count 8; } { group AC; count 4; } { group COO; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 22; } { group C; count 1; } { group CH2=C; count 1; } { group ACH; count 8; } { group AC; count 4; } { group COO; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 22; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COO; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "o2-[2-[(2-decoxycarbonylphenyl)carbonyloxymethyl]-2-(2-methylprop-2-enoyloxymethyl)butyl] o1-decyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1,1'-(2-ethyl-2-(((2-methyl-1-oxo-2-propen-1-yl)oxy)methyl)-1,3-propanediyl) 2,2'-didecyl ester" "1,2-benzenedicarboxylic acid, 1,1'-[2-ethyl-2-[[(2-methyl-1-oxo-2-propen-1-yl)oxy]methyl]-1,3-propanediyl] 2,2'-didecyl ester" "1,2-benzenedicarboxylic acid, 2-ethyl-2-(((2-methyl-1-oxo-2-propenyl)oxy)methyl)-1,3-propanediyl didecyl ester" "1,2-benzenedicarboxylic acid, 2-ethyl-2-[[(2-methyl-1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl didecyl ester" "2-o-[2-[(2-decoxycarbonylbenzoyl)oxymethyl]-2-(2-methylprop-2-enoyloxymethyl)butyl] 1-o-decyl benzene-1,2-dicarboxylate" "decyl 2-[({2-[(decyloxy)carbonyl]benzoyl}oxy)methyl]-2-{[(2-methylacryloyl)oxy]methyl}butyl benzene-1,2-dicarboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2022160.0;      // J/mol ideal-gas
+    s_298     1931.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-927720.0"; }
+}

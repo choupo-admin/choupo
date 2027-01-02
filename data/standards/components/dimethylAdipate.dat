@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 1,6-hexanedioate  (C8H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylAdipate;
+formula     C8H14O4;
+CAS         627-93-0;
+InChIKey    UDSFAEKRVUSQDD-UHFFFAOYSA-N;
+MW          174.196;      // g/mol
+Tc          692.00;      // K
+Pc          25.000;      // bar
+omega       0.5865;      // -
+Tb          501.88;      // K
+HvapTb      54903.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7872619  2008.1317  -81.9082);
+    Trange        (290.0  521.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1337.0215 -0.89094211 -0.00016170354);
+    Trange        (290.0  501.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.363642  0.00135134  0);
+    Trange        (290.0  501.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.969937;
+        B     1829.0123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  501.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4923446;
+        D     -0.00133847;
+        E     0;
+        Tmin  290.0;
+        Tmax  501.9;
+    }
+}
+surfaceTension
+{
+    A     0.054350788;
+    B     0;
+    Tc    692.00;
+    n     0.901274;
+    Tmin  290.0;
+    Tmax  501.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.2511673 0.81553765 -0.00046443761 9.3184869e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -843010.0;      // J/mol ideal-gas
+    s_298     570.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl hexanedioate" "hexanedioic acid, dimethyl ester" "adipic acid dimethyl ester" "dimethyladipate" "adipic acid, dimethyl ester" "1,6-dimethylhexanedioate" "methyl adipate (van)" "dbe 6" "hexanedioic acid, 1,6-dimethyl ester" "dimethyl hexane-1,6-dioate" "dbe 6 dibasic ester" "agn-pc-0cri4u" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1021/je0602418"; }
+    Pc { origin measured; source "doi:10.1021/je0602418"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2004.11.025 doi:10.1016/j.jct.2019.02.006 doi:10.1021/acs.jced.9b00306"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2004.11.025 doi:10.1016/j.fluid.2009.04.017 doi:10.1016/j.fluid.2014.01.030 doi:10.1016/j.jct.2011.12.024 doi:10.1016/j.tca.2012.01.013 doi:10.1021/acs.jced.5b00156 doi:10.1021/je100237h doi:10.1021/je4003916 doi:10.1021/je700206y"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-019-2573-6 doi:10.1016/j.fluid.2014.01.030 doi:10.1021/acs.jced.5b00156 doi:10.1021/je100237h doi:10.1021/je5007696"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-604260.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

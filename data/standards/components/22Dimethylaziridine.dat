@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aziridine, 2,2-dimethyl-  (C4H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethylaziridine;
+formula     C4H9N;
+CAS         2658-24-4;
+InChIKey    FGRJGEWVJCCOJJ-UHFFFAOYSA-N;
+MW          71.123;      // g/mol
+Tc          511.87;      // K
+Pc          50.875;      // bar
+omega       0.2505;      // -
+Tb          324.73;      // K
+HvapTb      31461.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1115518  1081.6942  -61.2732);
+    Trange        (200.0  344.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1208.9223 -1.7623113 0.00096705773);
+    Trange        (200.0  324.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5313647  0.00187239  0);
+    Trange        (200.0  324.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.037027;
+        B     969.7348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.486146;
+        D     -0.001992;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.7;
+    }
+}
+surfaceTension
+{
+    A     0.077496625;
+    B     0;
+    Tc    511.87;
+    n     1.49515;
+    Tmin  200.0;
+    Tmax  324.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   64911.0;      // J/mol ideal gas
+    s_298     315.359;      // J/(mol K) absolute
+    vaporisation { dH_298 31351.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-84.06 0.81324 -0.000886 4.008e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2NH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 1; } { group C_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "aziridine,2-dimethyl-" "2,2-dimethyl-aziridine" "aziridine,2,2-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

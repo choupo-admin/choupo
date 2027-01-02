@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-[(Aminoiminomethyl) amino]-L-homoserine  (C5H12N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oAminoiminomethylAminoLHomoserine;
+formula     C5H12N4O3;
+InChIKey    XUYVEXDGUWEISO-BYPYZUCNSA-N;
+MW          176.176;      // g/mol
+Tc          860.35;      // K
+Pc          39.259;      // bar
+omega       1.3533;      // -
+Tb          662.63;      // K
+HvapTb      81169.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.817715  2398.0333  -164.288);
+    Trange        (450.0  682.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

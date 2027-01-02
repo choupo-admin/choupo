@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminohexanoic acid  (C6H13NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlNorleucine;
+formula     C6H13NO2;
+CAS         616-06-8;
+InChIKey    LRQKBLKVPFOOQJ-UHFFFAOYSA-N;
+MW          131.175;      // g/mol
+Tc          715.07;      // K
+Pc          37.180;      // bar
+omega       0.8493;      // -
+Tb          523.14;      // K
+HvapTb      62492.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1263881  2198.4716  -93.8106);
+    Trange        (490.0  543.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0020962  0.00197124  0);
+    Trange        (490.0  523.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4493924;
+        D     -0.00120893;
+        E     0;
+        Tmin  490.0;
+        Tmax  523.1;
+    }
+}
+surfaceTension
+{
+    A     0.042519995;
+    B     0;
+    Tc    804.84;
+    n     0.729125;
+    Tmin  490.0;
+    Tmax  523.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.4923825 0.70551775 -0.00039272595 7.561319e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486436.0;      // J/mol ideal gas
+    s_298     495.703;      // J/(mol K) absolute
+    vaporisation { dH_298 76534.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-azanylhexanoic acid" "norleucine" "2-aminohexanoic acid" "norleucine, dl-" "norleucine, l-" "dl-2-aminohexanoic acid" "2-aminohexanoic acid, dl-" "hexanoic acid, (s)-" ".alpha.-aminocaproic acid" "(+/-)-2-aminocaproic acid" "d-(-)-norleucine" "2-amino-hexanoic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -86,6 +86,7 @@ liquidHeatCapacity
 groups
 {
     joback ( { group rCH2; count 3; } { group etherRing; count 2; } );
+    unifacDortmund ( { group c-CH2O[CH2]h; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 // UNIQUAC van der Waals volume r and surface area q, PREDICTED FROM STRUCTURE
@@ -98,6 +99,8 @@ uniquac
     r   2.7774;
     q   2.3824;
 }
+
+InChIKey    WNXJIVFYUVYPPR-UHFFFAOYSA-N;
 
 provenance
 {

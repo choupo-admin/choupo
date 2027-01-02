@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(tert-butyldimethylsilyloxy)-2-propanone  (C9H20O2Si, CAS 74685-00-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1TertButyldimethylsilyloxy2Propanone;
+formula     C9H20O2Si;
+CAS         74685-00-0;
+InChIKey    LHYDYTSJUGPFLA-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          188.342;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group C; count 1; } { group CH3CO; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group C; count 1; } { group O; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[tert-butyl(dimethyl)silyl]oxypropan-2-one" "1-((tert-butyldimethylsilyl)oxy)propan-2-one" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

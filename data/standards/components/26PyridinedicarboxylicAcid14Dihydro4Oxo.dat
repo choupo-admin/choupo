@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Pyridinedicarboxylic acid, 1,4-dihydro-4-oxo-  (C7H5NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26PyridinedicarboxylicAcid14Dihydro4Oxo;
+formula     C7H5NO5;
+InChIKey    XTLJJHGQACAZMS-UHFFFAOYSA-N;
+MW          183.119;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.766894 0.59256415 -0.00037656829 7.8613901e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Acetoxymethyl allopurinol  (C8H8N4O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1AcetoxymethylAllopurinol;
+formula     C8H8N4O3;
+InChIKey    UIJGCCLNZYPVFJ-UHFFFAOYSA-N;
+MW          208.177;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.855549;
+        B     4604.7012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

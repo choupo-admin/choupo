@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,7-trimethyloct-6-en-1-ol  (C11H22O, CAS 25905-16-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        367Trimethyloct6En1Ol;
+formula     C11H22O;
+CAS         25905-16-2;
+InChIKey    GRAHDMHJZMMOHO-UHFFFAOYSA-N;
+MW          170.296;      // g/mol
+Tc          718.88;      // K
+Pc          22.419;      // bar
+omega       0.8724;      // -
+Tb          546.94;      // K
+HvapTb      56489.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.066 1.10858 -0.0006966 1.8e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group OH_p; count 1; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group dC; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-octen-1-ol, 3,6,7-trimethyl-" "6-methylcitronellol" "6-octen-1-ol,3,6,7-trimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -330240.0;      // J/mol ideal-gas
+    s_298     610.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-34400.0"; }
+}

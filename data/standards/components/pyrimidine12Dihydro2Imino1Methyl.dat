@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1-methyl-  (C5H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino1Methyl;
+formula     C5H7N3;
+InChIKey    PTCUWHZWXMQWHX-UHFFFAOYSA-N;
+MW          109.132;      // g/mol
+Tb          645.46;      // K
+HvapTb      67602.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4641259  2345.2513  -119.436);
+    Trange        (200.0  665.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1641.1912 -1.7730087 0.00069032323);
+    Trange        (200.0  645.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8100965  0.00169262  0);
+    Trange        (200.0  645.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.321186;
+        B     3146.9316;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  645.5;
+    }
+}
+surfaceTension
+{
+    A     0.087091249;
+    B     0;
+    Tc    993.02;
+    n     1.59196;
+    Tmin  200.0;
+    Tmax  645.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

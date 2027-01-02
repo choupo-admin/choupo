@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-Anthracenediol  (C14H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        910Anthracenediol;
+formula     C14H10O2;
+CAS         4981-66-2;
+InChIKey    PCFMUWBCZZUMRX-UHFFFAOYSA-N;
+MW          210.232;      // g/mol
+Tc          962.32;      // K
+Pc          47.042;      // bar
+omega       1.0288;      // -
+Tb          708.91;      // K
+HvapTb      67001.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9890034  2278.3712  -136.924);
+    Trange        (460.0  728.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.579576  0.00096202  0);
+    Trange        (460.0  708.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.91377;
+        D     0.0001665;
+        E     0;
+        Tmin  460.0;
+        Tmax  708.9;
+    }
+}
+surfaceTension
+{
+    A     0.055107178;
+    B     0;
+    Tc    1090.63;
+    n     1.062;
+    Tmin  460.0;
+    Tmax  708.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-110.17 1.4972 -0.00148812 5.844e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79710.0;      // J/mol ideal-gas
+    s_298     423.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 6; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracene-9,10-diol" "9,10-dihydroxyanthracene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=73840.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

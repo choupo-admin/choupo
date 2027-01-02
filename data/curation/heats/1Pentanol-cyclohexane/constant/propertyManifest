@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/1Pentanol.dat"
+        {
+            type          imported;
+            sha256        "37e54e07ce6592a417d5da11a5b84e4d62594213d164d483d867ed9a7857fab8";
+            computationalSha256 "2fb830c19c129d3de87aad4e9617e4a29e34ee884bfbc56d566431fb174d3ba3";
+            origin        "data/standards/components/1Pentanol.dat";
+            originSha256  "ab5af84a283d17b2c1831d7283898096bcc645749c6137979a8773b8db1ef6e1";
+            release       Choupo-2608;
+        }
+        "components/cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "04a27ddb2e536a6bc6fcb8b6867b5cdceeb1bc12ac58e1805c4038130472c859";
+            computationalSha256 "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
+            origin        "data/standards/components/cyclohexane.dat";
+            originSha256  "6d87032b0d852c7bc802ddf010b655331b0ab82d32333253a683f1f883647ded";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/1Pentanol-cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "f2c0c1ffd0ca3c230d2902d9215878fef3b00cdee8c7c0866734e27702d775cd";
+            computationalSha256 "d178fcb033fac1d82b0aa201f7273bec995bf44c035add37ec3a498f844c0fe4";
+            origin        "data/standards/parameters/NRTL/1Pentanol-cyclohexane.dat";
+            originSha256  "6245c9c380b712fd970ef97d977b3607230cdb27c34dccbfd6f7f870f6a2c3c2";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/1Pentanol-cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "39918edfe2f26d10090faeb777efd5e73fb7f41e9dd7304c01c2462ac3c13157";
+            computationalSha256 "933063a8b64937a639e18c73c659ddbac405436cdb700f01953619c41a9f6957";
+            origin        "data/standards/parameters/UNIQUAC/1Pentanol-cyclohexane.dat";
+            originSha256  "4cb2ea5a7a40878420b14bc474014cc8ca2eb713ee42e6f569e0bc9554ca01b8";
+            release       Choupo-2608;
+        }
+    }
+}

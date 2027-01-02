@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-dimethyl-3-(pyrrolidin-1-yl)propionamide  (C9H18N2O, CAS 22041-39-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl3Pyrrolidin1YlPropionamide;
+formula     C9H18N2O;
+CAS         22041-39-0;
+InChIKey    FPOIPGRFNPFJPZ-UHFFFAOYSA-N;
+MW          170.256;      // g/mol
+Tc          690.57;      // K
+Pc          29.698;      // bar
+omega       0.6615;      // -
+Tb          499.95;      // K
+HvapTb      46854.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.618 1.24644 -0.0009015 2.5926e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2N; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 4; } { group CdO; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyl-3-pyrrolidin-1-yl-propanamide" "propionamide, n,n-dimethyl-3-(pyrrolidin-1-yl)-" "n,n-dimethyl-3-pyrrolidin-1-ylpropanamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119630.0;      // J/mol ideal-gas
+    s_298     537.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=173900.0"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-butanedione,1,4-diphenyl-  (C16H14O2, CAS 3442-15-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Butanedione14Diphenyl;
+formula     C16H14O2;
+CAS         3442-15-7;
+InChIKey    GUHCMRKVXZWKCO-UHFFFAOYSA-N;
+MW          238.286;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.689 1.3919 -0.0010068 2.8016e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CH2CO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanyl-1,4-diphenyl-but-3-en-2-one" "(z)-4-hydroxy-1,4-diphenyl-but-3-en-2-one" "4-hydroxy-1,4-diphenylbut-3-en-2-one" "1,4-diphenyl-1,3-butanedione;1-benzyl-3-phenyl-1,3-propanedione; benzoyl(phenylacetyl)methane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -57890.0;      // J/mol ideal-gas
+    s_298     633.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=114590.0"; }
+}

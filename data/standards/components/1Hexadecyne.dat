@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Hexadecyne  (C16H30)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexadecyne;
+formula     C16H30;
+CAS         629-74-3;
+InChIKey    UCIDYSLOTJMRAM-UHFFFAOYSA-N;
+MW          222.416;      // g/mol
+Tc          730.37;      // K
+Pc          14.725;      // bar
+omega       0.6935;      // -
+Tb          561.86;      // K
+HvapTb      57441.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2706855  1913.8951  -113.117);
+    Trange        (290.0  581.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1065.9181 -1.0118274 0.00035698109);
+    Trange        (290.0  561.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.757287  0.00138601  0);
+    Trange        (290.0  561.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.936443;
+        B     1824.6011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  561.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4798404;
+        D     -0.00150458;
+        E     0;
+        Tmin  290.0;
+        Tmax  561.9;
+    }
+}
+surfaceTension
+{
+    A     0.050683943;
+    B     0;
+    Tc    864.41;
+    n     1.51085;
+    Tmin  290.0;
+    Tmax  561.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.123 1.42992 -0.00084253 1.9759e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -81670.0;      // J/mol ideal-gas
+    s_298     748.74;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 13; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadec-1-yne" "tetradecylacetylene" "1-hexadecyne;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=306910.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

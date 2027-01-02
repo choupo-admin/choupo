@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyrrolidine-1-carbodithioic acid  (C5H9NS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrolidine1CarbodithioicAcid;
+formula     C5H9NS2;
+InChIKey    VSWDORGPIHIGNW-UHFFFAOYSA-N;
+MW          147.254;      // g/mol
+Tb          549.53;      // K
+HvapTb      55119.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5395963  2156.0448  -73.9843);
+    Trange        (200.0  569.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1479.073 -0.96707358 0.00025872872);
+    Trange        (200.0  549.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.079155;
+        B     2286.8525;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.5;
+    }
+}
+surfaceTension
+{
+    A     0.063912659;
+    B     0;
+    Tc    845.42;
+    n     0.824553;
+    Tmin  200.0;
+    Tmax  549.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

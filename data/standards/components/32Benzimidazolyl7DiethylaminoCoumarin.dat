@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-benzimidazolyl)-7-(diethylamino)coumarin  (C20H19N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        32Benzimidazolyl7DiethylaminoCoumarin;
+formula     C20H19N3O2;
+InChIKey    GOLORTLGFDVFDW-UHFFFAOYSA-N;
+MW          333.391;      // g/mol
+Tm          509.55;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2796033  0.00052332  0);
+    Trange        (509.6  550.0);
+}
+surfaceTension
+{
+    A     0.086733695;
+    B     0;
+    Tc    1153.85;
+    n     2.81125;
+    Tmin  509.6;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.11.006"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-diethyl-3,6-dimethyl-1,2,4,5-tetraoxacyclohexane  (C8H16O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Diethyl36Dimethyl1245Tetraoxacyclohexane;
+formula     C8H16O4;
+InChIKey    DYDYIBSLXXUTQU-UHFFFAOYSA-N;
+MW          176.212;      // g/mol
+Tc          636.27;      // K
+Pc          32.283;      // bar
+omega       0.5088;      // -
+Tb          445.86;      // K
+HvapTb      42788.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3298599  1663.088  -61.2502);
+    Trange        (200.0  465.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1364.5476 -1.3540686 0.00052404618);
+    Trange        (200.0  445.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3302333  0.00129991  0);
+    Trange        (200.0  445.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.3572034 0.78212981 -0.00042444256 7.7383744e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

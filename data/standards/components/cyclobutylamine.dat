@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutylamine  (C4H9N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutylamine;
+formula     C4H9N;
+CAS         2516-34-9;
+InChIKey    KZZKOVLJUKWSKX-UHFFFAOYSA-N;
+MW          71.123;      // g/mol
+Tc          546.80;      // K
+Pc          51.757;      // bar
+omega       0.3077;      // -
+Tb          352.00;      // K
+HvapTb      33787.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1954327  1232.402  -57.8528);
+    Trange        (260.0  372.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1225.7115 -1.4897176 0.00068591136);
+    Trange        (260.0  352.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4892349  0.00198138  0);
+    Trange        (260.0  352.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.69109;
+        B     1368.7549;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  352.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4257964;
+        D     -0.00153803;
+        E     0;
+        Tmin  260.0;
+        Tmax  352.0;
+    }
+}
+surfaceTension
+{
+    A     0.064816028;
+    B     0;
+    Tc    546.80;
+    n     1.04693;
+    Tmin  260.0;
+    Tmax  352.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.178572 0.51142336 -0.00032323482 8.1654871e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -25460.0;      // J/mol ideal-gas
+    s_298     293.07;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclobutanamine" "aminocyclobutane" "cyclobutylammonium chloride" "cyclobutyl amine" "kzzkovljukwskx-uhfffaoysa-" "s087" "cyclobutylamine(6ci,7ci,8ci);1-aminocyclobutane;aminocyclobutane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=97900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

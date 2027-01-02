@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-di(2-carboxyethyl)-2,2'-biimidazole  (C12H14N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Di2Carboxyethyl22Biimidazole;
+formula     C12H14N4O4;
+InChIKey    NSQQJWHKXHDLEA-UHFFFAOYSA-N;
+MW          278.268;      // g/mol
+surfaceTension
+{
+    A     0.13990716;
+    B     0;
+    Tc    1153.85;
+    n     3.62356;
+    Tmin  460.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.4571322 1.2505386 -0.00075618591 1.5132868e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

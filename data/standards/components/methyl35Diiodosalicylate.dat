@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3,5-diiodosalicylate  (C8H6I2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl35Diiodosalicylate;
+formula     C8H6I2O3;
+InChIKey    GNPLRLCRSBLCKZ-UHFFFAOYSA-N;
+MW          403.941;      // g/mol
+Tc          901.90;      // K
+Pc          40.312;      // bar
+omega       0.7878;      // -
+Tb          650.51;      // K
+HvapTb      65077.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3489024  2348.2633  -109.833);
+    Trange        (390.0  670.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2903.7108 -2.3363604 0.00069363772);
+    Trange        (390.0  650.5);
+}
+surfaceTension
+{
+    A     0.080019411;
+    B     0;
+    Tc    1000.79;
+    n     1.58498;
+    Tmin  390.0;
+    Tmax  650.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

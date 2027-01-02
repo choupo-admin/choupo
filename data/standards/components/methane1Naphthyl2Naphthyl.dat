@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2'-dinaphthylmethane  (C21H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methane1Naphthyl2Naphthyl;
+formula     C21H16;
+CAS         611-48-3;
+InChIKey    GPCYJQRKJVLCBS-UHFFFAOYSA-N;
+MW          268.359;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7527016  0.00098519  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.541626;
+        B     3162.8374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2335628;
+        D     0.00070799;
+        E     0;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.063677234;
+    B     0;
+    Tc    1153.85;
+    n     1.58294;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-126.16436 1.808614 -0.0014591339 4.8104927e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   281023.5;      // J/mol ideal gas
+    s_298     563.392;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 14; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(naphthalen-2-ylmethyl)naphthalene" "naphthalene, 1-(2-naphthalenylmethyl)-" "alpha,beta'-dinaphthylmethane" "1-naphthyl-2-naphthylmethane" "1-(2-naphthylmethyl)naphthalene" "(1-naphthyl)(2-naphthyl)methane" "1-(2-naphthalenylmethyl)naphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

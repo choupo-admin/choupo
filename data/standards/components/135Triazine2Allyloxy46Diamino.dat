@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Triazine, 2-allyloxy-4,6-diamino-  (C6H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        135Triazine2Allyloxy46Diamino;
+formula     C6H9N5O;
+InChIKey    UGQNGGGQIGXDSR-UHFFFAOYSA-N;
+MW          167.172;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.27114406 0.6043425 -0.00033737584 5.1299987e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   160739.0;      // J/mol ideal gas
+    s_298     400.628;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

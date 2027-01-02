@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl-.alpha.-D-glucopyranoside  (C7H14O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylAlphaDGlucopyranoside;
+formula     C7H14O6;
+InChIKey    HOVAGTYPODGVJG-ZFYZTMLRSA-N;
+MW          194.183;      // g/mol
+Tm          442.33;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0284341  0.00045753  0);
+    Trange        (442.3  550.0);
+}
+surfaceTension
+{
+    A     0.1095202;
+    B     0;
+    Tc    1153.85;
+    n     2.2444;
+    Tmin  442.3;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.468361 0.7567138 -0.00034416156 2.7547937e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.10.047"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.10.047"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

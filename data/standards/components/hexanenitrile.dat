@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexanenitrile  (C6H11N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexanenitrile;
+formula     C6H11N;
+CAS         628-73-9;
+InChIKey    AILKHAQXUAOOFU-UHFFFAOYSA-N;
+MW          97.161;      // g/mol
+Tc          622.68;      // K
+Pc          30.223;      // bar
+omega       0.4674;      // -
+Tb          435.27;      // K
+HvapTb      42273.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4723241  1711.7686  -52.03);
+    Trange        (200.0  455.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1153.6038 -1.2756622 0.00054013957);
+    Trange        (200.0  435.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8064223  0.00170484  0);
+    Trange        (200.0  435.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.245056;
+        B     1273.7635;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  435.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3637136;
+        D     -0.00188917;
+        E     0;
+        Tmin  200.0;
+        Tmax  435.3;
+    }
+}
+surfaceTension
+{
+    A     0.070192761;
+    B     0;
+    Tc    669.64;
+    n     1.49361;
+    Tmin  200.0;
+    Tmax  435.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.262328 0.70012797 -0.00046209059 1.2349236e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -10288.0;      // J/mol ideal gas
+    s_298     404.912;      // J/(mol K) absolute
+    vaporisation { dH_298 48091.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "capronitrile" "hexanonitrile" "tricapronile" "n-capronitrile" "pentyl cyanide" "1-cyanopentane" "n-amyl cyanide" "nitriles, c6-12" "amyl cyanide" "(c6-c12)alkylnitrile" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

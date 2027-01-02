@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Butyryloxymethyl-5-fluorouracil  (C9H11FN2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Butyryloxymethyl5Fluorouracil;
+formula     C9H11FN2O4;
+InChIKey    HNKFVQSWWYMANO-UHFFFAOYSA-N;
+MW          230.195;      // g/mol
+Tc          886.67;      // K
+Pc          35.899;      // bar
+omega       1.1587;      // -
+Tb          674.05;      // K
+HvapTb      65256.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1184996  2254.6935  -125.837);
+    Trange        (200.0  694.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1761.815 -1.8609088 0.00070637862);
+    Trange        (200.0  674.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5622031  0.00147112  0);
+    Trange        (200.0  674.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.668593;
+        B     3916.335;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

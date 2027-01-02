@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-dihydroxy-2-n-propyl-  (C7H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Dihydroxy2NPropyl;
+formula     C7H10N2O2;
+InChIKey    DCQLRSMJZLGVJJ-UHFFFAOYSA-N;
+MW          154.169;      // g/mol
+Tc          811.10;      // K
+Pc          63.088;      // bar
+omega       0.9716;      // -
+Tb          582.29;      // K
+HvapTb      61604.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5597306  2185.2608  -102.434);
+    Trange        (200.0  602.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0994997  0.00181527  0);
+    Trange        (200.0  582.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.669598;
+        B     3203.8491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4,6-dichloropyrimidine  (C4H3Cl2N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino46Dichloropyrimidine;
+formula     C4H3Cl2N3;
+InChIKey    JPZOAVGMSDSWSW-UHFFFAOYSA-N;
+MW          163.989;      // g/mol
+Tb          691.65;      // K
+HvapTb      66775.1;      // J/mol
+Tm          496.42;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1194551  2321.015  -127.437);
+    Trange        (496.4  711.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0874569  0.00165271  0);
+    Trange        (496.4  691.6);
+}
+surfaceTension
+{
+    A     0.07144362;
+    B     0;
+    Tc    1064.07;
+    n     1.62114;
+    Tmin  496.4;
+    Tmax  691.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.635597 0.39107804 -0.0002794661 7.0337042e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00292"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

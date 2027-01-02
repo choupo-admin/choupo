@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylene, 1-amino-  (CH4N, CAS 35430-17-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylene1Amino;
+formula     CH4N;
+CAS         35430-17-2;
+InChIKey    XXJGBENTLXFVFI-UHFFFAOYSA-N;
+MW          30.05;      // g/mol
+Tc          469.32;      // K
+Pc          64.932;      // bar
+omega       0.2304;      // -
+Tb          289.61;      // K
+HvapTb      27812.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.57 0.1307 -5.5e-05 5.4e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group dCH2; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methanamine" "aminomethyl" "aminomethyl radical" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   36640.0;      // J/mol ideal-gas
+    s_298     245.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=71720.0"; }
+}

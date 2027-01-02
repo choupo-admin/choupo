@@ -93,7 +93,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "The three have one shape, a flux equal to a coefficient times a gradient, and the coefficient divided by the "
       + "right capacity (the density for momentum, the density times the heat capacity for energy, one for a species) is a "
       + "diffusivity in square meters per second in each case, which is what the chapter on dimensionless groups "
-      + "compares.  Each law is a linear approximation, valid for gradients small on the scale of the molecular free path, "
+      + "compares.  Each law is a linear approximation, valid for gradients small on the scale of the molecular {@mean-free-path|free path}, "
       + "and for that reason it holds to a good accuracy for gases and for liquids of small molecules; polymer solutions, slurries and pastes are non-Newtonian, and a concentrated non-ideal mixture needs a composition-dependent diffusion coefficient.",
     formula: String.raw`\tau_{yx} = -\mu\,\frac{\mathrm{d}v_x}{\mathrm{d}y} \qquad q_x = -k\,\frac{\mathrm{d}T}{\mathrm{d}x} \qquad J_{A,x} = -D_{AB}\,\frac{\mathrm{d}c_A}{\mathrm{d}x}`,
     where: [
@@ -109,6 +109,8 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       { sym: "D_{AB}", means: "Diffusion coefficient of A in B.", unit: "m2/s" },
       { sym: "c_A", means: "Concentration of species A.", unit: "mol/m3" },
     ],
+    leadsTo: { tool: "kinetic-theory", toolLabel: "Kinetic theory of gases", stepTitle: "One picture, three fluxes",
+      body: "Where the three coefficients come from in a gas: molecules that cross a surface and bring what they carry." },
     note: "A mixture with several species, a gradient of temperature that drives a flux of species, or a pressure gradient "
       + "adds cross terms; the three laws are the leading ones, which is the form every later chapter of the branch uses.",
   },

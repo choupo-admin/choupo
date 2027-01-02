@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perlolidine  (C12H8N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perlolidine;
+formula     C12H8N2O;
+InChIKey    ULIAUQBOGQCMQM-UHFFFAOYSA-N;
+MW          196.209;      // g/mol
+Tc          1012.59;      // K
+Pc          50.086;      // bar
+omega       0.8724;      // -
+Tb          728.14;      // K
+HvapTb      61875.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7021224  2241.3909  -121.768);
+    Trange        (200.0  748.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

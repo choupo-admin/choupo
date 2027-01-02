@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5,6-Pentachlorophenoxyacetic acid  (C8H3Cl5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23456PentachlorophenoxyaceticAcid;
+formula     C8H3Cl5O3;
+InChIKey    OBEUDXCKNSDQIL-UHFFFAOYSA-N;
+MW          324.359;      // g/mol
+Tc          875.91;      // K
+Pc          29.441;      // bar
+omega       1.0844;      // -
+Tb          669.36;      // K
+HvapTb      64626.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1648905  2295.9656  -117.332);
+    Trange        (200.0  689.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7852406;
+        D     -0.00067307;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (84.370285 0.71873178 -0.00059346013 1.8633479e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

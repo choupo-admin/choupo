@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-hydroxy-, 2-[(2-hydroxyethyl)methylamino]-2-oxoethyl ester  (C12H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Hydroxy22HydroxyethylMethylamino2OxoethylEster;
+formula     C12H15NO5;
+InChIKey    CQZQRUAPFCYPOA-UHFFFAOYSA-N;
+MW          253.254;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1723.975 -1.7480023 0.00066673385);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8946337  0.00101055  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4767124;
+        D     -0.00058183;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.10516153;
+    B     0;
+    Tc    1153.85;
+    n     2.61026;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

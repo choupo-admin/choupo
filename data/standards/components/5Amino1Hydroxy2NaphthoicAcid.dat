@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-amino-1-hydroxy-2-naphthoic acid  (C11H9NO3, CAS 67338-60-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Amino1Hydroxy2NaphthoicAcid;
+formula     C11H9NO3;
+CAS         67338-60-7;
+InChIKey    FTFXTBBEMSWGHU-UHFFFAOYSA-N;
+MW          203.197;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.69 1.1145 -0.0009808 3.486e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group AC; count 3; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 3; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group OH_phenol; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-azanyl-1-oxidanyl-naphthalene-2-carboxylic acid" "5-amino-1-hydroxy-2-naphthoicacid" "2-naphthalenecarboxylic acid, 5-amino-1-hydroxy-" "5-amino-1-hydroxynaphthalene-2-carboxylic acid" "5-amino-1-hydroxy-naphthalene-2-carboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -359500.0;      // J/mol ideal-gas
+    s_298     488.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-190540.0"; }
+}

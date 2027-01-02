@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazo[1,5-a]pyrazine, 8-amino-3-mercapto-  (C6H6N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazo15APyrazine8Amino3Mercapto;
+formula     C6H6N4S;
+InChIKey    DQOUEIFHZBVNLV-UHFFFAOYSA-N;
+MW          166.202;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.8417885 0.60617645 -0.00039260163 8.4591716e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

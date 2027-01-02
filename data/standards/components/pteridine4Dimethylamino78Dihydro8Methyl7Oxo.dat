@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-dimethylamino-7,8-dihydro-8-methyl-7-oxo-  (C9H11N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Dimethylamino78Dihydro8Methyl7Oxo;
+formula     C9H11N5O;
+InChIKey    PSRTWRBEEOKOFO-UHFFFAOYSA-N;
+MW          205.221;      // g/mol
+Tc          966.27;      // K
+Pc          41.731;      // bar
+omega       0.9016;      // -
+Tb          706.19;      // K
+HvapTb      58655.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6756135  2192.2252  -108.833);
+    Trange        (200.0  726.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.612471;
+        B     3739.6299;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  706.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

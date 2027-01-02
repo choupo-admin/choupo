@@ -74,6 +74,7 @@ groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 3; } );
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group ether; count 3; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 3; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity
@@ -89,6 +90,8 @@ liquidViscosity
         Tmax  373.15;
     }
 }
+
+InChIKey    RRQYJINTUHWNHW-UHFFFAOYSA-N;
 
 provenance
 {

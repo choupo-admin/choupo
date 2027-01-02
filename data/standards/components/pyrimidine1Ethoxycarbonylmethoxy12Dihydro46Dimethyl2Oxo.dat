@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1-ethoxycarbonylmethoxy-1,2-dihydro-4,6-dimethyl-2-oxo-  (C10H14N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1Ethoxycarbonylmethoxy12Dihydro46Dimethyl2Oxo;
+formula     C10H14N2O4;
+InChIKey    FIEGNRFKXOJXGD-UHFFFAOYSA-N;
+MW          226.232;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1638.4222 -1.7072408 0.00066521761);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6604403  0.00133447  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.1002506;
+    B     0;
+    Tc    1153.85;
+    n     2.80608;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (4.8583137 0.9830441 -0.00057983555 1.1615991e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -542456.0;      // J/mol ideal gas
+    s_298     614.758;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

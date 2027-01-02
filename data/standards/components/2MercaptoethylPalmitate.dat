@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-mercaptoethyl palmitate  (C18H36O2S, CAS 30093-91-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2MercaptoethylPalmitate;
+formula     C18H36O2S;
+CAS         30093-91-5;
+InChIKey    JNHUZSVMIPOGQO-UHFFFAOYSA-N;
+MW          316.544;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.826 1.68632 -0.0008832 1.515e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 16; } { group COO; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-sulfanylethyl hexadecanoate" "2-sulfanylethyl palmitate" "hexadecanoic acid, 2-mercaptoethyl ester" "2-mercaptoethyl hexadecanoate" "hexadecanoic acid,2-mercaptoethyl ester" "palmiticacid, 2-mercaptoethyl ester (8ci); 1-hexadecanoyloxy-2-ethanethiol;2-mercaptoethyl hexadecanoate; 2-mercaptoethyl palmitate; b-mercaptoethyl palmitate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -693650.0;      // J/mol ideal-gas
+    s_298     970.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-180300.0"; }
+}

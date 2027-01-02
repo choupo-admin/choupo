@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gemfibrozil  (C15H22O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gemfibrozil;
+formula     C15H22O3;
+CAS         25812-30-0;
+InChIKey    HEMJJKBWTPKOJG-UHFFFAOYSA-N;
+MW          250.338;      // g/mol
+Tc          784.49;      // K
+Pc          19.475;      // bar
+omega       0.9709;      // -
+Tb          609.62;      // K
+HvapTb      72414.2;      // J/mol
+Tm          331.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8940801  2347.8384  -129.327);
+    Trange        (331.1  629.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1349.3686 -1.0754184 0.00032390023);
+    Trange        (331.1  609.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8345771  0.00107473  0);
+    Trange        (331.1  609.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.963503;
+        B     4427.3364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  331.1;
+        Tmax  609.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6596856;
+        D     -0.00065002;
+        E     0;
+        Tmin  331.1;
+        Tmax  609.6;
+    }
+}
+surfaceTension
+{
+    A     0.049659933;
+    B     0;
+    Tc    937.87;
+    n     1.12863;
+    Tmin  331.1;
+    Tmax  609.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.159507 1.5224286 -0.00099367007 2.5819701e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -607104.5;      // J/mol ideal gas
+    s_298     704.162;      // J/(mol K) absolute
+    vaporisation { dH_298 109274.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-(2,5-dimethylphenoxy)-2,2-dimethyl-pentanoic acid" "lopid" "jezil" "lipur" "decrelip" "bolutol" "gemlipid" "apo-gemfibrozil" "cholespid" "fibratol" "fibrocit" "gemfibril" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2019.03.026"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

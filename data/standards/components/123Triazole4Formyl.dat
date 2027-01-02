@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole, 4-formyl-  (C3H3N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4Formyl;
+formula     C3H3N3O;
+InChIKey    MOLKLIYWXFEEJM-UHFFFAOYSA-N;
+MW          97.077;      // g/mol
+Tc          955.93;      // K
+Pc          77.626;      // bar
+omega       0.5698;      // -
+Tb          633.84;      // K
+HvapTb      61860.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.276942  2268.3107  -102.773);
+    Trange        (200.0  653.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7345436  0.00173423  0);
+    Trange        (200.0  633.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.35238;
+        B     2952.4431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  633.8;
+    }
+}
+surfaceTension
+{
+    A     0.10014566;
+    B     0;
+    Tc    975.14;
+    n     1.4784;
+    Tmin  200.0;
+    Tmax  633.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

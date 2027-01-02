@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiacyclopropane  (C2H4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiirane;
+formula     C2H4S;
+CAS         420-12-2;
+InChIKey    VOVUARRWDCVURC-UHFFFAOYSA-N;
+MW          60.114;      // g/mol
+Tc          568.67;      // K
+Pc          63.694;      // bar
+omega       0.1649;      // -
+Tb          343.85;      // K
+HvapTb      30855.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1501384  1260.038  -39.8174);
+    Trange        (200.0  363.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1356.5267 -1.1899466 0.00042934975);
+    Trange        (200.0  343.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.1913969  0.00085333  0);
+    Trange        (200.0  343.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.861048;
+        B     651.6662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  343.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4717514;
+        D     -0.00166843;
+        E     0;
+        Tmin  200.0;
+        Tmax  343.8;
+    }
+}
+surfaceTension
+{
+    A     0.068132967;
+    B     0;
+    Tc    568.67;
+    n     0.97387;
+    Tmin  200.0;
+    Tmax  343.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.29 0.38561 -0.0003793 1.489e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethylene sulfide" "thiacyclopropane" "dimethylene sulfide" "2,3-dihydrothiirene" "sulfurane" "ethylene sulphide" "ethylene episulfide" "aethylensulfid" "epithioethane" "thiiran" "ethylene episulphide" "aethylensulfid [german]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

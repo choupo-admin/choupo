@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyridinecarboxylic acid, 3-hydroxy-  (C6H5NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridinecarboxylicAcid3Hydroxy;
+formula     C6H5NO3;
+InChIKey    JEHGATQUCUYHJL-UHFFFAOYSA-N;
+MW          139.110;      // g/mol
+Tc          793.60;      // K
+Pc          66.748;      // bar
+omega       0.9771;      // -
+Tb          568.12;      // K
+HvapTb      64449.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7883281  2192.966  -109.586);
+    Trange        (200.0  588.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8307185  0.00194586  0);
+    Trange        (200.0  568.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

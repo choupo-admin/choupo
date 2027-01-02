@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trihydroxybenzoic acid  (C7H6O5, CAS 83-30-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246TrihydroxybenzoicAcid;
+formula     C7H6O5;
+CAS         83-30-7;
+InChIKey    IBHWREHFNDMRPR-UHFFFAOYSA-N;
+MW          170.12;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.54 1.1045 -0.00122988 5.249e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group ACOH; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,6-tris(oxidanyl)benzoic acid" "phloroglucinic acid" "phloroglucinol carboxylic acid" "phloroglucincarboxylic acid" "phloroglucinolcarboxylic acid" "benzoic acid, 2,4,6-trihydroxy-" "2,4,6-trihydroxybenzene carboxylic acid" "pgca" "2,6-trihydroxybenzoic acid" "2,6-trihydroxy benzoic acid" "benzoic acid,4,6-trihydroxy-" "2,6-trihydroxybenzene carboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -833480.0;      // J/mol ideal-gas
+    s_298     454.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-687300.0"; }
+}

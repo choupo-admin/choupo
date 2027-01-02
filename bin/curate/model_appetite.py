@@ -25,6 +25,9 @@ shipping the values: `installed false;`).  Deterministic: no date, no commit.
 """
 import json, re, sys
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -51,7 +54,7 @@ PAIR_DIRS = {
 
 
 def components():
-    return sorted((STD / "components").glob("*.dat"))
+    return catalogue.paths()
 
 
 def count_dat(rel):

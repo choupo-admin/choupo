@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-methylpyrrolidone  (C5H9NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Pyrrolidinone;
+formula     C5H9NO;
+CAS         872-50-4;
+InChIKey    SECXISVLQFMRJM-UHFFFAOYSA-N;
+MW          99.133;      // g/mol
+Tc          719.38;      // K
+Pc          45.839;      // bar
+omega       0.3790;      // -
+Tb          476.15;      // K
+HvapTb      46490.2;      // J/mol
+Tm          249.68;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4829048  1873.982  -57.8666);
+    Trange        (249.7  496.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1233.1116 -0.52552876 -0.00055205197);
+    Trange        (249.7  476.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4147714  -0.009670338  1.79187e-05);
+    Trange        (249.7  476.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.027977;
+        B     1382.1511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  249.7;
+        Tmax  476.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3553872;
+        D     -0.00144884;
+        E     0;
+        Tmin  249.7;
+        Tmax  476.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.22 0.60222 -0.000346 7.03e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group NMP; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylpyrrolidin-2-one" "n-methyl-2-pyrrolidone" "m-pyrol" "n-methylpyrrolidone" "1-methyl-2-pyrrolidone" "2-pyrrolidinone, 1-methyl-" "n-methyl-2-pyrrolidinone" "methylpyrrolidone" "1-methylpyrrolidinone" "1-methylazacyclopentan-2-one" "1-methyl-5-pyrrolidinone" "1-methylpyrrolidone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.fluid.2006.02.002 doi:10.1016/j.fluid.2012.08.009"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.03.027 doi:10.1016/j.jct.2004.11.007"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2005.06.017 doi:10.1016/j.fluid.2006.02.002 doi:10.1016/j.fluid.2012.08.009 doi:10.1016/j.fluid.2012.08.030 doi:10.1016/j.jct.2004.11.007 doi:10.1016/j.jct.2008.09.021 doi:10.1016/j.jct.2019.06.026 doi:10.1021/je034096z doi:10.1021/je3002078 doi:10.1021/je300848z doi:10.1021/je500092v doi:10.1021/je700398k"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2006.12.012 doi:10.1016/j.fluid.2008.02.008 doi:10.1016/j.fluid.2008.02.023 doi:10.1016/j.fluid.2008.11.006 doi:10.1016/j.fluid.2012.08.030 doi:10.1016/j.fluid.2015.04.017 doi:10.1016/j.fluid.2018.08.017 doi:10.1016/j.jct.2006.05.006 doi:10.1016/j.jct.2006.06.005 doi:10.1016/j.jct.2006.11.003 doi:10.1016/j.jct.2007.05.015 doi:10.1016/j.jct.2008.01.024 doi:10.1016/j.jct.2008.09.003 doi:10.1016/j.jct.2008.09.021 doi:10.1016/j.jct.2009.01.006 doi:10.1016/j.jct.2009.06.006 doi:10.1016/j.jct.2010.12.016 doi:10.1016/j.jct.2012.03.034 doi:10.1016/j.jct.2013.01.020 doi:10.1016/j.jct.2013.09.015 doi:10.1016/j.jct.2014.12.022 doi:10.1016/j.jct.2015.08.013 doi:10.1016/j.jct.2016.03.029 doi:10.1016/j.jct.2016.07.032 doi:10.1016/j.jct.2017.01.018 doi:10.1016/j.tca.2012.07.004 doi:10.1016/j.tca.2013.04.011 doi:10.1016/j.tca.2013.09.017 doi:10.1016/j.tca.2014.06.026 doi:10.1021/acs.jced.5b00474 doi:10.1021/je020065c doi:10.1021/je034073k doi:10.1021/je0340809 doi:10.1021/je049572f doi:10.1021/je049657g doi:10.1021/je049776w doi:10.1021/je100967k doi:10.1021/je200121f doi:10.1021/je200886j doi:10.1021/je200922s doi:10.1021/je201152j doi:10.1021/je3002078 doi:10.1021/je400408w doi:10.1021/je400486p doi:10.1021/je7003758 doi:10.1021/je800138b"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.06.045 doi:10.1016/j.jct.2008.08.003 doi:10.1016/j.jct.2014.07.014 doi:10.1016/j.jct.2014.12.022 doi:10.1021/je400408w doi:10.1021/je800999s"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2008.02.023 doi:10.1016/j.fluid.2015.04.017 doi:10.1016/j.fluid.2018.08.017 doi:10.1016/j.jct.2006.06.005 doi:10.1016/j.jct.2009.06.006 doi:10.1016/j.jct.2012.03.034 doi:10.1016/j.jct.2013.01.020 doi:10.1016/j.jct.2015.08.013 doi:10.1016/j.jct.2017.01.018 doi:10.1016/j.tca.2012.07.004 doi:10.1016/j.tca.2014.06.026 doi:10.1021/je034073k doi:10.1021/je0340809 doi:10.1021/je049572f doi:10.1021/je049657g doi:10.1021/je049776w doi:10.1021/je100967k doi:10.1021/je200121f doi:10.1021/je200886j doi:10.1021/je200922s doi:10.1021/je201152j doi:10.1021/je400486p doi:10.1021/je800138b"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

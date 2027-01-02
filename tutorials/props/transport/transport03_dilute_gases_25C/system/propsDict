@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  transport03 -- THE TRANSPORT PROPERTIES OF DILUTE GASES BESIDE REFERENCE
+  VALUES.
+
+  bench: eight gases at 298.15 K and 1 bar, each by two models of the gas
+  viscosity.  Chapman-Enskog reads Svehla's force constants (NASA TR R-132, one
+  row per gas, cited by page in each record of constant/components/); Chung
+  reads only Tc, Pc and omega.  transport02 compares the same models with each
+  other and with nothing outside.
+
+  THE CHAPMAN-ENSKOG ROWS ARE A FIT-CONSISTENCY CHECK, NOT A PREDICTION.
+  sigma and eps/k were fitted to VISCOSITIES, measured before 1962.  Giving a
+  viscosity back shows that the form and the old constants still hold at 25 C,
+  and nothing about what the theory would say of a gas nobody had measured.
+
+  THE REFERENCE AT 25 C.  constant/experiments/
+  bergMoldover2012ViscosityAt25C.dat: J. Phys. Chem. Ref. Data 41 (2012)
+  043104, Table 1, zero density.  Seven values are measured ratios to helium;
+  helium's own value is CALCULATED from first principles.  The bench takes no
+  reference value, so the comparison is eight `anchor` rows of the golden, one
+  band of 2 % for all.  Chung has none.
+
+  He_300K ... Ar_973K: helium, argon and their equimolar mixture at 300 K, and
+  the two gases at 700 C, beside constant/experiments/kestin1984HeliumArgon.dat
+  (J. Phys. Chem. Ref. Data 13 (1984) 229, a correlation of measurements).
+  Here are the numbers that nothing was fitted to:
+    * the conductivity of a monatomic gas from its viscosity: it holds;
+    * the viscosity of the mixture by Wilke's rule: it holds at 300 K, with the
+      maximum above both pure gases that the reference also has;
+    * the conductivity of the mixture (Wassiljewa, Mason and Saxena): about a
+      tenth too high.
+  And at 700 C the fitted viscosity leaves the reference: argon is too low.
+  Only the ones that hold have an `anchor`; the others are self-recorded and
+  the README prints their deviations.
+
+  THE STATE.  The dilute-gas laws have no pressure in them; the references are
+  at zero or low density.  At 25 C and 1 bar the density term of the reference
+  table is below 0.15 % for every gas.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name     bench;
+        type     transportBench;
+        compare
+        {
+            T   298.15 K;      // 25 C, the temperature of the reference table
+            P   1 bar;
+        }
+    }
+    {
+        name        He_300K;
+        type        propertyPoint;
+        state       { T 300 K;  P 1 bar;  composition { He 1.0; } }
+        properties  ( viscosity thermal_conductivity );
+    }
+    {
+        name        Ar_300K;
+        type        propertyPoint;
+        state       { T 300 K;  P 1 bar;  composition { Ar 1.0; } }
+        properties  ( viscosity thermal_conductivity );
+    }
+    {
+        name        HeAr_300K;
+        type        propertyPoint;
+        state       { T 300 K;  P 1 bar;  composition { He 0.5;  Ar 0.5; } }
+        properties  ( viscosity thermal_conductivity );
+    }
+    {
+        name        He_973K;
+        type        propertyPoint;
+        state       { T 973.15 K;  P 1 bar;  composition { He 1.0; } }
+        properties  ( viscosity thermal_conductivity );
+    }
+    {
+        name        Ar_973K;
+        type        propertyPoint;
+        state       { T 973.15 K;  P 1 bar;  composition { Ar 1.0; } }
+        properties  ( viscosity thermal_conductivity );
+    }
+);

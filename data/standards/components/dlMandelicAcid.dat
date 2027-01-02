@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: mandelic acid  (C8H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlMandelicAcid;
+formula     C8H8O3;
+CAS         90-64-2;
+InChIKey    IWYDHOAUDWTVEP-UHFFFAOYSA-N;
+MW          152.149;      // g/mol
+Tc          750.27;      // K
+Pc          46.530;      // bar
+omega       1.1896;      // -
+Tb          563.04;      // K
+HvapTb      65148.8;      // J/mol
+Tm          394.40;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.846894  2183.3279  -112.046);
+    Trange        (394.4  583.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1621.7671 -1.364971 0.00042771335);
+    Trange        (394.4  563.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0367878  0.00171921  0);
+    Trange        (394.4  563.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7289062;
+        D     -0.00034579;
+        E     0;
+        Tmin  394.4;
+        Tmax  563.0;
+    }
+}
+surfaceTension
+{
+    A     0.05454769;
+    B     0;
+    Tc    866.21;
+    n     0.659456;
+    Tmin  394.4;
+    Tmax  563.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.371322 0.68893495 -0.00048728181 1.3664252e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -496798.0;      // J/mol ideal gas
+    s_298     453.607;      // J/(mol K) absolute
+    vaporisation { dH_298 94952.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanyl-2-phenyl-ethanoic acid" "mandelic acid" "2-hydroxy-2-phenylacetic acid" "amygdalic acid" "almond acid" "phenylglycolic acid" "hydroxy(phenyl)acetic acid" "uromaline" "(rs)-mandelic acid" "alpha-hydroxyphenylacetic acid" "p-mandelic acid" "racemic mandelic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2018.05.010"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

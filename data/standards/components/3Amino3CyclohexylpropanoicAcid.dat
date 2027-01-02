@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-3-cyclohexylpropanoic acid  (C9H17NO2, CAS 129042-71-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino3CyclohexylpropanoicAcid;
+formula     C9H17NO2;
+CAS         129042-71-3;
+InChIKey    XGRSAFKZAGGXJV-UHFFFAOYSA-N;
+MW          171.24;      // g/mol
+Tc          871.41;      // K
+Pc          33.684;      // bar
+omega       0.8577;      // -
+Tb          642.67;      // K
+HvapTb      63474.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-61.489 1.0995 -0.000666 1.44e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-azanyl-3-cyclohexyl-propanoic acid" "3-amino-3-cyclohexylpropionic acid" "aminocyclohexylpropanoicacid" "aa021" "3-amino-3-cyclohexyl-propionic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -496530.0;      // J/mol ideal-gas
+    s_298     571.28;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-230550.0"; }
+}

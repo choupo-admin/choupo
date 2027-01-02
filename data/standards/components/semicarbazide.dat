@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Semicarbazide  (CH5N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        semicarbazide;
+formula     CH5N3O;
+InChIKey    DUIOPKIIICUYRZ-UHFFFAOYSA-N;
+MW          75.071;      // g/mol
+Tc          880.68;      // K
+Pc          79.153;      // bar
+omega       0.7327;      // -
+Tb          601.12;      // K
+HvapTb      70391.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9188062  2372.2191  -118.279);
+    Trange        (370.0  621.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2017.2381 -2.6287473 0.0011407119);
+    Trange        (370.0  601.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5186623  0.00188944  0);
+    Trange        (370.0  601.1);
+}
+surfaceTension
+{
+    A     0.099812471;
+    B     0;
+    Tc    924.79;
+    n     1.22596;
+    Tmin  370.0;
+    Tmax  601.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

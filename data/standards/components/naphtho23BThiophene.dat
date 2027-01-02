@@ -1,0 +1,103 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphtho[2,3-b]thiophene  (C12H8S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphtho23BThiophene;
+formula     C12H8S;
+CAS         268-77-9;
+InChIKey    CYKIHIBNSFRKQP-UHFFFAOYSA-N;
+MW          184.256;      // g/mol
+Tc          880.97;      // K
+Pc          37.592;      // bar
+omega       0.4841;      // -
+Tb          606.80;      // K
+HvapTb      54436.6;      // J/mol
+Tm          461.70;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9781921  2043.4989  -92.3869);
+    Trange        (461.7  626.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.133958  0.00139084  0);
+    Trange        (461.7  606.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.440746;
+        B     1964.0681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  461.7;
+        Tmax  606.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1090468;
+        D     0.00026439;
+        E     0;
+        Tmin  461.7;
+        Tmax  606.8;
+    }
+}
+surfaceTension
+{
+    A     0.056012189;
+    B     0;
+    Tc    933.54;
+    n     0.781034;
+    Tmin  461.7;
+    Tmax  606.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.273995 1.0691916 -0.00088319252 2.9480987e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   210410.0;      // J/mol ideal gas
+    s_298     403.897;      // J/(mol K) absolute
+    vaporisation { dH_298 79244.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzo[f][1]benzothiole" "naphtho(2,3-b)thiophene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.08.034"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

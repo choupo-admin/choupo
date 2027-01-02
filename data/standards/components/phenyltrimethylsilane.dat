@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylphenylsilane  (C9H14Si)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenyltrimethylsilane;
+formula     C9H14Si;
+CAS         768-32-1;
+InChIKey    KXFSUVJPEQYUGN-UHFFFAOYSA-N;
+MW          150.296;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          447.47;      // K
+HvapTb      40657.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3868107  1809.6833  -34.4028);
+    Trange        (200.0  467.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1193.6873 -1.1622666 0.00044277951);
+    Trange        (200.0  447.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1397828  0.00150843  0);
+    Trange        (200.0  447.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.581116;
+        B     1512.8483;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  447.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6631488;
+        D     -0.00144471;
+        E     0;
+        Tmin  200.0;
+        Tmax  447.5;
+    }
+}
+surfaceTension
+{
+    A     0.063206537;
+    B     0;
+    Tc    688.41;
+    n     1.37931;
+    Tmin  200.0;
+    Tmax  447.5;
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 5; } { group AC; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(phenyl)silane" "trimethylphenylsilane" "silane, trimethylphenyl-" "(trimethylsilyl)benzene" "benzene, (trimethylsilyl)-" "trimethyl-phenylsilane" "silane, trimethyl phenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2015.02.004"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

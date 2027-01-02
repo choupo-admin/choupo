@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[(3-methoxyphenyl)methyl]-N ′-dodecylthiourea  (C21H36N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n3MethoxyphenylMethylNDodecylthiourea;
+formula     C21H36N2OS;
+InChIKey    ZMMPDKRFTYEVMA-UHFFFAOYSA-N;
+MW          364.592;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1304.909 -1.1363291 0.00036884135);
+    Trange        (370.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

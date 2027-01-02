@@ -89,8 +89,34 @@ uniquac
     q   10.6604;
 }
 
+InChIKey    WTTJVINHCBCLGX-NQLNTKRDSA-N;
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.494045;
+        D     -0.00127975;
+        E     0;
+        Tmin  240.0;
+        Tmax  616.5;
+    }
+}
+surfaceTension
+{
+    A     0.055744141;
+    B     0;
+    Tc    948.48;
+    n     1.62566;
+    Tmin  240.0;
+    Tmax  616.5;
+}
+
 provenance
 {
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

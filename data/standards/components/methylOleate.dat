@@ -15,6 +15,7 @@ name        methylOleate;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C19H36O2;
+InChIKey    QYDYPVFESGNLHU-KHPPLWFESA-N;
 CAS         112-62-9;
 
 MW          296.4879;        // kg/kmol  [CoolProp]
@@ -71,10 +72,41 @@ uniquac
     q   11.0030;
 }
 
-groups { unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } ); joback ( { group CH3; count 2; } { group CH2; count 14; } { group eCH; count 2; } { group ester; count 1; } ); }
+groups { unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } ); joback ( { group CH3; count 2; } { group CH2; count 14; } { group eCH; count 2; } { group ester; count 1; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.853973;
+        B     2289.4977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  624.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5106476;
+        D     -0.00123642;
+        E     0;
+        Tmin  260.0;
+        Tmax  624.6;
+    }
+}
 
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je100042c doi:10.1021/je600552b"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        definition;

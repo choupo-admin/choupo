@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethofumesate  (C13H18O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethofumesate;
+formula     C13H18O5S;
+InChIKey    IRCMYGHHKLLGHV-UHFFFAOYSA-N;
+MW          286.342;      // g/mol
+Tb          729.24;      // K
+HvapTb      61452.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6850559  2242.8341  -119.668);
+    Trange        (200.0  749.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1573.8551 -1.3446173 0.00042749363);
+    Trange        (200.0  729.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8787812  0.00114567  0);
+    Trange        (200.0  729.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8456782;
+        D     1.706e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  729.2;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

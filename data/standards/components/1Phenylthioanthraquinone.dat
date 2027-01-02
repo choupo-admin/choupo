@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenylthioanthraquinone  (C20H12O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Phenylthioanthraquinone;
+formula     C20H12O2S;
+InChIKey    FPRGJFFNVANESG-UHFFFAOYSA-N;
+MW          316.374;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8400416  0.00105006  0);
+    Trange        (430.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1864772;
+        D     0.00059516;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.078475193;
+    B     0;
+    Tc    1153.85;
+    n     2.11103;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

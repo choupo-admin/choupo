@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadeca-9,11,13-trienoic acid  (C18H30O2, CAS 13296-76-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadeca91113TrienoicAcid;
+formula     C18H30O2;
+CAS         13296-76-9;
+InChIKey    CUXYLFPMQMFGPL-UHFFFAOYSA-N;
+MW          278.436;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.42 1.82462 -0.0012794 3.732e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH; count 6; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9z,11e,13e-octadecatrienoic acid" "9,11,13-octadecatrienoicacid" "9,11,13-octadecatrienoicacid, (9e,11e,13e)-" "9,11,13-octadecatrienoicacid, (9z,11e,13e)-" "9,11,13-octadecatrienoicacid, (9z,11z,13e)-" "9,11,13-octadecatrienoicacid, (e,z,z)- (8ci)" "9,11,13-octadecatrienoicacid, (e,e,e)- (8ci); 9-trans,11-trans,13-trans-octadecatrienoic acid; b-eleostearic acid; y-eleostearic acid" "9,11,13-octadecatrienoicacid, (e,z,e)- (8ci); cis,trans,trans-9,11,13-octadecatrienoic acid;cis-eleostearic acid; a-eleostearic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413460.0;      // J/mol ideal-gas
+    s_298     890.53;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2570.0"; }
+}

@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyanophosphine  (C3N3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tricyanophosphine;
+formula     C3N3P;
+InChIKey    VXFKMOLPHLQGLH-UHFFFAOYSA-N;
+MW          109.028;      // g/mol
+Tb          481.07;      // K
+HvapTb      36430.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5735656  1548.1769  -47.1467);
+    Trange        (200.0  501.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1635.4939 -1.4268084 0.00049245468);
+    Trange        (200.0  481.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.123911;
+        B     1234.6448;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.1;
+    }
+}
+surfaceTension
+{
+    A     0.05255694;
+    B     0;
+    Tc    740.11;
+    n     0.303252;
+    Tmin  200.0;
+    Tmax  481.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

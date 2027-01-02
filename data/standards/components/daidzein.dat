@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: daidzein  (C15H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        daidzein;
+formula     C15H10O4;
+InChIKey    ZQSIJRDFPHDXIC-UHFFFAOYSA-N;
+MW          254.241;      // g/mol
+Tm          588.82;      // K
+surfaceTension
+{
+    A     0.083426117;
+    B     0;
+    Tc    1153.85;
+    n     1.91445;
+    Tmin  588.8;
+    Tmax  618.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2013.12.024"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

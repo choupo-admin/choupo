@@ -29,6 +29,8 @@ from pathlib import Path
 import sys as _sys_cr  # noqa: E402
 from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 import case_records  # noqa: E402  (C420: the probe copy has one home)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +58,7 @@ for p in (STD / "chemistry").glob("*.dat"):
                    f" gas-liquid records (phase purity, ratified 2026-07-26)")
 
 nFacts = nSets = 0
-for p in sorted((STD / "components").glob("*.dat")):
+for p in catalogue.paths():
     t = strip(p.read_text())
     spec = re.search(r'^\s*aqueousSpeciation\s+(\S+)\s*;', t, re.M)
     if not spec:

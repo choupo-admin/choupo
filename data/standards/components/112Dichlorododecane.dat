@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,12-dichlorododecane  (C12H24Cl2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        112Dichlorododecane;
+formula     C12H24Cl2;
+CAS         3922-28-9;
+InChIKey    RNXPZVYZVHJVHM-UHFFFAOYSA-N;
+MW          239.224;      // g/mol
+Tc          759.55;      // K
+Pc          16.742;      // bar
+omega       0.6990;      // -
+Tb          578.56;      // K
+HvapTb      60351.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4905067  2135.7434  -102.344);
+    Trange        (200.0  598.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1239.1371 -0.93327091 0.00027862934);
+    Trange        (200.0  578.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6904833  0.00122649  0);
+    Trange        (200.0  578.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.069563;
+        B     2077.5059;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  578.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6761526;
+        D     -0.00096937;
+        E     0;
+        Tmin  200.0;
+        Tmax  578.6;
+    }
+}
+surfaceTension
+{
+    A     0.05691545;
+    B     0;
+    Tc    890.10;
+    n     1.33893;
+    Tmin  200.0;
+    Tmax  578.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.819177 1.3657011 -0.00085799763 2.1916856e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -343285.0;      // J/mol ideal gas
+    s_298     707.251;      // J/(mol K) absolute
+    vaporisation { dH_298 85701.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 12; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,12-bis(chloranyl)dodecane" "dodecamethylene dichloride" "dodecane, 1,12-dichloro-" "1,12-dichloro dodecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

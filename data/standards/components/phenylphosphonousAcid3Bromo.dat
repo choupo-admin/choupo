@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylphosphonous acid, 3-bromo-  (C6H6BrO2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylphosphonousAcid3Bromo;
+formula     C6H6BrO2P;
+InChIKey    JMWFWHFMQHUOCZ-UHFFFAOYSA-N;
+MW          220.990;      // g/mol
+Tb          612.50;      // K
+HvapTb      65415.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.543105  2260.4184  -114.322);
+    Trange        (200.0  632.5);
+}
+surfaceTension
+{
+    A     0.081435902;
+    B     0;
+    Tc    942.30;
+    n     1.35891;
+    Tmin  200.0;
+    Tmax  612.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

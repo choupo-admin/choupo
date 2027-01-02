@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-chloroethoxy)dimethylsilane  (C6H14Cl2O2Si, CAS 18141-42-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2ChloroethoxyDimethylsilane;
+formula     C6H14Cl2O2Si;
+CAS         18141-42-9;
+InChIKey    JNMHGVGUMWBNFX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          217.161;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2O; count 2; } { group CH2Cl; count 2; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(2-chloroethyloxy)-dimethyl-silane" "bis(2-chloroethoxy)(dimethyl)silane" "silane, bis(2-chloroethoxy)dimethyl-" "bis(2-chloroethoxy)-dimethylsilane" "bis(2-chloroethoxy)-dimethyl-silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

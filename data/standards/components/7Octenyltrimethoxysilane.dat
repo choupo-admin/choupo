@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-octenyltrimethoxysilane  (C11H24O3Si, CAS 52217-57-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Octenyltrimethoxysilane;
+formula     C11H24O3Si;
+CAS         52217-57-9;
+InChIKey    RKLXSINPXIQKIB-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          232.395;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2=CH; count 1; } { group CH3O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethoxy(oct-7-enyl)silane" "silane, trimethoxy-7-octenyl-" "(7-octen-1-yl)trimethoxysilane" "trimethoxy(7-octen-1-yl)silane" "silane, trimethoxy-7-octen-1-yl-" "silane,trimethoxy-7-octen-1-yl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

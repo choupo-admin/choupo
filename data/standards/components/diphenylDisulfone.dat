@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl disulfone  (C12H10O4S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylDisulfone;
+formula     C12H10O4S2;
+InChIKey    CXJVMJWCNFOERL-UHFFFAOYSA-N;
+MW          282.328;      // g/mol
+Tb          721.84;      // K
+HvapTb      55765.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4069724  2069.4276  -113.413);
+    Trange        (470.0  741.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1856.2288 -1.7831724 0.00058593275);
+    Trange        (470.0  721.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.503017  0.00177456  0);
+    Trange        (470.0  721.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9269024;
+        D     7.827e-05;
+        E     0;
+        Tmin  470.0;
+        Tmax  721.8;
+    }
+}
+surfaceTension
+{
+    A     0.070782598;
+    B     0;
+    Tc    1110.53;
+    n     1.5997;
+    Tmin  470.0;
+    Tmax  721.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

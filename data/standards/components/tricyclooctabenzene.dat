@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyclooctabenzene  (C24H36, CAS 7099-19-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tricyclooctabenzene;
+formula     C24H36;
+CAS         7099-19-6;
+InChIKey    VBIUHSAZNSYTGS-UHFFFAOYSA-N;
+MW          324.552;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-195.97 2.3532 -0.001387 2.888e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 12; } { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group c-CH2; count 18; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 18; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tricyclooctenobenzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -135530.0;      // J/mol ideal-gas
+    s_298     989.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=311940.0"; }
+}

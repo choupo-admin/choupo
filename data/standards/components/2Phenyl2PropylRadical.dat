@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-2-propyl radical  (C9H11, CAS 16804-70-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl2PropylRadical;
+formula     C9H11;
+CAS         16804-70-9;
+InChIKey    MIWQHLIBMIMIRX-UHFFFAOYSA-N;
+role        gasOnly;
+MW          119.187;      // g/mol
+Tc          651.10;      // K
+Pc          33.802;      // bar
+omega       0.2985;      // -
+Tb          434.16;      // K
+HvapTb      37963.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.98 0.78984 -0.0005412 1.469e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH3; count 2; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propan-2-ylbenzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   56260.0;      // J/mol ideal-gas
+    s_298     392.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=168870.0"; }
+}

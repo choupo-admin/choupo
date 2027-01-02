@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-1-butene  (C4H7Br, CAS 22037-73-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo1Butene;
+formula     C4H7Br;
+CAS         22037-73-6;
+InChIKey    XOTGLEGIDHZTIM-UHFFFAOYSA-N;
+MW          135.004;      // g/mol
+Tc          548.10;      // K
+Pc          45.469;      // bar
+omega       0.2735;      // -
+Tb          353.52;      // K
+HvapTb      29875.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.77 0.40792 -0.0002913 8.74e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2=CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylbut-1-ene" "3-bromobut-1-ene" "1-butene, 3-bromo-" "1-butene, 3-bromo-(6ci,7ci,8ci,9ci)" "1-methallylbromide; 1-methylallyl bromide; 3-bromo-1-butene; a-methallyl bromide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   20590.0;      // J/mol ideal-gas
+    s_298     348.73;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=82520.0"; }
+}

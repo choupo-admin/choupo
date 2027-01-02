@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triallyl(methyl)silane  (C10H18Si, CAS 1112-91-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triallylMethylSilane;
+formula     C10H18Si;
+CAS         1112-91-0;
+InChIKey    JFCCVNTYPIUJDJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          166.339;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 3; } { group dCH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl-tris(prop-2-enyl)silane" "triallylmethylsilane" "methyltriallylsilane" "silane,methyltri-2-propen-1-yl-" "silane,methyltri-2-propenyl- (9ci); silane, triallylmethyl- (6ci,7ci,8ci);triallylmethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

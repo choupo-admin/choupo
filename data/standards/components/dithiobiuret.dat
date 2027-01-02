@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dithiobiuret  (C2H5N3S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dithiobiuret;
+formula     C2H5N3S2;
+InChIKey    JIRRNZWTWJGJCT-UHFFFAOYSA-N;
+MW          135.203;      // g/mol
+Tb          627.84;      // K
+HvapTb      73722.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8076494  2360.3702  -136.294);
+    Trange        (200.0  647.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

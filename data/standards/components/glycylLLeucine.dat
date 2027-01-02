@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-leucine  (C8H16N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLLeucine;
+formula     C8H16N2O3;
+InChIKey    DKEXFJVMVGETOO-LURJTMIESA-N;
+MW          188.227;      // g/mol
+Tc          781.25;      // K
+Pc          32.728;      // bar
+omega       1.2511;      // -
+Tb          602.75;      // K
+HvapTb      55695.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9470054  1939.9247  -110.544);
+    Trange        (470.0  622.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1629.8216 -1.6205954 0.00056161806);
+    Trange        (470.0  602.8);
+}
+surfaceTension
+{
+    A     0.054700718;
+    B     0;
+    Tc    927.31;
+    n     1.12276;
+    Tmin  470.0;
+    Tmax  602.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -662186.5;      // J/mol ideal gas
+    s_298     596.502;      // J/(mol K) absolute
+    vaporisation { dH_298 111056.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

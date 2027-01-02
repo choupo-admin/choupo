@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-tert-butylcyclohexanecarboxylic acid  (C11H20O2, CAS 943-29-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TertButylcyclohexanecarboxylicAcid;
+formula     C11H20O2;
+CAS         943-29-3;
+InChIKey    QVQKEGYITJBHRQ-UHFFFAOYSA-N;
+MW          184.279;      // g/mol
+Tc          830.40;      // K
+Pc          25.151;      // bar
+omega       0.6550;      // -
+Tb          608.44;      // K
+HvapTb      56068.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-86.65 1.32106 -0.0008446 2.01e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group COOH; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-tert-butylcyclohexane-1-carboxylic acid" "trans-4-tert-butylcyclohexanecarboxylic acid" "cis-4-tert-butylcyclohexanecarboxylic acid" "trans-4-(tert-butyl)cyclohexanecarboxylic acid" "cyclohexanecarboxylic acid, 4-tert-butyl-, cis-" "cyclohexanecarboxylic acid, 4-tert-butyl-, trans-" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, cis-" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, trans-" "4-(tert-butyl)cyclohexanecarboxylic acid" "4-tert-butylcyclohexane carboxylic acid" "4-tert-butyl-1-cyclohexanecarboxylic acid" "u024" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -595410.0;      // J/mol ideal-gas
+    s_298     525.88;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-282590.0"; }
+}

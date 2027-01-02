@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, c8-1o-branched alkyl esters, c9-rich  (C11H22O2, CAS 108419-33-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidC81oBranchedAlkylEstersC9Rich;
+formula     C11H22O2;
+CAS         108419-33-6;
+InChIKey    KKCGMSRNPUOKBU-UHFFFAOYSA-N;
+MW          186.295;      // g/mol
+Tc          683.52;      // K
+Pc          19.701;      // bar
+omega       0.6263;      // -
+Tb          508.62;      // K
+HvapTb      46711.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.934 1.00588 -0.0004864 6.16e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-propan-2-ylhexyl ethanoate" "3-propan-2-ylhexyl acetate" "3-(propan-2-yl)hexyl acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -598210.0;      // J/mol ideal-gas
+    s_298     616.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-273510.0"; }
+}

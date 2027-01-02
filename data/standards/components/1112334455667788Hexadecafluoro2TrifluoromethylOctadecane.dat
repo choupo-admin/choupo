@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8-hexadecafluoro-2-(trifluoromethyl)octadecane  (C19H21F19)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112334455667788Hexadecafluoro2TrifluoromethylOctadecane;
+formula     C19H21F19;
+InChIKey    XBGRRDRCCOSSAD-UHFFFAOYSA-N;
+MW          610.3467;      // g/mol
+Tc          684.23;      // K
+Pc          7.203;      // bar
+omega       0.6609;      // -
+Tb          558.38;      // K
+HvapTb      55493.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.075213  1781.3231  -120.652);
+    Trange        (300.0  578.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.025485;
+        B     2024.9772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  558.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.3635464;
+        D     -0.00010818;
+        E     0;
+        Tmin  300.0;
+        Tmax  558.4;
+    }
+}
+surfaceTension
+{
+    A     0.030699665;
+    B     0;
+    Tc    859.04;
+    n     0.787751;
+    Tmin  300.0;
+    Tmax  558.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

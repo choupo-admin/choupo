@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 4-tolyl ester  (C9H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pTolylAcetate;
+formula     C9H10O2;
+CAS         140-39-6;
+InChIKey    CDJJKTLOZJAGIZ-UHFFFAOYSA-N;
+MW          150.177;      // g/mol
+Tc          707.87;      // K
+Pc          32.246;      // bar
+omega       0.4872;      // -
+Tb          494.04;      // K
+HvapTb      50638.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6833322  2019.0143  -62.4044);
+    Trange        (200.0  514.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1392.2387 -1.2454242 0.00043706648);
+    Trange        (200.0  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1036525  0.00142969  0);
+    Trange        (200.0  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.703985;
+        B     1680.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6796766;
+        D     -0.00092257;
+        E     0;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+surfaceTension
+{
+    A     0.062777348;
+    B     0;
+    Tc    760.06;
+    n     1.14106;
+    Tmin  200.0;
+    Tmax  494.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.099543 0.80357495 -0.0005782229 1.6891626e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -305405.5;      // J/mol ideal gas
+    s_298     463.074;      // J/(mol K) absolute
+    vaporisation { dH_298 59725.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4-methylphenyl) ethanoate" "p-cresyl acetate" "4-methylphenyl acetate" "4-tolyl acetate" "narceol" "acetic acid, p-tolyl ester" "cresyl acetate" "acetic acid, 4-methylphenyl ester" "p-acetoxytoluene" "4-acetoxytoluene" "p-cresol acetate" "p-tolyl ethanoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -53,7 +53,8 @@ License
   curation dossier's, every gap is the record's own silence.
 \*---------------------------------------------------------------------------*/
 
-import { Badge, Box, Button, Code, Collapse, Divider, Group, ScrollArea, Stack, Table, Text, Tooltip } from "@mantine/core";
+import { checkText, trustRows } from "../../case/predictionErrors.js";
+import { Anchor, Badge, Box, Button, Code, Collapse, Divider, Group, ScrollArea, Stack, Table, Text, Tooltip } from "@mantine/core";
 import { IconAlertTriangle, IconExternalLink, IconFileText } from "@tabler/icons-react";
 import { lazy, Suspense, useState } from "react";
 
@@ -112,6 +113,7 @@ export function ComponentInspector({ record, onClose }: {
   //  carries in total -- so the empty case can say "nobody curated this"
   //  rather than "the reader found nothing anywhere", which are different
   //  failures and only one of them is about the component.
+  const trust = trustRows(record.raw);
   const dossiers = dossiersFor(record.name);
   const corpusSize = dossierCorpusSize();
 
@@ -205,6 +207,37 @@ export function ComponentInspector({ record, onClose }: {
                   ))}
                 </Table.Tbody>
               </Table>
+            </Section>
+          )}
+
+          {trust.length > 0 && (
+            <Section title="HOW FAR TO TRUST EACH VALUE">
+              <Table fz="xs" withRowBorders={false} data-testid="prediction-errors">
+                <Table.Tbody>
+                  {trust.map((t) => (
+                    <Table.Tr key={t.field}>
+                      <Table.Td w={170}><Text size="xs" ff="monospace">{t.field}</Text></Table.Td>
+                      <Table.Td w={90}>
+                        <Badge size="xs" variant="light" color={t.kind === "measured" || t.kind === "fitted" ? "green" : "yellow"}>{t.kind}</Badge>
+                      </Table.Td>
+                      <Table.Td w={90}><Text size="xs">{t.confidence || "not assessed"}</Text></Table.Td>
+                      <Table.Td>
+                        {t.kind !== "measured" && t.kind !== "fitted" && <Text size="xs" c="dimmed">{checkText(t)}</Text>}
+                        {t.sources.slice(0, 3).map((d) => (
+                          <Anchor key={d} size="xs" display="block" href={`https://doi.org/${d}`} target="_blank" rel="noopener">{d}</Anchor>
+                        ))}
+                        {t.sources.length > 3 && (
+                          <Text size="xs" c="dimmed">and {t.sources.length - 3} more in the raw record</Text>
+                        )}
+                      </Table.Td>
+                    </Table.Tr>
+                  ))}
+                </Table.Tbody>
+              </Table>
+              <Text size="xs" c="dimmed" mt={4}>
+                The errors are those of the method, on compounds whose measured value is known.
+                The error of one predicted value stays unknown until that compound is measured.
+              </Text>
             </Section>
           )}
 

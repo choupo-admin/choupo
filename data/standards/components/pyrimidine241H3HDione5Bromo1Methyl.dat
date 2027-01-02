@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4(1H,3H)-dione, 5-bromo-1-methyl-  (C5H5BrN2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine241H3HDione5Bromo1Methyl;
+formula     C5H5BrN2O2;
+InChIKey    PIVKLKRNXWUHSD-UHFFFAOYSA-N;
+MW          205.011;      // g/mol
+Tc          952.86;      // K
+Pc          72.308;      // bar
+omega       0.8618;      // -
+Tb          667.83;      // K
+HvapTb      60627.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9970292  2243.563  -105.716);
+    Trange        (200.0  687.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.365245 0.50795188 -0.00033424851 7.5853766e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

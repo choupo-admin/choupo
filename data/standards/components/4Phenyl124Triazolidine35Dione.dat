@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Phenyl-1,2,4-triazolidine-3,5-dione  (C8H7N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Phenyl124Triazolidine35Dione;
+formula     C8H7N3O2;
+InChIKey    GOSUFRDROXZXLN-UHFFFAOYSA-N;
+MW          177.163;      // g/mol
+surfaceTension
+{
+    A     0.10929716;
+    B     0;
+    Tc    1153.85;
+    n     2.72646;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

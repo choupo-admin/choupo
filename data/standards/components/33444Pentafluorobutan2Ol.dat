@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,4,4,4-pentafluorobutan-2-ol  (C4H5F5O, CAS 374-40-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33444Pentafluorobutan2Ol;
+formula     C4H5F5O;
+CAS         374-40-3;
+InChIKey    BUGIAHXXBFVPGW-UHFFFAOYSA-N;
+MW          164.0750;      // g/mol
+Tc          516.76;      // K
+Pc          35.054;      // bar
+omega       0.7197;      // -
+Tb          372.75;      // K
+HvapTb      34112.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.63 0.73432 -0.000653 2.175e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CF3; count 1; } { group CF2; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 2; } { group F; count 5; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,4,4,4-pentakis(fluoranyl)butan-2-ol" "pentafluoroethyl methyl carbinol" "pentafluoroethylmethylcarbinol" "3,3,4,4,4-pentafluorobutanol-2" "1,1,1,2,2-pentafluorobutan-3-ol" "pentafluorobutanol" "2-pentafluorobutanol" "3,3,3,4,4-pentafluorobutan-2-ol" "4,4,4,3,3-pentafluorobutan-2-ol" "3,3,4,4,4-pentafluoro-2-butanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1281450.0;      // J/mol ideal-gas
+    s_298     433.92;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1124830.0"; }
+}

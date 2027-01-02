@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-alanine amide  (C5H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLAlanineAmide;
+formula     C5H10N2O2;
+InChIKey    DVOVBGJJSFSOPZ-VKHMYHEASA-N;
+MW          130.147;      // g/mol
+Tc          875.22;      // K
+Pc          44.802;      // bar
+omega       0.8458;      // -
+Tb          631.81;      // K
+HvapTb      74047.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7933285  2365.6254  -137.694);
+    Trange        (470.0  651.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1771.7132 -1.9413777 0.0007179971);
+    Trange        (470.0  631.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0983783  0.0014726  0);
+    Trange        (470.0  631.8);
+}
+surfaceTension
+{
+    A     0.065783698;
+    B     0;
+    Tc    972.01;
+    n     1.15663;
+    Tmin  470.0;
+    Tmax  631.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

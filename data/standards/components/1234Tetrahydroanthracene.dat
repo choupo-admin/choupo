@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrahydroanthracene  (C14H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydroanthracene;
+formula     C14H14;
+CAS         2141-42-6;
+InChIKey    XBDYBAVJXHJMNQ-UHFFFAOYSA-N;
+MW          182.266;      // g/mol
+Tc          844.63;      // K
+Pc          29.926;      // bar
+omega       0.4991;      // -
+Tb          594.48;      // K
+HvapTb      56290.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2488014  2164.0251  -84.4719);
+    Trange        (390.0  614.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2278429  0.0014213  0);
+    Trange        (390.0  594.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.234793;
+        B     2203.374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  594.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9745474;
+        D     -0.00020858;
+        E     0;
+        Tmin  390.0;
+        Tmax  594.5;
+    }
+}
+surfaceTension
+{
+    A     0.052221428;
+    B     0;
+    Tc    914.59;
+    n     0.914482;
+    Tmin  390.0;
+    Tmax  594.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   84065.5;      // J/mol ideal gas
+    s_298     481.548;      // J/(mol K) absolute
+    vaporisation { dH_298 76582.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.89 1.3 -0.00100084 3.098e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "anthracene, 1,2,3,4-tetrahydro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

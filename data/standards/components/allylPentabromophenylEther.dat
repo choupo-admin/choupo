@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl pentabromophenyl ether  (C9H5Br5O, CAS 3555-11-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylPentabromophenylEther;
+formula     C9H5Br5O;
+CAS         3555-11-1;
+InChIKey    VCNJVIWFSMCZPE-UHFFFAOYSA-N;
+MW          528.658;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (95.761 0.5902 -0.0004307 1.3e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group AC; count 6; } { group CH2O; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group AC; count 6; } { group CH2O; count 1; } { group Br; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dC_ring; count 6; } { group Br; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-prop-2-enoxy-benzene" "flammex 5ae" "allyloxypentabromobenzene" "allylpentabromophenylether" "pentabromophenylallylether" "1-pentabromophenoxy-2-propene" "pentabromo(2-propenyloxy)benzene" "ether, allyl pentabromophenyl" "benzene, pentabromo(2-propenyloxy)-" "benzene, 1,2,3,4,5-pentabromo-6-(2-propen-1-yloxy)-" "1,2,3,4,5-pentabromo-6-prop-2-enoxybenzene" "1,2,3,4,5-pentabromo-6-(prop-2-en-1-yloxy)benzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   74950.0;      // J/mol ideal-gas
+    s_298     631.18;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=143600.0"; }
+}

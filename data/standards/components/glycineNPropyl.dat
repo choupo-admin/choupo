@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-n-propyl-  (C5H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNPropyl;
+formula     C5H11NO2;
+CAS         25303-14-4;
+InChIKey    BHUGZIJOVAVBOQ-UHFFFAOYSA-N;
+MW          117.148;      // g/mol
+Tc          706.75;      // K
+Pc          39.259;      // bar
+omega       0.8104;      // -
+Tb          512.35;      // K
+HvapTb      61685.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1643077  2167.9998  -92.0786);
+    Trange        (200.0  532.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1398.26 -1.3129435 0.00047654121);
+    Trange        (200.0  512.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.871089  0.00197319  0);
+    Trange        (200.0  512.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.32092;
+        B     2706.4751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  512.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.442933;
+        D     -0.00121865;
+        E     0;
+        Tmin  200.0;
+        Tmax  512.3;
+    }
+}
+surfaceTension
+{
+    A     0.057024984;
+    B     0;
+    Tc    788.23;
+    n     1.05108;
+    Tmin  200.0;
+    Tmax  512.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -432753.5;      // J/mol ideal gas
+    s_298     456.181;      // J/(mol K) absolute
+    vaporisation { dH_298 78288.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (1.733 0.60582 -0.0003694 8.68e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(propylamino)ethanoic acid" "(propylamino)acetic acid" "2-(propylamino)acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

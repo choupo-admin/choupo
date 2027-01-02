@@ -50,6 +50,9 @@ USAGE
 """
 import csv, math, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue as records  # noqa: E402
+
 T3 = {   # Table 3, first-order groups: name -> (dD, dP, dH) in MPa^0.5; None = '***' (not available)
     'CH3': (-0.9714, -1.6448, -0.7813),
     'CH2': (-0.0269, -0.3045, -0.4119),
@@ -350,14 +353,8 @@ def selftest():
 
 
 def catalogue():
-    out = []
-    d = os.path.join(root(), 'data', 'standards', 'components')
-    for fn in sorted(os.listdir(d)):
-        if fn.endswith('.dat'):
-            r = read_record(os.path.join(d, fn))
-            r['file'] = fn[:-4]
-            out.append(r)
-    return out
+    """The records of the reviewed compounds."""
+    return [read_record(p) for p in records.reviewed()]
 
 
 def validate():
@@ -392,12 +389,10 @@ def write_csv():
         if not r['measured']:
             r['tier'] = 'standards-unmeasured'
             recs.append(r)
-    d = os.path.join(root(), 'data', 'groupEstimative', 'components')
-    for fn in sorted(os.listdir(d)):
-        if fn.endswith('.dat'):
-            r = read_record(os.path.join(d, fn))
-            r['tier'] = 'groupEstimative'
-            recs.append(r)
+    for p in records.paths('formula-sum'):
+        r = read_record(p)
+        r['tier'] = 'predicted'
+        recs.append(r)
     ne = {}
     n_est = 0
     with open(out, 'w', newline='') as fh:

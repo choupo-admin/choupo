@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Nonadecylamine  (C19H41N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Aminononadecane;
+formula     C19H41N;
+CAS         14130-05-3;
+InChIKey    INAMEDPXUAWNKL-UHFFFAOYSA-N;
+MW          283.544;      // g/mol
+Tc          809.14;      // K
+Pc          11.223;      // bar
+omega       0.9208;      // -
+Tb          652.18;      // K
+HvapTb      60783.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8266433  1955.8435  -140.299);
+    Trange        (200.0  672.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1081.6628 -0.97771705 0.00033126929);
+    Trange        (200.0  652.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0501176  0.00137047  0);
+    Trange        (200.0  652.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.738465;
+        B     2429.479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.465644;
+        D     -0.00121145;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.2;
+    }
+}
+surfaceTension
+{
+    A     0.058905745;
+    B     0;
+    Tc    1003.35;
+    n     1.83746;
+    Tmin  200.0;
+    Tmax  652.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-78.282047 2.1739189 -0.0013080207 3.0930004e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -400481.5;      // J/mol ideal gas
+    s_298     943.735;      // J/(mol K) absolute
+    vaporisation { dH_298 111226.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 17; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 18; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonadecan-1-amine" "n-nonadecylamine" "nonadecylamine" "1-nonadecanamine" "amines, c16-22-alkyl" "(c16-c22)alkylamine" "nonadecylamine(6ci,7ci,8ci);1-nonadecylamine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

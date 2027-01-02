@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 2,4,6,2',4',2",4"-heptamethoxy-  (C26H30O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol2462424Heptamethoxy;
+formula     C26H30O8;
+InChIKey    ZIWQSTMBSWRIDW-UHFFFAOYSA-N;
+MW          470.518;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8032687  9.001e-05  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

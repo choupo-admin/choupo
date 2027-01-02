@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Sulfanilamidobenzothiazole  (C13H11N3O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Sulfanilamidobenzothiazole;
+formula     C13H11N3O2S2;
+InChIKey    DMSLXJUPHKEKRU-UHFFFAOYSA-N;
+MW          305.370;      // g/mol
+surfaceTension
+{
+    A     0.17599336;
+    B     0;
+    Tc    1153.85;
+    n     3.72876;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

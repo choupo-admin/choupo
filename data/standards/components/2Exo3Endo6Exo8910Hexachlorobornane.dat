@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-exo,3-endo,6-exo,8,9,10-hexachlorobornane  (C10H12Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Exo3Endo6Exo8910Hexachlorobornane;
+formula     C10H12Cl6;
+InChIKey    FFKWIAYHUUWFCB-UTABRTIASA-N;
+MW          344.906;      // g/mol
+Tc          920.97;      // K
+Pc          21.493;      // bar
+omega       0.5446;      // -
+Tb          671.78;      // K
+HvapTb      62902.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0339755  2228.7946  -118.49);
+    Trange        (410.0  691.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1755.8076 -1.1534085 0.00028967154);
+    Trange        (410.0  671.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7769222  0.00112022  0);
+    Trange        (410.0  671.8);
+}
+surfaceTension
+{
+    A     0.059483821;
+    B     0;
+    Tc    1033.51;
+    n     1.45696;
+    Tmin  410.0;
+    Tmax  671.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octamylamine  (C13H29N, CAS 502-59-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octamylamine;
+formula     C13H29N;
+CAS         502-59-0;
+InChIKey    RRWTWWBIHKIYTH-UHFFFAOYSA-N;
+MW          199.382;      // g/mol
+Tc          718.48;      // K
+Pc          16.949;      // bar
+omega       0.6872;      // -
+Tb          545.89;      // K
+HvapTb      49804.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-15.185 1.3328 -0.0007416 1.525e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 3; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-methyl-n-(3-methylbutyl)heptan-2-amine" "octisamyl" "octin d" "octometine" "ludoctal" "neo-octon" "octinum d" "oktin d" "octamylaminum [inn-latin]" "2-isoamylamino-6-methylheptane" "hexylamine, 1,5-dimethyl-n-isopentyl-" "octamilamina" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -274020.0;      // J/mol ideal-gas
+    s_298     674.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=140650.0"; }
+}

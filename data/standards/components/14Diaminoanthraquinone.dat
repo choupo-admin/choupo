@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diaminoanthraquinone  (C14H10N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diaminoanthraquinone;
+formula     C14H10N2O2;
+InChIKey    FBMQNRKSAWNXBT-UHFFFAOYSA-N;
+MW          238.246;      // g/mol
+Tm          516.27;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7097881  0.00101612  0);
+    Trange        (516.3  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je8003673"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

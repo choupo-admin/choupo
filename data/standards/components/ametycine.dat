@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ametycine  (C15H18N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ametycine;
+formula     C15H18N4O5;
+InChIKey    NWIBSHFKIJFRCO-WUDYKRTCSA-N;
+MW          334.332;      // g/mol
+Tc          610.60;      // K
+Pc          28.114;      // bar
+omega       1.5966;      // -
+Tb          488.86;      // K
+HvapTb      23559.8;      // J/mol
+Tm          633.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3869966  1101.2238  -26.4137);
+    Trange        (338.9  508.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2012.07.014"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

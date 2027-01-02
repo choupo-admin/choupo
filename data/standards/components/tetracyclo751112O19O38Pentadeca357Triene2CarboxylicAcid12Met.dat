@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyclo[7.5.1(1,12).O(1,9).O(3,8)]pentadeca-3,5,7-triene-2-carboxylic acid, 12-methyl-13-oxo-  (C18H20O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclo751112O19O38Pentadeca357Triene2CarboxylicAcid12Met;
+formula     C18H20O3;
+InChIKey    ASZCVNVMQXNJGH-ZYRRHWMLSA-N;
+MW          284.355;      // g/mol
+Tc          913.08;      // K
+Pc          23.248;      // bar
+omega       1.0557;      // -
+Tb          706.87;      // K
+HvapTb      40917.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7181983  1720.1199  -72.7219);
+    Trange        (200.0  726.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9382422  0.00067935  0);
+    Trange        (200.0  706.9);
+}
+surfaceTension
+{
+    A     0.060616125;
+    B     0;
+    Tc    1087.50;
+    n     1.46262;
+    Tmin  200.0;
+    Tmax  706.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

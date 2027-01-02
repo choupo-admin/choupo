@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Guanidinopropanoic acid  (C4H9N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3GuanidinopropanoicAcid;
+formula     C4H9N3O2;
+InChIKey    KMXXSJLYVJEBHI-UHFFFAOYSA-N;
+MW          131.135;      // g/mol
+Tb          672.66;      // K
+HvapTb      83827.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8569201  2431.9337  -171.351);
+    Trange        (490.0  692.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1271818  0.00134926  0);
+    Trange        (490.0  672.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

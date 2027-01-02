@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-butenedioic acid (2z)-, mono-2-propenyl ester  (C7H8O4, CAS 2424-58-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ButenedioicAcid2zMono2PropenylEster;
+formula     C7H8O4;
+CAS         2424-58-0;
+InChIKey    PEKZMKOVRVVTTN-UHFFFAOYSA-N;
+MW          156.137;      // g/mol
+Tc          768.02;      // K
+Pc          34.521;      // bar
+omega       0.8427;      // -
+Tb          564.33;      // K
+HvapTb      55035.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.361 0.6648 -0.0004417 1.078e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-oxidanylidene-4-prop-2-enoxy-but-2-enoic acid" "2-butenedioic acid (2z)-, 1-(2-propen-1-yl) ester" "2-butenedioic acid,1-(2-propen-1-yl) ester" "2-butenedioicacid, mono-2-propenyl ester (9ci)" "2-butenedioic acid(2e)-, mono-2-propenyl ester (9ci)" "2-butenedioicacid (e)-, mono-2-propenyl ester; fumaric acid, allyl ester (6ci); fumaric acidmonoallyl ester; monoallyl fumarate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -612710.0;      // J/mol ideal-gas
+    s_298     521.9;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-478160.0"; }
+}

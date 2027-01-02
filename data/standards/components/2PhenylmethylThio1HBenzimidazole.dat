@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(phenylmethyl)thio]-1H-benzimidazole  (C14H12N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PhenylmethylThio1HBenzimidazole;
+formula     C14H12N2S;
+InChIKey    IJINDUSMSVDESS-UHFFFAOYSA-N;
+MW          240.324;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1586.6377 -1.4863453 0.00050451921);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6346345  0.00117306  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.189431;
+        B     3635.2314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.076933987;
+    B     0;
+    Tc    1153.85;
+    n     2.13083;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

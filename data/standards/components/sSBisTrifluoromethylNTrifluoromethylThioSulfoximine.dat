@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S,S-bis(trifluoromethyl)-N -[(trifluoromethyl)thio]sulfoximine  (C3F9NOS2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sSBisTrifluoromethylNTrifluoromethylThioSulfoximine;
+formula     C3F9NOS2;
+InChIKey    BLBIMAGSESIMHR-UHFFFAOYSA-N;
+MW          301.1446;      // g/mol
+Tb          356.65;      // K
+HvapTb      30281.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7766612  1143.5297  -53.3993);
+    Trange        (200.0  376.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3103.3879 -5.7046773 0.0036882781);
+    Trange        (200.0  356.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2049125  0.00152949  0);
+    Trange        (200.0  356.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.095406;
+        B     1126.7798;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8097946;
+        D     -0.00294737;
+        E     0;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}
+surfaceTension
+{
+    A     0.20326651;
+    B     0;
+    Tc    548.69;
+    n     3.25463;
+    Tmin  200.0;
+    Tmax  356.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-4-methyl-  (C14H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino4Methyl;
+formula     C14H12N2;
+InChIKey    DQZVUDZSBQMLJC-UHFFFAOYSA-N;
+MW          208.264;      // g/mol
+Tb          746.77;      // K
+HvapTb      67473.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8196768  2301.6488  -143.288);
+    Trange        (200.0  766.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6018978  0.00095412  0);
+    Trange        (200.0  746.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

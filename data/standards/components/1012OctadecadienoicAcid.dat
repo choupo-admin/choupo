@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10,12-octadecadienoic acid  (C18H32O2, CAS 22880-03-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1012OctadecadienoicAcid;
+formula     C18H32O2;
+CAS         22880-03-1;
+InChIKey    GKJZMAHZJGSBKD-UHFFFAOYSA-N;
+MW          280.452;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.238 1.80462 -0.0011956 3.258e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadeca-10,12-dienoic acid" "conjugated linoleic acid (10e,12z)" "10,12-octadecadienoic acid, (z,z)-" "10,12-octadecadienoicacid, (10z,12e)-" "10,12-octadecadienoic acid, (10e,12e)-" "10,12-octadecadienoicacid, (10e,12z)- (9ci)" "10,12-octadecadienoicacid, (e,z)- (8ci); 10-cis,12-trans-linoleic acid;10-cis,12-trans-octadecadienoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -530680.0;      // J/mol ideal-gas
+    s_298     897.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-82790.0"; }
+}

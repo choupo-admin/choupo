@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pargyline  (C11H13N, CAS 555-57-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pargyline;
+formula     C11H13N;
+CAS         555-57-7;
+InChIKey    DPWPWRLQFGFJFI-UHFFFAOYSA-N;
+MW          159.232;      // g/mol
+Tc          694.69;      // K
+Pc          30.967;      // bar
+omega       0.4253;      // -
+Tb          480.52;      // K
+HvapTb      44257.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.928 0.99992 -0.00071433 2.0099e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3N; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3N; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group tCH; count 1; } { group tC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-n-(phenylmethyl)prop-2-yn-1-amine" "eudatin" "n-methyl-n-propargylbenzylamine" "paragyline" "pargylamine" "supirdyl" "eutonyl" "benzenemethanamine, n-methyl-n-2-propynyl-" "pargylinum" "pargilina" "pargylin" "eutron" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   325590.0;      // J/mol ideal-gas
+    s_298     463.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=488000.0"; }
+}

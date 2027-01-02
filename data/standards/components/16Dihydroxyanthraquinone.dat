@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Dihydroxyanthraquinone  (C14H8O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Dihydroxyanthraquinone;
+formula     C14H8O4;
+InChIKey    YGSFPSZUXJSSLF-UHFFFAOYSA-N;
+MW          240.214;      // g/mol
+surfaceTension
+{
+    A     0.093543236;
+    B     0;
+    Tc    1153.85;
+    n     2.24497;
+    Tmin  550.0;
+    Tmax  580.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

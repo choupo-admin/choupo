@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piceatannol  (C14H12O4, CAS 10083-24-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        piceatannol;
+formula     C14H12O4;
+CAS         10083-24-6;
+InChIKey    CDRPUGZCRXZLFL-OWOJBTEDSA-N;
+MW          244.246;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-127.51 1.8144 -0.00190944 7.862e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 6; } { group OH_phenol; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[(e)-2-[3,5-bis(oxidanyl)phenyl]ethenyl]benzene-1,2-diol" "astringinin" "3-hydroxyresveratol" "3,5,3',4'-tetrahydroxystilbene" "3,3',4'5-tetrahydroxystilbene" "3,3',4,5'-tetrahydroxystilbene" "3,3',4,5'-stilbenetetrol" "4-[(e)-2-(3,5-dihydroxyphenyl)ethenyl]benzene-1,2-diol" "3,3',4,5'-tetrahydroxy-trans-stilbene" "trans-3,3&prime;,4,5&prime;-tetrahydroxystilbene" "4-[2-(3,5-dihydroxyphenyl)ethenyl]benzene-1,2-diol" "1,2-benzenediol, 4-(2-(3,5-dihydroxyphenyl)ethenyl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -451250.0;      // J/mol ideal-gas
+    s_298     587.78;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-246440.0"; }
+}

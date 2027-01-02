@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3,4-dichlorophenyl)-1,1,1,3,3,3-hexafluoropropan-2-ol  (C9H4Cl2F6O, CAS 65072-48-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        234Dichlorophenyl111333Hexafluoropropan2Ol;
+formula     C9H4Cl2F6O;
+CAS         65072-48-2;
+InChIKey    JCCWOKZXPBZZBV-UHFFFAOYSA-N;
+MW          313.018;      // g/mol
+Tc          780.58;      // K
+Pc          25.611;      // bar
+omega       0.9745;      // -
+Tb          595.13;      // K
+HvapTb      55887.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.4 1.1567 -0.00104792 3.487e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group OH; count 1; } { group ACCl; count 2; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CF3; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 6; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(3,4-dichlorophenyl)-1,1,1,3,3,3-hexakis(fluoranyl)propan-2-ol" "benzyl alcohol, 3,4-dichloro-alpha,alpha-bis(trifluoromethyl)-" "benzenemethanol, 3,4-dichloro-alpha,alpha-bis(trifluoromethyl)-" "benzenemethanol, 3,4-dichloro-.alpha.,.alpha.-bis(trifluoromethyl)-" "2-(3,4-dichlorophenyl)-1,1,1,3,3,3-hexafluoro-propan-2-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1402120.0;      // J/mol ideal-gas
+    s_298     579.12;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1202970.0"; }
+}

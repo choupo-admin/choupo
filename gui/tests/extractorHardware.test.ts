@@ -37,10 +37,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import {
-  AT_180, BY_SPEED, CASCADE, CURVES, CURVE_VK, DESIGN, DROPS, EFFICIENCY, HETS_HIGH, HETS_LOW, HETS_RUN, MEAN_VK, NEAREST, OWN_HIGH, OWN_LOW, PAIR, PARTS, READ_HETS, RUNS, RUN_SECTION, SOLVENT, STOP, STREAMS, TENSION,
+  ALLOWED, AT_180, BASE, BY_SPEED, CASCADE, CURVES, CURVE_VK, DESIGN, DIAMETERS, DOUBLED, DROPS, EFFICIENCY, HEIGHT, HETS_HIGH, HETS_LOW, HETS_RUN, MEAN_VK, NEAREST, OWN_HIGH, OWN_LOW, PAIR, PARTS, READ_HETS, RUNS, RUN_SECTION, SOLVENT, STOP, STREAMS, TENSION,
   TESTS, TEST_D_HIGH, TEST_D_LOW, TOLUENE, TOTAL_M3, VKS, areaOf, cascade, curve, design, diameterAt, drop, f, holdupOff, phiFlood, ratio, run, settler, slip, units, type CurveId, type DesignRow,
 } from "../src/ui/methods/extractorHardwareFacts.js";
-import { DiameterFigure, FloodFigure, HetsFigure, StagesFigure } from "../src/ui/methods/ExtractorHardwareFigures.js";
+import { DESIGN_ROWS, DesignFigure, DiameterFigure, FloodFigure, HetsFigure, IdealStageFigure, StagesFigure, type Known } from "../src/ui/methods/ExtractorHardwareFigures.js";
 import { EXTRACTOR_LIMITS, EXTRACTOR_OPENING, EXTRACTOR_QUIZ, EXTRACTOR_STEPS } from "../src/ui/methods/extractorHardwareLesson.js";
 import { ExtractorHardwareTool } from "../src/ui/methods/ExtractorHardwareTool.js";
 
@@ -139,7 +139,7 @@ describe("the words", () => {
     expect(say(1)).toContain("no result was accepted for 8");
     expect(say(2)).toContain(`${f(STREAMS.extract.m3, 1)} m³/h at the feed end and the water ${f(STREAMS.feed.m3, 1)} m³/h`);
     const a = design("solvent", 50), b = design("water", 50);
-    expect(say(2)).toContain(`solvent drops fill ${f(100 * a.phi, 1)} % of it and water drops ${f(100 * b.phi, 0)} %`); expect(say(2)).toContain(`${f(areaOf(a.phi, 2), 0)} m² or ${f(areaOf(b.phi, 2), 0)} m²`);
+    expect(say(2)).toContain(`the holdup is ${f(100 * a.phi, 1)} % with solvent drops and ${f(100 * b.phi, 0)} % with water drops`); expect(say(2)).toContain(`${f(areaOf(a.phi, 2), 0)} m² or ${f(areaOf(b.phi, 2), 0)} m²`);
     const two = drop(2); expect(say(3)).toContain(`promises ${f(two.stokes, 0)} mm/s, and the full drag law gives ${f(two.u, 0)} mm/s`); expect(say(3)).toContain(`factor of ${f(two.stokes / two.u, 1)}`);
     expect(f(drop(0.1).u, 0)).toBe("1"); expect(say(3)).toContain("It sizes no extractor");
   });
@@ -165,15 +165,32 @@ describe("the words", () => {
 
 describe("the page", () => {
   const page = html(createElement(ExtractorHardwareTool)), text = page.replace(/<[^>]+>/g, " ");
-  it("ten cards, nine sections, four solved problems, seven questions, and no broken number", () => {
-    expect(page.match(/data-card="/g)).toHaveLength(10); expect(EXTRACTOR_STEPS).toHaveLength(9); expect(page.match(/data-problem="/g)).toHaveLength(4); expect(page.match(/Worked solution/g)).toHaveLength(4);
+  it("ten cards, nine sections, five solved problems, seven questions, and no broken number", () => {
+    expect(page.match(/data-card="/g)).toHaveLength(10); expect(EXTRACTOR_STEPS).toHaveLength(9); expect(page.match(/data-problem="/g)).toHaveLength(5); expect(page.match(/Worked solution/g)).toHaveLength(5);
     expect(EXTRACTOR_QUIZ).toHaveLength(7); expect(EXTRACTOR_LIMITS).toHaveLength(6); expect(text).not.toMatch(/NaN|undefined|Infinity/);
   });
   it("both controls draw at each of their positions", () => {
     for (const id of ["0.2", "solvent", "1", "water", "5"] as CurveId[]) expect(html(createElement(FloodFigure, { on: id }))).toContain(`${f(curve(id).Vdf, 1)} mm/s`);
     for (const p of PARTS) expect(html(createElement(DiameterFigure, { part: p }))).toContain(`${f(design("solvent", 20, p).D, 2)} m`);
-    expect(html(createElement(HetsFigure)).match(/data-hets="own"/g)).toHaveLength(4);
+    expect(html(createElement(HetsFigure, { own: true })).match(/data-hets="own"/g)).toHaveLength(4); expect(html(createElement(HetsFigure, { own: false })).match(/data-hets="other"/g)).toHaveLength(3);
   });
+  it("the design fills up in the order of the chapter, with the values of the facts and none before its section", () => {
+    const at = [...page.matchAll(/data-design-stage="(\d)"/g)].map((m) => Number(m[1])); expect(at).toEqual([1, 2, 3, 4, 5]);
+    for (const known of at as Known[]) {
+      const svg = html(createElement(DesignFigure, { known })), words = svg.replace(/<[^>]+>/g, " "); expect(svg).not.toMatch(/NaN|undefined|Infinity/);
+      expect((svg.match(/not yet<\/td>/g) ?? []).length).toBe(DESIGN_ROWS.filter((q) => q.from > known).length); for (const q of DESIGN_ROWS) if (q.from > known) expect(words).not.toContain(q.value);
+    }
+    expect(DESIGN_ROWS.every((q) => q.from <= 5)).toBe(true); expect(html(createElement(IdealStageFigure))).not.toMatch(/NaN|undefined/);
+  });
+  it("its velocities, diameters and height by hand: range and middle case", () => {
+    ALLOWED.forEach((v, i) => { near((DESIGN.solvent.Qd / 3600 / (v / 1000)) * 4 / Math.PI, DIAMETERS[i]! ** 2, 3e-3); }); near(ALLOWED[1]!, 0.5 * design("solvent", BASE.VK).Vdf, 1e-9); expect(HEIGHT).toBe(2.5);
+    const say5 = DESIGN_ROWS.map((q) => q.value).join(" | "); expect(say5).toContain("1.0 to 2.3 m; 1.44"); expect(say5).toContain("5 × 0.5 = 2.5 m"); expect(say5).toContain("99.5 %");
+    const svg = html(createElement(DesignFigure, { known: 5 })), halves = [...svg.matchAll(/data-half="([\d.]+)"/g)].map((m) => 2 * Number(m[1])); near(Math.min(...halves), design("solvent", 100).D, 1e-9); near(Math.max(...halves), design("solvent", 20).D, 1e-9);
+  });
+  it("twice both flows: twice the section, root two of the diameter, and a height that is only assumed", () => {
+    near(DOUBLED.D, Math.SQRT2 * design("solvent", BASE.VK).D, 2e-3); near((2 * DESIGN.solvent.Qd) / 3600 / DOUBLED.area, (0.5 * design("solvent", BASE.VK).Vdf) / 1000, 2e-3); expect(text).toContain("2.04 m"); expect(NEAREST.hets).toBeGreaterThan(3 * OWN_LOW); expect(text).toContain("Nothing computed here says so");
+  });
+  it("every example begins with the unknown it finds, and no table counts sweeps", () => { expect(page.match(/The unknown is /g)).toHaveLength(9); expect(text).not.toMatch(/sweep/); });
   it("says which liquids were measured and that the slip is recomputed", () => {
     expect(page).toContain("Kerosene drops in a nitrate solution, not MIBK in water"); expect(EXTRACTOR_STEPS[3]!.note).toContain("recomputed from the printed flows and holdups");
   });

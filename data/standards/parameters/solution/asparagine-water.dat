@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Solution thermo: L-ASPARAGINE dissolved in liquid WATER (arity-2, the aqueous-solution tier; the molecular-solute sibling of
+  parameters/solution/citricAcid-water.dat).
+
+  PAIR data: a heat of solution is defined as `crystal -> species dissolved in WATER`, so it lives HERE, keyed by the (solute,
+  solvent) pair, never inside asparagine.dat.  h_aq(T) = Hf_crystal + dHsoln + INT_298^T cp_aq dT'.
+
+  The dissolved species is the neutral (zwitterion) acid at infinite dilution: dHf(cr) + dHsoln = -769.9 kJ/mol.  NOT
+  carried: the aqueous heat capacity (Amend & Helgeson 1997, Table 2, tabulate one, not yet entered), so the cp_aq
+  rung refuses by name; and the solubility, because the engine reads none in a pair file.
+
+  The same work quotes 21.64 kJ/mol from Palecz, Amino Acids 27 (2004) 299 (Table 4); the value measured by the
+  authors is preferred.
+\*---------------------------------------------------------------------------*/
+
+solute      asparagine;
+solvent     water;
+
+// Standard enthalpy of solution, crystal -> aqueous (infinite dilution), 298.15 K: 19.6 +/- 0.2 kJ/mol, endothermic.
+dHsoln      19600 J/mol;
+dHsoln_provenance
+{
+    origin   literature;
+    method   "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 6, p. 330: 19.6 +/- 0.2 kJ/mol, mean of 5 calorimetric runs measured by the authors (molality column printed as 0.013 to 0.062 mmol/kg); no extrapolation to zero molality is described; read from a page image.";
+}

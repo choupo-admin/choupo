@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (chloropropylphenyl)pyridine  (C14H14ClN, CAS 73559-40-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chloropropylphenylPyridine;
+formula     C14H14ClN;
+CAS         73559-40-7;
+InChIKey    JJTJVLGXANAXBB-NSHDSACASA-N;
+MW          231.723;      // g/mol
+Tc          924.71;      // K
+Pc          26.488;      // bar
+omega       0.5996;      // -
+Tb          668.95;      // K
+HvapTb      62179.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.079 1.16298 -0.00076602 1.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group C5H4N; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 1; } { group AC2H2N; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group Cl; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[2-[(2s)-2-chloranylpropyl]phenyl]pyridine" "pyridine, (chloropropylphenyl)-" "4-[2-[(2s)-2-chloropropyl]phenyl]pyridine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   141070.0;      // J/mol ideal-gas
+    s_298     518.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=344870.0"; }
+}

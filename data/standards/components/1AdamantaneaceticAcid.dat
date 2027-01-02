@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-adamantaneacetic acid  (C12H18O2, CAS 4942-47-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1AdamantaneaceticAcid;
+formula     C12H18O2;
+CAS         4942-47-6;
+InChIKey    AOTQGWFNFTVXNQ-UHFFFAOYSA-N;
+MW          194.274;      // g/mol
+Tc          868.82;      // K
+Pc          29.092;      // bar
+omega       0.7666;      // -
+Tb          639.73;      // K
+HvapTb      57921.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-203.319 1.9031 -0.001793 6.974e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH; count 3; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group COOH; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(1-adamantyl)ethanoic acid" "1-adamantylacetic acid" "adamantan-1-ylacetic acid" "2-(1-adamantyl)acetic acid" "1-(carboxymethyl)adamantane" "2-(adamantan-1-yl)acetic acid" "2-adamantanylacetic acid" "tricyclo[3.3.1.13,7]decane-1-acetic acid" "tricyclo[3.3.1.1(3,7)-]decane-1-acetic acid" "tricyclo(3.3.1.13,7)dec-1-ylacetic acid" "tricyclo[3.3.1.13,7]dec-1-ylacetic acid" "tricyclo[3.3.1.1~3,7~]dec-1-ylacetic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -434140.0;      // J/mol ideal-gas
+    s_298     452.86;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-136800.0"; }
+}

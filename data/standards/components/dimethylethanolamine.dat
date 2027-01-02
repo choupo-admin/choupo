@@ -127,7 +127,10 @@ uniquac
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3; count 1; } { group CH3N; count 1; } { group OH; count 1; } );   // derived from structure CN(C)CCO by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group OH_p; count 1; } { group CH3N; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    UEEJHVSXFDXPFK-UHFFFAOYSA-N;
 
 provenance
 {

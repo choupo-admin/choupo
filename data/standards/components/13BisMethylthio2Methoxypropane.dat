@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-bis(methylthio)-2-methoxypropane  (C6H14OS2, CAS 31805-84-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13BisMethylthio2Methoxypropane;
+formula     C6H14OS2;
+CAS         31805-84-2;
+InChIKey    MOISORXUYSHXRU-UHFFFAOYSA-N;
+MW          166.297;      // g/mol
+Tc          711.71;      // K
+Pc          31.955;      // bar
+omega       0.4802;      // -
+Tb          496.42;      // K
+HvapTb      44606.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (60.452 0.50534 -0.0001144 -5.03e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 1; } { group CH3S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 1; } { group CH3S; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group O; count 1; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methoxy-1,3-bis(methylsulfanyl)propane" "2-methoxy-1,3-bis(methylthio)propane" "1,3-bis-(methylthio)-2-methoxypropane" "propane, 2-methoxy-1,3-bis(methylthio)-" "moisorxuyshxru-uhfffaoysa-" "propane,2-methoxy-1,3-bis(methylthio)-" "2-methoxy-1,3-bis(methylsulfanyl)-propane" "ether,methyl 2-(methylthio)-1-[(methylthio)methyl]ethyl (8ci);1,3-bis(methylthio)-2-methoxypropane; 2-methoxy-1,3-bis(methylthio)propane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220930.0;      // J/mol ideal-gas
+    s_298     514.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-41560.0"; }
+}

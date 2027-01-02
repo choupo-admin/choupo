@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-cyanoethyl-m-toluidine  (C10H12N2, CAS 27618-25-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nCyanoethylMToluidine;
+formula     C10H12N2;
+CAS         27618-25-3;
+InChIKey    VUUHXRVVDUAGOL-UHFFFAOYSA-N;
+MW          160.22;      // g/mol
+Tc          835.75;      // K
+Pc          28.475;      // bar
+omega       0.7198;      // -
+Tb          612.31;      // K
+HvapTb      57706.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.018 0.82642 -0.00050196 1.126e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH2NH; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CH2NH; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[(3-methylphenyl)amino]propanenitrile" "propanenitrile, 3-((3-methylphenyl)amino)-" "propanenitrile, 3-[(3-methylphenyl)amino]-" "3-m-toluidinopropiononitrile" "3-(m-tolylamino)propanenitrile" "3-(3-methylanilino)propanenitrile" "i644" "propanenitrile,3-[(3-methylphenyl)amino]-" "propionitrile,3-m-toluidino- (8ci);n-(2-cyanoethyl)-3-methylaniline;n-(b-cyanoethyl)-m-toluidine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   193680.0;      // J/mol ideal-gas
+    s_298     479.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=358670.0"; }
+}

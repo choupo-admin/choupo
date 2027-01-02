@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluoromethyl phosphine  (CH3F2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        difluoromethylPhosphine;
+formula     CH3F2P;
+InChIKey    HGVLQMWHKAMCMG-UHFFFAOYSA-N;
+MW          84.005;      // g/mol
+Tb          248.79;      // K
+HvapTb      22465.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.319743  981.72459  -21.2288);
+    Trange        (200.0  268.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2078.2452 -4.4173965 0.0033635845);
+    Trange        (200.0  248.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4398364  0.00179873  0);
+    Trange        (200.0  248.8);
+}
+surfaceTension
+{
+    A     0.22305256;
+    B     0;
+    Tc    382.76;
+    n     2.17558;
+    Tmin  200.0;
+    Tmax  248.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

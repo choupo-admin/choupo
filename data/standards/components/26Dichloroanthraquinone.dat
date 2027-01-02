@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dichloroanthraquinone  (C14H6Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichloroanthraquinone;
+formula     C14H6Cl2O2;
+InChIKey    KJGPMAHVCDFRBN-UHFFFAOYSA-N;
+MW          277.100;      // g/mol
+Tc          924.03;      // K
+Pc          29.992;      // bar
+omega       0.8626;      // -
+Tb          687.54;      // K
+HvapTb      64494.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.086942  2337.2766  -114.852);
+    Trange        (560.0  707.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0692556;
+        D     -5.197e-05;
+        E     0;
+        Tmin  560.0;
+        Tmax  687.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

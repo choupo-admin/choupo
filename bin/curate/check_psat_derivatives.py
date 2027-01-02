@@ -37,6 +37,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
@@ -53,7 +57,7 @@ NAME = "check_psat_derivatives"
 def forms_in_catalogue(root):
     """Every model word inside a vaporPressure block of a component record."""
     forms = set()
-    for p in sorted((root / "data/standards/components").glob("*.dat")):
+    for p in catalogue.paths():
         text = p.read_text(errors="replace")
         for m in re.finditer(r"\bvaporPressure\b", text):
             depth, i, start = 0, text.find("{", m.end()), None
@@ -82,7 +86,7 @@ def main():
     lib = libs[0]
     #  only the records that declare a vapour-pressure law are loaded (a mineral
     #  or an ion record has none and is not a loadable molecular component)
-    names = sorted(p.stem for p in (root / "data/standards/components").glob("*.dat")
+    names = sorted(p.stem for p in catalogue.paths()
                    if re.search(r"^\s*vaporPressure\b", p.read_text(errors="replace"), re.M))
     helm = sorted(p.stem for p in (root / "data/standards/parameters/Helmholtz").glob("*.dat"))
     work = Path(tempfile.mkdtemp(prefix="psatderiv_"))

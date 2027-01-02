@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetyl-3-methyloxolan-2-one  (C7H10O3, CAS 1123-19-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetyl3Methyloxolan2One;
+formula     C7H10O3;
+CAS         1123-19-9;
+InChIKey    VKDGCPFTXXDWQJ-UHFFFAOYSA-N;
+MW          142.154;      // g/mol
+Tc          685.54;      // K
+Pc          36.865;      // bar
+omega       0.5489;      // -
+Tb          478.83;      // K
+HvapTb      44091.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-70.94 1.02884 -0.0009965 4.0326e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3CO; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group C_ring; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethanoyl-3-methyl-oxolan-2-one" "3-acetyl-3-methyldihydrofuran-2(3h)-one" "2(3h)-furanone, 3-acetyldihydro-3-methyl-" "alpha-acetyl-alpha-methyl-gamma-butyrolactone" "3-acetyl-3-methyl-2-oxo-3,4,5-trihydrofuran" "alpha-acet yl-alpha-methyl-gamma-but yorlactone" "a-acetyl-a-methyl-gamma-butyrolactone" "2(3h)-furanone,3-acetyldihydro-3-methyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -529630.0;      // J/mol ideal-gas
+    s_298     485.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-375970.0"; }
+}

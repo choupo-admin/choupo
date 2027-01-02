@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(2-chloroethyl) phosphate  (C6H12Cl3O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tris2ChloroethylPhosphate;
+formula     C6H12Cl3O4P;
+InChIKey    HQUQLFOMPYWACS-UHFFFAOYSA-N;
+MW          285.482;      // g/mol
+Tb          635.26;      // K
+HvapTb      68560.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5878716  2366.0219  -118.905);
+    Trange        (200.0  655.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1768.65 -1.4985752 0.00048475656);
+    Trange        (200.0  635.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7096457  0.00122555  0);
+    Trange        (200.0  635.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.805613;
+        D     -0.0004985;
+        E     0;
+        Tmin  200.0;
+        Tmax  635.3;
+    }
+}
+surfaceTension
+{
+    A     0.071091601;
+    B     0;
+    Tc    977.32;
+    n     1.44733;
+    Tmin  200.0;
+    Tmax  635.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (81.016738 0.54764285 -0.00020136491 -1.0600672e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

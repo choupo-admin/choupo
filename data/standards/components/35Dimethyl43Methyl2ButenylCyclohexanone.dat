@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethyl-4-(3-methyl-2-butenyl)cyclohexanone  (C13H22O, CAS 71820-44-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl43Methyl2ButenylCyclohexanone;
+formula     C13H22O;
+CAS         71820-44-5;
+InChIKey    WRDVCBWZNKZSNG-QWRGUYRKSA-N;
+MW          194.318;      // g/mol
+Tc          795.22;      // K
+Pc          20.019;      // bar
+omega       0.4984;      // -
+Tb          579.11;      // K
+HvapTb      48628.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.099 1.15958 -0.0004957 3.29e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group CH=C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,5s)-3,5-dimethyl-4-(3-methylbut-2-enyl)cyclohexan-1-one" "cyclohexanone, 3,5-dimethyl-4-(3-methyl-2-butenyl)-" "cyclohexanone, 3,5-dimethyl-4-(3-methyl-2-buten-1-yl)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328280.0;      // J/mol ideal-gas
+    s_298     457.63;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=16690.0"; }
+}

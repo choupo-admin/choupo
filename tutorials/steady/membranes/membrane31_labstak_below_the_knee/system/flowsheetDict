@@ -1,0 +1,142 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  membrane31_labstak_below_the_knee -- the bench of membrane29 at pressures
+  low enough to see the membrane decide the flux, and then the film.
+
+  FOUR MODULES, ONE PER SOLUTION: distilled water, and PEG 20 000 at 5, 20 and
+  80 g/L each with 1 g/L NaCl.  The tank is recirculated in total at 5 L/min,
+  so each module sees the tank composition at every pass.
+
+  THE PRESSURE SWEEP (system/outerDict).  The feed stays at 1.01325 + 6 bar
+  absolute and the PERMEATE side of the four modules moves together, so the
+  transmembrane pressure is 0.25, 0.5, 1, 1.5, 2, 4 and 6 bar with no pressure
+  drop along the channel (`dP_feed_total 0`, declared).
+
+  THE LAW (`transport gelPolarisation`): J = A_w TMP until the polymer at the
+  wall reaches c_g; then J = k ln(c_g/C) whatever the pressure.  The README
+  gives the pressure at which each of the three solutions gets there.
+
+  EVERY MEMBRANE AND FILM NUMBER IS DECLARED and is the one of membrane29,
+  whose README says where each comes from: A_w = 25.0 L/(m2 h bar),
+  k_film = 12.2 L/(m2 h), c_gel = 300 g/L, sieving 0 for the polymer and 0.99
+  for the salt, 0.036 m2.  Nothing here is a measurement.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        modWater;
+        type        spiralWoundModule;
+        in          feedWater;
+        outputs     ( retentate_water  permeate_water );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), declared, as in membrane29
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, declared, as in membrane29
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "declared teaching values of membrane29_labstak_m20_peg_nacl: k_film 12.2 L/(m2 h) and c_gel 300 g/L from the solution report of the course";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG5;
+        type        spiralWoundModule;
+        in          feedPEG5;
+        outputs     ( retentate_PEG5  permeate_PEG5 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), declared, as in membrane29
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, declared, as in membrane29
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "declared teaching values of membrane29_labstak_m20_peg_nacl: k_film 12.2 L/(m2 h) and c_gel 300 g/L from the solution report of the course";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG20;
+        type        spiralWoundModule;
+        in          feedPEG20;
+        outputs     ( retentate_PEG20  permeate_PEG20 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), declared, as in membrane29
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, declared, as in membrane29
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "declared teaching values of membrane29_labstak_m20_peg_nacl: k_film 12.2 L/(m2 h) and c_gel 300 g/L from the solution report of the course";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG80;
+        type        spiralWoundModule;
+        in          feedPEG80;
+        outputs     ( retentate_PEG80  permeate_PEG80 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), declared, as in membrane29
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, declared, as in membrane29
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "declared teaching values of membrane29_labstak_m20_peg_nacl: k_film 12.2 L/(m2 h) and c_gel 300 g/L from the solution report of the course";
+                }
+            }
+        }
+    }
+);

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-methoxy-  (C6H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Methoxy;
+formula     C6H6N4O;
+InChIKey    GOILPRCCOREWQE-UHFFFAOYSA-N;
+MW          150.141;      // g/mol
+Tc          1007.65;      // K
+Pc          60.750;      // bar
+omega       0.7038;      // -
+Tb          696.93;      // K
+HvapTb      59721.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7813177  2219.5476  -109.06);
+    Trange        (200.0  716.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1994086  0.0014594  0);
+    Trange        (200.0  696.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.898865;
+        B     3849.6626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.0971367 0.63029531 -0.00040604581 8.7587835e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

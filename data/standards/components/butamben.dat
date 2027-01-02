@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-butoxycarbonyl-  (C11H15NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butamben;
+formula     C11H15NO2;
+CAS         94-25-7;
+InChIKey    IUWVALYLNVXWKX-UHFFFAOYSA-N;
+MW          193.246;      // g/mol
+Tc          807.40;      // K
+Pc          27.818;      // bar
+omega       0.7746;      // -
+Tb          597.13;      // K
+HvapTb      62872.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5794307  2271.2666  -100.542);
+    Trange        (340.0  617.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1435.0683 -1.274058 0.00041787711);
+    Trange        (340.0  597.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4011535  0.00155316  0);
+    Trange        (340.0  597.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.041943;
+        B     3012.9727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  597.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6848108;
+        D     -0.00049161;
+        E     0;
+        Tmin  340.0;
+        Tmax  597.1;
+    }
+}
+surfaceTension
+{
+    A     0.060051157;
+    B     0;
+    Tc    918.67;
+    n     1.16421;
+    Tmin  340.0;
+    Tmax  597.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.443138 1.1078122 -0.00073623763 1.9275215e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328800.0;      // J/mol ideal-gas
+    s_298     574.77;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butyl 4-azanylbenzoate" "butyl 4-aminobenzoate" "butylcaine" "butesin" "butyl aminobenzoate" "butesine" "butoform" "planoform" "scuroform" "scuroforme" "butyl keloform" "n-butyl-p-aminobenzoate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-99400.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

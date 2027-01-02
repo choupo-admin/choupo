@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyl decanamide  (C11H23NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylcapricamide;
+formula     C11H23NO;
+CAS         23220-25-9;
+InChIKey    OJNCCSNXHKTDGS-UHFFFAOYSA-N;
+MW          185.311;      // g/mol
+Tc          760.73;      // K
+Pc          20.699;      // bar
+omega       0.8277;      // -
+Tb          579.14;      // K
+HvapTb      62027.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4165107  2014.0169  -122.529);
+    Trange        (200.0  599.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1178.7948 -1.0685549 0.00037009048);
+    Trange        (200.0  579.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4832722  0.00171875  0);
+    Trange        (200.0  579.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.106773;
+        B     3006.2095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  579.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3772794;
+        D     -0.00140943;
+        E     0;
+        Tmin  200.0;
+        Tmax  579.1;
+    }
+}
+surfaceTension
+{
+    A     0.056676141;
+    B     0;
+    Tc    890.98;
+    n     1.48552;
+    Tmin  200.0;
+    Tmax  579.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -406723.0;      // J/mol ideal gas
+    s_298     621.288;      // J/(mol K) absolute
+    vaporisation { dH_298 92737.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.962 1.09704 -0.0006045 1.2116e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyldecanamide" "decanamide, n-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Norhyoscyamine  (C16H21NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        norhyoscyamineATKYNAZQGVYHIBKCQAQPDRSA;
+formula     C16H21NO3;
+InChIKey    ATKYNAZQGVYHIB-KCQAQPDRSA-N;
+MW          275.348;      // g/mol
+Tc          936.32;      // K
+Pc          24.605;      // bar
+omega       1.2343;      // -
+Tb          734.42;      // K
+HvapTb      62841.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6777819  2215.735  -131.018);
+    Trange        (200.0  754.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1532.611 -1.2816396 0.00040024397);
+    Trange        (200.0  734.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1048549  0.00051408  0);
+    Trange        (200.0  734.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

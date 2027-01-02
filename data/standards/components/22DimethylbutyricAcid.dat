@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 2,2-dimethyl-  (C6H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22DimethylbutyricAcid;
+formula     C6H12O2;
+CAS         595-37-9;
+InChIKey    VUAXHMVRKOTJKP-UHFFFAOYSA-N;
+MW          116.160;      // g/mol
+Tc          657.83;      // K
+Pc          35.179;      // bar
+omega       0.5742;      // -
+Tb          463.27;      // K
+HvapTb      51956.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9976897  1970.7444  -68.4895);
+    Trange        (260.0  483.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1257.4502 -1.0957383 0.00037382341);
+    Trange        (260.0  463.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7653509  0.00234027  0);
+    Trange        (260.0  463.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6524866;
+        D     -0.00136097;
+        E     0;
+        Tmin  260.0;
+        Tmax  463.3;
+    }
+}
+surfaceTension
+{
+    A     0.048207899;
+    B     0;
+    Tc    712.73;
+    n     1.08625;
+    Tmin  260.0;
+    Tmax  463.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.0605769 0.65314074 -0.00039098643 9.0319458e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -524358.5;      // J/mol ideal gas
+    s_298     429.944;      // J/(mol K) absolute
+    vaporisation { dH_298 62195.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylbutanoic acid" "2,2-dimethyl butanoic acid" "2,2-dimethyl-butyric acid" "2,2-dimethyl-butanoic acid" "butyric acid, 2,2-dimethyl-" "butanoic acid, 2,2-dimethyl-" "neohexanoic acid" "dimethyl ethyl acetic acid" "butanoic acid,2-dimethyl-" "alpha,alpha-dimethylbutyric acid" "alpha,alpha-dimethylbutanoic acid" ".alpha.,.alpha.-dimethylbutyric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

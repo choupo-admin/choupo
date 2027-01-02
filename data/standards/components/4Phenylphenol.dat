@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-biphenyl-4-ol  (C12H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Phenylphenol;
+formula     C12H10O;
+CAS         92-69-3;
+InChIKey    YXVFYQXJAXKLAK-UHFFFAOYSA-N;
+MW          170.211;      // g/mol
+Tc          833.33;      // K
+Pc          41.144;      // bar
+omega       0.6085;      // -
+Tb          583.31;      // K
+HvapTb      60291.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4238833  2109.0226  -105.959);
+    Trange        (440.0  603.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.270356  0.00138618  0);
+    Trange        (440.0  583.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.845251;
+        B     3198.748;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  583.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9879852;
+        D     0.00031196;
+        E     0;
+        Tmin  440.0;
+        Tmax  583.3;
+    }
+}
+surfaceTension
+{
+    A     0.050777694;
+    B     0;
+    Tc    897.40;
+    n     0.491799;
+    Tmin  440.0;
+    Tmax  583.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.818567 1.0729901 -0.00084667238 2.7302589e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   4740.0;      // J/mol ideal-gas
+    s_298     437.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-hydroxybiphenyl" "p-phenylphenol" "p-hydroxybiphenyl" "biphenyl-4-ol" "4-biphenylol" "4-hydroxydiphenyl" "paraxenol" "[1,1'-biphenyl]-4-ol" "p-biphenylol" "4-diphenylol" "p-hydroxydiphenyl" "phenol p-phenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=120360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

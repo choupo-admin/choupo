@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Phenazinediamine  (C12H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Phenazinediamine;
+formula     C12H10N4;
+InChIKey    VZPGINJWPPHRLS-UHFFFAOYSA-N;
+MW          210.240;      // g/mol
+Tc          918.60;      // K
+Pc          45.777;      // bar
+omega       1.0219;      // -
+Tb          677.32;      // K
+HvapTb      40851.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.8554023  1745.9122  -64.6517);
+    Trange        (540.0  697.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

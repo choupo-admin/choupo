@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-bromo-2-naphthol  (C10H7BrO, CAS 15231-91-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Bromo2Naphthol;
+formula     C10H7BrO;
+CAS         15231-91-1;
+InChIKey    YLDFTMJPQJXGSS-UHFFFAOYSA-N;
+MW          223.069;      // g/mol
+Tc          891.46;      // K
+Pc          51.093;      // bar
+omega       0.7204;      // -
+Tb          625.82;      // K
+HvapTb      61881.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.98 1.0045 -0.00094884 3.567e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-bromanylnaphthalen-2-ol" "2-naphthalenol, 6-bromo-" "6-bromonaphthalen-2-ol" "6-bromo-naphthalen-2-ol" "6-bromo-.beta.-naphthol" "bromo-6 naphtol-2 [french]" "2-naphthol, 6-bromo-" "bromo-6 naphtol-2" "6-bromo-2-naphthalenol" "6-bromo2-hydroxynaphthalene" "6-bromo-2-hydroxynaphtalene" "2-naphthalenol, 6-bromo- (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15420.0;      // J/mol ideal-gas
+    s_298     401.55;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=102450.0"; }
+}

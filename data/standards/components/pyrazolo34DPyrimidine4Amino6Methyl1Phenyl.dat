@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-amino-6-methyl-1-phenyl-  (C12H11N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Amino6Methyl1Phenyl;
+formula     C12H11N5;
+InChIKey    MIJQMGBQCRWZJQ-UHFFFAOYSA-N;
+MW          225.255;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.928226;
+        B     3476.8796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8168114;
+        D     -0.00010898;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

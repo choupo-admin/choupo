@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexachloroethane  (C2Cl6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexachloroethane;
+formula     C2Cl6;
+CAS         67-72-1;
+InChIKey    VHHHONWQHHHLTI-UHFFFAOYSA-N;
+MW          236.722;      // g/mol
+Tc          690.98;      // K
+Pc          39.357;      // bar
+omega       0.2650;      // -
+Tb          450.44;      // K
+HvapTb      41263.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2204485  1672.2524  -53.6804);
+    Trange        (310.0  470.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2026.2605 -1.0468561 0.00022912671);
+    Trange        (310.0  450.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9962566  0.00095013  0);
+    Trange        (310.0  450.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.802207;
+        B     1465.3898;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  450.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9377762;
+        D     -0.00148229;
+        E     0;
+        Tmin  310.0;
+        Tmax  450.4;
+    }
+}
+surfaceTension
+{
+    A     0.054131519;
+    B     0;
+    Tc    692.99;
+    n     0.951901;
+    Tmin  310.0;
+    Tmax  450.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.47 0.4862 -0.000551 2.104e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -196550.0;      // J/mol ideal-gas
+    s_298     356.69;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 2; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,2-hexakis(chloranyl)ethane" "perchloroethane" "avlothane" "ethane, hexachloro-" "carbon hexachloride" "ethylene hexachloride" "distokal" "distopan" "distopin" "falkitol" "mottenhexe" "phenohep" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-99940.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

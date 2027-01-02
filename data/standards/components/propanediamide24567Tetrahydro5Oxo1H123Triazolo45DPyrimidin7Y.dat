@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanediamide, 2-(4,5,6,7-tetrahydro-5-oxo-1H-1,2,3-triazolo[4,5-d]pyrimidin-7-yl)-  (C7H9N7O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanediamide24567Tetrahydro5Oxo1H123Triazolo45DPyrimidin7Y;
+formula     C7H9N7O3;
+InChIKey    JDMFHWCGKCQUAA-UHFFFAOYSA-N;
+MW          239.195;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.393165 0.71616666 -0.00033997455 1.1139907e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

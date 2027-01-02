@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-pentanediamine, 2-methyl-n4-cyclohexyl-n2-isobutyl-  (C16H34N2, CAS 67990-16-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Pentanediamine2MethylN4CyclohexylN2Isobutyl;
+formula     C16H34N2;
+CAS         67990-16-3;
+InChIKey    ZYRAUVPYOBILQC-UHFFFAOYSA-N;
+MW          254.462;      // g/mol
+Tc          883.61;      // K
+Pc          16.155;      // bar
+omega       0.7756;      // -
+Tb          681.46;      // K
+HvapTb      62439.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-107.518 1.936 -0.001203 2.807e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 6; } { group CH; count 2; } { group C; count 1; } { group CH2NH; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH2NH; count 1; } { group CHNH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n4-cyclohexyl-2-methyl-n2-(2-methylpropyl)pentane-2,4-diamine" "2,4-pentanediamine, n4-cyclohexyl-2-methyl-n2-(2-methylpropyl)-" "n-cyclohexyl-n'-isobutyl-2,4-diamino-2-methylpentane" "4-n-cyclohexyl-2-methyl-2-n-(2-methylpropyl)pentane-2,4-diamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -231620.0;      // J/mol ideal-gas
+    s_298     772.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=285030.0"; }
+}

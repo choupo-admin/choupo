@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methyl-1-butanethiol  (C5H12S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl1Butanethiol;
+formula     C5H12S;
+CAS         1878-18-8;
+InChIKey    WGQKBCSACFQGQY-UHFFFAOYSA-N;
+MW          104.211;      // g/mol
+Tc          590.77;      // K
+Pc          37.823;      // bar
+omega       0.2933;      // -
+Tb          389.44;      // K
+HvapTb      37053.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1963313  1376.0997  -61.06);
+    Trange        (200.0  409.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1130.7301 -1.0950345 0.0004228789);
+    Trange        (200.0  389.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8624966  0.00138874  0);
+    Trange        (200.0  389.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.959425;
+        B     1058.7852;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5555824;
+        D     -0.00187623;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.4;
+    }
+}
+surfaceTension
+{
+    A     0.062953353;
+    B     0;
+    Tc    599.13;
+    n     1.29601;
+    Tmin  200.0;
+    Tmax  389.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.810131 0.61944797 -0.00037202945 8.8466997e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -113330.0;      // J/mol ideal-gas
+    s_298     403.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylbutane-1-thiol" "1-butanethiol, 2-methyl-" "2-methylbutanethiol" "u578" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=18170.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

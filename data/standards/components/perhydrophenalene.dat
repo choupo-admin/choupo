@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perhydrophenalene  (C13H22, CAS 2935-07-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perhydrophenalene;
+formula     C13H22;
+CAS         2935-07-1;
+InChIKey    QGUYWRASKKWRQG-UHFFFAOYSA-N;
+MW          178.319;      // g/mol
+Tc          758.10;      // K
+Pc          24.777;      // bar
+omega       0.3793;      // -
+Tb          529.67;      // K
+HvapTb      44650.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-174.2 1.6266 -0.001103 2.936e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,3a,4,5,6,6a,7,8,9,9a,9b-dodecahydro-1h-phenalene" "dodecahydro-1h-phenalene" "1h-phenalene,dodecahydro-" "1h-phenalene, dodecahydro-" "perhydrophenalene, (3a.alpha., 6a.alpha., 9a.alpha., 9b.beta.)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -138230.0;      // J/mol ideal-gas
+    s_298     428.92;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=184720.0"; }
+}

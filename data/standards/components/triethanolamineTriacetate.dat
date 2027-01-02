@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethanolamine triacetate  (C12H21NO6, CAS 3002-18-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethanolamineTriacetate;
+formula     C12H21NO6;
+CAS         3002-18-4;
+InChIKey    DJYQGDNOPVHONN-UHFFFAOYSA-N;
+MW          275.301;      // g/mol
+Tc          837.69;      // K
+Pc          18.000;      // bar
+omega       1.0732;      // -
+Tb          661.26;      // K
+HvapTb      66570.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (57.516 1.10336 -0.0004578 -2.3e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH3COO; count 3; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH3COO; count 3; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group COO; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[bis(2-acetyloxyethyl)amino]ethyl ethanoate" "nitrilotriethane-2,1-diyl triacetate" "ethanol, 2,2',2''-nitrilotris-, 1,1',1''-triacetate" "2,2',2''-nitrilotrisethyl triacetate" "2-[bis(2-acetyloxyethyl)amino]ethyl acetate" "ethanol,2',2''-nitrilotri-, triacetate (ester)" "ethanol,2',2''-nitrilotris-, triacetate (ester)" "ethanol, 2,2',2''-nitrilotri-, triacetate (ester)" "ethanol, 2,2',2''-nitrilotris-, triacetate (ester)" "ethanol,2,2',2''-nitrilotris-, 1,1',1''-triacetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1175320.0;      // J/mol ideal-gas
+    s_298     793.36;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-770170.0"; }
+}

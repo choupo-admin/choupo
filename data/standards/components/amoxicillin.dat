@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: amoxicillin  (C16H19N3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        amoxicillin;
+formula     C16H19N3O5S;
+InChIKey    LSQZJLSUYDQPKJ-NJBDSQKTSA-N;
+MW          365.404;      // g/mol
+surfaceTension
+{
+    A     0.28118124;
+    B     0;
+    Tc    1153.85;
+    n     4.77244;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

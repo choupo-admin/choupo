@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrrolidinecarboxylic acid, 4-hydroxy-  (C5H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PyrrolidinecarboxylicAcid4Hydroxy;
+formula     C5H9NO3;
+InChIKey    PMMYEEVYMWASQN-UHFFFAOYSA-N;
+MW          131.131;      // g/mol
+Tc          815.81;      // K
+Pc          55.278;      // bar
+omega       1.1920;      // -
+Tb          606.04;      // K
+HvapTb      69262.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6999452  2237.1001  -129.479);
+    Trange        (200.0  626.0);
+}
+surfaceTension
+{
+    A     0.075701304;
+    B     0;
+    Tc    932.37;
+    n     1.05082;
+    Tmin  200.0;
+    Tmax  606.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

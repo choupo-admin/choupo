@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylantipyrylcarbinol, 4-bromo-4'-dimethylamino-  (C26H26BrN3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylantipyrylcarbinol4Bromo4Dimethylamino;
+formula     C26H26BrN3O2;
+InChIKey    KKLQZAWYBKOGPP-UHFFFAOYSA-N;
+MW          492.417;      // g/mol
+surfaceTension
+{
+    A     0.16743059;
+    B     0;
+    Tc    1153.85;
+    n     4.3984;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

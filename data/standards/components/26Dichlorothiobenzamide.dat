@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dichlorothiobenzamide  (C7H5Cl2NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichlorothiobenzamide;
+formula     C7H5Cl2NS;
+InChIKey    KGKGSIUWJCAFPX-UHFFFAOYSA-N;
+MW          206.084;      // g/mol
+Tb          547.67;      // K
+HvapTb      48098.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9507013  1857.9741  -76.6965);
+    Trange        (200.0  567.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.88342;
+        B     2048.1741;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.991535;
+        D     -0.00052755;
+        E     0;
+        Tmin  200.0;
+        Tmax  547.7;
+    }
+}
+surfaceTension
+{
+    A     0.064645565;
+    B     0;
+    Tc    842.57;
+    n     0.942187;
+    Tmin  200.0;
+    Tmax  547.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.44309323 0.72896963 -0.00057507283 1.7808884e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

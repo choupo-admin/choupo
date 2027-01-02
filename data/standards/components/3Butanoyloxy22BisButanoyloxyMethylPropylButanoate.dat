@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetrabutyrate  (C21H36O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Butanoyloxy22BisButanoyloxyMethylPropylButanoate;
+formula     C21H36O8;
+CAS         7299-98-1;
+InChIKey    JMIAMWJLFMGGPK-UHFFFAOYSA-N;
+MW          416.511;      // g/mol
+Tc          813.95;      // K
+Pc          9.796;      // bar
+omega       0.9496;      // -
+Tb          664.84;      // K
+HvapTb      74024.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5745557  2386.3016  -142.543);
+    Trange        (280.0  684.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1328.4323 -1.0371645 0.00030680205);
+    Trange        (280.0  664.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.257473  0.00127723  0);
+    Trange        (280.0  664.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.56916;
+        B     3264.1226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  664.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7576762;
+        D     -0.00054469;
+        E     0;
+        Tmin  280.0;
+        Tmax  664.8;
+    }
+}
+surfaceTension
+{
+    A     0.05554896;
+    B     0;
+    Tc    1022.83;
+    n     1.65917;
+    Tmin  280.0;
+    Tmax  664.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (60.962 1.90548 -0.000912 8.22e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1754640.0;      // J/mol ideal-gas
+    s_298     1140.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } { group CH2COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } { group CH2COO; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 12; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[3-butanoyloxy-2,2-bis(butanoyloxymethyl)propyl] butanoate" "butanoic acid, 2,2-bis((1-oxobutoxy)methyl)-1,3-propanediyl ester" "butanoic acid, 2,2-bis[(1-oxobutoxy)methyl]-1,3-propanediyl ester" "butanoic acid, 1,1'-(2,2-bis((1-oxobutoxy)methyl)-1,3-propanediyl) ester" "butanoic acid, 1,1'-[2,2-bis[(1-oxobutoxy)methyl]-1,3-propanediyl] ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je060271a"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1112700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

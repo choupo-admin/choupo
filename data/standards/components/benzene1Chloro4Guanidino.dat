@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-chloro-4-guanidino-  (C7H8ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Chloro4Guanidino;
+formula     C7H8ClN3;
+InChIKey    ZSJNJAJDBNFVCA-UHFFFAOYSA-N;
+MW          169.612;      // g/mol
+Tb          676.17;      // K
+HvapTb      76091.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5674928  2393.811  -151.415);
+    Trange        (200.0  696.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2287612  0.00158925  0);
+    Trange        (200.0  676.2);
+}
+surfaceTension
+{
+    A     0.10367152;
+    B     0;
+    Tc    1040.26;
+    n     1.76868;
+    Tmin  200.0;
+    Tmax  676.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-17.747504 0.75883975 -0.00052265833 1.3637104e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

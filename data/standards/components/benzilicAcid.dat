@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzilic acid  (C14H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzilicAcid;
+formula     C14H12O3;
+CAS         76-93-7;
+InChIKey    UKXSKSHDVLQNKG-UHFFFAOYSA-N;
+MW          228.247;      // g/mol
+Tc          809.15;      // K
+Pc          34.602;      // bar
+omega       1.2932;      // -
+Tb          624.55;      // K
+HvapTb      68261.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5719873  2281.0459  -125.007);
+    Trange        (430.0  644.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1593.736 -1.342989 0.00041209057);
+    Trange        (430.0  624.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5384475  0.00127128  0);
+    Trange        (430.0  624.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9101348;
+        D     2.794e-05;
+        E     0;
+        Tmin  430.0;
+        Tmax  624.5;
+    }
+}
+surfaceTension
+{
+    A     0.053735377;
+    B     0;
+    Tc    960.85;
+    n     0.889707;
+    Tmin  430.0;
+    Tmax  624.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.512008 1.1622555 -0.00087032184 2.6224443e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -370480.0;      // J/mol ideal-gas
+    s_298     553.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COOH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanyl-2,2-diphenyl-ethanoic acid" "diphenylglycolic acid" "benzylic acid" "2-hydroxy-2,2-diphenylacetic acid" "hydroxy(diphenyl)acetic acid" "diphenylhydroxyacetic acid" "glycolic acid, diphenyl-" "hydroxydiphenylacetic acid" "2,2-diphenyl-2-hydroxyacetic acid" "hydroxy(diphenyl)essigs" "alpha-hydroxy-2,2-diphenylacetic acid" "acide diphenylhydroxyacetique" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-186070.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

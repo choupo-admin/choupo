@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,4-diamino-2-hydroxy-  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine34Diamino2Hydroxy;
+formula     C5H7N3O;
+InChIKey    BHTKBUHNIZPKSG-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tc          953.18;      // K
+Pc          80.005;      // bar
+omega       0.8952;      // -
+Tb          667.01;      // K
+HvapTb      73088.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5278595  2383.1888  -140.009);
+    Trange        (200.0  687.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1535523  0.00146183  0);
+    Trange        (200.0  667.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

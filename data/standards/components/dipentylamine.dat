@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dipentylamine  (C10H23N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipentylamine;
+formula     C10H23N;
+CAS         2050-92-2;
+InChIKey    JACMPVXHEARCBO-UHFFFAOYSA-N;
+MW          157.301;      // g/mol
+Tc          638.94;      // K
+Pc          21.335;      // bar
+omega       0.6509;      // -
+Tb          474.06;      // K
+HvapTb      45204.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0510493  1557.568  -89.0351);
+    Trange        (270.0  494.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1092.1512 -1.1710069 0.00046821157);
+    Trange        (270.0  474.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4269507  0.00152336  0);
+    Trange        (270.0  474.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.799585;
+        B     1557.4725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  474.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.547679;
+        D     -0.0014392;
+        E     0;
+        Tmin  270.0;
+        Tmax  474.1;
+    }
+}
+surfaceTension
+{
+    A     0.049762401;
+    B     0;
+    Tc    729.33;
+    n     1.27582;
+    Tmin  270.0;
+    Tmax  474.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -197935.5;      // J/mol ideal gas
+    s_298     589.645;      // J/(mol K) absolute
+    vaporisation { dH_298 60617.3; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.412 1.03004 -0.0005688 1.183e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-pentylpentan-1-amine" "diamylamine" "di-n-amylamine" "1-pentanamine, n-pentyl-" "pentylamine, pentyl-" "di-n-pentylamine" "diamyl amine" "amine, dipentyl" "jacmpvxhearcbo-uhfffaoysa-" "dipentylamine, mixture of isomers" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

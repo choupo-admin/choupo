@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-1,2-dihydro-2-imino-1,4,6-trimethyl-  (C7H10BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo12Dihydro2Imino146Trimethyl;
+formula     C7H10BrN3;
+InChIKey    CHRXUBKCJIDHDC-UHFFFAOYSA-N;
+MW          216.082;      // g/mol
+Tb          688.74;      // K
+HvapTb      61435.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9433426  2292.0091  -106.664);
+    Trange        (200.0  708.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1851.4303 -1.6115056 0.00052515162);
+    Trange        (200.0  688.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2679301  0.00148373  0);
+    Trange        (200.0  688.7);
+}
+surfaceTension
+{
+    A     0.078085498;
+    B     0;
+    Tc    1059.60;
+    n     1.7614;
+    Tmin  200.0;
+    Tmax  688.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

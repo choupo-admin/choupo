@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Carboxyethylphosphonic acid  (C3H7O5P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2CarboxyethylphosphonicAcid;
+formula     C3H7O5P;
+InChIKey    NLBSQHGCGGFVJW-UHFFFAOYSA-N;
+MW          154.058;      // g/mol
+Tb          720.20;      // K
+HvapTb      76567.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2760556  2364.9977  -166.376);
+    Trange        (200.0  740.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -14,7 +14,7 @@ Siblings: `acetone01_ipa_water_azeotrope` (the other binary),
   work, is set by how volatile acetone is out of dilute water.
 
 - **Why this is a cleaner test than `acetone01`:** both components are
-  **curated**. Neither comes from the estimate lake, so there is no
+  **curated**. Neither is predicted, so there is no
   pure-component error to separate out afterwards — whatever appears is the
   mixture model plus the two curated vapour pressures, and the two pure
   boiling points below say how much the second part is.

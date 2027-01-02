@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(bicyclo(2.2.1)hept-2-yl)-3-butenenitrile  (C11H15N, CAS 72928-06-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bicyclo221Hept2Yl3Butenenitrile;
+formula     C11H15N;
+CAS         72928-06-4;
+InChIKey    OAOBTFQDDZCFJD-UHFFFAOYSA-N;
+MW          161.248;      // g/mol
+Tc          784.17;      // K
+Pc          25.000;      // bar
+omega       0.5261;      // -
+Tb          563.00;      // K
+HvapTb      49657.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.459 1.2292 -0.0009074 2.731e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 3; } { group CH2=C; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CH2CN; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(3-bicyclo[2.2.1]heptanyl)but-3-enenitrile" "beta-methylenebicyclo(2.2.1)heptane-2-propiononitrile" "3-(bicyclo[2.2.1]hept-2-yl)but-3-enenitrile" "bicyclo[2.2.1]heptane-2-propanenitrile,b-methylene-" "bicyclo(2.2.1)heptane-2-propanenitrile, beta-methylene-" "bicyclo[2.2.1]heptane-2-propanenitrile, .beta.-methylene-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   129250.0;      // J/mol ideal-gas
+    s_298     378.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=355900.0"; }
+}

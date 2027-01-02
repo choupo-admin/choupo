@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline-4-phosphonic acid, N,N-dimethyl-  (C8H12NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4PhosphonicAcidNNDimethyl;
+formula     C8H12NO3P;
+InChIKey    RSAJRKPVJVCGPY-UHFFFAOYSA-N;
+MW          201.162;      // g/mol
+Tb          702.91;      // K
+HvapTb      75319.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3540466  2374.6031  -156.816);
+    Trange        (200.0  722.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

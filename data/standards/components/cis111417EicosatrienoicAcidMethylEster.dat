@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-11,14,17-eicosatrienoic acid methyl ester  (C21H36O2, CAS 55682-88-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cis111417EicosatrienoicAcidMethylEster;
+formula     C21H36O2;
+CAS         55682-88-7;
+InChIKey    XQAVRBUXEPJVRC-UHFFFAOYSA-N;
+MW          320.517;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.338 2.00404 -0.0012754 3.238e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH=CH; count 3; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH=CH; count 3; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group dCH; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl icosa-11,14,17-trienoate" "methyl11,14,17-eicosatrienoate" "methyl cis-11,14,17-eicosatrienoate" "11,14,17-eicosatrienoicacid, methyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442390.0;      // J/mol ideal-gas
+    s_298     1005.54;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=56230.0"; }
+}

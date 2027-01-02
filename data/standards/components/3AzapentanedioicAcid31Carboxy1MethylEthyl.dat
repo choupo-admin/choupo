@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(1-carboxy-1-methyl)ethyl-  (C8H13NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid31Carboxy1MethylEthyl;
+formula     C8H13NO6;
+InChIKey    UVMCNVFTUUUKPR-UHFFFAOYSA-N;
+MW          219.193;      // g/mol
+Tc          833.86;      // K
+Pc          34.521;      // bar
+omega       1.6179;      // -
+Tb          660.91;      // K
+HvapTb      86995.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0372948  2433.6014  -177.247);
+    Trange        (200.0  680.9);
+}
+surfaceTension
+{
+    A     0.087317446;
+    B     0;
+    Tc    1016.79;
+    n     1.80662;
+    Tmin  200.0;
+    Tmax  660.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.480153 0.79386545 -0.00039014751 4.2198432e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

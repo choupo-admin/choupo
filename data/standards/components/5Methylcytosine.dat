@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Methylcytosine  (C5H7N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Methylcytosine;
+formula     C5H7N3O;
+InChIKey    LRSASMSXMSNRBT-UHFFFAOYSA-N;
+MW          125.131;      // g/mol
+Tb          734.20;      // K
+HvapTb      78138.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2855666  2419.2204  -168.946);
+    Trange        (200.0  754.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

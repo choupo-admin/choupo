@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacyclo[3.3.0.02,4.03,7.06,8]octane  (C8H8, CAS 20656-23-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentacyclo330024037068Octane;
+formula     C8H8;
+CAS         20656-23-9;
+InChIKey    YIJMEXRVJPVGIY-UHFFFAOYSA-N;
+MW          104.152;      // g/mol
+Tc          557.00;      // K
+Pc          38.579;      // bar
+omega       0.3577;      // -
+Tb          372.44;      // K
+HvapTb      30836.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-201.93 1.506 -0.001671 7.052e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacyclo(3.3.0.02,4.03,7.06,8)octane" "cuneane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

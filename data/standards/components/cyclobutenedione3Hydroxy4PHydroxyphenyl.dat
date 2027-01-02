@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutenedione, 3-hydroxy-4-(p-hydroxyphenyl)-  (C10H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutenedione3Hydroxy4PHydroxyphenyl;
+formula     C10H6O4;
+InChIKey    RNMDUWFOJOEOOO-UHFFFAOYSA-N;
+MW          190.154;      // g/mol
+surfaceTension
+{
+    A     0.11617269;
+    B     0;
+    Tc    1153.85;
+    n     2.23741;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

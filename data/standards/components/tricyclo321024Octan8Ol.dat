@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyclo(3.2.1.02,4)octan-8-ol  (C8H12O, CAS 16384-97-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tricyclo321024Octan8Ol;
+formula     C8H12O;
+CAS         16384-97-7;
+InChIKey    KKIDVQSXZVWGTL-UHFFFAOYSA-N;
+MW          124.183;      // g/mol
+Tc          672.33;      // K
+Pc          39.308;      // bar
+omega       0.7268;      // -
+Tb          481.43;      // K
+HvapTb      49030.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-132.82 1.2071 -0.001038 3.652e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 5; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group c-CH; count 5; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 5; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "agn-pc-00l19y" "tricyclo[3.2.1.02,4]octan-8-ol," "tricyclo[3.2.1.02,4]octan-8-ol,exo-syn-" "tricyclo[3.2.1.02,4]octan-8-ol,endo-anti-" "tricyclo[3.2.1.02,4]octan-8-ol,endo-syn-" "tricyclo(3.2.1.02,4)octan-8-ol, endo-anti-" "tricyclo(3.2.1.02,4)octan-8-ol, endo-syn-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3',3"-Nitrilotripropanoic acid  (C9H15NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333NitrilotripropanoicAcid;
+formula     C9H15NO6;
+InChIKey    IWTIBPIVCKUAHK-UHFFFAOYSA-N;
+MW          233.220;      // g/mol
+Tc          857.52;      // K
+Pc          30.289;      // bar
+omega       1.7120;      // -
+Tb          689.10;      // K
+HvapTb      90522.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9519985  2457.0908  -192.348);
+    Trange        (200.0  709.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.003763 0.90180498 -0.00045729794 5.9232038e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

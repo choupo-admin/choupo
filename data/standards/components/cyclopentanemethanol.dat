@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclopentanemethanol  (C6H12O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentanemethanol;
+formula     C6H12O;
+CAS         3637-61-4;
+InChIKey    ISQVBYGGNVVVHB-UHFFFAOYSA-N;
+MW          100.161;      // g/mol
+Tc          621.16;      // K
+Pc          43.169;      // bar
+omega       0.6549;      // -
+Tb          436.69;      // K
+HvapTb      47217.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5964542  1629.5409  -81.7318);
+    Trange        (200.0  456.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1191.1553 -0.97486588 0.00032325244);
+    Trange        (200.0  436.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5793198  0.00260994  0);
+    Trange        (200.0  436.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5747968;
+        D     -0.00122701;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.7;
+    }
+}
+surfaceTension
+{
+    A     0.054675747;
+    B     0;
+    Tc    671.84;
+    n     0.93792;
+    Tmin  200.0;
+    Tmax  436.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.269957 0.55936201 -0.00035448624 9.1295956e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -257744.5;      // J/mol ideal gas
+    s_298     384.900;      // J/(mol K) absolute
+    vaporisation { dH_298 58062.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopentylmethanol" "cyclopentyl-methanol" "cyclopentylcarbinol" "cyclopentyl carbinol" "cyclopentylmethan-1-ol" "(hydroxymethyl)cyclopentane" "(hydroxymethyl)cyclopentane; cyclopentyl carbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

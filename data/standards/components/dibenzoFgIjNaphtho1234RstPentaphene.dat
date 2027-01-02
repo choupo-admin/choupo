@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzo[fg,ij]naphtho[1,2,3,4-rst]pentaphene  (C34H18, CAS 313-63-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoFgIjNaphtho1234RstPentaphene;
+formula     C34H18;
+CAS         313-63-3;
+InChIKey    JZEKMRGHHRSJKK-UHFFFAOYSA-N;
+MW          426.518;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-208.45 2.8592 -0.00269252 1.0046e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 18; } { group AC; count 16; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 16; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 18; } { group dC_ring; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dibenzo(fg,ij)naphtho(1,2,3,4-rst)pentaphene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   848790.0;      // J/mol ideal-gas
+    s_298     454.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=1122080.0"; }
+}

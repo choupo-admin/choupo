@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Nonanedione  (C9H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Nonanedione;
+formula     C9H16O2;
+CAS         6175-23-1;
+InChIKey    KFBXUKHERGLHLG-UHFFFAOYSA-N;
+MW          156.225;      // g/mol
+Tc          665.62;      // K
+Pc          26.137;      // bar
+omega       0.7085;      // -
+Tb          490.07;      // K
+HvapTb      49763.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.638523  1983.1349  -62.01);
+    Trange        (200.0  510.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1233.2061 -1.169598 0.00043071592);
+    Trange        (200.0  490.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2951404  0.00145698  0);
+    Trange        (200.0  490.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.674551;
+        B     1579.6523;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  490.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4321414;
+        D     -0.00160943;
+        E     0;
+        Tmin  200.0;
+        Tmax  490.1;
+    }
+}
+surfaceTension
+{
+    A     0.061869469;
+    B     0;
+    Tc    753.96;
+    n     1.42088;
+    Tmin  200.0;
+    Tmax  490.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.809522 0.98011824 -0.000613895 1.5230006e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -456934.5;      // J/mol ideal gas
+    s_298     558.282;      // J/(mol K) absolute
+    vaporisation { dH_298 62713.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane-2,4-dione" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 4-amino-  (C19H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol4Amino;
+formula     C19H17NO;
+InChIKey    KUYKYOVIYGLSFD-UHFFFAOYSA-N;
+MW          275.351;      // g/mol
+Tc          952.08;      // K
+Pc          27.818;      // bar
+omega       1.1840;      // -
+Tb          737.50;      // K
+HvapTb      63259.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6993281  2245.6961  -129.503);
+    Trange        (200.0  757.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9444868  0.00079953  0);
+    Trange        (200.0  737.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9498566;
+        D     0.00030038;
+        E     0;
+        Tmin  200.0;
+        Tmax  737.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

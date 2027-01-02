@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyltetrahydro-2-furanol  (C5H10O2, CAS 7326-46-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyltetrahydro2Furanol;
+formula     C5H10O2;
+CAS         7326-46-7;
+InChIKey    WBESQMVRIKXRFL-UHFFFAOYSA-N;
+MW          102.133;      // g/mol
+Tc          646.38;      // K
+Pc          51.757;      // bar
+omega       0.6578;      // -
+Tb          448.65;      // K
+HvapTb      47019.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-89.52 0.93342 -0.0009247 3.869e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group OH; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyloxolan-2-ol" "2-furanol, tetrahydro-2-methyl-" "agn-pc-0dbdtx" "furanol, tetrahydromethyl-" "2-methyl-tetrahydro-furan-2-ol" "tetrahydro-2-methyl-2-furanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -355040.0;      // J/mol ideal-gas
+    s_298     369.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-200660.0"; }
+}

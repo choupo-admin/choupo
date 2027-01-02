@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-amino-2,6-dihydroxy-  (C6H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3Amino26Dihydroxy;
+formula     C6H8N2O2;
+InChIKey    RWAOPZVGICHCOI-UHFFFAOYSA-N;
+MW          140.142;      // g/mol
+Tc          904.68;      // K
+Pc          88.001;      // bar
+omega       1.1480;      // -
+Tb          650.71;      // K
+HvapTb      69728.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4715385  2318.5697  -131.53);
+    Trange        (200.0  670.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2148.5884 -2.9041798 0.0013339339);
+    Trange        (200.0  650.7);
+}
+surfaceTension
+{
+    A     0.12075279;
+    B     0;
+    Tc    1001.09;
+    n     1.65944;
+    Tmin  200.0;
+    Tmax  650.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

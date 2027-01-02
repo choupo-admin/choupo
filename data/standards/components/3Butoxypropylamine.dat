@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-butoxy-1-propanamine  (C7H17NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Butoxypropylamine;
+formula     C7H17NO;
+CAS         16499-88-0;
+InChIKey    LPUBRQWGZPPVBS-UHFFFAOYSA-N;
+MW          131.219;      // g/mol
+Tc          626.65;      // K
+Pc          29.218;      // bar
+omega       0.6040;      // -
+Tb          450.11;      // K
+HvapTb      43482.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2455955  1603.5199  -71.9078);
+    Trange        (230.0  470.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1141.6715 -1.1319824 0.00043350354);
+    Trange        (230.0  450.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2385296  0.00151094  0);
+    Trange        (230.0  450.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.076109;
+        B     1639.9098;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  450.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4440382;
+        D     -0.00146929;
+        E     0;
+        Tmin  230.0;
+        Tmax  450.1;
+    }
+}
+surfaceTension
+{
+    A     0.059369824;
+    B     0;
+    Tc    692.47;
+    n     1.31421;
+    Tmin  230.0;
+    Tmax  450.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.420228 0.86998873 -0.00049335838 1.0298242e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -277120.0;      // J/mol ideal gas
+    s_298     512.459;      // J/(mol K) absolute
+    vaporisation { dH_298 54019.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-butoxypropan-1-amine" "3-butoxypropanamine" "3-n-butoxypropylamine" "3-butoxy-1-propylamine" "3-n-butoxy-1-propylamine" "1-propanamine, 3-butoxy-" "3-butoxy propylamine" "3-aminopropyl butyl ether" "lpubrqwgzppvbs-uhfffaoysa-" "p793" "propylamine,3-butoxy- (6ci,7ci,8ci);3-(butyloxy)propylamine;3-(n-butoxy)propylamine;3-aminopropyl butyl ether;3-butoxy-1-propanamine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00006"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

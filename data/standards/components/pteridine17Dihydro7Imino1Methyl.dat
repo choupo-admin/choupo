@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 1,7-dihydro-7-imino-1-methyl-  (C7H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine17Dihydro7Imino1Methyl;
+formula     C7H7N5;
+InChIKey    INAQVVVZBBUBGG-UHFFFAOYSA-N;
+MW          161.168;      // g/mol
+Tb          737.66;      // K
+HvapTb      43366.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7707092  1836.5035  -73.4606);
+    Trange        (200.0  757.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3828814  0.00127553  0);
+    Trange        (200.0  737.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

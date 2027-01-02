@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Diphenyl-[1,1'-biphenyl]-4,4'-diamine  (C24H20N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenyl11Biphenyl44Diamine;
+formula     C24H20N2;
+InChIKey    FDRNXKXKFNHNCA-UHFFFAOYSA-N;
+MW          336.438;      // g/mol
+surfaceTension
+{
+    A     0.083256968;
+    B     0;
+    Tc    1153.85;
+    n     2.35549;
+    Tmin  530.0;
+    Tmax  560.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

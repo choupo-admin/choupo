@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dioxaspiro[4.4]nonane-2,7-dione  (C7H8O4, CAS 3505-67-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Dioxaspiro44Nonane27Dione;
+formula     C7H8O4;
+CAS         3505-67-7;
+InChIKey    VTQYOGUFKHVWOO-UHFFFAOYSA-N;
+MW          156.137;      // g/mol
+Tc          700.68;      // K
+Pc          40.725;      // bar
+omega       0.6023;      // -
+Tb          490.32;      // K
+HvapTb      44802.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.95 1.189 -0.0012426 5.126e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group C; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 2; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "spirodilactone" "1,6-dioxaspiro(4.4)nonane-2,7-dione" "4,4-dihydroxypimelic acid dilactone" "vtqyogufkhvwoo-uhfffaoysa-" "4,9-dioxaspiro[4.4]nonane-3,8-dione" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -635030.0;      // J/mol ideal-gas
+    s_298     442.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-476860.0"; }
+}

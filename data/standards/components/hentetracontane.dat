@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hentetracontane  (C41H84)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hentetracontane;
+formula     C41H84;
+CAS         7194-87-8;
+InChIKey    IMQDQLFUWRBGGN-UHFFFAOYSA-N;
+MW          577.123;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1072.9648 -1.0037552 0.00034526427);
+    Trange        (360.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8462559  0.00110301  0);
+    Trange        (360.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.806973;
+        B     2477.5564;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3489594;
+        D     -0.00139278;
+        E     0;
+        Tmin  360.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.094904443;
+    B     0;
+    Tc    1153.85;
+    n     3.82878;
+    Tmin  360.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-174.86441 4.5168492 -0.0027570987 6.7057951e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -885351.0;      // J/mol ideal gas
+    s_298     1751.549;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 39; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 39; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 39; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hentetracontane, analytical standard" "DB-243573" "NS00044410" "Q11878802" "C41" "nc41" "n-c41" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

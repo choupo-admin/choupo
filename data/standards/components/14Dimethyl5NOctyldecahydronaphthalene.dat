@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dimethyl-5-octyldecahydronaphthalene  (C20H38)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Dimethyl5NOctyldecahydronaphthalene;
+formula     C20H38;
+CAS         54964-83-9;
+InChIKey    MOLLEMOFURMEID-UHFFFAOYSA-N;
+MW          278.524;      // g/mol
+Tc          806.41;      // K
+Pc          12.081;      // bar
+omega       0.6495;      // -
+Tb          627.42;      // K
+HvapTb      61275.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0975297  2059.2522  -124.158);
+    Trange        (200.0  647.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1112.252 -0.88806962 0.00027457661);
+    Trange        (200.0  627.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9077664  0.00127028  0);
+    Trange        (200.0  627.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.021889;
+        B     3301.6865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  627.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.752842;
+        D     -0.0008026;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.4;
+    }
+}
+surfaceTension
+{
+    A     0.05105429;
+    B     0;
+    Tc    965.26;
+    n     1.62193;
+    Tmin  200.0;
+    Tmax  627.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-87.685792 2.0616033 -0.001311693 3.3952622e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -386264.5;      // J/mol ideal gas
+    s_298     766.519;      // J/(mol K) absolute
+    vaporisation { dH_298 91082.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 7; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH2_ring; count 5; } { group CH_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dimethyl-5-octyl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalene" "naphthalene, decahydro-1,4-dimethyl-5-octyl-" "naphthalene,4-dimethyl-5-octyl-" "1,4-dimethyl-5-octyldecahydronaphthalene" "2,5-dimethyl-7-n-octylbicyclo[4.4.0]decane" "decahydro-1,4-dimethyl-5-octylnaphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

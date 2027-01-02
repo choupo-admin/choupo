@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(triphenylmethyl)peroxide  (C38H30O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTriphenylmethylPeroxide;
+formula     C38H30O2;
+InChIKey    CGQJDFJVDYLLLN-UHFFFAOYSA-N;
+MW          518.656;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.554585;
+        B     4981.417;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1665246;
+        D     0.00070653;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

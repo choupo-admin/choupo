@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (azidoethoxy)ethane  (C4H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        azidoethoxyEthane;
+formula     C4H9N3O;
+InChIKey    UFQQYZYHTUVNDA-UHFFFAOYSA-N;
+MW          115.136;      // g/mol
+Tb          417.96;      // K
+HvapTb      36587.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2533411  1649.2203  -29.6899);
+    Trange        (210.0  438.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1324.9275 -1.3394607 0.00052927853);
+    Trange        (210.0  418.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.135782  0.00080524  0);
+    Trange        (210.0  418.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.389006;
+        B     1290.9969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  418.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3419166;
+        D     -0.00190437;
+        E     0;
+        Tmin  210.0;
+        Tmax  418.0;
+    }
+}
+surfaceTension
+{
+    A     0.071158984;
+    B     0;
+    Tc    643.01;
+    n     1.38101;
+    Tmin  210.0;
+    Tmax  418.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.3164213 0.46704683 -0.00024199116 3.2448006e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   75020.5;      // J/mol ideal gas
+    s_298     377.831;      // J/(mol K) absolute
+    vaporisation { dH_298 38943.8; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2011.05.028"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

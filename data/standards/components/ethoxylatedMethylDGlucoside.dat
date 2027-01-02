@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethoxylated methyl d-glucoside  (C23H46O14, CAS 53026-67-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethoxylatedMethylDGlucoside;
+formula     C23H46O14;
+CAS         53026-67-8;
+InChIKey    AOTQEWQIODBEAU-HZQGQDIUSA-N;
+MW          546.607;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (208.117 1.76912 -0.0001955 -3.034e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CH3O; count 1; } { group CH2O; count 4; } { group CH-O; count 1; } { group C2H5O2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH_ring; count 5; } { group OH; count 4; } { group O; count 9; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[[(2r,3r,4s,5r)-3,4,5-tris[2-(2-hydroxyethyloxy)ethoxy]-6-methoxy-oxan-2-yl]methoxy]ethoxy]ethanol" "2-[2-[[(2r,3r,4s,5r)-3,4,5-tris[2-(2-hydroxyethoxy)ethoxy]-6-methoxyoxan-2-yl]methoxy]ethoxy]ethanol" "poly(oxy-1,2-ethanediyl), alpha-hydro-omega-hydroxy-, ether with methyl d-glucopyranoside (4:1)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2475990.0;      // J/mol ideal-gas
+    s_298     1105.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1442010.0"; }
+}

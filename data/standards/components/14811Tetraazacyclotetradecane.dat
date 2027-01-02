@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,11-tetraazacyclotetradecane  (C10H24N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14811Tetraazacyclotetradecane;
+formula     C10H24N4;
+CAS         295-37-4;
+InChIKey    MDAXKAUIABOHTD-UHFFFAOYSA-N;
+MW          200.330;      // g/mol
+Tc          899.38;      // K
+Pc          37.180;      // bar
+omega       0.6264;      // -
+Tb          636.38;      // K
+HvapTb      49827.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3975017  1790.0719  -108.612);
+    Trange        (200.0  656.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8796469  0.00081349  0);
+    Trange        (200.0  636.4);
+}
+surfaceTension
+{
+    A     0.059416468;
+    B     0;
+    Tc    979.04;
+    n     0.942899;
+    Tmin  200.0;
+    Tmax  636.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.03 0.972 -4.3e-05 -2.252e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -73110.0;      // J/mol ideal-gas
+    s_298     691.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,8,11-tetrazacyclotetradecane" "cyclam" "ips2" "[14]anen4" "1,8,11-tetraazacyclotetradecane" "wt664" "1,4,8,11tetraaza-cyclotetradecane" "1,4,8,11-tetraazacyclo-tetradecane" "295-37-4 1,4,8,11-tetraazacyclotetradecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=319520.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

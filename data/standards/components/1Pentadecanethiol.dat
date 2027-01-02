@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentadecanethiol  (C15H32S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pentadecanethiol;
+formula     C15H32S;
+CAS         25276-70-4;
+InChIKey    IGMQODZGDORXEN-UHFFFAOYSA-N;
+MW          244.481;      // g/mol
+Tc          770.66;      // K
+Pc          14.861;      // bar
+omega       0.7771;      // -
+Tb          598.44;      // K
+HvapTb      59547.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1799896  2006.2679  -117.811);
+    Trange        (200.0  618.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1096.3942 -0.96584287 0.00032532502);
+    Trange        (200.0  598.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8368415  0.00133274  0);
+    Trange        (200.0  598.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.390573;
+        B     2144.6348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5395336;
+        D     -0.00124822;
+        E     0;
+        Tmin  200.0;
+        Tmax  598.4;
+    }
+}
+surfaceTension
+{
+    A     0.055457268;
+    B     0;
+    Tc    920.67;
+    n     1.59483;
+    Tmin  200.0;
+    Tmax  598.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-53.869135 1.7079602 -0.0010322277 2.4661048e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314065.0;      // J/mol ideal gas
+    s_298     805.006;      // J/(mol K) absolute
+    vaporisation { dH_298 90673.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 14; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentadecane-1-thiol" "pentadecyl mercaptan" "pentadecanethiol;pentadecane-1-thiol;n-pentadecyl mercaptan;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

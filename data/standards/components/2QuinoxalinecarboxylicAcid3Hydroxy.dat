@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Quinoxalinecarboxylic acid, 3-hydroxy-  (C9H6N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2QuinoxalinecarboxylicAcid3Hydroxy;
+formula     C9H6N2O3;
+InChIKey    NMOWGWOAPRKWIR-UHFFFAOYSA-N;
+MW          190.158;      // g/mol
+Tc          969.37;      // K
+Pc          50.514;      // bar
+omega       1.1023;      // -
+Tb          716.98;      // K
+HvapTb      76245.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2943871  2374.0557  -163.411);
+    Trange        (200.0  737.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

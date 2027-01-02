@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  constant/archiveDatasets -- WHERE the measurements of ethylAcetate-nHexane
+  come from, and how to regenerate them.  NO MEASURED POINT IS IN THIS TREE
+  (Vitor, 2026-11-10: the measured series are not copied; only the fitted
+  parameters are kept).  `bin/choupo-curate fetch <case>` writes each
+  dataset into constant/archiveExtracts/ (gitignored): the article file is taken from
+  the local ThermoML cache when it holds it, else from the NIST URL below,
+  and BOTH sha256 sums are checked -- a mismatch refuses, an unreachable
+  NIST is reported NOT RUN, never a pass.
+\*-----------------------------------------------------------------------------*/
+
+recordType    archiveDatasets;
+
+archive
+{
+    tarball   "ThermoML.v2020-09-30.tgz";
+    doi       "10.18434/mds2-2422";
+    note      "the finding aid; each article file is also served one by one at the NIST URL";
+}
+
+datasets
+(
+    {
+        file          "constant/archiveExtracts/ethylAcetate-nHexane-bubble-je100832h.dat";
+        role          fit;
+        doi           "10.1021/je100832h";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je100832h.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je100832h.json";
+        articleFile   "je100832h.xml";
+        articleSha256 "31832926e022cafa7293ca700a38facbcc7ceaed1c4ccc0746fbf2ab3d4bf7c3";
+        block         18;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 18 --interior-only --into <dir>";
+        sha256        "5f7729e7cb331c094ad2672b44fd718aa7d00e01fa60cab7063650bd771afb0f";
+        identity
+        {
+            ethylAcetate   { cas "141-78-6"; inchiKey "XEKOWRVHYACXOJ-UHFFFAOYSA-N"; }
+            nHexane        { cas "110-54-3"; inchiKey "VLKZOEOYAKHREP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/ethylAcetate-nHexane-HE-je100832h-b22.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1021/je100832h";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je100832h.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je100832h.json";
+        articleFile   "je100832h.xml";
+        articleSha256 "31832926e022cafa7293ca700a38facbcc7ceaed1c4ccc0746fbf2ab3d4bf7c3";
+        block         22;
+        xOf           ethylAcetate;
+        tMin          270;
+        tMax          368.65;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 22 --x-of ethylAcetate --tmin 270 --tmax 368.65 --into <dir>";
+        sha256        "587a5fee4645f6ccfc4d359b63f11c5c0db4a906558a385db8da16952b8aa005";
+        identity
+        {
+            ethylAcetate   { cas "141-78-6"; inchiKey "XEKOWRVHYACXOJ-UHFFFAOYSA-N"; }
+            nHexane        { cas "110-54-3"; inchiKey "VLKZOEOYAKHREP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/ethylAcetate-nHexane-HE-j.fluid.2004.12.005-b16.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1016/j.fluid.2004.12.005";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2004.12.005.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2004.12.005.json";
+        articleFile   "j.fluid.2004.12.005.xml";
+        articleSha256 "497145e431f987a14ec7d9891688fe28cb7f7a01144c14159ba1dcc96b7d18c2";
+        block         16;
+        xOf           ethylAcetate;
+        tMin          270;
+        tMax          368.65;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 16 --x-of ethylAcetate --tmin 270 --tmax 368.65 --into <dir>";
+        sha256        "0ab902b784aae8e09c6747a33d8f9d8cacab294c7d9ca0851dabdbb36bbfd418";
+        identity
+        {
+            ethylAcetate   { cas "141-78-6"; inchiKey "XEKOWRVHYACXOJ-UHFFFAOYSA-N"; }
+            nHexane        { cas "110-54-3"; inchiKey "VLKZOEOYAKHREP-UHFFFAOYSA-N"; }
+        }
+    }
+);

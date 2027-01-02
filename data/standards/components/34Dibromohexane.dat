@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Dibromohexane  (C6H12Br2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dibromohexane;
+formula     C6H12Br2;
+CAS         89583-12-0;
+InChIKey    VCQBYNRFLHNSKA-UHFFFAOYSA-N;
+MW          243.970;      // g/mol
+Tc          681.86;      // K
+Pc          37.180;      // bar
+omega       0.4832;      // -
+Tb          470.00;      // K
+HvapTb      44374.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2931702  1751.9069  -61.3847);
+    Trange        (200.0  490.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1905.7934 -1.3815667 0.00041054468);
+    Trange        (200.0  470.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.936827;
+        B     1758.5432;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  470.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0677354;
+        D     -0.00101418;
+        E     0;
+        Tmin  200.0;
+        Tmax  470.0;
+    }
+}
+surfaceTension
+{
+    A     0.061212415;
+    B     0;
+    Tc    723.07;
+    n     1.1739;
+    Tmin  200.0;
+    Tmax  470.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.9189691 0.73681894 -0.0004966505 1.3901383e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -149030.0;      // J/mol ideal gas
+    s_298     469.186;      // J/(mol K) absolute
+    vaporisation { dH_298 55068.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexane, 3,4-dibromo-" "dl-3,4-dibromohexane" "3,4-dibrom-hexan" "3,4-dibromohexane, 98%" "j-009920" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

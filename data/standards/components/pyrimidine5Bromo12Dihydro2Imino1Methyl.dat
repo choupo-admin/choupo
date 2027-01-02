@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-1,2-dihydro-2-imino-1-methyl-  (C5H6BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo12Dihydro2Imino1Methyl;
+formula     C5H6BrN3;
+InChIKey    AQNVHTGCTLNRIE-UHFFFAOYSA-N;
+MW          188.028;      // g/mol
+Tb          668.31;      // K
+HvapTb      57448.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8246642  2170.7834  -99.8868);
+    Trange        (200.0  688.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9941146  0.0017431  0);
+    Trange        (200.0  668.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.222314;
+        B     3220.5737;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  668.3;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

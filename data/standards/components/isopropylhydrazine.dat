@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopropylhydrazine  (C3H10N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylhydrazine;
+formula     C3H10N2;
+InChIKey    KJAQRHMKLVGSCG-UHFFFAOYSA-N;
+MW          74.127;      // g/mol
+Tc          572.21;      // K
+Pc          49.039;      // bar
+omega       0.4492;      // -
+Tb          382.96;      // K
+HvapTb      39750.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5817437  1479.0939  -59.7365);
+    Trange        (200.0  403.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1228.7759 -1.5832678 0.00077054576);
+    Trange        (200.0  383.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6680952  0.00210132  0);
+    Trange        (200.0  383.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

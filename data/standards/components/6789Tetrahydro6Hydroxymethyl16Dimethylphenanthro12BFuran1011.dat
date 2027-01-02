@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7,8,9-tetrahydro-6-(hydroxymethyl)1,6-dimethylphenanthro-[1,2-b]-furan-10,11-dione  (C19H18O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6789Tetrahydro6Hydroxymethyl16Dimethylphenanthro12BFuran1011;
+formula     C19H18O4;
+InChIKey    XDUXBBDRILEIEZ-UHFFFAOYSA-N;
+MW          310.349;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2295352  0.00037265  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.072325476;
+    B     0;
+    Tc    1153.85;
+    n     2.17545;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

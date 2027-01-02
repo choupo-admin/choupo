@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Amino-2-chlorobenzoic acid  (C7H6ClNO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Amino2ChlorobenzoicAcid;
+formula     C7H6ClNO2;
+CAS         89-54-3;
+InChIKey    GVCFFVPEOLCYNN-UHFFFAOYSA-N;
+MW          171.580;      // g/mol
+Tc          896.52;      // K
+Pc          45.654;      // bar
+omega       0.8986;      // -
+Tb          651.00;      // K
+HvapTb      73933.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6547877  2371.981  -140.799);
+    Trange        (470.0  671.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1891.8096 -1.9076655 0.000660451);
+    Trange        (470.0  651.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1614958  0.00159843  0);
+    Trange        (470.0  651.0);
+}
+surfaceTension
+{
+    A     0.06708118;
+    B     0;
+    Tc    1001.55;
+    n     1.1531;
+    Tmin  470.0;
+    Tmax  651.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.0275416 0.7048322 -0.00051109703 1.4379141e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -321918.5;      // J/mol ideal gas
+    s_298     396.296;      // J/(mol K) absolute
+    vaporisation { dH_298 99867.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-azanyl-2-chloranyl-benzoic acid" "2-chloro-5-aminobenzoic acid" "3-amino-6-chlorobenzoic acid" "benzoic acid, 5-amino-2-chloro-" "3-carboxy-4-chloroaniline" "5-amino-2-chlorobenzoicacid" "2-chloro-5-amino benzoic acid" "5-amino-2-chloro benzoic acid" "5-amino-2-chloro-benzoic acid" "benzoicacid, 5-amino-2-chloro-" "wt051" "2-amino-4-carboxy-5-chlorobenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

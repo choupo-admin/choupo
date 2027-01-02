@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Hexadecanethiol  (C16H34S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexadecanethiol;
+formula     C16H34S;
+CAS         2917-26-2;
+InChIKey    ORTRWBYBJVGVQC-UHFFFAOYSA-N;
+MW          258.508;      // g/mol
+Tc          784.00;      // K
+Pc          13.820;      // bar
+omega       0.8075;      // -
+Tb          614.46;      // K
+HvapTb      60805.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1307741  2022.83  -124.087);
+    Trange        (300.0  634.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1093.0024 -0.94907298 0.00030746445);
+    Trange        (300.0  614.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.90353  0.00131452  0);
+    Trange        (300.0  614.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.452318;
+        B     2210.5305;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  614.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5348882;
+        D     -0.00122289;
+        E     0;
+        Tmin  300.0;
+        Tmax  614.5;
+    }
+}
+surfaceTension
+{
+    A     0.050612727;
+    B     0;
+    Tc    945.33;
+    n     1.52701;
+    Tmin  300.0;
+    Tmax  614.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.235 1.55112 -0.000869 1.848e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -335090.0;      // J/mol ideal-gas
+    s_298     841.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecane-1-thiol" "hexadecanethiol" "cetyl mercaptan" "n-hexadecanethiol" "hexadecyl mercaptan" "n-hexadecyl mercaptan" "mercaptan c16" "cetylmercaptan" "1-cetanethiol" "q531" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=113230.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pelletierine  (C8H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pelletierine;
+formula     C8H15NO;
+CAS         4396-01-4;
+InChIKey    JEIZLWNUBXHADF-UHFFFAOYSA-N;
+MW          141.214;      // g/mol
+Tc          720.40;      // K
+Pc          34.889;      // bar
+omega       0.5131;      // -
+Tb          502.03;      // K
+HvapTb      50239.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.482904  1925.2115  -72.0296);
+    Trange        (200.0  522.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1276.438 -1.0660715 0.00035308782);
+    Trange        (200.0  502.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1299406  0.00159428  0);
+    Trange        (200.0  502.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.960649;
+        B     2364.2971;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6080486;
+        D     -0.00107147;
+        E     0;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+surfaceTension
+{
+    A     0.05663128;
+    B     0;
+    Tc    772.36;
+    n     1.02008;
+    Tmin  200.0;
+    Tmax  502.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -241818.5;      // J/mol ideal gas
+    s_298     458.388;      // J/(mol K) absolute
+    vaporisation { dH_298 63781.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.709 0.84452 -0.0004131 5.166e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group CH2NH; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-piperidin-2-ylpropan-2-one" "punicine" "isopelletierin" "isopelletierine" "isopunicine" "dl-pelletierine" "8-methylnorlobelone" "2-acetonylpiperidine" "(r)-1-(2-piperidyl)acetone" "pelletierine, (+-)-" "pelletierine, (r)-(-)-" "1-(2-piperidinyl)-2-propanone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

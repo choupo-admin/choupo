@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/extendedUniquacInteractions.schema.json",
+  "title": "Extended UNIQUAC interactions (interactions.dat)",
+  "description": "The interaction energies u_ij(T) = u0 + ut (T - 298.15) of the set, symmetric.",
+  "x-choupo": {
+    "home": "data/standards/parameters/ExtendedUNIQUAC/<Set>/interactions.dat",
+    "caseHome": "constant/parameters/ExtendedUNIQUAC/<Set>/interactions.dat",
+    "reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp (ExtendedUNIQUAC constructor)",
+    "select": "a file under parameters/ExtendedUNIQUAC/ named interactions.dat",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "convention",
+    "table",
+    "pairs"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`extendedUNIQUACInteractions`.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:169",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "set": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Must equal the set's convention.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:64",
+      "x-whenMissing": "refuse"
+    },
+    "table": {
+      "type": "string",
+      "description": "Where the table is printed.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:169",
+      "x-whenMissing": "refuse"
+    },
+    "units": {
+      "type": "object",
+      "description": "Units of the table, as written.",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardNote": "the reader takes u0 in K and ut in K/K; a unit written here is not converted",
+      "properties": {
+        "u0": {
+          "type": "string",
+          "description": "Unit of u0.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "K"
+        },
+        "ut": {
+          "type": "string",
+          "description": "Unit of ut.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "K/K"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pairs": {
+      "type": "array",
+      "description": "`{ i; j; u0; ut; }` per pair.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:170",
+      "x-whenMissing": "refuse",
+      "items": {
+        "type": "object",
+        "description": "One pair.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "i": {
+            "type": "string",
+            "description": "Species i.",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:172",
+            "x-whenMissing": "refuse"
+          },
+          "j": {
+            "type": "string",
+            "description": "Species j.",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:172",
+            "x-whenMissing": "refuse"
+          },
+          "u0": {
+            "type": "number",
+            "description": "u at 298.15 K.",
+            "unit": "K",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:174",
+            "x-whenMissing": "refuse"
+          },
+          "ut": {
+            "type": "number",
+            "description": "Slope of u in T.",
+            "unit": "K/K",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:175",
+            "x-whenMissing": "refuse"
+          },
+          "fixed": {
+            "type": "string",
+            "description": "Marks a value that is a convention of the series, not a fit.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          },
+          "u0Note": {
+            "type": "string",
+            "description": "Note on u0.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          },
+          "utNote": {
+            "type": "string",
+            "description": "Note on ut.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "i",
+          "j",
+          "u0",
+          "ut"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

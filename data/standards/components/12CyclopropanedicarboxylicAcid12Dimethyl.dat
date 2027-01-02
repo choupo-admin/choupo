@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopropanedicarboxylic-acid, 1,2-dimethyl-  (C7H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopropanedicarboxylicAcid12Dimethyl;
+formula     C7H10O4;
+InChIKey    SLBKGBQKBVOZRI-UHFFFAOYSA-N;
+MW          158.153;      // g/mol
+Tc          803.77;      // K
+Pc          42.999;      // bar
+omega       1.0146;      // -
+Tb          594.54;      // K
+HvapTb      74858.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0985602  2344.7387  -134.143);
+    Trange        (200.0  614.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1573.1642 -1.184826 0.00035235018);
+    Trange        (200.0  594.5);
+}
+surfaceTension
+{
+    A     0.05305062;
+    B     0;
+    Tc    914.68;
+    n     0.815633;
+    Tmin  200.0;
+    Tmax  594.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.176044 0.68146206 -0.00040792741 8.7992173e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

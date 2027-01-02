@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1S)-(+)-10-camphorsulfonamide  (C10H17NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1S10Camphorsulfonamide;
+formula     C10H17NO3S;
+InChIKey    SBLUNABTQYDFJM-GMSGAONNSA-N;
+MW          231.310;      // g/mol
+Tb          671.62;      // K
+HvapTb      44789.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.0600028  1798.6194  -82.7371);
+    Trange        (490.0  691.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5379425  0.00137005  0);
+    Trange        (490.0  671.6);
+}
+surfaceTension
+{
+    A     0.058346902;
+    B     0;
+    Tc    1033.26;
+    n     1.23339;
+    Tmin  490.0;
+    Tmax  671.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

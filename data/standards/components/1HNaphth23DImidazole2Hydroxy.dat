@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[2,3-d]imidazole, 2-hydroxy-  (C11H8N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth23DImidazole2Hydroxy;
+formula     C11H8N2O;
+InChIKey    HUOPXZLFTBYAML-UHFFFAOYSA-N;
+MW          184.198;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.360885  0.0012777  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

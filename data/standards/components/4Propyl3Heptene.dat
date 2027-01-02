@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-propyl-3-heptene  (C10H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Propyl3Heptene;
+formula     C10H20;
+CAS         4485-13-6;
+InChIKey    JEVSSCXTVQHWCX-UHFFFAOYSA-N;
+MW          140.270;      // g/mol
+Tc          594.29;      // K
+Pc          22.229;      // bar
+omega       0.4374;      // -
+Tb          424.15;      // K
+HvapTb      39631.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0109861  1394.1387  -76.0696);
+    Trange        (200.0  444.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1081.024 -1.3092829 0.00059792502);
+    Trange        (200.0  424.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2360087  0.00158446  0);
+    Trange        (200.0  424.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.904478;
+        B     1035.0604;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  424.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4270182;
+        D     -0.00214819;
+        E     0;
+        Tmin  200.0;
+        Tmax  424.1;
+    }
+}
+surfaceTension
+{
+    A     0.067909977;
+    B     0;
+    Tc    652.53;
+    n     1.7223;
+    Tmin  200.0;
+    Tmax  424.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-47.421899 1.1015895 -0.00070845322 1.8774134e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -146103.5;      // J/mol ideal gas
+    s_298     537.735;      // J/(mol K) absolute
+    vaporisation { dH_298 48877.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-propylhept-3-ene" "3-heptene, 4-propyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

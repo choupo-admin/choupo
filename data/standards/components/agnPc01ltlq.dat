@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: agn-pc-01ltlq  (C15H21NO6, CAS 14277-97-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        agnPc01ltlq;
+formula     C15H21NO6;
+CAS         14277-97-5;
+InChIKey    VZFRNCSOCOPNDB-UHFFFAOYSA-N;
+MW          311.334;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.369 1.69234 -0.0011391 2.976e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 4; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2NH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2NH; count 1; } { group COOH; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH; count 3; } { group dC; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group COOH; count 3; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-(2-hydroxy-2-oxoethyl)-4-(6-methyl-7-oxidanyl-7-oxidanylidene-hepta-2,4-dien-2-yl)pyrrolidine-2-carboxylic acid" "4-(6-carboxyhepta-2,4-dien-2-yl)-3-(carboxymethyl)proline" "(2s,3s,4s)-4-[(2e,4e,6s)-6-carboxyhepta-2,4-dien-2-yl]-3-(carboxymethyl)pyrrolidine-2-carboxylic acid" "3-(carboxymethyl)-4-(7-hydroxy-6-methyl-7-oxohepta-2,4-dien-2-yl)pyrrolidine-2-carboxylic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1126760.0;      // J/mol ideal-gas
+    s_298     731.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-698020.0"; }
+}

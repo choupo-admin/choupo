@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydroxymyristic acid  (C14H28O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxymyristicAcid;
+formula     C14H28O3;
+CAS         2507-55-3;
+InChIKey    JYZJYKOZGGEXSX-UHFFFAOYSA-N;
+MW          244.375;      // g/mol
+Tc          752.73;      // K
+Pc          17.758;      // bar
+omega       1.3487;      // -
+Tb          608.62;      // K
+HvapTb      74204.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8447008  2237.757  -146.172);
+    Trange        (330.0  628.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1247.865 -1.0952607 0.0003558742);
+    Trange        (330.0  608.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8038237  0.00156585  0);
+    Trange        (330.0  608.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.181408;
+        B     4177.374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  608.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.273278;
+        D     -0.0015508;
+        E     0;
+        Tmin  330.0;
+        Tmax  608.6;
+    }
+}
+surfaceTension
+{
+    A     0.051440632;
+    B     0;
+    Tc    936.33;
+    n     1.35406;
+    Tmin  330.0;
+    Tmax  608.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.908927 1.5392493 -0.00090424133 2.0192941e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -842801.0;      // J/mol ideal gas
+    s_298     808.994;      // J/(mol K) absolute
+    vaporisation { dH_298 130477.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanyltetradecanoic acid" "2-hydroxytetradecanoic acid" "alpha-hydroxymyristic acid" ".alpha.-hydroxymyristic acid" "dl-alpha-hydroxymyristic acid" "tetradecanoic acid, 2-hydroxy-" "alpha-hydroxy-n-tetradecylic acid" "tetradecanoic acid, 2-hydroxy" "2-hydroxymyristate" "alpha-hydroxymyristate" "a-hydroxymyristate" "a-hydroxymyristate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

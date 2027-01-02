@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (3-bromopropoxy)-tert-butyldimethylsilane  (C9H21BrOSi, CAS 89031-84-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3BromopropoxyTertButyldimethylsilane;
+formula     C9H21BrOSi;
+CAS         89031-84-5;
+InChIKey    QGMROEZDWJTIDW-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          253.255;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group C; count 1; } { group CH2O; count 1; } { group Br; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group C; count 1; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylpropoxy-tert-butyl-dimethyl-silane" "3-bromopropoxy-tert-butyl-dimethylsilane" "(3-bromopropoxy)(tert-butyl)dimethylsilane" "(3-bromopropoxy)-t-buyl-1-dimethylsilane" "propane, 1-bromo-3-(t-butyldimethylsilyloxy)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

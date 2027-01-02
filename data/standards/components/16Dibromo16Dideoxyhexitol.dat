@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dibromo-1,6-dideoxyhexitol  (C6H12Br2O4, CAS 56502-00-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        16Dibromo16Dideoxyhexitol;
+formula     C6H12Br2O4;
+CAS         56502-00-2;
+InChIKey    VFKZTMPDYBFSTM-UHFFFAOYSA-N;
+MW          307.966;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.252 0.8098 -0.0005798 1.656e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 4; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group Br; count 2; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 4; } { group Br; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,6-bis(bromanyl)hexane-2,3,4,5-tetrol" "mitolactol" "dibromodulcitol" "mitobronitol" "1,6-dibromohexane-2,3,4,5-tetraol" "dibromannit" "dibromannitol" "mielobromol" "myelobromol" "dibromomannitol" "1,6-dibromomannitol" "1,6-dibromo-d-mannitol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -744550.0;      // J/mol ideal-gas
+    s_298     657.24;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-528760.0"; }
+}

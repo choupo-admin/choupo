@@ -29,7 +29,7 @@ License
 /*---------------------------------------------------------------------------*\
   origin -- the ORIGIN MARK every EduTool result panel carries, and the one
   legend the tool frame draws above every tool (DEV.md 4c C112, points 15
-  and 18; the four words and their meanings live in originKinds.ts).
+  and 18; the five words and their meanings live in originKinds.ts).
 
   A mark is a small row at the head of a result panel: the word "origin", one
   dotted badge per origin the panel's numbers have, and an optional short
@@ -129,6 +129,7 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
         if (assumed) return "assumed:";
         if (set && set.length > 0) return "set by the controls:";
         return ORIGIN_WORDS.assumption;
+      case "simulation": return ORIGIN_WORDS.simulation;
     }
   };
 
@@ -213,7 +214,7 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
 
 /** The legend, drawn ONCE by the tool frame (MethodsWorkspace) above every
  *  tool: which origins THIS page's numbers have (from its registry entry),
- *  and -- one click away, in visible text -- what each of the four words
+ *  and -- one click away, in visible text -- what each of the five words
  *  means.  Folded by default so it costs one thin row. */
 export function OriginLegend({ origins }: {
   origins: readonly OriginKind[];

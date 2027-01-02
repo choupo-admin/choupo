@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-oxybis(N,N-bis(2-methoxyethyl)acetamide)  (C16H32N2O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22OxybisNNBis2MethoxyethylAcetamide;
+formula     C16H32N2O7;
+InChIKey    DRXHWAJLKSDUDZ-UHFFFAOYSA-N;
+MW          364.439;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1504.783 -1.4254693 0.00050371006);
+    Trange        (290.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2030653  0.00115783  0);
+    Trange        (290.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.692724;
+        B     3849.3257;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6833418;
+        D     -0.00051516;
+        E     0;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.081805623;
+    B     0;
+    Tc    1153.85;
+    n     2.52448;
+    Tmin  290.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

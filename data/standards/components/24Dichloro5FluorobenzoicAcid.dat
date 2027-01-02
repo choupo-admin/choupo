@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichloro-5-fluorobenzoic acid  (C7H3Cl2FO2, CAS 86522-89-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Dichloro5FluorobenzoicAcid;
+formula     C7H3Cl2FO2;
+CAS         86522-89-6;
+InChIKey    KZCWJHUTTSVCRO-UHFFFAOYSA-N;
+MW          208.997;      // g/mol
+Tc          852.84;      // K
+Pc          37.454;      // bar
+omega       0.8186;      // -
+Tb          621.02;      // K
+HvapTb      60555.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.99 0.4876 -0.00031688 7.45e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group COOH; count 1; } { group ACCl; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group F; count 1; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4-bis(chloranyl)-5-fluoranyl-benzoic acid" "2,4-dichloro-5-fluoro benzoic acid" "2 4-dichloro-5-fluorobenzoic acid" "2,4-dichloro-5-fluorobenzoicacid;" "2,4-dichloro-5-fluoro-benzoic acid" "benzoicacid, 2,4-dichloro-5-fluoro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -563550.0;      // J/mol ideal-gas
+    s_298     455.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-471000.0"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-azetidinylpropanoate  (C8H15NO2, CAS 7730-42-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl3Azetidinylpropanoate;
+formula     C8H15NO2;
+CAS         7730-42-9;
+InChIKey    JHEBCRMYKMBVBX-UHFFFAOYSA-N;
+MW          157.213;      // g/mol
+Tc          648.58;      // K
+Pc          30.190;      // bar
+omega       0.6047;      // -
+Tb          464.71;      // K
+HvapTb      43074.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.847 1.01032 -0.000705 1.918e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2COO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2N; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 3; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-(azetidin-1-yl)propanoate" "1-azetidinepropanoic acid, ethyl ester" "1-(2-carbethoxyethyl)azetidine" "ethyl 3-azetidin-1-ylpropanoate" "ethyl 3-(1-azetidinyl)propionate" "ethyl 3-(azetidin-1-yl)propionate" "ethyl azetidine-1-propionate" "1-(2-ethoxycarbonylethyl)azetidine" "3-(azetidin-1-yl)-propionic acid ethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -365060.0;      // J/mol ideal-gas
+    s_298     487.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-114650.0"; }
+}

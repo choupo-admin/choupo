@@ -1,0 +1,88 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Proline (pyrrolidine-2-carboxylic acid), crystal (C5H9NO2).  MW 115.132 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -519.0 +/- 2.1 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 90, Santos et al.,
+              J. Phys. Chem. B 118 (2014) 10130; the original was not read); read from page images).  Status in that
+              work: the value the authors recommend (bold in Table 3, repeated in Table 7).  The other values printed
+              there are -515.2, -524.4 and -507.6.
+              the crystal heat capacity from 260 to 350 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 26 (2021) 4298, Table S9 (Supplementary Materials; crystal PROLIN): within 0.02 % of that
+              table, 0.38 % rms and 1.0 % at most from their 27 measured points in that range; the authors state 1 %
+              in this range; the table goes on to 430 K, but its own correlation changes piece at 350 K and one cubic
+              does not follow both.
+              the crystal entropy s_298 = 163.9 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Cole, Hutchens & Stout (their ref. 30) from 11 K; the part below is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/proline-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (527 K, 19 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    FORM: the anhydrous crystal.  In contact with water at 25 C a hydrate forms (Do et al., RSC Adv. 10 (2020) 44205),
+    so this record is not the solid of a saturated solution at 25 C.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        proline;
+formula     C5H9NO2;
+InChIKey    ONIBWKKTOPOVIA-BYPYZUCNSA-N;
+MW          115.132;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -519000;        // J/mol  crystalline [-519.0 +/- 2.1 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     163.9;           // J/(mol K)  crystalline, third law [Pokorny et al. 2021, Table S9]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 28.52581  0.4357159  -0.0003562506  8.7983e-07 );   // J/(mol K), T in K; 150.1 at 298.15 K
+    Trange        ( 260  350 );        // [fit to Pokorny et al. 2021, Table S9]
+    check         { T 298.15 K; value 150.1 J/mol/K; tolerance 0.00033; }   // printed there
+}
+
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
+provenance
+{
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-519.0 +/- 2.1 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 90, Santos et al., J. Phys. Chem. B 118 (2014) 10130; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Cole, Hutchens & Stout (their ref. 30) from 11 K; the part below is extrapolated";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S9; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 350 K; largest deviation 0.02 %";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S9; read from a page image";
+    }
+}

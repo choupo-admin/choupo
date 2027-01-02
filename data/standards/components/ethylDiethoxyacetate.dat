@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl diethoxyacetate  (C8H16O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylDiethoxyacetate;
+formula     C8H16O4;
+CAS         6065-82-3;
+InChIKey    XCLBIKIQSCTANZ-UHFFFAOYSA-N;
+MW          176.212;      // g/mol
+Tc          638.99;      // K
+Pc          24.826;      // bar
+omega       0.6724;      // -
+Tb          469.88;      // K
+HvapTb      48082.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6371962  1885.7626  -62.7223);
+    Trange        (200.0  489.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1308.3798 -1.2009852 0.00043334511);
+    Trange        (200.0  469.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4828211  0.00113642  0);
+    Trange        (200.0  469.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.074488;
+        B     1705.6237;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5163554;
+        D     -0.00153168;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.9;
+    }
+}
+surfaceTension
+{
+    A     0.057543921;
+    B     0;
+    Tc    722.90;
+    n     1.36951;
+    Tmin  200.0;
+    Tmax  469.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (70.343 0.58856 -9.8e-05 -8.32e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -795450.0;      // J/mol ideal-gas
+    s_298     531.93;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,2-diethoxyethanoate" "ethyl 2,2-diethoxyacetate" "acetic acid, diethoxy-, ethyl ester" "glyoxylic acid ethyl ester diethyl acetal" "acetic acid, 2,2-diethoxy-, ethyl ester" "diethoxyacetic acid ethyl ester" "ethyl glyoxylate diethyl acetal" "p298" "aceticacid, diethoxy-, ethyl ester (9ci); glyoxylic acid, ethyl ester, 2-(diethylacetal) (8ci); glyoxylic acid, ethyl ester, diethyl acetal (6ci,7ci); ethyl2,2-diethoxyacetate; ethyl diethoxyacetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-506330.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

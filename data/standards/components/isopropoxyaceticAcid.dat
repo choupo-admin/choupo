@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isopropoxyacetic acid  (C5H10O3, CAS 33445-07-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropoxyaceticAcid;
+formula     C5H10O3;
+CAS         33445-07-7;
+InChIKey    OAIRTVZAAFZBMR-UHFFFAOYSA-N;
+MW          118.132;      // g/mol
+Tc          675.86;      // K
+Pc          38.198;      // bar
+omega       0.6805;      // -
+Tb          481.49;      // K
+HvapTb      45910.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.761 0.47234 -0.000213 2.1e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propan-2-yloxyethanoic acid" "2-propan-2-yloxyacetic acid" "acetic acid, (1-methylethoxy)-" "2-isopropoxyacetic acid" "iso-propoxy acetic acid" "agn-pc-0d8b4n" "(propan-2-yloxy)acetic acid" "2-(propan-2-yloxy)acetic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -634300.0;      // J/mol ideal-gas
+    s_298     405.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-460130.0"; }
+}

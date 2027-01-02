@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      1Propanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  -0.32;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.18;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  306;   // +/- 52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  931;   // +/- 65 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  -0.32;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.18;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  306;   // +/- 52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  931;   // +/- 65 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  0.33;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.54;   // +/- 0.25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  88;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  1034;   // +/- 92 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  0.33;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.54;   // +/- 0.25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  88;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  1034;   // +/- 92 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  -1.211;   // +/- 0.099 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.24;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  614;   // +/- 34 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  992;   // +/- 47 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ij  -1.211;   // +/- 0.099 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.a_ji  -2.24;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ij  614;   // +/- 34 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-diEthylCarbonate.b_ji  992;   // +/- 47 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d3bba78e3e7f370d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-bubble-je0201018.dat";
+            doi       "10.1021/je0201018";
+            sha256    "32c5bc6543c484de3eda701cd93356c0c9be50b127f7099b2af1c7ac2b06dd8f";
+            provenance measured;
+            archiveFile "je0201018.xml";
+            system    "1Propanol + diEthylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-diEthylCarbonate-HE-je1013476-b13.dat";
+            doi       "10.1021/je1013476";
+            sha256    "b9666e74a73eaa1511619924b390eb6115871e9d52e7b1fc350cb29781024319";
+            provenance measured;
+            archiveFile "je1013476.xml";
+            system    "1Propanol + diEthylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.9887; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

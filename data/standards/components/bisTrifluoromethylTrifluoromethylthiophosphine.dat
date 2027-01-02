@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl)trifluoromethylthiophosphine  (C3F9PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylTrifluoromethylthiophosphine;
+formula     C3F9PS;
+InChIKey    RPVSWFNLXFRYAH-UHFFFAOYSA-N;
+MW          270.0524;      // g/mol
+Tb          333.62;      // K
+HvapTb      29167.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.906084  1111.4084  -48.6732);
+    Trange        (200.0  353.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0359153  0.00185169  0);
+    Trange        (200.0  333.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.158772;
+        B     1065.4641;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7452174;
+        D     -0.00345258;
+        E     0;
+        Tmin  200.0;
+        Tmax  333.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (31.327266 0.61227919 -0.00064405507 2.3976332e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-di-tert-butyl-9,9-dimethylxanthene  (C23H30O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        27DiTertButyl99Dimethylxanthene;
+formula     C23H30O;
+InChIKey    COCYABCDIOEUAC-UHFFFAOYSA-N;
+MW          322.492;      // g/mol
+Tc          852.64;      // K
+Pc          14.294;      // bar
+omega       0.7212;      // -
+Tb          659.80;      // K
+HvapTb      60681.7;      // J/mol
+Tm          466.80;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0700337  2268.7675  -101.583);
+    Trange        (466.8  679.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1186265  0.00071618  0);
+    Trange        (466.8  659.8);
+}
+surfaceTension
+{
+    A     0.038914475;
+    B     0;
+    Tc    1015.07;
+    n     0.937151;
+    Tmin  466.8;
+    Tmax  659.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2016.11.020"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphtho[2,3-d]imidazole-2(3H)-thione, 5,6,7,8-tetrahydro-  (C11H12N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphtho23DImidazole23HThione5678Tetrahydro;
+formula     C11H12N2S;
+InChIKey    YVBPGKSYHCXKCN-UHFFFAOYSA-N;
+MW          204.291;      // g/mol
+Tc          1001.73;      // K
+Pc          42.943;      // bar
+omega       0.6947;      // -
+Tb          709.13;      // K
+HvapTb      62122.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8241539  2259.5553  -117.379);
+    Trange        (200.0  729.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.278257 1.0903238 -0.0007749294 2.1677561e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

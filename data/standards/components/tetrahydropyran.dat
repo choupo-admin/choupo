@@ -86,6 +86,7 @@ liquidHeatCapacity
 groups
 {
     joback ( { group rCH2; count 5; } { group etherRing; count 1; } );
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 3; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity
@@ -122,6 +123,8 @@ uniquac
     r   3.7251;
     q   3.0850;
 }
+
+InChIKey    DHXVGJBLRPWPCS-UHFFFAOYSA-N;
 
 provenance
 {

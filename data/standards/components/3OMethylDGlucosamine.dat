@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-O-Methyl-D-glucosamine-  (C7H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3OMethylDGlucosamine;
+formula     C7H15NO5;
+InChIKey    WEGAZRQPNJDIJL-YDEIVXIUSA-N;
+MW          193.199;      // g/mol
+surfaceTension
+{
+    A     0.13280836;
+    B     0;
+    Tc    1153.85;
+    n     2.73162;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (36.504934 0.8064641 -0.00037075795 3.1155707e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

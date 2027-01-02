@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Diiodopropane  (C3H6I2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane22Diiodo;
+formula     C3H6I2;
+CAS         630-13-7;
+InChIKey    AZUCPFMKPGFGTB-UHFFFAOYSA-N;
+MW          295.889;      // g/mol
+Tc          754.63;      // K
+Pc          42.663;      // bar
+omega       0.1680;      // -
+Tb          474.25;      // K
+HvapTb      43386.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2586838  1795.1391  -52.1593);
+    Trange        (200.0  494.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.268382;
+        B     1645.9109;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.111989;
+        D     -0.00158525;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.3;
+    }
+}
+surfaceTension
+{
+    A     0.08794909;
+    B     0;
+    Tc    754.63;
+    n     1.56187;
+    Tmin  200.0;
+    Tmax  474.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.9537379 0.42323774 -0.00032748988 1.0706573e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   65499.0;      // J/mol ideal gas
+    s_298     371.551;      // J/(mol K) absolute
+    vaporisation { dH_298 47503.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group C; count 1; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(iodanyl)propane" "agn-pc-00a0f4" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

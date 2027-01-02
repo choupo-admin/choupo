@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: mirex  (C10Cl12, CAS 2385-85-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mirex;
+formula     C10Cl12;
+CAS         2385-85-5;
+InChIKey    GVYLCNUFSHDAAW-UHFFFAOYSA-N;
+MW          545.51;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-547.33 4.6244 -0.007147 3.7008e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CCl2; count 2; } { group CCl; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 8; } { group CCl2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C_ring; count 10; } { group Cl; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dechlorane" "perchloropentacyclodecane" "paramex" "perchlorodihomocubane" "bichlorendo" "dodecaclor" "ferriamicide" "perchlordecone" "mirex solution" "dodecachloropentacyclodecane" "fire ant bait" "hrs l276" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   6890.0;      // J/mol ideal-gas
+    s_298     879.13;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=160960.0"; }
+}

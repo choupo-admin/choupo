@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopropyl sulfide  (C6H14S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylSulfide;
+formula     C6H14S;
+CAS         625-80-9;
+InChIKey    XYWDPYKBIRQXQS-UHFFFAOYSA-N;
+MW          118.238;      // g/mol
+Tc          586.61;      // K
+Pc          32.246;      // bar
+omega       0.3085;      // -
+Tb          393.82;      // K
+HvapTb      35324.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0136718  1350.2435  -56.9262);
+    Trange        (200.0  413.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1133.7461 -1.2109796 0.00050566521);
+    Trange        (200.0  393.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0257895  0.00132959  0);
+    Trange        (200.0  393.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.824281;
+        B     990.04626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6016072;
+        D     -0.00193794;
+        E     0;
+        Tmin  200.0;
+        Tmax  393.8;
+    }
+}
+surfaceTension
+{
+    A     0.063263907;
+    B     0;
+    Tc    605.87;
+    n     1.45677;
+    Tmin  200.0;
+    Tmax  393.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.67 0.58007 -0.0002688 3.16e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -135860.0;      // J/mol ideal-gas
+    s_298     432.06;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propan-2-ylsulfanylpropane" "diisopropyl sulfide" "propane, 2,2'-thiobis-" "2,4-dimethyl-3-thiapentane" "isopropyl sulphide" "diisopropyl sulphide" "2,2'-thiodipropane" "propane,2'-thiobis-" "isopropyl sulfide (8ci)" "2-(isopropylsulfanyl)propane" "2-(propan-2-ylthio)propane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=27880.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

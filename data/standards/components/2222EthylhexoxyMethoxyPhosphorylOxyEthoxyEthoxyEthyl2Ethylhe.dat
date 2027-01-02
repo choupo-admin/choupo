@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-(2-((2-ethylhexoxy(methoxy)phosphoryl)oxy)ethoxy)ethoxy)ethyl 2-ethylhexyl methyl phosphate  (C24H52O10P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2222EthylhexoxyMethoxyPhosphorylOxyEthoxyEthoxyEthyl2Ethylhe;
+formula     C24H52O10P2;
+InChIKey    NWILCVWERFCMQF-UHFFFAOYSA-N;
+MW          562.618;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1412.7485 -1.3574525 0.00049635008);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6087598  0.00112344  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8556822;
+        D     -0.00027904;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.072699624;
+    B     0;
+    Tc    1153.85;
+    n     2.64197;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

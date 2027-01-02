@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyltriisopropylsilane  (C12H26Si, CAS 24400-84-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allyltriisopropylsilane;
+formula     C12H26Si;
+CAS         24400-84-8;
+InChIKey    AKQHUJRZKBYZLC-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          198.425;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 3; } { group CH2=CH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 3; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tri(propan-2-yl)-prop-2-enyl-silane" "tri(propan-2-yl)-prop-2-enylsilane" "akqhujrzkbyzlc-uhfffaoysa-" "silane,tris(1-methylethyl)-2-propen-1-yl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

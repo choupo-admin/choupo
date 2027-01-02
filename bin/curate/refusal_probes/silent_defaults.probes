@@ -1,0 +1,48 @@
+# A field missing from a record is never a number assumed in silence (the
+# choupo-record rule 5): it is refused by name with its remedy, or, where the
+# calculation can go on with an approximation, announced by the record's name.
+#  (a) dissociation  derived from `dissociatesTo` or the dissolution masters; a
+#                    written value that disagrees is refused; with neither, the
+#                    osmotic pressure refuses by the component's name.
+#  (b) omega         absent is absent (never 0): the cubic refuses by name.
+group      silent-defaults
+row        silent-defaults
+binary     choupoSolve
+base       tutorials/steady/membranes/membrane01_RO_NaCl_seawater
+strip      expected
+ok_head    "silent_defaults: OK -- "
+fail_head  "silent_defaults: FAIL"
+ok         a missing dissociation or omega is refused by the record's name,
++          a disagreeing dissociation is refused, and a salt with only its dissolution
++          masters derives its van 't Hoff factor and runs
+
+probe      DISSOCIATION-ABSENT (a molecular solute with no `dissociation`)
+  base     tutorials/steady/membranes/membrane02_NF_sugar
+  copy     constant/components/glucose.dat	data/standards/components/glucose.dat
+  edit     constant/components/glucose.dat	re:^dissociation\s+1;[^\n]*$	
+  edit     constant/components/glucose.dat	name           glucose;	name           glucose;\nvariationOf glucose;\nvariationReason "the catalogue record with its dissociation removed, to probe the refusal";
+  match    component 'glucose': the van 't Hoff factor `dissociation` is not in its record
+  match    write `dissociation 1;`
+
+probe      DISSOCIATION-DISAGREES (a written factor against the ion map)
+  copy     constant/components/NaCl.dat	data/standards/components/NaCl.dat
+  edit     constant/components/NaCl.dat	re:^dissociation\s+2;	dissociation   3;
+  edit     constant/components/NaCl.dat	name           NaCl;	name           NaCl;\nvariationOf NaCl;\nvariationReason "the catalogue record with a wrong dissociation, to probe the refusal";
+  match    component 'NaCl': `dissociation 3.000000` disagrees with the sum of its `dissociatesTo` coefficients
+
+control    DISSOCIATION-FROM-MASTERS (NaCl with no ion map and no written factor)
+  copy     constant/components/NaCl.dat	data/standards/components/NaCl.dat
+  edit     constant/components/NaCl.dat	re:^dissociation\s+2;[^\n]*$	
+  edit     constant/components/NaCl.dat	re:^dissociatesTo[^\n]*$	
+  edit     constant/components/NaCl.dat	name           NaCl;	name           NaCl;\nvariationOf NaCl;\nvariationReason "the catalogue record with its ion map removed: the factor derives from the halite masters";
+  nomatch  van 't Hoff factor `dissociation` is not in its record
+
+probe      OMEGA-ABSENT (propane with no acentric factor, Peng-Robinson)
+  binary   choupoProps
+  base     tutorials/props/molecular/zRoots01_propane_pr
+  copy     constant/components/propane.dat	data/standards/components/propane.dat
+  edit     constant/components/propane.dat	re:^omega\s+[0-9.]+;[^\n]*$	
+  edit     constant/components/propane.dat	name        propane;	name        propane;\nvariationOf propane;\nvariationReason "the catalogue record with its omega removed, to probe the refusal";
+  match    component 'propane': the acentric factor `omega` is missing from its record
+  match    add `omega <value>;`
+

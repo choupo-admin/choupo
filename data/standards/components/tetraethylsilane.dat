@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetraethylsilane  (C8H20Si)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethylsilane;
+formula     C8H20Si;
+CAS         631-36-7;
+InChIKey    VCZQFJFZMMALHB-UHFFFAOYSA-N;
+MW          144.333;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          421.54;      // K
+HvapTb      38680.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2337887  1572.2761  -49.6762);
+    Trange        (200.0  441.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1034.4608 -1.0226263 0.00039756075);
+    Trange        (200.0  421.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3441323  0.00134803  0);
+    Trange        (200.0  421.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.770785;
+        B     1494.7532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5818172;
+        D     -0.00172554;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.5;
+    }
+}
+surfaceTension
+{
+    A     0.055503823;
+    B     0;
+    Tc    648.53;
+    n     1.49076;
+    Tmin  200.0;
+    Tmax  421.5;
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "silane, tetraethyl-" "agn-pc-03d4eu" "tetraethylsilane;tetraethylsilicon;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

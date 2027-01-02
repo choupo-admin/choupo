@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-propanetriyl tris(3-oxodecanoate)  (C33H56O9, CAS 94236-90-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123PropanetriylTris3Oxodecanoate;
+formula     C33H56O9;
+CAS         94236-90-5;
+InChIKey    JMGZJVGBEHSEEW-UHFFFAOYSA-N;
+MW          596.802;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.513 2.89636 -0.0014347 1.8258e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2CO; count 3; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2CO; count 3; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 23; } { group CH; count 1; } { group CdO; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(3-oxidanylidenedecanoyloxy)propyl 3-oxidanylidenedecanoate" "glyceryl tri(3-oxodecanoate)" "2,3-bis(3-oxodecanoyloxy)propyl 3-oxodecanoate" "decanoic acid, 3-oxo-, 1,2,3-propanetriyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2019310.0;      // J/mol ideal-gas
+    s_298     1665.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1093330.0"; }
+}

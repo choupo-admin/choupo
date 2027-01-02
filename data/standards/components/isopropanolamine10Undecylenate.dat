@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isopropanolamine 10-undecylenate  (C14H29NO3, CAS 68052-42-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isopropanolamine10Undecylenate;
+formula     C14H29NO3;
+CAS         68052-42-6;
+InChIKey    LZHOZIXVTRGBKD-UHFFFAOYSA-N;
+MW          259.39;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.689 1.26022 -0.0004955 3.9e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-azanylpropan-2-ol;undec-10-enoic acid" "10-undecenoic acid, compd. with 1-amino-2-propanol (1:1)" "1-aminopropan-2-ol; undec-10-enoic acid" "undec-10-enoic acid - 1-aminopropan-2-ol (1:1)" "undec-10-enoic acid, compound with 1-aminopropan-2-ol (1:1)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -792470.0;      // J/mol ideal-gas
+    s_298     950.49;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-366640.0"; }
+}

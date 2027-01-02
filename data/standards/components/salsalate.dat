@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Carboxyphenyl 2-hydroxybenzoate  (C14H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        salsalate;
+formula     C14H10O5;
+CAS         552-94-3;
+InChIKey    WVYADZUPLLSGPU-UHFFFAOYSA-N;
+MW          258.229;      // g/mol
+Tc          843.16;      // K
+Pc          35.771;      // bar
+omega       1.3367;      // -
+Tb          652.04;      // K
+HvapTb      73966.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6775565  2401.826  -137.936);
+    Trange        (430.0  672.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6576051  0.00123837  0);
+    Trange        (430.0  652.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7715638;
+        D     -0.00016596;
+        E     0;
+        Tmin  430.0;
+        Tmax  652.0;
+    }
+}
+surfaceTension
+{
+    A     0.06108159;
+    B     0;
+    Tc    1003.14;
+    n     1.13891;
+    Tmin  430.0;
+    Tmax  652.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -689302.5;      // J/mol ideal gas
+    s_298     575.142;      // J/(mol K) absolute
+    vaporisation { dH_298 122261.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-42.26 1.2671 -0.00096752 2.855e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxyphenyl)carbonyloxybenzoic acid" "sasapyrine" "disalcid" "salicylsalicylic acid" "disalicylic acid" "saloxium" "sasapyrinum" "diacesal" "diplosal" "disalyl" "nobacid" "salical" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

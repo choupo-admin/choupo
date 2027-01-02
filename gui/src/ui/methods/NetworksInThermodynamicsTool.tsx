@@ -42,20 +42,23 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Group, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  BOIL_MEASURED, BUTANOL, DIRECT_BASE, DORTMUND_ROWS, ESTER, EX6, GRAPH, GRAPH_ONE, GRAPH_START, GRAPH_TWO, HAND_PRESSURE, HINGE_POINTS, MINI, M, PAIR_NAME, PAIR_ROWS, PAPERS, PREDICTED, PREDICTED_ROWS, P_ATM, RULER, RULER_AS, SLOPE, S_KNOB, TIE_298, TIE_LINES,
-  TRAIN, TRAIN_BEST, TRAIN_LINKS, TRAIN_PATH, TRAIN_SLOPE, TRAIN_TOO_FAR, TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, areaBySum, at298, boilErrors, butanolPair, directLn1, f, fromGE, g, gEform, layersAt, ln1Back,
-  meets, meetsKelvin, neighbors, pairScore, pressureError, score, sg, sliderModels, sum, withUncertainty, type PairId, type Row,
+  BOIL_MEASURED, BUTANOL, DIRECT_BASE, DORTMUND_ROWS, ESTER, EX6, EXAMPLE_ROUTE, GRAPH, GRAPH_ONE, GRAPH_START, GRAPH_TWO, HAND_PRESSURE, HINGE_POINTS, LAST, LAST_RANGE, MINI, M, PAIR_NAME, PAIR_ROWS, PAPERS, PLACE, PREDICTED, PREDICTED_ROWS, P_ATM, ROUTE_NAME, RULER, RULER_AS, SLOPE, S_KNOB, TIE_298, TIE_LINES,
+  TRAIN, TRAIN_BEST, TRAIN_LINKS, TRAIN_PATH, TRAIN_SLOPE, TRAIN_TOO_FAR, TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, areaBySum, at298, boilErrors, butanolPair, curvature, directLn1, f, fromGE, g, gEform, layerOf, layersAt, ln1Back,
+  meets, meetsKelvin, neighbors, pairScore, pressureError, score, sg, sliderModels, sum, withUncertainty, type BoxId, type PairId, type Route, type Row,
 } from "./networksInThermodynamicsFacts.js";
-import { CeilingFigure, ConsistencyFigure, FirstPictureFigure, HingesFigure, MoleculeFigure, MoreHingesFigure, TrainingFigure, VerdictFigure } from "./NetworksInThermodynamicsFigures.js";
-import { NETWORKS_LIMITS, NETWORKS_OPENING, NETWORKS_QUIZ, NETWORKS_STEPS, NETWORKS_TITLE } from "./networksInThermodynamicsLesson.js";
+import { CeilingFigure, ChainMap, ConsistencyFigure, FirstPictureFigure, HingesFigure, MixingFigure, MoleculeFigure, MoreHingesFigure, OriginShape, RouteSquares, SmallMap, TrainingFigure, VerdictFigure } from "./NetworksInThermodynamicsFigures.js";
+import { BACK_TO_DECANTER, NETWORKS_LIMITS, NETWORKS_OPENING, NETWORKS_QUIZ, NETWORKS_STEPS, NETWORKS_TITLE } from "./networksInThermodynamicsLesson.js";
 import { KnobSlider } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { TexText } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+/** The line that opens a fold: tall enough for a finger. */
+const SUMMARY = { cursor: "pointer", padding: "10px 0" } as const;
 const ESTER_CASE = "props/compare/aniline01_water_lle", BUTANOL_CASE = "props/curation/curate14_nrtl_butanol_water";
 const runMark = (note: string, where = ESTER_CASE): JSX.Element => <OriginMark of="engine" run={{ mode: "recorded", case: where, commit: "stored results" }} note={note} />;
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} />;
@@ -65,10 +68,16 @@ const SOLUBILITY = "recommended and tentative solubilities: IUPAC Solubility Dat
 const MINIATURE = "the miniature network: mathematics on numbers chosen for the page";
 const kPa = (p: number, d = 2): string => f(p / 1000, d);
 
+/** The tag of a route, in words and in the colors of the map. */
+function RouteTag({ route }: { route: Route }): JSX.Element {
+  return <Group gap={5} wrap="nowrap" px={7} py={1} style={{ ...CARD, flex: "none" }} data-route-tag={route}><RouteSquares route={route} /><Text span size="xs" fw={700} style={{ whiteSpace: "nowrap" }}>{ROUTE_NAME[route]}</Text></Group>;
+}
+
 function Card({ id, title, marks, children }: { id: string; title: string; marks: React.ReactNode; children: React.ReactNode }): JSX.Element {
+  const example = /^Example (\d+)\./.exec(title), route = example ? EXAMPLE_ROUTE[Number(example[1])] : undefined;
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{title}</Title>
+      <Group justify="space-between" align="flex-start" gap={6}><Title order={5}>{title}</Title>{route && <RouteTag route={route} />}</Group>
       <Box>{marks}</Box>
       <Stack gap={8} mt={6}>{children}</Stack>
     </Box>
@@ -89,6 +98,60 @@ function Grid({ id, head, rows, mark }: { id: string; head: readonly string[]; r
 const W = score(PAIR_ROWS.water), E = score(PAIR_ROWS.ester), W298 = at298(PAIR_ROWS.water), E298 = at298(PAIR_ROWS.ester);
 const BOIL = boilErrors(ESTER.boil.tThree);
 const measuredText = (r: Row): string => `${withUncertainty(r.measured, r.u)}${r.status === "recommended" ? "" : " (tentative)"}`;
+
+// ---- the map, and the place of each section on it ------------------------------------------------------------
+
+const BOX_SAYS: Record<BoxId, string> = {
+  measured: `What an instrument reads: temperatures, pressures, compositions.  For this mixture they exist: ${withUncertainty(W298.measured, W298.u)} mass % of ester in the water layer at 298.15 K.`,
+  molecules: "The structure of each molecule and the temperature.  A network asks for nothing else: no measurement on the mixture.",
+  network: "A function with many adjustable numbers.  They are fitted once, to measurements on many pairs of liquids, and then serve for any pair.",
+  routeA: "A few numbers for these two liquids, to be put in an equation whose form is known.  They can be fitted directly to measurements, given by a network, or rewritten from route B.",
+  routeB: "The network gives the excess Gibbs energy at each composition, and no equation is chosen beforehand.  The network behind the decanter's numbers works this way.",
+  gamma: "The slopes of the excess Gibbs energy with composition.  Both routes arrive here, and from here on the calculation is the same.",
+  phases: "Equal activities say whether there is one liquid or two, what each layer holds, and at which temperature the layers boil.",
+  decanter: `The mass per cent in each layer, which a measurement can judge.  The run says ${f(W298.run, 2)} mass % of ester in the water layer; ${withUncertainty(W298.measured, W298.u)} is measured.`,
+};
+const KINDS = [
+  { kind: "measured", name: "Measured", says: `read on an instrument.  Example: ${withUncertainty(W298.measured, W298.u)} mass % of ester in water.` },
+  { kind: "fitted", name: "Fitted", says: `chosen so that an equation passes close to measurements.  No instrument reads it.  Example: the ${butanolPair("record").numbers} numbers for butanol and water in section 3.` },
+  { kind: "predicted", name: "Predicted", says: "given by a method made for any two liquids, and not fitted to these two alone.  Example: the six numbers of section 1." },
+] as const;
+
+function MapBlock(): JSX.Element {
+  const [box, setBox] = useState<BoxId>("measured");
+  return (
+    <Stack gap="xs" data-chain-map="">
+      <Text size="sm">Three kinds of number and one model take part in this chapter.  The map keeps them apart.  Two routes lead from a network to a decanter, and they meet at the activity coefficients.  The dashed arrow is the detour that the numbers of section 1 took.</Text>
+      <Box style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 14, alignItems: "center" }}>
+        <ChainMap chosen={box} onChoose={setBox} />
+        <Stack gap="xs">
+          <Box p="xs" style={CARD} mih={104} aria-live="polite" data-box-says={box}><Text size="sm">{BOX_SAYS[box]}</Text><Text size="xs" c="dimmed" mt={4}>Touch a box of the map to read about it.</Text></Box>
+          {KINDS.map((k) => (
+            <Group key={k.kind} gap={8} wrap="nowrap" align="flex-start" data-kind-row={k.kind}>
+              <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none", marginTop: 3 }}><OriginShape kind={k.kind} x={8} y={8} /></svg>
+              <Text size="sm"><b>{k.name}</b>: {k.says}</Text>
+            </Group>
+          ))}
+        </Stack>
+      </Box>
+      <Text size="sm">Sections 1 to 3 are about the numbers of the decanter and how good they must be.  Sections 4 to 7 open the box called network.  Sections 8 and 9 return to the decanter with the verdict.  A small copy of the map at the head of each section shows which boxes it is about.  Under it all runs one rule: the last box is never better than the numbers that entered. {pageMark("which box each section is about; no computation")}{refMark(SOLUBILITY)}{runMark(`the water layer at 298.15 K (${ESTER_RUN})`)}</Text>
+    </Stack>
+  );
+}
+
+function PlaceStrip({ n }: { n: number }): JSX.Element {
+  const p = PLACE[n]!;
+  return (
+    <Group gap="sm" wrap="nowrap" align="center" data-place={n}>
+      <SmallMap lit={p.lit} />
+      <Stack gap={4}><Group gap={8}><Text span size="xs" fw={700}>Section {n}</Text><RouteTag route={p.route} /></Group><Text size="sm" c="dimmed">{p.says}</Text></Stack>
+    </Group>
+  );
+}
+
+function BackToDecanter({ n }: { n: number }): JSX.Element {
+  return <Text size="sm" pl="sm" style={{ borderLeft: "3px solid var(--mantine-color-teal-6)" }} data-back-to-decanter={n}><b>For the decanter:</b> {BACK_TO_DECANTER[n]}</Text>;
+}
 
 // ---- section 1 --------------------------------------------------------------------------------------------
 
@@ -129,7 +192,7 @@ function FifteenPercentCard(): JSX.Element {
     <Card id="fifteen-percent" title="Example 3. What 15 % cost"
       marks={<>{refMark(SOLUBILITY)}{runMark(`the water layer of the run at 298.15 K (${ESTER_RUN})`)}{pageMark(`a water layer of ${flow} kg/h chosen for the example; mass of ester = flow × mass fraction`)}</>}>
       <Text size="sm">A decanter sends {flow} kg/h of water layer to a stripper that recovers the ester.  With the recommended {W298.measured} mass % the layer carries {f(real, 0)} kg/h of ester.  {RULER.percent} % of that are {f(real * RULER.percent / 100, 0)} kg/h: product lost, or load on the stripper.</Text>
-      <Text size="sm">The predicted pair says {f(W298.run, 2)} mass %, which is {f(run, 0)} kg/h.  A stripper sized on it is {f(100 * (run / real - 1), 0)} % too large.  Had the error gone the other way, the stripper would be too small, and ester would leave with the water.</Text>
+      <Text size="sm">The predicted pair says {f(W298.run, 2)} mass %, which is {f(run, 0)} kg/h.  The stripper that cleans this water would be designed for {f(100 * (run / real - 1), 0)} % more ester than arrives.  How much larger that makes the column is another calculation: its diameter follows the flows of vapor and water more than the ester.  Had the error gone the other way, the design would expect too little ester, and some would leave with the water.</Text>
       <Text size="sm">As an activity coefficient.  The content of a dilute layer is inversely proportional to the activity coefficient of the dilute liquid there.  So {RULER.percent} % in the content are ln {f(1 + RULER.percent / 100, 2)} = {f(RULER_AS.lnGammaFromPercent, 2)} in ln γ.  The two halves of the tolerance are not equally strict: {RULER.kelvin} K ask for {f(RULER_AS.lnGammaFromKelvin, 2)} in ln γ and {RULER.percent} % ask for {f(RULER_AS.lnGammaFromPercent, 2)}.</Text>
     </Card>
   );
@@ -198,11 +261,11 @@ function InsideCard(): JSX.Element {
         (ln γ₂)′ = 2 × {x1} × {f(e.N - x2 * b, 2)} + {f(x1 * x1, 2)} × {f(2 * b, 1)} = {f(2 * x1 * (e.N - x2 * b), 3)} + {f(x1 * x1 * 2 * b, 3)} = {f(e.slope2, 3)}.</Text>
       <Text size="sm">The Gibbs-Duhem sum: {x1} × ({f(e.slope1, 3)}) + {f(x2, 1)} × {f(e.slope2, 3)} = {f(x1 * e.slope1, 4)} + {f(x2 * e.slope2, 4)} = {f(e.duhem, 4)}.  The first activity coefficient falls, the second climbs, and the weights x₁ and x₂ make the two changes cancel.</Text>
       <Text size="sm">Now the other way.  Two separate formulas, ln γ₁ = x₂² (p + q x₁) and ln γ₂ = x₁² (r + s x₁), have four free numbers.  The line above is the case p = a = {f(d.p, 1)}, q = 2b = {f(d.q, 1)}, r = a − b = {f(d.r, 1)} and s = 2b = {f(d.s, 1)}.  The area of the test is p/3 + q/12 − r/3 − s/4, which is {f(d.p / 3, 4)} + {f(d.q / 12, 4)} − {f(d.r / 3, 4)} − {f(d.s / 4, 4)} = {f(area(d), 4)} for these four.</Text>
-      <Box w={320} maw="100%"><KnobSlider knob={S_KNOB} value={raw} onChange={setS} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={S_KNOB} value={raw} used={s} onChange={setS} showWhy /></Box>
       <ConsistencyFigure s={s} />
       <Text size="sm" data-readout="areas">Slider at {f(s, 1)}.  Left: N = {a} + {f(s / 2, 1)} x₁, and the two areas add up to {f(aIn, 3)}.  Right: p, q and r stay, s = {f(s, 1)}, and the two areas add up to {sg(aOut, 3)}; the sum over 2000 strips gives {sg(areaBySum(m.direct), 3)}.
         {same ? "  Here the two models are the same, and the dashed line lies on the full one." : `  At x₁ = ${x1} the formula of the right model says ln γ₁ = ${f(direct, 4)}, and its own excess Gibbs energy gives back ${f(back, 4)}: two answers for one liquid.`}</Text>
-      <Text size="sm">With the numbers of P2 the same recipe gives {f(fromGE(0.6, 2.0, -0.5).ln1, 3)} and {f(fromGE(0.6, 2.0, -0.5).ln2, 3)}; the working is in the problems.</Text>
+      <Text size="sm" data-readout="areas-not-enough">Equal areas do not prove a model right.  Take ln γ₁ = x₂² and ln γ₂ = (4/3) x₁³.  Each area is 1/3, so the two cancel.  At x₁ = 0.25 the Gibbs-Duhem sum is 0.25 × (−1.5) + 0.75 × 0.25 = −0.1875, and it should be 0.  The area adds up errors of both signs; the sum has to vanish at every composition.</Text>
     </Card>
   );
 }
@@ -240,6 +303,10 @@ function GraphCard(): JSX.Element {
         rows={GRAPH.atoms.map((_, k) => { const n = neighbors(k); return [label(k), n.map((j) => String(j + 1)).join(", "), String(GRAPH_START[k]), n.length === 1 ? g(GRAPH_START[n[0]!]!) : `(${n.map((j) => GRAPH_START[j]).join(" + ")})/${n.length} = ${g(n.reduce((s, j) => s + GRAPH_START[j]!, 0) / n.length)}`, g(GRAPH_ONE[k]!, 4), g(GRAPH_TWO[k]!, 4)]; })} />
       <Text size="sm">Atom 1 has a single neighbor, atom 2, which carries {GRAPH_START[1]}: {GRAPH_START[0]} + {GRAPH_START[1]} = {g(GRAPH_ONE[0]!)}.  Atom 6 has a single neighbor, atom 4, which carries {GRAPH_START[3]}: {GRAPH_START[5]} + {GRAPH_START[3]} = {g(GRAPH_ONE[5]!)}.  Both are CH₃ groups, and they now carry {g(GRAPH_ONE[0]!)} and {g(GRAPH_ONE[5]!)}.</Text>
       <Text size="sm">The numbers of the molecule add up to {g(sum(GRAPH_START))} at the start, which is its count of hydrogens, and to {g(sum(GRAPH_ONE))} after the round.  That one sum stands for the whole molecule.  After a second round atom 1 carries {g(GRAPH_TWO[0]!)}: it has now heard of the oxygen two bonds away.</Text>
+      <details data-further-reading=""><summary style={SUMMARY}><Text span size="sm">Further reading: how two published methods write a molecule</Text></summary>
+        <Text size="sm" mt={4}><TexText text={`One published method takes the graph, to predict the {@vapour-pressure|vapor pressure} of a pure liquid.  It starts with ${PAPERS.vapor.perAtom} numbers for each atom and ${PAPERS.vapor.perBond} for each bond (page ${PAPERS.vapor.pages.numbers} of its preprint), and its last step returns the three constants of the {@antoine-equation|Antoine equation}.  That is route A for a pure liquid: numbers for a known equation.`} /></Text>
+        <Text size="sm" mt={8}>The network for activity coefficients of section 8 takes another way, a line of text.  Chemists can spell a structure as a string of characters: ethyl acetate is CCOC(C)=O.  A function that was trained beforehand on {g(PAPERS.first.strings / 1e6, 2)} million such strings reads the string and returns {PAPERS.first.inputNumbers} numbers (page {PAPERS.first.pages.input} of the preprint).  A list of numbers that stands for a molecule is called an embedding.</Text>
+      </details>
     </Card>
   );
 }
@@ -314,7 +381,8 @@ function LadderCard(): JSX.Element {
 
 function Problems(): JSX.Element {
   const p2 = fromGE(0.6, 2.0, -0.5), [, s1, s2] = TRAIN_PATH, far = TRAIN_TOO_FAR, A = butanolPair("A"), R = butanolPair("record"), sA = pairScore(A), sR = pairScore(R);
-  const list: { id: string; q: string; a: React.ReactNode }[] = [
+  const last = fromGE(LAST.x1, LAST.N, 0), l2 = 1 - LAST.x1, bend = curvature(LAST.x1, LAST.N), far2 = layerOf(LAST_RANGE.high)!;
+  const list: { id: string; name?: string; q: string; a: React.ReactNode }[] = [
     { id: "p1", q: `The boiling pressure of the two layers of Example 1 climbs by ${f(SLOPE, 4)} per kelvin in ln P.  What error in the activity coefficients moves the boiling temperature by ${RULER.kelvin} K?  And what error in ln γ of the ester, dilute in water, moves a solubility of ${W298.measured} mass % by ${RULER.percent} %?`,
       a: <>{RULER.kelvin} K are {RULER.kelvin} × {f(SLOPE, 4)} = {f(RULER_AS.lnGammaFromKelvin, 4)} in ln P, a factor of {f(1 + RULER_AS.pressure, 3)}: {f(100 * RULER_AS.pressure, 0)} % in pressure, and the same {f(100 * RULER_AS.pressure, 0)} % in the activity coefficients, since the pressure is a sum of terms x γ P<sup>sat</sup>.
         The solubility is inversely proportional to γ, so {RULER.percent} % are ln {f(1 + RULER.percent / 100, 2)} = {f(RULER_AS.lnGammaFromPercent, 2)} in ln γ.  It does not matter that the solubility is {W298.measured} %: the error is relative.</> },
@@ -328,13 +396,20 @@ function Problems(): JSX.Element {
     { id: "p4", q: "From the table of Example 4: which pair for a decanter at 298 K, and which for the reboiler of a column that boils butanol-rich liquid?  What does each choice cost on the other duty?",
       a: <>For the decanter, the record: it keeps the butanol in the water layer within {f(sR.aq.mean, 0)} % on average, and gives {f(layersAt(R, 298.15).aq, 2)} mass % at 298.15 K.  On the boiling series it reads {f(sR.seriesMean, 1)} K high on average and {f(sR.seriesMax, 1)} K at worst, just inside the tolerance.
         For the reboiler, pair A: {f(sA.seriesMean, 2)} K on average.  In a decanter it would put {f(layersAt(A, 298.15).aq, 1)} mass % of butanol in the water layer, about a quarter of what is measured.  No row of the table is the best for both.  A design that has both duties needs either the five numbers and their {f(sR.seriesMean, 1)} K, or two pairs, each used only where it was fitted.</> },
+    { id: "p5", name: "A last problem, with no formula given.", q: `A network of route B is asked about two other liquids at 298 K.  It answers with N = ${LAST.N} at every composition.  The feed of a planned decanter holds a mole fraction of ${LAST.x1} of the first liquid.  Will there be two layers, and what does the designer still have to know?`,
+      a: <>
+        <b>What can be computed.</b>  N is constant, so its slope is zero.  At x₁ = {LAST.x1}: ln γ₁ = {l2}² × {LAST.N} = {f(last.ln1, 3)} and ln γ₂ = {LAST.x1}² × {LAST.N} = {f(last.ln2, 3)}.  Both are positive: each molecule prefers its own kind.  That does not yet say that the liquids part.<br />
+        The Gibbs energy of mixing says it.  Over RT it is x₁ ln x₁ + x₂ ln x₂ + x₁ x₂ N.  Where this curve bends downward, two liquids lie lower than one.  Its second derivative is 1/(x₁ x₂) − 2N.  At the feed it is {f(1 / (LAST.x1 * l2), 3)} − {2 * LAST.N} = {f(bend, 3)}, so the curve bends upward there.  The weakest place is the middle, x₁ = 0.5, where 1/(x₁ x₂) is smallest: 4 − 2N = {f(curvature(0.5, LAST.N), 0)}.  So N = {LAST.N} is exactly the limit.  Up to it there is one liquid at every composition.  Above it a liquid near the middle parts into two.
+        <MixingFigure />
+        <b>What had to be assumed.</b>  That N is exactly {LAST.N}.  For this form N is ln γ of either liquid at infinite dilution, and the {RULER.percent} % of section 2 are {f(RULER_AS.lnGammaFromPercent, 2)} in that logarithm.  A network as good as that tolerance leaves any N possible from {f(LAST_RANGE.low, 2)} to {f(LAST_RANGE.high, 2)}.  The answer changes inside that range, so this prediction cannot decide.<br />
+        <b>What still has to be known.</b>  For N above {LAST.N}, the two compositions.  Each liquid must have the same activity in both layers, which for this symmetric curve is ln(x₂/x₁) = N (1 − 2 x₁), solved by trial.  At N = {f(LAST_RANGE.high, 2)} it gives {f(far2, 2)} and {f(1 - far2, 2)}.  A feed of {LAST.x1} lies outside them and is still one liquid.  The designer needs one measurement at the temperature of the decanter: shake the two liquids, and analyze the layers if there are any.  Then N at other temperatures, the molar masses to turn mole fractions into mass per cent, and the densities and viscosities of the layers, which decide whether the drops have time to settle.</> },
   ];
   return (
-    <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("slope of the boiling pressure; scores of the pairs of 1-butanol and water", BUTANOL_CASE)}{pageMark("each solution shows its working")}</>}>
+    <Card id="problems" title="Five problems, each with its solution" marks={<>{runMark("slope of the boiling pressure; scores of the pairs of 1-butanol and water", BUTANOL_CASE)}{pageMark("each solution shows its working")}</>}>
       {list.map((p, i) => (
         <Box key={p.id} data-problem={p.id}>
-          <Text size="sm"><b>{i + 1}.</b> {p.q}</Text>
-          <details><summary style={{ cursor: "pointer" }}><Text span size="sm">Worked solution</Text></summary><Text size="sm" mt={4}>{p.a}</Text></details>
+          <Text size="sm"><b>{i + 1}.{p.name ? ` ${p.name}` : ""}</b> {p.q}</Text>
+          <details><summary style={SUMMARY}><Text span size="sm">Worked solution</Text></summary><Text component="div" size="sm" mt={4}>{p.a}</Text></details>
         </Box>
       ))}
     </Card>
@@ -345,7 +420,7 @@ function Problems(): JSX.Element {
 
 const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
 const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
-  ({ id, title: NETWORKS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  ({ id, title: NETWORKS_STEPS.find((s) => s.n === n)!.title, pieces: [bench(<PlaceStrip n={n} />), { kind: "step", n }, ...after, ...(BACK_TO_DECANTER[n] ? [bench(<BackToDecanter n={n} />)] : [])] });
 
 export function NetworksInThermodynamicsTool(): JSX.Element {
   const u = at298(UNIFAC_ROWS.water), d = at298(DORTMUND_ROWS.water);
@@ -362,6 +437,7 @@ export function NetworksInThermodynamicsTool(): JSX.Element {
     ),
     steps: NETWORKS_STEPS, quiz: NETWORKS_QUIZ, limits: NETWORKS_LIMITS, predictions: [],
     blocks: [
+      { id: "map", title: "The whole chain on one page", pieces: [bench(<MapBlock />)] },
       section("decanter", 1, bench(<DecanterCard />)),
       section("tolerance", 2, bench(<TwoKelvinCard />), bench(<FifteenPercentCard />)),
       section("ceiling", 3, bench(<CeilingCard />)),

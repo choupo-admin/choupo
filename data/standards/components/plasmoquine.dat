@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-(4-diethylamino-1-methylbutylamino)-6-methoxy-  (C19H29N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        plasmoquine;
+formula     C19H29N3O;
+CAS         491-92-9;
+InChIKey    QTQWMSOQOSJFBV-UHFFFAOYSA-N;
+MW          315.461;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1359.9126 -1.2092792 0.00041580449);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.102285  0.00094014  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.552813;
+        B     4468.5249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7889924;
+        D     -0.00031048;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07520945;
+    B     0;
+    Tc    1153.85;
+    n     2.5282;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.155 1.78384 -0.0011063 2.661e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -14540.0;      // J/mol ideal-gas
+    s_298     739.62;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group ACH; count 2; } { group AC; count 2; } { group CH3O; count 1; } { group CHNH; count 1; } { group CH2N; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group ACH; count 4; } { group AC; count 3; } { group CH3O; count 1; } { group CHNH; count 1; } { group CH2N; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 4; } { group O; count 1; } { group NH; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n1,n1-diethyl-n4-(6-methoxyquinolin-8-yl)pentane-1,4-diamine" "pamaquin" "pamaquine" "plasmochin" "plasmocide" "praequine" "prequine" "rhodoquine" "beprochine" "aminoquin" "gamefar" "quipenyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=478680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

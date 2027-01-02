@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(ethylthio)methane  (C7H16S3, CAS 6267-24-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisEthylthioMethane;
+formula     C7H16S3;
+CAS         6267-24-9;
+InChIKey    HBBOGXAEKAVLGW-UHFFFAOYSA-N;
+MW          196.385;      // g/mol
+Tc          800.11;      // K
+Pc          29.828;      // bar
+omega       0.5218;      // -
+Tb          565.66;      // K
+HvapTb      51239.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (53.643 0.65793 -0.0002396 -1.12e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 1; } { group CH2S; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2S; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group S; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(ethylsulfanyl)methylsulfanylethane" "ethyl orthotrithioformate" "triethyl orthothioformate" "triethyl trithioorthoformate" "ethane, 1,1',1''-[methylidynetris(thio)]tris-" "ethane, 1,1',1''-(methylidynetris(thio))tris-" "tris(ethyl thio)methane" "orthoformic acid, trithio-, triethyl ester" "ethane,1',1''-[methylidynetris(thio)]tris-" "orthoformic acid, trithio-, triethyl ester (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -67480.0;      // J/mol ideal-gas
+    s_298     603.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=104980.0"; }
+}

@@ -226,7 +226,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
-                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
+                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was fitted to measurements: what a neural network is, and how far one prediction holds." },
                 { tool: "model-fitting", why: "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw." },
               ],
             },
@@ -300,6 +300,7 @@ export const CURRICULUM_TREE: TreeNode =
       accent: "Heat transfer & energy",
       children: [
         { tool: "local-balance", label: "Local balances and fluxes", why: "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves." },
+        { tool: "kinetic-theory", label: "Kinetic theory of gases", why: "Where the coefficients of the three laws come from in a gas: speed, size and free path of its molecules, in five moving drawings." },
         {
           id: "modelling", title: "Dimensional analysis and scales",
           intro: "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
@@ -317,6 +318,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },
             { tool: "psychro", why: "Humid-gas properties and the psychrometric chart: the state of the gas where heat and mass cross one film at once." },
             { tool: "merkel", why: "Heat and mass at once in a cooling tower: the enthalpy driving force." },
+            { tool: "kinetic-theory", why: "Why the Prandtl, Schmidt and Lewis numbers of a gas are close to one." },
           ],
         },
         {
@@ -331,6 +333,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "correlation-simplicity", why: "The laminar law, the smooth and the rough wall, and the transition band of the friction factor." },
             { tool: "pump-system", why: "The pump that has to give the pressure drop, on the curve of its line." },
             { tool: "gas-line", why: "A gas whose density changes along the pipe." },
+            { tool: "kinetic-theory", why: "Why the viscosity of a gas rises with temperature and ignores the pressure." },
           ],
         },
         {
@@ -357,6 +360,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "packing-correlations", why: "The laws for the coefficients of packings, held to measurements." },
             { tool: "thiele", why: "Diffusion with reaction in the pores of a catalyst." },
             { tool: "membrane-separation", why: "The layer in front of a membrane and what it costs." },
+            { tool: "kinetic-theory", why: "Why the diffusivity of a gas is a speed times a free path, and when a pore is too narrow for it." },
           ],
           children: [
             { tool: "diffusion-and-films", label: "Diffusion and films", why: "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is." },
@@ -885,6 +889,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
+            { tool: "kinetic-theory", why: "Transport properties of a gas from the size and the pull of its molecules, held against reference values." },
           ],
         },
         {

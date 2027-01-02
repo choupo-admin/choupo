@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromochloromethane  (CH2BrCl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromochloromethane;
+formula     CH2BrCl;
+CAS         74-97-5;
+InChIKey    JPOXNPPZZKNXOV-UHFFFAOYSA-N;
+MW          129.381;      // g/mol
+Tc          547.20;      // K
+Pc          60.845;      // bar
+omega       0.2447;      // -
+Tb          341.11;      // K
+HvapTb      31103.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1824781  1249.4396  -41.973);
+    Trange        (200.0  361.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2761.0832 -3.2569566 0.0015005992);
+    Trange        (200.0  341.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5739699  0.00018592  0);
+    Trange        (200.0  341.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.989259;
+        B     810.47833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  341.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.575754;
+        D     -0.001901;
+        E     0;
+        Tmin  200.0;
+        Tmax  341.1;
+    }
+}
+surfaceTension
+{
+    A     0.080696681;
+    B     0;
+    Tc    547.20;
+    n     1.15311;
+    Tmin  200.0;
+    Tmax  341.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.061 0.1438 -0.0001224 4.38e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53380.0;      // J/mol ideal-gas
+    s_298     279.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2Cl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanyl(chloranyl)methane" "methane, bromochloro-" "methylene chlorobromide" "chlorobromomethane" "bromo(chloro)methane" "chloromethyl bromide" "monochloromonobromomethane" "methylene bromochloride" "mono-chloro-mono-bromo-methane" "borothene" "qmacdxaih@" "bromo-chloro-methane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.fluid.2015.03.023 doi:10.1021/je034259j"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-005-5570-x doi:10.1016/j.fluid.2015.03.023 doi:10.1016/j.jct.2004.07.012 doi:10.1021/je034259j doi:10.1021/je300775u"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-40070.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

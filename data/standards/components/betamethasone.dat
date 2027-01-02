@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Betamethasone  (C22H29FO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        betamethasone;
+formula     C22H29FO5;
+InChIKey    UREBDLICKHMUKA-DVTGEIKXSA-N;
+MW          392.467;      // g/mol
+Tc          756.88;      // K
+Pc          19.736;      // bar
+omega       1.5773;      // -
+Tb          617.83;      // K
+HvapTb      18837.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5589846  935.94903  -15.2577);
+    Trange        (200.0  637.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

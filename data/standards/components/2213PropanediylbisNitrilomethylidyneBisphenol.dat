@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-[1,3-Propanediylbis-(nitrilomethylidyne)]bisphenol  (C17H18N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2213PropanediylbisNitrilomethylidyneBisphenol;
+formula     C17H18N2O2;
+InChIKey    GDVSHNOONXOKHM-UHFFFAOYSA-N;
+MW          282.343;      // g/mol
+Tc          926.18;      // K
+Pc          36.202;      // bar
+omega       1.4267;      // -
+Tb          721.30;      // K
+HvapTb      75538.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1948147  2313.9195  -168.928);
+    Trange        (330.0  741.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1996.1078 -2.5964548 0.0010982701);
+    Trange        (330.0  721.3);
+}
+surfaceTension
+{
+    A     0.10012862;
+    B     0;
+    Tc    1109.69;
+    n     2.33262;
+    Tmin  330.0;
+    Tmax  721.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

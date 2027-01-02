@@ -30,10 +30,10 @@ import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 export type { LessonStep, SymbolGloss };
 
 export const UF_OPENING = "A tangential-flow ultrafiltration module retains a macromolecule and lets a small solute "
-  + "pass.  Raising the pressure across the membrane raises the flux only until the retained solute piles up at "
-  + "the wall to a gel concentration; beyond that the flux no longer depends on pressure, and depends on the "
-  + "concentration of the bulk solution alone.  This chapter is the laboratory session at the bench: the "
-  + "module, the two record tables of the protocol filled with what the instruments read, the three figures "
+  + "pass.  Here the macromolecule is PEG, polyethylene glycol, a polymer that dissolves in water, of 20 000 g/mol; the small "
+  + "solute is salt; and the membrane is one of 10 kDa, which means that it holds back most molecules above 10 000 g/mol.  "
+  + "This chapter is the laboratory session at the bench: the flux against the pressure, "
+  + "the two record tables of the protocol filled with what the instruments read, the three figures "
   + "the report asks for, and the question the industrial problem turns on: how far to concentrate the "
   + "polymer before washing the salt out of it.  The numbers come from the engine's gel-polarization law "
   + "run on the bench's declared membrane; they are not a measurement.";
@@ -42,12 +42,14 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Flux, pressure and the plateau",
-    body: "Below the knee the membrane alone decides the {@flux|flux}, which is proportional to the transmembrane pressure "
+    body: "At a low pressure the membrane alone decides the {@flux|flux}, which is proportional to the transmembrane pressure "
       + "\\(\\Delta p\\) through the {@permeance|permeance} \\(L_p\\) of the clean membrane (the line through the origin of "
-      + "Table 3).  Above the knee the retained solute has reached the gel concentration \\(c_g\\) at the wall; "
-      + "the film model then fixes the flux whatever the pressure, through the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) "
-      + "and the bulk concentration \\(C\\).  The knee pressure is where the two laws meet.  A more concentrated "
-      + "solution reaches its plateau at a lower pressure and plateaus at a lower flux.",
+      + "Table 3).  The flux also carries polymer to the wall, and the polymer "
+      + "can only go back by diffusion through the film, so its concentration at the wall grows with the flux.  The knee is the pressure at "
+      + "which the wall reaches the gel concentration \\(c_g\\).  From there on the wall can rise no further, the film carries back no "
+      + "more polymer, and the flux stops at what the film allows, through the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) "
+      + "and the bulk concentration \\(C\\).  A more concentrated solution starts nearer to \\(c_g\\): it reaches the knee at a lower "
+      + "pressure and stops at a lower flux.",
     formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k \ln\frac{c_g}{C}\right)`,
     derivation: [
       { step: "Below the knee the flux is the clean-membrane law.", eq: String.raw`J_v = L_p\,\Delta p` },
@@ -71,7 +73,8 @@ export const UF_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Rejection of the salt",
     body: "The salt passes the membrane almost freely; the polymer does not.  The {@rejection|observed rejection} of the salt "
-      + "compares the concentration in the permeate sample with that of the tank.  The protocol assumes that the "
+      + "compares the permeate with the tank, which is what the instruments can read; the intrinsic rejection compares it with the wall, where the "
+      + "membrane stands, and no instrument reads it.  The protocol assumes that the "
       + "polymer is fully retained and that the salt rejection is constant over the nine points.",
     formula: String.raw`R_s = 1 - \frac{c_p}{c_t}`,
     where: [
@@ -84,7 +87,7 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Throughput and the concentration that minimizes the washing",
-    body: "To wash the salt out of a batch at constant volume the time is the number of {@diavolume|diavolumes} times the "
+    body: "To wash the salt out of a batch at constant volume the time is the number of {@diavolume|diavolumes}, one being as much wash water as the vessel holds, times the "
       + "volume divided by the permeate flow.  At a fixed mass of polymer the volume is inversely proportional to "
       + "the concentration, so the washing time is inversely proportional to the throughput \\(F = C J_v\\): "
       + "the concentration that maximizes \\(F\\) minimizes the washing time alone.  The protocol finds it as the "
@@ -100,8 +103,8 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "F", means: "Throughput, the product of concentration and flux.", unit: "g/(m2 h)" },
       { sym: "C^*_\\mathrm{parab}", means: "Vertex of the parabola through three points of F.", unit: "g/L" },
       { sym: "C^*_{c_g/e}", means: "Maximum of F under the gel law.", unit: "g/L" },
-      { sym: "a", means: "Quadratic coefficient of the parabola.", unit: "g/(m2 h L2)" },
-      { sym: "b", means: "Linear coefficient of the parabola.", unit: "g/(m2 h L)" },
+      { sym: "a", means: "Quadratic coefficient of the parabola.", unit: "L2/(g m2 h)" },
+      { sym: "b", means: "Linear coefficient of the parabola.", unit: "L/(m2 h)" },
       { sym: "c", means: "Constant of the parabola.", unit: "g/(m2 h)" },
       { sym: "t_\\mathrm{DF}", means: "Time of the diafiltration at constant volume.", unit: "h" },
       { sym: "N", means: "Number of diavolumes of washing." },
@@ -158,7 +161,8 @@ export const UF_STEPS: readonly LessonStep[] = [
       + "of the gel flux over the rising concentration, and the washing at constant volume takes \\(N\\) times the "
       + "retained volume at the flux of \\(C_D\\).  Given the time allowed, the area follows; a margin is then "
       + "added.  During the washing the salt falls as \\(\\exp[-(1-R_s)n]\\) with the diavolumes \\(n\\) already "
-      + "used.  The polymer that passes the membrane, if its rejection is below one, is lost in both stages.",
+      + "used.  The washing is counted from the salt of the feed, which is right when the membrane lets the salt pass.  A "
+      + "membrane that holds salt back also concentrates it in the first stage, and Problem 8 shows what that costs.  The polymer that passes the membrane, if its rejection is below one, is lost in both stages.",
     formula: String.raw`A = \frac{m}{k\,t}\left[\int_{C_0}^{C_D}\frac{dC}{C^2\ln(c_g/C)} + \frac{N}{C_D\ln(c_g/C_D)}\right]`,
     derivation: [
       { step: "The volume is \\(V = m/C\\) and leaves at the flux times the area, with the gel flux at the bulk concentration.",
@@ -182,7 +186,7 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "t_\\mathrm{DF}", means: "Time of the washing stage.", unit: "h" },
       { sym: "V_r", means: "Volume of the retentate at the end of the concentration.", unit: "L" },
       { sym: "R", means: "Rejection of the polymer by the membrane." },
-      { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the ratio of the final concentration to the initial one." },
+      { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the initial volume over the final one.  It equals the ratio of the concentrations only for a solute that is fully retained." },
     ],
     note: "The engine runs the two stages below; the page's own integral of the gel law stands beside it as a hand check.  Nothing here is a measurement.",
   },
@@ -201,8 +205,9 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "recorded-run",
     title: "Recorded, not live",
-    body: "The bench reads a recorded run of the case, three pressures by four solutions, and the valve steps from one "
-      + "recorded state to the next; the sweep of pressure that produced it is not run in the "
+    body: "The first figure reads seven pressures by four solutions and the bench three pressures by four solutions, from recorded runs of two cases "
+      + "with the same declared membrane.  The valve of the bench steps from one "
+      + "recorded state to the next; the sweeps of pressure are not run in the "
       + "browser.  The plant at the end of the chapter is run in the browser.",
   },
   {
@@ -211,7 +216,7 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
     body: "The pressure drop along the channel (both gauges read the same), the time to reach {@steady-state|steady state}, "
       + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
       + "and the conductivity meter (the bench shows salt concentrations).  The balance under the cylinder is drawn switched off.  The salt passage is a declared "
-      + "sieving coefficient, one value for the case; the apparent rejection read at each point, 1 - C_p/C_b, differs a little between points (the bulk and wall concentrations differ), and the real one moves with concentration.",
+      + "sieving coefficient, one value for the case; the observed rejection at each point, 1 - C_p/C_b, differs a little between points (the bulk and wall concentrations differ), and the real one moves with concentration.",
   },
   {
     id: "diafiltration-not-on-bench",

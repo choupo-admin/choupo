@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorocyclohexane  (C6H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        chlorocyclohexane;
+formula     C6H11Cl;
+CAS         542-18-7;
+InChIKey    UNFUYWDGSFDHCW-UHFFFAOYSA-N;
+MW          118.604;      // g/mol
+Tc          639.68;      // K
+Pc          37.823;      // bar
+omega       0.2353;      // -
+Tb          415.07;      // K
+HvapTb      37767.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0624986  1437.2321  -60.7885);
+    Trange        (230.0  435.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1297.0555 -1.1381232 0.00039890695);
+    Trange        (230.0  415.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7020589  0.0016254  0);
+    Trange        (230.0  415.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.062126;
+        B     1311.4077;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  415.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.645197;
+        D     -0.0017386;
+        E     0;
+        Tmin  230.0;
+        Tmax  415.1;
+    }
+}
+surfaceTension
+{
+    A     0.066303105;
+    B     0;
+    Tc    639.68;
+    n     1.18473;
+    Tmin  230.0;
+    Tmax  415.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.119455 0.58597843 -0.00039755168 1.1321934e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -128590.0;      // J/mol ideal-gas
+    s_298     392.64;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 5; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "chloranylcyclohexane" "cyclohexane, chloro-" "cyclohexyl chloride" "monochlorocyclohexane" "chlorcyclohexan" "chlorzyklohexan" "chlor-cyclohexane" "chloro-cyclohexane" "agn-pc-00gt2h" "s716" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0500577"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=12160.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

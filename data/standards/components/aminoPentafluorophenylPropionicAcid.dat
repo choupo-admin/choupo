@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Amino-β-(pentafluorophenyl)propionic acid  (C9H6F5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aminoPentafluorophenylPropionicAcid;
+formula     C9H6F5NO2;
+InChIKey    YYTDJPUFAVPHQA-UHFFFAOYSA-N;
+MW          255.142;      // g/mol
+Tc          753.21;      // K
+Pc          27.789;      // bar
+omega       1.1995;      // -
+Tb          584.34;      // K
+HvapTb      64948.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6623323  2182.489  -115.655);
+    Trange        (200.0  604.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

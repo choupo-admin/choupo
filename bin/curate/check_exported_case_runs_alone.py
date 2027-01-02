@@ -54,7 +54,7 @@ KNOWN_OPEN = {
 }
 IGNORE = re.compile(
     r"seal|pins|provenance|citation|commit|path|file|dir|elapsed|wall|"
-    r"timestamp|time_s|duration|version|origin|catalogue|consumption|pinned|drift",
+    r"timestamp|time_s|duration|version|origin|catalogue|consumption|pinned|drift|runId",
     re.I)
 
 

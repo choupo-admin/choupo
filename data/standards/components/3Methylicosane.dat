@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyleicosane  (C21H44)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylicosane;
+formula     C21H44;
+CAS         6418-46-8;
+InChIKey    GZCXIMGMPAZPPM-UHFFFAOYSA-N;
+MW          296.583;      // g/mol
+Tc          780.18;      // K
+Pc          9.609;      // bar
+omega       0.7935;      // -
+Tb          629.06;      // K
+HvapTb      62785.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0457696  1969.4848  -141.571);
+    Trange        (200.0  649.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1048.6991 -0.96289431 0.00033231645);
+    Trange        (200.0  629.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0831776  0.00129136  0);
+    Trange        (200.0  629.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.650582;
+        B     2280.3906;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  629.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5058068;
+        D     -0.00134046;
+        E     0;
+        Tmin  200.0;
+        Tmax  629.1;
+    }
+}
+surfaceTension
+{
+    A     0.054762236;
+    B     0;
+    Tc    967.79;
+    n     1.84771;
+    Tmin  200.0;
+    Tmax  629.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-91.317699 2.3402603 -0.0014370253 3.543363e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -480465.5;      // J/mol ideal gas
+    s_298     966.235;      // J/(mol K) absolute
+    vaporisation { dH_298 103605.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methyleicosane" "eicosane, 3-methyl-" "eicosane, 3-methyl- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

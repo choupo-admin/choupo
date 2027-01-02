@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclochloroacetate  (C10H13ClO2, CAS 28693-00-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclochloroacetate;
+formula     C10H13ClO2;
+CAS         28693-00-7;
+InChIKey    YEQPPBCBKNMCKW-UHFFFAOYSA-N;
+MW          200.662;      // g/mol
+Tc          746.12;      // K
+Pc          27.070;      // bar
+omega       0.5712;      // -
+Tb          536.29;      // K
+HvapTb      49627.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-59.788 1.1155 -0.00077188 2.044e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 3; } { group CH=CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-bicyclo[2.2.1]hept-2-enylmethyl 2-chloranylethanoate" "sipomer cca" "5-[(chloroacetoxy)methyl]-2-norbornene" "5-((chloroacetoxy)methyl)-2-norbornene" "bicyclo(2.2.1)hept-5-en-2ylmethyl chloroacetate" "bicyclo(2.2.1)hept-5-en-2-ylmethyl chloroacetate" "acetic acid, chloro-, 5-norbornen-2-ylmethyl ester" "bicyclo(2.2.1)hept-5-en-2-ylmethyl monochloroacetate" "acetic acid, chloro-, bicyclo(2.2.1)hept-5-en-2-ylmethyl ester" "acetic acid, chloro-, bicyclo(2.2.1)hept-5-en-2ylmethyl ester" "acetic acid, 2-chloro-, bicyclo(2.2.1)hept-5-en-2-ylmethyl ester" "acetic acid, 2-chloro-, bicyclo[2.2.1]hept-5-en-2-ylmethyl ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -405870.0;      // J/mol ideal-gas
+    s_298     389.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-157330.0"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydroxamic acid, 4-iodo-  (C7H6INO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydroxamicAcid4Iodo;
+formula     C7H6INO2;
+InChIKey    HXIKIQLHKIBCOH-UHFFFAOYSA-N;
+MW          263.034;      // g/mol
+surfaceTension
+{
+    A     0.13025242;
+    B     0;
+    Tc    1153.85;
+    n     2.85081;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.8186328 0.64954915 -0.00048615563 1.415127e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

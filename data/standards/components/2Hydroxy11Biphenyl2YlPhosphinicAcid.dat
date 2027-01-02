@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2'-hydroxy-[1,1'-biphenyl]-2-yl)phosphinic acid  (C12H11O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy11Biphenyl2YlPhosphinicAcid;
+formula     C12H11O3P;
+InChIKey    ICAHILARRLJFNV-UHFFFAOYSA-N;
+MW          234.191;      // g/mol
+Tb          705.34;      // K
+HvapTb      72611.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2319573  2342.8724  -150.977);
+    Trange        (200.0  725.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

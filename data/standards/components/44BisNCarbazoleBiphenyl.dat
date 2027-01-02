@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-bis(N-carbazole)biphenyl  (C36H24N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        44BisNCarbazoleBiphenyl;
+formula     C36H24N2;
+InChIKey    VFUDMQLBKNMONU-UHFFFAOYSA-N;
+MW          484.602;      // g/mol
+Tm          555.35;      // K
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00536"; }
+}

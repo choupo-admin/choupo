@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-tyrosylglycine  (C13H17N3O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLTyrosylglycine;
+formula     C13H17N3O5;
+InChIKey    HQSKKSLNLSTONK-JTQLQIEISA-N;
+MW          295.295;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3035.118 -5.6668607 0.0034091537);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.36526755;
+    B     0;
+    Tc    1153.85;
+    n     5.21057;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5,5-trimethylhexanal  (C9H18O, CAS 5435-64-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        355Trimethylhexanal;
+formula     C9H18O;
+CAS         5435-64-3;
+InChIKey    WTPYRCJDOZVZON-UHFFFAOYSA-N;
+MW          142.242;      // g/mol
+Tc          634.81;      // K
+Pc          25.482;      // bar
+omega       0.4708;      // -
+Tb          450.51;      // K
+HvapTb      40664.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.048 0.96508 -0.0006338 1.652e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexanal, 3,5,5-trimethyl-" "isononylaldehyde" "tert-butylisopentanal" "hexanal, 3,5,5-trimethl-" "3,5,5-trimethylcapronaldehyde" "3,5-trimethylhexanal" "hexanal,5,5-trimethyl-" "3,5,5-trimethyl hexanal" "3,5,5-trimethylhexanaldehyde" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328700.0;      // J/mol ideal-gas
+    s_298     476.82;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-74220.0"; }
+}

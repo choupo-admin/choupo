@@ -103,6 +103,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"
@@ -117,7 +121,7 @@ DIRS = {"benzene": (.90, .30, .20), "acetone": (.75, .55, .30),
 #  DEV.md 4c C428: the catalogue records that carry a measured triple -- READ from the catalogue,
 #  never listed (C428 (b) moved ten more there and a hand list had already gone stale once).
 REAL_TRIPLE_IN_CATALOGUE = tuple(sorted(
-    f.stem for f in STD.glob("*.dat")
+    f.stem for f in catalogue.paths()
     if re.search(r"(?m)^hansen\s*\{", f.read_text())))
 
 

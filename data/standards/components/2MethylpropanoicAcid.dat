@@ -68,10 +68,20 @@ groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group COOH; count 1; } );
     joback ( { group CH3; count 2; } { group CH; count 1; } { group acid; count 1; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
+
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481440.0;      // J/mol ideal-gas
+    s_298     355.42;      // J/(mol K) absolute
 }
 
 provenance
 {
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-363550.0"; }
     uniquac
     {
         origin        definition;

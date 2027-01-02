@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-phenyl-  (C11H8N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Phenyl;
+formula     C11H8N4;
+InChIKey    ULWZFKSDBAAHEI-UHFFFAOYSA-N;
+MW          196.213;      // g/mol
+Tc          1043.96;      // K
+Pc          49.944;      // bar
+omega       0.7670;      // -
+Tb          739.44;      // K
+HvapTb      54209.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2956505  2090.0333  -104.159);
+    Trange        (200.0  759.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4092929  0.00133668  0);
+    Trange        (200.0  739.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.1143;
+        B     3582.3394;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  739.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

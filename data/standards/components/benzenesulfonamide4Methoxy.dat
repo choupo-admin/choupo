@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, 4-methoxy-  (C7H9NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide4Methoxy;
+formula     C7H9NO3S;
+InChIKey    MSFQEZBRFPAFEX-UHFFFAOYSA-N;
+MW          187.213;      // g/mol
+Tb          673.07;      // K
+HvapTb      69173.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3129198  2326.0774  -133.031);
+    Trange        (200.0  693.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2115.0381 -2.527149 0.00105246);
+    Trange        (200.0  673.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0824451  0.00194413  0);
+    Trange        (200.0  673.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344411.0;      // J/mol ideal gas
+    s_298     436.505;      // J/(mol K) absolute
+    vaporisation { dH_298 85603.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

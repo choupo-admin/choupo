@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Serine (2-amino-3-hydroxypropanoic acid), crystal (C3H7NO3).  MW 105.093 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -736.1 +/- 2.2 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 86, Neacsu et al.,
+              Thermochim. Acta 595 (2014) 1; the original was not read); read from page images).  Status in that work:
+              the value the authors recommend (bold in Table 3, repeated in Table 7).  The other values printed there
+              are -734.7, -732.7 and -730.2.
+              the crystal heat capacity from 260 to 450 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Table S9 (Supplementary Materials; crystal
+              LSERIN01): within 0.04 % of that table, 0.48 % rms and 1.0 % at most from their 58 measured points in
+              that range; the authors state 1 % (260 to 350 K) and 2 % above.
+              the crystal entropy s_298 = 149.1 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Hutchens, Cole & Stout (their ref. 47) from 11 K; the part below is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/serine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (519 K, 28 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    FORM: the anhydrous crystal.  In contact with water at 25 C the stable solid is a hydrate (Do et al., RSC Adv. 10
+    (2020) 44205), so this record is not the solid of a saturated solution at 25 C.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        serine;
+formula     C3H7NO3;
+InChIKey    MTCFGRXMJLQNBG-REOHCLBHSA-N;
+MW          105.093;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -736100;        // J/mol  crystalline [-736.1 +/- 2.2 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     149.1;           // J/(mol K)  crystalline, third law [Pokorny et al. 2023, Table S9]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 31.20333  0.3596502  -6.464155e-05  7.717568e-08 );   // J/(mol K), T in K; 134.7 at 298.15 K
+    Trange        ( 260  450 );        // [fit to Pokorny et al. 2023, Table S9]
+    check         { T 298.15 K; value 134.7 J/mol/K; tolerance 0.00037; }   // printed there
+}
+
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) of the molecule
+}
+provenance
+{
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-736.1 +/- 2.2 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 86, Neacsu et al., Thermochim. Acta 595 (2014) 1; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Hutchens, Cole & Stout (their ref. 47) from 11 K; the part below is extrapolated";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S9; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 450 K; largest deviation 0.04 %";
+        citation      "Pokorny et al., Molecules 28 (2023) 451, doi 10.3390/molecules28010451, Supplementary Materials, Table S9; read from a page image";
+    }
+}

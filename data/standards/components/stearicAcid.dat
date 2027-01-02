@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecanoic acid  (C18H36O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        stearicAcid;
+formula     C18H36O2;
+CAS         57-11-4;
+InChIKey    QIQXTHQIDYTFRH-UHFFFAOYSA-N;
+MW          284.484;      // g/mol
+Tc          795.99;      // K
+Pc          12.251;      // bar
+omega       1.0403;      // -
+Tb          644.16;      // K
+HvapTb      73708.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5396098  2215.4693  -155.516);
+    Trange        (350.0  664.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1155.6413 -1.0057079 0.00032041981);
+    Trange        (350.0  644.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9618547  0.001517  0);
+    Trange        (350.0  644.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.139392;
+        B     2879.4883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  644.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3363736;
+        D     -0.00148432;
+        E     0;
+        Tmin  350.0;
+        Tmax  644.2;
+    }
+}
+surfaceTension
+{
+    A     0.050731865;
+    B     0;
+    Tc    991.02;
+    n     1.57681;
+    Tmin  350.0;
+    Tmax  644.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.288286 1.9543019 -0.0011801391 2.7938803e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -765120.0;      // J/mol ideal-gas
+    s_298     910.27;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecanoic acid" "stearophanic acid" "n-octadecanoic acid" "pearl stearic" "stearex beads" "cetylacetic acid" "octadecansaeure" "stearinsaeure" "vanicol" "industrene r" "glycon dp" "glycon tp" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.tca.2012.07.034 doi:10.1021/je300902c"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.12.020"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-243230.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

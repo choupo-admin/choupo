@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylene glycol monopropyl ether  (C9H20O4, CAS 23305-64-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethyleneGlycolMonopropylEther;
+formula     C9H20O4;
+CAS         23305-64-8;
+InChIKey    KCBPVRDDYVJQHA-UHFFFAOYSA-N;
+MW          192.255;      // g/mol
+Tc          724.61;      // K
+Pc          24.006;      // bar
+omega       1.1508;      // -
+Tb          564.96;      // K
+HvapTb      59537.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (76.498 0.70322 -0.0001632 -5.87e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2O; count 2; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group OH_p; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-propoxyethoxy)ethoxy]ethanol" "Ethanol, 2-[2-(2-propoxyethoxy)ethoxy]-" "2-(2-(2-Propoxyethoxy)ethoxy)ethanol" "3,6,9-trioxadodecane-1-ol" "Ethanol, 2-(2-(2-propoxyethoxy)ethoxy)-" "Ethanol, 2-2-(2-propoxyethoxy)ethoxy-" "triethylene glycol n propyl ether" "j96.996f" "2-[2-(2-Propoxy-ethoxy)-ethoxy]-ethanol" "CHEMBL3184425" "tox21_301227" "NCGC00256095-01" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -777980.0;      // J/mol ideal-gas
+    s_298     591.28;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-426920.0"; }
+}

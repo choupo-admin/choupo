@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3,3-trifluoropropylamine  (C3H6F3N, CAS 460-39-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333Trifluoropropylamine;
+formula     C3H6F3N;
+CAS         460-39-9;
+InChIKey    NGZVNONVXYLYQW-UHFFFAOYSA-N;
+MW          113.0832;      // g/mol
+Tc          498.96;      // K
+Pc          40.829;      // bar
+omega       0.4007;      // -
+Tb          335.35;      // K
+HvapTb      29166.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.452 0.5119 -0.0004038 1.242e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2NH2; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH2; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,3-tris(fluoranyl)propan-1-amine" "3,3,3-trifluoropropan-1-amine" "trifluoropropylamine" "propylamine, 3,3,3-trifluoro-" "1-amino-3,3,3-trifluoropropane" "1-propanamine,3,3,3-trifluoro-" "1-propanamine, 3,3,3-trifluoro-" "3,3,3-trifluoropropyl-1-amine" "1-propanamine, 3,3,3-trifluoro- (9ci)" "propylamine,3,3,3-trifluoro- (7ci,8ci);3,3,3-trifluoro-1-propanamine;3,3,3-trifluoropropylamine;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -668540.0;      // J/mol ideal-gas
+    s_298     380.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-540760.0"; }
+}

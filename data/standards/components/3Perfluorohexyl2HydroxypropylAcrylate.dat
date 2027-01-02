@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-perfluorohexyl-2-hydroxypropyl acrylate  (C12H9F13O3, CAS 127377-12-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Perfluorohexyl2HydroxypropylAcrylate;
+formula     C12H9F13O3;
+CAS         127377-12-2;
+InChIKey    GEEMGMOJBUUPBY-UHFFFAOYSA-N;
+MW          448.1802;      // g/mol
+Tc          733.20;      // K
+Pc          13.779;      // bar
+omega       1.1128;      // -
+Tb          591.93;      // K
+HvapTb      46937.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.648 2.0171 -0.0018349 6.054e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 1; } { group C; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 13; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4,4,5,5,6,6,7,7,8,8,9,9,9-tridecakis(fluoranyl)-2-oxidanyl-nonyl] prop-2-enoate" "1h,1h,2h,3h,3h-perfluoro(2-hydroxynon-1-yl) acrylate" "4,4,5,5,6,6,7,7,8,8,9,9,9-tridecafluoro-2-hydroxynonyl acrylate" "4,4,5,5,6,6,7,7,8,8,9,9,9-tridecafluoro-2-hydroxynonyl prop-2-enoate" "(4,4,5,5,6,6,7,7,8,8,9,9,9-tridecafluoro-2-hydroxynonyl) prop-2-enoate" "2-hydroxy-4,4,5,5,6,6,7,7,8,8,9,9,9-tridecafluoronon-1-yl prop-2-enoate" "2-propenoic acid (4,4,5,5,6,6,7,7,8,8,9,9,9-tridecafluoro-2-hydroxynonyl) ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -3242300.0;      // J/mol ideal-gas
+    s_298     890.33;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-2827120.0"; }
+}

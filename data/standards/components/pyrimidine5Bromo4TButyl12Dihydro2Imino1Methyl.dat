@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-4-t-butyl-1,2-dihydro-2-imino-1-methyl-  (C9H14BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo4TButyl12Dihydro2Imino1Methyl;
+formula     C9H14BrN3;
+InChIKey    NYRVOAUEWUHCPA-UHFFFAOYSA-N;
+MW          244.136;      // g/mol
+Tb          749.79;      // K
+HvapTb      54894.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3303698  2167.1543  -97.9438);
+    Trange        (200.0  769.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1683.0001 -1.4149347 0.00044203789);
+    Trange        (200.0  749.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4911456  0.00139638  0);
+    Trange        (200.0  749.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.643955 0.96750177 -0.00062748913 1.5446822e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   133727.0;      // J/mol ideal gas
+    s_298     514.294;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

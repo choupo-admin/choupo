@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: silane,triisocyanatomethyl-  (C4H3N3O3Si, CAS 5587-61-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        silaneTriisocyanatomethyl;
+formula     C4H3N3O3Si;
+CAS         5587-61-1;
+InChIKey    DFJSZWHUOKADCX-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          169.171;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 1; } { group Si; count 1; } { group NCO; count 3; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 1; } { group dCd; count 3; } { group dO_oth; count 3; } { group Nd; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triisocyanato(methyl)silane" "silane, triisocyanotomethyl-" "triisocyanato-methyl-silane" "methylsilyltriisocyanate; methyltriisocyanatosilane; monomethyltriisocyanatosilane;triisocyanato(methyl)silane" );
+// formation datum unavailable (element entropy missing): dHf_298=-253740.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

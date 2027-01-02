@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Tribromobenzoic acid  (C7H3Br3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246TribromobenzoicAcid;
+formula     C7H3Br3O2;
+InChIKey    GHVMJSHEGZYRQL-UHFFFAOYSA-N;
+MW          358.811;      // g/mol
+Tc          925.87;      // K
+Pc          58.450;      // bar
+omega       1.0993;      // -
+Tb          678.45;      // K
+HvapTb      68504.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3208183  2395.2028  -123.371);
+    Trange        (470.0  698.4);
+}
+surfaceTension
+{
+    A     0.07280478;
+    B     0;
+    Tc    1043.76;
+    n     1.62712;
+    Tmin  470.0;
+    Tmax  678.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.148263 0.63990898 -0.00057328502 1.9665808e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

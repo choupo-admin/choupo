@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-bromophenyl)sulfonyl-  (C8H7BrO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23BromophenylSulfonyl;
+formula     C8H7BrO4S;
+InChIKey    PXONNCWYTKBDGW-UHFFFAOYSA-N;
+MW          279.104;      // g/mol
+Tb          734.89;      // K
+HvapTb      65032.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7687419  2251.3402  -136.614);
+    Trange        (200.0  754.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3902224  0.00192364  0);
+    Trange        (200.0  734.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.306991 0.69213038 -0.0004623269 1.116512e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -568290.0;      // J/mol ideal gas
+    s_298     502.176;      // J/(mol K) absolute
+    vaporisation { dH_298 127243.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

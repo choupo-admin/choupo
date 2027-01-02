@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-n-methyl-3-oxobutanamide  (C5H8ClNO2, CAS 4116-10-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroNMethyl3Oxobutanamide;
+formula     C5H8ClNO2;
+CAS         4116-10-3;
+InChIKey    XIWMZCRVSYHMER-UHFFFAOYSA-N;
+MW          149.574;      // g/mol
+Tc          713.56;      // K
+Pc          39.655;      // bar
+omega       0.7049;      // -
+Tb          508.90;      // K
+HvapTb      50649.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.06 0.51174 -0.000283 4.922e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3CO; count 1; } { group CHCl; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group CHCl; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group Cl; count 1; } { group CdO; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-n-methyl-3-oxidanylidene-butanamide" "butanamide, 2-chloro-n-methyl-3-oxo-" "2-chloro-n-methylacetoacetamide" "n-methyl-2-chloroacetoacetamide" "2-chloro-n-methyl-3-oxobutyramide" "acetoacetamide, 2-chloro-n-ethyl-" "alpha-chloroacetoacetic acid monoethylamide" "alpha-chloracetessigsaeureaethylamid [german]" "alpha-chloracetessigsaeureaethylamid" "butanamide,2-chloro-n-methyl-3-oxo-" "acetoacetamide,2-chloro-n-methyl- (7ci,8ci); 2-chloro-n-methyl-3-oxobutanamide;2-chloro-n-methylacetoacetamide; n-methyl-2-chloroacetoacetamide" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -339240.0;      // J/mol ideal-gas
+    s_298     468.71;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-191600.0"; }
+}

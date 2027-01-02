@@ -11,6 +11,7 @@
 
 name        HCHO;
 formula     CH2O;
+InChIKey    WSFSSNUMVMOOMR-UHFFFAOYSA-N;
 CAS         50-00-0;
 
 MW          30.026;            // kg/kmol
@@ -74,8 +75,37 @@ uniquac
     q   1.2906;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.797497;
+        B     637.54511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9895962;
+        D     -0.00223829;
+        E     0;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     uniquac
     {
         origin        predicted;

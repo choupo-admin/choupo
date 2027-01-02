@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naringenin  (C15H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naringenin;
+formula     C15H12O5;
+CAS         480-41-1;
+InChIKey    FTVWIRXFELQLPI-ZDUSSCGKSA-N;
+MW          272.256;      // g/mol
+surfaceTension
+{
+    A     0.1226658;
+    B     0;
+    Tc    1153.85;
+    n     2.70355;
+    Tmin  530.0;
+    Tmax  560.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-92.63 1.6453 -0.00147254 5.404e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -626330.0;      // J/mol ideal-gas
+    s_298     400.24;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 3; } { group CH2CO; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 6; } { group OH_phenol; count 3; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-2-(4-hydroxyphenyl)-5,7-bis(oxidanyl)-2,3-dihydrochromen-4-one" "naringetol" "pelargidanon" "salipurpol" "salipurol" "asahina" "naringenine" "(s)-naringenin" "yso1" "(-)-(2s)-naringenin" "(-)-naringenin" "4',5,7-trihydroxyflavanone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-333310.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

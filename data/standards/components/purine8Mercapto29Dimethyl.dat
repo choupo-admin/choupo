@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-mercapto-2,9-dimethyl-  (C7H8N4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Mercapto29Dimethyl;
+formula     C7H8N4S;
+InChIKey    BBFUNGKCLICVQC-UHFFFAOYSA-N;
+MW          180.229;      // g/mol
+Tc          996.98;      // K
+Pc          53.670;      // bar
+omega       0.7142;      // -
+Tb          696.77;      // K
+HvapTb      55255.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5586506  2123.3673  -99.1322);
+    Trange        (200.0  716.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3697502  0.00136204  0);
+    Trange        (200.0  696.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.959084;
+        B     3786.3962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

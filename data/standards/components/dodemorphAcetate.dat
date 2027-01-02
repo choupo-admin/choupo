@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodemorph acetate  (C20H39NO3, CAS 31717-87-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodemorphAcetate;
+formula     C20H39NO3;
+CAS         31717-87-0;
+InChIKey    YLJLLELGHSWIDU-UHFFFAOYSA-N;
+MW          341.536;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-114.12 2.03906 -0.0006953 -9.22e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 2; } { group CH-O; count 1; } { group CH2N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 13; } { group CH_ring; count 3; } { group O_ring; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-cyclododecyl-2,6-dimethyl-morpholine;ethanoic acid" "mehltaumittel" "cyclomorph" "meltox" "milban" "basf mehltaumittel" "dodemorfe [french]" "dodemorph acetate [bsi:iso]" "bas 238f" "acetate de dodemorphe [french]" "4-cyclododecyl-2,6-dimethylmorpholine acetate" "cyclododecyl-2,6-dimethylmorpholine acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -924990.0;      // J/mol ideal-gas
+    s_298     1056.88;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-325800.0"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-adamantan-1-yl-4-bromobenzenesulfonamide  (C16H20BrNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAdamantan1Yl4Bromobenzenesulfonamide;
+formula     C16H20BrNO2S;
+InChIKey    WWEXAMUHKMCDHP-UHFFFAOYSA-N;
+MW          370.305;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9712346;
+        D     -0.00010692;
+        E     0;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.074684542;
+    B     0;
+    Tc    1153.85;
+    n     2.30095;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.388146 1.3458112 -0.00091004879 2.4147234e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

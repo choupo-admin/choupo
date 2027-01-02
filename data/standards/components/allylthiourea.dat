@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allylthiourea  (C4H8N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylthiourea;
+formula     C4H8N2S;
+InChIKey    HTKFORQRBXIQHD-UHFFFAOYSA-N;
+MW          116.182;      // g/mol
+Tb          540.08;      // K
+HvapTb      61021.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8947024  2187.3886  -92.6726);
+    Trange        (360.0  560.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.13362562 0.50456189 -0.00029087228 5.5544574e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

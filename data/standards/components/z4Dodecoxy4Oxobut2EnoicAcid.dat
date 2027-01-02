@@ -1,0 +1,110 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: maleic acid monododecyl ester  (C16H28O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        z4Dodecoxy4Oxobut2EnoicAcid;
+formula     C16H28O4;
+CAS         70879-36-6;
+InChIKey    IIPCXIGUIPAGQB-SEYXRHQNSA-N;
+MW          284.396;      // g/mol
+Tc          803.83;      // K
+Pc          14.702;      // bar
+omega       1.1371;      // -
+Tb          647.28;      // K
+HvapTb      70542.6;      // J/mol
+Tm          324.45;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5321208  2329.6451  -132.601);
+    Trange        (324.4  667.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1290.9302 -1.096651 0.00034461605);
+    Trange        (324.4  647.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.868594  0.00151402  0);
+    Trange        (324.4  647.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.765614;
+        B     3135.0728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  324.4;
+        Tmax  647.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4802172;
+        D     -0.00112859;
+        E     0;
+        Tmin  324.4;
+        Tmax  647.3;
+    }
+}
+surfaceTension
+{
+    A     0.052658605;
+    B     0;
+    Tc    995.82;
+    n     1.47944;
+    Tmin  324.4;
+    Tmax  647.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.11846 1.6641886 -0.0010042564 2.3149348e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -913955.5;      // J/mol ideal gas
+    s_298     886.546;      // J/(mol K) absolute
+    vaporisation { dH_298 125440.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 11; } { group dCH; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(z)-4-dodecoxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (z)-, monododecyl ester" "(2z)-4-(dodecyloxy)-4-oxo-2-butenoic acid" "(c12-c22) alkyl alcohol, maleic anhydride monoester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2015.10.015"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

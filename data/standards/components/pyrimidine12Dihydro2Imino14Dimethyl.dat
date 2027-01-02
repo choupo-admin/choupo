@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1,4-dimethyl-  (C6H9N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino14Dimethyl;
+formula     C6H9N3;
+InChIKey    QATFIDKHZLEBGA-UHFFFAOYSA-N;
+MW          123.159;      // g/mol
+Tb          622.45;      // K
+HvapTb      64342.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4683247  2295.7985  -107.995);
+    Trange        (200.0  642.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1516.9206 -1.5110322 0.00055658732);
+    Trange        (200.0  622.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9515763  0.00165863  0);
+    Trange        (200.0  622.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.412744;
+        B     3067.5496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  622.4;
+    }
+}
+surfaceTension
+{
+    A     0.075222006;
+    B     0;
+    Tc    957.61;
+    n     1.44762;
+    Tmin  200.0;
+    Tmax  622.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

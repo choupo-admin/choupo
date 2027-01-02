@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-2-pyridinyl)benzenesulfonamide  (C11H9ClN2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro2PyridinylBenzenesulfonamide;
+formula     C11H9ClN2O2S;
+InChIKey    MIPCZELJNQPXAK-UHFFFAOYSA-N;
+MW          268.715;      // g/mol
+Tb          700.13;      // K
+HvapTb      64119.4;      // J/mol
+Tm          404.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9200487  2242.5334  -127.232);
+    Trange        (404.1  720.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1857.8872 -1.8293134 0.00062398154);
+    Trange        (404.1  700.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8827158;
+        D     -0.00020196;
+        E     0;
+        Tmin  404.1;
+        Tmax  700.1;
+    }
+}
+surfaceTension
+{
+    A     0.073065078;
+    B     0;
+    Tc    1077.13;
+    n     1.88956;
+    Tmin  404.1;
+    Tmax  700.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/je500918t"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

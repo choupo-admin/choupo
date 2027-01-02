@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glibenclamide  (C23H28ClN3O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glibenclamide;
+formula     C23H28ClN3O5S;
+InChIKey    ZNNLBTZKUZBEKO-UHFFFAOYSA-N;
+MW          494.003;      // g/mol
+Tm          446.98;      // K
+surfaceTension
+{
+    A     0.2134337;
+    B     0;
+    Tc    1153.85;
+    n     4.94202;
+    Tmin  447.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b00717"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Thiazoline-4-carboxylic acid, 2-amino-  (C4H6N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Thiazoline4CarboxylicAcid2Amino;
+formula     C4H6N2O2S;
+InChIKey    VHPXSBIFWDAFMB-UHFFFAOYSA-N;
+MW          146.164;      // g/mol
+Tb          682.98;      // K
+HvapTb      76651.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5485007  2404.2589  -153.727);
+    Trange        (200.0  703.0);
+}
+surfaceTension
+{
+    A     0.10406865;
+    B     0;
+    Tc    1050.73;
+    n     1.68444;
+    Tmin  200.0;
+    Tmax  683.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

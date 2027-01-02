@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenylacetamide  (C8H9NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylacetamide;
+formula     C8H9NO;
+CAS         103-81-1;
+InChIKey    LSBDFXRDZJMBSC-UHFFFAOYSA-N;
+MW          135.166;      // g/mol
+Tc          819.85;      // K
+Pc          42.441;      // bar
+omega       0.5984;      // -
+Tb          571.51;      // K
+HvapTb      63680.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8136952  2269.9283  -99.3914);
+    Trange        (440.0  591.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1519.2784 -1.428152 0.00048125716);
+    Trange        (440.0  571.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9769684  0.001794  0);
+    Trange        (440.0  571.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.373371;
+        B     2853.4404;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  571.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.632119;
+        D     -0.0004195;
+        E     0;
+        Tmin  440.0;
+        Tmax  571.5;
+    }
+}
+surfaceTension
+{
+    A     0.058712068;
+    B     0;
+    Tc    879.24;
+    n     0.810825;
+    Tmin  440.0;
+    Tmax  571.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.783603 0.72196254 -0.00052008107 1.5044232e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -50710.0;      // J/mol ideal-gas
+    s_298     439.49;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylethanamide" "benzeneacetamide" "phenylacetamide" "alpha-toluamide" "alpha-phenylacetamide" "acetamide, 2-phenyl-" "phenylacetic acid amide" "phenyl-beta-acetylamine" "alpha-toluimidic acid" "2-phenyl-acetamide" "phenyl acetamide" ".alpha.-toluamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=66420.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

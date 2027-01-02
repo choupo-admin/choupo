@@ -125,8 +125,26 @@ surfaceTension
     Tmax  573.15;
 }
 
+InChIKey    DIOQZVSQGTUSAI-UHFFFAOYSA-N;
+Tm          244.04;      // K
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4384848;
+        D     -0.00207826;
+        E     0;
+        Tmin  244.0;
+        Tmax  443.8;
+    }
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2016.01.044 doi:10.1021/je400606c"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

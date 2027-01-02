@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dodecanoic acid, 2-[(1-oxododecyl)amino]ethyl ester  (C26H51NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecanoicAcid21OxododecylAminoEthylEster;
+formula     C26H51NO3;
+InChIKey    KCFQCBCAMPUPQK-UHFFFAOYSA-N;
+MW          425.698;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1195.251 -0.99286212 0.00031200826);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4768257  0.00107566  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.856281;
+        B     3289.833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4248898;
+        D     -0.00112736;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.073903113;
+    B     0;
+    Tc    1153.85;
+    n     2.72969;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.874348 2.7531534 -0.0016365983 3.7193081e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1030756.0;      // J/mol ideal gas
+    s_298     1253.763;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

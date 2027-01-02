@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetranitromethane  (CN4O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetranitromethane;
+formula     CN4O8;
+InChIKey    NYTOUQBROMCLBJ-UHFFFAOYSA-N;
+MW          196.031;      // g/mol
+Tc          747.98;      // K
+Pc          64.308;      // bar
+omega       1.0726;      // -
+Tb          543.19;      // K
+HvapTb      24122.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.2096642  1137.4632  -27.0872);
+    Trange        (290.0  563.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2413.5985 -2.3095691 0.00082407774);
+    Trange        (290.0  543.2);
+}
+surfaceTension
+{
+    A     0.048250192;
+    B     0;
+    Tc    835.68;
+    n     0.200968;
+    Tmin  290.0;
+    Tmax  543.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "boiling point within 25 K for half of the compounds"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

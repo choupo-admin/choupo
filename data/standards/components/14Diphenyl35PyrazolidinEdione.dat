@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Diphenyl-3,5-pyrazolidin-edione  (C15H12N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Diphenyl35PyrazolidinEdione;
+formula     C15H12N2O2;
+InChIKey    ZZMSHBOVYPIYOB-UHFFFAOYSA-N;
+MW          252.273;      // g/mol
+Tc          990.35;      // K
+Pc          32.728;      // bar
+omega       0.8924;      // -
+Tb          735.11;      // K
+HvapTb      69109.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9494726  2328.2833  -144.739);
+    Trange        (510.0  755.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6046692  0.00132802  0);
+    Trange        (510.0  735.1);
+}
+surfaceTension
+{
+    A     0.060581437;
+    B     0;
+    Tc    1130.94;
+    n     1.50286;
+    Tmin  510.0;
+    Tmax  735.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

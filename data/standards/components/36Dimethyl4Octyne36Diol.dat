@@ -1,0 +1,88 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Dimethyl-4-octyne-3,6-diol  (C10H18O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Dimethyl4Octyne36Diol;
+formula     C10H18O2;
+CAS         78-66-0;
+InChIKey    NUYADIDKTLPDGG-UHFFFAOYSA-N;
+MW          170.252;      // g/mol
+Tb          496.24;      // K
+HvapTb      57520.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8113926  1892.9098  -102.353);
+    Trange        (330.0  516.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1211.4433 -1.0713212 0.00036018492);
+    Trange        (330.0  496.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4640152  0.00189076  0);
+    Trange        (330.0  496.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6390432;
+        D     -0.00095899;
+        E     0;
+        Tmin  330.0;
+        Tmax  496.2;
+    }
+}
+surfaceTension
+{
+    A     0.04488885;
+    B     0;
+    Tc    763.45;
+    n     1.04118;
+    Tmin  330.0;
+    Tmax  496.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.193683 1.0934053 -0.00068254861 1.6873087e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325702.0;      // J/mol ideal gas
+    s_298     555.967;      // J/(mol K) absolute
+    vaporisation { dH_298 91212.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH; count 2; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group CtripleC; count 1; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group tC; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,6-dimethyloct-4-yne-3,6-diol" "surfynol 82" "3,6-dimethyl-4-octyn-3,6-diol" "surfynol 85" "4-octyne-3,6-diol, 3,6-dimethyl-" "3,6-dihydroxy-3,6-dimethyl-4-octyne" "3,6-diol" "3,6-dimethyl-octin-4-diol-(3,6) [german]" "4-octyne-3, 3,6-dimethyl-" "3,6-dimethyl-octin-4-diol-(3,6)" "k389" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

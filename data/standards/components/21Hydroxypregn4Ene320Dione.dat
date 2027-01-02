@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21-Hydroxypregn-4-ene-3,20-dione  (C21H30O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21Hydroxypregn4Ene320Dione;
+formula     C21H30O3;
+InChIKey    ZESRJSPZRDMNHY-YFWFAHHUSA-N;
+MW          330.468;      // g/mol
+Tc          821.26;      // K
+Pc          18.046;      // bar
+omega       1.2051;      // -
+Tb          655.80;      // K
+HvapTb      33031.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.3970874  1425.4554  -59.7175);
+    Trange        (420.0  675.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3846572  0.00014422  0);
+    Trange        (420.0  655.8);
+}
+surfaceTension
+{
+    A     0.053319256;
+    B     0;
+    Tc    1008.92;
+    n     1.41989;
+    Tmin  420.0;
+    Tmax  655.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

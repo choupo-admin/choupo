@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 1-β-D-xylopyranosyl-  (C12H14N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole1DXylopyranosyl;
+formula     C12H14N2O4;
+InChIKey    MHNDBZLZYGCLCA-WRWGMCAJSA-N;
+MW          250.254;      // g/mol
+surfaceTension
+{
+    A     0.1855974;
+    B     0;
+    Tc    1153.85;
+    n     3.83803;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

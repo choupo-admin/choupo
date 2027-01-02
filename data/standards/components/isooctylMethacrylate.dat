@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isooctyl methacrylate  (C12H22O2, CAS 28675-80-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isooctylMethacrylate;
+formula     C12H22O2;
+CAS         28675-80-1;
+InChIKey    NQSLZEHVGKWKAY-UHFFFAOYSA-N;
+MW          198.306;      // g/mol
+Tc          704.54;      // K
+Pc          18.740;      // bar
+omega       0.6538;      // -
+Tb          528.50;      // K
+HvapTb      48735.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.025 1.07486 -0.0005628 9.32e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-methylheptyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, isooctyl ester" "methacrylicacid, isooctyl ester (7ci);isooctyl methacrylate;6-methylheptyl 2-methylprop-2-enoate;2-methyl-2-propenoicaciisooctylester;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -497930.0;      // J/mol ideal-gas
+    s_298     656.43;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-183360.0"; }
+}

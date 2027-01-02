@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,9-nonanedithiol  (C9H20S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        19Nonanedithiol;
+formula     C9H20S2;
+CAS         3489-28-9;
+InChIKey    GJRCLMJHPWCJEI-UHFFFAOYSA-N;
+MW          192.379;      // g/mol
+Tc          772.46;      // K
+Pc          26.191;      // bar
+omega       0.5909;      // -
+Tb          558.53;      // K
+HvapTb      58406.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5403898  2102.6442  -94.8449);
+    Trange        (200.0  578.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1223.7859 -0.99728768 0.00031898253);
+    Trange        (200.0  558.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4684865  0.00139438  0);
+    Trange        (200.0  558.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.365591;
+        B     2116.0811;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6441262;
+        D     -0.00100289;
+        E     0;
+        Tmin  200.0;
+        Tmax  558.5;
+    }
+}
+surfaceTension
+{
+    A     0.056882883;
+    B     0;
+    Tc    859.27;
+    n     1.23506;
+    Tmin  200.0;
+    Tmax  558.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.857326 1.0776504 -0.00062652833 1.3764606e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153929.0;      // J/mol ideal gas
+    s_298     631.676;      // J/(mol K) absolute
+    vaporisation { dH_298 78669.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 9; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonane-1,9-dithiol" "1,9-dimercaptononane" "1,9-dinonyl mercaptan" "nonamethylene dimercaptan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

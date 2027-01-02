@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-hydroxy-2-methylbutyrate  (C7H14O3, CAS 77-70-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Hydroxy2Methylbutyrate;
+formula     C7H14O3;
+CAS         77-70-3;
+InChIKey    KIYWRWLZHQZKKD-UHFFFAOYSA-N;
+MW          146.186;      // g/mol
+Tc          683.19;      // K
+Pc          31.776;      // bar
+omega       0.8730;      // -
+Tb          506.93;      // K
+HvapTb      53966.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (2.752 0.77386 -0.0004646 9.67e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-methyl-2-oxidanyl-butanoate" "ethyl 2-hydroxy-2-methylbutanoate" "butanoic acid, 2-hydroxy-2-methyl-, ethyl ester" "agn-pc-00n85n" "butanoic acid,2-hydroxy-2-methyl-, ethyl ester" "butyricacid, 2-hydroxy-2-methyl-, ethyl ester (6ci,7ci,8ci); 2-hydroxy-2-methylbutyricacid ethyl ester; butanoic acid, 2-hydroxy-2-methyl-, ethyl ester, (?a'a a'a currency)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -666070.0;      // J/mol ideal-gas
+    s_298     491.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-436290.0"; }
+}

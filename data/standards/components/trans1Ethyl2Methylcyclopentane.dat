@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1-Ethyl-2-methylcyclopentane  (C8H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans1Ethyl2Methylcyclopentane;
+formula     C8H16;
+CAS         930-90-5;
+InChIKey    BSKOLJVTLRLTHE-HTQZYQBOSA-N;
+MW          112.216;      // g/mol
+Tc          588.30;      // K
+Pc          29.569;      // bar
+omega       0.2783;      // -
+Tb          395.13;      // K
+HvapTb      35402.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8516717  1248.8318  -70.4176);
+    Trange        (200.0  415.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1129.7597 -1.3937326 0.00065252655);
+    Trange        (200.0  395.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7542553  0.0020268  0);
+    Trange        (200.0  395.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.190588;
+        B     1163.5365;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4654078;
+        D     -0.00236006;
+        E     0;
+        Tmin  200.0;
+        Tmax  395.1;
+    }
+}
+surfaceTension
+{
+    A     0.076919533;
+    B     0;
+    Tc    607.89;
+    n     1.71265;
+    Tmin  200.0;
+    Tmax  395.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.736724 0.76386713 -0.00049796216 1.3478559e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168310.0;      // J/mol ideal-gas
+    s_298     374.84;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1r,2r)-1-ethyl-2-methyl-cyclopentane" "cyclopentane, 1-ethyl-2-methyl-, (1r,2r)-rel-" "1-methyl-trans-2-ethylcyclopentane" "1-ethyl-2-methylcyclopentane, trans" "1-ethyl-2-methyl(trans)-cyclopentane" "(1r,2r)-1-ethyl-2-methylcyclopentane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=45320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

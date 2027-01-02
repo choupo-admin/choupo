@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-isopropylbarbituric acid  (C7H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5IsopropylbarbituricAcid;
+formula     C7H10N2O3;
+InChIKey    GFPIGNBQTXNNAG-UHFFFAOYSA-N;
+MW          170.168;      // g/mol
+Tc          932.98;      // K
+Pc          43.169;      // bar
+omega       0.7888;      // -
+Tb          669.78;      // K
+HvapTb      70782.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3698041  2310.8954  -140.259);
+    Trange        (500.0  689.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1692.5728 -1.5764634 0.00050894761);
+    Trange        (500.0  669.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

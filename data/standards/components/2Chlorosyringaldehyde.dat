@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorosyringaldehyde  (C9H9ClO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Chlorosyringaldehyde;
+formula     C9H9ClO4;
+InChIKey    GRIHRCLOUQZXPD-UHFFFAOYSA-N;
+MW          216.617;      // g/mol
+Tc          831.37;      // K
+Pc          37.000;      // bar
+omega       0.9876;      // -
+Tb          619.09;      // K
+HvapTb      64549.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4892173  2285.0665  -109.428);
+    Trange        (200.0  639.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4446121  0.00137957  0);
+    Trange        (200.0  619.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7401904;
+        D     -0.00022863;
+        E     0;
+        Tmin  200.0;
+        Tmax  619.1;
+    }
+}
+surfaceTension
+{
+    A     0.076950493;
+    B     0;
+    Tc    952.45;
+    n     1.27031;
+    Tmin  200.0;
+    Tmax  619.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

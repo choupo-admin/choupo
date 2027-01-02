@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl 2,2-di(hydroxymethyl)propionate  (C8H16O4, CAS 63468-00-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propyl22DiHydroxymethylPropionate;
+formula     C8H16O4;
+CAS         63468-00-8;
+InChIKey    WKKSVSCQYZLNJY-UHFFFAOYSA-N;
+MW          176.212;      // g/mol
+Tc          791.40;      // K
+Pc          31.633;      // bar
+omega       1.4416;      // -
+Tb          621.99;      // K
+HvapTb      72871.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (7.134 0.90284 -0.0005494 1.184e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH_p; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "propyl 2-(hydroxymethyl)-2-methyl-3-oxidanyl-propanoate" "propanoic acid, 3-hydroxy-2-(hydroxymethyl)-2-methyl-, propyl ester" "propyl 3-hydroxy-2-(hydroxymethyl)-2-methylpropanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -838940.0;      // J/mol ideal-gas
+    s_298     581.8;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-564690.0"; }
+}

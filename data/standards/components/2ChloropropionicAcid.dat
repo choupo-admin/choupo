@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloropropanoic acid-  (C3H5ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloropropionicAcid;
+formula     C3H5ClO2;
+CAS         598-78-7;
+InChIKey    GAWAYYRQGQZKCR-UHFFFAOYSA-N;
+MW          108.521;      // g/mol
+Tc          674.47;      // K
+Pc          47.826;      // bar
+omega       0.5566;      // -
+Tb          462.33;      // K
+HvapTb      50563.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9272502  1960.2759  -64.0256);
+    Trange        (340.0  482.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1600.6543 -1.1155362 0.00031135655);
+    Trange        (340.0  462.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.569273  0.00180502  0);
+    Trange        (340.0  462.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.482394;
+        B     1787.9749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  462.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6815164;
+        D     -0.00106163;
+        E     0;
+        Tmin  340.0;
+        Tmax  462.3;
+    }
+}
+surfaceTension
+{
+    A     0.04738276;
+    B     0;
+    Tc    711.28;
+    n     0.651599;
+    Tmin  340.0;
+    Tmax  462.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (20.680341 0.3163062 -0.00019199607 4.3735768e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -476540.0;      // J/mol ideal-gas
+    s_298     349.88;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranylpropanoic acid" "2-chloropropanoic acid" "propanoic acid, 2-chloro-" "propionic acid, 2-chloro-" "alpha-chloropropionic acid" "d-2-chloropropionic acid" "alpha-monochloropropionic acid" "propionic acid, alpha-chloro-" "(r)-(+)-2-chloropropionicacid" "propanoic acid, chloro-" "(+/-)-2-chloropropionic acid" "2-chloropropionate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-383900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

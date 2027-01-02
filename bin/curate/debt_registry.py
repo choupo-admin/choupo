@@ -856,11 +856,11 @@ PROVENANCE_OUTSIDE_BLOCK_DEBT = {
 LAWS_WITHOUT_CHECK = {
     "idealGasHeatCapacity":      565,   # 586 -> 552 on 2026-11-21: the 34 radicals left components/ (C458); +13 on 2026-12-25: thirteen new components
     "vaporPressure":             556,   # +13 on 2026-12-25: thirteen new components
-    "liquidHeatCapacity":        519,   # +6 on 2026-12-25: the same batch
+    "liquidHeatCapacity":        522,   # +2 on 2027-01-01: H2SO4 and HNO3 now load alone, so their old laws are counted; +6 on 2026-12-25: the same batch; +1 on 2026-12-26: C6mimNTf2, IUPAC eq. 1 (Chirico et al. 2009) prints no check value
     "liquidViscosity":           407,
     "liquidThermalConductivity": 380,
     "surfaceTension":            88,
-    "solidHeatCapacity":         15,
+    "solidHeatCapacity":         16,   # +1 on 2027-01-01: H3PO4 now loads alone, so its old law is counted
 }
 
 #  ASSOCIATION FACTOR TAKEN BY DEFAULT (C398 slice (d), the architect's ruling
@@ -902,7 +902,12 @@ SEALED_COPIES_ADOPTED = {}     # C413 slice 2: aceticAcid02_plant flipped to pin
 #  65 since lote 29 (2026-12-13): zabuyelite (Li2CO3, C696 S2b-1R) is a mineral
 #  record of the same form as the other solid-phase minerals (no MW at the root,
 #  loaded through the solid-phase door), and it carries no `check`.
-RECORDS_NOT_LOADABLE = 65
+#  56 since 2026-12-27: a record with `dHf_298` and no `s_298` now loads (the entropy is
+#  refused by name where it is asked), so nine organic-acid and amino-acid records left the
+#  count; the 56 that remain are the mineral records with no MW at the root (52) and four others.
+#  52 since 2027-01-01: a volatile record with no vapour pressure now loads (its vapour pressure is
+#  refused by name where it is asked); the mineral records with no MW at the root remain.
+RECORDS_NOT_LOADABLE = 52
 
 RECORDS_NOT_LOADABLE_DEBT = {
     "why": "These catalogue records cannot be loaded as a component on their "

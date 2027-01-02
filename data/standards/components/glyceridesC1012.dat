@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycerides, c10-12  (C11H22O4, CAS 68132-29-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glyceridesC1012;
+formula     C11H22O4;
+CAS         68132-29-6;
+InChIKey    GHBFNMLVSPCDGN-JTQLQIEISA-N;
+MW          218.293;      // g/mol
+Tc          860.44;      // K
+Pc          23.181;      // bar
+omega       1.5299;      // -
+Tb          693.42;      // K
+HvapTb      80457.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.198 1.06792 -0.000544 8.17e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(2s)-2,3-bis(oxidanyl)propyl] octanoate" "(2s)-2,3-dihydroxypropyl (7z)-tetradec-7-enoate" "1wv" "[(2s)-2,3-dihydroxypropyl] octanoate" "(c10-c12) fatty acids, glycerol ester" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -897390.0;      // J/mol ideal-gas
+    s_298     728.01;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-544710.0"; }
+}

@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diiodoacetylene  (C2I2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diiodoacetylene;
+formula     C2I2;
+CAS         624-74-8;
+InChIKey    XANKMCMFEJCODV-UHFFFAOYSA-N;
+MW          277.830;      // g/mol
+Tb          444.99;      // K
+HvapTb      40167.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1698254  1636.5693  -51.9771);
+    Trange        (360.0  465.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3984821  0.00115655  0);
+    Trange        (360.0  445.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.229412;
+        B     1149.489;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  445.0;
+    }
+}
+surfaceTension
+{
+    A     0.099533396;
+    B     0;
+    Tc    684.61;
+    n     1.50635;
+    Tmin  360.0;
+    Tmax  445.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (12.230561 0.32652019 -0.00045066539 2.0403414e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   341430.0;      // J/mol ideal-gas
+    s_298     316.89;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group I; count 2; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 2; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group tC; count 2; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(iodanyl)ethyne" "1,2-diiodoethyne" "ic.equiv.ci" "acetylene, diiodo-" "diiodoacetylene [forbidden]" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=285000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

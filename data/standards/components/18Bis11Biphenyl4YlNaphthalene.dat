@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-bis[(1,1′-biphenyl)-4-yl]naphthalene  (C34H24)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        18Bis11Biphenyl4YlNaphthalene;
+formula     C34H24;
+InChIKey    DEBHGRFXBATCMQ-UHFFFAOYSA-N;
+MW          432.566;      // g/mol
+surfaceTension
+{
+    A     0.12439668;
+    B     0;
+    Tc    1153.85;
+    n     3.50923;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

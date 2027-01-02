@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactitol dihydrate  (C12H28O13, CAS 81025-03-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lactitolDihydrate;
+formula     C12H28O13;
+CAS         81025-03-8;
+InChIKey    VAOUPFUEMFJHKI-MTURKXFLSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          380.343;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 7; } { group OH; count 9; } { group H2O; count 2; } { group CH-O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 3; } { group CH; count 4; } { group CH_ring; count 5; } { group OH; count 9; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s,3r,4r,5r)-4-[(2s,3r,4s,5r,6r)-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxyhexane-1,2,3,5,6-pentol;dihydrate" "4-o-beta-d-galactopyranosyl-d-glucitol dihydrate" "4-o-beta-d-galactopyranosyl-d-sorbitol dihydrate" "d-glucitol, 4-o-beta-d-galactopyranosyl-, dihydrate" "glucitol, 4-o-beta-d-galactopyranosyl-, d-, dihydrate" "lactitol (dihydrate)" "c12h24o11.2h2o" "(2s,3r,4r,5r)-4-[(2s,3r,4s,5r,6r)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyhexane-1,2,3,5,6-pentol dihydrate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

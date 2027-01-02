@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2,6-dimethoxy-  (C9H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26DimethoxybenzoicAcid;
+formula     C9H10O4;
+CAS         1466-76-8;
+InChIKey    MBIZFBDREVRUHY-UHFFFAOYSA-N;
+MW          182.175;      // g/mol
+Tc          813.47;      // K
+Pc          33.567;      // bar
+omega       0.9000;      // -
+Tb          603.33;      // K
+HvapTb      70750.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8386645  2300.6818  -127.289);
+    Trange        (200.0  623.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1644.9103 -1.4867778 0.00051038377);
+    Trange        (200.0  603.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2891743  0.00155796  0);
+    Trange        (200.0  603.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6370234;
+        D     -0.00048183;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.3;
+    }
+}
+surfaceTension
+{
+    A     0.072206784;
+    B     0;
+    Tc    928.20;
+    n     1.25725;
+    Tmin  200.0;
+    Tmax  603.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.9526411 0.90554508 -0.00060127748 1.5371465e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -578362.0;      // J/mol ideal gas
+    s_298     519.643;      // J/(mol K) absolute
+    vaporisation { dH_298 101173.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzoic acid, 2,6-dimethoxy-" "benzoic acid,6-dimethoxy-" "2,6-dimethoxy-benzoic acid" "benzoicacid, 2,6-dimethoxy-" "benzoicacid,2,6-dimethoxy-;2,6-dimethoxybenzoic" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

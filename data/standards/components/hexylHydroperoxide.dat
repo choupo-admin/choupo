@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexyl hydroperoxide  (C6H14O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hexylHydroperoxide;
+formula     C6H14O2;
+InChIKey    RZICEOJUAFHYFO-UHFFFAOYSA-N;
+MW          118.176;      // g/mol
+Tc          591.58;      // K
+Pc          33.841;      // bar
+omega       0.8520;      // -
+Tb          435.82;      // K
+HvapTb      48932.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.527033  1519.1553  -99.826);
+    Trange        (230.0  455.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1214.5145 -1.2069489 0.00046506562);
+    Trange        (230.0  435.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8871752  0.00230213  0);
+    Trange        (230.0  435.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.8068345 0.66534739 -0.0003760489 7.8962311e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

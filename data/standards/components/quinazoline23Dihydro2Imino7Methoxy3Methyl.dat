@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2,3-dihydro-2-imino-7-methoxy-3-methyl-  (C10H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline23Dihydro2Imino7Methoxy3Methyl;
+formula     C10H11N3O;
+InChIKey    BGRHAICYXDPBAM-UHFFFAOYSA-N;
+MW          189.218;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4049067  0.00135549  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10803666;
+    B     0;
+    Tc    1153.85;
+    n     2.66454;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   112674.5;      // J/mol ideal gas
+    s_298     502.716;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

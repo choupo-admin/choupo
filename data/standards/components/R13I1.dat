@@ -15,6 +15,7 @@ name        R13I1;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C1F3I1;
+InChIKey    VPAYJEUHKVESSD-UHFFFAOYSA-N;
 CAS         2314-97-8;
 
 MW          195.9104;        // kg/kmol  [CoolProp]
@@ -71,10 +72,41 @@ uniquac
     q   2.3720;
 }
 
-groups { unifac ( { group I; count 1; } { group CF3; count 1; } ); joback ( { group C; count 1; } { group F; count 3; } { group I; count 1; } ); }
+groups { unifac ( { group I; count 1; } { group CF3; count 1; } ); joback ( { group C; count 1; } { group F; count 3; } { group I; count 1; } );
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.54818;
+        B     724.04199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  251.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4637724;
+        D     -0.00457243;
+        E     0;
+        Tmin  200.0;
+        Tmax  251.6;
+    }
+}
 
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
     uniquac
     {
         origin        definition;

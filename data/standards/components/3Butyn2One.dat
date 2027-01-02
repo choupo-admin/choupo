@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Butyn-2-one  (C4H4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Butyn2One;
+formula     C4H4O;
+CAS         1423-60-5;
+InChIKey    XRGPFNGLRSIPSA-UHFFFAOYSA-N;
+MW          68.075;      // g/mol
+Tc          573.37;      // K
+Pc          51.683;      // bar
+omega       0.2617;      // -
+Tb          364.43;      // K
+HvapTb      34924.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3546746  1376.9357  -47.8151);
+    Trange        (200.0  384.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1319.5328 -1.6922226 0.00082627462);
+    Trange        (200.0  364.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4583248  0.0015168  0);
+    Trange        (200.0  364.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.986457;
+        B     981.84827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2649422;
+        D     -0.00209564;
+        E     0;
+        Tmin  200.0;
+        Tmax  364.4;
+    }
+}
+surfaceTension
+{
+    A     0.082368937;
+    B     0;
+    Tc    573.37;
+    n     1.52009;
+    Tmin  200.0;
+    Tmax  364.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.767184 0.44638639 -0.00035215257 1.1451773e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   53430.0;      // J/mol ideal-gas
+    s_298     308.0;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3CO; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "but-3-yn-2-one" "1-butyn-3-one" "methyl ethynyl ketone" "acetylacetylene" "acetylethyne" "butyn-2-one" "1-butyne-3-one" "3-butyne-2-one" "ethynyl methyl ketone" "3 -butyn-2-one" "ch3coc#ch" "3-butyn-2-one(6ci,7ci,8ci,9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=76950.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

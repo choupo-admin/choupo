@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 2-hydroxy-  (C4H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxybutyricAcid;
+formula     C4H8O3;
+CAS         565-70-8;
+InChIKey    AFENDNXGAFYKQO-UHFFFAOYSA-N;
+MW          104.105;      // g/mol
+Tc          657.33;      // K
+Pc          50.086;      // bar
+omega       1.0837;      // -
+Tb          485.42;      // K
+HvapTb      58934.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1036615  1989.2977  -95.1998);
+    Trange        (320.0  505.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1458.4742 -1.2205978 0.00039482351);
+    Trange        (320.0  485.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6601247  0.0022713  0);
+    Trange        (320.0  485.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.503454;
+        D     -0.0009976;
+        E     0;
+        Tmin  320.0;
+        Tmax  485.4;
+    }
+}
+surfaceTension
+{
+    A     0.050547843;
+    B     0;
+    Tc    746.79;
+    n     0.736357;
+    Tmin  320.0;
+    Tmax  485.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (15.415485 0.43963226 -0.00023533996 4.0686274e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -633670.0;      // J/mol ideal-gas
+    s_298     406.3;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylbutanoic acid" "2-hydroxybutanoic acid" "alpha-hydroxybutyrate" "alpha-hydroxybutyric acid" "butanoic acid, 2-hydroxy-" "2-hydroxy-butanoic acid" "alpha-hydroxybutanoic acid" "butyric acid, 2-hydroxy-" "alpha-hydroxy-n-butyric acid" "alpha-hydroxybutanoate" "2-hydroxybutyrate" "s-2-hydroxybutyric acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-500370.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/pitzerSet.schema.json",
+  "title": "Pitzer parameter set (set.dat)",
+  "description": "The head record of a closed Pitzer parameter set: its convention, which ions it admits, its A_phi and its ice. The set's members (pairs/, theta/, psi/, lambda/, zeta/) are pitzerPair and pitzerMixing records that must carry the same convention.",
+  "x-choupo": {
+    "home": "data/standards/parameters/Pitzer/<Set>/set.dat",
+    "caseHome": "constant/parameters/Pitzer/<Set>/set.dat",
+    "reader": "src/thermo/electrolyte/PitzerSet.cpp (PitzerSet::load)",
+    "select": "recordType pitzerSet",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "name",
+    "closed",
+    "aPhi"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`pitzerSet`.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:134",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "name": {
+      "type": "string",
+      "description": "The set's name (its directory).",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:137",
+      "x-whenMissing": "refuse"
+    },
+    "model": {
+      "type": "string",
+      "description": "`pitzer`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "The convention every member must carry.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:141",
+      "x-whenMissing": "ignore"
+    },
+    "closed": {
+      "type": "string",
+      "description": "yes | no: a closed set refuses an ion it does not hold.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:149",
+      "x-whenMissing": "refuse"
+    },
+    "admits": {
+      "type": "array",
+      "description": "Ions admitted beside those of the members.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:154",
+      "x-whenMissing": "ignore"
+    },
+    "aPhi": {
+      "type": "object",
+      "description": "Debye-Hueckel A_phi of the set.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:162",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "A_phi at 25 C.",
+          "unit": "(kg/mol)^0.5",
+          "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:168",
+          "x-whenMissing": "refuse"
+        },
+        "temperatureSeries": {
+          "type": "array",
+          "description": "Terms `{ basis; coefficient; [T0;] }`.",
+          "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:169",
+          "x-whenMissing": "ignore"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ]
+    },
+    "complexes": {
+      "type": "array",
+      "description": "Aqueous complexes the set keeps.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:176",
+      "x-whenMissing": "ignore"
+    },
+    "reportsPH": {
+      "type": "string",
+      "description": "yes | no: whether the set reports pH.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:182",
+      "x-whenMissing": "default",
+      "x-default": "yes"
+    },
+    "ice": {
+      "type": "object",
+      "description": "Ice as a solid of the set: `lnK { form; coefficients; }` or `log10K { ... }`, and `source`.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:188",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "lnK": {
+          "type": "object",
+          "description": "A printed constant: `{ form toner2017eq32|phreeqcAnalytic; coefficients ( a0..a5 ); }`.",
+          "x-reader": "src/thermo/electrolyte/SetSolids.cpp:72",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "form": {
+              "type": "string",
+              "description": "Printed form.",
+              "x-reader": "src/thermo/electrolyte/SetSolids.cpp:79",
+              "x-whenMissing": "refuse"
+            },
+            "coefficients": {
+              "type": "array",
+              "description": "Six coefficients as printed.",
+              "x-reader": "src/thermo/electrolyte/SetSolids.cpp:80",
+              "x-whenMissing": "refuse"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "coefficients"
+          ]
+        },
+        "log10K": {
+          "type": "object",
+          "description": "A printed constant: `{ form toner2017eq32|phreeqcAnalytic; coefficients ( a0..a5 ); }`.",
+          "x-reader": "src/thermo/electrolyte/SetSolids.cpp:72",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "form": {
+              "type": "string",
+              "description": "Printed form.",
+              "x-reader": "src/thermo/electrolyte/SetSolids.cpp:79",
+              "x-whenMissing": "refuse"
+            },
+            "coefficients": {
+              "type": "array",
+              "description": "Six coefficients as printed.",
+              "x-reader": "src/thermo/electrolyte/SetSolids.cpp:80",
+              "x-whenMissing": "refuse"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "coefficients"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "description": "Citation.",
+          "x-reader": "src/thermo/electrolyte/SetSolids.cpp:88",
+          "x-whenMissing": "ignore"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation of the set.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Origin, method, validity, printed A_phi.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py",
+      "x-open": true
+    }
+  },
+  "additionalProperties": false
+}

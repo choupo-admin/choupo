@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -acetyl-(l)-prolyl-glycinamide  (C9H15N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLProlylGlycinamide;
+formula     C9H15N3O3;
+InChIKey    SGLGZVYILXKDKY-ZETCQYMHSA-N;
+MW          213.237;      // g/mol
+Tc          878.14;      // K
+Pc          35.856;      // bar
+omega       1.2521;      // -
+Tb          673.76;      // K
+HvapTb      46995.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.1413865  1818.2811  -93.8902);
+    Trange        (440.0  693.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1977.5427 -2.442819 0.00098245593);
+    Trange        (440.0  673.8);
+}
+surfaceTension
+{
+    A     0.090739447;
+    B     0;
+    Tc    1036.55;
+    n     2.05105;
+    Tmin  440.0;
+    Tmax  673.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.2503981 0.802207 -0.00044748767 7.8113858e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

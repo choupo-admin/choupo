@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl diazene  (CH4N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylDiazene;
+formula     CH4N2;
+InChIKey    JYXPWUYLZPYOAH-UHFFFAOYSA-N;
+MW          44.057;      // g/mol
+Tb          338.08;      // K
+HvapTb      31797.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.336023  1290.4713  -40.0742);
+    Trange        (200.0  358.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1307.1043 -1.4830461 0.00066287526);
+    Trange        (200.0  338.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.973273;
+        B     998.51129;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  338.1;
+    }
+}
+surfaceTension
+{
+    A     0.068983759;
+    B     0;
+    Tc    520.13;
+    n     0.805351;
+    Tmin  200.0;
+    Tmax  338.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

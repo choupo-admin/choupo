@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-Diazanonanedioic acid, 3,7-bis(carboxymethyl)-  (C11H18N2O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37DiazanonanedioicAcid37BisCarboxymethyl;
+formula     C11H18N2O8;
+InChIKey    DMQQXDPCRUGSQB-UHFFFAOYSA-N;
+MW          306.271;      // g/mol
+Tc          908.96;      // K
+Pc          27.070;      // bar
+omega       1.8749;      // -
+Tb          742.44;      // K
+HvapTb      92756.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6968639  2503.7325  -208.727);
+    Trange        (200.0  762.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

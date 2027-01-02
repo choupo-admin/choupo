@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-(1-hydroxy-2-isopropylamino)ethyl-N-methylsulphonyl-  (C12H20N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline41Hydroxy2IsopropylaminoEthylNMethylsulphonyl;
+formula     C12H20N2O3S;
+InChIKey    ZBMZVLHSJCTVON-UHFFFAOYSA-N;
+MW          272.363;      // g/mol
+surfaceTension
+{
+    A     0.12808496;
+    B     0;
+    Tc    1153.85;
+    n     3.16313;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

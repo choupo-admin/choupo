@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 2-amino-1-(N-hydroxy)amidino-  (C4H11N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane2Amino1NHydroxyAmidino;
+formula     C4H11N3O;
+InChIKey    DEHWGLHBJIDNSE-UHFFFAOYSA-N;
+MW          117.152;      // g/mol
+Tb          597.27;      // K
+HvapTb      72367.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0051504  2358.7748  -125.461);
+    Trange        (200.0  617.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.133729  0.00149265  0);
+    Trange        (200.0  597.3);
+}
+surfaceTension
+{
+    A     0.085915983;
+    B     0;
+    Tc    918.88;
+    n     1.42593;
+    Tmin  200.0;
+    Tmax  597.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (5.4225093 0.53670634 -0.00025907014 2.7133245e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

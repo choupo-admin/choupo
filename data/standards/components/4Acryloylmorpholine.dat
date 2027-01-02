@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-acryloylmorpholine  (C7H11NO2, CAS 5117-12-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Acryloylmorpholine;
+formula     C7H11NO2;
+CAS         5117-12-4;
+InChIKey    XLPJNCYCZORXHG-UHFFFAOYSA-N;
+MW          141.17;      // g/mol
+Tc          678.91;      // K
+Pc          39.906;      // bar
+omega       0.5309;      // -
+Tb          469.65;      // K
+HvapTb      44371.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.9 0.8999 -0.0006427 1.7686e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group FCH2O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group c-CH2OCH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-morpholin-4-ylprop-2-en-1-one" "n-acrylylmorpholine" "n-acryloylmorpholine" "1-morpholinoprop-2-en-1-one" "morpholine, 4-(1-oxo-2-propenyl)-" "2-propen-1-one, 1-(4-morpholinyl)-" "pacm-i" "4-acryloyl-morpholine" "poly(acryloylmorpholine)" "acryloyl-morpholine polymer" "poly(n-acryloyl morpholine)" "4-(1-oxo-2-propenyl)morpholine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -158610.0;      // J/mol ideal-gas
+    s_298     407.47;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=35900.0"; }
+}

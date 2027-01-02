@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Methylthio)phenyl dipropyl phosphate  (C13H21O4PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylthioPhenylDipropylPhosphate;
+formula     C13H21O4PS;
+InChIKey    PWYIUEFFPNVCMW-UHFFFAOYSA-N;
+MW          304.341;      // g/mol
+Tb          665.03;      // K
+HvapTb      65877.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2641433  2330.7355  -117.706);
+    Trange        (200.0  685.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1504.1999 -1.3604086 0.0004595653);
+    Trange        (200.0  665.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8531289  0.00117853  0);
+    Trange        (200.0  665.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8173808;
+        D     -0.00054016;
+        E     0;
+        Tmin  200.0;
+        Tmax  665.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.242518 1.2258415 -0.00068203969 1.2782608e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

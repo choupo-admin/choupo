@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-benzenediol  (C6H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydroquinone;
+formula     C6H6O2;
+CAS         123-31-9;
+InChIKey    QIGBRXMKCJKVMJ-UHFFFAOYSA-N;
+MW          110.112;      // g/mol
+Tc          811.49;      // K
+Pc          75.614;      // bar
+omega       0.6734;      // -
+Tb          549.87;      // K
+HvapTb      67249.4;      // J/mol
+Tm          445.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0678765  2205.7274  -114.141);
+    Trange        (445.1  569.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1746.3196 -1.585027 0.00052208549);
+    Trange        (445.1  549.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8484892  0.00173593  0);
+    Trange        (445.1  549.9);
+}
+surfaceTension
+{
+    A     0.059848098;
+    B     0;
+    Tc    845.95;
+    n     0.348477;
+    Tmin  445.1;
+    Tmax  549.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.61 0.8636 -0.00091356 3.768e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273790.0;      // J/mol ideal-gas
+    s_298     342.4;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,4-diol" "1,4-benzenediol" "1,4-dihydroxybenzene" "quinol" "p-benzenediol" "p-hydroxyphenol" "hydroquinol" "benzoquinol" "eldoquin" "4-hydroxyphenol" "p-dihydroxybenzene" "eldopaque" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2007.05.026 doi:10.1016/j.fluid.2017.05.009 doi:10.1016/j.jct.2013.10.032 doi:10.1016/j.tca.2008.02.016 doi:10.1016/j.tca.2014.09.022"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je400488x"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-187560.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

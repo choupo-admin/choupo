@@ -1,0 +1,137 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      isopropanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.a_ij  -51;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.a_ji  313;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.b_ij  -0.158;   // +/- 0.040 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.b_ji  0.067;   // +/- 0.082 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "65fdb50b726cf877";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-244Trimethyl1Pentene-bubble-je020105c.dat";
+            doi       "10.1021/je020105c";
+            sha256    "bac875e5aa5a379cc78921c1cc2ebc87a1fabab86643963d93d26147b3cdc494";
+            provenance measured;
+            archiveFile "je020105c.xml";
+            system    "isopropanol + 244Trimethyl1Pentene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-244Trimethyl1Pentene-HE-je025556b-b8.dat";
+            doi       "10.1021/je025556b";
+            sha256    "ba121ec70db79c47b7bc9ba62ecfee3ba753e0eff66a079cbd1cad223af74e51";
+            provenance measured;
+            archiveFile "je025556b.xml";
+            system    "isopropanol + 244Trimethyl1Pentene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0213; max 0.9948; n 42; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.a_ij  -51;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.a_ji  313;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.b_ij  -0.158;   // +/- 0.040 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-244Trimethyl1Pentene.b_ji  0.067;   // +/- 0.082 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "65fdb50b726cf877";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-244Trimethyl1Pentene-bubble-je020105c.dat";
+            doi       "10.1021/je020105c";
+            sha256    "bac875e5aa5a379cc78921c1cc2ebc87a1fabab86643963d93d26147b3cdc494";
+            provenance measured;
+            archiveFile "je020105c.xml";
+            system    "isopropanol + 244Trimethyl1Pentene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-244Trimethyl1Pentene-HE-je025556b-b8.dat";
+            doi       "10.1021/je025556b";
+            sha256    "ba121ec70db79c47b7bc9ba62ecfee3ba753e0eff66a079cbd1cad223af74e51";
+            provenance measured;
+            archiveFile "je025556b.xml";
+            system    "isopropanol + 244Trimethyl1Pentene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0213; max 0.9948; n 42; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

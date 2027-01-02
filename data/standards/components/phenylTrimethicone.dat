@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl trimethicone  (C15H32O3Si4, CAS 2116-84-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylTrimethicone;
+formula     C15H32O3Si4;
+CAS         2116-84-9;
+InChIKey    LINXHFKHZLOLEI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          372.758;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 9; } { group ACH; count 5; } { group AC; count 1; } { group Si; count 1; } { group SiO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[phenyl-bis(trimethylsilyloxy)silyl]oxy-silane" "phenyltris(trimethylsiloxy)silane" "phenyl-tris(trimethylsiloxy)silane" "polyphenylmethyl siloxane" "methyl phenyl polysiloxane" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3-phenyl-3-((trimethylsilyl)oxy)-" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3-phenyl-3-[(trimethylsilyl)oxy]-" "dow 556 fluid" "phenyl trimethyl siloxane" "phenyl trimethicone [inci]" "phenyl trimethicone [who-dd]" "tris(trimethylsiloxy)phenylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

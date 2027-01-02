@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2,6-dibromo-4-methyl-  (C7H7Br2N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dibromo4Methylaniline;
+formula     C7H7Br2N;
+CAS         6968-24-7;
+InChIKey    ATDIROHVRVQMRO-UHFFFAOYSA-N;
+MW          264.948;      // g/mol
+Tc          806.51;      // K
+Pc          50.371;      // bar
+omega       0.6839;      // -
+Tb          563.38;      // K
+HvapTb      52659.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2823472  2110.4466  -69.8952);
+    Trange        (200.0  583.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2362.0433 -1.711777 0.00049705084);
+    Trange        (200.0  563.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0124447  0.00145028  0);
+    Trange        (200.0  563.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.402567;
+        B     2274.24;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1107622;
+        D     -0.00056584;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.4;
+    }
+}
+surfaceTension
+{
+    A     0.075924221;
+    B     0;
+    Tc    866.74;
+    n     1.20099;
+    Tmin  200.0;
+    Tmax  563.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (28.39 0.54972 -0.00037328 1.021e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   100760.0;      // J/mol ideal-gas
+    s_298     457.42;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(bromanyl)-4-methyl-aniline" "2,6-dibromo-p-toluidine" "3,5-dibromo-4-aminotoluene" "benzenamine, 2,6-dibromo-4-methyl-" "2,6-dibromo-4-methyl aniline" "2,6-dibromo-4-methylphenylamine" "2,6-dibromo-4-methyl-phenylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=186670.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

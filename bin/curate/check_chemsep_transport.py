@@ -183,7 +183,7 @@ BARE = "water"
 #  methanol, which declares no conductivity block at all (so its refusal must
 #  name the predictive SatoRiedel).  One home per arm, chosen by what the
 #  record lacks -- never by name similarity.
-BARE_FOR = {"chemsepEq16": "methanol", "chemsepEq101": BARE}
+BARE_FOR = {"chemsepEq16": "NaCl", "chemsepEq101": BARE}
 
 
 def scalars(text: str, block: str, keys) -> dict:

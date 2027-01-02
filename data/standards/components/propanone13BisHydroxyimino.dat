@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanone, 1,3-bis(hydroxyimino)-  (C3H4N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanone13BisHydroxyimino;
+formula     C3H4N2O3;
+InChIKey    ISKCMAJAPALGKY-UHFFFAOYSA-N;
+MW          116.076;      // g/mol
+Tc          659.10;      // K
+Pc          46.340;      // bar
+omega       1.4395;      // -
+Tb          506.60;      // K
+HvapTb      61281.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.1275429  2103.3204  -95.9443);
+    Trange        (200.0  526.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7418039  0.00213225  0);
+    Trange        (200.0  506.6);
+}
+surfaceTension
+{
+    A     0.078477391;
+    B     0;
+    Tc    779.39;
+    n     0.725076;
+    Tmin  200.0;
+    Tmax  506.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

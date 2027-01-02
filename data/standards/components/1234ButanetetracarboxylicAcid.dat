@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-Butanetetra-carboxylic acid  (C8H10O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234ButanetetracarboxylicAcid;
+formula     C8H10O8;
+CAS         1703-58-8;
+InChIKey    GGAUUQHSCNMCAU-UHFFFAOYSA-N;
+MW          234.160;      // g/mol
+Tc          866.57;      // K
+Pc          38.388;      // bar
+omega       1.9921;      // -
+Tb          699.91;      // K
+HvapTb      93138.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9704451  2481.9872  -199.99);
+    Trange        (490.0  719.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (64.906648 0.68012816 -0.00032265807 2.4122032e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1620090.0;      // J/mol ideal-gas
+    s_298     661.08;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CH; count 2; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butane-1,2,3,4-tetracarboxylic acid" "ggauuqhscnmcau-uhfffaoysa-" "1,3,4-butanetetracarboxylic acid" "k844" "meso-1,2,3,4-butanetetracarboxylic acid" "1,2,3,4-butanetetracarboxylicacid (8ci)" "1,2,3,4-butanetetracarboxylic acid (8ci) (9ci)" "1,2,3,4-tetracarboxybutane;butanetetracarboxylic acid;butane-1,2,3,4-tetracarboxylic acid;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1364040.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

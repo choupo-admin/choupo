@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -methyldiphenylacetamide  (C15H15NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nordiphenamid;
+formula     C15H15NO;
+CAS         954-21-2;
+InChIKey    DIZKGJLRHOCMTP-UHFFFAOYSA-N;
+MW          225.291;      // g/mol
+Tc          915.92;      // K
+Pc          27.354;      // bar
+omega       0.7875;      // -
+Tb          679.41;      // K
+HvapTb      72040.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3256546  2289.2678  -149.484);
+    Trange        (440.0  699.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1496.4995 -1.3364346 0.00042246533);
+    Trange        (440.0  679.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7159348  0.00094434  0);
+    Trange        (440.0  679.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7773524;
+        D     -0.00016008;
+        E     0;
+        Tmin  440.0;
+        Tmax  679.4;
+    }
+}
+surfaceTension
+{
+    A     0.055510575;
+    B     0;
+    Tc    1045.25;
+    n     1.29826;
+    Tmin  440.0;
+    Tmax  679.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.273385 1.2681659 -0.00094045727 2.8253527e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   55740.0;      // J/mol ideal-gas
+    s_298     585.28;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-2,2-diphenyl-ethanamide" "nordiphenamide" "n-methyl-2,2-diphenylacetamide" "benzeneacetamide, n-methyl-.alpha.-phenyl-" "n-methyl-2,2-diphenyl-acetamide" "n-methyl-alpha-phenylbenzeneacetamide" "acetamide, n-methyl-2,2-diphenyl- (8ci)" "benzeneacetamide, n-methyl-alpha-phenyl- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=258270.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

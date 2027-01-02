@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclotetrasilane, 1,2,3,4-tetrakis(1-dimethylethyl)-1,2,3,4-tetramethyl-  (C20H48Si4, CAS 63357-19-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclotetrasilane1234Tetrakis1Dimethylethyl1234Tetramethyl;
+formula     C20H48Si4;
+CAS         63357-19-7;
+InChIKey    UKLIXDKJSZEUSO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          400.944;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 16; } { group C; count 4; } { group Si; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 16; } { group C; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4-tetratert-butyl-1,2,3,4-tetramethyl-1,2,3,4-tetrasiletane" "1,2,3,4-tetratert-butyl-1,2,3,4-tetramethyltetrasiletane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, amidino-  (C2H6N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methaneAmidino;
+formula     C2H6N2;
+InChIKey    OQLZINXFSUDMHM-UHFFFAOYSA-N;
+MW          58.084;      // g/mol
+Tb          478.25;      // K
+HvapTb      51524.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9069282  2041.5412  -61.7161);
+    Trange        (240.0  498.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1432.5564 -1.3950426 0.00052079257);
+    Trange        (240.0  478.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

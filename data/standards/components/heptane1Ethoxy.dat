@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl n-heptyl ether  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptane1Ethoxy;
+formula     C9H20O;
+CAS         1969-43-3;
+InChIKey    UTBWZYCUAYXAKT-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          606.45;      // K
+Pc          22.697;      // bar
+omega       0.5248;      // -
+Tb          438.86;      // K
+HvapTb      40952.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0214665  1451.9811  -77.2902);
+    Trange        (200.0  458.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1127.2145 -1.3216748 0.00058540008);
+    Trange        (200.0  438.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2513091  0.001577  0);
+    Trange        (200.0  438.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.32976;
+        B     1266.1051;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  438.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4263734;
+        D     -0.00203998;
+        E     0;
+        Tmin  200.0;
+        Tmax  438.9;
+    }
+}
+surfaceTension
+{
+    A     0.068323306;
+    B     0;
+    Tc    675.17;
+    n     1.75694;
+    Tmin  200.0;
+    Tmax  438.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.574482 1.0262113 -0.00061726003 1.4726075e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -352679.0;      // J/mol ideal gas
+    s_298     540.188;      // J/(mol K) absolute
+    vaporisation { dH_298 50223.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 7; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethoxyheptane" "ether, ethyl heptyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

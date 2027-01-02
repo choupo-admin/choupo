@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5,8,11-tetraoxatridec-12-ene  (C9H18O4, CAS 26256-87-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25811Tetraoxatridec12Ene;
+formula     C9H18O4;
+CAS         26256-87-1;
+InChIKey    RJTJPFYIGZWFMK-UHFFFAOYSA-N;
+MW          190.239;      // g/mol
+Tc          658.19;      // K
+Pc          22.504;      // bar
+omega       0.7326;      // -
+Tb          491.88;      // K
+HvapTb      44598.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (93.716 0.58602 -4.47e-05 -1.059e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2-(2-ethenoxyethoxy)ethoxy]-2-methoxy-ethane" "1-[2-(2-ethenoxyethoxy)ethoxy]-2-methoxyethane" "mtgve;methoxytriethylene glycol vinyl ether; triethylene glycol methyl vinyl ether;triethyleneglycol monomethyl monovinyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -632540.0;      // J/mol ideal-gas
+    s_298     547.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-307260.0"; }
+}

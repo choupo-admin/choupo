@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsilyldulcitol  (C24H62O6Si6, CAS 18919-39-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilyldulcitol;
+formula     C24H62O6Si6;
+CAS         18919-39-6;
+InChIKey    USBJDBWAPKNPCK-NVPYSNMXSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          615.264;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 18; } { group CH2O; count 2; } { group CH-O; count 4; } { group Si; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 18; } { group CH2; count 2; } { group CH; count 4; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl-[(2s,3r,4s,5r)-1,2,4,5,6-pentakis(trimethylsilyloxy)hexan-3-yl]oxy-silane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

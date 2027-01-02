@@ -1,0 +1,38 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- one component, the IUPAC reference ionic liquid
+  [C6mim][NTf2] (data/standards/components/C6mimNTf2.dat).
+
+  It is the only component, so the activity model has no pair to price and
+  `ideal` is exact.  The record is `role nonvolatile;`: K = 0 in every split,
+  no vapour-pressure law.  Its viscosity is read from the record's measured
+  table, which is why the liquid transport block is declared.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( C6mimNTf2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity { }
+    }
+}

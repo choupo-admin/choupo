@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [bicyclohexyl]-4-ol  (C12H22O, CAS 2433-14-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclohexyl4Ol;
+formula     C12H22O;
+CAS         2433-14-9;
+InChIKey    AFKMHDZOVNDWLO-UHFFFAOYSA-N;
+MW          182.307;      // g/mol
+Tc          814.72;      // K
+Pc          27.672;      // bar
+omega       0.7502;      // -
+Tb          600.77;      // K
+HvapTb      59534.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-128.0 1.3955 -0.000766 1.324e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 9; } { group CH_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-cyclohexylcyclohexan-1-ol" "4-cyclohexylcyclohexanol" "4,4'-bicyclohexanol" "[1,1'-bicyclohexyl]-4-ol" "[1,1'-bi(cyclohexan)]-4-ol" "4-cyclohexyl-1-cyclohexanol" "(1,1'-bicyclohexyl)-4-ol" "cis-4-cyclohexylcyclohexanol" "(1s,4s)-[1,1'-bi(cyclohexan)]-4-ol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354940.0;      // J/mol ideal-gas
+    s_298     570.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-45470.0"; }
+}

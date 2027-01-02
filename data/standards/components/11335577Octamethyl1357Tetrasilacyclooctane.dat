@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,3,3,5,5,7,7-octamethyl-1,3,5,7-tetrasilacyclooctane  (C12H32Si4, CAS 1747-57-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11335577Octamethyl1357Tetrasilacyclooctane;
+formula     C12H32Si4;
+CAS         1747-57-5;
+InChIKey    IJLLHKKTJFVIDZ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          288.728;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 4; } { group Si; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group CH2_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,3,3,5,5,7,7-octamethyl-1,3,5,7-tetrasilocane" "1,3,5,7-tetrasilacyclooctane, 1,1,3,3,5,5,7,7-octamethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

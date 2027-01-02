@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Octyl-1-dodecanol  (C20H42O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Octyl1Dodecanol;
+formula     C20H42O;
+CAS         5333-42-6;
+InChIKey    LEACJMVNYZDSKR-UHFFFAOYSA-N;
+MW          298.555;      // g/mol
+Tc          788.17;      // K
+Pc          10.835;      // bar
+omega       1.0149;      // -
+Tb          642.36;      // K
+HvapTb      65812.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0737134  1986.3629  -154.071);
+    Trange        (200.0  662.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1113.4124 -0.99527672 0.00033517187);
+    Trange        (200.0  642.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0910181  0.00151449  0);
+    Trange        (200.0  642.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.08461;
+        B     3841.7544;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  642.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3478012;
+        D     -0.00139184;
+        E     0;
+        Tmin  200.0;
+        Tmax  642.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-75.540472 2.2258647 -0.0013447332 3.2149805e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -611061.5;      // J/mol ideal gas
+    s_298     976.764;      // J/(mol K) absolute
+    vaporisation { dH_298 123425.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-octyldodecan-1-ol" "octyldodecanol" "2-octyldodecanol" "standamul g" "eutanol g" "2-octyl dodecanol" "1-dodecanol, 2-octyl-" "octyl dodecanol" "isofol 20" "kalcohl 200g" "rilanit g 20" "exxal 20" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

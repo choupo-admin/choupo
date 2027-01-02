@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthracene-9,10-dicarbaldehyde  (C16H10O2, CAS 7044-91-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anthracene910Dicarbaldehyde;
+formula     C16H10O2;
+CAS         7044-91-9;
+InChIKey    SBRUFOSORMQHES-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          234.254;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 6; } { group CHO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 6; } { group CHO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "9,10-anthracenedicarboxaldehyde" "anthracene-9,10-dicarboxaldehyde" "9,10-diformylanthracene" "anthracene-9,10-dialdehyde" "9,10-anthracene dicarboxyaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pteridinecarboxylic acid, 2-dimethylamino-5,6,7,8-tetrahydro-6-oxo-  (C9H11N5O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4PteridinecarboxylicAcid2Dimethylamino5678Tetrahydro6Oxo;
+formula     C9H11N5O3;
+InChIKey    DEJACZOMKKAUCU-UHFFFAOYSA-N;
+MW          237.219;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2334.7428 -3.5663509 0.0018556848);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

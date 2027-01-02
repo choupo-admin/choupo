@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetonitrile-d3  (C2D3N, CAS 2206-26-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetonitrileD3;
+formula     C2D3N;
+CAS         2206-26-0;
+InChIKey    WEVYAHXRMPXWCK-FIBGUPNXSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          44.071;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-trideuterioethanenitrile" "methyl-d3 cyanide" "(2h3)acetonitrile" "trideuteroacetonitrile" "cd3cn" "acetonitrile-d3-" "2,2,2-trideuterioacetonitrile" "de15" "u787" "acetonitrile-d3 100% >99.95 atom % d" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

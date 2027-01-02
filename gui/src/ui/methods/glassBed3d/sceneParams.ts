@@ -144,7 +144,7 @@ export const zOfY = (y: number): number => Math.min(BED.L, Math.max(0, BED.y0 + 
 
 /** The one color of a loading: a particle, the legend and the section of the schematic all ask here. */
 export const loadingColour = (qOverQfeed: number): Rgb => rampRgb(qOverQfeed);
-export const cssColour = (c: Rgb): string => `rgb(${c.map((v) => Math.round(255 * v)).join(", ")})`;
+export const cssColour = (c: Rgb): string => `#${c.map((v) => Math.round(255 * v).toString(16).padStart(2, "0")).join("")}`;
 /** The legend's bar, 0 to 1, from the same function. */
 export const loadingGradient = (n = 20): string =>
   `linear-gradient(to right, ${Array.from({ length: n + 1 }, (_, i) => `${cssColour(loadingColour(i / n))} ${(100 * i) / n}%`).join(", ")})`;

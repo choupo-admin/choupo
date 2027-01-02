@@ -78,6 +78,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group C2H5O2; count 1; } );
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group ether; count 1; } { group OH; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group OH_p; count 1; } { group CH2O; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity
@@ -118,6 +119,8 @@ hansen
     dH    12068.3;        // Pa^0.5   = 5.9
     Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
 }
+
+InChIKey    POAOYUHQDCAZBD-UHFFFAOYSA-N;
 
 provenance
 {

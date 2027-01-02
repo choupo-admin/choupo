@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl octacosanoate  (C29H58O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylOctacosanoate;
+formula     C29H58O2;
+CAS         55682-92-3;
+InChIKey    ZKHOYAKAFALNQD-UHFFFAOYSA-N;
+MW          438.781;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1111.8807 -0.92007825 0.00028826467);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4839261  0.0011659  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.024445;
+        B     2383.3767;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5459374;
+        D     -0.00098843;
+        E     0;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.069831281;
+    B     0;
+    Tc    1153.85;
+    n     2.68814;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-103.54665 3.1600787 -0.0019113599 4.5452393e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -944201.5;      // J/mol ideal gas
+    s_298     1344.477;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 25; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 25; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 26; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octacosanoic acid methyl ester" "octacosanoic acid, methyl ester" "octacosanoic acid,methyl ester" "octacosanoic acid methyl ester (fame mix)" "29684d9a-0749-4587-9b65-aa00ae9c4fc6" "methylmontanate; methyl octacosanoate; montanic acid methyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

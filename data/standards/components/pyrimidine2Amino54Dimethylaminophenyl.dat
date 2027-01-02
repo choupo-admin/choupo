@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(4-dimethylaminophenyl)-  (C12H14N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino54Dimethylaminophenyl;
+formula     C12H14N4;
+InChIKey    MWDKYKBINNWFON-UHFFFAOYSA-N;
+MW          214.272;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.705241  0.0009534  0);
+    Trange        (200.0  550.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   293165.5;      // J/mol ideal gas
+    s_298     500.503;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

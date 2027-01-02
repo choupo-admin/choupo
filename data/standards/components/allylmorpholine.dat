@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-allyl-  (C7H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylmorpholine;
+formula     C7H13NO;
+CAS         696-57-1;
+InChIKey    SUSANAYXICMXBL-UHFFFAOYSA-N;
+MW          127.187;      // g/mol
+Tc          637.54;      // K
+Pc          36.910;      // bar
+omega       0.4010;      // -
+Tb          432.19;      // K
+HvapTb      39583.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0560446  1482.0622  -66.2765);
+    Trange        (200.0  452.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1261.2754 -1.1956884 0.00044784711);
+    Trange        (200.0  432.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0382792  0.001428  0);
+    Trange        (200.0  432.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.891085;
+        B     1593.0743;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  432.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.442086;
+        D     -0.0017621;
+        E     0;
+        Tmin  200.0;
+        Tmax  432.2;
+    }
+}
+surfaceTension
+{
+    A     0.068964967;
+    B     0;
+    Tc    664.90;
+    n     1.31898;
+    Tmin  200.0;
+    Tmax  432.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.459263 0.73865098 -0.0004606632 1.1181141e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -46030.0;      // J/mol ideal-gas
+    s_298     380.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 1; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-prop-2-enylmorpholine" "n-allylmorpholine" "4-allylmorpholine" "n-allyl morpholine" "4-allyl-morpholine" "4-(prop-2-en-1-yl)morpholine" "morpholine,4-(2-propen-1-yl)-, hydrochloride (1:1)" "morpholine,4-(2-propenyl)-, hydrochloride (9ci); morpholine, 4-allyl-, hydrochloride (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=164820.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Eicosanedioic acid  (C20H38O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        eicosanedioicAcid;
+formula     C20H38O4;
+CAS         2424-92-2;
+InChIKey    JJOJFIHJIRWASH-UHFFFAOYSA-N;
+MW          342.520;      // g/mol
+Tc          862.50;      // K
+Pc          11.413;      // bar
+omega       1.0849;      // -
+Tb          704.27;      // K
+HvapTb      85006.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6568923  2416.614  -184.704);
+    Trange        (400.0  724.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1347.9483 -1.2786538 0.00042414086);
+    Trange        (400.0  704.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2648536  0.00105811  0);
+    Trange        (400.0  704.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9990598;
+        D     -0.00206386;
+        E     0;
+        Tmin  400.0;
+        Tmax  704.3;
+    }
+}
+surfaceTension
+{
+    A     0.061003359;
+    B     0;
+    Tc    1083.50;
+    n     2.01055;
+    Tmin  400.0;
+    Tmax  704.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.556879 2.1188262 -0.0012561607 2.8363185e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1139236.5;      // J/mol ideal gas
+    s_298     1058.361;      // J/(mol K) absolute
+    vaporisation { dH_298 175028.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 18; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 18; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 18; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "icosanedioic acid" "1,20-icosanedioic acid" "eicosa-1,20-dioic acid" "1,18-octadecanedicarboxylic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

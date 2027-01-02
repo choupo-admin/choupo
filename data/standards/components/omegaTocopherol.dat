@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .omega.-tocopherol  (C27H46O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        omegaTocopherol;
+formula     C27H46O2;
+InChIKey    GZIFEOYASATJEH-UHFFFAOYSA-N;
+MW          402.663;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1251.2483 -1.0086679 0.00030955862);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.7036411  4.323e-05  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension
+{
+    A     0.062122214;
+    B     0;
+    Tc    1153.85;
+    n     2.48646;
+    Tmin  350.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

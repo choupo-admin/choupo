@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl chloride-d3  (C2D3Cl, CAS 6745-35-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinylChlorideD3;
+formula     C2D3Cl;
+CAS         6745-35-3;
+InChIKey    BZHJMEDXRYGGRV-FUDHJZNOSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          65.514;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-1,2,2-trideuterio-ethene" "ethene-d3, chloro-" "vinylchloride-d3" "chloroethylene-d3" "chloro(2h3)ethene" "1-chloro-1,2,2-trideuterioethene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

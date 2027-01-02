@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propanamide, 2-[[(benzoyloxy)acetyl]amino]-  (C12H14N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propanamide2BenzoyloxyAcetylAmino;
+formula     C12H14N2O4;
+InChIKey    GUNGCOIXSOZDCM-UHFFFAOYSA-N;
+MW          250.254;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2062.768 -2.7110969 0.0012616955);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.1241486 1.0629195 -0.00067750112 1.5771844e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

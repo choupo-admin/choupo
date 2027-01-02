@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(tert-butylamino)ethyl 2-methylprop-2-enoate;butyl 2-methylprop-2-enoate;prop-2-enenitrile  (C21H36N2O4, CAS 65970-58-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButylaminoEthyl2Methylprop2EnoateButyl2Methylprop2Enoat;
+formula     C21H36N2O4;
+CAS         65970-58-3;
+InChIKey    PBQYODMSABCJLK-UHFFFAOYSA-N;
+MW          380.529;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (99.215 1.55352 -0.0003625 -1.78e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 4; } { group C; count 1; } { group CH2=C; count 2; } { group CH2NH; count 1; } { group ACRY; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 4; } { group C; count 1; } { group CH2=C; count 2; } { group CH2NH; count 1; } { group acrylonitrile; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 5; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 1; } { group dC; count 2; } { group COO; count 2; } { group NH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(tert-butylamino)ethyl 2-methylprop-2-enoate; butyl 2-methylprop-2-enoate; prop-2-enenitrile" "2-propenoic acid, 2-methyl-, butyl ester, polymer with 2-((1,1-dimethylethyl)amino)ethyl 2-methyl-2-propenoate and 2-propenenitrile" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -768260.0;      // J/mol ideal-gas
+    s_298     1277.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-232490.0"; }
+}

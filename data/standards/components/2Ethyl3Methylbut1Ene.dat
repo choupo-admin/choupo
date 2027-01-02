@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methyl-2-ethyl-1-butene  (C7H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl3Methylbut1Ene;
+formula     C7H14;
+CAS         7357-93-9;
+InChIKey    ADHCYQWFCLQBFG-UHFFFAOYSA-N;
+MW          98.189;      // g/mol
+Tc          534.98;      // K
+Pc          29.698;      // bar
+omega       0.2759;      // -
+Tb          358.95;      // K
+HvapTb      32391.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9452639  1181.9274  -58.9361);
+    Trange        (200.0  379.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1076.7318 -1.46837 0.00075413282);
+    Trange        (200.0  359.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8658501  0.00160849  0);
+    Trange        (200.0  359.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.735594;
+        B     811.14563;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  359.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4314374;
+        D     -0.00253073;
+        E     0;
+        Tmin  200.0;
+        Tmax  359.0;
+    }
+}
+surfaceTension
+{
+    A     0.079918278;
+    B     0;
+    Tc    552.23;
+    n     1.78926;
+    Tmin  200.0;
+    Tmax  359.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.152448 0.80424658 -0.00052925383 1.4532054e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -77450.0;      // J/mol ideal-gas
+    s_298     410.38;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-3-methylidene-pentane" "2-ethyl-3-methyl-1-butene" "3-methyl-2-ethyl-1-butene" "1-butene, 2-ethyl-3-methyl-" "2-methyl-3-methylidenepentane" "pentane,2-methyl-3-methylene-" "2-ethyl-3-methyl-butene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=84910.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

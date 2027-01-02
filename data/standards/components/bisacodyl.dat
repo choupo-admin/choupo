@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-(2-pyridylmethylene)bisphenol diacetate  (C22H19NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisacodyl;
+formula     C22H19NO4;
+CAS         603-50-9;
+InChIKey    KHOITXIGCFIULA-UHFFFAOYSA-N;
+MW          361.397;      // g/mol
+Tc          924.15;      // K
+Pc          18.139;      // bar
+omega       1.0893;      // -
+Tb          730.21;      // K
+HvapTb      78202.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3857514  2504.2438  -158.468);
+    Trange        (410.0  750.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1595.1486 -1.4416848 0.00045747986);
+    Trange        (410.0  730.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1816378  0.00088275  0);
+    Trange        (410.0  730.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.787909;
+        B     4714.9375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  730.2;
+    }
+}
+surfaceTension
+{
+    A     0.065555405;
+    B     0;
+    Tc    1123.40;
+    n     1.80131;
+    Tmin  410.0;
+    Tmax  730.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.03 1.6682 -0.00095578 1.644e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417810.0;      // J/mol ideal-gas
+    s_298     787.09;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 3; } { group ACCH; count 1; } { group CH3COO; count 2; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 3; } { group ACCH; count 1; } { group CH3COO; count 2; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 5; } { group COO; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4-[(4-acetyloxyphenyl)-pyridin-2-yl-methyl]phenyl] ethanoate" "bicol" "dulcolax" "durolax" "ulcolax" "brocalax" "deficol" "dulcolan" "endokolat" "eulaxan" "fenilaxan" "godalax" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-93800.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

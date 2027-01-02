@@ -470,6 +470,12 @@ ENTRIES = [
        note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
             "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
             "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("kineticTheorySim", ["gui/src/ui/methods/kineticTheorySim.json", "gui/src/ui/methods/kineticTheory/*.json"],
+       [PY, "bin/curate/c1088_kinetic_discs.py", "--record"], [PY, "bin/curate/c1088_kinetic_discs.py", "--check"], "pre",
+       note="C1088: recorded hard-disc, hard-sphere and Lennard-Jones simulations of kinetic-theory; not the engine; --record takes nine minutes, --check four seconds"),
+    _e("kineticTheoryTable", ["gui/src/ui/methods/kineticTheoryTable.json"],
+       [PY, "bin/curate/c1088_kinetic_rows.py"], [PY, "bin/curate/c1088_kinetic_rows.py", "--check"], "build",
+       note="C1088: engine rows and reference values of the chapter kinetic-theory; needs the built engine"),
     _e("modelFittingTable", ["gui/src/ui/methods/modelFittingTable.json"],
        [PY, "bin/curate/c1081_fitting_rows.py"],
        [PY, "bin/curate/c1081_fitting_rows.py", "--check"], "build",
@@ -504,6 +510,11 @@ ENTRIES = [
        note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
             "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
             "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
+    _e("ufKneeTable", ["gui/src/ui/methods/experiments/ufKneeTable.json"],
+       [PY, "bin/curate/c1092_uf_knee_rows.py"],
+       [PY, "bin/curate/c1092_uf_knee_rows.py", "--check"], "build",
+       note="C1092: the ultrafiltration bench at seven pressures from below the knee to the plateau (membrane31_labstak_below_the_knee), the flux "
+            "of water and of three polymer solutions and the polymer at the wall, read by the chapter uf-virtual-lab; needs the built engine"),
     _e("ufOptimalControlTable", ["gui/src/ui/methods/ufOptimalControlTable.json"],
        [PY, "bin/curate/c1009_uf_rows.py"],
        [PY, "bin/curate/c1009_uf_rows.py", "--check"], "build",
@@ -696,6 +707,14 @@ ENTRIES = [
     _e("schemasReference", ["docs/ai/schemas-reference.md"],
        [PY, "bin/regen-llm-docs"],
        [PY, "bin/regen-llm-docs", "--check"], "pre"),
+    _e("recordsReference", ["docs/ai/records-reference.md"],
+       [PY, "bin/regen-llm-docs"],
+       [PY, "bin/regen-llm-docs", "--check"], "pre",
+       note="the keys of each catalogue record, from gui/schemas/records/; "
+            "the same generator as schemas-reference.md"),
+    _e("recordLawTypes", ["gui/schemas/records/lawTypes.json"],
+       [PY, "bin/curate/record_law_types.py"],
+       [PY, "bin/curate/record_law_types.py", "--check"], "pre"),
     _e("registryReference", ["docs/ai/registry-reference*.md"],
        [PY, "bin/regen-llm-docs"],
        [PY, "bin/regen-llm-docs", "--check"], "pre",

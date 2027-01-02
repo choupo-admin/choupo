@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: budesonide  (C25H34O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        budesonide;
+formula     C25H34O6;
+InChIKey    VOVIALXJUBGFJZ-KWVAZRHASA-N;
+MW          430.541;      // g/mol
+Tc          711.50;      // K
+Pc          15.760;      // bar
+omega       1.3783;      // -
+Tb          580.99;      // K
+HvapTb      19801.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.7280103  968.07993  -18.9014);
+    Trange        (480.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  7.1388321  -0.00099174  0);
+    Trange        (480.0  581.0);
+}
+surfaceTension
+{
+    A     0.067626474;
+    B     0;
+    Tc    893.83;
+    n     1.73169;
+    Tmin  480.0;
+    Tmax  581.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

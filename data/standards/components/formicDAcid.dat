@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formic-d acid  (CHDO2, CAS 917-71-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        formicDAcid;
+formula     CHDO2;
+CAS         917-71-5;
+InChIKey    BDAGIHXWWSANSR-MICDWDOJSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          47.031;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "deuteriomethanoic acid" "formic acid c-d" "de830" "formic-d acid (95% in h2o) >98.0 atom % d" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

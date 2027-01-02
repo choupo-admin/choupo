@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxane-2-carboxamide  (C6H11NO2, CAS 126-93-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oxane2Carboxamide;
+formula     C6H11NO2;
+CAS         126-93-2;
+InChIKey    MVZDZQRFEUOLOA-UHFFFAOYSA-N;
+MW          129.159;      // g/mol
+Tc          740.42;      // K
+Pc          45.777;      // bar
+omega       0.5621;      // -
+Tb          509.78;      // K
+HvapTb      51276.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.0 0.7268 -0.0003944 6.306e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group FCH2O; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group O_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "agn-pc-03jg8f" "2-oxiranecarboxamide,2-ethyl-3-propyl-" "hexanamide,2,3-epoxy-2-ethyl- (6ci,7ci,8ci); oxiranecarboxamide, 2-ethyl-3-propyl- (9ci);2,3-epoxy-2-ethylhexanamide; 2-ethyl-3-propyl-2,3-epoxypropionamide;2-ethyl-3-propylglycidamide; oxanamid; oxanamide; quiactin" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -323640.0;      // J/mol ideal-gas
+    s_298     386.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-124500.0"; }
+}

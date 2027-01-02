@@ -16,6 +16,7 @@ B in the reactor and the reactor holds 0.012 kmol at every instant (checked belo
   settings  the engine's settings from the +5 K step, in the units of the controller
   loops     the loop closed with each: a setpoint step to the +5 K composition at time 0,
             the feed 5 K colder at 1500 s; statistics on the 1 s record (c1062_loops)
+  ruler     Ziegler and Nichols from the two crossings of the +5 K step, by the exact logarithms
   analyzer  the same through a sample line of five vessels of 12 s: the test repeated
             through the line, the loops, and the old settings after a very small setpoint
             step, kept only while the reactor stays between 300 and 400 K
@@ -37,6 +38,7 @@ B in the reactor and the reactor holds 0.012 kmol at every instant (checked belo
   python3 bin/curate/c1062_identification_rows.py --check    run all again and compare
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -50,6 +52,7 @@ FEED_STEP, FEED_AT, LOOP_END = 315.0, 1500, 3000
 LINE = [12.0] * 5
 PULSES = dict(amplitude=2.5, bit=30, registers=7)
 TINY, HOT_STEP = 0.01, 0.2                # mol %, setpoint steps
+LEVELS = (0.353, 0.853)                   # parts of the climb at which the hand construction reads the time
 
 
 def r(v, n=5):
@@ -65,6 +68,13 @@ def every(col, name, dt, t0=0, t1=None):
     at = {round(t): i for i, t in enumerate(col["t"])}
     t1 = round(col["t"][-1]) if t1 is None else t1
     return [col[name][at[t]] for t in range(t0, t1 + 1, dt)]
+
+
+def crossed(y, dt, level, end):
+    """Time at which a column that rises to `end` has done `level` of its change, on the straight line between two samples."""
+    v = [(q - y[0]) / (end - y[0]) for q in y]
+    i = next(j for j, q in enumerate(v) if q >= level)
+    return dt * (i - 1 + (level - v[i - 1]) / (v[i] - v[i - 1]))
 
 
 def fit(row, vessel=None):
@@ -186,7 +196,12 @@ def build(b):
 
     # ---- the loops without an analyzer
     zn, two, K = first["zn"], shipped["n"][0], float(shipped["n"][0]["K_steadyState"]) * 100 / L.HOLDUP
-    tau2, theta2 = float(two["tau_twoPoint"]), float(two["theta_twoPoint"])
+    #  The two crossings read as the chapter reads them, on the 5 s record and with the logarithms of the
+    #  two levels; the engine's tau2 and theta2 use the published coefficients, which are rounded.
+    t35, t85 = (crossed(out["curve"]["x"], 5, v, out["base"]["x5"]) for v in LEVELS)
+    a, b_ = (-math.log(1 - v) for v in LEVELS)
+    tau2 = (t85 - t35) / (b_ - a)
+    theta2 = t35 - a * tau2
     ruler = {"Kc": r(0.9 * tau2 / (K * theta2), 6), "Ti": r(3.33 * theta2, 6), "Td": 0}
     scaled = lambda f: {"Kc": f * zn["Kc"], "Ti": zn["Ti"]}
     cases = {"zn": zn, "cc": first["cc"], "imc": first["imc"], "znd": first["znd"], "ruler": ruler, "fifth": scaled(0.2), "triple": scaled(3)}

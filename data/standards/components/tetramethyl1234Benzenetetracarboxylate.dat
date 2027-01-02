@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetracarbomethoxybenzene  (C14H14O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethyl1234Benzenetetracarboxylate;
+formula     C14H14O8;
+CAS         3451-02-3;
+InChIKey    QDJPGDCRLZYJGQ-UHFFFAOYSA-N;
+MW          310.258;      // g/mol
+Tc          860.33;      // K
+Pc          19.648;      // bar
+omega       1.1644;      // -
+Tb          680.67;      // K
+HvapTb      70098.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3172992  2352.2861  -135.098);
+    Trange        (410.0  700.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1735.1355 -1.6665981 0.00055991449);
+    Trange        (410.0  680.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9099785  0.00121727  0);
+    Trange        (410.0  680.7);
+}
+surfaceTension
+{
+    A     0.064297372;
+    B     0;
+    Tc    1047.19;
+    n     1.6287;
+    Tmin  410.0;
+    Tmax  680.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (100.79 0.85728 -0.00018948 -1.222e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1399290.0;      // J/mol ideal-gas
+    s_298     781.54;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group ACH; count 2; } { group AC; count 4; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group ACH; count 2; } { group AC; count 4; } { group COO; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetramethyl benzene-1,2,3,4-tetracarboxylate" "1,2,3,4-benzenetetracarboxylic acid, tetramethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1090960.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

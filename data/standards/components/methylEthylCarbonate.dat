@@ -8,6 +8,7 @@
 
 name        methylEthylCarbonate;
 CAS         623-53-0;
+InChIKey    JBTWLSYIZRCDFO-UHFFFAOYSA-N;
 formula     C4H8O3;      // counted from the ChemSep v8.3 structure formula "CH3(OCOO)CH2CH3" (derived 2026-09-03; reproduces MW to 0.000 %)
 reviewStatus interim;
 MW          104.1045;      // kg/kmol [origin=ChemSep v8.3]
@@ -61,8 +62,56 @@ uniquac
     q   3.4322;
 }
 
+Tm          219.40;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1469.5211 -1.7947301 0.00083266066);
+    Trange        (219.4  380.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.236958;
+        B     1168.5952;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  219.4;
+        Tmax  380.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2837464;
+        D     -0.00213533;
+        E     0;
+        Tmin  219.4;
+        Tmax  380.1;
+    }
+}
+surfaceTension
+{
+    A     0.074344481;
+    B     0;
+    Tc    584.82;
+    n     1.39476;
+    Tmin  219.4;
+    Tmax  380.1;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2008.05.012 doi:10.1021/je034134e"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.05.033 doi:10.1016/j.jct.2012.12.025"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

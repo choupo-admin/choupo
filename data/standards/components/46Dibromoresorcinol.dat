@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-Dibromoresorcinol  (C6H4Br2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        46Dibromoresorcinol;
+formula     C6H4Br2O2;
+InChIKey    GYBSXVSGJLAHDV-UHFFFAOYSA-N;
+MW          267.904;      // g/mol
+Tc          835.35;      // K
+Pc          92.101;      // bar
+omega       1.0110;      // -
+Tb          588.96;      // K
+HvapTb      60319.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5125584  2236.206  -92.7826);
+    Trange        (390.0  609.0);
+}
+surfaceTension
+{
+    A     0.068305523;
+    B     0;
+    Tc    906.10;
+    n     0.804037;
+    Tmin  390.0;
+    Tmax  589.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

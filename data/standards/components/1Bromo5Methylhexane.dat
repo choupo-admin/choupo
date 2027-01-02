@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromo-5-methylhexane  (C7H15Br, CAS 35354-37-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo5Methylhexane;
+formula     C7H15Br;
+CAS         35354-37-1;
+InChIKey    XAOFMTDKQYEOES-UHFFFAOYSA-N;
+MW          179.101;      // g/mol
+Tc          612.20;      // K
+Pc          30.423;      // bar
+omega       0.4412;      // -
+Tb          425.48;      // K
+HvapTb      37223.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.034 0.71294 -0.0004316 1.057e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanyl-5-methyl-hexane" "1-bromo-5-methyl hexane" "hexane,1-bromo-5-methyl-" "hexane, 1-bromo-5-methyl-" "1-bromo-5-methylhexane;5-methylhexyl bromide;isoheptyl bromide;1-bromo-5-methylhexane;hexane, 1-bromo-5-methyl-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -166760.0;      // J/mol ideal-gas
+    s_298     470.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=19940.0"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Chloro-2-benzothiazolamine  (C7H5ClN2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        6Chloro2Benzothiazolamine;
+formula     C7H5ClN2S;
+InChIKey    VMNXKIDUTPOHPO-UHFFFAOYSA-N;
+MW          184.641;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3459349  0.00139221  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.098848808;
+    B     0;
+    Tc    1153.85;
+    n     2.37307;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

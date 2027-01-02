@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl oxamate  (C4H7NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethylOxamate;
+formula     C4H7NO3;
+CAS         617-36-7;
+InChIKey    RZMZBHSKPLVQCP-UHFFFAOYSA-N;
+MW          117.104;      // g/mol
+Tc          695.97;      // K
+Pc          45.839;      // bar
+omega       0.6710;      // -
+Tb          488.44;      // K
+HvapTb      50420.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3337816  1696.894  -96.3735);
+    Trange        (390.0  508.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1598.4061 -1.4245241 0.00047576791);
+    Trange        (390.0  488.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7425855  0.00200278  0);
+    Trange        (390.0  488.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.146442;
+        B     2201.4312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  488.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3614024;
+        D     -0.00120133;
+        E     0;
+        Tmin  390.0;
+        Tmax  488.4;
+    }
+}
+surfaceTension
+{
+    A     0.055335181;
+    B     0;
+    Tc    751.45;
+    n     0.728554;
+    Tmin  390.0;
+    Tmax  488.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594614.5;      // J/mol ideal gas
+    s_298     402.974;      // J/(mol K) absolute
+    vaporisation { dH_298 70958.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.511 0.36292 -0.0001239 -1.874e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group COO; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group COO; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2-azanyl-2-oxidanylidene-ethanoate" "oxamic acid ethyl ester" "ethyl 2-amino-2-oxoacetate" "ethyl carbamoylformate" "oxamethane" "ethylamino(oxo)acetat" "ethyl amino(oxo)acetate" "oxamidic acid ethyl ester" "ethoxalamide" "ethyl-oxamate" "ethoxy carbonyl formamide" "oxalic acid, monoethyl ester amide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthracene-d10  (C14D10, CAS 1719-06-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anthraceneD10;
+formula     C14D10;
+CAS         1719-06-8;
+InChIKey    MWPLVEDNUUSJAV-LHNTUAQVSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          188.294;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 10; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5,6,7,8,9,10-decadeuterioanthracene" "anthracene-d10-" "anthracene. perdeutero-" "(2h10)anthracene" "perdeuterioanthracene" "anthracene-d10 >98 atom % d" "de740" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

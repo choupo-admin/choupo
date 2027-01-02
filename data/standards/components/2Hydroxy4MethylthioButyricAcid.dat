@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-4-(methylthio)butyric acid  (C5H10O3S, CAS 583-91-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy4MethylthioButyricAcid;
+formula     C5H10O3S;
+CAS         583-91-5;
+InChIKey    ONFOSYPQQXJWGS-UHFFFAOYSA-N;
+MW          150.192;      // g/mol
+Tc          821.50;      // K
+Pc          44.922;      // bar
+omega       1.2247;      // -
+Tb          620.03;      // K
+HvapTb      66996.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.152 0.56391 -0.0003142 5.8e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylsulfanyl-2-oxidanyl-butanoic acid" "alimet" "desmeninol" "mha acid" "butanoic acid, 2-hydroxy-4-(methylthio)-" "mha-fa" "methionine hydroxy analog" "2-hydroxy-4-(methylthio)butanoic acid" "dl-2-hydroxy-4-methylthiobuttersaeure" "2-hydroxy-4-(methylthio) butanoic acid" "2-hydroxy-4-(methylsulfanyl)butanoic acid" "butyric acid, 2-hydroxy-4-(methylthio)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -612440.0;      // J/mol ideal-gas
+    s_298     506.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-458830.0"; }
+}

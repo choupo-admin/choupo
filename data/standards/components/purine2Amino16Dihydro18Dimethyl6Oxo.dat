@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-amino-1,6-dihydro-1,8-dimethyl-6-oxo-  (C7H9N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Amino16Dihydro18Dimethyl6Oxo;
+formula     C7H9N5O;
+InChIKey    GJECDXAGIRESCP-UHFFFAOYSA-N;
+MW          179.183;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.5696373 0.78415588 -0.00046730976 8.6264792e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

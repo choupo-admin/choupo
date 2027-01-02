@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2,3-Dihydro-5-methoxybenzo[b]furan-2-ylmethyl)-4-(o-methoxyphenyl)piperazine  (C21H26N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Dihydro5MethoxybenzoBFuran2Ylmethyl4OMethoxyphenylPiperaz;
+formula     C21H26N2O3;
+InChIKey    GPNTVGAJUWOBNX-UHFFFAOYSA-N;
+MW          354.450;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3288354  0.00050973  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10040311;
+    B     0;
+    Tc    1153.85;
+    n     2.95026;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

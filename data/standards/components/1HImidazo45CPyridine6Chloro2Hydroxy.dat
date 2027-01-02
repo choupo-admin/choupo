@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[4,5-c]pyridine, 6-chloro-2-hydroxy-  (C6H4ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo45CPyridine6Chloro2Hydroxy;
+formula     C6H4ClN3O;
+InChIKey    IYWFFILFKLFVPF-UHFFFAOYSA-N;
+MW          169.568;      // g/mol
+Tc          1043.60;      // K
+Pc          74.961;      // bar
+omega       0.8518;      // -
+Tb          728.64;      // K
+HvapTb      63378.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7493458  2247.5923  -128.259);
+    Trange        (200.0  748.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

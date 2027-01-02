@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl(2-methylprop-2-en-1-yl)silane  (C7H16Si, CAS 18292-38-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethyl2Methylprop2En1YlSilane;
+formula     C7H16Si;
+CAS         18292-38-1;
+InChIKey    OWVJMAKUWHECNI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          128.29;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH2=C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(2-methylprop-2-enyl)silane" "methallyltrimethylsilane" "silane, trimethyl(2-methyl-2-propenyl)-" "(2-methyl-allyl)trimethylsilane" "silane,trimethyl(2-methyl-2-propen-1-yl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

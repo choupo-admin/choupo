@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Guanidinyloxyacetic acid  (C3H7N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guanidinyloxyaceticAcid;
+formula     C3H7N3O3;
+InChIKey    OPLUJWAPWQRITI-UHFFFAOYSA-N;
+MW          133.107;      // g/mol
+Tb          650.43;      // K
+HvapTb      81224.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9089933  2397.4097  -161.494);
+    Trange        (200.0  670.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0500742  0.00161154  0);
+    Trange        (200.0  650.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Cysteine, S-(2-acetamidoethyl)-  (C7H14N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lCysteineS2Acetamidoethyl;
+formula     C7H14N2O3S;
+InChIKey    NTYDEVWJGFRRKF-LURJTMIESA-N;
+MW          206.260;      // g/mol
+Tc          934.84;      // K
+Pc          37.045;      // bar
+omega       1.3358;      // -
+Tb          721.37;      // K
+HvapTb      73389.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1375352  2317.498  -160.481);
+    Trange        (200.0  741.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (26.765447 0.76429521 -0.00037333841 4.0230972e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -600142.5;      // J/mol ideal gas
+    s_298     615.112;      // J/(mol K) absolute
+    vaporisation { dH_298 126378.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

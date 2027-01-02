@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dl-.alpha.-tocopherol  (C29H50O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dlAlphaTocopherol;
+formula     C29H50O2;
+InChIKey    GVJHHUAWPYXKBD-UHFFFAOYSA-N;
+MW          430.717;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1285.9963 -1.1039176 0.0003543322);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8906544  -0.00026957  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -29.898779;
+        B     9218.2469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.064183276;
+    B     0;
+    Tc    1153.85;
+    n     2.68656;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je800439e"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

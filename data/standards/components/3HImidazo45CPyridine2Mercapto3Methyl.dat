@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3H-Imidazo[4,5-c]pyridine, 2-mercapto-3-methyl-  (C7H7N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3HImidazo45CPyridine2Mercapto3Methyl;
+formula     C7H7N3S;
+InChIKey    LRVUVLVDMDHJDV-UHFFFAOYSA-N;
+MW          165.214;      // g/mol
+Tb          696.38;      // K
+HvapTb      66016.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0279323  2275.2209  -130.718);
+    Trange        (200.0  716.4);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

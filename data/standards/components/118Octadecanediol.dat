@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,18-octadecanediol  (C18H38O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        118Octadecanediol;
+formula     C18H38O2;
+CAS         3155-43-9;
+InChIKey    LUUFSCNUZAYHAT-UHFFFAOYSA-N;
+MW          286.500;      // g/mol
+Tc          797.33;      // K
+Pc          13.108;      // bar
+omega       1.2142;      // -
+Tb          651.23;      // K
+HvapTb      64786.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9365124  1936.4048  -158.609);
+    Trange        (380.0  671.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1191.049 -1.0145701 0.00031537546);
+    Trange        (380.0  651.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1009699  0.00146682  0);
+    Trange        (380.0  651.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.084515;
+        B     4724.4331;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  651.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.0520158;
+        D     -0.00178166;
+        E     0;
+        Tmin  380.0;
+        Tmax  651.2;
+    }
+}
+surfaceTension
+{
+    A     0.061161338;
+    B     0;
+    Tc    1001.90;
+    n     1.77583;
+    Tmin  380.0;
+    Tmax  651.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.317222 2.000896 -0.0011849834 2.7231476e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -709261.5;      // J/mol ideal gas
+    s_298     951.301;      // J/(mol K) absolute
+    vaporisation { dH_298 157420.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 18; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 18; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 18; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "octadecane-1,18-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

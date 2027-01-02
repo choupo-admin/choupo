@@ -25,6 +25,9 @@
 
 import re, sys, shutil, importlib.util
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROP = ROOT / 'data/local/components'
@@ -80,7 +83,7 @@ def build_std_cas():
     """CAS -> standard filename, over the existing frozen tree (catches a
     species already present under a DIFFERENT name, e.g. formula-named C4H10)."""
     m = {}
-    for p in STD.glob('*.dat'):
+    for p in catalogue.paths():
         c = cas(p.read_text())
         if c:
             m[c] = p.stem
@@ -155,7 +158,7 @@ def main():
         print('\n  lowercase literature twins LEFT in proposed/ (same CAS, not promoted):')
         for camel, twin in twins:
             print(f'    - {twin} (twin of promoted {camel})')
-    print(f'\n  standards/ now: {len(list(STD.glob("*.dat")))} components.')
+    print(f'\n  standards/ now: {len(list(catalogue.paths()))} components.')
 
 
 if __name__ == '__main__':

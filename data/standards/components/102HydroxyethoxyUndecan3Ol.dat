@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-(2-hydroxyethoxy)undecan-3-ol  (C13H28O3, CAS 68413-39-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        102HydroxyethoxyUndecan3Ol;
+formula     C13H28O3;
+CAS         68413-39-8;
+InChIKey    ZVYGUPOBWRJQGG-UHFFFAOYSA-N;
+MW          232.364;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (23.789 1.25544 -0.0006396 1.073e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 2; } { group OH; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 2; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 2; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "10-(2-hydroxyethyloxy)undecan-3-ol" "alcohols, c10-secondary, beta-(2-hydroxyethoxy)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -758890.0;      // J/mol ideal-gas
+    s_298     756.37;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-324940.0"; }
+}

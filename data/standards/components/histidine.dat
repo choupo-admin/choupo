@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Histidine (2-amino-3-(1H-imidazol-4-yl)propanoic acid), crystal (C6H9N3O2).  MW 155.157 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -466.7 +/- 2.8 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 103, Wilson, Watson
+              & Malcolm, J. Chem. Thermodyn. 11 (1979) 911; the original was not read); read from page images).
+              Status in that work: the authors recommend NO value for this compound (nothing bold in Table 3, blank in
+              Table 7).  The other values printed there are -441.8 +/- 2.6 and -435.4 +/- 1.5.  CHOICE: -466.7,
+              because with the heat of solution of the pair file it gives -452.5 kJ/mol in water, and Amend & Helgeson
+              (1997), Table 1, print -108.20 kcal/mol, -452.7 kJ/mol.
+              the crystal heat capacity from 260 to 430 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 26 (2021) 4298, Table S7 (Supplementary Materials; crystal LHISTD10, orthorhombic form A):
+              within 0.03 % of that table, 0.14 % rms and 0.3 % at most from their 44 measured points in that range;
+              the authors state 1 % (260 to 350 K) and 2 % above.
+              the crystal entropy s_298 = 192.1 J/(mol K), same table; the low-temperature part rests on their own
+              relaxation calorimetry from 2 K (2 to 303 K), so only the part below 2 K is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/histidine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (619 K, 59 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The histidine ladder (species H3His, H2His, HHis, His; chemistry/*-formation) exists already.
+\*---------------------------------------------------------------------------*/
+
+name        histidine;
+formula     C6H9N3O2;
+InChIKey    HNDVDQJCIGZPNO-YFKPBYRVSA-N;
+MW          155.157;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -466700;        // J/mol  crystalline [-466.7 +/- 2.8 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     192.1;           // J/(mol K)  crystalline, third law [Pokorny et al. 2021, Table S7]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 82.61605  -0.09957227  0.002148628  -2.415801e-06 );   // J/(mol K), T in K; 179.9 at 298.15 K
+    Trange        ( 260  430 );        // [fit to Pokorny et al. 2021, Table S7]
+    check         { T 298.15 K; value 179.9 J/mol/K; tolerance 0.00028; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-466.7 +/- 2.8 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 103, Wilson, Watson & Malcolm, J. Chem. Thermodyn. 11 (1979) 911; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: their own relaxation calorimetry from 2 K (2 to 303 K), so only the part below 2 K is extrapolated";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S7; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 430 K; largest deviation 0.03 %";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S7; read from a page image";
+    }
+}

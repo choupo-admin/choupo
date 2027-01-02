@@ -550,8 +550,20 @@ void BatchReactor::initialise(const DictPtr&       unitDict,
         dutyByStateDiff_ = true;
         for (const auto& r : reactions_)
             for (std::size_t s = 0; s < r.comps.size(); ++s)
-                if (!thermo.comp(r.comps[s]).hasGibbsData())
-                    dutyByStateDiff_ = false;
+            {
+                const Component& c = thermo.comp(r.comps[s]);
+                if (!c.hasGibbsData()) dutyByStateDiff_ = false;
+                //  A declared heat outranked a PREDICTED formation datum
+                //  (reactionHeat): the state difference would price the
+                //  prediction back in, so the duty goes by extents.
+                if (!c.hasPredictedFormation() || r.dHFormation) continue;
+                dutyByStateDiff_ = false;
+                if (mode_ == Mode::Adiabatic && isGas_())
+                    throw std::runtime_error("BatchReactor: a reaction declares its heat, and"
+                        " the adiabatic gas balance is written on the formation route, where the"
+                        " datum of " + c.name() + " is a PREDICTION.  A prediction never replaces"
+                        " a declared heat: give the record a measured formation datum.");
+            }
     }
     announceLibraryChecks_(kineticsLibrary::materialise(reactionsDict, thermo));   // C458 (e), (f): prints only
     if (mode_ == Mode::Adiabatic) requireAdiabaticData_();

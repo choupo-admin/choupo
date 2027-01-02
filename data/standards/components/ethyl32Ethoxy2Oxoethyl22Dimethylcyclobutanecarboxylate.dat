@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 3-(2-ethoxy-2-oxoethyl)-2,2-dimethylcyclobutanecarboxylate  (C13H22O4, CAS 28664-03-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl32Ethoxy2Oxoethyl22Dimethylcyclobutanecarboxylate;
+formula     C13H22O4;
+CAS         28664-03-1;
+InChIKey    FJYUJCOPVWAEOU-UHFFFAOYSA-N;
+MW          242.315;      // g/mol
+Tc          807.84;      // K
+Pc          18.547;      // bar
+omega       0.7638;      // -
+Tb          615.39;      // K
+HvapTb      57662.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-51.587 1.50948 -0.0010898 3.403e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH2COO; count 1; } { group COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 3-(2-ethoxy-2-oxidanylidene-ethyl)-2,2-dimethyl-cyclobutane-1-carboxylate" "cyclobutaneacetic acid,3-(ethoxycarbonyl)-2,2-dimethyl-, ethyl ester" "ethyl 3-(2-ethoxy-2-oxoethyl)-2,2-dimethylcyclobutane-1-carboxylate" "ethyl 3-(ethoxycarbonylmethyl)-2,2-dimethyl-cyclobutane-1-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -905010.0;      // J/mol ideal-gas
+    s_298     679.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-534420.0"; }
+}

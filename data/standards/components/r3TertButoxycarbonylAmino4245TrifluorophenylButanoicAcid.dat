@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-3-((tert-butoxycarbonyl)amino)-4-(2,4,5-trifluorophenyl)butanoic acid  (C15H18F3NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        r3TertButoxycarbonylAmino4245TrifluorophenylButanoicAcid;
+formula     C15H18F3NO4;
+InChIKey    TUAXCHGULMWHIO-SECBINFHSA-N;
+MW          333.306;      // g/mol
+Tc          764.75;      // K
+Pc          17.758;      // bar
+omega       1.2666;      // -
+Tb          614.42;      // K
+HvapTb      38285.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.5785461  1249.599  -128.728);
+    Trange        (410.0  634.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2263221  0.00063693  0);
+    Trange        (410.0  614.4);
+}
+surfaceTension
+{
+    A     0.051854246;
+    B     0;
+    Tc    945.26;
+    n     1.25631;
+    Tmin  410.0;
+    Tmax  614.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.122152 1.6344972 -0.0011284628 3.0345826e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

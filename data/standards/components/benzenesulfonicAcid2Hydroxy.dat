@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonic acid, 2-hydroxy-  (C6H6O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonicAcid2Hydroxy;
+formula     C6H6O4S;
+InChIKey    IULJSGIJJZZUMF-UHFFFAOYSA-N;
+MW          174.170;      // g/mol
+Tb          589.95;      // K
+HvapTb      64301.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.661805  2246.4645  -107.468);
+    Trange        (200.0  609.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2037.5555 -2.0611877 0.0007755879);
+    Trange        (200.0  589.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

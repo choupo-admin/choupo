@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, N-(2-amino-2-oxoethyl)-2-(benzoyloxy)-N-methyl-  (C12H14N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN2Amino2Oxoethyl2BenzoyloxyNMethyl;
+formula     C12H14N2O4;
+InChIKey    DLVAUVPZQHGFJC-UHFFFAOYSA-N;
+MW          250.254;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1883.3542 -2.2486781 0.00097313974);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7419845  0.00132538  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12670009;
+    B     0;
+    Tc    1153.85;
+    n     2.8992;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.4417021 1.1044664 -0.00070398302 1.6388328e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-biadamantane  (C20H30, CAS 29542-62-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Biadamantane;
+formula     C20H30;
+CAS         29542-62-9;
+InChIKey    FFLXOPFAPWKULC-UHFFFAOYSA-N;
+MW          270.46;      // g/mol
+Tc          917.96;      // K
+Pc          16.797;      // bar
+omega       0.5790;      // -
+Tb          687.50;      // K
+HvapTb      58700.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-303.23 2.684 -0.002071 6.5e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 10; } { group c-CH; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group CH_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-adamantyl)adamantane" "2-(adamantan-2-yl)adamantane" "2,2'-bitricyclo[3.3.1.13,7]decane" "2,2'-biadamantane(8ci);2,2'-biadamantyl;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

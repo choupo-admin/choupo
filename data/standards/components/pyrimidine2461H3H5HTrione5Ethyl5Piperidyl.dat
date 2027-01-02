@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-ethyl-5-piperidyl-  (C11H17N3O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Ethyl5Piperidyl;
+formula     C11H17N3O3;
+InChIKey    ZFVLHMJCLWOOOY-UHFFFAOYSA-N;
+MW          239.275;      // g/mol
+Tc          935.40;      // K
+Pc          36.377;      // bar
+omega       0.9866;      // -
+Tb          697.26;      // K
+HvapTb      66454.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0596406  2301.7703  -129.469);
+    Trange        (200.0  717.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6318  0.00141001  0);
+    Trange        (200.0  697.3);
+}
+surfaceTension
+{
+    A     0.079999166;
+    B     0;
+    Tc    1072.70;
+    n     1.75289;
+    Tmin  200.0;
+    Tmax  697.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

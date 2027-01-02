@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,5-trimethylheptane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptane225Trimethyl;
+formula     C10H22;
+CAS         20291-95-6;
+InChIKey    GZJFAWOTMWATOS-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          603.60;      // K
+Pc          21.613;      // bar
+omega       0.3725;      // -
+Tb          426.41;      // K
+HvapTb      38186.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8489157  1346.4575  -76.0653);
+    Trange        (200.0  446.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1030.8226 -1.148023 0.00049029532);
+    Trange        (200.0  426.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1693458  0.00179885  0);
+    Trange        (200.0  426.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.016367;
+        B     1150.3162;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  426.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6540856;
+        D     -0.00192012;
+        E     0;
+        Tmin  200.0;
+        Tmax  426.4;
+    }
+}
+surfaceTension
+{
+    A     0.058412994;
+    B     0;
+    Tc    656.02;
+    n     1.58706;
+    Tmin  200.0;
+    Tmax  426.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.936709 1.1326659 -0.00070429725 1.7860819e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -265506.0;      // J/mol ideal gas
+    s_298     503.030;      // J/(mol K) absolute
+    vaporisation { dH_298 46459.5; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,5-trimethylheptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

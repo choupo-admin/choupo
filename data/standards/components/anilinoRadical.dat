@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anilino radical  (C6H6N, CAS 2348-49-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        anilinoRadical;
+formula     C6H6N;
+CAS         2348-49-4;
+InChIKey    HSMPSHPWCOOUJH-UHFFFAOYSA-N;
+role        gasOnly;
+MW          92.121;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } { group dNH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "$l^{2}-azanylbenzene" "phenylamino" "anilino" "anilinyl" "benzenaminyl" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

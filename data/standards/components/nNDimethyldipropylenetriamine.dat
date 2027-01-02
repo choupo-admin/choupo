@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-dimethyldipropylenetriamine  (C8H21N3, CAS 10563-29-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyldipropylenetriamine;
+formula     C8H21N3;
+CAS         10563-29-8;
+InChIKey    OMKZWUPRGQMQJC-UHFFFAOYSA-N;
+MW          159.277;      // g/mol
+Tc          696.13;      // K
+Pc          27.183;      // bar
+omega       0.8044;      // -
+Tb          517.78;      // K
+HvapTb      52522.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-9.794 1.02584 -0.000616 1.429e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group NH2; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n'-[3-(dimethylamino)propyl]propane-1,3-diamine" "dimethyldipropylenetriamine" "n'-(3-aminopropyl)-n,n-dimethylpropane-1,3-diamine" "dimethyldipropylene-triamine" "n,n-dimethyldipropyltriamine" "1,3-propanediamine, n'-(3-aminopropyl)-n,n-dimethyl-" "1,3-propanediamine, n3-(3-aminopropyl)-n1,n1-dimethyl-" "{3-[(3-aminopropyl)amino]propyl}dimethylamine" "dmapapa" "1,3-propanediamine,n'-(3-aminopropyl)-n,n-dimethyl- (6ci,9ci);dipropylamine,3-amino-3'-(dimethylamino)- (7ci,8ci);1-amino-7-(dimethylamino)-4-azaheptane;n,n-dimethyl-n'-(g-aminopropyl)trimethylenediamine;n,n-dimethyldipropylenetriamine;n-(3'-dimethylaminopropyl)-1,3-diaminopropane;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53660.0;      // J/mol ideal-gas
+    s_298     575.96;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=283100.0"; }
+}

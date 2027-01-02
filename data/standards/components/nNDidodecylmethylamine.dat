@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-didodecylmethylamine  (C25H53N, CAS 2915-90-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDidodecylmethylamine;
+formula     C25H53N;
+CAS         2915-90-4;
+InChIKey    UWHRNIXHZAWBMF-UHFFFAOYSA-N;
+MW          367.706;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.528 2.50276 -0.0014488 3.237e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 22; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 22; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 22; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-dodecyl-n-methyl-dodecan-1-amine" "n-methyldidodecylamine" "n-dodecyl-n-methyl-1-dodecanamine" "1-dodecanamine, n-dodecyl-n-methyl-" "didodecylmethylamine" "didodecyl methyl amine" "n-dodecyl-n-methyldodecan-1-amine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491800.0;      // J/mol ideal-gas
+    s_298     1145.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=270400.0"; }
+}

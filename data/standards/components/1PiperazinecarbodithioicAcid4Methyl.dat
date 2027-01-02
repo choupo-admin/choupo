@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Piperazinecarbodithioic acid, 4-methyl-  (C6H12N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1PiperazinecarbodithioicAcid4Methyl;
+formula     C6H12N2S2;
+InChIKey    ZRNARZDEJVFNSK-UHFFFAOYSA-N;
+MW          176.296;      // g/mol
+Tb          577.12;      // K
+HvapTb      57717.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4779065  2209.6528  -83.0374);
+    Trange        (200.0  597.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.368296;
+        B     2748.1113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  577.1;
+    }
+}
+surfaceTension
+{
+    A     0.06862496;
+    B     0;
+    Tc    887.88;
+    n     1.14203;
+    Tmin  200.0;
+    Tmax  577.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

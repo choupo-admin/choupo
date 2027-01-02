@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Folic acid  (C19H19N7O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        folicAcid;
+formula     C19H19N7O6;
+InChIKey    OVBPIULPVIDEAO-LBPRGKRZSA-N;
+MW          441.404;      // g/mol
+Tb          563.48;      // K
+HvapTb      19267.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.5615248  763.62791  -72.6543);
+    Trange        (200.0  583.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

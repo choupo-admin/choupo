@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-2-benzyl-4(1H)-quinazolinone  (C16H14N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Benzyl41HQuinazolinone;
+formula     C16H14N2O;
+InChIKey    XVPZRKIQCKKYNE-UHFFFAOYSA-N;
+MW          250.301;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7239047  0.00106591  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.460295;
+        B     3842.5825;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.075095363;
+    B     0;
+    Tc    1153.85;
+    n     2.22007;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

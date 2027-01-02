@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(diethylamino)thioxomethyl]-N'-ethyl-benzenecarboximidamide  (C14H21N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nDiethylaminoThioxomethylNEthylBenzenecarboximidamide;
+formula     C14H21N3S;
+InChIKey    VSKAFSDTWNSPRV-UHFFFAOYSA-N;
+MW          263.403;      // g/mol
+Tc          913.87;      // K
+Pc          17.818;      // bar
+omega       0.7425;      // -
+Tb          696.50;      // K
+HvapTb      62833.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9345672  2281.5754  -115.78);
+    Trange        (370.0  716.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1372.7198 -1.0919587 0.0003194051);
+    Trange        (370.0  696.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

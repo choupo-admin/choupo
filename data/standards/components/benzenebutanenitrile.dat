@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenebutanenitrile  (C10H11N, CAS 2046-18-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenebutanenitrile;
+formula     C10H11N;
+CAS         2046-18-6;
+InChIKey    ICMVGKQFVMTRLB-UHFFFAOYSA-N;
+MW          145.205;      // g/mol
+Tc          780.52;      // K
+Pc          28.536;      // bar
+omega       0.5558;      // -
+Tb          557.16;      // K
+HvapTb      50608.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.107 0.8097 -0.0005204 1.27e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-phenylbutanenitrile" "4-phenylbutyronitrile" "butyronitrile, 4-phenyl-" "(3-cyanopropyl)benzene" "g-phenylpropylcyanide" "4-phenyl-butyronitrile" "gamma-phenylbutyronitrile" "butyronitrile, 4-phenyl- (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   151680.0;      // J/mol ideal-gas
+    s_298     445.21;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=278910.0"; }
+}

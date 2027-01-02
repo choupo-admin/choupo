@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dichlorobenzyl bromide  (C7H5BrCl2, CAS 18880-04-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34DichlorobenzylBromide;
+formula     C7H5BrCl2;
+CAS         18880-04-1;
+InChIKey    XLWSBDFQAJXCQX-UHFFFAOYSA-N;
+MW          239.921;      // g/mol
+Tc          783.52;      // K
+Pc          39.357;      // bar
+omega       0.4818;      // -
+Tb          537.42;      // K
+HvapTb      49981.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.191 0.5227 -0.00036632 9.99e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACCl; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(bromomethyl)-1,2-bis(chloranyl)benzene" "4-(bromomethyl)-1,2-dichlorobenzene" "alpha-bromo-3,4-dichlorotoluene" "3,4-dichlorobenzylbromide" "1-bromomethyl-3,4-dichlorobenzene" "benzene, 4-(bromomethyl)-1,2-dichloro-" "18880-04-1 3,4-dichlorobenzyl bromide" "toluene, a-bromo-3,4-dichloro-(6ci,7ci,8ci);1-bromomethyl-3,4-dichlorobenzene;4-bromomethyl-1,2-dichlorobenzene;1,2-dichloro-4-(bromomethyl)benzene;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   20630.0;      // J/mol ideal-gas
+    s_298     427.79;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=91670.0"; }
+}

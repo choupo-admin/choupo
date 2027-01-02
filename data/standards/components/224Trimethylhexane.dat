@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trimethylhexane  (C9H20)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        224Trimethylhexane;
+formula     C9H20;
+CAS         16747-26-5;
+InChIKey    AFTPEBDOGXRMNQ-UHFFFAOYSA-N;
+MW          128.259;      // g/mol
+Tc          575.32;      // K
+Pc          23.680;      // bar
+omega       0.3259;      // -
+Tb          399.00;      // K
+HvapTb      35375.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7970531  1238.4866  -72.3418);
+    Trange        (200.0  419.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1037.0047 -1.2370553 0.00056321849);
+    Trange        (200.0  399.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0453922  0.00185866  0);
+    Trange        (200.0  399.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.90395;
+        B     1040.6555;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6403;
+        D     -0.00210415;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.0;
+    }
+}
+surfaceTension
+{
+    A     0.063464882;
+    B     0;
+    Tc    613.85;
+    n     1.65892;
+    Tmin  200.0;
+    Tmax  399.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.815694 1.0253764 -0.00063919438 1.6299296e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -244878.5;      // J/mol ideal gas
+    s_298     466.364;      // J/(mol K) absolute
+    vaporisation { dH_298 41336.3; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexane, 2,2,4-trimethyl-" "2,2,4-trimethyl hexane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2019.01.021"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

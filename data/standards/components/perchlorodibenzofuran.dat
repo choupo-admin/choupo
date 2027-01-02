@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perchlorodibenzofuran  (C12Cl8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perchlorodibenzofuran;
+formula     C12Cl8O;
+InChIKey    RHIROFAGUQOFLU-UHFFFAOYSA-N;
+MW          443.731;      // g/mol
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.068451;
+        D     -0.0005133;
+        E     0;
+        Tmin  530.0;
+        Tmax  560.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

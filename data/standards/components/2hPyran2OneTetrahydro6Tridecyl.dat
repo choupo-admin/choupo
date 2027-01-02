@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2h-pyran-2-one, tetrahydro-6-tridecyl-  (C18H34O2, CAS 1227-51-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2hPyran2OneTetrahydro6Tridecyl;
+formula     C18H34O2;
+CAS         1227-51-6;
+InChIKey    VVLRVPJYFLFSQG-UHFFFAOYSA-N;
+MW          282.468;      // g/mol
+Tc          857.36;      // K
+Pc          12.884;      // bar
+omega       0.8767;      // -
+Tb          680.67;      // K
+HvapTb      63154.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.428 1.80032 -0.0010346 2.153e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "6-tridecyloxan-2-one" "octadecanoic acid, 5-hydroxy-, .delta.-lactone" "5-octadecanolide" "delta-stearolactone" "delta-octadecalactone" "(+-)-delta-octadecalactone" "delta-octadecalactone, (+-)-" "octadecanoic acid, 5-hydroxy-, delta-lactone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -665490.0;      // J/mol ideal-gas
+    s_298     838.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-161040.0"; }
+}

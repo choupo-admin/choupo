@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenyl dihydrogen phosphate, 4-chloro-  (C6H6ClO4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenylDihydrogenPhosphate4Chloro;
+formula     C6H6ClO4P;
+InChIKey    BBAMTDMNXVSCRU-UHFFFAOYSA-N;
+MW          208.534;      // g/mol
+Tb          651.55;      // K
+HvapTb      67431.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3536979  2278.579  -127.499);
+    Trange        (200.0  671.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

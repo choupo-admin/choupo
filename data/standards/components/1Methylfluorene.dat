@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-9H-fluorene  (C14H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylfluorene;
+formula     C14H12;
+CAS         1730-37-6;
+InChIKey    GKEUODMJRFDLJY-UHFFFAOYSA-N;
+MW          180.250;      // g/mol
+Tc          841.15;      // K
+Pc          29.795;      // bar
+omega       0.5312;      // -
+Tb          595.73;      // K
+HvapTb      56500.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2403622  2156.4142  -86.4997);
+    Trange        (370.0  615.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1334.5225 -0.87602852 0.00022493569);
+    Trange        (370.0  595.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2651351  0.00126597  0);
+    Trange        (370.0  595.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.456304;
+        B     2347.2607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  595.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0668444;
+        D     0.00010937;
+        E     0;
+        Tmin  370.0;
+        Tmax  595.7;
+    }
+}
+surfaceTension
+{
+    A     0.049234001;
+    B     0;
+    Tc    916.51;
+    n     0.749069;
+    Tmin  370.0;
+    Tmax  595.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.731526 1.3348241 -0.0010650273 3.4937341e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   211820.0;      // J/mol ideal-gas
+    s_298     382.23;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group ACCH3; count 1; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACCH3; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methyl-9h-fluorene" "9h-fluorene, 1-methyl-" "fluorene, 1-methyl-" "1-methyl-9h-fluoren" "fluorene, 1-methyl- (8ci)" "9h-fluorene, 1-methyl- (9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je800300x"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=355590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

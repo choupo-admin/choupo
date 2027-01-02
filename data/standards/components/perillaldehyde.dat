@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(1-Methylvinyl)-1-cyclohex-ene-1-carboxaldehyde, (R)-  (C10H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perillaldehyde;
+formula     C10H14O;
+CAS         5503-12-8;
+InChIKey    RUMOYJJNUMEFDD-JTQLQIEISA-N;
+MW          150.221;      // g/mol
+Tc          706.30;      // K
+Pc          29.828;      // bar
+omega       0.4637;      // -
+Tb          493.91;      // K
+HvapTb      50288.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6300985  1986.0516  -64.4375);
+    Trange        (200.0  513.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1229.0545 -1.0347232 0.00034570133);
+    Trange        (200.0  493.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1149215  0.00158429  0);
+    Trange        (200.0  493.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.619387;
+        B     1634.0986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5076108;
+        D     -0.00148566;
+        E     0;
+        Tmin  200.0;
+        Tmax  493.9;
+    }
+}
+surfaceTension
+{
+    A     0.062185006;
+    B     0;
+    Tc    759.86;
+    n     1.19701;
+    Tmin  200.0;
+    Tmax  493.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.060807 1.0328638 -0.00072101348 2.0728623e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119040.0;      // J/mol ideal-gas
+    s_298     481.37;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CHO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4r)-4-prop-1-en-2-ylcyclohexene-1-carbaldehyde" "(+)-perillaaldehyde" "(r)-(+)-perillaldehyde" "(r)-p-mentha-1,8-dien-7-al" "(r)-4-isopropenylcyclohexene-1-carboxaldehyde" "(r)-4-(prop-1-en-2-yl)cyclohex-1-ene-1-carboxaldehyde" "()-perillaaldehyde" "(r)-perillaldehyde" "perillaldehyde, (+)-" "perillaldehyde d-form [mi]" "(4r)-4-(1-methylethenyl)-1-cyclohexene-1-carboxaldehyde" "1-cyclohexene-1-carboxaldehyde, 4-(1-methylethenyl)-, (4r)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=57870.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

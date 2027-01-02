@@ -93,7 +93,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "\\(D_\\mathrm{mol}\\) comes from the diffusivity model the case declares for the species and its "
       + "counter-diffusing partner at the pellet's surface temperature, here the Fuller correlation for CO in "
       + "N\\(_2\\).  The derivation is the bulk-diffusion route; Knudsen diffusion in pores comparable to the "
-      + "mean free path is outside it, and a case in that regime declares a measured \\(D_\\mathrm{eff}\\).  "
+      + "{@mean-free-path|mean free path} is outside it, and a case in that regime declares a measured \\(D_\\mathrm{eff}\\).  "
       + "Because \\(D_\\mathrm{eff} \\propto 1/\\tau\\), the modulus scales as \\(\\sqrt{\\tau}\\), and a "
       + "tortuosity between 2 and 7, the range reported in the literature, moves the modulus by the factor "
       + "\\(\\sqrt{7/2} = 1.87\\); at large \\(\\phi\\) the effectiveness factor changes by the same factor "
@@ -104,6 +104,8 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "\\tau", means: "tortuosity of the pore network", unit: "-" },
       { sym: "D_\\mathrm{mol}", means: "molecular diffusivity of the reactant in the carrier fluid", unit: "m2/s" },
     ],
+    leadsTo: { tool: "kinetic-theory", toolLabel: "Kinetic theory of gases", stepTitle: "When the path is no longer short: the Knudsen number",
+      body: "How to tell whether a pore is too narrow for the ordinary diffusivity of a gas." },
   },
   {
     n: 3,

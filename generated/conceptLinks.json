@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 471,
-  "linkCount": 1966,
-  "chapterCount": 205,
+  "conceptCount": 479,
+  "linkCount": 1972,
+  "chapterCount": 206,
   "concepts": [
     {
       "id": "exact-differential",
@@ -1646,10 +1646,6 @@
       "key": "correlated-values-vapor-pressure-and-the-acentric-factor",
       "title": "Correlated values: vapor pressure and the acentric factor",
       "linkedFrom": [
-        {
-          "tool": "networks-in-thermodynamics",
-          "marks": 1
-        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -4794,6 +4790,10 @@
           "marks": 1
         },
         {
+          "tool": "kinetic-theory",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 2
         },
@@ -7678,6 +7678,133 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "kinetic-temperature",
+      "name": "Temperature as kinetic energy",
+      "terms": [
+        "mean kinetic energy of the flight"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "pressure-is-impacts-temperature-is-kinetic-energy",
+      "title": "Pressure is impacts, temperature is kinetic energy",
+      "linkedFrom": []
+    },
+    {
+      "id": "molecular-mean-speed",
+      "name": "Mean molecular speed",
+      "terms": [
+        "mean molecular speed"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "molecules-do-not-share-one-speed",
+      "title": "Molecules do not share one speed",
+      "linkedFrom": []
+    },
+    {
+      "id": "mean-free-path",
+      "name": "Mean free path",
+      "terms": [
+        "mean free path",
+        "free path"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "how-far-a-molecule-flies-collision-diameter-and-free-path",
+      "title": "How far a molecule flies: collision diameter and free path",
+      "linkedFrom": [
+        {
+          "tool": "vacuum-system",
+          "marks": 1
+        },
+        {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "thiele",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "collision-diameter",
+      "name": "Collision diameter",
+      "terms": [
+        "collision diameter"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "how-far-a-molecule-flies-collision-diameter-and-free-path",
+      "title": "How far a molecule flies: collision diameter and free path",
+      "linkedFrom": []
+    },
+    {
+      "id": "knudsen-number",
+      "name": "Knudsen number",
+      "terms": [
+        "Knudsen number"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "when-the-path-is-no-longer-short-the-knudsen-number",
+      "title": "When the path is no longer short: the Knudsen number",
+      "linkedFrom": [
+        {
+          "tool": "vacuum-system",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "collision-integral",
+      "name": "Collision integral",
+      "terms": [
+        "collision integral"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "what-the-simple-picture-misses-chapman-and-enskog",
+      "title": "What the simple picture misses: Chapman and Enskog",
+      "linkedFrom": []
+    },
+    {
+      "id": "chapman-enskog",
+      "name": "Chapman and Enskog's theory",
+      "terms": [
+        "Chapman and Enskog"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "what-the-simple-picture-misses-chapman-and-enskog",
+      "title": "What the simple picture misses: Chapman and Enskog",
+      "linkedFrom": []
+    },
+    {
+      "id": "eucken-correction",
+      "name": "Eucken correction",
+      "terms": [
+        "Eucken correction"
+      ],
+      "not": [],
+      "tool": "kinetic-theory",
+      "toolLabel": "Kinetic theory of gases",
+      "key": "heat-inside-the-molecule-and-the-diffusivity-of-a-pair",
+      "title": "Heat inside the molecule, and the diffusivity of a pair",
+      "linkedFrom": []
     },
     {
       "id": "random-walk",
@@ -10696,6 +10823,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "kinetic-theory",
           "marks": 1
         },
         {
@@ -15098,15 +15229,19 @@
           "in": "A decanter without a pair"
         },
         {
+          "concept": "gibbs-energy",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "uniquac",
+          "in": "A decanter without a pair"
+        },
+        {
           "concept": "pair-parameter",
           "in": "A decanter without a pair"
         },
         {
           "concept": "neural-network",
-          "in": "A decanter without a pair"
-        },
-        {
-          "concept": "uniquac",
           "in": "A decanter without a pair"
         },
         {
@@ -15122,10 +15257,6 @@
           "in": "What two fitted numbers can hold"
         },
         {
-          "concept": "gibbs-energy",
-          "in": "From a straight line to a bent line"
-        },
-        {
           "concept": "gibbs-duhem",
           "in": "One function, placed where thermodynamics wants it"
         },
@@ -15139,11 +15270,7 @@
         },
         {
           "concept": "vapour-pressure",
-          "in": "A molecule as numbers"
-        },
-        {
-          "concept": "antoine-equation",
-          "in": "A molecule as numbers"
+          "in": "The published methods, and the first picture judged"
         },
         {
           "concept": "predictive-model",
@@ -17594,6 +17721,14 @@
       "homes": 5,
       "marks": [
         {
+          "concept": "mean-free-path",
+          "in": "How much air gets in"
+        },
+        {
+          "concept": "knudsen-number",
+          "in": "How much air gets in"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "The air never travels alone"
         },
@@ -17879,6 +18014,10 @@
           "in": "The balance on a differential volume"
         },
         {
+          "concept": "mean-free-path",
+          "in": "Three flux laws with one form"
+        },
+        {
           "concept": "shear-stress",
           "in": "Three flux laws with one form"
         },
@@ -17913,6 +18052,21 @@
       ]
     },
     {
+      "tool": "kinetic-theory",
+      "label": "Kinetic theory of gases",
+      "homes": 8,
+      "marks": [
+        {
+          "concept": "prandtl-number",
+          "in": "Heat inside the molecule, and the diffusivity of a pair"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Where it stops"
+        }
+      ]
+    },
+    {
       "tool": "diffusion-and-films",
       "label": "Diffusion and films",
       "homes": 4,
@@ -17924,6 +18078,10 @@
         {
           "concept": "diffusion-time",
           "in": "How far in a second"
+        },
+        {
+          "concept": "mean-free-path",
+          "in": "Why 10⁻⁵ in a gas"
         },
         {
           "concept": "flux",
@@ -18059,11 +18217,11 @@
       "homes": 4,
       "marks": [
         {
-          "concept": "overall-heat-transfer-coefficient",
+          "concept": "flux",
           "in": "Two exchangers, one kind of tube"
         },
         {
-          "concept": "flux",
+          "concept": "overall-heat-transfer-coefficient",
           "in": "Two exchangers, one kind of tube"
         },
         {
@@ -22379,6 +22537,10 @@
       "label": "Catalyst pellet (Thiele modulus)",
       "homes": 2,
       "marks": [
+        {
+          "concept": "mean-free-path",
+          "in": "Effective diffusivity"
+        },
         {
           "concept": "boundary-condition",
           "in": "Concentration profile"

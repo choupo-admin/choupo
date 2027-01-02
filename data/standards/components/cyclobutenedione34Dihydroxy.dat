@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutenedione, 3,4-dihydroxy-  (C4H2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutenedione34Dihydroxy;
+formula     C4H2O4;
+InChIKey    PWEBUXCTKOWPCW-UHFFFAOYSA-N;
+MW          114.056;      // g/mol
+Tc          948.42;      // K
+Pc          98.030;      // bar
+omega       0.9343;      // -
+Tb          659.09;      // K
+HvapTb      52521.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6093084  2056.2283  -88.486);
+    Trange        (200.0  679.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

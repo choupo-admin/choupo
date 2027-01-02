@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-hydroxy-4-phenylsulfonylamino-  (C13H11NO5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Hydroxy4Phenylsulfonylamino;
+formula     C13H11NO5S;
+InChIKey    NGAHQONRGRXZMN-UHFFFAOYSA-N;
+MW          293.293;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2343.1257 -3.1625518 0.0015014227);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.17105246;
+    B     0;
+    Tc    1153.85;
+    n     3.43893;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

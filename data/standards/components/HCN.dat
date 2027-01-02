@@ -12,6 +12,7 @@
 
 name        HCN;
 formula     HCN;
+InChIKey    LELOWRISYMNNSU-UHFFFAOYSA-N;
 CAS         74-90-8;
 
 MW          27.026;            // kg/kmol
@@ -75,8 +76,47 @@ uniquac
     q   1.2119;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.670139;
+        B     642.12622;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  299.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.8082148;
+        D     -0.00253376;
+        E     0;
+        Tmin  260.0;
+        Tmax  299.1;
+    }
+}
+surfaceTension
+{
+    A     0.062389912;
+    B     0;
+    Tc    475.25;
+    n     1.08446;
+    Tmin  260.0;
+    Tmax  299.1;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

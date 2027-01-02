@@ -8,6 +8,7 @@
 
 name        12PropyleneOxide;
 CAS         75-56-9;
+InChIKey    GOOHAUXETOMSMM-UHFFFAOYSA-N;
 formula     C3H6O;      // counted from the ChemSep v8.3 structure formula "CH3-CHCH2O-" (derived 2026-09-03; reproduces MW to 0.003 %)
 reviewStatus interim;
 MW          58.07804;      // kg/kmol [origin=ChemSep v8.3]
@@ -129,8 +130,19 @@ uniquac
     q   2.2874;
 }
 
+surfaceTension
+{
+    A     0.11516259;
+    B     0;
+    Tc    490.82;
+    n     1.83042;
+    Tmin  200.0;
+    Tmax  307.4;
+}
+
 provenance
 {
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        predicted;

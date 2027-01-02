@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis(dimethylamino)silane  (C8H24N4Si, CAS 1624-01-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakisDimethylaminoSilane;
+formula     C8H24N4Si;
+CAS         1624-01-7;
+InChIKey    SSCVMVQLICADPI-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          204.393;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH3N; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group N; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-n-[tris(dimethylamino)silyl]methanamine" "octamethylsilanetetramine" "silanetetramine, octamethyl-" "octamethylsilatetramine" "silane, tetrakis(dimethylamino)-" "silane 48-12 tetrakis" "tetrakis(dimethylamido)silane" "dimethylamine, n,n',n'',n'''-silanetetrayltetrakis-" "n,n,n',n',n'',n'',n''',n'''-octamethylsilanetetramine" "silanetetramine, n,n,n',n',n'',n'',n''',n'''-octamethyl-" "dimethylamine,n',n'',n'''-silanetetrayltetrakis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

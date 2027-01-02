@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  UF10_labstak -- the 10 kDa flat-sheet ultrafiltration membrane of the bench,
+  CASE-LOCAL: the record of membrane29_labstak_m20_peg_nacl, with its value.
+
+  A_w = 25.0 L/(m2 h bar) is a DECLARED value for the case, not a datasheet's;
+  the header of the same record in membrane29 says how it was chosen.
+
+  The retention of a solute is NOT carried here: under `transport
+  gelPolarisation` it is the case's declared sieving coefficient.
+\*-----------------------------------------------------------------------------*/
+
+name           UF10_labstak;
+kind           UF;
+A_w            6.9444e-6  m/s/bar;     // = 25.0 L/(m2 h bar), see header
+provenance     measured;
+intendedUse    pedagogicalCalibration;
+MWCO           10000;                  // Da, as the protocol states -- a label, read by no law

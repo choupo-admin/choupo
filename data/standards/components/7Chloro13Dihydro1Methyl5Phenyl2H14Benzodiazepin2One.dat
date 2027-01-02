@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-chloro-1,3-dihydro-1-methyl-5-phenyl-2H-1,4-benzodiazepin-2-one  (C16H13ClN2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Chloro13Dihydro1Methyl5Phenyl2H14Benzodiazepin2One;
+formula     C16H13ClN2O;
+InChIKey    AAOVKJBEBIDNHE-UHFFFAOYSA-N;
+MW          284.743;      // g/mol
+Tm          404.12;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1569.9228 -1.2271533 0.00036317813);
+    Trange        (404.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6111101  0.00128408  0);
+    Trange        (404.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.978287;
+        B     2831.2112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  404.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0277968;
+        D     2.594e-05;
+        E     0;
+        Tmin  404.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.0841947;
+    B     0;
+    Tc    1153.85;
+    n     2.35277;
+    Tmin  404.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.882937 1.3728872 -0.0010425853 3.1533831e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   128494.0;      // J/mol ideal gas
+    s_298     546.649;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2015.10.024"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

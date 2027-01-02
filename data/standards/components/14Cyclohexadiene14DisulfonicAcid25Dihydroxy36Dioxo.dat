@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Cyclohexadiene-1,4-disulfonic acid, 2,5-dihydroxy-3,6-dioxo-  (C6H4O10S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Cyclohexadiene14DisulfonicAcid25Dihydroxy36Dioxo;
+formula     C6H4O10S2;
+InChIKey    LLBCORSXWFNZTJ-UHFFFAOYSA-N;
+MW          300.208;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3746.8578 -6.6314788 0.0038397681);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

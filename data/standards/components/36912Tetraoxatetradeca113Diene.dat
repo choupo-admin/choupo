@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,9,12-tetraoxatetradeca-1,13-diene  (C10H18O4, CAS 765-12-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36912Tetraoxatetradeca113Diene;
+formula     C10H18O4;
+CAS         765-12-8;
+InChIKey    CYIGRWUIQAVBFG-UHFFFAOYSA-N;
+MW          202.25;      // g/mol
+Tc          679.61;      // K
+Pc          21.394;      // bar
+omega       0.7555;      // -
+Tb          511.44;      // K
+HvapTb      46154.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (89.816 0.661 -0.000122 -7.66e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2=CH; count 2; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 2; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(2-ethenoxyethoxy)ethane" "rapi-cure dve-3" "triethylene glycol divinyl ether" "tri(ethylene glycol) divinyl ether" "divinyl ether of triethylene glycol" "triethyleneglycol divinyl ether" "2-[2-(2-ethenoxyethoxy)ethoxy]ethoxyethene" "1,6-hexanedithiol-triethyleneglycol divinyl ether copolymer; dve 3; rapi-cure dve 3; rapi-cure dvf;rapidcure chve 3; triethylene glycol divinyl ether" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -527750.0;      // J/mol ideal-gas
+    s_298     581.42;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-211000.0"; }
+}

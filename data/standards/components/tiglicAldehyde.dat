@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Methylcrotonaldehyde  (C5H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tiglicAldehyde;
+formula     C5H8O;
+CAS         497-03-0;
+InChIKey    ACWQBUSCFPJUPN-HWKANZROSA-N;
+MW          84.118;      // g/mol
+Tc          604.93;      // K
+Pc          40.725;      // bar
+omega       0.3437;      // -
+Tb          401.25;      // K
+HvapTb      39368.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4727032  1562.2719  -51.5103);
+    Trange        (200.0  421.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1216.3755 -1.2504765 0.0005050424);
+    Trange        (200.0  401.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6876841  0.00147271  0);
+    Trange        (200.0  401.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.048415;
+        B     1081.1447;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  401.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2770826;
+        D     -0.00196967;
+        E     0;
+        Tmin  200.0;
+        Tmax  401.2;
+    }
+}
+surfaceTension
+{
+    A     0.067843952;
+    B     0;
+    Tc    617.30;
+    n     1.2507;
+    Tmin  200.0;
+    Tmax  401.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.541049 0.55193191 -0.00037956514 1.0800028e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -131618.5;      // J/mol ideal gas
+    s_298     376.249;      // J/(mol K) absolute
+    vaporisation { dH_298 37798.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-2-methylbut-2-enal" "tiglaldehyde" "trans-2-methyl-2-butenal" "2-butenal, 2-methyl-, (e)-" "tiglic acid aldehyde" "tiglinaldehyde" "e-2-methyl-2-butenal" "crotonaldehyde, 2-methyl-, (e)-" "tigaldehyde, trans-" "2-methylbut-2-enal" "2-butenal, 2-methyl-" "trans-2,3-dimethylacrolein" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

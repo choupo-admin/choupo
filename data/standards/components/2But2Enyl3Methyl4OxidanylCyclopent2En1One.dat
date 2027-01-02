@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-but-2-enyl-3-methyl-4-oxidanyl-cyclopent-2-en-1-one  (C10H14O2, CAS 17190-74-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2But2Enyl3Methyl4OxidanylCyclopent2En1One;
+formula     C10H14O2;
+CAS         17190-74-8;
+InChIKey    YLKLJBPHNWWPSF-UHFFFAOYSA-N;
+MW          166.22;      // g/mol
+Tc          821.39;      // K
+Pc          30.423;      // bar
+omega       0.9482;      // -
+Tb          616.96;      // K
+HvapTb      60611.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.769 0.79624 -0.000371 4.59e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group OH; count 1; } { group CH2CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group C=C; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 2; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dC_ring; count 2; } { group OH; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[(z)-but-2-enyl]-4-hydroxy-3-methyl-cyclopent-2-en-1-one" "2-cyclopenten-1-one,2-(2z)-2-buten-1-yl-4-hydroxy-3-methyl-" "2-cyclopenten-1-one,2-(2-butenyl)-4-hydroxy-3-methyl-, (z)- (8ci); 2-cyclopenten-1-one,2-(2z)-2-butenyl-4-hydroxy-3-methyl- (9ci); (?a'a a'a currency)-z-cinerolone; cinerolon; cinerolone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -327120.0;      // J/mol ideal-gas
+    s_298     410.91;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-98620.0"; }
+}

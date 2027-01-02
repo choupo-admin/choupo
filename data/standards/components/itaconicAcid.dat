@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylenebutanedioic acid  (C5H6O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        itaconicAcid;
+formula     C5H6O4;
+CAS         97-65-4;
+InChIKey    LVHBHZANLOWSRM-UHFFFAOYSA-N;
+MW          130.099;      // g/mol
+Tc          780.71;      // K
+Pc          46.089;      // bar
+omega       1.0223;      // -
+Tb          575.43;      // K
+HvapTb      70733.3;      // J/mol
+Tm          440.15;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.0740795  2302.2073  -121.198);
+    Trange        (440.1  595.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1671.9825 -1.4868686 0.0004797913);
+    Trange        (440.1  575.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.776318  0.00200552  0);
+    Trange        (440.1  575.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.453483;
+        B     2516.3318;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.1;
+        Tmax  575.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3567824;
+        D     -0.00128948;
+        E     0;
+        Tmin  440.1;
+        Tmax  575.4;
+    }
+}
+surfaceTension
+{
+    A     0.049399784;
+    B     0;
+    Tc    885.27;
+    n     0.642421;
+    Tmin  440.1;
+    Tmax  575.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (21.702227 0.45873023 -0.00027257218 5.5057758e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -731430.0;      // J/mol ideal-gas
+    s_298     448.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2=C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=C; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylidenebutanedioic acid" "methylenesuccinic acid" "2-methylenesuccinic acid" "methylenebutanedioic acid" "butanedioic acid, methylene-" "propylenedicarboxylic acid" "succinic acid, methylene-" "2-propene-1,2-dicarboxylic acid" "itaconate" "itaconic acid polymers" "poly(itaconic acid)" "itaconic acid polymer" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2011.09.027"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-617310.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

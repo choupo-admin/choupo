@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dimethyl-1-octanol  (C10H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethyl1Octanol;
+formula     C10H22O;
+CAS         2370-14-1;
+InChIKey    KEXGXAGJHHCTKD-UHFFFAOYSA-N;
+MW          158.285;      // g/mol
+Tc          644.32;      // K
+Pc          23.406;      // bar
+omega       0.8490;      // -
+Tb          487.29;      // K
+HvapTb      51247.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4895039  1783.3709  -89.5538);
+    Trange        (200.0  507.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1096.4647 -0.97048234 0.0003383132);
+    Trange        (200.0  487.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2431907  0.00234706  0);
+    Trange        (200.0  487.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.469227;
+        B     3660.8594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.558673;
+        D     -0.0013132;
+        E     0;
+        Tmin  200.0;
+        Tmax  487.3;
+    }
+}
+surfaceTension
+{
+    A     0.04815428;
+    B     0;
+    Tc    749.68;
+    n     1.18515;
+    Tmin  200.0;
+    Tmax  487.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.899209 1.1404044 -0.00068648084 1.6383683e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417867.0;      // J/mol ideal gas
+    s_298     566.835;      // J/(mol K) absolute
+    vaporisation { dH_298 74900.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 6; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethyloctan-1-ol" "2,2-dimethyloctanol" "1-octanol, 2,2-dimethyl-" "2,2-dimethyl octanol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

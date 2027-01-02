@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-Tetraphenyl-2,4-cyclopentadien-1-one  (C29H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetraphenyl24Cyclopentadien1One;
+formula     C29H20O;
+InChIKey    PLGPSDNOLCVGSS-UHFFFAOYSA-N;
+MW          384.478;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2105521  0.00075606  0);
+    Trange        (500.0  550.0);
+}
+surfaceTension
+{
+    A     0.074451595;
+    B     0;
+    Tc    1153.85;
+    n     2.30208;
+    Tmin  500.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-158.10255 2.3662194 -0.0019125848 6.2732807e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chlorohexadecane  (C16H33Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chlorohexadecane;
+formula     C16H33Cl;
+CAS         4860-03-1;
+InChIKey    CLWAXFZCVYJLLM-UHFFFAOYSA-N;
+MW          260.890;      // g/mol
+Tc          764.22;      // K
+Pc          12.837;      // bar
+omega       0.7841;      // -
+Tb          600.97;      // K
+HvapTb      60750.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2315148  2032.4918  -120);
+    Trange        (300.0  621.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1107.8526 -0.93089235 0.00029490512);
+    Trange        (300.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8915858  0.00126399  0);
+    Trange        (300.0  601.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.175635;
+        B     2079.9875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  601.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5693336;
+        D     -0.00119092;
+        E     0;
+        Tmin  300.0;
+        Tmax  601.0;
+    }
+}
+surfaceTension
+{
+    A     0.050284558;
+    B     0;
+    Tc    924.57;
+    n     1.47745;
+    Tmin  300.0;
+    Tmax  601.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-60.235716 1.7942274 -0.0011114491 2.7793721e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -396569.0;      // J/mol ideal gas
+    s_298     823.387;      // J/(mol K) absolute
+    vaporisation { dH_298 108987.8; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 15; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylhexadecane" "cetyl chloride" "hexadecane, 1-chloro-" "hexadecyl chloride" "n-hexadecyl chloride" "chlorohexadecane" "1-chloro-hexadecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

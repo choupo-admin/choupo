@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, O-allyl-  (C4H8N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ureaOAllyl;
+formula     C4H8N2O;
+InChIKey    FWIFLKHKJWZSTI-UHFFFAOYSA-N;
+MW          100.121;      // g/mol
+Tb          482.60;      // K
+HvapTb      51877.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8713717  2034.8454  -64.3956);
+    Trange        (200.0  502.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1541.7388 -1.5133394 0.00057411092);
+    Trange        (200.0  482.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.205076 0.51716331 -0.00029653975 5.6794966e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

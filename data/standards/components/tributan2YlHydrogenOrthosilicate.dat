@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tributan-2-yl hydrogen orthosilicate  (C12H28O4Si, CAS 18166-44-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tributan2YlHydrogenOrthosilicate;
+formula     C12H28O4Si;
+CAS         18166-44-4;
+InChIKey    IPFHPMNECZXQDM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          264.437;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 3; } { group OH; count 1; } { group CH-O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tri(butan-2-yloxy)-oxidanyl-silane" "silicic acid (h4sio4), tris(1-methylpropyl) ester" "tri(butan-2-yloxy)-hydroxysilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

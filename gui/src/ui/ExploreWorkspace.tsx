@@ -86,6 +86,7 @@ import {
   shapeSteamCsv, steamViewKey, steamViews, type SteamMode,
 } from "./plotting/steamViews.js";
 import { CompoundBrowser } from "./explore/CompoundBrowser.js";
+import { packagedAmong, packagedRecord } from "../case/componentPackages.js";
 import {
   EXPLORER_GUIDE_CATALOGUE, componentsInSearch, exploreViewInSearch, lensInSearch, type ExploreView,
 } from "./explore/selectionLink.js";
@@ -252,7 +253,7 @@ export function ExploreWorkspace() {
     return { known, missing: asked.filter((n) => !known.includes(n)) };
   }, []);
   const [selected, setSelected] = useState<string[]>(boot.known);
-  const [linkRefused] = useState<string[]>(boot.missing);
+  const [linkRefused, setLinkRefused] = useState<string[]>(boot.missing);
   //  THE VIEW (2026-10-21, DEV.md 4c C116).  Explore is ONE tab with two
   //  views of this one set: the CATALOGUE (browse the substances, read a
   //  record, estimate a missing one) and the SURFACES (every lens).  They
@@ -461,7 +462,30 @@ export function ExploreWorkspace() {
   // *.dat appear in the browser, supply UNIFAC groups, and ship to the WASM run.
   // With no case open, all three are empty → behaviour identical to the
   // standalone Explorer (mergeCatalogue returns the same CATALOGUE reference).
-  const caseRaw = useStore((s) => s.caseFiles.rawFiles);
+  const openCaseRaw = useStore((s) => s.caseFiles.rawFiles);
+  //  A compound the page does not carry: its record travels with the
+  //  run as a component file of the case, under its own header, so every lens
+  //  reads it as it reads any other.  The open case's own files win.
+  const [predictedFiles, setPredictedFiles] = useState<Record<string, string>>({});
+  const caseRaw = useMemo(() => Object.keys(predictedFiles).length === 0 ? openCaseRaw
+    : { ...predictedFiles, ...openCaseRaw }, [openCaseRaw, predictedFiles]);
+  const addPredicted = useCallback(async (name: string) => {
+    const body = await packagedRecord(name);
+    setPredictedFiles((f) => ({ ...f, [`constant/components/${name}.dat`]: body }));
+  }, []);
+  //  An address may name compounds read one at a time: their records are
+  //  fetched, and only a name neither catalogue holds stays refused.
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const found = await packagedAmong(boot.missing);
+      await Promise.all(found.map(addPredicted));
+      if (!live || found.length === 0) return;
+      setSelected((s) => [...s, ...found.filter((n) => !s.includes(n))]);
+      setLinkRefused((r) => r.filter((n) => !found.includes(n)));
+    })().catch(() => { /* catalogue not served: the names stay refused, and said */ });
+    return () => { live = false; };
+  }, [boot, addPredicted]);
   //  the pH each membrane pass of the OPEN case solved (kpi split_pH): drawn as markers on the Bjerrum plot
   const runKpisForBjerrum = useStore((s) => s.runResult?.kpis);
   // catalogue (merged) = the flat NAME-LOOKUP pool (gating, metaByName);
@@ -1493,12 +1517,12 @@ export function ExploreWorkspace() {
           <Box style={{ flex: "0 0 45%", minHeight: 0, width: "100%", padding: 10,
             borderBottom: "1px solid var(--mantine-color-default-border)" }}>
             <CompoundBrowser selected={selected} onAdd={addAndRead} onRemove={removeComp}
-              caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} />
+              caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} onPredicted={addPredicted} />
           </Box>
         ) : (
           <>
             <LeftRail selected={selected} onAdd={addAndRead} onRemove={removeComp} caseComponents={caseList}
-              onEstimate={openEstimate} onInspect={openInspector} rail={catRail} title="CATALOGUE" setFirst={false} unlockLine={railLine} />
+              onEstimate={openEstimate} onInspect={openInspector} onPredicted={addPredicted} rail={catRail} title="CATALOGUE" setFirst={false} unlockLine={railLine} />
             <PanelResizeHandle panel={catRail} />
             {catRail.collapsed && <PanelReopenStrip panel={catRail} scent={`CATALOGUE · ${selected.length}`} />}
           </>
@@ -1574,7 +1598,7 @@ export function ExploreWorkspace() {
   if (selected.length === 0) {
     return (
       <Box ref={host.ref} style={{ position: "absolute", inset: 0, display: "flex", minHeight: 0 }}>
-        <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={railLine} />
+        <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} onPredicted={addPredicted} rail={rail} unlockLine={railLine} />
         <PanelResizeHandle panel={rail} />
         {rail.collapsed && <PanelReopenStrip panel={rail} scent={`SET · ${selected.length}`} />}
         <EstimateForm opened={estimateOpen} onClose={() => setEstimateOpen(false)} prefillName={estimatePrefill} />
@@ -1614,7 +1638,7 @@ export function ExploreWorkspace() {
 
   return (
     <Box ref={host.ref} style={{ position: "absolute", inset: 0, display: "flex", minHeight: 0 }}>
-      <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={railLine} />
+      <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} onPredicted={addPredicted} rail={rail} unlockLine={railLine} />
       <PanelResizeHandle panel={rail} />
       {rail.collapsed && <PanelReopenStrip panel={rail} scent={`SET · ${selected.length}`} />}
       <EstimateForm opened={estimateOpen} onClose={() => setEstimateOpen(false)} prefillName={estimatePrefill} />
@@ -2591,7 +2615,7 @@ export function ExploreWorkspace() {
  *  (see rule 1 in the contract's header) and the collapse chevron's tooltip is
  *  now derived from the same field that binds the key. */
 function LeftRail({
-  selected, onAdd, onRemove, vleContext = false, caseComponents, onEstimate, onInspect, rail, unlockLine,
+  selected, onAdd, onRemove, vleContext = false, caseComponents, onEstimate, onInspect, onPredicted, rail, unlockLine,
   title = "SET", setFirst = true,
 }: {
   selected: string[];
@@ -2601,6 +2625,7 @@ function LeftRail({
   caseComponents: ComponentMeta[];
   onEstimate: (name: string) => void;
   onInspect: (name: string) => void;
+  onPredicted: (name: string) => Promise<void>;
   rail: PanelHandle;
   unlockLine?: ReactNode;
   /** The rail's heading: `SET` on the surfaces (its subject is the set being
@@ -2651,7 +2676,7 @@ function LeftRail({
              catalogue.  See CompoundBrowser's prop doc -- the tab is reached
              from the catalogue with the set already chosen, and it used to
              re-present the whole tree with that set at the bottom. */}
-        <CompoundBrowser selected={selected} onAdd={onAdd} onRemove={onRemove} vleContext={vleContext} caseComponents={caseComponents} onEstimate={onEstimate} onInspect={onInspect} unlockLine={unlockLine} setFirst={setFirst} />
+        <CompoundBrowser selected={selected} onAdd={onAdd} onRemove={onRemove} vleContext={vleContext} caseComponents={caseComponents} onEstimate={onEstimate} onInspect={onInspect} onPredicted={onPredicted} unlockLine={unlockLine} setFirst={setFirst} />
       </Box>
     </Box>
   );

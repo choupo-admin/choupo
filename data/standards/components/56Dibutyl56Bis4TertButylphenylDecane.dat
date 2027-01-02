@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-dibutyl-5,6-bis(4-tert-butylphenyl)-decane  (C38H62)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        56Dibutyl56Bis4TertButylphenylDecane;
+formula     C38H62;
+CAS         85668-76-4;
+InChIKey    DMHYTJAITPRFFD-UHFFFAOYSA-N;
+MW          518.914;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1137.677 -0.86117776 0.00024923296);
+    Trange        (390.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8312927  0.00033491  0);
+    Trange        (390.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.719625;
+        B     5488.2783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.840926;
+        D     -0.0002629;
+        E     0;
+        Tmin  390.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.059690622;
+    B     0;
+    Tc    1153.85;
+    n     2.68709;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-168.758 3.8404 -0.00265892 7.298e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -412530.0;      // J/mol ideal-gas
+    s_298     1255.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 10; } { group CH2; count 12; } { group C; count 4; } { group ACH; count 8; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 10; } { group CH2; count 12; } { group C; count 4; } { group ACH; count 8; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 10; } { group CH2; count 12; } { group C; count 4; } { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-tert-butyl-4-[5,6-dibutyl-6-(4-tert-butylphenyl)decan-5-yl]benzene" "benzene, 1,1'-(1,1,2,2-tetrabutyl-1,2-ethanediyl)bis(4-(1,1-dimethylethyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=486000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

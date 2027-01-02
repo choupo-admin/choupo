@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(5-chlorobenzo[d]oxazol-2-yl)-7-(diethylamino)-2H-chromen-2-one  (C20H17ClN2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35ChlorobenzoDOxazol2Yl7Diethylamino2HChromen2One;
+formula     C20H17ClN2O3;
+InChIKey    CBNSBRVOBGWOBM-UHFFFAOYSA-N;
+MW          368.817;      // g/mol
+Tm          468.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1794931  0.00084021  0);
+    Trange        (468.1  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.949049;
+        D     0.0001314;
+        E     0;
+        Tmin  468.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.079486261;
+    B     0;
+    Tc    1153.85;
+    n     2.53917;
+    Tmin  468.1;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/je901049r"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

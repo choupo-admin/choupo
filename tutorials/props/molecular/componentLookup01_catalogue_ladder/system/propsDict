@@ -18,8 +18,8 @@
 
       c_name   ethanol          the catalogue record, by name
       c_cas    64-17-5          the SAME record, by CAS
-      c_lake   1Pentadecanol    only in the group-estimate lake: identity and
-                                UNIFAC groups, NO values, "not reviewed"
+      c_pred   1Pentadecanol    a record of predicted values: the card says how
+                                sure each one is, and prints none
       c_none   unobtainium      "I do not have this compound"
 
   The card lists which properties the record has and which it lacks; it never
@@ -31,6 +31,6 @@ operations
 (
     { name c_name; type componentLookup; component ethanol; }
     { name c_cas;  type componentLookup; component 64-17-5; }
-    { name c_lake; type componentLookup; component 1Pentadecanol; }
+    { name c_pred; type componentLookup; component 1Pentadecanol; }
     { name c_none; type componentLookup; component unobtainium; }
 );

@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-bromononadecane  (C19H39Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonadecylBromide;
+formula     C19H39Br;
+CAS         4434-66-6;
+InChIKey    GWESGLGUMMNXDU-UHFFFAOYSA-N;
+MW          347.425;      // g/mol
+Tc          817.29;      // K
+Pc          11.314;      // bar
+omega       0.8958;      // -
+Tb          656.78;      // K
+HvapTb      66276.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1435271  2133.3851  -141.193);
+    Trange        (200.0  676.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1207.5334 -1.012023 0.00032277769);
+    Trange        (200.0  656.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1148799  0.00120353  0);
+    Trange        (200.0  656.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.338167;
+        B     2297.3618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  656.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.702183;
+        D     -0.00086835;
+        E     0;
+        Tmin  200.0;
+        Tmax  656.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-73.979888 2.1352719 -0.0013265068 3.3196682e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413621.5;      // J/mol ideal gas
+    s_298     954.553;      // J/(mol K) absolute
+    vaporisation { dH_298 110421.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 18; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 18; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-bromanylnonadecane" "1-bromononadecane" "nonadecane, 1-bromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

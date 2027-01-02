@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[4,3-d]pyrimidine, 7-benzylamino-3-methyl-  (C13H13N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo43DPyrimidine7Benzylamino3Methyl;
+formula     C13H13N5;
+InChIKey    CHNKRFXXARCZRN-UHFFFAOYSA-N;
+MW          239.282;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9313271  0.00080512  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

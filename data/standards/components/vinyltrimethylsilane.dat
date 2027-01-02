@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyltrimethylsilane  (C5H12Si, CAS 754-05-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinyltrimethylsilane;
+formula     C5H12Si;
+CAS         754-05-2;
+InChIKey    GCSJLQSCSDMKTP-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          100.236;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2=CH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethenyl(trimethyl)silane" "silane, ethenyltrimethyl-" "trimethyl(vinyl)silane" "(trimethylsilyl)ethylene" "trimethylvinylsilane" "ethenyltrimethylsilane" "silane, trimethylvinyl-" "vinyl trimethylsilane" "ethenyl-trimethylsilane" "silane, trimethylvinyl- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

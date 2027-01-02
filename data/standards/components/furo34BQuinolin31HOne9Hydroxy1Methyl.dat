@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Furo[3,4-b]quinolin-3(1H)-one, 9-hydroxy-1-methyl-  (C12H9NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        furo34BQuinolin31HOne9Hydroxy1Methyl;
+formula     C12H9NO3;
+InChIKey    FDLVDEWGTJELIA-UHFFFAOYSA-N;
+MW          215.208;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4740701  0.00129048  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

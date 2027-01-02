@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[2,2-dimethyl-3-(3-oxidanylpropoxy)propoxy]propan-1-ol  (C11H24O4, CAS 52479-58-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        322Dimethyl33OxidanylpropoxyPropoxyPropan1Ol;
+formula     C11H24O4;
+CAS         52479-58-0;
+InChIKey    TXQSSRQPVYENEB-UHFFFAOYSA-N;
+MW          220.309;      // g/mol
+Tc          842.69;      // K
+Pc          22.568;      // bar
+omega       1.4693;      // -
+Tb          677.25;      // K
+HvapTb      76962.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.998 1.11624 -0.0005852 1.016e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group C; count 1; } { group OH; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group C; count 1; } { group OH_p; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group C; count 1; } { group OH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "poly(oxy(methyl-1,2-ethanediyl)), alpha,alpha'-(2,2-dimethyl-1,3-propanediyl)bis(omega-hydroxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -848020.0;      // J/mol ideal-gas
+    s_298     669.92;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-439060.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

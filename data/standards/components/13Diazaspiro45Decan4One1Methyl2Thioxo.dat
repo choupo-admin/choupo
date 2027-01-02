@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Diazaspiro[4.5]decan-4-one, 1-methyl-2-thioxo-  (C9H14N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        13Diazaspiro45Decan4One1Methyl2Thioxo;
+formula     C9H14N2OS;
+InChIKey    OANRQLIZUJBHSS-UHFFFAOYSA-N;
+MW          198.284;      // g/mol
+Tb          703.19;      // K
+HvapTb      70238.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1790928  2347.4151  -140.713);
+    Trange        (200.0  723.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3803041  0.0015356  0);
+    Trange        (200.0  703.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5722308;
+        D     -0.00072696;
+        E     0;
+        Tmin  200.0;
+        Tmax  703.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.879563 0.76979756 -0.00047534357 1.0750772e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

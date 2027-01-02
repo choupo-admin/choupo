@@ -52,8 +52,8 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     defines: [{ id: "process-reaction-curve", name: "Process reaction curve", terms: ["reaction curve", "reaction curves"] }],
     body: "A new shower in a hotel gives its secrets to a simple test.  Turn the tap a little, keep the hand still, and feel how long the water takes to change, how fast it changes, and how much.\n\n"
       + "The reactor is treated the same way.  It is a stirred vessel of 1 L in which A turns into B, with a jacket at 320 K.  The controller is off, and everything stands still.  Then the jacket is set 5 K hotter in one move, and nobody touches it again for 3000 s.  "
-      + "The record of the answer is called the process reaction curve.\n\nWhy must the controller be off?  A controller that is awake answers the test.  The record would then show the reactor and the controller together, and the reactor could no longer be read from it.\n\n"
-      + "The figure is such a record.  Take a ruler to the lower plot before reading on.  How much does the composition climb in the end?  How long does it hesitate before it starts?  How long does the climb itself take?  Nothing else is needed to tune the loop.  Example 1 gives one person's answers.",
+      + "The record of the answer is called the process reaction curve.\n\nWhy must the controller be off?  A controller that is awake answers the test.  The record would then show the reactor and the controller together, and a ruler could not tell them apart.\n\n"
+      + "The figure is such a record.  Take a ruler to the lower plot before reading on.  How much does the composition climb in the end?  How long does it hesitate before it starts?  How long does the climb itself take?  Nothing else is needed to tune the loop.  The curve starts smoothly, so several answers to the second question are equally good.  Example 1 gives one person's answers, and section 2 does better.",
     note: "In the engine: the record is the first step of tutorials/ctrl/ctrl17_step_reaction_curve, a dynamic run with the loop open.  The two substances are synthetic, made for exercises.",
     leadsTo: { tool: "tank-response", toolLabel: "The tank in time", stepTitle: "A tracer at constant volume: the first-order lag",
       body: "That section explains why a stirred tank climbs along an exponential, and why 63 % of the way marks its time." },
@@ -64,15 +64,15 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     defines: [{ id: "apparent-dead-time", name: "Apparent dead time", terms: ["apparent dead time"] }],
     body: "The three readings have names.  The gain K says how far the composition moves for each kelvin of the jacket.  The {@time-constant|time constant} τ says how long the climb takes.  The apparent dead time θ is the wait before the climb seems to begin.\n\n"
       + "The gain is easy, because both ends of the curve are flat.  The other two depend on where the climb begins, and there the curve is as smooth as a beach.  Ten people with ten rulers will point at ten places.\n\n"
-      + "The remedy is to read the curve where it is steep.  Mark the levels of 35.3 % and 85.3 % of the climb.  The curve crosses each of them at one sharp instant.  The two times then give τ and θ with the formula below, which is exact for a curve that waits and then climbs along one exponential.\n\n"
+      + "The remedy is to read the curve where it is steep.  Mark the levels of 35.3 % and 85.3 % of the climb.  The curve crosses each of them at one sharp instant.  The two times then give τ and θ with the formula below.  It is exact for a curve that waits and then climbs along one exponential.\n\n"
       + "A computer does it another way.  It draws the model with trial values of the three numbers, and changes them until the distance to all the points of the record is smallest.  In the figure the points are the record, the line is that fit, and the two circles are the crossings.  "
       + "Look at the start.  The model stands still and then leaves with a sharp corner, while the reactor starts gently.  Further up they cannot be told apart.  A model that is wrong only in its first minute is good enough for many controllers.",
     derivation: [
-      { step: "The model waits for θ and then climbs along an exponential.", eq: String.raw`\frac{y - y_0}{\Delta y} = 1 - \exp\left(-\frac{t - \theta}{\tau}\right)` },
-      { step: "Solved for the time of a level.  At 35.3 % the logarithm is 0.435 and at 85.3 % it is 1.917.", eq: String.raw`t_{35} = \theta + 0.435\,\tau \qquad t_{85} = \theta + 1.917\,\tau` },
-      { step: "The difference holds no θ, so it gives τ.  Put back into the first line, τ gives θ.", eq: String.raw`\tau = \frac{t_{85} - t_{35}}{1.482} \qquad \theta = t_{35} - 0.435\,\tau` },
+      { step: "The model stays at its first value until t = θ and then climbs along an exponential.", eq: String.raw`\frac{y - y_0}{\Delta y} = 1 - \exp\left(-\frac{t - \theta}{\tau}\right)` },
+      { step: "Solved for the time of a level.  At 35.3 % the logarithm is 0.4354 and at 85.3 % it is 1.9173.", eq: String.raw`t_{35} = \theta + 0.4354\,\tau \qquad t_{85} = \theta + 1.9173\,\tau` },
+      { step: "The difference holds no θ, so it gives τ.  Put back into the first line, τ gives θ.", eq: String.raw`\tau = \frac{t_{85} - t_{35}}{1.4819} \qquad \theta = t_{35} - 0.4354\,\tau` },
     ],
-    formula: String.raw`\begin{array}{l} K = \dfrac{\Delta y}{\Delta u} \\[2ex] \tau = 0.67\left(t_{85} - t_{35}\right) \\[1ex] \theta = 1.3\,t_{35} - 0.29\,t_{85} \end{array}`,
+    formula: String.raw`\begin{array}{l} K = \dfrac{\Delta y}{\Delta u} \\[2ex] \tau = \dfrac{t_{85} - t_{35}}{1.4819} \\[2ex] \theta = t_{35} - 0.4354\,\tau \end{array}`,
     where: [
       { sym: "K", means: "Gain of the process.", unit: "mol % B per K" },
       { sym: "y", means: "Measured variable, here the mole percentage of B in the reactor.", unit: "mol %" },
@@ -97,7 +97,7 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     formula: String.raw`\tau_T = \frac{n\,c_p}{U\!A + F\,c_p} \qquad \tau_x = \frac{n}{F}`,
     where: [
       { sym: "\\tau_T", means: "Lag of the temperature: heat held per kelvin over heat exchanged per kelvin.", unit: "s" },
-      { sym: "\\tau_x", means: "Lag of the composition: the residence time.", unit: "s" },
+      { sym: "\\tau_x", means: "Lag of the composition: the residence time, the pace at which the contents are renewed.", unit: "s" },
       { sym: "n", means: "Moles held by the reactor.", unit: "mol" },
       { sym: "c_p", means: "Molar heat capacity of the liquid.", unit: "J/(mol K)" },
       { sym: "U\\!A", means: "Heat transferred by the jacket per kelvin of difference.", unit: "W/K" },
@@ -113,7 +113,7 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
       + "After a time \\(\\tau_I\\) with a constant error the second action has moved the jacket as much as the first one did at once.  A short \\(\\tau_I\\) means an impatient controller.\n\n"
       + "Many recipes turn K, τ and θ into Kc and \\(\\tau_I\\).  The table of Example 4 has three famous ones: Ziegler and Nichols of 1942, Cohen and Coon of 1953, and internal model control (IMC) of 1986.  All three start from the same three numbers.  The first two divide by θ, so a plant with a short wait gets a strong controller.  "
       + "The third one needs a fourth number that no test can give: λ, the response time that the engineer wants for the closed loop.  Here λ is set equal to τ, which asks the loop to be no faster than the reactor by itself.\n\n"
-      + "The settings do not agree.  The first two are close to each other, and about eight times as strong as the third.  This is not a contradiction.  The rules were written for different wishes, and the next section names them.",
+      + "The settings do not agree.  The first two are close to each other, and about eight times as strong as the third.  This is not a contradiction.  The rules were written for different wishes, and the table names them.",
     formula: String.raw`\begin{array}{l} u = u_0 + K_c\left(e + \dfrac{1}{\tau_I}\displaystyle\int_0^t e\,\mathrm{d}t\right) \\[3ex] \text{Ziegler and Nichols:} \\ K_c = \dfrac{0.9\,\tau}{K\,\theta} \quad \tau_I = 3.33\,\theta \\[3ex] \text{Cohen and Coon:} \\ K_c = \dfrac{\tau}{K\,\theta}\left(0.9 + \dfrac{\theta}{12\,\tau}\right) \quad \tau_I = \theta\,\dfrac{30 + 3\,\theta/\tau}{9 + 20\,\theta/\tau} \\[3ex] \text{IMC:} \\ K_c = \dfrac{\tau + \theta/2}{K\left(\lambda + \theta/2\right)} \quad \tau_I = \tau + \dfrac{\theta}{2} \end{array}`,
     where: [
       { sym: "u", means: "Output of the controller, the jacket temperature.", unit: "K" },
@@ -132,8 +132,7 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "The closed loop answers",
     defines: [{ id: "quarter-decay", name: "Quarter decay", terms: ["quarter decay"] }],
-    body: "Before the rules are compared, it is fair to ask what each one was made for.\n\nZiegler and Nichols wanted a loop that recovers quickly from a disturbance.  They accepted some swinging, and aimed at quarter decay: each swing has a quarter of the height of the one before.  Cohen and Coon kept that aim and "
-      + "corrected the settings for plants in which the dead time is a large part of the whole.  IMC lets the engineer declare how fast the loop should be, and gives a smooth answer.\n\n"
+    body: "The table of Example 4 says what each one was made for.  The first two rules accept some swinging and aim at quarter decay: each swing has a quarter of the height of the one before.\n\n"
       + "The figure closes the loop with each.  In the first pair of plots, at time 0, the setpoint moves to the composition that the test reached, so the jacket has to end 5 K hotter.  In the second pair, at 1500 s, the feed becomes 5 K colder, and the controller has to repair it.  The control chooses which run is drawn strongly.\n\n"
       + "Look at the jacket first.  The two fast rules throw it far beyond its final value, and pull it back below its first one.  The reactor gets to its new composition in about 4 min and overshoots.  IMC moves the jacket once, by little more than the final 5 K, and takes about 12 min.\n\n"
       + "Then look at the colder feed.  This is the test that Ziegler and Nichols had in mind, and their loop repairs it almost at once.  With IMC the composition sags about four times as far and needs many minutes to come back.  Mind the scale: all of this happens within a few hundredths of a mol %.\n\n"
@@ -148,7 +147,7 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     body: "During the test the composition was known at once, at the reactor.  Weeks later an analyzer is installed at the end of a sample line.  The chemistry has not changed, and the old settings stay in the controller.\n\n"
       + "The line is modeled as five small stirred vessels in a row, 12 s each, 60 s together.  This is an approximation of a delay.  In a real pipe everything would arrive after 60 s.  Here a part arrives earlier and a part later.\n\n"
       + "The first plot shows what happens to the old Ziegler and Nichols settings after a tiny change of the setpoint, 0.01 mol %.  The composition overshoots, comes back, overshoots further.  Every swing is five to six times as large as the one before.  The curve ends where the reactor falls below 300 K, because the data of its substances end there.\n\n"
-      + "Why?  Each correction is based on news that is a minute old.  When the controller still heats, the reactor is already too hot.  At one frequency the late correction arrives exactly upside down and pushes the swing instead of stopping it.  If it also comes back larger than it left, the swing grows.  Example 6 computes both facts by hand.\n\n"
+      + "Why?  Each correction is based on news that is a minute old.  When the controller still heats, the reactor is already too hot.  At one frequency the late correction arrives exactly upside down and pushes the swing instead of stopping it.  If it also comes back larger than it left, the swing grows.  Example 6 computes both by hand.\n\n"
       + "The cure is simple.  Repeat the test and read the analyzer, not the reactor.  The gain K stays, because a line only delays.  The time constant hardly moves.  The line goes into θ, almost to the second.  The two rules that divide by θ then give a much calmer controller, IMC hardly changes, and the second plot shows that all three loops settle.",
     leadsTo: { tool: "bode", toolLabel: "Frequency response", stepTitle: "The open loop, and the two crossover frequencies",
       body: "That section turns \"upside down\" and \"larger than it left\" into two margins that can be read from a diagram." },
@@ -159,19 +158,19 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     defines: [{ id: "pseudorandom-binary-sequence", name: "Pseudorandom binary sequence", terms: ["pseudorandom binary sequence", "pseudorandom sequence"] }],
     body: "The step moved the product by almost a third of its value and kept it there for most of an hour.  A plant that sells its product will not like that.  Is there a test that stays close to the normal state?\n\n"
       + "Tap a wall in many places and listen: each tap is weak, and together they tell where the beam is.  The jacket is moved up and down by 2.5 K in a fixed, irregular pattern called a pseudorandom binary sequence.  It looks like the toss of a coin every 30 s.  In fact it is a list of 127 moves that repeats, with as many ups as downs, except for one.\n\n"
-      + "The record in the first plot looks like noise.  The answer of the plant is found by a question asked many times: how high was the composition, on average, one move after an up, compared with one move after a down?  And two moves after?  And three?  The ups and downs of all the other moves cancel in the average, because the list is irregular.  "
+      + "The record in the first plot looks like noise.  The answer of the plant is found by a question asked many times: how high was the composition, on average, one move after an up, compared with one move after a down?  And two moves after?  And three?  The ups and downs of all the other moves cancel in the average.  The list was built for this: shifted by any number of moves, it agrees with itself in half of the places and disagrees in the other half, but for one.  "
       + "What is left is the effect of a single pulse, seen with a growing delay.  Added up, these effects give the answer to a step.\n\nThis average is statistics computed for this chapter from the engine's record.  It is not a function of the engine.  The example does it by hand with a list of only seven moves.\n\n"
       + "In the second plot the points come from the pulses and the lines from two steps.  The points lie almost on the line of a very small step, 1 K.  The step of 5 K lies higher.  The pulses read the plant where it normally works, and the large step reads it on the way to a hotter place.  Section 9 returns to that.",
-    formula: String.raw`\begin{array}{l} c_k = \dfrac{1}{N}\displaystyle\sum_{i=1}^{N} s_i\, y_{i+k} \\[3ex] h_k = \dfrac{N}{N+1}\,\dfrac{c_k - c_\infty}{a} \qquad K = \displaystyle\sum_k h_k \end{array}`,
+    formula: String.raw`\begin{array}{l} c_k = \dfrac{1}{N}\displaystyle\sum_{i=1}^{N} s_i\, y_{i+k} \\[3ex] h_k = \dfrac{N}{N+1}\,\dfrac{c_k - \bar c}{a} \\[3ex] K = \displaystyle\sum_k h_k \end{array}`,
     where: [
       { sym: "c_k", means: "Mean of the product of sign and composition, the composition read k moves later.", unit: "mol %" },
       { sym: "N", means: "Number of moves in the list, 127." },
       { sym: "s_i", means: "Sign of move number i, +1 for up and −1 for down." },
       { sym: "y_{i+k}", means: "Composition at the end of move i + k; the list repeats, so after the last move comes the first.", unit: "mol %" },
       { sym: "h_k", means: "Rise of the composition k moves after a pulse of 1 K that lasted one move.", unit: "mol % per K" },
-      { sym: "c_\\infty", means: "Value of c for large k, where the answer to the pulse has died.", unit: "mol %" },
-      { sym: "a", means: "Height of a move above or below the mean.", unit: "K" },
-      { sym: "K", means: "Gain of the process.", unit: "mol % per K" },
+      { sym: "\\bar c", means: "Mean of c over the second half of the list, k from 63 to 126: the answer to the pulse has died there, and the list has not begun again.", unit: "mol %" },
+      { sym: "a", means: "Height of a move above or below 320 K, the middle value.", unit: "K" },
+      { sym: "K", means: "Gain of the process, summed over the first half, k from 0 to 62.", unit: "mol % per K" },
     ],
   },
   {
@@ -190,7 +189,7 @@ export const PLANT_TEST_STEPS: readonly LessonStep[] = [
     body: "The three numbers were read between 320 and 325 K.  Do they hold elsewhere?\n\nThe first plot shows the composition at which the reactor comes to rest for several jacket temperatures.  The gain is the slope of the straight line from the starting point to the end of the step.  The curve bends upward, because a rate grows faster and faster with temperature, after {@arrhenius-law|Arrhenius}.  "
       + "A larger step therefore reads a larger gain.  A test is never about a plant.  It is about a plant between two states.\n\nNow the reactor is moved for good to a jacket of 340 K, and the controller keeps the settings that Ziegler and Nichols gave for 320 K.  The second plot shows the same small change of the setpoint, 0.2 mol %, at both states.  At the hotter one a kelvin of jacket "
       + "does more than twice as much, so the same controller acts more than twice as strongly.  The overshoot grows and one more swing can be seen.  It still settles, because the only delay of this reactor is a hidden lag.  With the analyzer line of section 6 there would be almost nothing to spare, as Example 9 shows.\n\n"
-      + "The habit to take away: write the state and the step beside the three numbers, and test again when the plant moves to another state.  If one set of settings must serve several states, use the largest gain K that was found, since a large K gives a gentle controller.",
+      + "The habit to take away: write the state and the step beside the three numbers, and test again when the plant moves to another state.  If one set of settings must serve several states, work out the settings for each of them, take the gentlest, and check the loop at every state.  A larger K asks for a gentler controller, and so does a longer θ.",
   },
 ];
 
@@ -223,7 +222,7 @@ export function plantTestQuiz(): QuizQuestion[] {
     { id: "plant-test-rules", steps: [4, 5], origins: ["engine", "page"],
       q: `From one test the three rules give gains of ${f(SETTINGS.zn.Kc, 0)}, ${f(SETTINGS.cc.Kc, 0)} and ${f(SETTINGS.imc.Kc, 1)} K per mol %. What does that say?`,
       options: ["two of them must be wrong", "the test was poor", "the average of the three should be used", "they serve different aims, and the engineer has to choose"], correct: 3,
-      feedback: `The first two aim at a fast recovery and accept swings.  IMC gives the response time that was asked for.  On this reactor the first one overshoots by ${f(zn.overshoot, 0)} % while IMC leaves ${f(imc.iaeAfter! / zn.iaeAfter!, 0)} times as much error after the disturbance.`,
+      feedback: `The first two aim at a fast recovery and accept swings.  IMC gives the response time that was asked for.  On this reactor the first one overshoots by ${f(zn.overshoot, 0)} % while IMC leaves ${f(imc.iaeAfter! / zn.iaeAfter!, 0)} times as much error after the disturbance, ${f(imc.iaeAfter!, 2)} against ${f(zn.iaeAfter!, 2)} mol % s.`,
       hint: "Section 5 begins with what each rule was made for.", hintStep: 5 },
     { id: "plant-test-analyzer", steps: [6], origins: ["engine", "page"],
       q: "A loop tuned at the reactor starts to swing when an analyzer with a sample line is installed. Which number of the model has changed?",

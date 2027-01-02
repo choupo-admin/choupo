@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n,n-bis(acetoxyethyl)acetamide  (C10H17NO5, CAS 5338-18-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisAcetoxyethylAcetamide;
+formula     C10H17NO5;
+CAS         5338-18-1;
+InChIKey    JIPCOUYOBWRZJJ-UHFFFAOYSA-N;
+MW          231.248;      // g/mol
+Tc          792.44;      // K
+Pc          22.525;      // bar
+omega       0.9975;      // -
+Tb          611.15;      // K
+HvapTb      61457.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (41.284 0.94016 -0.0004249 2.196e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CdO; count 1; } { group COO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-acetyloxyethyl(ethanoyl)amino]ethyl ethanoate" "2,2'-(acetylimino)diethyl diacetate" "acetamide, n,n-bis(2-(acetyloxy)ethyl)-" "n,n-bis(2-hydroxyethyl)acetamide diacetate" "acetamide,n-bis[2-(acetyloxy)ethyl]-" "acetamide, n,n-bis[2-(acetyloxy)ethyl]-" "acetamide,n-bis(2-hydroxyethyl)-, diacetate" "acetamide,n-bis(2-hydroxyethyl)-, diacetate (ester)" "2-[acetyl(2-acetyloxyethyl)amino]ethyl acetate" "acetamide, n,n-bis(2-hydroxyethyl)-, diacetate (ester)" "acetamide, n,n-bis(2-hydroxyethyl)-, diacetate (ester) (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -929340.0;      // J/mol ideal-gas
+    s_298     690.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-605560.0"; }
+}

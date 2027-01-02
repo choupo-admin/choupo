@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnarizine  (C26H28N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cinnarizine;
+formula     C26H28N2;
+CAS         298-57-7;
+InChIKey    DERZBLKQOCDDDZ-JLHYYAGUSA-N;
+MW          368.524;      // g/mol
+Tm          394.54;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6033632  0.00180642  0);
+    Trange        (394.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.095297;
+        B     4567.5864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  394.5;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9890316;
+        D     0.00017933;
+        E     0;
+        Tmin  394.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.07166798;
+    B     0;
+    Tc    1153.85;
+    n     2.28866;
+    Tmin  394.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-221.009 2.6786 -0.0020256 5.94e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   463600.0;      // J/mol ideal-gas
+    s_298     837.57;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH=CH; count 1; } { group ACH; count 15; } { group AC; count 2; } { group ACCH; count 1; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 1; } { group ACH; count 15; } { group AC; count 2; } { group ACCH; count 1; } { group CH2N; count 2; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH; count 2; } { group CH2_ring; count 4; } { group dCH_ring; count 15; } { group dC_ring; count 3; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(diphenylmethyl)-4-[(e)-3-phenylprop-2-enyl]piperazine" "dimitronal" "stutgin" "dimitron" "folcodal" "midronal" "mitronal" "stutgeron" "glanil" "labyrin" "lazeta" "marisan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2014.01.041 doi:10.1021/acs.jced.5b00075"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00075"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=860970.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

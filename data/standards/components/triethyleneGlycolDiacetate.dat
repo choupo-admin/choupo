@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylene glycol diacetate  (C10H18O6, CAS 111-21-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethyleneGlycolDiacetate;
+formula     C10H18O6;
+CAS         111-21-7;
+InChIKey    OVOUKWFJRHALDD-UHFFFAOYSA-N;
+MW          234.248;      // g/mol
+Tc          763.59;      // K
+Pc          20.624;      // bar
+omega       0.9508;      // -
+Tb          589.68;      // K
+HvapTb      57488.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (95.616 0.71784 -0.000109 -1.16e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH3COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH3COO; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 6; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-acetyloxyethoxy)ethoxy]ethyl ethanoate" "triethylene glycol, diacetate" "tdac" "triglycol diacetate" "triglycol, diacetate" "acetic acid, triethylene glycol diester" "2,2'-(ethylenedioxy)di(ethyl acetate)" "ethanol, 2,2'-[1,2-ethanediylbis(oxy)]bis-, diacetate" "ethanol, 2,2'-ethylenedioxydi-, diacetate" "2-[2-(2-acetyloxyethoxy)ethoxy]ethyl acetate" "ethane-1,2-diylbis(oxyethane-2,1-diyl) diacetate" "2,2'-(ethane-1,2-diylbis(oxy))bisethyl diacetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1148730.0;      // J/mol ideal-gas
+    s_298     670.64;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-797420.0"; }
+}

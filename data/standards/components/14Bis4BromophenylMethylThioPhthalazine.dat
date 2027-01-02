@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis[[(4-bromophenyl)methyl]thio]phthalazine  (C22H16Br2N2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis4BromophenylMethylThioPhthalazine;
+formula     C22H16Br2N2S2;
+InChIKey    GEIQAERCPTVFEM-UHFFFAOYSA-N;
+MW          532.312;      // g/mol
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.666094;
+        B     4524.7119;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  550.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

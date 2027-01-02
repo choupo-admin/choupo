@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-4-ethylheptane  (C10H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        heptane4Ethyl3Methyl;
+formula     C10H22;
+CAS         52896-89-6;
+InChIKey    BTGGSWBKRYMHQK-UHFFFAOYSA-N;
+MW          142.286;      // g/mol
+Tc          598.27;      // K
+Pc          21.394;      // bar
+omega       0.4354;      // -
+Tb          428.29;      // K
+HvapTb      39037.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8854164  1354.0427  -79.2779);
+    Trange        (200.0  448.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1035.4589 -1.123217 0.00046946197);
+    Trange        (200.0  428.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2670482  0.00155648  0);
+    Trange        (200.0  428.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.951399;
+        B     1099.3314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  428.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5829908;
+        D     -0.00189301;
+        E     0;
+        Tmin  200.0;
+        Tmax  428.3;
+    }
+}
+surfaceTension
+{
+    A     0.057911936;
+    B     0;
+    Tc    658.90;
+    n     1.52632;
+    Tmin  200.0;
+    Tmax  428.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.564044 1.1232726 -0.00069845644 1.7712698e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256180.0;      // J/mol ideal gas
+    s_298     521.962;      // J/(mol K) absolute
+    vaporisation { dH_298 48102.9; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-ethyl-3-methyl-heptane" "4-ethyl-3-methylheptane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1S)-(1,1'-binaphthalene)-2,2'-diyl bis(2,2-dimethylpropanoate)  (C30H30O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1S11Binaphthalene22DiylBis22Dimethylpropanoate;
+formula     C30H30O4;
+InChIKey    NZHLGJUQMFMENQ-UHFFFAOYSA-N;
+MW          454.566;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6102214  0.00024857  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.068792672;
+    B     0;
+    Tc    1153.85;
+    n     2.38352;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

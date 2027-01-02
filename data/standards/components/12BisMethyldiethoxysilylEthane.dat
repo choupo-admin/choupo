@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-bis(methyldiethoxysilyl)ethane  (C12H30O4Si2, CAS 18043-74-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12BisMethyldiethoxysilylEthane;
+formula     C12H30O4Si2;
+CAS         18043-74-8;
+InChIKey    HITBDIPWYKTHIH-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          294.538;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH2O; count 4; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 6; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[diethoxy(methyl)silyl]ethyl-diethoxy-methyl-silane" "4,7-diethoxy-4,7-dimethyl-3,8-dioxa-4,7-disiladecane" "2-[diethoxy(methyl)silyl]ethyl-diethoxy-methylsilane" "3,8-dioxa-4,7-disiladecane,4,7-diethoxy-4,7-dimethyl-" "1,2-bis(methyldiethoxysilyl)ethane;1,2-bis[diethoxy(methyl)silyl]ethane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

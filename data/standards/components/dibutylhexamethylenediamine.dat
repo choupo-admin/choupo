@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibutylhexamethylenediamine  (C14H32N2, CAS 4835-11-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylhexamethylenediamine;
+formula     C14H32N2;
+CAS         4835-11-4;
+InChIKey    VZRUGPJUVWRHKM-UHFFFAOYSA-N;
+MW          228.424;      // g/mol
+Tc          786.72;      // K
+Pc          15.549;      // bar
+omega       0.9507;      // -
+Tb          620.26;      // K
+HvapTb      59630.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.258 1.48624 -0.000835 1.764e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n'-dibutylhexane-1,6-diamine" "n,n'-dibutyl-1,6-hexanediamine" "1,6-hexanediamine, n,n'-dibutyl-" "1,6-n,n'-dibutylhexanediamine" "n,n'-dibutylhexamethylenediamine" "hexamethylenediamine, n,n'-dibutyl-" "n,n'-di-n-butyl-1,6-hexanediamine" "1,6-hexanediamine, n1,n6-dibutyl-" "n,n'-di-n-butyl hexa methylene diamine" "butyl[6-(butylamino)hexyl]amine" "n,n inverted exclamation mark -dibutylhexanediamine" "n,n inverted exclamation marka-dibutyl-1,6-hexanediamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -225350.0;      // J/mol ideal-gas
+    s_298     782.66;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=245780.0"; }
+}

@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromovaleric acid  (C5H9BrO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3BromovalericAcid;
+formula     C5H9BrO2;
+InChIKey    IBNHMAVJUSHLBQ-UHFFFAOYSA-N;
+MW          181.029;      // g/mol
+Tc          712.60;      // K
+Pc          42.607;      // bar
+omega       0.7391;      // -
+Tb          508.27;      // K
+HvapTb      57087.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9797295  2143.4025  -77.3452);
+    Trange        (320.0  528.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1839.9337 -1.4152964 0.00042543443);
+    Trange        (320.0  508.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.926205  0.00181385  0);
+    Trange        (320.0  508.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.851748;
+        B     2417.2495;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  508.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8221516;
+        D     -0.00095737;
+        E     0;
+        Tmin  320.0;
+        Tmax  508.3;
+    }
+}
+surfaceTension
+{
+    A     0.053266099;
+    B     0;
+    Tc    781.95;
+    n     0.955934;
+    Tmin  320.0;
+    Tmax  508.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.3466921 0.5589934 -0.0003483719 8.4079108e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -476804.5;      // J/mol ideal gas
+    s_298     456.028;      // J/(mol K) absolute
+    vaporisation { dH_298 73597.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

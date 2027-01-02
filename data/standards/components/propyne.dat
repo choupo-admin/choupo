@@ -90,10 +90,51 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH_C; count 1; } );   // derived from structure CC#C by bin/curate/unifac_groups.py
     joback ( { group CH3; count 1; } { group yneCH; count 1; } { group yneC; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CHtripleC; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
+
+InChIKey    MWWATHDPGQKSAR-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.330683;
+        B     718.5;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  249.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -0.9944494;
+        D     -0.00376813;
+        E     0;
+        Tmin  200.0;
+        Tmax  249.2;
+    }
+}
+surfaceTension
+{
+    A     0.18289079;
+    B     0;
+    Tc    414.12;
+    n     2.33156;
+    Tmin  200.0;
+    Tmax  249.2;
 }
 
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

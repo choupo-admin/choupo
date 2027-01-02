@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentachlorophenol  (C6HCl5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentachlorophenol;
+formula     C6HCl5O;
+CAS         87-86-5;
+InChIKey    IZUPBVBPLAPZRR-UHFFFAOYSA-N;
+MW          266.323;      // g/mol
+Tc          861.17;      // K
+Pc          41.144;      // bar
+omega       0.7321;      // -
+Tb          615.11;      // K
+HvapTb      56817.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1485875  2188.187  -86.933);
+    Trange        (470.0  635.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.983115;
+        D     -0.0006527;
+        E     0;
+        Tmin  470.0;
+        Tmax  615.1;
+    }
+}
+surfaceTension
+{
+    A     0.057435122;
+    B     0;
+    Tc    946.33;
+    n     1.07958;
+    Tmin  470.0;
+    Tmax  615.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (66.682409 0.57859997 -0.00057402399 2.139321e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -232530.0;      // J/mol ideal-gas
+    s_298     452.18;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACOH; count 1; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACOH; count 1; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dC_ring; count 6; } { group Cl; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(chloranyl)phenol" "chlorophen" "lauxtol" "pentachlorophenate" "phenol, pentachloro-" "dowicide 7" "permite" "2,3,4,5,6-pentachlorophenol" "fungifen" "liroprem" "penchlorol" "pentacon" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-140740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

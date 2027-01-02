@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octadecanoic acid, 9,10,12,13-tetrabromo-, methyl ester  (C19H34Br4O2, CAS 62080-86-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        octadecanoicAcid9101213TetrabromoMethylEster;
+formula     C19H34Br4O2;
+CAS         62080-86-8;
+InChIKey    SPUDSROCBBPFEH-UHFFFAOYSA-N;
+MW          614.095;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (37.062 1.93044 -0.0012136 2.922e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 4; } { group CH2COO; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 4; } { group CH2COO; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 12; } { group CH; count 4; } { group Br; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 9,10,12,13-tetrakis(bromanyl)octadecanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -668570.0;      // J/mol ideal-gas
+    s_298     1113.45;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-153750.0"; }
+}

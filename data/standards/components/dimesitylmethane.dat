@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimesitylmethane  (C19H24, CAS 733-07-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimesitylmethane;
+formula     C19H24;
+CAS         733-07-3;
+InChIKey    ZQYQPPLKPFBKLD-UHFFFAOYSA-N;
+MW          252.401;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.601 1.29412 -0.00066996 1.165e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 6; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 6; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,5-trimethyl-2-[(2,4,6-trimethylphenyl)methyl]benzene" "1,1'-methylenebis(2,4,6-trimethylbenzene)" "benzene, 1,1'-methylenebis[2,4,6-trimethyl-" "benzene,1'-methylenebis[2,4,6-trimethyl-" "benzene,1,3,5-trimethyl-2-[(2,4,6-trimethylphenyl)methyl]-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -31250.0;      // J/mol ideal-gas
+    s_298     646.23;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=276140.0"; }
+}

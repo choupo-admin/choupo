@@ -16,8 +16,8 @@
   The plant room of the ultrafiltration chapter (C702 slice S4): the same
   operation at the scale of the industrial problem, 1000 L of polymer and
   salt, concentrated to C* and then washed at constant volume.  Inputs, the
-  report's route beside the total-time optimum, five figures, the cost sheet
-  and problems 5 to 11.
+  report's route beside the total-time optimum, four figures of the run, the
+  decision (UfDecision.tsx), the cost sheet and problems 5 to 12.
 
   THE ENGINE'S SIDE is one run of one case (diafilter05, C709): a vessel that
   concentrates and then washes when its recipe turns the water on.  The times,
@@ -34,17 +34,18 @@ import { useUfBenchRun } from "./useUfBenchRun.js";
 import { ENGINE_PLANT, engineTimes, type EnginePlantRun, type EnginePoint } from "./ufPlantEngine.js";
 import { RECORDED_INPUTS, declaredArea, threeInstants, useUfPlantEngine, type LiveInputs } from "./ufPlantLive.js";
 import type { EngineRun } from "../originKinds.js";
+import { DecisionSection } from "./UfDecision.js";
 import { PALETTE, Plot, CARD, type Problem, type Series } from "./UfBench.js";
-import { RUN, cgOverE, declaredCg, declaredK, plateauPoints, totalTimeFactor, type UfRun } from "./ufBenchModel.js";
+import { RUN, cgOverE, declaredCg, declaredK, permeanceThroughOrigin, plateauPoints, totalTimeFactor, type UfRun } from "./ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, timesAtArea, totalTimeAtArea,
+  carriedOptimum, plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, timesAtArea, totalTimeAtArea,
   type CdReading, type CostInputs, type CostPart, type PlantInputs,
 } from "./ufPlantModel.js";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
-const g3 = sig(3), g4 = sig(4), g5 = sig(5);
+const g2 = sig(2), g3 = sig(3), g4 = sig(4), g5 = sig(5);
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
 const READINGS: { value: CdReading; label: string }[] = [
@@ -75,10 +76,11 @@ function usePlantState(run: ReturnType<typeof useUfBenchRun>) {
     && plantDiavolumes(hand) > 1 && (reading !== "typed" || (typedN > PROTOCOL.C0_gL && typedN < cg * 0.97));
   // C_D by the chosen reading and the area by the report's hand design: DECLARED ARITHMETIC (the engine is then run there).
   const CD = valid ? Math.min(chooseCD(reading, hand, typedN, run.run), cg * 0.97) : NaN;
+  const [costVals, setCostVals] = useState<Record<string, number | string>>({});
   const li: LiveInputs | null = valid && CD > PROTOCOL.C0_gL
     ? { CD_gL: CD, csf_ppm: sf, Rs: rs, sievePEG: sp, area_m2: declaredArea(CD, sf, h) } : null;
   const eng = useUfPlantEngine(li);
-  return { csf, setCsf, sf, Rs, setRs, rs, Sp, setSp, sp, H, setH, h, reading, setReading, typed, setTyped, typedN, cg, hand, valid, CD, li, eng, run };
+  return { csf, setCsf, sf, Rs, setRs, rs, Sp, setSp, sp, H, setH, h, reading, setReading, typed, setTyped, typedN, cg, hand, valid, CD, li, eng, run, costVals, setCostVals };
 }
 type PlantState = ReturnType<typeof usePlantState>;
 
@@ -104,11 +106,6 @@ function PlantSection({ st }: { st: PlantState }): JSX.Element {
   const T = e ? { t_conc_h: e.t_conc_s / 3600, t_DF_h: e.t_DF_s / 3600, t_total_h: (e.t_conc_s + e.t_DF_s) / 3600 } : null;
   const prof = useMemo(() => (e && li ? plantProfile({ ...hand, V0_L: e.points[0]!.V_L, C0_gL: e.points[0]!.C_gL, cs0_ppm: e.points[0]!.cs_ppm }, li.CD_gL, li.area_m2, run.run) : null),
     [e, li, st.hand, run.run]);
-  const curve = useMemo(() => {
-    if (!li) return null;
-    const lo = Math.max(PROTOCOL.C0_gL * 1.05, 2), hi = cg * 0.9;
-    return Array.from({ length: 70 }, (_, i) => { const C = lo + ((hi - lo) * i) / 69; return { x: C, y: totalTimeAtArea(hand, C, li.area_m2, run.run) }; });
-  }, [li, st.hand, cg, run.run]);
   const tEnd = T ? Math.max(T.t_total_h, prof?.[prof.length - 1]?.t_h ?? 0) * 1.02 : 1;
   const Cs = valid ? chooseCD("total", hand, 0, run.run) : NaN;
   return (
@@ -168,12 +165,6 @@ function PlantSection({ st }: { st: PlantState }): JSX.Element {
                 pts: Array.from({ length: 41 }, (_, j) => { const n = (Math.max(e.diavolumes, 1) * 1.2 * j) / 40; return { x: n, y: saltAfter(e.points.find((p) => p.stage === "DF")!.cs_ppm, hand.Rs, n) }; }) },
               { key: "target", label: `target ${g3(hand.csf_ppm)} ppm`, color: "var(--mantine-color-text)", line: true, dash: true, pts: [{ x: 0, y: hand.csf_ppm }, { x: Math.max(e.diavolumes, 1) * 1.2, y: hand.csf_ppm }] },
             ]} vlines={[{ x: e.diavolumes, label: `N = ${g3(e.diavolumes)} (engine)`, color: PALETTE[5]!, dash: true }]} />
-          {curve && (
-            <Plot id="plant-total-time" xlabel="C_D, g/L" ylabel="total time at the area sized, h (hand check)" xr={[curve[0]!.x, curve[69]!.x]}
-              yr={[0, Math.min(Math.max(...curve.map((p) => p.y)), 3 * Math.min(...curve.map((p) => p.y)))]}
-              series={[{ key: "T", label: "t total, hand check (no engine run)", color: PALETTE[0]!, line: true, dash: true, pts: curve }]}
-              vlines={[{ x: Cs, label: `C* = ${g3(Cs)}`, color: PALETTE[1]!, dash: true }, { x: cgOverE(cg), label: `c_g/e = ${g3(cgOverE(cg))}`, color: PALETTE[4]!, dash: true }]} />
-          )}
         </SimpleGrid>
       )}
       {valid && Number.isFinite(Cs) && (
@@ -294,6 +285,16 @@ const COST_FIELDS: { part: string; key: CostKey; label: string; unit: string; st
   { part: "labour", key: "cycles_perYr", label: "cycles per year", unit: "", step: 10 },
 ];
 
+/** What the reader has typed in the sheet; a factor not typed is NaN. */
+function costInputsOf(vals: Readonly<Record<string, number | string>>): CostInputs {
+  const c: CostInputs = { ...BLANK_COST };
+  for (const f of COST_FIELDS) {
+    const v = vals[f.key];
+    (c as unknown as Record<string, number>)[f.key] = v === undefined || v === "" ? NaN : Number(v);
+  }
+  return c;
+}
+
 function CostSection({ st }: { st: PlantState }): JSX.Element {
   const e = st.eng.run, li = st.eng.inputs;
   const base = li ? plantPlan(st.hand, li.CD_gL, st.run.run) : null;
@@ -305,12 +306,7 @@ function CostSection({ st }: { st: PlantState }): JSX.Element {
     water_L: e ? e.V_DF_L : NaN,
     m_g: e ? e.points[0]!.C_gL * e.points[0]!.V_L : NaN,
   };
-  const [vals, setVals] = useState<Record<string, number | string>>({});
-  const c: CostInputs = { ...BLANK_COST };
-  for (const f of COST_FIELDS) {
-    const v = vals[f.key];
-    (c as unknown as Record<string, number>)[f.key] = v === undefined || v === "" ? NaN : Number(v);
-  }
+  const vals = st.costVals, setVals = st.setCostVals, c = costInputsOf(vals);
   const sheet = costSheet(plan, c);
   const parts: CostPart[] = ["equipment", "membranes", "energy", "water", "labour"];
   return (
@@ -346,12 +342,13 @@ function CostSection({ st }: { st: PlantState }): JSX.Element {
           ? `Equipment and membranes cost the same per year at A = ${g3(sheet.crossover_m2)} m²; below it the equipment costs more than the membranes, above it the membranes cost more.`
           : "The crossover area needs the four equipment factors and the two membrane factors, with n below 1."}
         {Number.isFinite(sheet.pumpPower_kW) ? `  Pump power ${g3(sheet.pumpPower_kW)} kW, ${g3(sheet.energy_kWh_cycle)} kWh per cycle.` : ""}
+        {sheet.perKg !== null ? "  The figure of the section before this one now shows the cost per kilogram against C_D." : ""}
       </Text>
     </Stack>
   );
 }
 
-// ---- 3. problems 5 to 11 ----------------------------------------------------------------------
+// ---- 3. problems 5 to 12 ----------------------------------------------------------------------
 
 export function ufPlantProblems(run: UfRun = RUN): Problem[] {
   const base = defaultInputs(run), report: PlantInputs = { ...base, Rs: 0 };
@@ -362,8 +359,12 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
   const I = totalTimeFactor(cg, 0, report.C0_gL, CdE);
   const shortcut = meanFluxConcentrationTime(report, CdE, pE.A_req_m2, run);
   const sens = sensitivityToRs(report, WHAT_IF_RS, run);
+  const carried = sens.filter((r) => r.Rs > 0).map((r) => ({ Rs: r.Rs, A: r.A_total_m2, o: carriedOptimum({ ...report, Rs: r.Rs }, run) }));
   const lossN = polymerLoss(0.99, pE.VCF, N0);
   const tested = plateauPoints(run).map((p) => p.C);
+  // half the cross-flow velocity: k goes as v^b, b declared for the two regimes of a channel
+  const slow = [{ b: 1 / 3, name: "1/3, laminar flow" }, { b: 0.8, name: "0.8, turbulent flow" }].map((r) => ({ ...r, k: k * 0.5 ** r.b, A: pE.A_req_m2 * 2 ** r.b, h: (PROTOCOL.budget_h * 2 ** r.b) / (1 + PROTOCOL.margin) }));
+  const Lp = permeanceThroughOrigin(run).Lp;
   return [
     { n: 5, title: "Diavolumes from 1000 to 20 ppm",
       statement: `The salt of the ${PROTOCOL.V0_L} L batch must fall from ${PROTOCOL.cs0_ppm} to ${PROTOCOL.csf_ppm} ppm by washing at constant volume.  How many diavolumes at the measured rejection, and at R_s = 0.2?  Draw the washout curve.`,
@@ -391,12 +392,15 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       ],
       error: "Adding the stage times at two different areas." },
     { n: 8, title: "Sensitivity of the area to the salt rejection",
-      statement: "Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6 and say how much of the change is the washing and how much the optimum moving.",
+      statement: `Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6, with ${PROTOCOL.cs0_ppm} ppm of salt when the washing begins, as the protocol assumes.  Say how much of the change is the washing and how much the optimum moving.  Then drop the assumption: a membrane that holds salt back also concentrates it in the first stage.  What does that do to the area?`,
       lines: [
         ...sens.map((r) => `R_s = ${g3(r.Rs)}: N = ${g3(r.N)}, C* = ${g3(r.Cstar)} g/L, area ${g3(r.A_total_m2)} m² at C*, ${g3(r.A_cgE_m2)} m² at c_g/e.`),
         "The washing term of the area grows with N because each diavolume adds time to the same area (at a fixed C_D it is M N / (C_D J t_b), whatever the duration of the concentration; the washing is the shorter stage in the base case); C* rises with N toward c_g/e, which is the second effect: split the change as [A(N2, C1) - A(N1, C1)] + [A(N2, C2) - A(N2, C1)], the first term at the old transition concentration and the second the effect of re-optimizing (not positive if C1 stays admissible and the optimum is global).  At a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
+        "Without the assumption: the salt balance of the first stage is d(c_s V) = (1 - R_s) c_s dV, so the washing begins at c_s0 (C_D/C_0)^R_s and N = [ln(c_s0/c_sf) + R_s ln(C_D/C_0)]/(1 - R_s).  N now grows with C_D, and the optimum moves back to a lower concentration.",
+        ...carried.map((r) => `R_s = ${g3(r.Rs)}: the washing begins at ${g3(r.o.cs_ppm)} ppm, N = ${g3(r.o.N)}, C* = ${g3(r.o.CD)} g/L, area ${g3(r.o.A_m2)} m², ${g3((r.o.A_m2 / r.A - 1) * 100)} % more than with the assumption.`),
+        `The assumption is good for the membrane of the case, whose rejection is ${g3(meanSaltRejection(run) * 100)} %: there the same correction is ${g3((carriedOptimum(base, run).A_m2 / plantPlan(base, chooseCD("total", base, 0, run), run).A_req_m2 - 1) * 100)} % of the area.  The engine's run makes no such assumption, because it follows the salt through both stages.`,
       ],
-      error: "Holding C_D fixed while R_s changes: the optimum is a function of N." },
+      error: "Holding C_D fixed while R_s changes, or counting the washing from the salt of the feed when the membrane has already concentrated it." },
     { n: 9, title: "Polymer lost if its rejection were 0.99",
       statement: "The protocol assumes the polymer is fully retained.  What fraction of it passes to the permeate over the whole operation if R were 0.99?",
       lines: [
@@ -424,6 +428,17 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
         `Of these, the fixed k moves the area most: the area of Problem 6 is inversely proportional to k, so a coefficient lower by a fifth asks for ${g3((1 / 0.8 - 1) * 100)} % more area, while moving C_D from ${g3(CdE)} to ${g3(CdT)} g/L changes it only from ${g3(pE.A_req_m2)} to ${g3(pT.A_req_m2)} m².`,
       ],
       error: "Quoting an area to four figures when the film coefficient behind it has the uncertainty of a three-point fit." },
+    { n: 12, title: "A last problem, with no formula given",
+      statement: `A second plant is to make the same product from the same batch in the same ${PROTOCOL.budget_h} h, with the same membrane.  Its pump is smaller: the liquid runs through the channels at half the velocity.  The proposal on the table is to copy the first plant, ${g3(pE.A_m2)} m² built, stopping at ${g3(CdE)} g/L.  Is it enough?  Say what can be settled now, what has to be assumed, and what must be measured before the order is signed.`,
+      lines: [
+        `What can be settled now.  The mass balances do not know the velocity: ${g4(pE.m_g / 1000)} kg of polymer, ${g3(pE.Vr_L)} L at ${g3(CdE)} g/L and ${g3(pE.water_L)} L of wash water, with the salt passing freely, stay as they are.  The concentration to stop at also stays, because k cancels out of it.  The area does not: at the plateau the flux is proportional to k, so the area goes as 1/k.`,
+        "More pressure is no way out.  The flux is held by the film, and a slower liquid makes a thicker film.  The plateau falls, and it begins at a lower pressure than before.",
+        "What has to be assumed.  Nobody has measured k at half the velocity.  Take c_g as unchanged, because it belongs to the polymer, and k as a power of the velocity.  For flow in a channel the exponent lies between 1/3, laminar, and about 0.8, turbulent.",
+        ...slow.map((r) => `With the exponent ${r.name}: k falls from ${g3(k)} to ${g3(r.k)} L/(m² h), the area needed rises from ${g3(pE.A_req_m2)} to ${g3(r.A)} m², and the copied plant takes ${g3(r.h)} h instead of ${PROTOCOL.budget_h}.`),
+        `So the copy is not enough in either case: the margin of ${PROTOCOL.margin * 100} % does not cover even the mildest case, which asks for ${g2((slow[0]!.A / pE.A_req_m2 - 1) * 100)} % more.  How much larger the plant must be, between ${g3(slow[0]!.A)} and ${g3(slow[1]!.A)} m² before any margin, cannot be said from the data in hand.`,
+        `What must be measured.  At the bench, with half the recirculation, the plateau flux at two concentrations or more: the slope against ln C gives k, and the zero says whether c_g has moved.  Any pressure above ${g3((k * Math.log(cg / Math.min(...tested))) / Lp)} bar will do, since the plateau now begins earlier.  The size of the channels and the viscosity of the concentrate are wanted too: they say whether the flow is laminar.`,
+      ],
+      error: "Taking k as a property of the membrane and the polymer, and copying the area; or answering a loss of k with a higher pressure." },
   ];
 }
 
@@ -450,9 +465,9 @@ function PlantProblems({ run }: { run: UfRun }): JSX.Element {
   );
 }
 
-/** The three parts of the plant room, ready to hand to ufBlocks. */
-export function UfPlantParts(): { plant: JSX.Element; cost: JSX.Element; plantProblems: JSX.Element } {
+/** The four parts of the plant room, ready to hand to ufBlocks. */
+export function UfPlantParts(): { plant: JSX.Element; decision: JSX.Element; cost: JSX.Element; plantProblems: JSX.Element } {
   const run = useUfBenchRun();
   const st = usePlantState(run);
-  return { plant: <PlantSection st={st} />, cost: <CostSection st={st} />, plantProblems: <PlantProblems run={run.run} /> };
+  return { plant: <PlantSection st={st} />, decision: <DecisionSection hand={st.hand} valid={st.valid} cost={costInputsOf(st.costVals)} run={run.run} />, cost: <CostSection st={st} />, plantProblems: <PlantProblems run={run.run} /> };
 }

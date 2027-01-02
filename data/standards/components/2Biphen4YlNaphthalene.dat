@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(biphen-4-yl)naphthalene  (C22H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Biphen4YlNaphthalene;
+formula     C22H16;
+InChIKey    NLTKCRFWOKREQZ-UHFFFAOYSA-N;
+MW          280.370;      // g/mol
+Tm          489.50;      // K
+surfaceTension
+{
+    A     0.06289602;
+    B     0;
+    Tc    1153.85;
+    n     1.48997;
+    Tmin  489.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-134.99555 1.9077219 -0.0015506962 5.1411805e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2008.04.010"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

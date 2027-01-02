@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-2-(5-fluoro-2-methyl-1-(4-(methylsulfinyl)benzylidene)-1H-inden-3-yl)acetic acid  (C20H17FO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        z25Fluoro2Methyl14MethylsulfinylBenzylidene1HInden3YlAceticA;
+formula     C20H17FO3S;
+InChIKey    MLKXDPUZXIRXEP-MFOYZWKCSA-N;
+MW          356.411;      // g/mol
+Tm          460.65;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2309061  0.00059346  0);
+    Trange        (460.6  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.01.006"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

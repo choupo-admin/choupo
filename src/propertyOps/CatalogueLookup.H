@@ -45,7 +45,6 @@ Description
 
     componentLookup answers from data/standards/components/<name>.dat (a
     name, an alias or a CAS -- resolved by RECORD, never by similarity), then
-    from the group-estimate lake (identity + groups only, NEVER values), then
     "I do not have it".
 
     THE EVIDENCE CARD is a Choupo dictionary (docs/design/the-evidence-card.md):

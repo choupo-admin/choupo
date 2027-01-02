@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethylidene-7-propan-2-ylidenebicyclo[2.2.1]hept-5-ene  (C12H14, CAS 36439-83-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        23Dimethylidene7Propan2Ylidenebicyclo221Hept5Ene;
+formula     C12H14;
+CAS         36439-83-5;
+InChIKey    JEUQAURIFGGRPV-UHFFFAOYSA-N;
+MW          158.244;      // g/mol
+Tc          704.71;      // K
+Pc          25.585;      // bar
+omega       0.4286;      // -
+Tb          495.91;      // K
+HvapTb      43781.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.86 1.06744 -0.00079628 2.49e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 2; } { group CH=CH; count 1; } { group CH2=C; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } { group CH2=C; count 2; } { group C=C; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dCH2; count 2; } { group dC; count 1; } { group CH_ring; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-dimethylidene-7-propan-2-ylidene-bicyclo[2.2.1]hept-5-ene" "bicyclo(2.2.1)hept-2-ene, 5,6-bis(methylene)-7-(1-methylethylidene)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   140930.0;      // J/mol ideal-gas
+    s_298     340.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=332590.0"; }
+}

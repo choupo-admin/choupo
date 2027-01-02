@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylsalicylic acid  (C14H10O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylsalicylicAcid;
+formula     C14H10O4;
+InChIKey    QSOVSKMNRYAVJR-UHFFFAOYSA-N;
+MW          242.230;      // g/mol
+Tc          856.19;      // K
+Pc          30.156;      // bar
+omega       1.0461;      // -
+Tb          650.60;      // K
+HvapTb      72245.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.584905  2352.0337  -136.963);
+    Trange        (490.0  670.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5565452  0.00138006  0);
+    Trange        (490.0  650.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.860087;
+        D     -6.1e-06;
+        E     0;
+        Tmin  490.0;
+        Tmax  650.6;
+    }
+}
+surfaceTension
+{
+    A     0.056313511;
+    B     0;
+    Tc    1000.92;
+    n     1.06236;
+    Tmin  490.0;
+    Tmax  650.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-38.677558 1.2163816 -0.00092311679 2.7820385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -504061.0;      // J/mol ideal gas
+    s_298     545.563;      // J/(mol K) absolute
+    vaporisation { dH_298 117228.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

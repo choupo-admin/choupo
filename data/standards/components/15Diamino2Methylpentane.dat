@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-1,5-pentanediamine  (C6H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        15Diamino2Methylpentane;
+formula     C6H16N2;
+CAS         15520-10-2;
+InChIKey    JZUHIOJYCPIVLQ-UHFFFAOYSA-N;
+MW          116.208;      // g/mol
+Tc          652.90;      // K
+Pc          35.771;      // bar
+omega       0.6238;      // -
+Tb          463.13;      // K
+HvapTb      48332.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.624249  1812.3147  -70.7336);
+    Trange        (290.0  483.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1198.6955 -1.2345057 0.0004771757);
+    Trange        (290.0  463.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1360726  0.00174674  0);
+    Trange        (290.0  463.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.221323;
+        B     2200.0891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  463.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4604428;
+        D     -0.00095951;
+        E     0;
+        Tmin  290.0;
+        Tmax  463.1;
+    }
+}
+surfaceTension
+{
+    A     0.052818717;
+    B     0;
+    Tc    712.51;
+    n     0.912171;
+    Tmin  290.0;
+    Tmax  463.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.468761 0.82647732 -0.00046118846 9.1578878e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -103487.0;      // J/mol ideal gas
+    s_298     473.516;      // J/(mol K) absolute
+    vaporisation { dH_298 59636.2; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylpentane-1,5-diamine" "2-methyl-1,5-pentanediamine" "1,5-pentanediamine, 2-methyl-" "dytek a" "2-methylpentamethylenediamine" "2-methylpentanediamine" "2-methyl-1,5-diaminopentane" "2-methylpentamethylene diamine" "1,5-pentanediamine,2-methyl-" "1,5-diamino-2-methylpentane;2-methyl-1,5-diaminopentane; 2-methyl-1,5-pentamethylenediamine;2-methyl-1,5-pentanediamine; 2-methylpentamethylenediamine;2-methylpentanediamine; dytek a" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2014.12.008"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

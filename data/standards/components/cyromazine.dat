@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyromazine  (C6H10N6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyromazine;
+formula     C6H10N6;
+InChIKey    LVQDKIWDGQRHTE-UHFFFAOYSA-N;
+MW          166.188;      // g/mol
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   362061.0;      // J/mol ideal gas
+    s_298     344.686;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gorgost-5-en-3-ol  (C30H50O, CAS 29782-65-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gorgost5En3Ol;
+formula     C30H50O;
+CAS         29782-65-8;
+InChIKey    YRPMZHRSQIFCLR-UHFFFAOYSA-N;
+MW          426.729;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-405.09 4.26634 -0.00381364 1.4616e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 7; } { group CH2; count 9; } { group CH; count 9; } { group C; count 3; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH; count 3; } { group CH=C; count 1; } { group c-CH2; count 9; } { group c-CH; count 6; } { group c-C; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH; count 3; } { group CH2_ring; count 9; } { group CH_ring; count 6; } { group C_ring; count 3; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "10,13-dimethyl-17-[1-[2-methyl-2-(3-methylbutan-2-yl)cyclopropyl]ethyl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-ol" "gorgosterol" "gorgost-5-en-3-ol, (3.beta.)-" "agn-pc-00gnya" "(3beta)-gorgost-5-en-3-ol" "pregn-5-en-3.beta.-ol, 20.alpha.-[(1r,2r)-2-(1r)-1,2-dimethylpropyl-2-methylcyclopropyl]-" "gorgost-5-en-3-ol, (3beta)- (9ci)" "pregn-5-en-3.beta.-ol,2r)-2-(1r)-1,2-dimethylpropyl)-2-methylcyclopropyl]-" "(3s,10r,13r,17r)-10,13-dimethyl-17-[(1s)-1-[(1s,2s)-2-methyl-2-[(2r)-3-methylbutan-2-yl]cyclopropyl]ethyl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-ol" "pregn-5-en-3beta-ol, 20alpha-(((1r,2r)-2-(1r)-1,2-dimethylpropyl)-2-methylcyclopropyl)- (8ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -486730.0;      // J/mol ideal-gas
+    s_298     990.77;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=273850.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

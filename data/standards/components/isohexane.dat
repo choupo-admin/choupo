@@ -99,6 +99,7 @@ groups
 {
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } );
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } );
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 liquidThermalConductivity
 {
@@ -114,8 +115,34 @@ liquidThermalConductivity
     }
 }
 
+InChIKey    AFABGHUZZDYHJO-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.048996;
+        B     852.71468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.2;
+    }
+}
+surfaceTension
+{
+    A     0.094424442;
+    B     0;
+    Tc    512.60;
+    n     1.99286;
+    Tmin  200.0;
+    Tmax  333.2;
+}
+
 provenance
 {
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.6b01024"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

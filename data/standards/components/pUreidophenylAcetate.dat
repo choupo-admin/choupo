@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Ureidophenyl acetate  (C9H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pUreidophenylAcetate;
+formula     C9H10N2O3;
+InChIKey    RHNWGZJHWWJART-UHFFFAOYSA-N;
+MW          194.190;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-6.5071283 0.86538781 -0.00056027499 1.3226571e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -475212.0;      // J/mol ideal gas
+    s_298     517.801;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

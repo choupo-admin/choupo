@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,6-triamino-5-(p-chloro)phenyl-  (C10H10ClN5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine246Triamino5PChloroPhenyl;
+formula     C10H10ClN5;
+InChIKey    HPPGITKXNKCYJS-UHFFFAOYSA-N;
+MW          235.675;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.156748 0.92184253 -0.0006274297 1.5612122e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

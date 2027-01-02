@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, (C-amidino-C-hydroxy)methyl-  (C8H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneCAmidinoCHydroxyMethyl;
+formula     C8H10N2O;
+InChIKey    AFXGCWGNLJLYEZ-UHFFFAOYSA-N;
+MW          150.181;      // g/mol
+Tb          646.86;      // K
+HvapTb      73894.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6468384  2335.0738  -143.731);
+    Trange        (200.0  666.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.921195 0.80195099 -0.00054395754 1.4276395e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C.I. Solvent yellow 58  (C16H19N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cISolventYellow58;
+formula     C16H19N3O2;
+InChIKey    YNXWXVHBJGJPPY-UHFFFAOYSA-N;
+MW          285.347;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1634.9309 -1.6796334 0.00064726715);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2773349  0.00051574  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.13377151;
+    B     0;
+    Tc    1153.85;
+    n     3.32253;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

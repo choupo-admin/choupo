@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21-acetoxy-17.alpha.-hydroxypregna-1,4-diene-3,11,20-trione  (C23H28O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21Acetoxy17AlphaHydroxypregna14Diene31120Trione;
+formula     C23H28O6;
+InChIKey    MOVRKLZUVNCBIP-RFZYENFJSA-N;
+MW          400.471;      // g/mol
+Tc          757.77;      // K
+Pc          17.005;      // bar
+omega       1.3757;      // -
+Tb          615.63;      // K
+HvapTb      24424.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.9775998  1155.1389  -29.8264);
+    Trange        (470.0  635.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.6495049  -7.189e-05  0);
+    Trange        (470.0  615.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

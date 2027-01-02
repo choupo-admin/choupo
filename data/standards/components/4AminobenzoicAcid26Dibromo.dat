@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobenzoic acid, 2,6-dibromo-  (C7H5Br2NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4AminobenzoicAcid26Dibromo;
+formula     C7H5Br2NO2;
+InChIKey    WRKHXTXBQDPSEH-UHFFFAOYSA-N;
+MW          294.930;      // g/mol
+Tc          1014.27;      // K
+Pc          57.392;      // bar
+omega       1.1647;      // -
+Tb          749.57;      // K
+HvapTb      72972.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0381239  2396.8712  -155.166);
+    Trange        (200.0  769.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

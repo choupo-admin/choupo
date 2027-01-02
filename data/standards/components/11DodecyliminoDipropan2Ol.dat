@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-(dodecylimino)dipropan-2-ol  (C18H39NO2, CAS 1541-66-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11DodecyliminoDipropan2Ol;
+formula     C18H39NO2;
+CAS         1541-66-8;
+InChIKey    BZJZJFAPSOEUFE-UHFFFAOYSA-N;
+MW          301.515;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.947 1.91756 -0.0011352 2.59e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 2; } { group OH; count 2; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 2; } { group CH2N; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 13; } { group CH; count 2; } { group OH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[dodecyl(2-oxidanylpropyl)amino]propan-2-ol" "2-propanol, 1,1'-(dodecylimino)bis-" "1-[dodecyl(2-hydroxypropyl)amino]propan-2-ol" "dodecylbis(2-hydroxypropyl)amine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -662340.0;      // J/mol ideal-gas
+    s_298     955.94;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-67060.0"; }
+}

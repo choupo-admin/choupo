@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(D-1-Carboxyethyl)-L-arginine  (C9H18N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nD1CarboxyethylLArginine;
+formula     C9H18N4O4;
+InChIKey    IMXSCCDUAFEIOE-RITPCOANSA-N;
+MW          246.267;      // g/mol
+Tb          730.71;      // K
+HvapTb      94686.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7961688  2477.4524  -213.547);
+    Trange        (560.0  750.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

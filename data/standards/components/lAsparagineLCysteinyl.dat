@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Asparagine, L-cysteinyl-  (C7H13N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lAsparagineLCysteinyl;
+formula     C7H13N3O4S;
+InChIKey    AYKQJQVWUYEZNU-IMJSIDKUSA-N;
+MW          235.258;      // g/mol
+Tc          875.77;      // K
+Pc          46.403;      // bar
+omega       1.7239;      // -
+Tb          688.33;      // K
+HvapTb      50989.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.2539114  1876.9156  -110.497);
+    Trange        (200.0  708.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (45.568193 0.74357048 -0.00032608772 8.2751467e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

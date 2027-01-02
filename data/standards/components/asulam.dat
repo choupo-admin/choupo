@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Asulam  (C8H10N2O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        asulam;
+formula     C8H10N2O4S;
+InChIKey    VGPYEHKOIGNJKV-UHFFFAOYSA-N;
+MW          230.238;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2187.9415 -2.7122901 0.0011361455);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.12477268;
+    B     0;
+    Tc    1153.85;
+    n     2.70846;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

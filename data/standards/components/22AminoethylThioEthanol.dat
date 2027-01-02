@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: amino-2'-hydroxy-diethyl, sulphide-  (C4H11NOS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22AminoethylThioEthanol;
+formula     C4H11NOS;
+CAS         24304-84-5;
+InChIKey    ZRZOERYTFAWUQQ-UHFFFAOYSA-N;
+MW          121.198;      // g/mol
+Tc          739.14;      // K
+Pc          48.494;      // bar
+omega       0.9579;      // -
+Tb          538.71;      // K
+HvapTb      59466.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8130807  2159.2469  -89.5563);
+    Trange        (200.0  558.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1455.8916 -1.3074675 0.00045454218);
+    Trange        (200.0  538.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0436195  0.00188009  0);
+    Trange        (200.0  538.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.393923;
+        D     -0.00048945;
+        E     0;
+        Tmin  200.0;
+        Tmax  538.7;
+    }
+}
+surfaceTension
+{
+    A     0.079325641;
+    B     0;
+    Tc    828.79;
+    n     1.14779;
+    Tmin  200.0;
+    Tmax  538.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.832181 0.54267592 -0.0002684717 3.5933359e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -202460.0;      // J/mol ideal-gas
+    s_298     475.69;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group OH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-azanylethylsulfanyl)ethanol" "2-[(2-aminoethyl)sulfanyl]ethanol" "2-[(2-aminoethyl)thio]ethan-1-ol" "2-[(2-aminoethyl)thio]ethanol" "2-(2-aminoethylthio)ethan-1-ol" "2-(2-aminoethylsulfanyl)ethanol" "ethanol,2-[(2-aminoethyl)thio]-" "ethanol, 2-[(2-aminoethyl)thio]-" "2-[(2-aminoethyl)sulfanyl]ethan-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-54450.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentachlorophenyl trichloroacetate  (C8Cl8O2, CAS 2879-60-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentachlorophenylTrichloroacetate;
+formula     C8Cl8O2;
+CAS         2879-60-9;
+InChIKey    WMUFBMFZOHGUPA-UHFFFAOYSA-N;
+MW          411.686;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (137.27 0.5128 -0.0003478 7.18e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 1; } { group CCl3; count 1; } { group ACCl; count 5; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 1; } { group CCl3; count 1; } { group ACCl; count 5; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group dC_ring; count 6; } { group Cl; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2,3,4,5,6-pentakis(chloranyl)phenyl] 2,2,2-tris(chloranyl)ethanoate" "phenol, pentachloro-, trichloroacetate" "perchlorophenyl 2,2,2-trichloroacetate" "acetic acid, trichloro-, pentachlorophenyl ester" "trichloroacetic acid pentachlorophenyl ester" "tca-o-pcp" "(2,3,4,5,6-pentachlorophenyl) 2,2,2-trichloroacetate" "tca-o-pcp; trichloroacetic acid pentachlorophenyl ester" "aceticacid, trichloro-, pentachlorophenyl ester (7ci,8ci,9ci); phenol, pentachloro-,trichloroacetate (8ci); pentachlorophenyl trichloroacetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481220.0;      // J/mol ideal-gas
+    s_298     610.12;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-322230.0"; }
+}

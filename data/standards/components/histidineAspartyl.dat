@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: histidine, α-aspartyl-  (C10H14N4O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        histidineAspartyl;
+formula     C10H14N4O5;
+InChIKey    HSPSXROIMXIJQW-BQBZGAKWSA-N;
+MW          270.245;      // g/mol
+Tc          775.43;      // K
+Pc          41.356;      // bar
+omega       1.9942;      // -
+Tb          624.04;      // K
+HvapTb      33767.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4912064  1363.9794  -75.2644);
+    Trange        (200.0  644.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (29.115327 0.99819213 -0.00052493571 6.7312468e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

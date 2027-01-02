@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-tridecenoic acid  (C13H24O2, CAS 132636-26-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2TridecenoicAcid;
+formula     C13H24O2;
+CAS         132636-26-1;
+InChIKey    GQVYBECSNBLQJV-UHFFFAOYSA-N;
+MW          212.333;      // g/mol
+Tc          829.75;      // K
+Pc          18.499;      // bar
+omega       0.9636;      // -
+Tb          646.71;      // K
+HvapTb      61654.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-18.511 1.30962 -0.0008398 2.189e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tridec-2-enoic acid" "2-tridecenoic acid, (2z)-" "tridecenoic acid" "2-tridecenoic acid,(2e)-" "2-tridecenoicacid, (e)- (8ci); (e)-2-tridecenoic acid; trans-2-tridecenoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -544700.0;      // J/mol ideal-gas
+    s_298     708.93;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-205110.0"; }
+}

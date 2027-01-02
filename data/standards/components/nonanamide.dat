@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonanamide  (C9H19NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nonanamide;
+formula     C9H19NO;
+CAS         1120-07-6;
+InChIKey    GHLZUHZBBNDWHW-UHFFFAOYSA-N;
+MW          157.257;      // g/mol
+Tc          746.03;      // K
+Pc          25.978;      // bar
+omega       0.7593;      // -
+Tb          553.43;      // K
+HvapTb      62681.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8690695  2212.6562  -98.4677);
+    Trange        (200.0  573.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1227.5709 -1.1292119 0.00039850591);
+    Trange        (200.0  553.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2546739  0.00190861  0);
+    Trange        (200.0  553.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.310734;
+        B     2727.771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  553.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3827264;
+        D     -0.00131713;
+        E     0;
+        Tmin  200.0;
+        Tmax  553.4;
+    }
+}
+surfaceTension
+{
+    A     0.058527583;
+    B     0;
+    Tc    851.44;
+    n     1.27043;
+    Tmin  200.0;
+    Tmax  553.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-25.81385 1.000824 -0.00059692824 1.3644107e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -387595.0;      // J/mol ideal gas
+    s_298     544.827;      // J/(mol K) absolute
+    vaporisation { dH_298 85217.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 7; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonamide" "pelargonamide" "nonan-1-amide" "nonanoic acid amide" "nonanamide (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

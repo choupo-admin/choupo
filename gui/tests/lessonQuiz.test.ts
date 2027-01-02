@@ -190,7 +190,9 @@ import { EPL_STEPS } from "../src/ui/methods/electrolytePropertyLedgerLesson.js"
 import { EXC_QUIZ } from "../src/ui/methods/excessPropertiesQuiz.js";
 import { EXC_STEPS } from "../src/ui/methods/excessPropertiesLesson.js";
 import { HEAT_QUIZ } from "../src/ui/methods/heatOfReactionQuiz.js";
+import { KINETIC_QUIZ } from "../src/ui/methods/kineticTheoryQuiz.js";
 import { HEAT_STEPS } from "../src/ui/methods/heatOfReactionLesson.js";
+import { KINETIC_STEPS } from "../src/ui/methods/kineticTheoryLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
 import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
@@ -456,6 +458,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "heat-of-reaction": {
     quiz: HEAT_QUIZ, quizName: "HEAT_QUIZ", lesson: HEAT_STEPS, lessonName: "HEAT_STEPS",
     file: "src/ui/methods/HeatOfReactionTool.tsx",
+  },
+  "kinetic-theory": {
+    quiz: KINETIC_QUIZ, quizName: "KINETIC_QUIZ", lesson: KINETIC_STEPS, lessonName: "KINETIC_STEPS",
+    file: "src/ui/methods/KineticTheoryTool.tsx",
   },
   "calorimetry": {
     quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",

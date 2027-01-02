@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibutylphosphinic acid  (C8H19O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylphosphinicAcid;
+formula     C8H19O2P;
+InChIKey    KSHDLNQYVGBYHZ-UHFFFAOYSA-N;
+MW          178.212;      // g/mol
+Tb          582.99;      // K
+HvapTb      67567.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8352223  2246.1952  -117.896);
+    Trange        (200.0  603.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1293.7964 -1.1930689 0.00041839886);
+    Trange        (200.0  583.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

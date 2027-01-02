@@ -67,6 +67,9 @@ import hashlib
 import json
 import os
 import re
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "curate"))
+import catalogue  # noqa: E402
 import ssl
 import tarfile
 import time
@@ -1092,7 +1095,7 @@ def _formula_counts(f: str):
 def _catalogue_identities():
     """(component, CAS, formula) for every catalogue record declaring a CAS."""
     rows = []
-    for f in sorted((ROOT / "data" / "standards" / "components").glob("*.dat")):
+    for f in catalogue.paths():
         t = f.read_text(errors="ignore")
         m = re.search(r"^\s*CAS\s+([0-9]+-[0-9]+-[0-9])\s*;", t, re.M)
         if not m:

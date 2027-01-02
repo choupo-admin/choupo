@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cholane  (C24H42)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cholane;
+formula     C24H42;
+CAS         548-98-1;
+InChIKey    QSHQKIURKJITMZ-BRPMRXRMSA-N;
+MW          330.600;      // g/mol
+Tc          893.36;      // K
+Pc          12.073;      // bar
+omega       0.6262;      // -
+Tb          693.07;      // K
+HvapTb      61963.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7015352  2027.1812  -144.563);
+    Trange        (370.0  713.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1149.0307 -0.75072865 0.00018833828);
+    Trange        (370.0  693.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1699077  0.00073171  0);
+    Trange        (370.0  693.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.91427;
+        B     4678.6548;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  693.1;
+    }
+}
+surfaceTension
+{
+    A     0.042890617;
+    B     0;
+    Tc    1066.26;
+    n     1.48603;
+    Tmin  370.0;
+    Tmax  693.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-329.348 3.34968 -0.0028328 1.033e-06);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314110.0;      // J/mol ideal-gas
+    s_298     831.86;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 12; } { group CH; count 6; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group c-CH2; count 10; } { group c-CH; count 5; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 10; } { group CH_ring; count 5; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(8r,9s,10s,13r,14s,17r)-10,13-dimethyl-17-[(2r)-pentan-2-yl]-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthrene" "cholane [mi]" "(8r-(8alpha,9beta,10alpha,13alpha,14beta,17alpha(r*))-hexadecahydro-10,13-dimethyl-17-(1-methylbutyl)-1h-cyclopenta(a)phenanthrene" "1h-cyclopenta(a)phenanthrene, hexadecahydro-10,13-dimethyl-17-(1-methylbutyl)-, (8r-(8alpha,9beta,10alpha,13alpha,14beta,17alpha(r*)))-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=297150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

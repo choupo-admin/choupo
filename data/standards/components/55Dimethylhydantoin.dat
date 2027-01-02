@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5ʹ-Dimethylhydantoin  (C5H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        55Dimethylhydantoin;
+formula     C5H8N2O2;
+InChIKey    YIROYDNZEPTFOL-UHFFFAOYSA-N;
+MW          128.131;      // g/mol
+Tc          933.42;      // K
+Pc          54.627;      // bar
+omega       0.5817;      // -
+Tb          636.49;      // K
+HvapTb      68211.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3793764  2175.0662  -139.184);
+    Trange        (200.0  656.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1701.2423 -1.6796823 0.00061205116);
+    Trange        (200.0  636.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9603131  0.00170809  0);
+    Trange        (200.0  636.5);
+}
+surfaceTension
+{
+    A     0.079796442;
+    B     0;
+    Tc    979.22;
+    n     1.27208;
+    Tmin  200.0;
+    Tmax  636.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

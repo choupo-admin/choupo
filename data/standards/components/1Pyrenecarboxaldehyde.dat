@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-formylpyrene  (C17H10O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Pyrenecarboxaldehyde;
+formula     C17H10O;
+CAS         3029-19-4;
+InChIKey    RCYFOPUXRMOLQM-UHFFFAOYSA-N;
+MW          230.266;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4704465  0.00123047  0);
+    Trange        (400.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.541681;
+        B     2915.6091;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.161556;
+        D     0.00061505;
+        E     0;
+        Tmin  400.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.072715606;
+    B     0;
+    Tc    1153.85;
+    n     1.56281;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 7; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 7; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pyrene-1-carbaldehyde" "1-formylpyrene" "pyrenecarboxaldehyde" "1-pyrenealdehyde" "1-pyrene-carboxaldehyde" "3-formylpyrene" "pyrenecarbaldehyde" "3-pyrenealdehyde" "3-pyrenylaldehyde" "pyrene-1-aldehyde" "1-pyrenecarbaldehyde" "3-pyrenecarboxaldehyde" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

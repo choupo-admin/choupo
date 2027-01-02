@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7-dimethylocta-2,6-dienyl butanoate  (C14H24O2, CAS 106-29-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        37Dimethylocta26DienylButanoate;
+formula     C14H24O2;
+CAS         106-29-6;
+InChIKey    ZSBOMYJPSRFZAL-UHFFFAOYSA-N;
+MW          224.344;      // g/mol
+Tc          769.41;      // K
+Pc          16.755;      // bar
+omega       0.7014;      // -
+Tb          586.22;      // K
+HvapTb      54241.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-12.175 1.31888 -0.0008154 1.967e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanoic acid, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "butanoic acid, (2z)-3,7-dimethyl-2,6-octadien-1-yl ester" "(2z)-3,7-dimethyl-2,6-octadien-1-yl butyrate" "cis-3,7-dimethyl-2,6-octadien-1-yl butanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -434710.0;      // J/mol ideal-gas
+    s_298     731.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-100030.0"; }
+}

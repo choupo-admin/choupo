@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-2-Benzopyran-1-one  (C9H6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isocoumarin;
+formula     C9H6O2;
+CAS         491-31-6;
+InChIKey    IQZZFVDIZRWADY-UHFFFAOYSA-N;
+MW          146.145;      // g/mol
+Tc          783.55;      // K
+Pc          39.705;      // bar
+omega       0.5127;      // -
+Tb          540.37;      // K
+HvapTb      56556.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.591888  2078.9456  -87.0601);
+    Trange        (330.0  560.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1553.9918 -1.1645378 0.00033945493);
+    Trange        (330.0  540.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.946  0.0014679  0);
+    Trange        (330.0  540.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.596487;
+        B     1929.6096;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  540.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9478136;
+        D     1.318e-05;
+        E     0;
+        Tmin  330.0;
+        Tmax  540.4;
+    }
+}
+surfaceTension
+{
+    A     0.060522699;
+    B     0;
+    Tc    831.33;
+    n     0.771549;
+    Tmin  330.0;
+    Tmax  540.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.192786 0.68695298 -0.00055146036 1.7801202e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -53468.0;      // J/mol ideal gas
+    s_298     324.436;      // J/(mol K) absolute
+    vaporisation { dH_298 67711.0; }
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "isochromen-1-one" "1h-2-benzopyran-1-one" "iso-coumarin" "3,4-benzo-2-pyrone" "1h-isochromen-1-one" "benzoic acid, 2-(2-hydroxyethenyl)-, delta-lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

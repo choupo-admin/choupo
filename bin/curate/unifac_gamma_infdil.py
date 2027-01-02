@@ -20,6 +20,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 COMP = ROOT / "data" / "standards" / "components"
@@ -63,7 +65,7 @@ def main(argv):
     binary = os.environ.get("CHOUPO_PROPS", str(ROOT / "choupoProps"))
     if not Path(binary).exists():
         binary = "/home/vitor/Choupo/build/linux64Gcc/choupoProps"
-    names = argv or [p.stem for p in sorted(COMP.glob("*.dat"))
+    names = argv or [p.stem for p in catalogue.paths()
                      if re.search(r"(?m)^    unifacGroups\s*$", p.read_text())]
     bad = 0
     print(f"{'component':34s} {'gamma_inf in hexane':>20s} {'gamma_inf in water':>20s}")

@@ -60,6 +60,8 @@ import math
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/local/NASA-TM4513-COMPARISON.md"
@@ -115,7 +117,7 @@ def main() -> int:
     nasa = {s.name: s for s in ct.Species.list_from_file('nasa_gas.yaml')}
 
     rows, refused, nomatch, offrung = [], [], [], []
-    for p in sorted((ROOT / "data/standards/components").glob("*.dat")):
+    for p in catalogue.paths():
         rec = parse_record(p.read_text(errors="ignore"))
         if not rec or rec["dHf"] is None:
             continue

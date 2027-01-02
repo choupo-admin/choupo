@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-4-Acetaminophenyl acetaminophen  (C17H16N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        p4AcetaminophenylAcetaminophen;
+formula     C17H16N2O5;
+InChIKey    KYGYOSJDKJSBHF-UHFFFAOYSA-N;
+MW          328.324;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.25651 1.5339509 -0.0010453999 2.7023656e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

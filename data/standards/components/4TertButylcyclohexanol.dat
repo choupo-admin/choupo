@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-tert-butylcyclohexanol  (C10H20O, CAS 98-52-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TertButylcyclohexanol;
+formula     C10H20O;
+CAS         98-52-2;
+InChIKey    CCOQPGVQAWPUPE-UHFFFAOYSA-N;
+MW          156.269;      // g/mol
+Tc          729.30;      // K
+Pc          27.847;      // bar
+omega       0.6814;      // -
+Tb          532.23;      // K
+HvapTb      53357.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-85.05 1.20926 -0.000748 1.709e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-tert-butylcyclohexan-1-ol" "cis-4-tert-butylcyclohexanol" "trans-4-tert-butylcyclohexanol" "padaryl" "cyclohexanol, 4-(1,1-dimethylethyl)-" "cyclohexanol, 4-tert-butyl-" "p-tert-butylcyclohexanol" "usaf do-20" "cyclohexanol, 4-(1,1-dimethylethyl)-, cis-" "cyclohexanol, 4-(1,1-dimethylethyl)-, trans-" "4-(tert-butyl)cyclohexanol" "cis-4-(tert-butyl)cyclohexanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -376730.0;      // J/mol ideal-gas
+    s_298     484.68;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-83920.0"; }
+}

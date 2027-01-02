@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6'-(ethane-1,2-diyl)bis(dibenzo[c,e][1,2]oxaphosphinine 6-oxide)  (C26H20O4P2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        66Ethane12DiylBisDibenzoCE12Oxaphosphinine6Oxide;
+formula     C26H20O4P2;
+InChIKey    CJBHHDMIIHPTRN-UHFFFAOYSA-N;
+MW          458.390;      // g/mol
+surfaceTension
+{
+    A     0.097231522;
+    B     0;
+    Tc    1153.85;
+    n     3.29377;
+    Tmin  560.0;
+    Tmax  590.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

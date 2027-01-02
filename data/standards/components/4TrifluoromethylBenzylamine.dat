@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(trifluoromethyl)benzylamine  (C8H8F3N, CAS 3300-51-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4TrifluoromethylBenzylamine;
+formula     C8H8F3N;
+CAS         3300-51-4;
+InChIKey    PRDBLLIPPDOICK-UHFFFAOYSA-N;
+MW          175.153;      // g/mol
+Tc          685.15;      // K
+Pc          33.451;      // bar
+omega       0.5391;      // -
+Tb          481.41;      // K
+HvapTb      43234.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-23.699 0.8485 -0.00063996 1.843e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[4-(trifluoromethyl)phenyl]methanamine" "1-[4-(trifluoromethyl)phenyl]methanamine" "4-trifluoromethylbenzylamine" "4-aminomethylbenzotrifluoride" "4-trifluoromethyl-benzylamine" "p-(trifluoromethyl)benzylamine" "ptf-bym" "p-trifluoromethylbenzyl amine" "benzenemethanamine, 4-(trifluoromethyl)-" "4-(trifluoromethyl)benzyl amine" "[4-(trifluoromethyl)phenyl]methylamine" "z1r dxfff" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546680.0;      // J/mol ideal-gas
+    s_298     462.85;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-395880.0"; }
+}

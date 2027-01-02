@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,7,11-trimethyl-1-dodecyn-3-ol  (C15H28O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3711Trimethyl1Dodecyn3Ol;
+formula     C15H28O;
+CAS         1604-35-9;
+InChIKey    OWRXWSVBJIIORE-UHFFFAOYSA-N;
+MW          224.388;      // g/mol
+Tc          698.91;      // K
+Pc          17.610;      // bar
+omega       0.9242;      // -
+Tb          544.46;      // K
+HvapTb      56695.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3800604  1915.4223  -106.587);
+    Trange        (200.0  564.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1097.8052 -0.93447109 0.00031072503);
+    Trange        (200.0  544.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7564322  0.00151536  0);
+    Trange        (200.0  544.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.984298;
+        B     3122.7666;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  544.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6520906;
+        D     -0.00107192;
+        E     0;
+        Tmin  200.0;
+        Tmax  544.5;
+    }
+}
+surfaceTension
+{
+    A     0.047392772;
+    B     0;
+    Tc    837.64;
+    n     1.31168;
+    Tmin  200.0;
+    Tmax  544.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-62.156307 1.6866774 -0.0010666318 2.7215126e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256080.0;      // J/mol ideal gas
+    s_298     714.830;      // J/(mol K) absolute
+    vaporisation { dH_298 90288.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,7,11-trimethyldodec-1-yn-3-ol" "3,7,11-trimethyldodecyn-3-ol" "1-dodecyn-3-ol, 3,7,11-trimethyl" "(3r,7s)-3,7,11-trimethyldodec-1-yn-3-ol" "(3s,7r)-3,7,11-trimethyldodec-1-yn-3-ol" "1-dodecyn-3-ol,3,7,11-trimethyl-" "2,6,10-trimethyl-11-docecyn-10-ol;2,6,10-trimethyl-11-dodecyn-10-ol; 3,7,11-trimethyl-1-dodecyn-3-ol;3,7,11-trimethyl-3-hydroxy-1-dodecyne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

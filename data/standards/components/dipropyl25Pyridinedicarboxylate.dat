@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dipropyl 2,5-pyridinedicarboxylate  (C13H17NO4, CAS 136-45-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipropyl25Pyridinedicarboxylate;
+formula     C13H17NO4;
+CAS         136-45-8;
+InChIKey    IITCWRFYJWUUPC-UHFFFAOYSA-N;
+MW          251.282;      // g/mol
+Tc          909.88;      // K
+Pc          21.856;      // bar
+omega       0.9393;      // -
+Tb          698.84;      // K
+HvapTb      68494.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.344 1.0246 -0.00046762 3.17e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C5H3N; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COO; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dipropyl pyridine-2,5-dicarboxylate" "dipropyl isocinchomeronate" "di-n-propyl isocinchomeronate" "2,5-pyridinedicarboxylic acid, dipropyl ester" "di-propylisocinchomeronate" "isocinchomeronic acid, dipropyl ester" "di-n-propyl 2,5-pyridinedicarboxylate" "di-n-propyl-isocinchomeronate" "mgk repellent 326 (van)" "di-n-propyl-isocinchomeronate [german]" "pyridin-2,5-dicarbonsaeure-di-n-propylester" "pyridin-2,5-dicarbonsaeure-di-n-propylester [german]" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -688360.0;      // J/mol ideal-gas
+    s_298     665.05;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-382330.0"; }
+}

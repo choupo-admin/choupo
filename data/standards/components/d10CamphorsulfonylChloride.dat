@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-10-camphorsulfonyl chloride  (C10H15ClO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        d10CamphorsulfonylChloride;
+formula     C10H15ClO3S;
+InChIKey    BGABKEVTHIJBIW-UHFFFAOYSA-N;
+MW          250.737;      // g/mol
+Tb          623.25;      // K
+HvapTb      51658.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6962642  1960.73  -91.9664);
+    Trange        (200.0  643.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1577.4551 -1.1510836 0.00033137144);
+    Trange        (200.0  623.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4893153  0.00150095  0);
+    Trange        (200.0  623.3);
+}
+surfaceTension
+{
+    A     0.066849335;
+    B     0;
+    Tc    958.85;
+    n     1.30974;
+    Tmin  200.0;
+    Tmax  623.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

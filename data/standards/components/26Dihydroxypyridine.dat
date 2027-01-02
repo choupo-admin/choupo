@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dihydroxypyridine  (C5H5NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26Dihydroxypyridine;
+formula     C5H5NO2;
+InChIKey    WLFXSECCHULRRO-UHFFFAOYSA-N;
+MW          111.100;      // g/mol
+Tc          834.18;      // K
+Pc          90.187;      // bar
+omega       0.7427;      // -
+Tb          565.43;      // K
+HvapTb      65632.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8728539  2209.1763  -111.53);
+    Trange        (470.0  585.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7218648  0.00190663  0);
+    Trange        (470.0  565.4);
+}
+surfaceTension
+{
+    A     0.058008932;
+    B     0;
+    Tc    869.89;
+    n     0.703837;
+    Tmin  470.0;
+    Tmax  565.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

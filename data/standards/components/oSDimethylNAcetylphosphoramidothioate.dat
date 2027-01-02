@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O,S-dimethyl N-acetylphosphoramidothioate  (C4H10NO3PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oSDimethylNAcetylphosphoramidothioate;
+formula     C4H10NO3PS;
+InChIKey    YASYVMFAVPKPKE-UHFFFAOYSA-N;
+MW          183.162;      // g/mol
+Tb          607.87;      // K
+HvapTb      70330.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8209032  2332.1756  -123.537);
+    Trange        (370.0  627.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2329153  0.00182027  0);
+    Trange        (370.0  607.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4337818;
+        D     -0.00095271;
+        E     0;
+        Tmin  370.0;
+        Tmax  607.9;
+    }
+}
+surfaceTension
+{
+    A     0.066450557;
+    B     0;
+    Tc    935.19;
+    n     1.33966;
+    Tmin  370.0;
+    Tmax  607.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

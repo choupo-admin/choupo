@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nonan-1-ol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Nonanol;
+formula     C9H20O;
+CAS         143-08-8;
+InChIKey    ZWRUINPWMLAQRD-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          643.36;      // K
+Pc          25.252;      // bar
+omega       0.9110;      // -
+Tb          488.40;      // K
+HvapTb      53525.5;      // J/mol
+Tm          268.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5481793  1752.0766  -101.769);
+    Trange        (268.1  508.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1004.6882 -0.51051685 -0.00031639408);
+    Trange        (268.1  488.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8712807  0.00322302  0);
+    Trange        (268.1  488.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.549922;
+        B     3248.9027;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  268.1;
+        Tmax  488.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4063406;
+        D     -0.00151157;
+        E     0;
+        Tmin  268.1;
+        Tmax  488.4;
+    }
+}
+surfaceTension
+{
+    A     0.11780278;
+    B     0;
+    Tc    751.38;
+    n     2.92665;
+    Tmin  268.1;
+    Tmax  488.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.002 0.89282 -0.0004962 1.057e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -381320.0;      // J/mol ideal-gas
+    s_298     557.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "nonan-1-ol" "nonanol" "nonyl alcohol" "n-nonyl alcohol" "pelargonic alcohol" "nonalol" "octyl carbinol" "1-hydroxynonane" "alcohol c-9" "n-nonan-1-ol" "n-nonanol" "c9 alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2006.05.001"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.fluid.2005.07.009 doi:10.1016/j.fluid.2006.11.012 doi:10.1016/j.fluid.2010.12.008"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2018.12.030"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2019.02.006 doi:10.1016/j.jct.2006.05.001 doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2011.10.023 doi:10.1016/j.jct.2012.10.023 doi:10.1016/j.jct.2012.11.015 doi:10.1016/j.jct.2012.12.003 doi:10.1016/j.jct.2016.12.019 doi:10.1016/j.jct.2017.11.003 doi:10.1016/j.tca.2014.01.027 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00992 doi:10.1021/je0301895 doi:10.1021/je050116g doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je0604378 doi:10.1021/je100734t doi:10.1021/je101358p doi:10.1021/je400630f doi:10.1021/je800497u doi:10.1021/je9004933 doi:10.1021/je901043q doi:10.1021/je9010882"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2005.07.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2008.09.018 doi:10.1016/j.jct.2014.03.022 doi:10.1016/j.jct.2016.12.019 doi:10.1021/acs.jced.6b00834 doi:10.1021/acs.jced.8b00201 doi:10.1021/acs.jced.8b00524 doi:10.1021/acs.jced.8b00992 doi:10.1021/je050200w doi:10.1021/je060353z doi:10.1021/je800497u doi:10.1021/je901043q"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2014.03.022"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-111920.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

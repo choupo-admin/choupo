@@ -312,9 +312,12 @@ export interface PanelKnob {
  *  fixed pixel width that made the labels collide).  The `why` rides a tooltip
  *  as before AND is available as a visible hint, because hover is not a thing a
  *  finger has. */
-export function KnobSlider({ knob, value, onChange, showWhy = false }: {
+export function KnobSlider({ knob, value, used, onChange, showWhy = false }: {
   knob: PanelKnob;
   value: number;
+  /** The value the page shows for what was typed, when it has recorded points
+   *  only.  The box says it while they differ and takes it when focus leaves. */
+  used?: number;
   onChange: (v: number) => void;
   showWhy?: boolean;
 }): JSX.Element {
@@ -327,15 +330,19 @@ export function KnobSlider({ knob, value, onChange, showWhy = false }: {
     </>
   );
   const why = knob.why ? <TexText text={knob.why} /> : undefined;
+  const off = used !== undefined && Math.abs(used - value) > 1e-9;
   const field = (
     <KnobField label={label} hint={showWhy ? why : undefined}>
       <NumberInput size="xs" value={value} min={knob.min} max={knob.max}
         step={knob.step} w="100%"
+        onBlur={() => { if (off) onChange(used!); }}
+        onKeyDown={(e) => { if (e.key === "Enter" && off) onChange(used!); }}
         onChange={(v) => {
           const n = typeof v === "number" ? v : Number(v);
           if (Number.isFinite(n)) onChange(n);
         }} />
-      <Slider size="xs" mt={6} value={value} min={knob.min} max={knob.max}
+      {off ? <Text size="xs" c="orange" data-knob-used="">Shown: {Number(used!.toPrecision(6))}, the nearest point the page has.</Text> : null}
+      <Slider size="xs" mt={6} value={off ? used! : value} min={knob.min} max={knob.max}
         step={knob.step} label={null} onChange={onChange} />
     </KnobField>
   );

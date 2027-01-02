@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoxazol-5-one, 4-(4-chlorophenyl)hydrazono-4,5-dihydro-3-methyl-  (C10H8ClN3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isoxazol5One44ChlorophenylHydrazono45Dihydro3Methyl;
+formula     C10H8ClN3O2;
+InChIKey    RBMLILIGAJMBAX-UHFFFAOYSA-N;
+MW          237.643;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1839.5492 -2.065028 0.00085241304);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6313977  0.00133308  0);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

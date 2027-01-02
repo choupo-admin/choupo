@@ -51,6 +51,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue
 import case_records  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -133,7 +134,7 @@ def main():
     fails = []
     n_vliq = n_vliqT = n_stated = 0
     seen = set()
-    for p in sorted(COMP.glob("*.dat")):
+    for p in catalogue.paths():
         name = p.stem
         t = p.read_text(encoding="utf-8", errors="replace")
         V = scalar(t, "Vliq")

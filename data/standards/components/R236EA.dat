@@ -15,6 +15,7 @@ name        R236EA;
 reviewStatus   interim;
 reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
 formula     C3F6H2;
+InChIKey    FYIRUPZTYPILDH-UHFFFAOYSA-N;
 CAS         431-63-0;
 
 MW          152.0384;        // kg/kmol  [CoolProp]
@@ -94,8 +95,47 @@ uniquac
     q   3.1257;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.431784;
+        B     1098.8281;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  280.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6045596;
+        D     -0.00355087;
+        E     0;
+        Tmin  250.0;
+        Tmax  280.0;
+    }
+}
+surfaceTension
+{
+    A     0.21717599;
+    B     0;
+    Tc    412.41;
+    n     2.45181;
+    Tmin  250.0;
+    Tmax  280.0;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
     uniquac
     {
         origin        predicted;

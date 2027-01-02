@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-methyl-1-(4-sulphonylphenyl)-  (C7H10N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1Methyl14Sulphonylphenyl;
+formula     C7H10N2O2S;
+InChIKey    WFTJFTSPBXMBSH-UHFFFAOYSA-N;
+MW          186.229;      // g/mol
+Tb          665.08;      // K
+HvapTb      70397.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4361669  2361.2703  -132.121);
+    Trange        (200.0  685.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2423446  0.00170731  0);
+    Trange        (200.0  665.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5217852;
+        D     -0.00061694;
+        E     0;
+        Tmin  200.0;
+        Tmax  665.1;
+    }
+}
+surfaceTension
+{
+    A     0.09755246;
+    B     0;
+    Tc    1023.21;
+    n     1.77466;
+    Tmin  200.0;
+    Tmax  665.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

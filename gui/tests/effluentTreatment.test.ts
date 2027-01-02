@@ -112,7 +112,7 @@ describe("the words of the sections", () => {
 
 describe("the numbers typed in the text", () => {
   it("are specifications, limits and quoted values", () => {
-    const typed = new Set([...EFFLUENT_STEPS.map((s) => s.body), EFFLUENT_OPENING].join(" ").replace(/\{@[^|}]*\|/g, "").match(/\d[\d\u2009]*(\.\d+)?/g));
+    const typed = new Set([...EFFLUENT_STEPS.map((s) => s.body), EFFLUENT_OPENING].join(" ").replace(/\{@[^|}]*\|/g, "").match(/\d[\d\u202f]*(\.\d+)?/g));
     const computed = [F.k(F.W_ANILINE.cod, 2), F.f(F.W_ANILINE.load, 0), F.f(100 * F.needed(F.W_ANILINE.cod, 100), 1), F.k(F.DILUTION, 2), F.f(F.W_ANILINE.organic, 0), F.f(100 * F.W_ANILINE.organic / F.PRODUCT.kg, 1), F.f(F.COLD_GAS, 1), F.f(F.doubling(F.FEED), 1), F.f(F.halving(0.2), 1), F.f(F.halving(0.3), 1),
       F.k(1e3 * F.W_ANILINE.organic / F.W_ANILINE.m3, 1), F.g(F.PATH.aniline, 2), F.f(F.PATH.load, 1), F.f(F.PATH.oxygen, 1), F.f(F.PATH.vss, 1), F.g(F.W_ANILINE.load / F.PATH.load, 1)];
     for (const c of computed) typed.delete(c);

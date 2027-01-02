@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxymethylphosphonic acid, 2,6-dichloro-  (C7H7Cl2O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphonicAcid26Dichloro;
+formula     C7H7Cl2O4P;
+InChIKey    COUPWLQPCDMCBK-UHFFFAOYSA-N;
+MW          257.003;      // g/mol
+Tb          733.06;      // K
+HvapTb      63830.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7567275  2267.7435  -128.491);
+    Trange        (200.0  753.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

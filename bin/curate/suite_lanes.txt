@@ -137,6 +137,10 @@ PRE  | ISO*2  | bin/curate/check_drill_in.py                       | ISO (privat
 PRE  | ISO    | bin/curate/check_feed_switch.py                    | ISO (private slot tree; measured: writes 0, 0/bed.profile (a case written in place; re-traced alone))
 PRE  | ISO    | bin/curate/check_thermal_bed.py                    | ISO (private slot tree; measured: writes 0 (+8 more))
 PRE  | PAR    | bin/curate/check_volatility_declaration.py         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
+PRE  | PAR    | bin/curate/check_assumed_enthalpy_datum.py         | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
+PRE  | PAR    | bin/curate/check_predicted_catalogue.py            | gatekit.probe_copy: every run is in a private copy under /tmp; reads the predicted records; writes nothing in the tree
+PRE  | PAR    | bin/curate/check_unifac_completed.py               | builds test/excess_enthalpy_check.cpp against libchoupo in a mkdtemp and runs it from the repository root; the choupoProps runs are private copies (gatekit); writes nothing in the tree
+PRE  | PAR    | bin/curate/check_predicted_formation.py            | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_seal_verdict.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO*2  | bin/curate/check_cycle_css.py                      | ISO (private slot tree; measured: writes 0 (+392 more))
 PRE  | PAR    | bin/curate/check_electrolyte_sidecars.py           | on the kit (DEV.md 4c C420 batch 2): every run is in a private gatekit.probe_copy under /tmp; writes nothing in the tree (checked: no file in the tree newer than the run)
@@ -298,6 +302,7 @@ PRE  | PAR    | bin/curate/check_henry_stationarity.py             | builds test
 PRE  | PAR    | bin/curate/check_henry_mixture.py                  | builds test/henry_mixture_check.cpp + the kernel source into a private temp dir against build/ libchoupo; writes nothing in the tree (C729 S1)
 PRE  | PAR    | bin/curate/check_pitzer_set.py                     | builds test/pitzer_set_check.cpp against build/ libchoupo and runs it on the synthetic case tree test/fixtures/pitzerSet; writes nothing in the tree (low-T L1a)
 PRE  | PAR    | bin/curate/check_henry_mixed_package.py            | builds test/henry_mixed_package_check.cpp into a private temp dir against build/ libchoupo; reads test/fixtures/henry_mixed; writes nothing in the tree (C729 S2)
+PRE  | SERIAL | bin/curate/check_uniquac_caloric.py                | builds test/uniquac_caloric_check.cpp into a private temp dir against build/ libchoupo; reads test/fixtures/uniquac_caloric; fetch writes archiveExtracts of two heats cases (gitignored, idempotent); writes nothing tracked (lote 56)
 PRE  | ISO    | bin/curate/check_kremser_inventory.py              | ISO (private slot tree; measured: writes tutorials/steady/absorption/absorber01_NH3_water/converged (+35 more))
 PRE  | PAR    | bin/regen-llm-docs --check                         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_schema_coverage.py                | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
@@ -488,6 +493,7 @@ PRE  | ISO*2  | bin/curate/check_view_matches_calls.py               | C470 (202
 PRE  | ISO    | bin/curate/check_vliq_datum.py                       | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_volume_translation.py               | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_water_one_home.py                   | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
+PRE  | PAR    | bin/curate/test_cognac_table.py                      | scratch records under /tmp only; writes nothing in the tree
 PRE  | PAR    | bin/curate/test_source_headers_tool.py               | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | PAR    | bin/curate/test_source_headers_vendored.py           | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | SERIAL | bin/curate/check_stagek_continuity.py                | C470: stays SERIAL -- writes build/linux64Gcc/stageKRequests.txt, which exists in the real tree, so the slot shadow's symlink writes through to it (gate-isolation-leak measured 2026-11-22)

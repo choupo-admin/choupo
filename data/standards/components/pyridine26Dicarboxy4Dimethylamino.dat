@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,6-dicarboxy-4-dimethylamino-  (C9H10N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine26Dicarboxy4Dimethylamino;
+formula     C9H10N2O4;
+InChIKey    RGLRPFJZRHPBJF-UHFFFAOYSA-N;
+MW          210.189;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2001.3216 -2.4195917 0.0010571266);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12002084;
+    B     0;
+    Tc    1153.85;
+    n     2.81916;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-acetoxymethyl-  (C6H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4Acetoxymethyl;
+formula     C6H8N2O2;
+InChIKey    DWFVOYGDFIDRJK-UHFFFAOYSA-N;
+MW          140.142;      // g/mol
+Tc          876.67;      // K
+Pc          44.862;      // bar
+omega       0.6040;      // -
+Tb          609.17;      // K
+HvapTb      62487.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4643253  2260.1115  -102.256);
+    Trange        (200.0  629.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1675.9708 -1.8698988 0.00075426657);
+    Trange        (200.0  609.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0901985  0.00164587  0);
+    Trange        (200.0  609.2);
+}
+surfaceTension
+{
+    A     0.082424372;
+    B     0;
+    Tc    937.18;
+    n     1.43232;
+    Tmin  200.0;
+    Tmax  609.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

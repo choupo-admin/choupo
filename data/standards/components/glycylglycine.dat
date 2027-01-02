@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycylglycine  (C4H8N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycylglycine;
+formula     C4H8N2O3;
+CAS         556-50-3;
+InChIKey    YMAWOPBAYDPSLA-UHFFFAOYSA-N;
+MW          132.119;      // g/mol
+Tc          832.64;      // K
+Pc          52.510;      // bar
+omega       1.1505;      // -
+Tb          617.68;      // K
+HvapTb      50365.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6165798  1890.9105  -94.0117);
+    Trange        (510.0  637.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.086201  0.00146659  0);
+    Trange        (510.0  617.7);
+}
+surfaceTension
+{
+    A     0.069421981;
+    B     0;
+    Tc    950.28;
+    n     1.19527;
+    Tmin  510.0;
+    Tmax  617.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -554604.0;      // J/mol ideal gas
+    s_298     450.524;      // J/(mol K) absolute
+    vaporisation { dH_298 106257.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.492 0.5447 -0.0003397 7.686e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-azanylethanoylamino)ethanoic acid" "n-glycylglycine" "diglycine" "glycine, n-glycyl-" "glycine dipeptide" "gly-gly" "glycyl-glycine" "glycine, glycyl-" "alpha-glycylglycine" "gly2" "glygly" "2-(aminoacetamido)acetic acid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

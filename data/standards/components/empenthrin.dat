@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: empenthrin  (C18H26O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        empenthrin;
+formula     C18H26O2;
+CAS         54406-48-3;
+InChIKey    YUGWDVYLFSETPE-JLHYYAGUSA-N;
+MW          274.404;      // g/mol
+Tc          745.19;      // K
+Pc          15.235;      // bar
+omega       0.6520;      // -
+Tb          568.57;      // K
+HvapTb      59009.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5368629  2153.3073  -93.3423);
+    Trange        (200.0  588.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1216.1696 -0.98496918 0.00031266137);
+    Trange        (200.0  568.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8628138  0.00124757  0);
+    Trange        (200.0  568.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.722212;
+        B     2725.5112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  568.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7601918;
+        D     -0.00077656;
+        E     0;
+        Tmin  200.0;
+        Tmax  568.6;
+    }
+}
+surfaceTension
+{
+    A     0.051175225;
+    B     0;
+    Tc    874.72;
+    n     1.33971;
+    Tmin  200.0;
+    Tmax  568.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-75.270499 1.9294072 -0.0012957193 3.5284544e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -183290.0;      // J/mol ideal-gas
+    s_298     741.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 3; } { group C; count 1; } { group CH=C; count 2; } { group CH_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 1; } { group CH=C; count 2; } { group CHtripleC; count 1; } { group COO; count 1; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group CH; count 1; } { group dCH; count 2; } { group dC; count 2; } { group tCH; count 1; } { group tC; count 1; } { group CH_ring; count 2; } { group C_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(e)-4-methylhept-4-en-1-yn-3-yl] 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate" "vaporthrin" "d-empenthrin" "bunganon va plate" "empenthrin [iso]" "s 2852 forte" "(rs)-(e)-1-ethynyl-2-methyl-2-pentenyl(1r)-cis,trans-chrysanthemate" "1-ethynyl-2-methylpent-2-enyl 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropanecarboxylate" "cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2-methyl-1-propenyl)-, 1-ethynyl-2-methyl-2-pentenyl ester" "1-ethinyl-2-methyl-2-penten-1-yl chrysanthemate" "1-ethynyl-2-methyl-2-pentenyl chrysanthemate" "o257" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je4008052"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=194120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

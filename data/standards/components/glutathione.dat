@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glutathione  (C10H17N3O6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glutathione;
+formula     C10H17N3O6S;
+InChIKey    RWSXRVCMGQZWBV-WDSKDSINSA-N;
+MW          307.321;      // g/mol
+Tc          845.93;      // K
+Pc          34.159;      // bar
+omega       2.0236;      // -
+Tb          688.54;      // K
+HvapTb      37457.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4695625  1470.9359  -91.5308);
+    Trange        (200.0  708.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

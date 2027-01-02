@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-7-amino-9-fluorenone  (C13H8BrNO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo7Amino9Fluorenone;
+formula     C13H8BrNO;
+InChIKey    RXQGYCZVNFMPJO-UHFFFAOYSA-N;
+MW          274.117;      // g/mol
+surfaceTension
+{
+    A     0.10216602;
+    B     0;
+    Tc    1153.85;
+    n     2.23172;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

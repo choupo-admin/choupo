@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/enrtlSetPairs.schema.json",
+  "title": "electrolyte NRTL set pairs (pairs.dat)",
+  "description": "The molecule-molecule and molecule-ion-pair parameters of an eNRTL set.",
+  "x-choupo": {
+    "home": "data/standards/parameters/eNRTL/<Set>/pairs.dat",
+    "caseHome": "constant/parameters/eNRTL/<Set>/pairs.dat",
+    "reader": "src/thermo/electrolyte/ENRTLActivity.cpp (ENRTLActivity constructor)",
+    "select": "recordType eNRTLSetPairs",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "convention",
+    "moleculePairs",
+    "ionPairs"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`eNRTLSetPairs`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "set": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "model": {
+      "type": "string",
+      "description": "`eNRTL`.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Must equal the set's.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:196",
+      "x-whenMissing": "refuse"
+    },
+    "moleculePairs": {
+      "type": "array",
+      "description": "`{ first; second; a; b; alpha; }`.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:200",
+      "x-whenMissing": "refuse",
+      "items": {
+        "type": "object",
+        "description": "One pair.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "first": {
+            "type": "string",
+            "description": "first.",
+            "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:201",
+            "x-whenMissing": "refuse"
+          },
+          "second": {
+            "type": "string",
+            "description": "second.",
+            "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:201",
+            "x-whenMissing": "refuse"
+          },
+          "a": {
+            "type": "number",
+            "description": "a.",
+            "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:202",
+            "x-whenMissing": "refuse"
+          },
+          "b": {
+            "type": "number",
+            "description": "b.",
+            "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:202",
+            "x-whenMissing": "refuse"
+          },
+          "alpha": {
+            "type": "number",
+            "description": "alpha.",
+            "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:202",
+            "x-whenMissing": "refuse"
+          },
+          "row": {
+            "type": "string",
+            "description": "Row of the printed table.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          },
+          "sigma_a": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Printed uncertainty of a.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          },
+          "sigma_b": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Printed uncertainty of b.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ionPairs": {
+      "type": "array",
+      "description": "`{ molecule; cation; anion; alpha; tau_m_ca { a; b; }; tau_ca_m { a; b; }; }`.",
+      "x-reader": "src/thermo/electrolyte/ENRTLActivity.cpp:211",
+      "x-whenMissing": "refuse"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source, page, review.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)",
+      "x-open": true
+    }
+  },
+  "additionalProperties": false
+}

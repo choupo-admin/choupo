@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetradecyllactate  (C17H34O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        myristylLactate;
+formula     C17H34O3;
+CAS         1323-03-1;
+InChIKey    BORJONZPSTVSFP-UHFFFAOYSA-N;
+MW          286.456;      // g/mol
+Tc          768.16;      // K
+Pc          13.271;      // bar
+omega       1.1492;      // -
+Tb          623.67;      // K
+HvapTb      62917.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2363637  2118.381  -122.951);
+    Trange        (200.0  643.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1169.1982 -0.97863874 0.00031445803);
+    Trange        (200.0  623.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9938249  0.00143309  0);
+    Trange        (200.0  623.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.1585;
+        B     3041.6562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5171536;
+        D     -0.00105702;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+surfaceTension
+{
+    A     0.056463373;
+    B     0;
+    Tc    959.50;
+    n     1.63789;
+    Tmin  200.0;
+    Tmax  623.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-41.521285 1.8607184 -0.0010994574 2.4882017e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -867660.0;      // J/mol ideal gas
+    s_298     912.191;      // J/(mol K) absolute
+    vaporisation { dH_298 111754.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetradecyl 2-oxidanylpropanoate" "tetradecyl lactate" "tetradecyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, tetradecyl ester" "lactic acid tetradecyl ester" "tetradecyl 2-hydroxypropionate" "lactic acid, n-tetradecyl ester" "2-hydroxypropanoic acid, tetradecyl ester" "propanoic acid,2-hydroxy-, tetradecyl ester" "lacticacid, tetradecyl ester (8ci);cegesoft c 17;ceraphyl 50;crodamol ml;dermolml;myristyl lactate;tetradecyl lactate;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

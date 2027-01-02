@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(5-((4-methoxyphenyl)amino)-1,2,4-thiadiazol-3-yl)propan-2-ol  (C12H15N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        154MethoxyphenylAmino124Thiadiazol3YlPropan2Ol;
+formula     C12H15N3O2S;
+InChIKey    LXPDOPIXDQKGRR-UHFFFAOYSA-N;
+MW          265.331;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1742.299 -1.9582508 0.00077271994);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0606376  0.00080111  0);
+    Trange        (370.0  550.0);
+}
+surfaceTension
+{
+    A     0.10133279;
+    B     0;
+    Tc    1153.85;
+    n     2.73735;
+    Tmin  370.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79090.5;      // J/mol ideal gas
+    s_298     627.372;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

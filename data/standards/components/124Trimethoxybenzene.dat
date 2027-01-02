@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-trimethoxybenzene  (C9H12O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124Trimethoxybenzene;
+formula     C9H12O3;
+CAS         135-77-3;
+InChIKey    AGIQIOSHSMJYJP-UHFFFAOYSA-N;
+MW          168.192;      // g/mol
+Tc          745.47;      // K
+Pc          29.795;      // bar
+omega       0.5688;      // -
+Tb          531.47;      // K
+HvapTb      56224.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7554442  2169.7829  -74.6445);
+    Trange        (200.0  551.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1434.679 -1.137297 0.00035820501);
+    Trange        (200.0  531.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2988615  0.00133827  0);
+    Trange        (200.0  531.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.809854;
+        B     2323.0354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  531.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6802622;
+        D     -0.00057539;
+        E     0;
+        Tmin  200.0;
+        Tmax  531.5;
+    }
+}
+surfaceTension
+{
+    A     0.063376267;
+    B     0;
+    Tc    817.64;
+    n     0.995399;
+    Tmin  200.0;
+    Tmax  531.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (65.9 0.47136 -2.992e-05 -9.28e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -412160.0;      // J/mol ideal-gas
+    s_298     421.63;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene, 1,2,4-trimethoxy-" "hydroxyhydroquinone trimethyl ether" "agiqioshsmjyjp-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-196950.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

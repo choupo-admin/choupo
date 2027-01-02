@@ -1,0 +1,169 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- 1Pentanol(i) + nNonane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair 1Pentanol nNonane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.755 -> 0.607 K
+  (95th percentile 1.849 -> 1.155, max 2.122 -> 1.432) over 75 bubble
+  points of 3 article(s); mean |dH| 152 -> 30 J/mol (max 232 -> 123) over
+  18 heats of 1 article(s); held-out bubble articles (1) 0.321 -> 0.498 K
+  (95th percentile 0.499 -> 1.221, max 0.527 -> 1.432); temperatures of
+  nine that split the liquid 0 -> 0; azeotrope at 40 kPa: measured x
+  0.493, 377.93 K, x 0.583, 379.14 K -> x 0.552, 379.02 K.
+
+  NOT ACCEPTED (heldOutBubble): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/1Pentanol-nNonane`, then run the case; it
+  writes 1Pentanol-nNonane.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i 1Pentanol; j nNonane; }
+
+components  ( 1Pentanol  nNonane );
+model       NRTL;
+
+parameters
+{
+    i           1Pentanol;
+    j           nNonane;
+    a_ij        0.12914572;
+    b_ij        157.60769828;
+    a_ji        -0.68617110;
+    b_ji        693.22145023;
+    alpha       0.47000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/1Pentanol-nNonane";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+    );
+    fingerprint "501f7da9018c5095";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          187.08711214;
+    rms_K         0.73243045;
+    nDataPoints   84;
+    identifiable  true;
+    maxAbsCorr    0.96204750;
+
+    validity
+    {
+        temperature { min 298.15 K; max 406.20 K; }
+        pressure    { min 26660 Pa; max 79990 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     notValidated;
+
+    heldOut
+    {
+        points      9;
+        aad_pct     0.121662;
+        aad_K       0.498133;
+        domain_x1   ( 0.150000 0.900000 );
+    }
+
+    acceptance
+    {
+        maxAAD      0.103300;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        18.12 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 3;
+    bubbleArticlesHeldOut          1;
+    bubblePoints                   75;
+    meanAbsError                   0.6066 K;
+    meanAbsErrorBefore             0.7545 K;
+    p95AbsError                    1.1549 K;
+    p95AbsErrorBefore              1.8490 K;
+    maxAbsError                    1.4320 K;
+    maxAbsErrorBefore              2.1216 K;
+    heldOutMeanAbsError            0.4981 K;
+    heldOutMeanAbsErrorBefore      0.3213 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     18;
+    heatMeanAbsError               29.6 J/mol;
+    heatMeanAbsErrorBefore         152.3 J/mol;
+    heatMaxAbsError                123.1 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( heldOutBubble );
+    verdict                        notAccepted;
+}

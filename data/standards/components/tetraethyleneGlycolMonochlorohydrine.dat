@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethylene glycol mono(2-chloroethyl) ether  (C8H17ClO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetraethyleneGlycolMonochlorohydrine;
+formula     C8H17ClO4;
+CAS         5197-66-0;
+InChIKey    ISYSKYJOWFLWCM-UHFFFAOYSA-N;
+MW          212.670;      // g/mol
+Tc          754.89;      // K
+Pc          25.456;      // bar
+omega       1.1728;      // -
+Tb          587.51;      // K
+HvapTb      63386.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6488388  2247.4977  -103.458);
+    Trange        (200.0  607.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1390.5842 -0.91811851 0.00024552703);
+    Trange        (200.0  587.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6561152  0.00128636  0);
+    Trange        (200.0  587.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.748936;
+        B     2813.5681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7358468;
+        D     -0.00021616;
+        E     0;
+        Tmin  200.0;
+        Tmax  587.5;
+    }
+}
+surfaceTension
+{
+    A     0.062656447;
+    B     0;
+    Tc    903.86;
+    n     1.07835;
+    Tmin  200.0;
+    Tmax  587.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.998471 0.89340167 -0.00046470843 7.6002733e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -773080.0;      // J/mol ideal-gas
+    s_298     585.75;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2O; count 2; } { group CH2Cl; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 1; } { group CH2O; count 3; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group Cl; count 1; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-(2-chloroethyloxy)ethoxy]ethoxy]ethanol" "2-[2-[2-(2-chloroethoxy)ethoxy]ethoxy]ethanol" "2-{2-[2-(2-chloroethoxy)ethoxy]ethoxy}ethanol" "2-{2-[2-(2-chloroethoxy)ethoxy]ethoxy}ethan-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-447270.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

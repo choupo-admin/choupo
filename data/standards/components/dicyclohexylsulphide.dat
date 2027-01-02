@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dicyclohexyl sulfide  (C12H22S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylsulphide;
+formula     C12H22S;
+CAS         7133-46-2;
+InChIKey    FTAORUVBXKFVDA-UHFFFAOYSA-N;
+MW          198.368;      // g/mol
+Tc          800.91;      // K
+Pc          26.488;      // bar
+omega       0.3961;      // -
+Tb          558.20;      // K
+HvapTb      52915.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2369591  2018.2873  -81.2015);
+    Trange        (290.0  578.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1207.1009 -0.7899614 0.00020719891);
+    Trange        (290.0  558.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3517072  0.00157972  0);
+    Trange        (290.0  558.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.325923;
+        B     2641.5032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  558.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8409688;
+        D     -0.00075651;
+        E     0;
+        Tmin  290.0;
+        Tmax  558.2;
+    }
+}
+surfaceTension
+{
+    A     0.051375944;
+    B     0;
+    Tc    858.77;
+    n     1.00444;
+    Tmin  290.0;
+    Tmax  558.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179698.5;      // J/mol ideal gas
+    s_298     514.600;      // J/(mol K) absolute
+    vaporisation { dH_298 72977.5; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-119.63 1.38239 -0.0007508 1.232e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 10; } { group c-CH; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group CH_ring; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexylsulfanylcyclohexane" "dicyclohexyl sulfide" "dicyclohexyl sulphide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2003.11.012"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

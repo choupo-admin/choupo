@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-benzylidene-2-phenazinoylhydrazine  (C20H14N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzylidene2Phenazinoylhydrazine;
+formula     C20H14N4O;
+InChIKey    NCDQQKMTJHWNED-UHFFFAOYSA-N;
+MW          326.359;      // g/mol
+surfaceTension
+{
+    A     0.089277544;
+    B     0;
+    Tc    1153.85;
+    n     2.76284;
+    Tmin  520.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

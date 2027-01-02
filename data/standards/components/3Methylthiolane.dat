@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methyl thiolane  (C5H10S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylthiolane;
+formula     C5H10S;
+CAS         4740-00-5;
+InChIKey    DLABLFPCTXRQMY-UHFFFAOYSA-N;
+MW          102.195;      // g/mol
+Tc          641.30;      // K
+Pc          43.056;      // bar
+omega       0.2124;      // -
+Tb          408.36;      // K
+HvapTb      37249.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1698093  1486.1448  -51.467);
+    Trange        (200.0  428.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1270.7698 -1.2084694 0.00045710265);
+    Trange        (200.0  408.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6233003  0.00158701  0);
+    Trange        (200.0  408.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.019772;
+        B     1211.2671;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.566208;
+        D     -0.0018278;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.4;
+    }
+}
+surfaceTension
+{
+    A     0.071527405;
+    B     0;
+    Tc    641.30;
+    n     1.35146;
+    Tmin  200.0;
+    Tmax  408.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.385149 0.46972747 -0.00030178146 7.8755108e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -40790.0;      // J/mol ideal-gas
+    s_298     350.51;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "thiophene, tetrahydro-3-methyl-" "3-methyl tetrahydrothiophene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=67630.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

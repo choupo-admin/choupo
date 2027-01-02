@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Cycloheptatrien-1-one, 2,5-dihydroxy-  (C7H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Cycloheptatrien1One25Dihydroxy;
+formula     C7H6O3;
+InChIKey    JVHGZUMMCUZPHC-UHFFFAOYSA-N;
+MW          138.122;      // g/mol
+Tc          835.85;      // K
+Pc          71.094;      // bar
+omega       0.8271;      // -
+Tb          583.41;      // K
+HvapTb      67496.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8572754  2272.3869  -115.031);
+    Trange        (200.0  603.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1769.724 -1.5746276 0.0005367585);
+    Trange        (200.0  583.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0159313  0.00166239  0);
+    Trange        (200.0  583.4);
+}
+surfaceTension
+{
+    A     0.068566429;
+    B     0;
+    Tc    897.56;
+    n     0.589402;
+    Tmin  200.0;
+    Tmax  583.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

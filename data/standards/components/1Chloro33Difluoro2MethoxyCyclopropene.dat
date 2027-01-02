@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro-3,3-difluoro-2-methoxy-cyclopropene  (C4H3ClF2O, CAS 59034-34-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro33Difluoro2MethoxyCyclopropene;
+formula     C4H3ClF2O;
+CAS         59034-34-3;
+InChIKey    QMDJYKHWEBKINT-UHFFFAOYSA-N;
+MW          140.513;      // g/mol
+Tc          547.54;      // K
+Pc          40.829;      // bar
+omega       0.3724;      // -
+Tb          365.61;      // K
+HvapTb      30037.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.03 0.61882 -0.000742 3.535e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3O; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C_ring; count 1; } { group dC_ring; count 2; } { group F; count 2; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranyl-3,3-bis(fluoranyl)-2-methoxy-cyclopropene" "agn-pc-03en2g" "cyclopropene, 1-chloro-3,3-difluoro-2-methoxy-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -543190.0;      // J/mol ideal-gas
+    s_298     349.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-457790.0"; }
+}

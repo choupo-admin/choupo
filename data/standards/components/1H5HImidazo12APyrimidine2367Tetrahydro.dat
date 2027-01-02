@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H,5H-Imidazo[1,2-a]pyrimidine, 2,3,6,7-tetrahydro-  (C6H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1H5HImidazo12APyrimidine2367Tetrahydro;
+formula     C6H11N3;
+InChIKey    FRFFEOZSNKLMBR-UHFFFAOYSA-N;
+MW          125.175;      // g/mol
+Tc          815.49;      // K
+Pc          53.047;      // bar
+omega       0.5011;      // -
+Tb          548.47;      // K
+HvapTb      55855.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5541986  2133.1268  -79.4902);
+    Trange        (200.0  568.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1399.2615 -1.102256 0.00034388993);
+    Trange        (200.0  548.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

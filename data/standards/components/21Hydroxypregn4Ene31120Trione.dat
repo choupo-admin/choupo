@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21-Hydroxypregn-4-ene-3,11,20-trione  (C21H28O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21Hydroxypregn4Ene31120Trione;
+formula     C21H28O4;
+InChIKey    FUFLCEKSBBHCMO-KJQYFISQSA-N;
+MW          344.451;      // g/mol
+Tc          692.70;      // K
+Pc          18.595;      // bar
+omega       1.3007;      // -
+Tb          556.35;      // K
+HvapTb      22872.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.0618147  1095.2462  -23.6663);
+    Trange        (460.0  576.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4823812  -6.78e-06  0);
+    Trange        (460.0  556.3);
+}
+surfaceTension
+{
+    A     0.057721613;
+    B     0;
+    Tc    855.92;
+    n     1.15321;
+    Tmin  460.0;
+    Tmax  556.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

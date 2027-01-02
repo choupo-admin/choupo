@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Aspartame  (C14H18N2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lAspartame;
+formula     C14H18N2O5;
+InChIKey    IAOZJIPTCAWIRG-QWRGUYRKSA-N;
+MW          294.307;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-3.9834255 1.2993136 -0.00079706086 1.7460043e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

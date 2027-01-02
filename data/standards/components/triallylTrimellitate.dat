@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Benzenetricarboxylic acid, triallyl ester  (C18H18O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triallylTrimellitate;
+formula     C18H18O6;
+CAS         2694-54-4;
+InChIKey    GRPURDFRFHUDSP-UHFFFAOYSA-N;
+MW          330.336;      // g/mol
+Tc          853.91;      // K
+Pc          15.949;      // bar
+omega       1.0821;      // -
+Tb          680.40;      // K
+HvapTb      70343.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3554707  2383.9194  -132.345);
+    Trange        (200.0  700.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1498.3093 -1.3165035 0.00043310699);
+    Trange        (200.0  680.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9450374  0.00131963  0);
+    Trange        (200.0  680.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.124789;
+        B     3616.3384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  680.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7948694;
+        D     -0.00034573;
+        E     0;
+        Tmin  200.0;
+        Tmax  680.4;
+    }
+}
+surfaceTension
+{
+    A     0.067942033;
+    B     0;
+    Tc    1046.77;
+    n     1.73407;
+    Tmin  200.0;
+    Tmax  680.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-30.730949 1.7591692 -0.0012054709 3.2218605e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -776810.0;      // J/mol ideal-gas
+    s_298     878.43;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2=CH; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 3; } { group dCH2; count 3; } { group dCH; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(prop-2-enyl) benzene-1,2,4-tricarboxylate" "triallyl benzene-1,2,4-tricarboxylate" "trimellitic acid triallyl ester" "1,2,4-triallyl trimellitate" "1,2,4-benzenetricarboxylic acid, tri-2-propenyl ester" "tri-2-propenyl 1,2,4-benzenetricarboxylate" "triprop-2-en-1-yl benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, triallyl ester (7ci,8ci)" "1,2,4-benzenetricarboxylic acid, 1,2,4-tri-2-propen-1-yl ester" "triallyl 1,2,4-benzenetricarboxylate" "1,2,4-benzenetricarboxylicacid, 1,2,4-tri-2-propen-1-yl ester" "1,2,4-benzenetricarboxylicacid, tri-2-propenyl ester (9ci);1,2,4-benzenetricarboxylic acid, triallylester (7ci,8ci);1,2,4-triallyl trimellitate;triam 705;triam 750;triallyl1,2,4-benzenetricarboxylate;triallyl trimellitate;trimellitic acid triallylester;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-473760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

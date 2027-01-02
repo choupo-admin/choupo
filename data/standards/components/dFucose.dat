@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-fucose  (C6H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dFucose;
+formula     C6H12O5;
+InChIKey    PNNNRSAQSRJVSB-DPYQTVNSSA-N;
+MW          164.157;      // g/mol
+Tc          920.01;      // K
+Pc          57.392;      // bar
+omega       2.4410;      // -
+Tb          747.15;      // K
+HvapTb      59682.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4688246  2147.5792  -127.02);
+    Trange        (200.0  767.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2123.9136 -2.7320759 0.0011740148);
+    Trange        (200.0  747.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.458747 0.70952171 -0.00033612654 3.5195025e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

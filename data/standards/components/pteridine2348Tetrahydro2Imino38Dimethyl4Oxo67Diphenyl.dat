@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,3,4,8-tetrahydro-2-imino-3,8-dimethyl-4-oxo-6,7-diphenyl-  (C20H17N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2348Tetrahydro2Imino38Dimethyl4Oxo67Diphenyl;
+formula     C20H17N5O;
+InChIKey    BSFPFBIYGKFKGB-UHFFFAOYSA-N;
+MW          343.390;      // g/mol
+surfaceTension
+{
+    A     0.16313569;
+    B     0;
+    Tc    1153.85;
+    n     4.05254;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

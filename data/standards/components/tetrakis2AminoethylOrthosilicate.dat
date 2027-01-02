@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrakis(2-aminoethyl) orthosilicate  (C8H24N4O4Si, CAS 7057-73-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetrakis2AminoethylOrthosilicate;
+formula     C8H24N4O4Si;
+CAS         7057-73-0;
+InChIKey    MEIYXMYVJKNCGO-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          268.389;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2O; count 4; } { group CH2NH2; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 8; } { group O; count 4; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetrakis(2-azanylethyl) silicate" "tetrakis(" "a-aminoethoxy)silane" "tetrakis(.beta.-aminoethoxy)silane" "silicic acid (h4sio4), tetrakis(2-aminoethyl) ester" "ethanol, silicate (ester)" "tetrakis(2-aminoethyl) silicate" "tetrakis(beta-aminoethoxy)silane" "ethanol, 2-amino-, silicate (ester)" "ethanol, 2-amino-, tetraester with silicic acid (h4sio4)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

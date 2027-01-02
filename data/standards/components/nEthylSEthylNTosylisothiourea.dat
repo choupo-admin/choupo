@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -ethyl-S-ethyl-N -tosylisothiourea  (C12H18N2O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylSEthylNTosylisothiourea;
+formula     C12H18N2O2S2;
+InChIKey    ZUMMJOAIAQRAMS-UHFFFAOYSA-N;
+MW          286.408;      // g/mol
+Tb          745.00;      // K
+HvapTb      61934.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6080646  2226.3924  -126.962);
+    Trange        (400.0  765.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1660.5221 -1.5914391 0.00052691963);
+    Trange        (400.0  745.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

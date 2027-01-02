@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-Cycloheptatrien-1-one, 3,5,7-tribromo-2-hydroxy-6-methyl-  (C8H5Br3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Cycloheptatrien1One357Tribromo2Hydroxy6Methyl;
+formula     C8H5Br3O2;
+InChIKey    HJSGHCUTQORQAZ-UHFFFAOYSA-N;
+MW          372.838;      // g/mol
+Tc          932.53;      // K
+Pc          60.655;      // bar
+omega       1.0743;      // -
+Tb          679.77;      // K
+HvapTb      62507.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.065715  2332.9229  -105.162);
+    Trange        (200.0  699.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

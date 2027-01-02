@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2-thione  (C3H6N2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine2Thione;
+formula     C3H6N2S;
+InChIKey    PDQAZBWRQCGBEV-UHFFFAOYSA-N;
+MW          102.155;      // g/mol
+Tc          809.46;      // K
+Pc          71.576;      // bar
+omega       0.3712;      // -
+Tb          515.92;      // K
+HvapTb      53122.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.680643  2096.4845  -67.4719);
+    Trange        (480.0  535.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (3.3837574 0.29070357 -0.00016486674 2.8808996e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

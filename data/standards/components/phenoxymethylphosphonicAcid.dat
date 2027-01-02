@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenoxymethylphosphonic acid  (C7H9O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphonicAcid;
+formula     C7H9O4P;
+InChIKey    OXWZBKRJVHTTES-UHFFFAOYSA-N;
+MW          188.119;      // g/mol
+Tb          693.01;      // K
+HvapTb      69700.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1943539  2314.4293  -140.465);
+    Trange        (200.0  713.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1823.0249 -1.8705696 0.00069090831);
+    Trange        (200.0  693.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

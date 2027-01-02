@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N -diethyl-2-(1-naphthyloxy)propionamide  (C17H21NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        napropamide;
+formula     C17H21NO2;
+CAS         15299-99-7;
+InChIKey    WXZVAROIGSFCFJ-UHFFFAOYSA-N;
+MW          271.360;      // g/mol
+Tc          871.46;      // K
+Pc          19.983;      // bar
+omega       0.9150;      // -
+Tb          671.90;      // K
+HvapTb      71164.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.439144  2387.1412  -133.46);
+    Trange        (350.0  691.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1367.2402 -1.0197319 0.00028637002);
+    Trange        (350.0  671.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8283623  0.00106484  0);
+    Trange        (350.0  671.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.762793;
+        B     3860.5615;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  671.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9049614;
+        D     -6.858e-05;
+        E     0;
+        Tmin  350.0;
+        Tmax  671.9;
+    }
+}
+surfaceTension
+{
+    A     0.05363452;
+    B     0;
+    Tc    1033.69;
+    n     1.34314;
+    Tmin  350.0;
+    Tmax  671.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-43.128 1.51536 -0.00098798 2.4586e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -160630.0;      // J/mol ideal-gas
+    s_298     641.23;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group ACH; count 7; } { group AC; count 3; } { group CH-O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 7; } { group AC; count 3; } { group CH-O; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-diethyl-2-naphthalen-1-yloxy-propanamide" "napropamid" "devrinol" "waylay" "racemic devrinol" "n,n-diethyl-2-(1-naphthyloxy)propanamide" "propanamide, n,n-diethyl-2-(1-naphthalenyloxy)-" "propionamide, n,n-diethyl-2-(1-naphthyloxy)-" "napropamide [iso:prop]" "n,n-diethyl-2-(1-naphthyloxy)propionamide" "n,n-diethyl-2-(naphthalen-1-yloxy)propanamide" "n,n-diethyl-2-(1-naphthalenyloxy)propanamide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=176110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

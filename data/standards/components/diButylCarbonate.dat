@@ -9,6 +9,7 @@
 
 name        diButylCarbonate;
 CAS         542-52-9;
+InChIKey    QLVWOKQMDLQXNN-UHFFFAOYSA-N;
 formula     C9H18O3;      // counted from the ChemSep v8.3 structure formula "CH3CH2CH2CH2(OCOO)CH2CH2CH2CH3" (derived 2026-09-03; reproduces MW to 0.001 %)
 reviewStatus interim;
 MW          174.2374;      // kg/kmol [origin=ChemSep v8.3]
@@ -67,8 +68,47 @@ uniquac
     q   6.0495;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.894136;
+        B     1669.5547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  478.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.494097;
+        D     -0.00164425;
+        E     0;
+        Tmin  200.0;
+        Tmax  478.7;
+    }
+}
+surfaceTension
+{
+    A     0.060992871;
+    B     0;
+    Tc    736.52;
+    n     1.52268;
+    Tmin  200.0;
+    Tmax  478.7;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethenyl 2-methylpropanoate  (C6H10O2, CAS 2424-98-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethenyl2Methylpropanoate;
+formula     C6H10O2;
+CAS         2424-98-8;
+InChIKey    WNMORWGTPVWAIB-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          572.85;      // K
+Pc          33.067;      // bar
+omega       0.3933;      // -
+Tb          391.34;      // K
+HvapTb      35299.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (18.17 0.50494 -0.0002341 2e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "vinyl 2-methylpropanoate" "vinyl isobutyrate" "isobutyric acid, vinyl ester" "propanoic acid,2-methyl-, ethenyl ester" "propanoic acid, 2-methyl-, ethenyl ester" "isobutyricacid, vinyl ester (6ci,7ci,8ci); vinyl isobutyrate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -364300.0;      // J/mol ideal-gas
+    s_298     426.87;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-225330.0"; }
+}

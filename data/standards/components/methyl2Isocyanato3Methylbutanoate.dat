@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2-isocyanato-3-methylbutanoate  (C7H11NO3, CAS 30293-86-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2Isocyanato3Methylbutanoate;
+formula     C7H11NO3;
+CAS         30293-86-8;
+InChIKey    JCVZXXSBCISMLJ-UHFFFAOYSA-N;
+MW          157.169;      // g/mol
+Tc          675.30;      // K
+Pc          31.036;      // bar
+omega       0.6169;      // -
+Tb          483.77;      // K
+HvapTb      47339.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH; count 2; } { group COO; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
+    joback ( { group CH3; count 3; } { group CH; count 2; } { group dCd; count 1; } { group COO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-isocyanato-3-methyl-butanoate" "2-isocyanato-3-methyl-butyric acid methyl ester" "(s)-(-)-2-isocyanato-3-methylbutyric acid methyl ester" "methyl n-(oxomethylene)valinate" "methyl n-(oxomethylidene)valinate" );
+// formation datum unavailable (element entropy missing): dHf_298=-521060.0 dGf_298=None
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

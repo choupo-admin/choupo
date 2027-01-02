@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-amino-2-methylpropyl)phosphonic acid  (C4H12NO3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino2MethylpropylPhosphonicAcid;
+formula     C4H12NO3P;
+InChIKey    DGSLPJDIFKVSIB-UHFFFAOYSA-N;
+MW          153.118;      // g/mol
+Tb          642.50;      // K
+HvapTb      73807.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6911043  2350.6312  -140.806);
+    Trange        (200.0  662.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

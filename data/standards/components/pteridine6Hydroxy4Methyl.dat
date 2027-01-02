@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-hydroxy-4-methyl-  (C7H6N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Hydroxy4Methyl;
+formula     C7H6N4O;
+InChIKey    YNFBWEAWNVAYFG-UHFFFAOYSA-N;
+MW          162.152;      // g/mol
+Tc          1030.49;      // K
+Pc          58.990;      // bar
+omega       0.7624;      // -
+Tb          721.04;      // K
+HvapTb      63754.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8028926  2250.9971  -128.228);
+    Trange        (200.0  741.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.179007 0.66116278 -0.00044826824 1.0698263e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

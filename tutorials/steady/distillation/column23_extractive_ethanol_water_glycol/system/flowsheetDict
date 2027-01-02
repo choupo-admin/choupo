@@ -18,11 +18,11 @@
   THE PROBLEM.  Ethanol/water forms a minimum-boiling azeotrope (x_ethanol
   0.885 on this NRTL record, 0.894 measured at 1 atm, Voutsas et al. 2011,
   Fluid Phase Equil. 308, 135, Table 5: 351.34 K; column03 shows the
-  ceiling).  Same extractive column with NO solvent, 40 stages, 75 kmol/h of
-  distillate: x_D(ethanol) 0.8714 at R = 3 and 0.8827 at R = 6, creeping up on
+  ceiling).  Same extractive column with NO solvent, 40 stages, three quarters
+  of the feed as distillate: x_D(ethanol) 0.8714 at R = 3 and 0.8827 at R = 6, creeping up on
   the azeotrope and never past it (measured in a scratch run of this column
   with the glycol flow set to 0.001 kmol/h, not pinned).  With 120 kmol/h of
-  EG fed three stages from the top, at R = 3 and the same 75 kmol/h, the
+  EG fed three stages from the top, at R = 3 and the same draw, the
   distillate is 0.9937: the glycol drags the water down the column.
 
   FEED / SPECIFICATION.  100 kmol/h, 85/15 ethanol/water, liquid at 345 K,
@@ -51,8 +51,8 @@
   the announcement is the engine's convergence aid, never silent.  Recycle:
   converged in 3 Wegstein iterations.  Closures printed by the run: mass
   100.000 %, worst element 0.0000 %, plant-boundary first law residual
-  at round-off.  Both columns are the full MESH: the reboiler duty (2816.80 and
-  779.21 kW) equals the reboiler's own envelope on the stage traffic (the run
+  at round-off.  Both columns are the full MESH: the reboiler duty (2817.05 and
+  778.92 kW) equals the reboiler's own envelope on the stage traffic (the run
   prints it as VERIFIED by a second route).  On the records before 2026-12-19
   the CMO model gave 2878.28 kW for the extractive reboiler against the
   MESH's 2878.78 (right to 0.02 %), but its envelope on CMO traffic
@@ -61,8 +61,9 @@
 
   WHAT IT DOES NOT CLAIM.  The glycol/ethanol and glycol/water pairs are
   Choupo's auto-promoted regressed NRTL records (reviewStatus autoPromoted,
-  no human review; water/EG grade SEVERE (max bubble-T deviation 2.49 K), ethanol/EG grade
-  `warning` (its figures are in the README), both in-sample bubble-T fits, so the
+  no human review; water/EG is an in-sample bubble-T fit graded SEVERE,
+  ethanol/EG an in-sample fit to bubble temperatures and heats of mixing;
+  the figures of both are in the README), so the
   solvent ratio is INDICATIVE; the EG vapour-pressure
   Antoine window is 433-647 K and the case evaluates it down to 298 K
   (announced by the run as extrapolated; EG is non-volatile there).  The

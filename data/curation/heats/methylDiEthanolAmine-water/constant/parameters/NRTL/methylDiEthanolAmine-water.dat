@@ -1,0 +1,156 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- methylDiEthanolAmine(i) + water(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair methylDiEthanolAmine water --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.20 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 1.069 -> 0.629 K
+  (95th percentile 2.370 -> 1.492, max 2.394 -> 2.924) over 29 bubble
+  points of 2 article(s); mean |dH| 1474 -> 59 J/mol (max 2016 -> 139)
+  over 20 heats of 2 article(s); the 13 discarded points 5.53 -> 6.82 K
+  (max 7.76 -> 9.39); temperatures of nine that split the liquid 0 -> 0.
+
+  NOT ACCEPTED (discardedWorse): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/methylDiEthanolAmine-water`, then run the case; it
+  writes methylDiEthanolAmine-water.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i methylDiEthanolAmine; j water; }
+
+components  ( methylDiEthanolAmine  water );
+model       NRTL;
+
+parameters
+{
+    i           methylDiEthanolAmine;
+    j           water;
+    a_ij        -2.22031372;
+    b_ij        22.67904212;
+    a_ji        9.20292108;
+    b_ji        -2075.10775982;
+    alpha       0.20000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/methylDiEthanolAmine-water";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-acs.jced.8b00054.dat";
+            doi       "10.1021/acs.jced.8b00054";
+            sha256    "87fdfe4ce4455970e1a0d55c274cb156e01b4f7f3922db74ae4e4ff88b26f625";
+            provenance measured;
+            archiveFile "acs.jced.8b00054.xml";
+            system    "methylDiEthanolAmine + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-je060396f.dat";
+            doi       "10.1021/je060396f";
+            sha256    "46f47b1d94ce1c02129dc4a2df0bf43a2c73c094ff8dffac04f46b6f017deead";
+            provenance measured;
+            archiveFile "je060396f.xml";
+            system    "methylDiEthanolAmine + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2007.03.010-b1.dat";
+            doi       "10.1016/j.jct.2007.03.010";
+            sha256    "592389bf6b9bd5809e87246417ff7f87396d66fa4713563fd59721f15375da6a";
+            provenance measured;
+            archiveFile "j.jct.2007.03.010.xml";
+            system    "methylDiEthanolAmine + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2015.06.006-b1.dat";
+            doi       "10.1016/j.jct.2015.06.006";
+            sha256    "df49a7b91c1c27246c9800c099c49ca31e547fdb0c9ea28fff17494549d5d304";
+            provenance measured;
+            archiveFile "j.jct.2015.06.006.xml";
+            system    "methylDiEthanolAmine + water";
+        }
+    );
+    fingerprint "f5467f9b8bdb96bc";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          42.64886632;
+    rms_K         0.87323093;
+    nDataPoints   49;
+    identifiable  false;
+    maxAbsCorr    0.99745680;
+
+    validity
+    {
+        temperature { min 313.15 K; max 403.03 K; }
+        pressure    { min 10000 Pa; max 90000 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        96.58 J/mol;
+    outliersDropped                13;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   29;
+    meanAbsError                   0.6294 K;
+    meanAbsErrorBefore             1.0695 K;
+    p95AbsError                    1.4924 K;
+    p95AbsErrorBefore              2.3698 K;
+    maxAbsError                    2.9242 K;
+    maxAbsErrorBefore              2.3942 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     20;
+    heatMeanAbsError               59.3 J/mol;
+    heatMeanAbsErrorBefore         1474.3 J/mol;
+    heatMaxAbsError                138.8 J/mol;
+    discardedMeanAbsError          6.8238 K;
+    discardedMeanAbsErrorBefore    5.5336 K;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( discardedWorse );
+    verdict                        notAccepted;
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 1,6-dihydro-2-methyl-  (C5H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine16Dihydro2Methyl;
+formula     C5H7N5;
+InChIKey    AHZLBUCQEZQBNK-UHFFFAOYSA-N;
+MW          137.146;      // g/mol
+Tc          1025.95;      // K
+Pc          71.697;      // bar
+omega       0.7085;      // -
+Tb          702.07;      // K
+HvapTb      66308.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0425884  2319.1533  -127.575);
+    Trange        (200.0  722.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2499114  0.00134017  0);
+    Trange        (200.0  702.1);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

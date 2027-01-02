@@ -4457,6 +4457,8 @@ answers the density of the whole set.  The leaves:
   \code{liquidMolarVolumeOf}, so they are today's numbers, bit for bit.
   Pressure is not applied.  Above the component's critical temperature the
   volume is refused by name: a hard limit.
+  A fourth route, \code{recordVolume.recordLaw}, comes FIRST when the record
+  carries its own density law (section~\ref{sec:nonvolatile-liquid-density}).
 \item \code{pureFluid} --- the case's \code{pureFluids} selection (IF97, or a
   Helmholtz record by name) on its liquid branch
   (\S\ref{sec:liquid-density-reference-leaf}).  The selection is an explicit
@@ -4518,6 +4520,153 @@ densities while the migration lasts --- a valve on the slice-0 wrapper and a
 pump on the methods --- and the table says so: \code{[twice]} when two
 consumers priced one exact state, \code{[two methods]} when one composition
 was priced by two methods anywhere in the run, with each consumer's range.
+
+\subsubsection{A liquid with no critical point: the record's density law}\label{sec:nonvolatile-liquid-density}
+A non-volatile liquid --- an ionic liquid is the case in point --- has no
+critical constants a Rackett curve could use, and before 2026-12-26 its only
+volume route was \code{Vliq} held flat in $T$ (announced).  Its density is
+measured and published as a law in temperature, and the record now carries it:
+\begin{equation}
+  \rho(T) = \sum_{i} c_i\,T^{\,i}\quad[\mathrm{kg\,m^{-3}},\ T\ \mathrm{in\ K}],
+  \qquad v(T) = M/\rho(T),
+\end{equation}
+written \code{liquidDensity \{ model polynomial; coefficients (c0 c1 ...); Trange (lo hi); \}}.
+The package takes it on the leaf \code{recordVolume.recordLaw}, ahead of every
+\code{Vliq} route (\code{ThermoPackage::liquidVolumeRouteOf}); its window is
+soft and a state outside it is announced, as for every polynomial law of a
+record.  The law is the record's one home for the volume: a record that also
+declares \code{Vliq} is refused, and \code{Vliq()} is derived as $M/\rho(298.15\,\mathrm{K})$
+for its other readers.  No pressure term is carried.  Validity: the law's own
+\code{Trange}; source: the record's \code{provenance \{ liquidDensity \{\} \}}.
+For [C$_6$mim][NTf$_2$] the law is eq.~2 of Chirico et al., Pure Appl.\ Chem.\
+81 (2009) 791: $\rho = 1640.95 - 0.9012\,T$, 258--373\,K, $U(k{=}2) = 0.1\,\%$
+(tutorial \code{ionicLiquid01\_nonvolatile\_heater\_flash}; record shape in
+\code{docs/design/nonvolatile-liquid-records.md}).
+
+\subsubsection{An assumed enthalpy datum for a conserved non-volatile liquid}\label{sec:assumed-enthalpy-datum}
+Every stream enthalpy is referred to the elements at 298.15\,K, so a
+component needs a formation enthalpy before any energy balance can price it.
+For most ionic liquids none has been measured.  A record may then declare
+\code{assumedEnthalpyDatum pureLiquid;}: the component's molar enthalpy is
+\begin{equation}
+  h_i(T) = h_i^\ast + \int_{298.15\,\mathrm{K}}^{T} c_{p,i}^{\mathrm{L}}\,\mathrm{d}T',
+  \qquad h_i^\ast \equiv 0\ \text{(assumed)},
+\end{equation}
+on the liquid only.  The liquid has no saturation line, so its pressure term
+is taken from $P_\mathrm{ref} = 0.1$\,MPa, the pressure its laws were measured
+at: $h_i$ gains $\int_{P_\mathrm{ref}}^{P} v_i(1-\alpha_i T)\,\mathrm{d}P = v_i(1-\alpha_i T)(P-P_\mathrm{ref})$,
+$v_i$ and $\alpha_i$ from the record's density law.  Over a unit the component contributes
+$(F_{i,\mathrm{out}} - F_{i,\mathrm{in}})\,h_i^\ast$ plus its sensible terms, so the
+stipulated $h_i^\ast$ cancels exactly when the unit conserves the component.
+The engine therefore enforces conservation: after every unit the flowsheet
+compares the component's amount in and out (relative $10^{-9}$) and refuses the
+run by name if they differ; a reaction heat with the component at
+$\nu_i \ne 0$, its gas, solid and ideal-gas legs and its entropy of formation are
+refused, each refusal ending with the sentence that a measured or estimated
+enthalpy of formation is what is missing.  The run, the energy report and
+\code{energyBalance\_byUnit.csv} say that the datum is assumed.  Validity: a
+flowsheet in which the component is conserved and liquid.  Gate
+\code{check\_assumed\_enthalpy\_datum}: the plant residual and every unit row are
+unchanged when $h_i^\ast$ is moved by $-400$ and $+1000$\,kJ/mol.
+
+\subsubsection{A predicted formation datum}\label{sec:predicted-formation-datum}
+A formation enthalpy estimated from the structure of the molecule is marked in
+the record: \code{standardThermochemistry \{ origin predictive; \dots\ \}}.  A
+measured datum carries no \code{origin}.  The error $\delta$ of the reaction
+enthalpy enters the two uses of the datum differently.  A heat of reaction is
+wrong by $\delta$ itself; an equilibrium constant is wrong by the factor
+\begin{equation}
+  \frac{K_\mathrm{predicted}}{K} = \exp\!\left(-\frac{\delta}{RT}\right),
+\end{equation}
+which for $|\delta| = 14$\,kJ/mol at 298.15\,K is a factor of 280.  The engine
+therefore (i) prices a heat of reaction with a predicted datum and warns,
+naming the species; (ii) uses the heat the case declares (\code{dH\_rxn} or
+\code{heatOfReaction}) in its place whenever there is one; and (iii) refuses,
+by name, every reading of the species' Gibbs energy of formation.  Balances
+written on the formation route itself (steady reactors that are not isothermal,
+the adiabatic gas batch, the dynamic vessel) cannot take a declared heat, so
+there the two together are refused.  A steady isothermal reactor takes its duty
+from the enthalpies of its streams: it warns that a declared heat is not used.
+Gate \code{check\_predicted\_formation}.
+
+\subsubsection{Predicted values in the catalogue}\label{sec:predicted-catalogue}
+Every compound has one record, in \code{data/standards/components/}.  A record may
+hold measured values, laws fitted to measurements, and values predicted from the
+structure of the molecule; the entry of each property in \code{provenance} says
+which.  Two fields are independent:
+\begin{itemize}
+  \item \code{origin} --- how the number was produced: \code{measured},
+    \code{fitted}, \code{literature}, \code{derived}, \code{predictive};
+  \item \code{confidence} --- how far it may be trusted: \code{project} (errors
+    within the tolerance of a project calculation), \code{screening} (up to twice
+    that), \code{indicative} (an order of magnitude).  A measured value may have a
+    low confidence; a value with no \code{confidence} has not been assessed.
+\end{itemize}
+Where both exist, the record keeps the measured value and not the predicted one.
+Every compound is available to every case.  A case chooses the least confidence it
+accepts, at the top of \code{constant/thermoPhysPropDict}:
+\begin{verbatim}
+acceptedConfidence project;     // or screening, or indicative (the default)
+\end{verbatim}
+A value below that level is absent from the case, and a calculation that needs it
+is refused, naming the component and the property.  The run prints
+\code{[predicted]} with each component whose predicted values it used and their
+confidence.  A name is looked for in the case, then in \code{data/standards/}, then
+in \code{data/local/}.
+
+A property the prediction is not trusted for is absent from the record, and a
+calculation that needs it is refused by name.  This is the case of the vapour
+pressure of heavy compounds.  The network is compared below with measured
+boiling points, by the boiling point it predicts:
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+predicted $T_b$ (K) & compounds & median error (K) \\
+\hline
+below 400  & 1124 & 2.2 \\
+400--500   & 1981 & 3.3 \\
+500--600   & 1269 & 6.4 \\
+600--650   & 176  & 11 \\
+650--700   & 66   & 24 \\
+700--750   & 20   & 34 \\
+750--850   & 19   & 79 \\
+above 850  & 10   & 137 \\
+\hline
+\end{tabular}
+\end{center}
+Above 650\,K the error is systematic, towards high values.  A record between
+650 and 750\,K is marked indicative; above 750\,K, with no measurement, it has
+no vapour pressure, $T_b$, $P_c$ or $\omega$.
+
+A liquid property is withheld when the five networks disagree more than they do
+for 95\,\% of the calibration compounds.  The limit is twice that for thermal
+conductivity and 1.5 times that for surface tension, after a check on compounds
+kept out of the training: 26 of 26 and 10 of 10 were within twice the tolerance
+of 30\,\%.  These samples are small: the values serve screening, not design.
+Density failed the same check, with fewer than nine in ten within twice, and keeps the usual limit.
+
+The file \code{data/groupEstimative/validation.csv} gives, by property, method and
+class or range, the number of compounds, the median error and the 90th
+percentile.  They describe the method on a set of compounds: the error of one
+predicted value stays unknown until that compound is measured.
+
+The records that rest on the Joback groups alone are worse for heavy compounds:
+median error 11 to 19\,K up to 600\,K, 43\,K at 600--650\,K, 60\,K at
+650--700\,K, 87\,K at 700--750\,K and 218\,K above 850\,K, again towards high
+values (3548 compounds).  They are marked indicative from 600\,K and have no
+value from 700\,K.  These limits state where the prediction stops being
+reliable; a compound may well boil above them.
+
+Where a scientific article gives a measured critical temperature or pressure, the
+record carries it, marked \code{origin measured} with the DOI of the article; a law
+fitted to measurements lists the DOI of each source.  Otherwise the critical
+temperature is Joback's ratio $T_b/T_c$ applied to the boiling
+point of the record, and the critical pressure is Joback's group sum, which
+does not contain $T_b$; $\omega$ follows from Lee and Kesler.  Against measured
+values the median error is 1 to 2\,\% for $T_c$ (1127 compounds) and 3 to 7\,\%
+for $P_c$ (1070), up to a predicted $T_b$ of 750\,K.  A molecule that the groups
+do not cover whole has none of the three.
+Gate \code{check\_predicted\_catalogue}.
 
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
@@ -7852,7 +8001,7 @@ from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/
 pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2526); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
 the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3206).  Without the flag the run prints that $h^E$ is omitted
 (\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
-the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
+the phase equilibrium.  NRTL and UNIQUAC read the flag (Wilson does not); the NRTL and UNIQUAC pairs refitted to bubble temperatures and measured heats of mixing (\file{bin/curate/pairs\_heats.py}, lote 56) carry it, and \file{bin/curate/check\_uniquac\_caloric.py} holds the UNIQUAC route to the NRTL route's identities and to measured heats.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
 $v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction
 (\file{src/thermo/ResolvedView.cpp}:591).
 
@@ -7873,7 +8022,7 @@ model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \f
 $h^E$ by less than 0.1~J/mol.
 
 \subsection{A network inside the Gibbs--Duhem relation, and one predicted pair judged}\label{sec:networks-inside-thermodynamics}
-The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no measured pair: how a flexible fitted
+The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no pair fitted to measurements: how a flexible fitted
 function can be placed so that it cannot break the Gibbs--Duhem relation, and what one published prediction is worth in the units of a design.  The
 engine holds no neural network and none was run; the chapter's miniature is arithmetic of the page, and its runs are native runs stored by
 \file{bin/curate/c1075\_network\_rows.py}.
@@ -7896,6 +8045,20 @@ The relation holds by construction, at constant temperature and pressure; it say
 their agreement with a measurement.  The first published network of this kind\cite{Specht2024} writes $g^E/\Rgas T$ as the output of the
 network times $x_1(1-x_1)$ times a factor that vanishes when the two molecules are the same; its successor\cite{Hoffmann2026} extends the form to
 any number of components and trains it also on heats of mixing and on liquid-liquid compositions.
+
+\paragraph{Two routes to the activity coefficients.}  The chapter's map separates measured numbers (temperatures, pressures, compositions), fitted
+numbers (chosen so that an equation passes near measurements) and predicted ones.  On route~A a network, or a group-contribution method, returns the
+parameters of a known equation, such as UNIQUAC or NRTL; on route~B it returns $g^E$ itself, as in Eq.~\eqref{eq:network-ge}.  Both give the activity
+coefficients, and the phases follow in the same way.  The six numbers judged below came by route~B and were rewritten for route~A.
+
+\paragraph{When a constant $N$ splits the liquid.}  With $N$ constant the Gibbs energy of mixing over $\Rgas T$ is
+$x_1\ln x_1+x_2\ln x_2+x_1x_2N$, with the second derivative
+\begin{equation}
+  \frac{1}{x_1x_2}-2N , \label{eq:network-curvature}
+\end{equation}
+smallest at $x_1=0.5$, where it is $4-2N$.  $N=2$ is the limit: up to it one liquid at every composition, above it two, with compositions that obey
+$\ln(x_2/x_1)=N(1-2x_1)$.  Since $N=\ln\gamma_i^\infty$, the 0.14 in $\ln\gamma$ of the declared tolerance leaves $N=2\pm0.14$ undecided; at $N=2.14$ the
+layers are at $x_1=0.28$ and $0.72$.
 
 \paragraph{The other way, and its area.}  Two separate functions, $\ln\gamma_1=x_2^{2}(p+qx_1)$ and $\ln\gamma_2=x_1^{2}(r+sx_1)$, have four free
 numbers.  Eq.~\eqref{eq:network-gammas} with $N=a+bx_1$ gives $p=a$, $q=s=2b$, $r=a-b$, so the relation leaves two.  The area test of
@@ -8489,7 +8652,7 @@ It carries no information about the vapour or the solid --- it gives
 $\gamma$ for the liquid only; you still supply $\Psat$ from Antoine
 (\S\ref{ch:vap}) and any $K_{sp}$ separately. The affine $\tau(T)$ is
 calorimetrically uncalibrated unless each pair is refit against
-measured $H^E$ (the \code{calorimetricFit} gate that NRTL exposes), so
+measured $H^E$ (the \code{calorimetricFit} gate that NRTL and UNIQUAC expose), so
 excess-enthalpy predictions from a VLE-only fit are not to be trusted.
 And because $\alpha$ is held fixed during a fit, a poor $\alpha$ choice
 cannot be repaired by the energy parameters.
@@ -9666,6 +9829,69 @@ exist, and that extrapolation outside the fitted data's temperature range
 should be avoided.  Alcohol/alcohol and alkane/alkane pairs inherit the
 limitations Weidlich and Gmehling list (zero residual part for a single main
 group).  A main-group pair absent from Table~IV makes the whole mixture refuse.
+
+\subsection{The completed tables: UNIFAC2 and UNIFACDortmund2}%
+\label{sec:unifac-completed}
+
+A group-contribution model is only as wide as its interaction table.  Where the
+table of Hansen \emph{et al.} has no $a_{mn}$, \code{UNIFAC} takes
+$\Psi_{mn}=1$ and says so; where the 1993 table has no triple,
+\code{UNIFACDortmund} refuses.  Hayer \emph{et al.}\ \cite{Hayer2025} close the
+gaps with a \emph{matrix-completion} model.  The parameters $a_{mn}$ form a
+square matrix, group against group.  Each group is given a short vector of
+latent features, each $a_{mn}$ is computed from the vectors of $m$ and $n$, and
+the vectors are trained so that $\ln\gamma_i$, through the unchanged UNIFAC
+equations, reproduces the measured activity coefficients.  A pair nobody
+measured gets its value from what its two groups do with all the others.  The
+same authors completed the modified UNIFAC (Dortmund), training on activity
+coefficients and excess enthalpies together \cite{Hayer2025mod}.
+
+\code{model UNIFAC2;} and \code{model UNIFACDortmund2;} are these two tables
+under the equations of Sections~\ref{sec:unifac} and
+\ref{sec:unifac-dortmund}; not one line of the model changes, only the folder
+of \file{data/standards/parameters/} that is read.  Three consequences:
+\begin{itemize}
+\item \emph{Every} value is a prediction, also where the older table holds a
+      fitted one.  The run announces it.
+\item One case uses one table.  Filling the holes of the older table with rows
+      of the newer one would join two sets that were each obtained as a whole.
+\item The decomposition is that of the model completed: \code{unifac} for
+      \code{UNIFAC2}, with the extra group \code{NCO} of the isocyanates;
+      \code{unifacDortmund} for \code{UNIFACDortmund2}, whose 63 main groups
+      include carbonates, epoxides, amides, sulfides and sulfones.  The three
+      pyridine groups differ from those of 1993: \code{AC2H2N}, \code{AC2HN} and
+      \code{AC2N} are the ring nitrogen with its two neighbours, not the ring.
+\end{itemize}
+
+\subsection{COGNAC: one group per atom, parameters predicted by a network}%
+\label{sec:cognac-table}
+
+COGNAC (Hoffmann, Schmitt, Hasse \& Jirasek 2026, arXiv:2610.36440, MIT
+licence) is a graph neural network that gives every \emph{atom} $k$ of a
+molecule its own $R_k$, $Q_k$ and every directed pair of atoms its own
+$a_{mk}$, $b_{mk}$, $c_{mk}$.  With each atom a group that occurs once
+($\nu_k^{(i)} = 1$), the activity coefficients are those of
+Sec.~\ref{sec:unifac-dortmund} \emph{without change}: the $r^{3/4}$
+combinatorial part and
+\begin{equation}
+  \Psi_{mk} = \exp\!\left(-\frac{a_{mk} + b_{mk}T + c_{mk}T^2}{T}\right),
+  \qquad
+  h^E = -RT^2 \sum_i x_i \frac{\partial \ln\gamma_i^R}{\partial T}.
+\end{equation}
+\textbf{As implemented.}  The network runs once, at curation
+(\texttt{bin/curate/cognac\_table.py}), and writes the case's table
+\texttt{constant/parameters/COGNAC/table.dat}; \texttt{model COGNAC;} reads it
+and evaluates it with the same code as the Dortmund model (each atom its own
+main group, so $\Psi_{kk} = 1$ only), with the analytic temperature slope.  At
+load the engine re-evaluates the $\ln\gamma$ and $h^E$ the package stored for
+15 points (5 compositions $\times$ 3 temperatures) and refuses a table it does
+not reproduce to $10^{-8}$; it agrees to $\sim 10^{-15}$ on ethanol + water,
+ethyl acetate + water and acetone + chloroform + methanol
+(\texttt{test/cognac\_table\_check.cpp}).  \textbf{Validity.}  The parameters
+are a PREDICTION, announced on every run with the weights' sha-256; the
+network computes in single precision, so the same pair's $a$ moves by
+$\sim 10^{-4}$\,K between two mixtures and a table belongs to its mixture.
+Worked case: \texttt{tutorials/props/compare/cognac01\_ethylAcetate\_water}.
 
 \section{What a fitted model knows, and where it stops}\label{ch:fitted-model-limits}
 
@@ -25928,6 +26154,61 @@ Engine: \file{src/propertyOps/ThielePellet.cpp} (the \code{thielePellet} propert
 Cases: \code{thiele01\_sphere\_first\_order}, \code{thiele02\_prater\_temperature}, \code{headNumbers01\_water\_nitrogen\_20C}.
 Chapter: \code{tool=local-balance} of the EduTools Guide.
 
+% ---------------------------------------------------------------------
+\subsection{The kinetic theory of gases: what the transport coefficients of a gas are made of}\label{sec:kinetic-theory-gases}
+
+The three coefficients of equation~\eqref{eq:local-balance-flux-laws} have one cause in a dilute gas.  Let $n$ be the number of molecules
+per unit volume, $m$ the mass of one of them and $\langle v^2\rangle$ the mean of the square of their speeds.  Impacts on a wall and the ideal-gas law give
+\begin{equation}\label{eq:kinetic-pressure}
+P = \tfrac{1}{3}\,n\,m\,\langle v^2\rangle = n\,k_B\,T, \qquad \bar v = \sqrt{\frac{8\,k_B\,T}{\pi\,m}}, \qquad \lambda = \frac{1}{\sqrt{2}\,\pi\,d^2\,n},
+\end{equation}
+with $\bar v$ the mean speed of Maxwell's distribution and $\lambda$ the mean free path of spheres of diameter $d$.  A molecule that crosses a surface
+brings the momentum, the energy or the identity of the place of its last collision, a distance of the order of $\lambda$ away.  Counting the crossings both ways gives the elementary picture
+\begin{equation}\label{eq:kinetic-elementary}
+\mu = \tfrac{1}{3}\,n\,m\,\bar v\,\lambda, \qquad k = \tfrac{1}{3}\,n\,\bar v\,\lambda\,\frac{C_v}{N_A}, \qquad D = \tfrac{1}{3}\,\bar v\,\lambda .
+\end{equation}
+Since $n\lambda$ does not depend on $n$, the viscosity and the conductivity do not depend on the pressure, and with a constant $d$ they grow as $\sqrt{T}$.
+The complete treatment of hard spheres in its first approximation multiplies the three by $15\pi/32 = 1.47$, $75\pi/64 = 3.68$ (translation only) and $9\pi/16 = 1.77$.
+For nitrogen at 300~K and 1~bar ($d = 3.798\times10^{-10}$~m) the free path is 65~nm and the elementary viscosity is $1.15\times10^{-5}$~Pa\,s, 65~\% of the value of
+equation~\eqref{eq:chapman-enskog}, $1.770\times10^{-5}$~Pa\,s.  The picture holds while the Knudsen number $\mathrm{Kn} = \lambda/L$ of a channel of width $L$ is below about 0.01.
+
+\paragraph{What the engine applies.}  The attraction between molecules enters by the collision integral of equation~\eqref{eq:chapman-enskog}~\cite{Neufeld1972}, with the constants of Svehla~\cite{Svehla1962}, fitted to viscosities measured
+before 1962.  The conductivity follows from the viscosity by equation~\eqref{eq:eucken} or~\eqref{eq:modified-eucken}, the viscosity of a mixture by equation~\eqref{eq:wilke-rule}~\cite{Wilke1950}, and the diffusivity of a
+pair by equation~\eqref{eq:fuller}.  Those sections carry the forms as implemented; this one does not repeat them.
+
+\paragraph{Held to reference values.}  At 25~$^\circ$C and vanishing density, against Berg and Moldover~\cite{BergMoldover2012} (helium calculated from first principles, the others measured as ratios to helium), and at 300 and 973.15~K against the
+correlation of Kestin et al.~\cite{Kestin1984}:
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+quantity & reference value & engine & deviation \\
+\hline
+viscosity of He, 298.15~K, $\mu$Pa\,s & 19.825 & 20.15 & $+1.6$~\% \\
+viscosity of H$_2$, 298.15~K, $\mu$Pa\,s & 8.900 & 8.85 & $-0.6$~\% \\
+viscosity of CH$_4$, 298.15~K, $\mu$Pa\,s & 11.063 & 11.13 & $+0.6$~\% \\
+viscosity of N$_2$, 298.15~K, $\mu$Pa\,s & 17.749 & 17.62 & $-0.7$~\% \\
+viscosity of Ar, 298.15~K, $\mu$Pa\,s & 22.567 & 22.71 & $+0.6$~\% \\
+viscosity of He, 973.15~K, $\mu$Pa\,s & 45.41 & 43.41 & $-4.4$~\% \\
+conductivity of He, 300~K, mW/(m\,K) & 156.66 & 157.61 & $+0.6$~\% \\
+viscosity of Ar, 973.15~K, $\mu$Pa\,s & 54.65 & 51.18 & $-6.3$~\% \\
+conductivity of Ar, 300~K, mW/(m\,K) & 17.83 & 17.81 & $-0.1$~\% \\
+viscosity of He + Ar (0.5), 300~K, $\mu$Pa\,s & 23.67 & 23.87 & $+0.8$~\% \\
+conductivity of He + Ar (0.5), 300~K, mW/(m\,K) & 54.36 & 60.23 & $+10.8$~\% \\
+\hline
+\end{tabular}
+\end{center}
+The agreement of the pure viscosities near room temperature is a fit-consistency, since the constants were fitted to that property.  The conductivities of helium and argon and the mixture are predictions.  The deviations above 600~K are those of old constants
+inside a sound form.  The conductivity of the mixture, 8 to 11~\% high at 300~K, is an open finding.  No reference conductivity of a polyatomic gas was read; the two Eucken forms differ by up to 11~\% among the gases of the case.
+
+\paragraph{The recorded simulations.}  The moving drawings of the chapter are not runs of the engine.  They are recordings of hard discs in a plane, of hard spheres in a box and of the paths of two Lennard-Jones molecules, computed once by
+\file{bin/curate/c1088\_kinetic\_discs.py} and replayed as straight flights.  Each carries a check with its standard error: the force on a wall, the mean speed, the equality of the mean kinetic energies of two masses, the free path at three densities, the viscosity, the conductivity and
+the self-diffusivity of discs against the theory of hard discs~\cite{GarciaRojo2006}, and the collision integral by quadrature against equation~\eqref{eq:chapman-enskog}'s fit.
+The viscosity of the discs at half the density is $0.975 \pm 0.021$ of the first one.
+
+\paragraph{Validity.}  A dilute gas of nearly round, non-polar molecules, in channels much wider than the free path.  The gas viscosity and conductivity of the engine do not depend on the pressure; at 100~bar the run prints the value of 1~bar without a warning.
+Case: \code{transport03\_dilute\_gases\_25C}.  Chapter: \code{tool=kinetic-theory} of the EduTools Guide.
+
+
 
 \section{Viscosity}\label{ch:viscosity}
 
@@ -27017,14 +27298,16 @@ number of steps proportional to time \cite{Einstein1905},
 \begin{equation}\label{eq:diffusion-walk}
 \overline{x^2}=n\,\ell^2=2\,D\,t, \qquad L\equiv\sqrt{D\,t}, \qquad t=\frac{L^2}{D}.
 \end{equation}
-The chapter drops the factor $\sqrt2$.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
+The chapter drops the factor $\sqrt2$.  It draws the cloud after 1, 4, 16 and 100 steps from the exact number of walks that end at each
+place.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
 tortuosity.  The porosity $\varepsilon$ lowers the flux per area of solid, $D_{\mathrm{eff}}=\varepsilon D/\tau$, and also the amount held per
 volume, so it cancels in the distance of a species that does not adsorb.
 
 \paragraph{The size of $D$.}  Fuller's correlation, equation~\eqref{eq:fuller}, is evaluated with the harmonic mean
 $M_{AB}=2/(1/M_A+1/M_B)$, which turns the constant into $1.43\times10^{-7}$ (\code{Fuller.cpp:46}).  At fixed temperature $D\propto1/P$ and the
 concentration $c=P/RT\propto P$, so $c\,D$ and the dilute flux $N_A=c\,D\,\Delta y_A/\delta$ do not depend on the pressure as long as
-$\delta$ and $\Delta y_A$ do not.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
+$\delta$ and $\Delta y_A$ do not.  Through a gas that stands still the flux from $y_1$ to $y_2$ is $(c\,D/\delta)\ln[(1-y_2)/(1-y_1)]$; for
+$y_1=0.3$ and $y_2=0$ that is 19\,\% above the dilute form.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
 fluid, $D^{0}=k_BT/(6\pi\mu r)$ \cite{Einstein1905}, gives the group $D^{0}\mu/T$ that Wilke and Chang \cite{WilkeChang1955} keep in
 equation~\eqref{eq:wilke-chang}; it is constant for one solute in one solvent.
 
@@ -27074,7 +27357,8 @@ cell have three thicknesses: 24, 37 and 43~\textmu m for a dye, the sodium ion a
 
 \paragraph{Validity.}  Binary and dilute; an ideal gas at low pressure; $D$ of a gas pair independent of composition.  A liquid mixture needs
 the rules of Section~\ref{sec:liquid-diffusivity-multicomponent}.  At a wall crossed by a volume flux $J_v$ the film picture gives
-$c_m/c_b=\exp(J_v/k)$ for a solute held back completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
+$(c_m-c_p)/(c_b-c_p)=\exp(J_v/k)$ with $c_p$ the concentration of the liquid that passes, hence $c_m/c_b=\exp(J_v/k)$ for a solute held back
+completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
 Engine: \file{src/thermo/transport/Fuller.cpp}, \file{src/thermo/transport/WilkeChang.cpp}, the property key \code{diffusivity} of \file{src/propertyOps/PropertyEvaluator.cpp} (components 0 and 1 of
 the package) and the operation \code{packingCorrelation}.  Rows: \file{bin/curate/c1062\_diffusion\_rows.py}.
 Chapter: \code{tool=diffusion-and-films} of the EduTools Guide.
@@ -35394,7 +35678,7 @@ $\eta$ the part destroyed; $r$ the part of the heat that an exchanger returns.
   c_\mathrm{ref} = c\,\frac{21 - O_\mathrm{ref}}{21 - O} . \label{eq:gas-reference-oxygen}
 \end{equation}
 Seven runs of a \code{conversionReactor} (\file{src/unitOperations/reactor/ConversionReactor.cpp}, four declared combustion reactions) with $\lambda$ from 1.2 to 4 read 0.396 to 0.111~mg/Nm$^3$ and return one value at 3~\%, 0.4147~mg/Nm$^3$, within $10^{-4}$ of it.  The 99.99~\% of benzene destroyed in them is declared in the case.
-\paragraph{The destruction asked for.}  With $c_0$ the concentration if nothing were destroyed, $\eta = 1 - c_\mathrm{level}/c_0$: 90.3~kg/h of benzene in the dry gas at $\lambda = 2.5$ is 1810~mg/Nm$^3$, and 1~mg/Nm$^3$ asks for 99.945~\%.  The engine carries no kinetics for benzene in air.  Temperatures quoted for the destruction are those of the EPA manual\cite{EPAOxidizers2017}: 1350~$^\circ$F for
+\paragraph{The destruction asked for.}  With $c_0$ the concentration if nothing were destroyed, $\eta = 1 - c_\mathrm{level}/c_0$: 90.3~kg/h of benzene in the dry gas at $\lambda = 2.5$ is 1810~mg/Nm$^3$, and 1~mg/Nm$^3$ asks for 99.945~\%.  That is the case of an oxidizer, whose reading is not corrected.  In a process furnace the reading is corrected to 3~\% of oxygen: the purge alone then has 21\,780~Nm$^3$/h of dry gas and $c_0 = 4150$~mg/Nm$^3$, and the same level asks for 99.976~\%, whatever the air.  The declared 99.99~\% meets both.  The engine carries no kinetics for benzene in air.  Temperatures quoted for the destruction are those of the EPA manual\cite{EPAOxidizers2017}: 1350~$^\circ$F for
 99.99~\% of benzene in 1~s, calculated, and 1600~$^\circ$F with 0.75~s for 98~\% in the field.
 \paragraph{Flame temperature and heat.}  A \code{gibbsReactor} with \code{mode adiabatic} (\file{src/unitOperations/reactor/GibbsReactor.cpp}) finds $T$ from $H_\mathrm{out}(T) = H_\mathrm{in}$ over nine gases: 1497~K at $\lambda = 2$, 1287~K at 2.5, 954~K at 4.  Below $\lambda = 2$ the path leaves the 1500~K to which the heat capacities
 (\file{src/thermo/heatCapacity/PolynomialCp.cpp}) are fitted, and no such run is shown.  By hand, with the mean heat capacity read from the run at $\lambda = 2.5$, the run at 3 comes out at 1140~K against 1143.
@@ -35403,9 +35687,9 @@ Seven runs of a \code{conversionReactor} (\file{src/unitOperations/reactor/Conve
   \dot Q = \dot Q_\mathrm{gas}\,(1 - r) - b\,g , \qquad g_\mathrm{self} = \frac{\dot Q_\mathrm{gas}}{b}\,(1 - r) , \label{eq:gas-lean-vent}
 \end{equation}
 39.4~g/Nm$^3$ without an exchanger and 2.0 with $r = 0.95$.  The lower explosive limit of acetone, 2.5~\% by volume\cite{NIOSHAcetone}, is 64.8~g/Nm$^3$; streams are generally kept below a quarter of it\cite{EPAOxidizers2017}.
-\paragraph{Nitrogen oxides: two bounds.}  The ceiling is equilibrium, $y_\mathrm{NO} = \exp(-\Delta G^\circ/RT)\,(y_\mathrm{N_2} y_\mathrm{O_2})^{1/2}$, with $\Delta G^\circ = 77.8$~kJ/mol at 1000~K\cite{JANAFNO}: 28~ppm by hand and 29 in the run.  The clock is the post-flame gas of \code{nox01\_zeldovich\_postflame} held at constant temperature with no radicals at the start:
-1~s makes $5\times10^{-5}$~ppm at 1300~K and 80~\% of the ceiling at 2125~K.  Neither is the emission of a burner, and the page prints none.  Ammonia injection is read from the seventeen vessels of \code{nox02\_millerbowman\_denox}\cite{MillerBowman1989}: the least oxide at 1225~K leaves 183~ppm of ammonia, and 1275~K leaves 41~ppm of oxides and 0.3 of ammonia.
-\paragraph{Condensing a solvent.}  One \code{isothermalFlash} (\file{src/unitOperations/flash/IsothermalFlash.cpp}) of the acetone gas on the plant's own package.  Between runs $\ln c$ is taken linear in $1/T$; 20~mg of carbon per normal cubic meter is reached at 177~K and 2.63~bar, where acetone freezes.  Least work of the cold is $\dot Q_\mathrm{c}(T_0/T - 1)$ with $T_0 = 298$~K.
+\paragraph{Nitrogen oxides: two references.}  Equilibrium, $y_\mathrm{NO} = \exp(-\Delta G^\circ/RT)\,(y_\mathrm{N_2} y_\mathrm{O_2})^{1/2}$, with $\Delta G^\circ = 77.8$~kJ/mol at 1000~K\cite{JANAFNO}: 28~ppm by hand and 29 in the run, is a ceiling for a gas that starts without NO and is held at one temperature.  It does not bound a burner: the front of the flame is hotter than the gas behind it, and a gas cooled fast keeps what it made while hot (1~s at 2125~K makes 4100~ppm, twenty times the equilibrium at 1300~K).  The clock is the post-flame gas of \code{nox01\_zeldovich\_postflame} held at constant temperature with no radicals at the start:
+1~s makes $5\times10^{-5}$~ppm at 1300~K and 80~\% of the ceiling at 2125~K.  Neither is the emission of a burner, and the page prints none.  Ammonia injection is read from the seventeen vessels of \code{nox02\_millerbowman\_denox}\cite{MillerBowman1989}: the least oxide at 1225~K leaves 183~ppm of ammonia, and 1275~K leaves 41~ppm of oxides and 0.3 of ammonia.  The temperature is chosen by two limits together, 130~mg/Nm$^3$ of oxides (63~ppm) and 8 of ammonia (11~ppm); the vessels at 1275 and 1300~K meet both.  The sum of the two gases is no criterion: it is smaller at 1250~K, where the ammonia breaks its limit.
+\paragraph{Condensing a solvent.}  One \code{isothermalFlash} (\file{src/unitOperations/flash/IsothermalFlash.cpp}) of the acetone gas on the plant's own package.  Between runs $\ln c$ is taken linear in $1/T$; 20~mg of carbon per normal cubic meter is reached at 177~K and 2.63~bar, where acetone freezes.  Least work of the cold is $\dot Q_\mathrm{c}(T_0/T - 1)$ with $T_0 = 298$~K, for all the heat taken out at the one temperature $T$; cooling in steps needs less.
 The flash has no ice.  The page compares the partial pressure of water over the liquid of the run with the vapor pressure of ice from a sublimation enthalpy of 51.06~kJ/mol: the ratio is 0.43 at 273~K, 0.49 at 253~K and 0.96 at 183~K, so the condensate rich in acetone may keep its water liquid by a margin that closes, while liquid that is mostly water, or a wall colder than the gas, freezes.
 \paragraph{Washing and dust.}  Six runs of the packed absorber with its energy solved (Section~\ref{sec:packedAbsorberEnergy}): each meter of bed divides the ammonia by 7.3 to 8.1, and 4.9~m bring 38\,900 to 2~mg/Nm$^3$.  Dust: \file{src/unitOperations/separation/BagFilter.cpp} and Section~\ref{sec:cyclone}.
 \paragraph{Validity.}  Flames are equilibria; destruction by a flame, prompt oxides, oxides from nitrogen in a fuel, catalysts, biofilters, flares and carbon beds for solvents are not modeled.  Nothing in the chapter is compared with a measured stack.
@@ -37240,6 +37524,60 @@ against PHREEQC's 18.0153), and the page is a named comparison with its known
 misses, never a gate.  The same rule holds for Table 2's saturation indices.
 Case: \code{lowT01\_toner\_check}.
 
+\paragraph{The USGS Pitzer database as a set: \code{UsgsPitzer2025}.}\label{sec:pitzer-usgs-set}
+The Pitzer database the U.S.\ Geological Survey distributes with PHREEQC
+(\file{pitzer.dat}, version 3.8.6, 2025) is shipped as ONE closed set,
+\code{UsgsPitzer2025}, beside the tree's pairs, which it does not touch.  It holds
+the rows of the file among H, Li, Na, K, Mg, Ca, Sr, Ba, Cl, Br, SO$_4$, OH and
+HSO$_4$: its pairs, $\theta$, $\psi$ and solids.  The file's temperature
+function of every parameter (its program's \code{calc\_pitz\_param}) is
+\[
+P(T)=A_0+A_1\Bigl(\frac1T-\frac1{T_r}\Bigr)+A_2\ln\frac{T}{T_r}+A_3(T-T_r)
++A_4(T^2-T_r^2)+A_5\Bigl(\frac1{T^2}-\frac1{T_r^2}\Bigr),\quad T_r=298.15\,\mathrm{K},
+\]
+which is the engine's deviation series term by term (value $A_0$; bases
+\code{invT}, \code{lnT}, \code{T}, \code{T2}, \code{invT2}), so every number is
+the file's own text.  \code{-C0} is $C^\phi$; $\alpha_1=1.4$ for a 2--2 pair and 2
+otherwise, $\alpha_2=12$, the program's rule.  $A_\phi$ is not printed: the program
+computes it from the dielectric constant of Bradley and Pitzer and its water
+density at 1\,atm (at the vapour pressure above 100\,$^\circ$C); the set carries
+that function fitted on six bases (\code{T3} the sixth), largest residual
+$1.2\times10^{-5}$.  A solid's \code{-analytical\_expression},
+$\log_{10}K=A_1+A_2T+A_3/T+A_4\log_{10}T+A_5/T^2+A_6T^2$, is the engine's analytic
+form (\code{log10K \{ form phreeqcAnalytic; \}} in \file{solids.dat}); a solid with
+\code{log\_k} and \code{delta\_h} only is the program's van't Hoff line; a solid
+written on OH$^-$ is moved to the engine's master H$^+$ with the file's own water
+constant.  Left out, and why: carbonate, borate, silica, iron, manganese, MgOH$^+$
+and the dissolved gases, because a Pitzer set does not yet own its speciation
+constants and the tree's are not the file's ($\log K$ of HCO$_3^-$ formation
+10.329 against 10.3393).
+
+The mapping is proved by \file{bin/curate/check\_usgs\_pitzer\_set.py}, which
+reads the file itself: every pair priced alone by the engine equals the
+single-salt Pitzer equations written in the checker, 0--200\,$^\circ$C, to
+$2\times10^{-14}$ in $\ln\gamma_\pm$ and $\phi$; with the program's own $A_\phi$
+the fit costs at most $1.4\times10^{-4}$ in $\ln\gamma_\pm$ (a 2--2 salt at
+$I=12$); every solid's $\log_{10}K$ equals the file's expression to
+$3\times10^{-13}$; and the program itself, run on the unchanged file, agrees to
+$4\times10^{-5}$ on single salts at 25--100\,$^\circ$C and to
+$2\times10^{-6}$ on four mixed brines at 25\,$^\circ$C, where $\theta$, $\psi$
+and $E\theta$ act.  Against measurements: halite in the Mg--Ca chloride bitterns
+NBT-6 and WIPP-A, 0--100\,$^\circ$C~\cite{ClynnePotter1984}, total Na at saturation
+0 to $+9.6$\,\% (mean 4.5\,\%), worst in the CaCl$_2$-richest brine at 26\,$^\circ$C
+and $I=11$ (\code{usgsPitzer01\_halite\_bitterns}); gypsum in NaCl at 25, 70 and
+95\,$^\circ$C to 6\,mol/kg~\cite{MarshallSlusher1966}, mean 1.6\,\%, worst
+$-4.8$\,\% (\code{usgsPitzer02\_gypsum\_nacl\_T}).  Where it stops: 1\,atm only
+(the program's molar-volume pressure term on $\log K$ is not applied); only about
+two thirds of the pair records, one $\theta$ in eight and one $\psi$ in six carry
+a temperature function, the rest are 25\,$^\circ$C values held constant, as the program holds
+them, and nine solids are 25\,$^\circ$C constants; single-ion activities and the
+pH are not on the program's MacInnes scale.  Licence: the USGS User Rights
+Notice, which permits modification and redistribution with the notice and a
+statement of the modification; it is not a public-domain dedication
+(\file{NOTICE}, \file{thirdParty/usgs-phreeqc/}).  Primary of the temperature
+functions: Appelo~\cite{Appelo2015DB}, whose Table~2 names the data each fitted
+row rests on.
+
 \paragraph{Not the same as \file{PairSets.H}.}  The engine has two kinds of
 ``set'': the electrolyte \emph{families} of this section, which carry
 set-level physics ($A_\phi$, closure), and the molecular \emph{pair
@@ -38359,6 +38697,11 @@ pressure and $k$ the mass-transfer coefficient of the film, declared in the case
 pressure is neglected and its rejection is the declared sieving coefficient;
 the validity is that of the film model of the previous subsection,
 within the limits stated there, and $J_v=0$ at $C\ge c_g$.
+Below the knee the polymer at the wall stands at $C\,\mathrm{e}^{J_v/k}$, which grows with
+the pressure; the knee is the pressure at which it reaches $c_g$.  The case
+\code{membrane31\_labstak\_below\_the\_knee} runs both sides of it: at
+$20$\,g/L the wall is at $56$, $155$ and $300$\,g/L for $0.5$, $1$ and
+$1.5$\,bar, and the flux stops at $33.0$\,L/(m$^2$\,h).
 
 \paragraph{The concentration to stop at.}  A batch of polymer mass $m$ is
 concentrated at the gel flux from $C_0$ to $C_D$ and then washed at constant
@@ -48092,7 +48435,8 @@ $D_e=1.10\,(p^2-0.917D_o^2)/D_o$ of a triangular pitch $p$.  The wall correction
   \frac1U=\frac{D_o}{D_i\,h_i}+\frac{D_o\ln(D_o/D_i)}{2k_w}+\frac1{h_o},\qquad
   \frac{\mathrm dU}{U}=\frac{R_j}{R_i+R_w+R_o}\,\frac{\mathrm dh_j}{h_j}.
 \end{equation}
-The unit publishes the three terms $R_i$, $R_w$, $R_o$ and names the largest as controlling.  The second relation follows by differentiation and says which film is worth changing.
+The unit publishes the three terms $R_i$, $R_w$, $R_o$ (m$^2$\,K\,W$^{-1}$, for one square meter of the outer surface) and names the largest as controlling.  Divided by the outer surface $A_o$ of all the tubes they are the resistances
+in K\,W$^{-1}$, each with its own surface: $1/(h_iA_i)$, $\ln(D_o/D_i)/(2\pi k_wL_t)$ and $1/(h_oA_o)$, with $L_t$ the length of all the tubes.  The duty $Q$ of the run times each of them is the mean fall of temperature that the chapter draws; the unit does not publish the wall temperatures.  The second relation follows by differentiation and says which film is worth changing.
 
 \paragraph{Films made by a phase change, as implemented.}  On a horizontal tube the laminar film of Nusselt~\cite{Nusselt1916}, with $\Delta T=T_{\mathrm{sat}}-T_w$ and $h_{fg}'=h_{fg}+0.68\,c_{p,l}\Delta T$,
 \begin{equation}
@@ -54352,7 +54696,7 @@ Sec.~\ref{sec:reactiveFilmColumn}: \code{packedAbsorber05\_CO2\_NaOH\_reactive} 
 cases \code{packedAbsorber06\_tontiwachwuthikul\_T01..T12}.
 
 \paragraph{Capacity and rate.}  Water without alkali can take at most the share
-$\varphi_{\max}=L/(mV)$ of the CO$_2$, the liquid leaving in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
+$\varphi_{\max}=\min[1,\,L/(mV)]$ of the CO$_2$, for a liquid that enters free of CO$_2$, flows that hardly change and a liquid that leaves in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
 $\varphi_{\max}=0.617\,\%$; the run gives 0.617\,\% in 3~m and in 12~m.  With 0.5~mol/kg of NaOH the bulk holds no free CO$_2$ and this ceiling is gone, although
 the Henry constant of free CO$_2$ is about 9\,\% higher there.  The same bed gives 5.18\,\% with the reaction in the bulk only (\code{interface speciatedBulk;}) and 44.80\,\% with
 the reacting film.  The gas film alone allows $1-e^{-N_G}$ with $N_G=k_y a_e A_T Z/V=12.42$ (coefficients and gas flow of the top cell), that is 99.9996\,\%.
@@ -54367,9 +54711,14 @@ The relation for $c_I$ takes the bulk free of CO$_2$.  $\ell$ is the distance CO
 hydroxide is plentiful $E\simeq Ha$, so $E\,k_L\simeq\sqrt{k_f c_{\mathrm{OH}}D}$ and the film coefficient cancels: with one quarter to twice the liquid flow $E\,k_L$ stays within
 0.6\,\% while $a_e$ goes from 52 to 119~m$^2$/m$^3$.  The share of the gas film in the resistance is $(\bar y-y_I)/\bar y$, because $p^*=0$.
 For the top, middle and bottom cells \file{filmProfile.csv} (Sec.~\ref{sec:reactiveFilmProfile}) prints the concentrations inside the film.  The chapter draws that of the
-top cell, and its end values agree with $c_I$, $c_{\mathrm{OH}}$ and $\delta$ of \eqref{eq:reactive-derived} within 1\,\%.
+top cell, and its end values agree with $c_I$, $c_{\mathrm{OH}}$ and $\delta$ of \eqref{eq:reactive-derived} within 1\,\%.  A second figure puts three liquid films of the bottom cell
+on the same axes: the printed profile at 0.1, 0.5 or 2~mol/kg, and the straight lines $c_I\to c_b$ of an inert film for the water ($c=x\,k_x/k_L$ at both ends) and for the
+reaction in the bulk only ($c_I=J/k_L$, $c_b=0$).  The three fluxes are $6\times10^{-8}$, $7.8\times10^{-5}$ and, at 0.5~mol/kg, $8.3\times10^{-4}$~mol/(m$^2$\,s).
 
-\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} bounds the enhancement by
+Along the bed the chapter plots the moles of CO$_2$ left, $[y/(1-y)]\,/\,[y_{in}/(1-y_{in})]$, the nitrogen passing unchanged; at the top this is one minus the recovery.  The $y$ of a
+cell is that of the gas leaving it, at its upper face.  For 10\,\% CO$_2$ and 0.5~mol/kg it is 0.645, where $y/y_{in}$ is 0.669.
+
+\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} estimates the largest enhancement that the supply allows as
 \begin{equation}\label{eq:reactive-supply}
 E_i=1+\frac{D_{\mathrm{OH}}\,c_{\mathrm{OH}}}{2\,D\,c_I}.
 \end{equation}
@@ -57394,6 +57743,17 @@ main-group $a_{mn}$ tables bundled in \file{data/standards/parameters/UNIFAC/}.
 temperature-dependent group interaction (eq 7), with a first six-main-group
 matrix.
 
+\bibitem{Hayer2025} Hayer, N., Wendel, T., Mandt, S., Hasse, H., \& Jirasek, F.,
+``Advancing thermodynamic group-contribution methods by machine learning:
+UNIFAC 2.0'', \emph{Chem. Eng. J.}, 504, 158667 (2025).
+doi:10.1016/j.cej.2024.158667. The table bundled in
+\file{data/standards/parameters/UNIFAC2/}.
+
+\bibitem{Hayer2025mod} Hayer, N., Hasse, H., \& Jirasek, F., ``Modified UNIFAC
+2.0 --- A Group-Contribution Method Completed with Machine Learning'',
+\emph{Ind. Eng. Chem. Res.}, 64, 10304--10313 (2025). doi:10.1021/acs.iecr.5c00077.
+The table bundled in \file{data/standards/parameters/UNIFACDortmund2/}.
+
 \bibitem{VanNess1973} Van Ness, H. C., Byer, S. M., \& Gibbs, R. E.,
 ``Vapor--liquid equilibrium: Part I.  An appraisal of data reduction methods'',
 \emph{AIChE Journal} \textbf{19}(2), 238--244 (1973).  The Gibbs--Duhem
@@ -57995,13 +58355,6 @@ measurements in experimental catalysis'', \emph{Advances in Catalysis}
 which removes the intrinsic rate constant that a diffusion-limited experiment
 cannot measure.
 
-\bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
-pure-component database.  Distributed under the Artistic License 2.0
-(an accepted source under \code{bin/curate/check\_source\_licence.py}).
-Equation form 101 is Choupo's \code{chemsepEq101} liquid viscosity and
-form 16 its \code{chemsepEq16} liquid conductivity; the per-component
-coefficients live in each record.
-
 \bibitem{Neufeld1972} Neufeld, P. D., Janzen, A. R. \& Aziz, R. A.,
 \emph{J. Chem. Phys.}\ \textbf{57}(3), 1100--1102, 1972.  The
 $\Omega^{(2,2)*}$ collision-integral fit, stated by its authors for
@@ -58016,6 +58369,24 @@ Thermal Conductivities of Gases at High Temperatures}, NASA TR R-132,
 appendix B) the modified Eucken conductivity of \code{modifiedEucken};
 Table~I(a) the Lennard-Jones $\sigma$ and $\epsilon/k$ with their
 per-value method codes.  US-government work, public domain.
+
+\bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
+517--519, 1950.  The interaction factor $\phi_{ij}$ of
+eq.~\eqref{eq:wilke-rule} and the gas-viscosity mixing rule built on it;
+ONE home in \file{src/thermo/transport/GasMixingRules.H}.
+
+\bibitem{BergMoldover2012} Berg, R. F. \& Moldover, M. R., ``Recommended Viscosities of 11 Dilute Gases at 25~$^\circ$C'', \emph{J. Phys. Chem. Ref. Data}\ \textbf{41}, 043104 (2012). doi:10.1063/1.4765368. Table 1 read.
+
+\bibitem{Kestin1984} Kestin, J., Knierim, K., Mason, E. A., Najafi, B., Ro, S. T. \& Waldman, M., ``Equilibrium and Transport Properties of the Noble Gases and Their Mixtures at Low Density'', \emph{J. Phys. Chem. Ref. Data}\ \textbf{13}, 229--303 (1984). doi:10.1063/1.555703. Tables 1, 3 and 9 to 11 read.
+
+\bibitem{GarciaRojo2006} Garc\'ia-Rojo, R., Luding, S. \& Brey, J. J., ``Transport coefficients for dense hard-disk systems'', \emph{Phys.\ Rev.\ E}\ \textbf{74}, 061305 (2006). Read as arXiv:cond-mat/0511671.
+
+\bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
+pure-component database.  Distributed under the Artistic License 2.0
+(an accepted source under \code{bin/curate/check\_source\_licence.py}).
+Equation form 101 is Choupo's \code{chemsepEq101} liquid viscosity and
+form 16 its \code{chemsepEq16} liquid conductivity; the per-component
+coefficients live in each record.
 
 \bibitem{Hirschfelder1954} Hirschfelder, J. O., Curtiss, C. F. \& Bird,
 R. B., \emph{Molecular Theory of Gases and Liquids}, Wiley, 1954,
@@ -58068,11 +58439,6 @@ doi:10.1021/ie50180a002.
 \bibitem{Danckwerts1951} Danckwerts, P. V., ``Significance of liquid-film
 coefficients in gas absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{43}(6),
 1460--1467 (1951), doi:10.1021/ie50498a055.
-
-\bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
-517--519, 1950.  The interaction factor $\phi_{ij}$ of
-eq.~\eqref{eq:wilke-rule} and the gas-viscosity mixing rule built on it;
-ONE home in \file{src/thermo/transport/GasMixingRules.H}.
 
 \bibitem{GrunbergNissan1949} Grunberg, L. \& Nissan, A. H., \emph{Nature}
 \textbf{164}, 799--800, 1949.  The one-parameter liquid-mixture viscosity
@@ -58337,6 +58703,19 @@ eqs.~1--3 and steps 1--7 (p.~4580).
 327--337 (1978). Temperature slopes of $\beta^{(0)}$, $\beta^{(1)}$,
 $\beta^{(2)}$ and $C^\phi$ from calorimetry near 25\,\textdegree C, Tables~I--III
 (\S\ref{par:pitzer-linear-slopes-1978}).
+
+\bibitem{ClynnePotter1984} Clynne, M. A., Potter, R. W., II, NaCl solubility in
+NBT-6 and WIPP-A, 0--100\,$^\circ$C, U.S.\ Geological Survey Open-File Report
+84-217 (1984).
+
+\bibitem{MarshallSlusher1966} Marshall, W. L., Slusher, R., Thermodynamics of
+calcium sulfate dihydrate in aqueous sodium chloride solutions, 0--110$^\circ$,
+J.\ Phys.\ Chem.\ 70 (1966) 4015--4027, doi:10.1021/j100884a044.
+
+\bibitem{Appelo2015DB} Appelo, C. A. J., Principles, caveats and improvements in
+databases for calculating hydrogeochemical reactions in saline waters from 0 to
+200\,$^\circ$C and 1 to 1000\,atm, Appl.\ Geochem.\ 55 (2015) 62--71,
+doi:10.1016/j.apgeochem.2014.11.007.
 
 \bibitem{HolmesMesmer1983} Holmes, H. F., \& Mesmer, R. E.,
 ``Thermodynamic Properties of Aqueous Solutions of the Alkali Metal Chlorides
@@ -61854,8 +62233,20 @@ first-order lags in a row,
 \label{eq:pt-lags}
 \end{equation}
 where $UA$ is in W/K and $F$ is the molar feed.  The fit of one lag and a dead time
-returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The two
-crossings \cite{SundaresanKrishnaswamy1978} give 232.9 and 32.8~s on the same record.
+returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The
+residence time $\tau_x$ is the pace at which the contents are renewed; a first-order reaction shortens
+the lag of the composition at a fixed temperature to $\tau_x(1-x)$, 1.7\,\% less here, which is left out.
+
+\paragraph{The two crossings.}  For the model $y=1-\exp[-(t-\theta)/\tau]$, $t\ge\theta$, the times of the levels
+0.353 and 0.853 are $\theta+0.4354\,\tau$ and $\theta+1.9173\,\tau$, so
+\begin{equation}
+\tau=\frac{t_{85.3}-t_{35.3}}{1.4819},\qquad \theta=t_{35.3}-0.4354\,\tau,
+\label{eq:pt-crossings}
+\end{equation}
+which gives $\tau=234.6$~s and $\theta=30.1$~s on the same record.  Eq.~\eqref{eq:rc-twopoint}
+\cite{SundaresanKrishnaswamy1978} is this pair with rounded coefficients and gives 232.9 and 32.8~s.  Its last two
+coefficients add to 1.01 and not to 1, so a shift of the clock by 100~s moves $\theta$ by 101~s.  The chapter uses
+Eq.~\eqref{eq:pt-crossings}; the engine prints Eq.~\eqref{eq:rc-twopoint} beside its fit.
 
 \paragraph{The local gain.}  For a first-order reaction the steady conversion is
 $x=k\tau_x/(1+k\tau_x)$, and $k=A\exp(-E_a/RT)$ gives $dx/dT=x(1-x)\,E_a/(RT^2)$.
@@ -61894,16 +62285,16 @@ on records of one point per second.
 \toprule
 settings & $K_c$, K/mol\,\% & $\tau_I$, s & overshoot, \% & settled, s & IAE after the feed, mol\,\%\,s \\
 \midrule
-Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.6 \\
-Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.6 \\
-IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.8 \\
+Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.65 \\
+Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.61 \\
+IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.85 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
-The last column is the area after the feed becomes 5~K colder.  The first two rules
-\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and do it 24 times better; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
+The last column is the area from the colder feed at 1500~s to the end of the run at 3000~s.  The first two rules
+\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and leave 24 to 26 times less error; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
 use 53 to 57~K.
 
 \paragraph{A sample line, and the loop by hand.}  A line of 60~s is modeled as $m=5$ stirred
@@ -61917,7 +62308,8 @@ G=\frac{K K_c\sqrt{1+(\omega \tau_I)^2}}{\omega \tau_I}\prod_j\frac{1}{\sqrt{1+(
 \end{equation}
 where $j$ runs over the two lags of Eq.~\eqref{eq:pt-lags} and the $m$ vessels.  Where
 $\phi=-\pi$ the correction arrives reversed, and a swing grows if $G>1$.  With the settings
-found at the reactor and the gain of a 1~K step, $G=2.5$ at $0.0139$~rad/s.  The engine's
+found at the reactor and the gain of a 1~K step, $K=0.0935$~mol\,\% per kelvin, $G=2.5$ at $0.0139$~rad/s; the setpoint
+moves by only 0.01~mol\,\% in that run.  The 0.1033 of the 5~K step would give 2.7.  The engine's
 loop swings with each maximum 5 to 6 times the one before.  Without the line the two lags
 never turn the wave by half a turn when $\tau_I>\tau_T\tau_x/(\tau_T+\tau_x)$, which holds here.
 A new test through the line gives $\theta=86.6$~s, a gain of 24.3 for Ziegler and Nichols
@@ -61929,13 +62321,14 @@ $N=127$ signs $s_i$ and height $a=2.5$~K, repeated.  Its circular autocorrelatio
 1~K that lasts one move, zero for large $k$.  For a linear plant
 \begin{equation}
 c_k=\frac1N\sum_{i=1}^{N}s_i\,y_{i+k}
-   =a\left(1+\frac1N\right)h_k+c_\infty,
+   =a\left(1+\frac1N\right)h_k+\bar c,
 \qquad
-h_k=\frac{N}{N+1}\,\frac{c_k-c_\infty}{a},
+h_k=\frac{N}{N+1}\,\frac{c_k-\bar c}{a},
 \label{eq:pt-prbs}
 \end{equation}
-where $c_\infty$ collects the terms that do not depend on $k$ and is read as the mean of
-$c_k$ at large $k$.  The sum of the $h_k$ is the gain.  The runs give 0.0920~mol\,\% per kelvin,
+where $\bar c$ collects the terms that do not depend on $k$ and is read as the mean of
+$c_k$ over the second half of the list, $k=63$ to 126; $c_k$ repeats with period $N$.  The sum of the $h_k$ over the first
+half is the gain.  The runs give 0.0920~mol\,\% per kelvin,
 within 1\,\% of Eq.~\eqref{eq:pt-gain}, while the composition moves by at most 8\,\% of its value.
 The sequence has to last longer than the plant remembers, about $5\tau$.
 
@@ -61993,7 +62386,7 @@ $r=K K_c/\tau_I=0.148~\mathrm{s^{-1}}$.
 \label{eq:li-lag}
 \end{equation}
 The linear closed loop is of second order, $T_m/T_\mathrm{sp}=r/(\tau_m s^2+s+r)$, with a damping ratio
-$\zeta=1/(2\sqrt{r\tau_m})$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
+$\zeta=1/(2\sqrt{r\tau_m})$.  The maximum of $T_m$ comes later than that of $T$, at an instant where $T=T_m$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
 response has the additional factor $1+\tau_m s$, by much more.
 
 \begin{center}
@@ -62022,7 +62415,8 @@ open loop has the phase and the amplitude ratio
 G=\frac{r}{\omega}\left[1+\left(\frac{\omega\tau_m}{m}\right)^2\right]^{-m/2}.
 \label{eq:li-line}
 \end{equation}
-For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every gain.  For $m\ge 3$ it does so at
+For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every positive gain; this holds for the
+continuous model with one vessel and with the zero of the controller on the lag of the reactor.  For $m\ge 3$ it does so at
 $\omega_u=(m/\tau_m)\tan(\pi/2m)$.  For five vessels of 6~s, $\omega_u=0.0542$~rad/s and $G=2.1$: the swings grow, and in the
 run they end as a cycle between the two limits of the jacket.  With a quarter of the gain $G=0.53$ and the loop settles.  A
 true delay has $\varphi=-\pi/2-\omega\tau_m$ and no attenuation, $\omega_u=\pi/(2\tau_m)$ and $G=2.8$.
@@ -62033,7 +62427,7 @@ K_c=\frac{\sqrt2\,\tau_I}{K\,\tau_m},
 \label{eq:li-margin}
 \end{equation}
 1.36 for 30~s.  A derivative time $\tau_D=\tau_m$ makes $T_m+\tau_D\,dT_m/dt=T$ by
-Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor;
+Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor, exactly so only for a continuous derivative;
 the integral still acts on $T_m$.
 
 \paragraph{A steady error.}  A vessel that loses heat to a room at $T_a$ settles at
@@ -62042,7 +62436,7 @@ T-T_m=\frac{UA_m\,(T_m-T_a)}{F c_p}.
 \label{eq:li-loss}
 \end{equation}
 Integral action brings $T_m$ to the setpoint, so the reactor carries the whole error.  With $F c_p=6$~W/K,
-$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.
+$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.  The jacket gives it away: it rests hotter by the error over $K$.
 
 \paragraph{Noise and a filter.}  The room temperature of a vessel of 5~s with 0.3~W/K follows a
 pseudorandom binary sequence of 511 moves of 2~s, $300\pm20$~K.  Standard deviations are taken over one whole
@@ -62070,7 +62464,8 @@ upsets the reactor; it has to be designed together with the controller.  Filters
 
 \paragraph{The sample time.}  With an output held for $\Delta t$ the first interval ends at
 $T_0+K\,\Delta u\,(1-e^{-\Delta t/\tau})$.  For $\Delta t=30$~s and $\Delta u=20$~K this is 7.9~K above the setpoint, and
-the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow.
+the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow until the run leaves
+300 to 400~K after 150~s.
 
 \paragraph{A limit.}  A feed 10~K colder needs $10\,F c_p/UA=1.2$~K more in the jacket, 326.2~K.  With an upper limit of
 326~K the reactor stays 0.19~K below the setpoint, and the settings do not matter.

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guaiac acetate  (C17H28O2, CAS 134-28-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        guaiacAcetate;
+formula     C17H28O2;
+CAS         134-28-1;
+InChIKey    DRFSOBZVMGLICQ-UHFFFAOYSA-N;
+MW          264.409;      // g/mol
+Tc          894.91;      // K
+Pc          16.090;      // bar
+omega       0.6399;      // -
+Tb          678.56;      // K
+HvapTb      61368.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.28 1.7518 -0.0010308 2.111e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 3; } { group C; count 1; } { group CH3COO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH3COO; count 1; } { group C=C; count 1; } { group c-CH2; count 5; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group C; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 3; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(3,8-dimethyl-1,2,3,4,5,6,7,8-octahydroazulen-5-yl)propan-2-yl ethanoate" "guaiyl acetate" "guaiol, acetate" "guaicwood acetate" "guaiac wood acetate" "octahydroazulene acetate" "guai-1-en-11-ol acetate" "guai-1(5)-en-11-ol, acetate" "1,4-dimethyl-7-(alpha-hydroxyisopropyl)-delta9,10-octahydroazule" "1-methyl-1-((3s,8s)-1,2,3,4,5,6,7,8-octahydro-3,8-dimethylazulen-5-yl)ethyl acetate" "5-azulenemethanol, 1,2,3,4,5,6,7,8-octahydro-alpha,alpha,3,8-tetramethyl-, acetate, (3s,5r,8s)-" "5-azulenemethanol, 1,2,3,4,5,6,7,8-octahydro-alpha,alpha-3,8-tetramethyl-, acetate, (3s-(3alpha,5alpha,8alpha))-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -584780.0;      // J/mol ideal-gas
+    s_298     637.69;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-139180.0"; }
+}

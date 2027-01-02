@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triethyl citrate  (C12H20O7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        triethylCitrate;
+formula     C12H20O7;
+CAS         77-93-0;
+InChIKey    DOOTYTYQINUNNV-UHFFFAOYSA-N;
+MW          276.285;      // g/mol
+Tc          719.88;      // K
+Pc          19.859;      // bar
+omega       1.3405;      // -
+Tb          577.53;      // K
+HvapTb      66087.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8840526  2299.493  -106.167);
+    Trange        (300.0  597.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1426.8822 -1.0740354 0.00031355896);
+    Trange        (300.0  577.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7997683  0.00145937  0);
+    Trange        (300.0  577.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.269319;
+        B     4712.3558;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  577.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6862584;
+        D     -0.00061968;
+        E     0;
+        Tmin  300.0;
+        Tmax  577.5;
+    }
+}
+surfaceTension
+{
+    A     0.057391022;
+    B     0;
+    Tc    888.52;
+    n     1.30964;
+    Tmin  300.0;
+    Tmax  577.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (49.025 1.13926 -0.0005474 4.2e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1403830.0;      // J/mol ideal-gas
+    s_298     789.29;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH2COO; count 2; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "triethyl 2-oxidanylpropane-1,2,3-tricarboxylate" "ethyl citrate" "citroflex 2" "eudraflex" "hydragen cat" "citric acid, triethyl ester" "triaethylcitrat [german]" "citric acid triethyl ester" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, triethyl ester" "triethyl 2-hydroxy-1,2,3-propanetricarboxylate" "2-hydroxy-1,2,3-propanetricarboxylic acid, triethyl ester" "2-hydroxy-1,2,3-propanetricarboxylic acid, delta triethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.12.021 doi:10.1021/acs.jced.6b00399"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2017.12.021 doi:10.1021/acs.jced.6b00399"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-1014930.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dithiaheptanoic acid, 4-thioxo-  (C5H8O2S3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        35DithiaheptanoicAcid4Thioxo;
+formula     C5H8O2S3;
+InChIKey    GWBQSNTXSNHVAB-UHFFFAOYSA-N;
+MW          196.297;      // g/mol
+Tb          652.29;      // K
+HvapTb      66233.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3113459  2279.9669  -122.759);
+    Trange        (200.0  672.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1837.3747 -1.9127375 0.00072259411);
+    Trange        (200.0  652.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2449027  0.00176329  0);
+    Trange        (200.0  652.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.055601;
+        B     3365.6292;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.49678;
+        D     -0.00094295;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.3;
+    }
+}
+surfaceTension
+{
+    A     0.080701043;
+    B     0;
+    Tc    1003.52;
+    n     1.67357;
+    Tmin  200.0;
+    Tmax  652.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (48.658358 0.49047202 -0.00023853212 2.1821388e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -310794.5;      // J/mol ideal gas
+    s_298     509.596;      // J/(mol K) absolute
+    vaporisation { dH_298 99107.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

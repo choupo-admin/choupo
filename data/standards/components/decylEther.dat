@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decane, 1,1'-oxybis-  (C20H42O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decylEther;
+formula     C20H42O;
+CAS         2456-28-2;
+InChIKey    LTSWUFKUZPPYEG-UHFFFAOYSA-N;
+MW          298.555;      // g/mol
+Tc          768.00;      // K
+Pc          10.300;      // bar
+omega       1.1227;      // -
+Tb          633.76;      // K
+HvapTb      61675.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9979521  1987.1275  -136.015);
+    Trange        (290.0  653.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1071.6208 -0.95141226 0.00031280096);
+    Trange        (290.0  633.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0931419  0.00123095  0);
+    Trange        (290.0  633.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.192432;
+        B     2103.4397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  633.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.524984;
+        D     -0.0012452;
+        E     0;
+        Tmin  290.0;
+        Tmax  633.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-75.41966 2.2223049 -0.0013425826 3.2098388e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -578704.5;      // J/mol ideal gas
+    s_298     968.802;      // J/(mol K) absolute
+    vaporisation { dH_298 101894.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 18; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-decoxydecane" "didecyl ether" "decane, 1,1'-oxybis-" "capric ether" "di-n-decyl ether" "n-decyl ether" "1,1'-oxybisdecane" "decane,1'-oxybis-" "decyl ether (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; }
+    Pc { origin measured; source "doi:10.1016/j.jct.2013.09.019"; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-cyclohexanetriol  (C6H12O3, CAS 6286-43-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        123Cyclohexanetriol;
+formula     C6H12O3;
+CAS         6286-43-7;
+InChIKey    IZSANPWSFUSNMY-UHFFFAOYSA-N;
+MW          132.159;      // g/mol
+Tc          800.22;      // K
+Pc          52.586;      // bar
+omega       1.6978;      // -
+Tb          623.63;      // K
+HvapTb      78798.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.42 0.7449 -0.000364 4.28e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 3; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group c-CH; count 3; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 3; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexane-1,2,3-triol" "pyrogallitol" "hexahydropyrogallol" "1,3-cyclohexanetriol" "agn-pc-00kiix" "izsanpwsfusnmy-uhfffaoysa-" "1,2,3-cyclohexanetriol, cis-1,2,trans-1,3-" "1,2,3-cyclohexanetriol, (1.alpha.,2.alpha.,3.beta.)-(.+/-.)-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -610220.0;      // J/mol ideal-gas
+    s_298     427.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-401790.0"; }
+}

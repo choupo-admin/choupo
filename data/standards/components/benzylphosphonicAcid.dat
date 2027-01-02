@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylphosphonic acid  (C7H9O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylphosphonicAcid;
+formula     C7H9O3P;
+InChIKey    OGBVRMYSNSKIEF-UHFFFAOYSA-N;
+MW          172.120;      // g/mol
+Tb          684.18;      // K
+HvapTb      69289.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2443495  2323.6455  -135.972);
+    Trange        (200.0  704.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

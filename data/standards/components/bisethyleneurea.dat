@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bisethyleneurea  (C5H8N2O, CAS 1192-75-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisethyleneurea;
+formula     C5H8N2O;
+CAS         1192-75-2;
+InChIKey    XTSFUENKKGFYNX-UHFFFAOYSA-N;
+MW          112.132;      // g/mol
+Tc          599.11;      // K
+Pc          53.828;      // bar
+omega       0.5568;      // -
+Tb          407.03;      // K
+HvapTb      37656.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-117.8 1.0726 -0.0010987 4.2886e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2N; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group CdO; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bis(aziridin-1-yl)methanone" "n,n'-diethyleneurea" "carbonylbis(aziridine)" "diethyleneurea" "carbonylbis(1-aziridine)" "bis(1-aziridinyl) ketone" "bis(1-aziridinyl)ketone" "aziridine, 1,1'-carbonylbis-" "aziridine,1'-carbonylbis-" "aziridine, 1,1'-carbonylbis-, homopolymer" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

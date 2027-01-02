@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: voriconazole  (C16H14F3N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        voriconazole;
+formula     C16H14F3N5O;
+InChIKey    BCEHBSKCWLPMDN-MGPLVRAMSA-N;
+MW          349.316;      // g/mol
+Tm          403.40;      // K
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1794.3893 -2.001416 0.00077848753);
+    Trange        (403.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.4396743  0.00042267  0);
+    Trange        (403.4  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00179"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

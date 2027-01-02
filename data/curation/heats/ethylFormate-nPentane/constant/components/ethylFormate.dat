@@ -1,0 +1,224 @@
+// [imported] origin "data/standards/components/ethylFormate.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylFormate  (CAS 109-94-4)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
+\*---------------------------------------------------------------------------*/
+
+name        ethylFormate;
+CAS         109-94-4;
+formula     C3H6O2;      // counted from the ChemSep v8.3 structure formula "HCOOCH2CH3" (derived 2026-09-03; reproduces MW to 0.001 %)
+reviewStatus interim;
+MW          74.07854;      // kg/kmol [origin=ChemSep v8.3]
+Tc          508.5;      // K [origin=ChemSep v8.3]
+Pc          47.4;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.282;      // [-] [origin=ChemSep v8.3]
+Tb          327.47;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   -388300;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     328.2;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  31.74 kJ/mol = 31.58 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 193.55-508.45 K)
+    //  + 0.17 from it to the ideal gas, Psat (T dB/dT - B), Psat 3.227e+04 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of ChemSep's vapour pressure (eq. 101), 31.55.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   31740;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of ChemSep's vapour pressure, eq. 101
+            liquidHf298 { value -419853; tolerance 952; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (4.220506145  1182.93131  -46.87);
+    Trange        (309.55  453.15);
+}
+
+Vliq        8.09103e-05;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      29842.4;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (52.378  -459.08  4.967244721  0.00065506  -2.4832e-07);
+    Trange        (100  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (115.91  228.3  -2.829455279  0.027366  -2.9781e-05);
+    Trange        (254.2  374.2);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -8.9483;
+        B     848.56;
+        C     -0.31567;
+        D     2.8582e-07;
+        E     2;
+        Tmin  245;
+        Tmax  345;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     -0.030927;
+        B     19.999;
+        C     -1.4911;
+        D     -5.2048e-05;
+        E     -2.4111e-06;
+        Tmin  193.55;
+        Tmax  433.15;
+    }
+}
+solubilityParameter 19070;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Ethyl formate";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (1 CH2 + 1 CH3 + 1 HCOO), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   2.8175;
+    q   2.5760;
+}
+
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3; count 1; } { group HCOO; count 1; } );   // derived from structure CCOC(=O) by bin/curate/unifac_groups.py
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 2.8175, q = sum nu_k Q_k = 2.5760 over the record's unifac groups (1 CH2 + 1 CH3 + 1 HCOO)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    unifacGroups
+    {
+        origin        definition;
+        method        "cut from the molecular structure CCOC(=O) (atom count reproduces the record's formula) into 1 CH2 + 1 CH3 + 1 HCOO by the rules of bin/curate/unifac_groups.py; no table of decompositions was consulted";
+        citation      "Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (the subgroup definitions, data/standards/parameters/UNIFAC/groups.dat)";
+        reviewStatus  interim;
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (31.58 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.17 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+    }
+}
+
+cosmo
+{
+    LVPP-HFTZVP-2018
+    {
+        model       COSMOSAC;
+        variant     "LVPP-HFTZVP-2018";
+        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
+        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file ETHYL_FORMATE.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey WBJINCZRORDGAQ-UHFFFAOYSA-N (full match); formula C3H6O2; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
+        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
+        licence     MIT;
+        installed   true;
+        area        112.640888;   // sum of the profile below; GAMESS prints 112.64
+        volume      96.49;
+        sigmaProfile  (
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.080725     3.114676     2.709716     1.389804     1.652700
+               5.325316     9.929761    10.396452    12.335817     9.228368     6.706552
+               6.858152     6.931193     4.524387     1.934177     1.335483     1.999508
+               1.621067     0.987526     1.345800     2.393454     2.282741     2.257283
+               1.948516     1.814212     2.709660     4.010110     3.502840     1.274323
+               0.040569     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000
+        );
+    }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: P-chloromethyl-N -(1-methylethyl)amidothiophosphonic acid, O-(2,4,6-trichlorophenyl) ester  (C10H12Cl4NOPS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pChloromethylN1MethylethylAmidothiophosphonicAcidO246Trichlo;
+formula     C10H12Cl4NOPS;
+InChIKey    QYPSUCXXJIHHTF-UHFFFAOYSA-N;
+MW          367.046;      // g/mol
+Tb          698.97;      // K
+HvapTb      63465.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8691864  2199.7908  -129.587);
+    Trange        (200.0  719.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9293201  0.00107754  0);
+    Trange        (200.0  699.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

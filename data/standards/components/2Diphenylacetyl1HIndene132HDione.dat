@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Diphenylacetyl)-1H-indene-1,3(2H)-dione  (C23H16O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Diphenylacetyl1HIndene132HDione;
+formula     C23H16O3;
+InChIKey    JYGLAHSAISAEAL-UHFFFAOYSA-N;
+MW          340.378;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0644419  0.00080903  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension
+{
+    A     0.078398592;
+    B     0;
+    Tc    1153.85;
+    n     2.10415;
+    Tmin  420.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbazone, 1,5-diphenyl-  (C13H12N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        carbazone15Diphenyl;
+formula     C13H12N4O;
+InChIKey    ZFWAHZCOKGWUIT-UHFFFAOYSA-N;
+MW          240.266;      // g/mol
+Tc          818.21;      // K
+Pc          25.585;      // bar
+omega       1.0252;      // -
+Tb          627.30;      // K
+HvapTb      38118.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.7924874  1534.8701  -76.5308);
+    Trange        (200.0  647.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1705.5574 -1.8721436 0.00074178986);
+    Trange        (200.0  627.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8330972  0.00097436  0);
+    Trange        (200.0  627.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

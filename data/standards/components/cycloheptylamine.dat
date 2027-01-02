@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cycloheptanamine  (C7H15N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheptylamine;
+formula     C7H15N;
+CAS         5452-35-7;
+InChIKey    VXVVUHQULXCUPF-UHFFFAOYSA-N;
+MW          113.204;      // g/mol
+Tc          644.37;      // K
+Pc          38.916;      // bar
+omega       0.3555;      // -
+Tb          430.31;      // K
+HvapTb      40087.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0821565  1469.52  -69.8238);
+    Trange        (300.0  450.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1186.9321 -1.1546916 0.00042960164);
+    Trange        (300.0  430.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8514712  0.00204435  0);
+    Trange        (300.0  430.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.464972;
+        B     1974.7755;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  430.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.595256;
+        D     -0.00134415;
+        E     0;
+        Tmin  300.0;
+        Tmax  430.3;
+    }
+}
+surfaceTension
+{
+    A     0.053072415;
+    B     0;
+    Tc    662.02;
+    n     0.901214;
+    Tmin  300.0;
+    Tmax  430.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109764.5;      // J/mol ideal gas
+    s_298     376.842;      // J/(mol K) absolute
+    vaporisation { dH_298 48815.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-67.71 0.8432 -0.000435 6.28e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cycloheptanamine" "aminocycloheptane" "sz1" "vxvvuhqulxcupf-uhfffaoysa-" "cycloheptanamine,hydrochloride (9ci)" "cycloheptanamine,hydrochloride (1:1)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

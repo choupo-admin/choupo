@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane-d3-thiol  (CHD3S, CAS 7175-74-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methaneD3Thiol;
+formula     CHD3S;
+CAS         7175-74-8;
+InChIKey    LSDPWZHWYPCBBB-FIBGUPNXSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          51.121;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trideuteriomethanethiol" "methyl-d3 mercaptan" "methanethiol, c-d3" "1,1,1-trideuteromethanethiol;methyl-d3 mercaptan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

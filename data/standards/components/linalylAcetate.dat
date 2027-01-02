@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: linalool acetate  (C12H20O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        linalylAcetate;
+formula     C12H20O2;
+CAS         115-95-7;
+InChIKey    UWKAYLJWKGQEPM-UHFFFAOYSA-N;
+MW          196.290;      // g/mol
+Tc          671.32;      // K
+Pc          19.806;      // bar
+omega       0.5551;      // -
+Tb          493.92;      // K
+HvapTb      49949.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4288795  1829.3949  -80.3307);
+    Trange        (260.0  513.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1169.9785 -1.0115362 0.00034010341);
+    Trange        (260.0  493.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5467761  0.00136934  0);
+    Trange        (260.0  493.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.055974;
+        B     1782.7018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  493.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5984986;
+        D     -0.00141337;
+        E     0;
+        Tmin  260.0;
+        Tmax  493.9;
+    }
+}
+surfaceTension
+{
+    A     0.049723634;
+    B     0;
+    Tc    759.88;
+    n     1.26401;
+    Tmin  260.0;
+    Tmax  493.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-37.806798 1.2636519 -0.00081016962 2.0788595e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -405597.0;      // J/mol ideal gas
+    s_298     625.228;      // J/(mol K) absolute
+    vaporisation { dH_298 65619.7; }
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 2; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,7-dimethylocta-1,6-dien-3-yl ethanoate" "linalool acetate" "bergamiol" "bergamol" "acetic acid linalool ester" "linalol acetate" "lynalyl acetate" "licareol acetate" "bergamot mint oil" "1,6-octadien-3-ol, 3,7-dimethyl-, acetate" "3,7-dimethyl-1,6-octadien-3-ol acetate" "3,7-dimethyl-1,6-octadien-3-yl acetate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1016/j.jct.2015.02.015 doi:10.1021/je101035p"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2015.02.015 doi:10.1021/je101035p"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.8b00939 doi:10.1021/je101035p"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2013.11.026 doi:10.1021/acs.jced.8b00939"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

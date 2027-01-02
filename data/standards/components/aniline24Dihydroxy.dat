@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2,4-dihydroxy-  (C6H7NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline24Dihydroxy;
+formula     C6H7NO2;
+InChIKey    ROCVGJLXIARCAC-UHFFFAOYSA-N;
+MW          125.127;      // g/mol
+Tc          880.03;      // K
+Pc          81.456;      // bar
+omega       0.8990;      // -
+Tb          615.46;      // K
+HvapTb      74779.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9301052  2351.6525  -137.91);
+    Trange        (200.0  635.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2004.1685 -2.4328237 0.0010438043);
+    Trange        (200.0  615.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2032821  0.00131639  0);
+    Trange        (200.0  615.5);
+}
+surfaceTension
+{
+    A     0.099557002;
+    B     0;
+    Tc    946.86;
+    n     1.18283;
+    Tmin  200.0;
+    Tmax  615.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclodoheptacontane  (C72H144, CAS 63217-76-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclodoheptacontane;
+formula     C72H144;
+CAS         63217-76-5;
+InChIKey    HNWUSCFMYDWTDW-UHFFFAOYSA-N;
+MW          1009.944;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-472.09 6.3588 -0.000967 -1.09e-06);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 72; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 72; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 72; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1861310.0;      // J/mol ideal-gas
+    s_298     4287.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-211080.0"; }
+}

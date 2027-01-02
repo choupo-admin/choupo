@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1,1-diethoxy-2-methyl-  (C8H18O2, CAS 1741-41-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        propane11Diethoxy2Methyl;
+formula     C8H18O2;
+CAS         1741-41-9;
+InChIKey    KZDFOVZPOBSHDH-UHFFFAOYSA-N;
+MW          146.23;      // g/mol
+Tc          598.16;      // K
+Pc          24.900;      // bar
+omega       0.4868;      // -
+Tb          426.60;      // K
+HvapTb      37446.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (43.252 0.64928 -0.0001958 -2.66e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1-diethoxy-2-methyl-propane" "1,1-diethoxy-2-methylpropane" "isobutyraldehyde diethyl acetal" "isobutyraldehyde, diethyl acetal" "isobutanal diethyl acetal" "1,1-diethoxyisobutane" "2-methylpropanal diethyl acetal" "kzdfovzpobshdh-uhfffaoysa-" "propane,1,1-diethoxy-2-methyl-" "2-methylpropanal diethyl acetal;1,1-diethoxy-2-methylpropane;isobutyraldehyde, diethyl acetal;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -483450.0;      // J/mol ideal-gas
+    s_298     471.12;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-198400.0"; }
+}

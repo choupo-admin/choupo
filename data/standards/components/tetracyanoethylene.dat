@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyanoethylene  (C6N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyanoethylene;
+formula     C6N4;
+InChIKey    NLDYACGHTUPAQU-UHFFFAOYSA-N;
+MW          128.094;      // g/mol
+Tc          631.33;      // K
+Pc          29.795;      // bar
+omega       0.9106;      // -
+Tb          472.77;      // K
+HvapTb      44398.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1220261  1633.0247  -76.0478);
+    Trange        (330.0  492.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.105839;
+        B     1375.7506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  472.8;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

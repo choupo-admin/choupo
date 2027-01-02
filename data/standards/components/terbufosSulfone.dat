@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terbufos sulfone  (C9H21O4PS3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        terbufosSulfone;
+formula     C9H21O4PS3;
+InChIKey    DWZSTEUTHNUVQD-UHFFFAOYSA-N;
+MW          320.417;      // g/mol
+Tb          575.65;      // K
+HvapTb      47432.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.688985  1814.4747  -83.0192);
+    Trange        (200.0  595.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7473836;
+        D     -0.00051262;
+        E     0;
+        Tmin  200.0;
+        Tmax  575.6;
+    }
+}
+surfaceTension
+{
+    A     0.071063146;
+    B     0;
+    Tc    885.61;
+    n     1.56545;
+    Tmin  200.0;
+    Tmax  575.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.430081 0.89304091 -0.00033613202 -1.2721325e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

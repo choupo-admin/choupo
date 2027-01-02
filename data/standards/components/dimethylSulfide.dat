@@ -123,7 +123,10 @@ uniquac
 groups
 {
     unifac ( { group CH3; count 1; } { group CH3S; count 1; } );   // derived from structure CSC by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 1; } { group CH3S; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    QMMFVYPAHWMCMS-UHFFFAOYSA-N;
 
 provenance
 {

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzenesulfinic acid  (C6H6O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid;
+formula     C6H6O2S;
+InChIKey    JEHKKBHWRAXMCH-UHFFFAOYSA-N;
+MW          142.172;      // g/mol
+Tb          520.18;      // K
+HvapTb      56490.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7723495  2083.5672  -83.0649);
+    Trange        (360.0  540.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1788.0753 -1.5892814 0.00052931456);
+    Trange        (360.0  520.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

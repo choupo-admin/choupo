@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipropylphosphinic acid  (C6H15O2P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dipropylphosphinicAcid;
+formula     C6H15O2P;
+InChIKey    WMDPJKZHARKRQI-UHFFFAOYSA-N;
+MW          150.158;      // g/mol
+Tb          566.89;      // K
+HvapTb      64624.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8329175  2218.4076  -107.326);
+    Trange        (200.0  586.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1335.3104 -1.2258146 0.00043027637);
+    Trange        (200.0  566.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -134,6 +134,8 @@ import os
 import re
 import sys
 import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalogue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R_GAS = 8.314462618          # src/core/Constants.H
@@ -1014,7 +1016,7 @@ def selftest():
     # (a) round trip: the tree's NASA7 records (+ labelled writer fixtures when it holds fewer than 3)
     recs = []
     cdir = os.path.join(ROOT, "data", "standards", "components")
-    for fn in sorted(os.listdir(cdir)):
+    for fn in [p.name for p in catalogue.paths()]:
         t = open(os.path.join(cdir, fn), encoding="utf-8").read()
         if re.search(r'model\s+NASA7\s*;', t):
             g = lambda k: float(re.search(r'\b%s\s+([-0-9.eE+]+)\s*;' % k, t).group(1))

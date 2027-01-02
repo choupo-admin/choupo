@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenethylisobutyrate  (C12H16O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenethylIsobutyrate;
+formula     C12H16O2;
+CAS         103-48-0;
+InChIKey    JDQVBGQWADMTAM-UHFFFAOYSA-N;
+MW          192.258;      // g/mol
+Tc          722.23;      // K
+Pc          24.362;      // bar
+omega       0.6036;      // -
+Tb          526.34;      // K
+HvapTb      53619.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5690072  2059.7913  -74.9611);
+    Trange        (200.0  546.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1285.7983 -1.0820698 0.00035824507);
+    Trange        (200.0  526.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4154937  0.00130646  0);
+    Trange        (200.0  526.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.190894;
+        B     1911.5518;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7517142;
+        D     -0.00087269;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+surfaceTension
+{
+    A     0.057189274;
+    B     0;
+    Tc    809.76;
+    n     1.24519;
+    Tmin  200.0;
+    Tmax  526.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.91531 1.1373341 -0.00078042337 2.1727868e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -363892.0;      // J/mol ideal gas
+    s_298     562.335;      // J/(mol K) absolute
+    vaporisation { dH_298 66488.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-phenylethyl 2-methylpropanoate" "2-phenylethyl isobutyrate" "propanoic acid, 2-methyl-, 2-phenylethyl ester" "phenethyl 2-methylpropanoate" "isobutyric acid phenethyl ester" "isobutyric acid, phenethyl ester" "benzylcarbinol isobutyrate" "benzylcarbinyl isobutyrate" "phenethyl 2-methylpropionate" "phenethyl isobutyrate (natural)" "2-phenylethyl 2-methylpropionate" "phenethylisobutyrate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

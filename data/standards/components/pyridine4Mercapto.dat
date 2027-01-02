@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-mercapto-  (C5H5NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Mercapto;
+formula     C5H5NS;
+InChIKey    FHTDDANQIMVWKZ-UHFFFAOYSA-N;
+MW          111.162;      // g/mol
+Tb          596.03;      // K
+HvapTb      61228.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5225268  2266.1965  -94.3077);
+    Trange        (200.0  616.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1722.222 -1.8538934 0.0007305287);
+    Trange        (200.0  596.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6926555  0.00181774  0);
+    Trange        (200.0  596.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.624847;
+        B     2463.0342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  596.0;
+    }
+}
+surfaceTension
+{
+    A     0.081355648;
+    B     0;
+    Tc    916.97;
+    n     1.14735;
+    Tmin  200.0;
+    Tmax  596.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

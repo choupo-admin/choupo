@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-methylamino-  (C6H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Methylamino;
+formula     C6H7N5;
+InChIKey    DNBMRENNZIQFFS-UHFFFAOYSA-N;
+MW          149.157;      // g/mol
+Tc          1068.65;      // K
+Pc          51.683;      // bar
+omega       0.7147;      // -
+Tb          748.91;      // K
+HvapTb      60358.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5242202  2202.3709  -122.97);
+    Trange        (200.0  768.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

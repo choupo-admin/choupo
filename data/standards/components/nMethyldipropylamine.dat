@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methyldipropylamine  (C7H17N, CAS 3405-42-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethyldipropylamine;
+formula     C7H17N;
+CAS         3405-42-3;
+InChIKey    UVBMZKBIZUWTLV-UHFFFAOYSA-N;
+MW          115.22;      // g/mol
+Tc          534.84;      // K
+Pc          27.936;      // bar
+omega       0.4115;      // -
+Tb          372.20;      // K
+HvapTb      33219.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.166 0.79276 -0.0004696 1.095e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-n-propyl-propan-1-amine" "n-methyl-n-propyl-propylamine" "methyl di-n-propylamine" "methyldipropylamine" "1-propanamine, n-methyl-n-propyl-" "n-methyl dipropylamine" "dipropylamine,n-methyl- (6ci,7ci,8ci); dipropylmethylamine; methyldipropylamine;n,n-dipropylmethylamine; n-methyldipropylamine" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -120280.0;      // J/mol ideal-gas
+    s_298     444.75;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=118840.0"; }
+}

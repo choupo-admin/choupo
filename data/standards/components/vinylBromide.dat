@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromoethylene  (C2H3Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinylBromide;
+formula     C2H3Br;
+CAS         593-60-2;
+InChIKey    INLLPKCGLOXCIV-UHFFFAOYSA-N;
+MW          106.950;      // g/mol
+Tc          465.26;      // K
+Pc          59.263;      // bar
+omega       0.2138;      // -
+Tb          287.90;      // K
+HvapTb      25416.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0927512  1042.8379  -32.7381);
+    Trange        (200.0  307.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2176.3166 -2.9108898 0.0015146551);
+    Trange        (200.0  287.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4410772  0.00060165  0);
+    Trange        (200.0  287.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.437962;
+        B     697.31079;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  287.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5520844;
+        D     -0.00252183;
+        E     0;
+        Tmin  200.0;
+        Tmax  287.9;
+    }
+}
+surfaceTension
+{
+    A     0.12750161;
+    B     0;
+    Tc    465.26;
+    n     1.80673;
+    Tmin  200.0;
+    Tmax  287.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.27 0.212 -0.0001793 6.41e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   67150.0;      // J/mol ideal-gas
+    s_298     280.35;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group dCH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylethene" "bromoethylene" "ethene, bromo-" "bromoethene" "monobromoethylene" "vinylbromid" "polyvinylbromide" "polybromoethylene" "1-bromoethylene" "polyvinyl bromide" "bromure de vinyle" "ethylene, bromo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=68120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

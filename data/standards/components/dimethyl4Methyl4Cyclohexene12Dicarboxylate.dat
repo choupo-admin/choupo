@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl 4-methyl-4-cyclohexene-1,2-dicarboxylate  (C11H16O4, CAS 20586-29-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethyl4Methyl4Cyclohexene12Dicarboxylate;
+formula     C11H16O4;
+CAS         20586-29-2;
+InChIKey    GODQWBQDOFWJQS-UHFFFAOYSA-N;
+MW          212.245;      // g/mol
+Tc          792.87;      // K
+Pc          23.315;      // bar
+omega       0.6820;      // -
+Tb          586.74;      // K
+HvapTb      55968.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.12 0.91936 -0.00033124 -3.38e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group CH=C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 2; } { group c-CH2; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl 4-methylcyclohex-4-ene-1,2-dicarboxylate" "4-cyclohexene-1,2-dicarboxylic acid, 4-methyl-, dimethyl ester" "agn-pc-00jsv0" "4-cyclohexene-1, 4-methyl-, dimethyl ester, trans-" "4-cyclohexene-1,2-dicarboxylic acid, 4-methyl-, dimethyl ester, trans-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -824640.0;      // J/mol ideal-gas
+    s_298     570.65;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-541930.0"; }
+}

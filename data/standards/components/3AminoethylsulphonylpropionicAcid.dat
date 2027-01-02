@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Aminoethylsulphonylpropionic acid  (C5H11NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AminoethylsulphonylpropionicAcid;
+formula     C5H11NO4S;
+InChIKey    JYBBBWMWXKSWOV-UHFFFAOYSA-N;
+MW          181.206;      // g/mol
+Tb          697.79;      // K
+HvapTb      71622.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2524769  2347.2964  -145.068);
+    Trange        (200.0  717.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.350769;
+        B     4467.8408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  697.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (50.083605 0.56926247 -0.00022435171 -6.1433239e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

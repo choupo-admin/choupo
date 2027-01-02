@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fluorene-2-azo-(2,4-dihydroxybenzene)  (C19H14N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        fluorene2Azo24Dihydroxybenzene;
+formula     C19H14N2O2;
+InChIKey    RYMVQCDBCLKCGI-UHFFFAOYSA-N;
+MW          302.333;      // g/mol
+surfaceTension
+{
+    A     0.1019788;
+    B     0;
+    Tc    1153.85;
+    n     2.55338;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

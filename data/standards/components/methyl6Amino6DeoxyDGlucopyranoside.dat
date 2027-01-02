@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 6-amino-6-deoxy-α-D-glucopyranoside  (C7H15NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl6Amino6DeoxyDGlucopyranoside;
+formula     C7H15NO5;
+InChIKey    BJYPUAVFYCRNFH-ZFYZTMLRSA-N;
+MW          193.199;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (37.19024 0.82160383 -0.00037771818 3.1740592e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

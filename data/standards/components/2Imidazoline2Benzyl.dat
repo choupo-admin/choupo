@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, 2-benzyl-  (C10H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline2Benzyl;
+formula     C10H12N2;
+InChIKey    JIVZKJJQOZQXQB-UHFFFAOYSA-N;
+MW          160.220;      // g/mol
+Tc          868.29;      // K
+Pc          39.705;      // bar
+omega       0.5347;      // -
+Tb          601.34;      // K
+HvapTb      62429.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4887891  2228.6602  -104.208);
+    Trange        (340.0  621.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1426.1011 -1.2599591 0.00041127503);
+    Trange        (340.0  601.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

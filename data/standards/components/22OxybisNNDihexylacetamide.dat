@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-oxybis[N,N-dihexylacetamide]  (C28H56N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22OxybisNNDihexylacetamide;
+formula     C28H56N2O3;
+InChIKey    MWWLNEFOEFNGMN-UHFFFAOYSA-N;
+MW          468.767;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1207.6693 -1.0203202 0.00032952516);
+    Trange        (290.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5723346  0.0009584  0);
+    Trange        (290.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.8158;
+        B     3484.9319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.58931;
+        D     -0.0008119;
+        E     0;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.073692165;
+    B     0;
+    Tc    1153.85;
+    n     2.84137;
+    Tmin  290.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

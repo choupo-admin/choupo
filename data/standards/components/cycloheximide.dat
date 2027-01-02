@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cycloheximide  (C15H23NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheximide;
+formula     C15H23NO4;
+InChIKey    YPHMISFOHDHNIV-FSZOTQKASA-N;
+MW          281.352;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3048225  4.879e-05  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.089155482;
+    B     0;
+    Tc    1153.85;
+    n     2.39519;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

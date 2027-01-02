@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydroxamic acid, 2-amino-  (C7H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydroxamicAcid2Amino;
+formula     C7H8N2O2;
+InChIKey    VMKPDXOZTSISIW-UHFFFAOYSA-N;
+MW          152.153;      // g/mol
+Tc          869.73;      // K
+Pc          54.951;      // bar
+omega       1.3036;      // -
+Tb          653.76;      // K
+HvapTb      66162.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2746854  2253.8217  -125.803);
+    Trange        (200.0  673.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1856.7574 -2.1650367 0.00089065127);
+    Trange        (200.0  653.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3413495  0.00123329  0);
+    Trange        (200.0  653.8);
+}
+surfaceTension
+{
+    A     0.10097617;
+    B     0;
+    Tc    1005.78;
+    n     1.7738;
+    Tmin  200.0;
+    Tmax  653.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

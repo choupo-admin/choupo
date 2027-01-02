@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: superphane  (C24H24, CAS 60144-50-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        superphane;
+formula     C24H24;
+CAS         60144-50-5;
+InChIKey    BVTYOCKAKQQPEE-UHFFFAOYSA-N;
+MW          312.456;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-209.29 2.4468 -0.002191 8.036e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACCH2; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 12; } { group c-CH2; count 12; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 12; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[2.2.2.2.2.2](1,2,3,4,5,6)cyclophane" "(2.2.2.2.2.2)(1,2,3,4,5,6)cyclophane" "heptacyclo[16.6.0.02,9.05,22.06,13.010,17.014,21]tetracosa-1,5,9,13,17,21-hexaene (non-preferred name)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   303850.0;      // J/mol ideal-gas
+    s_298     517.02;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=658320.0"; }
+}

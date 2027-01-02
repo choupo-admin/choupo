@@ -77,8 +77,48 @@ groups
     joback ( { group C; count 1; } { group F; count 1; } { group Cl; count 3; } );
 }
 
+InChIKey    CYRMSUTZVYGINF-UHFFFAOYSA-N;
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.165872;
+        B     759.84528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  297.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.603595;
+        D     -0.00281565;
+        E     0;
+        Tmin  200.0;
+        Tmax  297.2;
+    }
+}
+surfaceTension
+{
+    A     0.14207202;
+    B     0;
+    Tc    472.37;
+    n     2.1178;
+    Tmin  200.0;
+    Tmax  297.2;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     uniquac
     {
         origin        definition;

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyanogen iodide  (CIN)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyanogenIodide;
+formula     CIN;
+InChIKey    WPBXOELOQKLBDF-UHFFFAOYSA-N;
+MW          152.922;      // g/mol
+Tc          630.39;      // K
+Pc          53.986;      // bar
+omega       0.2730;      // -
+Tb          400.45;      // K
+HvapTb      35756.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1892696  1502.7874  -41.2418);
+    Trange        (260.0  420.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -9.742029;
+        B     851.29883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  400.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5622872;
+        D     -0.00218114;
+        E     0;
+        Tmin  260.0;
+        Tmax  400.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

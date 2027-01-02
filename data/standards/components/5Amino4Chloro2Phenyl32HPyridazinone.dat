@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-amino-4-chloro-2-phenyl-3(2H )-pyridazinone  (C10H8ClN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Amino4Chloro2Phenyl32HPyridazinone;
+formula     C10H8ClN3O;
+InChIKey    WYKYKTKDBLFHCY-UHFFFAOYSA-N;
+MW          221.644;      // g/mol
+Tc          980.73;      // K
+Pc          42.275;      // bar
+omega       0.8555;      // -
+Tb          711.74;      // K
+HvapTb      45214.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9866691  1905.9929  -72.3462);
+    Trange        (480.0  731.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

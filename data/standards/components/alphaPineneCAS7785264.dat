@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-pinene  (C10H16)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        alphaPineneCAS7785264;
+formula     C10H16;
+CAS         7785-26-4;
+InChIKey    GRWFGVWFFZKLTI-IUCAKERBSA-N;
+MW          136.238;      // g/mol
+Tc          632.78;      // K
+Pc          28.905;      // bar
+omega       0.3239;      // -
+Tb          430.65;      // K
+HvapTb      38368.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0136792  1486.5364  -59.7536);
+    Trange        (250.0  450.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1144.3445 -1.09229 0.00040581605);
+    Trange        (250.0  430.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8183767  0.00294379  -1.916e-06);
+    Trange        (250.0  430.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.305079;
+        B     1385.826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  430.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6611504;
+        D     -0.00166673;
+        E     0;
+        Tmin  250.0;
+        Tmax  430.6;
+    }
+}
+surfaceTension
+{
+    A     0.054251734;
+    B     0;
+    Tc    662.54;
+    n     1.22904;
+    Tmin  250.0;
+    Tmax  430.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-133.78 1.39596 -0.00131164 5.256e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -69080.0;      // J/mol ideal-gas
+    s_298     368.55;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group c-CH2; count 2; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1s,5s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-ene" "(1s,5s)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene" "(1s)-(-)-alpha-pinene" "bicyclo[3.1.1]hept-2-ene, 2,6,6-trimethyl-, (1s,5s)-" "(1s,5s)-2-pinene" "bicyclo(3.1.1)hept-2-ene, 2,6,6-trimethyl-, (1s,5s)-" "2-pinene, (1s,5s)-(-)-" "2,6,6-trimethyl-bicyclo[3.1.1]hept-2-ene" "alpha-pinene, (-)-" "(-)-2-pinene" "(1s)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene" "(1s,5s)-alpha-pinene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2013.01.009"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2012.09.012 doi:10.1016/j.jct.2013.01.009"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.8b00086"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=149850.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

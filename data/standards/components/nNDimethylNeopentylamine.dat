@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-dimethylamino-2,2-dimethyl-  (C7H17N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylNeopentylamine;
+formula     C7H17N;
+CAS         10076-31-0;
+InChIKey    FUIRUFXAVIHAQB-UHFFFAOYSA-N;
+MW          115.220;      // g/mol
+Tc          549.00;      // K
+Pc          28.505;      // bar
+omega       0.3167;      // -
+Tb          373.47;      // K
+HvapTb      32543.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8003576  1181.5191  -62.1032);
+    Trange        (200.0  393.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1114.1378 -1.4738443 0.00073492155);
+    Trange        (200.0  373.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9553111  0.00179355  0);
+    Trange        (200.0  373.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.046097;
+        B     1029.6165;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  373.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5263846;
+        D     -0.00226007;
+        E     0;
+        Tmin  200.0;
+        Tmax  373.5;
+    }
+}
+surfaceTension
+{
+    A     0.075878011;
+    B     0;
+    Tc    574.57;
+    n     1.73629;
+    Tmin  200.0;
+    Tmax  373.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-27.986235 0.86146854 -0.00051225584 1.1876003e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129030.0;      // J/mol ideal-gas
+    s_298     405.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n,2,2-tetramethylpropan-1-amine" "(ch3)3cch2n(ch3)2" "2,2-dimethyl-propyl-dimethyl-amine" "1-propanamine, n,n,2,2-tetramethyl-" "dimethyl-2,2-dimethylpropylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=121680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

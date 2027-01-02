@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4,6-bisdimethylamino-  (C8H15N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino46Bisdimethylamino;
+formula     C8H15N5;
+InChIKey    MDFWRLUVKNZWCK-UHFFFAOYSA-N;
+MW          181.243;      // g/mol
+Tb          705.36;      // K
+HvapTb      66643.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0263727  2310.5196  -130.7);
+    Trange        (200.0  725.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4581256  0.00137179  0);
+    Trange        (200.0  705.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.038074;
+        B     4362.1191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.391525;
+        D     -0.0008709;
+        E     0;
+        Tmin  200.0;
+        Tmax  705.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3-dimethyl-2,4-pentanedione  (C7H12O2, CAS 3142-58-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33Dimethyl24Pentanedione;
+formula     C7H12O2;
+CAS         3142-58-3;
+InChIKey    SWGDHTSWHSSMLE-UHFFFAOYSA-N;
+MW          128.171;      // g/mol
+Tc          664.30;      // K
+Pc          32.840;      // bar
+omega       0.5023;      // -
+Tb          464.27;      // K
+HvapTb      43372.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.23 0.73868 -0.0004914 1.2592e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group C; count 1; } { group CH3CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CH3CO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group C; count 1; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3-dimethylpentane-2,4-dione" "3,3-dimethyl-2,4-pentane dione" "2,4-pentanedione, 3,3-dimethyl-" "3,4-pentanedione" "dimethylacetylacetone" "2, 3,3-dimethyl-" "3,3-dimethylacetylacetone" "2,4-pentanedione,3,3-dimethyl-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -421720.0;      // J/mol ideal-gas
+    s_298     443.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-246940.0"; }
+}

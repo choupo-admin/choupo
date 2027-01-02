@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylthiourea  (C8H8N2OS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylthiourea;
+formula     C8H8N2OS;
+InChIKey    DQMWMUMCNOJLSI-UHFFFAOYSA-N;
+MW          180.225;      // g/mol
+Tb          701.36;      // K
+HvapTb      70369.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1445104  2292.4272  -147.47);
+    Trange        (450.0  721.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1842.2807 -1.9023087 0.00066525139);
+    Trange        (450.0  701.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2610656  0.00150261  0);
+    Trange        (450.0  701.4);
+}
+surfaceTension
+{
+    A     0.069983122;
+    B     0;
+    Tc    1079.01;
+    n     1.47741;
+    Tmin  450.0;
+    Tmax  701.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.387848 0.74605695 -0.00051426608 1.3318352e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

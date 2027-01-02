@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-(3H-2,1-Benzoxathiol-3-ylidene)diphenol, S,S-dioxide-  (C19H14O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        443H21Benzoxathiol3YlideneDiphenolSSDioxide;
+formula     C19H14O5S;
+InChIKey    BELBBZDIHDAJOR-UHFFFAOYSA-N;
+MW          354.376;      // g/mol
+surfaceTension
+{
+    A     0.15132065;
+    B     0;
+    Tc    1153.85;
+    n     3.15815;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

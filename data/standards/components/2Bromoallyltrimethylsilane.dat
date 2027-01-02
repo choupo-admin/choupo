@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromoallyltrimethylsilane  (C6H13BrSi, CAS 81790-10-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromoallyltrimethylsilane;
+formula     C6H13BrSi;
+CAS         81790-10-5;
+InChIKey    LUPQCAARZVEFMT-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          193.159;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH2=C; count 1; } { group Br; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanylprop-2-enyl(trimethyl)silane" "(2-bromoallyl)trimethylsilane" "2-bromo-3-(trimethylsilyl)propene" "2-bromoprop-2-enyl(trimethyl)silane" "silane,(2-bromo-2-propen-1-yl)trimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

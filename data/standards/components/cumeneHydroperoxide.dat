@@ -8,6 +8,7 @@
 
 name        cumeneHydroperoxide;
 CAS         80-15-9;
+InChIKey    YQHLDYVWEZKEOX-UHFFFAOYSA-N;
 formula     C9H12O2;      // counted from the ChemSep v8.3 structure formula "(C6H5)C(CH3)2OOH" (derived 2026-09-03; reproduces MW to 0.002 %)
 reviewStatus interim;
 MW          152.1904;      // kg/kmol [origin=ChemSep v8.3]
@@ -89,8 +90,33 @@ uniquac
     q   4.7972;
 }
 
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.220118;
+        B     3668.6118;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  486.1;
+    }
+}
+surfaceTension
+{
+    A     0.053725635;
+    B     0;
+    Tc    747.90;
+    n     0.919595;
+    Tmin  200.0;
+    Tmax  486.1;
+}
+
 provenance
 {
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

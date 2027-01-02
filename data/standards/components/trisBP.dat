@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tris-BP  (C9H15Br6O4P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trisBP;
+formula     C9H15Br6O4P;
+InChIKey    PQYJRMFWJJONBO-UHFFFAOYSA-N;
+MW          697.613;      // g/mol
+surfaceTension
+{
+    A     0.18189685;
+    B     0;
+    Tc    1153.85;
+    n     4.37434;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (115.11176 0.91522882 -0.00048946066 7.4804265e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

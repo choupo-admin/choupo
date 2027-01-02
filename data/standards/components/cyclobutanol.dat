@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutanol  (C4H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutanol;
+formula     C4H8O;
+CAS         2919-23-5;
+InChIKey    KTHXBEHDVMTNOH-UHFFFAOYSA-N;
+MW          72.107;      // g/mol
+Tc          584.98;      // K
+Pc          54.465;      // bar
+omega       0.5868;      // -
+Tb          399.37;      // K
+HvapTb      44127.7;      // J/mol
+Tm          227.54;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.643979  1488.6688  -78.4153);
+    Trange        (227.5  419.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1221.531 -1.075474 0.00037995205);
+    Trange        (227.5  399.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.4396771  -3.158e-06  6.6847e-06);
+    Trange        (227.5  399.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5766524;
+        D     -0.00125383;
+        E     0;
+        Tmin  227.5;
+        Tmax  399.4;
+    }
+}
+surfaceTension
+{
+    A     0.053845661;
+    B     0;
+    Tc    614.41;
+    n     0.847353;
+    Tmin  227.5;
+    Tmax  399.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.326016 0.46088814 -0.00029818874 7.9243406e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -141706.0;      // J/mol ideal gas
+    s_298     338.541;      // J/(mol K) absolute
+    vaporisation { dH_298 55243.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclobutyl hydroxide" "hydroxycyclobutane" "kthxbehdvmtnoh-uhfffaoysa-" "r970" "cyclobutylalcohol;cyclobutyl hydroxide;hydroxycyclobutane;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2014.10.002"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.10.002"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

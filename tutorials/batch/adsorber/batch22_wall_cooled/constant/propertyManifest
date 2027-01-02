@@ -20,7 +20,7 @@ propertyManifest
 {
     pins
     {
-        "components/CO2.dat"  "d3f0aed5182384187b60745f71f93cc3062a4ccc6c5542f6fe6d3d222b22eee0";
+        "components/CO2.dat"  "2267bdeec54d7d6cecdadc38599d952d7a3b13798c6299a683feebec79a26f91";
         "components/He.dat"  "3da019298605ee8288d8a78df1d019a59d86bfb40ce920822553400a18ffc7fb";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

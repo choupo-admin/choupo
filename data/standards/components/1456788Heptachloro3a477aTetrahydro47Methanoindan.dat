@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5,6,7,8,8-heptachloro-3a,4,7,7a-tetrahydro-4,7-methanoindan  (C10H7Cl7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1456788Heptachloro3a477aTetrahydro47Methanoindan;
+formula     C10H7Cl7;
+InChIKey    DRKYTUDHOKREMS-UHFFFAOYSA-N;
+MW          375.316;      // g/mol
+Tc          926.31;      // K
+Pc          25.508;      // bar
+omega       0.5521;      // -
+Tb          666.91;      // K
+HvapTb      59984.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.948373  2206.5922  -107.236);
+    Trange        (200.0  686.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1224058;
+        D     -0.00039346;
+        E     0;
+        Tmin  200.0;
+        Tmax  666.9;
+    }
+}
+surfaceTension
+{
+    A     0.071100343;
+    B     0;
+    Tc    1026.01;
+    n     1.77942;
+    Tmin  200.0;
+    Tmax  666.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

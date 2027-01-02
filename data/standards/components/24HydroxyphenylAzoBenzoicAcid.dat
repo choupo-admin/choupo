@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(4-Hydroxyphenyl) azo]-benzoic acid  (C13H10N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24HydroxyphenylAzoBenzoicAcid;
+formula     C13H10N2O3;
+InChIKey    DWQOTEPNRWVUDA-UHFFFAOYSA-N;
+MW          242.234;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1748.4851 -1.6213858 0.00053851894);
+    Trange        (480.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6508881  0.00121159  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.082774436;
+    B     0;
+    Tc    1153.85;
+    n     1.98131;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

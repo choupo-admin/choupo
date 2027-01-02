@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-methylthio-  (C6H7NS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylthioPyridine;
+formula     C6H7NS;
+CAS         22581-72-2;
+InChIKey    XCHSSZMKKXPBAI-UHFFFAOYSA-N;
+MW          125.189;      // g/mol
+Tc          751.63;      // K
+Pc          47.892;      // bar
+omega       0.3555;      // -
+Tb          493.13;      // K
+HvapTb      47355.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4598872  1950.4761  -55.2353);
+    Trange        (200.0  513.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1526.2904 -1.4658977 0.00054480141);
+    Trange        (200.0  493.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9035221  0.00131636  0);
+    Trange        (200.0  493.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.809278;
+        B     1707.2084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.1;
+    }
+}
+surfaceTension
+{
+    A     0.070706438;
+    B     0;
+    Tc    758.67;
+    n     1.05939;
+    Tmin  200.0;
+    Tmax  493.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.272117 0.59316721 -0.00042580767 1.2125965e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   154552.5;      // J/mol ideal gas
+    s_298     375.447;      // J/(mol K) absolute
+    vaporisation { dH_298 58754.0; }
+}
+groups
+{
+    unifac ( { group C5H4N; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylsulfanylpyridine" "pyridine, 4-(methylthio)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

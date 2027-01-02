@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Aminobenzoic acid hydrazide  (C7H9N3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AminobenzoicAcidHydrazide;
+formula     C7H9N3O;
+InChIKey    JSIVTKBYJLGBPY-UHFFFAOYSA-N;
+MW          151.169;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2040.6435 -2.825792 0.0013674612);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4492123  0.00102164  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.15582293;
+    B     0;
+    Tc    1153.85;
+    n     3.17098;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.61494 0.76149549 -0.00049102599 1.1485396e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

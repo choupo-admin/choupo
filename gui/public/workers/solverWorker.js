@@ -171,6 +171,53 @@ function installData(FS, data) {
   }
 }
 
+//  THE RECORDS READ ONE AT A TIME.  The engine's data package leaves out the
+//  component records made by the prediction methods (tens of thousands): they
+//  are served in small packages (gui/scripts/componentPackages.mjs).  This
+//  fetches those of the names the case lists and writes each where the engine
+//  looks for every record.  The engine still decides: a name found nowhere is
+//  refused by the engine, by name.
+const PACKAGE_SHARDS = 512;   // = SHARDS in gui/scripts/componentPackages.mjs
+function fnv1a(name) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(name)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h;
+}
+
+//  The names to ask for: every `components ( ... )`, `solvents ( ... )`,
+//  `component x;`, `solute x;` and `solvent x;` of the case, less what the case
+//  and the engine's package already hold.
+function packagedNames(files, standards) {
+  const texts = Object.entries(files)
+    .filter(([path, body]) => typeof body === "string" && !path.endsWith(".csv"))
+    .map(([, body]) => body.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " "));
+  const own = new Set(Object.keys(files)
+    .map((p) => (/(?:^|\/)components\/([^/]+)\.dat$/.exec(p) || [])[1]).filter(Boolean));
+  const out = new Set();
+  for (const t of texts)
+    for (const m of t.matchAll(/\b(?:components|solvents)\s*\(([^()]*)\)|\b(?:component|solute|solvent)\s+([^\s;{}()]+)\s*;/g))
+      for (const n of (m[1] ?? m[2]).split(/\s+/))
+        if (/^\w+$/.test(n) && !own.has(n) && !standards.has(n)) out.add(n);
+  return [...out];
+}
+
+const packageCache = {};
+async function packagedRecords(names) {
+  const found = {};
+  for (const name of names) {
+    const shard = fnv1a(name) % PACKAGE_SHARDS;
+    packageCache[shard] = packageCache[shard] || (async () => {
+      const url = new URL(`../components/s/${shard}.json`, self.location.href).href;
+      const res = await fetch(url, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+      return res.json();
+    })().catch((e) => { delete packageCache[shard]; throw e; });
+    const pack = await packageCache[shard];
+    if (Object.prototype.hasOwnProperty.call(pack, name)) found[name] = pack[name];
+  }
+  return found;
+}
+
 self.postMessage({ type: "log", line: "[worker] booted, awaiting run message" });
 
 //  THE CATALOGUE A DOWNLOADED CASE CARRIES (contract K4, docs/design/
@@ -249,6 +296,9 @@ self.addEventListener("message", async (e) => {
     const factory = await loadFactory(binary);
     const data = await loadData();
     self.postMessage({ type: "log", line: "[worker] glue + catalogue loaded; invoking factory..." });
+    const standards = new Set(data.files
+      .map((f) => (/^\/data\/standards\/components\/([^/]+)\.dat$/.exec(f.filename) || [])[1]).filter(Boolean));
+    const packaged = await packagedRecords(packagedNames(msg.files || {}, standards));
 
     const log = (s) => self.postMessage({ type: "log", line: s });
     factory({
@@ -284,6 +334,10 @@ self.addEventListener("message", async (e) => {
                 ensureDir("/case/" + relPath.substring(0, lastSlash));
               }
               FS.writeFile("/case/" + relPath, body);
+            }
+            for (const [name, text] of Object.entries(packaged)) {
+              ensureDir("/data/standards/components");
+              FS.writeFile(`/data/standards/components/${name}.dat`, text);
             }
             log("[worker] preRun: MEMFS prepared (" + Object.keys(msg.files).length + " files)");
           } catch (err) {

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-2-butenyl  (C5H9, CAS 51685-67-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Butenyl;
+formula     C5H9;
+CAS         51685-67-7;
+InChIKey    GSMCDXGKZOUAET-UHFFFAOYSA-N;
+role        gasOnly;
+MW          69.127;      // g/mol
+Tc          497.20;      // K
+Pc          38.104;      // bar
+omega       0.2123;      // -
+Tb          320.24;      // K
+HvapTb      26661.0;      // J/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.93 0.50884 -0.0003739 1.194e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    joback ( { group CH3; count 2; } { group dCH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pent-2-ene" "1-methyl-2-buten-1-yl" "1-methylbut-2-en-1-yl" "pent-2-en-4-yl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   29300.0;      // J/mol ideal-gas
+    s_298     340.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=111550.0"; }
+}

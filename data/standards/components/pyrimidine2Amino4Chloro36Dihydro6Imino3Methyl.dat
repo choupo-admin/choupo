@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-chloro-3,6-dihydro-6-imino-3-methyl-  (C5H7ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Chloro36Dihydro6Imino3Methyl;
+formula     C5H7ClN4;
+InChIKey    YWORKQWMWVOGPT-UHFFFAOYSA-N;
+MW          158.589;      // g/mol
+surfaceTension
+{
+    A     0.17354674;
+    B     0;
+    Tc    1153.85;
+    n     3.43164;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.31697239 0.51227983 -0.00031339492 6.2578108e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopentanecarboxylic acid, 1-butyl-2-oxo-, methyl ester  (C11H18O3, CAS 61777-25-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentanecarboxylicAcid1Butyl2OxoMethylEster;
+formula     C11H18O3;
+CAS         61777-25-1;
+InChIKey    PCQRMMUKFFTANR-UHFFFAOYSA-N;
+MW          198.262;      // g/mol
+Tc          807.14;      // K
+Pc          24.777;      // bar
+omega       0.6634;      // -
+Tb          592.84;      // K
+HvapTb      50840.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.747 1.24934 -0.000896 2.871e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2CO; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 1-butyl-2-oxidanylidene-cyclopentane-1-carboxylate" "2-butyl-2-carbomethoxycyclopentanone" "methyl 1-butyl-2-oxocyclopentanecarboxylate" "methyl 1-butyl-2-oxocyclopentane-1-carboxylate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649630.0;      // J/mol ideal-gas
+    s_298     576.08;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-360160.0"; }
+}

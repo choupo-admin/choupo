@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: citric acid monohydrate  (C6H10O8, CAS 5949-29-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        citricAcidMonohydrate;
+formula     C6H10O8;
+CAS         5949-29-1;
+InChIKey    YASYEJJMZJALEJ-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          210.138;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group H2O; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group C; count 1; } { group H2O; count 1; } { group COOH; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-oxidanylpropane-1,2,3-tricarboxylic acid;hydrate" "citric acid hydrate" "citric acid, monohydrate" "2-hydroxypropane-1,2,3-tricarboxylic acid hydrate" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, monohydrate" "citro hydrate" "citric acid (tn)" "citric acid, acs" "citric acid hydrate (jp16)" "citric acid, u.s.p." "citric acid monohydrate (usp)" "m189" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cilostazol  (C20H27N5O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cilostazol;
+formula     C20H27N5O2;
+InChIKey    RRGUKTPIGVIEKM-UHFFFAOYSA-N;
+MW          369.469;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.52658  0.00047023  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.14229675;
+    B     0;
+    Tc    1153.85;
+    n     3.81499;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gatifloxacin  (C19H22FN3O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gatifloxacin;
+formula     C19H22FN3O4;
+InChIKey    XUBOMFCQGDBHNK-UHFFFAOYSA-N;
+MW          375.400;      // g/mol
+Tm          435.15;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.5981654  -6.428e-05  0);
+    Trange        (435.1  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00601"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

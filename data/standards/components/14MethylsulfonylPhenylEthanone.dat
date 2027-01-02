@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-(methylsulfonyl)phenyl)ethanone  (C9H10O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14MethylsulfonylPhenylEthanone;
+formula     C9H10O3S;
+InChIKey    KAVZYDHKJNABPC-UHFFFAOYSA-N;
+MW          198.236;      // g/mol
+Tb          668.40;      // K
+HvapTb      65345.7;      // J/mol
+Tm          398.22;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1777665  2278.284  -122.32);
+    Trange        (398.2  688.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1734.2258 -1.6714462 0.00056610791);
+    Trange        (398.2  668.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.264982  0.0017207  0);
+    Trange        (398.2  668.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.200613;
+        B     3444.2725;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.2;
+        Tmax  668.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6542798;
+        D     -0.00041141;
+        E     0;
+        Tmin  398.2;
+        Tmax  668.4;
+    }
+}
+surfaceTension
+{
+    A     0.071077923;
+    B     0;
+    Tc    1028.31;
+    n     1.39027;
+    Tmin  398.2;
+    Tmax  668.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-0.62557823 0.87512062 -0.00058355292 1.4920185e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.6b00617"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

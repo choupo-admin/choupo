@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,9,10-perylenetetracarboxylic acid  (C24H12O8, CAS 81-32-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34910PerylenetetracarboxylicAcid;
+formula     C24H12O8;
+CAS         81-32-3;
+InChIKey    FVDOBFPYBSDRKH-UHFFFAOYSA-N;
+MW          428.352;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-57.65 2.052 -0.00178652 6.176e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 12; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 12; } { group COOH; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 12; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "perylene-3,4,9,10-tetracarboxylic acid" "3,9,10-perylenetetracarboxylic acid" "3,4,9,10-perylenetetracarboxylicacid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1064710.0;      // J/mol ideal-gas
+    s_298     715.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-758600.0"; }
+}

@@ -93,7 +93,9 @@ uniquac
     q   7.0960;
 }
 
-groups { unifac ( { group CH3; count 2; } { group CH2; count 10; } ); joback ( { group CH3; count 2; } { group CH2; count 10; } ); }
+groups { unifac ( { group CH3; count 2; } { group CH2; count 10; } ); joback ( { group CH3; count 2; } { group CH2; count 10; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 liquidThermalConductivity
 {
@@ -119,8 +121,26 @@ surfaceTension
     Tmax  573.15;
 }
 
+InChIKey    SNRUBQQJIBEYMU-UHFFFAOYSA-N;
+Tm          263.70;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.544699;
+        B     1473.2602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  263.7;
+        Tmax  489.9;
+    }
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1016/j.jct.2018.05.023 doi:10.1021/acs.jced.6b00688 doi:10.1021/je400606c"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2015.07.022 doi:10.1016/j.jct.2003.12.005 doi:10.1016/j.jct.2004.09.021 doi:10.1016/j.jct.2005.03.024 doi:10.1016/j.jct.2013.12.022 doi:10.1016/j.jct.2014.02.012 doi:10.1016/j.jct.2015.12.021 doi:10.1021/acs.jced.6b00542 doi:10.1021/acs.jced.6b00688 doi:10.1021/acs.jced.7b00201 doi:10.1021/acs.jced.7b00363 doi:10.1021/acs.jced.7b00466 doi:10.1021/acs.jced.8b00008 doi:10.1021/acs.jced.8b00438 doi:10.1021/acs.jced.8b01135 doi:10.1021/acs.jced.8b01233 doi:10.1021/acs.jced.9b00187 doi:10.1021/je034208m doi:10.1021/je060491o doi:10.1021/je200757a doi:10.1021/je400493x doi:10.1021/je400835u doi:10.1021/je5000132"; }
     uniquac
     {
         origin        definition;

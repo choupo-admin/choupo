@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl dibutylmalonate  (C15H28O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethylDibutylmalonate;
+formula     C15H28O4;
+CAS         596-75-8;
+InChIKey    WHKKUUPZLWUOIW-UHFFFAOYSA-N;
+MW          272.385;      // g/mol
+Tc          700.56;      // K
+Pc          14.468;      // bar
+omega       0.8823;      // -
+Tb          551.50;      // K
+HvapTb      56961.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5199927  2083.2211  -90.0259);
+    Trange        (200.0  571.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1221.672 -1.0484665 0.00035026999);
+    Trange        (200.0  551.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8542214  0.00127794  0);
+    Trange        (200.0  551.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.80912;
+        B     2237.1157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6310024;
+        D     -0.00113763;
+        E     0;
+        Tmin  200.0;
+        Tmax  551.5;
+    }
+}
+surfaceTension
+{
+    A     0.054746999;
+    B     0;
+    Tc    848.46;
+    n     1.57385;
+    Tmin  200.0;
+    Tmax  551.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.4737 1.5849775 -0.00093196305 2.0570993e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -988924.0;      // J/mol ideal gas
+    s_298     820.498;      // J/(mol K) absolute
+    vaporisation { dH_298 83133.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethyl 2,2-dibutylpropanedioate" "propanedioic acid, dibutyl-, diethyl ester" "diethyl 2,2-dibutylmalonate" "diethyl di-n-butylmalonate" "malonic acid, dibutyl-, diethyl ester" "propanedioic acid, 2,2-dibutyl-, 1,3-diethyl ester" "dibutylmalonic acid diethyl ester" "1,3-diethyl 2,2-dibutylpropanedioate" "m283" "malonic acid, dibutyl-, diethyl ester (8ci)" "propanedioic acid,2,2-dibutyl-, 1,3-diethyl ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

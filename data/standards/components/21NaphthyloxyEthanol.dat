@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(1-naphthyloxy)ethanol  (C12H12O2, CAS 711-82-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        21NaphthyloxyEthanol;
+formula     C12H12O2;
+CAS         711-82-0;
+InChIKey    HCWJMLZCVUEYPO-UHFFFAOYSA-N;
+MW          188.226;      // g/mol
+Tc          849.65;      // K
+Pc          33.258;      // bar
+omega       1.0174;      // -
+Tb          639.40;      // K
+HvapTb      65973.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-28.278 0.9725 -0.00064928 1.683e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 7; } { group AC; count 3; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 7; } { group AC; count 3; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-naphthalen-1-yloxyethanol" "ethanol, 2-(1-naphthalenyloxy)-" "2-naphthyloxyethan-1-ol" "2-(naphthalen-1-yloxy)ethanol" "2-(1-naphthyloxy) ethanol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -159330.0;      // J/mol ideal-gas
+    s_298     464.1;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=17770.0"; }
+}

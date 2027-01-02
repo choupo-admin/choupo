@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyric acid, trimethylsilyl ester  (C7H16O2Si, CAS 16844-99-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyricAcidTrimethylsilylEster;
+formula     C7H16O2Si;
+CAS         16844-99-8;
+InChIKey    YOXUKTJZXUYZMV-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          160.288;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH2COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethylsilyl butanoate" "butanoic acid, trimethylsilyl ester" "trimethylsilyl butyrate" "butanoic acid,trimethylsilyl ester" "butyricacid, trimethylsilyl ester (8ci); butyroxytrimethylsilane;trimethylbutanoyloxysilane; trimethylsilyl butanoate; trimethylsilyl butyrate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

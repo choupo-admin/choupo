@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-[1,2-phenylenebis(nitrilomethylidyne)]bis-phenol  (C20H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2212PhenylenebisNitrilomethylidyneBisPhenol;
+formula     C20H16N2O2;
+InChIKey    HXFYGSOGECBSOY-UHFFFAOYSA-N;
+MW          316.360;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0049287  0.00087869  0);
+    Trange        (540.0  570.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9810612;
+        D     0.00035451;
+        E     0;
+        Tmin  540.0;
+        Tmax  570.0;
+    }
+}
+surfaceTension
+{
+    A     0.070696984;
+    B     0;
+    Tc    1153.85;
+    n     1.84305;
+    Tmin  540.0;
+    Tmax  570.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1(2h)-quinolineethanol, 3,4-dihydro-2,7-dimethyl-  (C13H19NO, CAS 53817-43-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12hQuinolineethanol34Dihydro27Dimethyl;
+formula     C13H19NO;
+CAS         53817-43-9;
+InChIKey    JJFPYZKCNAYLFT-UHFFFAOYSA-N;
+MW          205.301;      // g/mol
+Tc          842.29;      // K
+Pc          26.434;      // bar
+omega       1.0358;      // -
+Tb          645.04;      // K
+HvapTb      66767.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.878 1.34974 -0.00094372 2.657e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACCH2; count 1; } { group OH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH3; count 1; } { group OH_p; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2,7-dimethyl-3,4-dihydro-2h-quinolin-1-yl)ethanol" "2-(2,7-dimethyl-3,4-dihydroquinolin-1(2h)-yl)ethanol" "2,7-dimethyl-1-(2-hydroxyethyl)-1,2,3,4-tetrahydroquinoline" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109960.0;      // J/mol ideal-gas
+    s_298     520.32;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=186440.0"; }
+}

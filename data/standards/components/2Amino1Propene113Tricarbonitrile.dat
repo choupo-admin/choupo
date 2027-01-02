@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-1-propene-1,1,3-tricarbonitrile  (C6H4N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino1Propene113Tricarbonitrile;
+formula     C6H4N4;
+InChIKey    BNHGNFYPZNDLAF-UHFFFAOYSA-N;
+MW          132.126;      // g/mol
+Tc          927.82;      // K
+Pc          32.653;      // bar
+omega       0.9258;      // -
+Tb          691.66;      // K
+HvapTb      54401.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5289414  2089.7958  -98.5096);
+    Trange        (450.0  711.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0276195  0.00169591  0);
+    Trange        (450.0  691.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-31.233409 0.77812891 -0.00056968387 1.5165596e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

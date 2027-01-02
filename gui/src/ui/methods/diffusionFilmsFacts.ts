@@ -34,6 +34,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import table from "./diffusionFilmsTable.json";
+import { KB, R, meanSpeed } from "./kineticTheoryGas.js";
 
 /** Fixed decimals, true minus sign. */
 export const f = (v: number, d = 1): string => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
@@ -83,6 +84,13 @@ export function walks(n: number): [number, number][] {
 /** page: mean of the squared distances of all walks of n steps. */
 export const meanSquare = (n: number): number => { const w = walks(n); return w.reduce((s, [x, c]) => s + c * x * x, 0) / w.reduce((s, [, c]) => s + c, 0); };
 
+/** page: a cloud of walkers after n steps: percent of all walks that end at each distance, the mean of the distances and the root of the mean square. */
+export function cloud(n: number): { at: [number, number][]; mean: number; rms: number } {
+  const w = walks(n), all = w.reduce((s, [, c]) => s + c, 0);
+  return { at: w.map(([x, c]) => [x, (100 * c) / all]), mean: w.reduce((s, [x, c]) => s + x * c, 0) / all, rms: Math.sqrt(meanSquare(n)) };
+}
+export const CLOUD_STEPS = [1, 4, 16, 100] as const;
+
 // ---- distance and time -------------------------------------------------------------------------------
 
 export const GAS_CASE: PairId = "water-air", LIQUID_CASE: SoluteId = "ethanol";
@@ -101,14 +109,16 @@ export const TIMES = [
 ] as const;
 export type TimeId = (typeof TIMES)[number]["id"];
 
-/** A length with the unit a reader would choose. */
-export function length(m: number): string {
-  if (m < 1e-6) return `${g(m * 1e9, 2)} nm`;
-  if (m < 9.95e-5) return `${g(m * 1e6, 2)} µm`;
-  if (m < 0.01) return `${g(m * 1e3, 2)} mm`;
-  if (m < 1) return `${g(m * 1e2, 2)} cm`;
-  return `${g(m, 2)} m`;
+/** A length with the unit a reader would choose, `n` significant digits. */
+export function length(m: number, n = 2): string {
+  if (m < 1e-6) return `${g(m * 1e9, n)} nm`;
+  if (m < 9.95e-5) return `${g(m * 1e6, n)} µm`;
+  if (m < 0.01) return `${g(m * 1e3, n)} mm`;
+  if (m < 1) return `${g(m * 1e2, n)} cm`;
+  return `${g(m, n)} m`;
 }
+/** A film thickness carries three digits wherever it is shown: ratios of two films are worked from it. */
+export const filmLength = (m: number): string => length(m, 3);
 /** A time with the unit a reader would choose. */
 export function duration(s: number): string {
   if (s < 1e-3) return `${g(s * 1e6, 2)} µs`;
@@ -121,11 +131,10 @@ export function duration(s: number): string {
 
 // ---- a gas by kinetic theory ----------------------------------------------------------------------------
 
-export const R = 8.314462618, KB = 1.380649e-23;
-/** page: mean speed of the molecules of a gas, m/s; M in g/mol. */
-export const meanSpeed = (T: number, M: number): number => Math.sqrt((8 * R * T) / (Math.PI * M * 1e-3));
-/** page: free path that the simple picture D = v lambda / 3 gives, m. */
-export const freePath = (D: number, v: number): number => (3 * D) / v;
+//  The mean speed and the free path of a gas have one home, the chapter `kinetic-theory`.
+export { KB, R, meanSpeed };
+/** page: the free path that a diffusivity implies in the simple picture D = v lambda / 3, m.  It is not the path from a collision diameter. */
+export const freePathFromD = (D: number, v: number): number => (3 * D) / v;
 /** page: Fuller's mean molar mass, g/mol. */
 export const meanMass = (a: number, b: number): number => 2 / (1 / a + 1 / b);
 
@@ -140,6 +149,11 @@ export const sphereRadius = (D: number, T: number, mu: number): number => (KB * 
 export const deviation = (estimate: number, measured: number): number => 100 * (estimate / measured - 1);
 export const heldAt = (p: HeldId, T: 298.15 | 448.15): number => deviation(gasD(p, T), RECOMMENDED[String(T) as "298.15" | "448.15"][p].D);
 
+// ---- a stagnant gas ---------------------------------------------------------------------------------------------
+
+/** page: flux through a gas that stands still, from the mole fraction y1 to y2: (c D/delta) ln((1 - y2)/(1 - y1)), over the dilute formula. */
+export const stagnantFactor = (y1: number, y2 = 0): number => Math.log((1 - y2) / (1 - y1)) / (y1 - y2);
+
 // ---- films ---------------------------------------------------------------------------------------------------
 
 /** page: thickness of the film that a coefficient implies, m. */
@@ -147,6 +161,8 @@ export const film = (D: number, k: number): number => D / k;
 /** page: exponent n of k ~ D^n between two points. */
 export const exponent = (D1: number, k1: number, D2: number, k2: number): number => Math.log(k2 / k1) / Math.log(D2 / D1);
 export const exponentOf = (D: readonly number[], k: readonly number[]): number => exponent(D[0]!, k[0]!, D[D.length - 1]!, k[k.length - 1]!);
+/** page: concentration at a wall that lets the concentration cp pass: (cm - cp)/(cb - cp) = exp(Jv/k), mol/m3. */
+export const wallConcentration = (cb: number, cp: number, Jv: number, k: number): number => cp + (cb - cp) * Math.exp(Jv / k);
 /** page: contact time that the penetration picture gives, s. */
 export const contactTime = (D: number, k: number): number => (4 * D) / (Math.PI * k * k);
 

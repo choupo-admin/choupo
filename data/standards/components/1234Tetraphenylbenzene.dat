@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetraphenylbenzene  (C30H22)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetraphenylbenzene;
+formula     C30H22;
+InChIKey    MAGZFRRCWFGSHK-UHFFFAOYSA-N;
+MW          382.506;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.2883589  0.00050061  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension
+{
+    A     0.077539658;
+    B     0;
+    Tc    1153.85;
+    n     2.39616;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

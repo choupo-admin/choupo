@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: uridine  (C9H12N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        uridine;
+formula     C9H12N2O6;
+InChIKey    DRTQHJPVMGBUCF-AYZDMWBASA-N;
+MW          244.203;      // g/mol
+surfaceTension
+{
+    A     0.27333984;
+    B     0;
+    Tc    1153.85;
+    n     4.42141;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

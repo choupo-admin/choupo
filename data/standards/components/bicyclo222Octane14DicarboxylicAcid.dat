@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.2]octane-1,4-dicarboxylic acid  (C10H14O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Octane14DicarboxylicAcid;
+formula     C10H14O4;
+InChIKey    KVOACUMJSXEJQT-UHFFFAOYSA-N;
+MW          198.218;      // g/mol
+Tc          861.21;      // K
+Pc          39.062;      // bar
+omega       1.0978;      // -
+Tb          647.04;      // K
+HvapTb      81259.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9226701  2384.7065  -162.046);
+    Trange        (200.0  667.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1633.1151 -1.3909086 0.00045040063);
+    Trange        (200.0  647.0);
+}
+surfaceTension
+{
+    A     0.064714041;
+    B     0;
+    Tc    995.45;
+    n     1.20268;
+    Tmin  200.0;
+    Tmax  647.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 2,6-dicarboxy-  (C7H11NO4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine26Dicarboxy;
+formula     C7H11NO4;
+InChIKey    SOOPBZRXJMNXTF-UHFFFAOYSA-N;
+MW          173.168;      // g/mol
+Tc          847.85;      // K
+Pc          43.569;      // bar
+omega       1.1556;      // -
+Tb          636.58;      // K
+HvapTb      81760.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (5.017854  2383.702  -160.989);
+    Trange        (200.0  656.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1909.338 -1.9161138 0.00070700611);
+    Trange        (200.0  636.6);
+}
+surfaceTension
+{
+    A     0.075869735;
+    B     0;
+    Tc    979.35;
+    n     1.27848;
+    Tmin  200.0;
+    Tmax  636.6;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

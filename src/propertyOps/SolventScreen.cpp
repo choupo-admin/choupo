@@ -30,6 +30,7 @@ License
 #include "core/Advisory.H"
 #include "solver/StabilityTest.H"
 #include "thermo/ApproximationAuthorisation.H"
+#include "thermo/ComponentIndex.H"
 #include "thermo/Database.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoPackage.H"
@@ -254,15 +255,8 @@ int SolventScreen::run(const DictPtr& dict, const ThermoPackage& thermo, int ver
     else
     {
         std::vector<std::string> names;
-        const fs::path dir = fs::path(database()->root()) / "standards" / "components";
-        for (const auto& e : fs::directory_iterator(dir))
-        {
-            if (e.path().extension() != ".dat") continue;
-            std::ifstream in(e.path());
-            std::string txt((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-            if (txt.find("\nhansen") == std::string::npos) continue;
-            names.push_back(e.path().stem().string());
-        }
+        for (const auto& r : componentIndex(database()->root()))
+            if (r.carries("hansen")) names.push_back(r.name);
         std::sort(names.begin(), names.end());
         for (const auto& nm : names) readMeasured(nm);
         if (wantEst)

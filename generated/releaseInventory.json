@@ -3,7 +3,9 @@
   "latestRelease": "Choupo-2612",
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
-    "components": 674,
+    "components": 41061,
+    "componentsWithProperties": 39642,
+    "componentsForDistillation": 20986,
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
@@ -21,19 +23,20 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 970,
-    "regressionChecks": 919,
+    "runnableCases": 976,
+    "regressionChecks": 925,
     "byTier": {
-      "witness": 853,
-      "tutorial": 100,
+      "witness": 858,
+      "tutorial": 101,
       "showcase": 17
     }
   },
   "curationTraces": {
-    "cases": 1040,
-    "regressionChecks": 1035,
+    "cases": 1179,
+    "regressionChecks": 1174,
     "byOrigin": {
       "pairs": 854,
+      "heats": 139,
       "components": 108,
       "batches": 7,
       "electrolytes": 68,

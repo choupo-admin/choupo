@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluoro-4-(3-fluoro-4-hydroxyphenyl)phenol  (C12H8F2O2, CAS 396-86-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoro43Fluoro4HydroxyphenylPhenol;
+formula     C12H8F2O2;
+CAS         396-86-1;
+InChIKey    OXGQXNQNMPUWNP-UHFFFAOYSA-N;
+MW          222.19;      // g/mol
+Tc          942.36;      // K
+Pc          42.719;      // bar
+omega       1.0135;      // -
+Tb          697.26;      // K
+HvapTb      72576.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.89 1.1998 -0.00110284 4.102e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group F; count 2; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-fluoranyl-4-(3-fluoranyl-4-oxidanyl-phenyl)phenol" "p,p'-biphenol, 2,2'-difluoro-" "3,3'-difluoro-[1,1'-biphenyl]-4,4'-diol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -587730.0;      // J/mol ideal-gas
+    s_298     514.58;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-443140.0"; }
+}

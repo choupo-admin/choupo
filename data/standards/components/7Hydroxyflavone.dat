@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-hydroxyflavone  (C15H10O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        7Hydroxyflavone;
+formula     C15H10O3;
+InChIKey    MQGPSCMMNJKMHQ-UHFFFAOYSA-N;
+MW          238.242;      // g/mol
+Tm          515.30;      // K
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7472311  0.00089513  0);
+    Trange        (515.3  550.0);
+}
+surfaceTension
+{
+    A     0.074956092;
+    B     0;
+    Tc    1153.85;
+    n     1.64659;
+    Tmin  515.3;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-58.899545 1.2863237 -0.0010138587 3.202402e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b01034"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-pentenal  (C5H8O, CAS 1576-87-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans2Pentenal;
+formula     C5H8O;
+CAS         1576-87-0;
+InChIKey    DTCCTIQRPGSLPT-ONEGZZNKSA-N;
+MW          84.118;      // g/mol
+Tc          549.16;      // K
+Pc          40.466;      // bar
+omega       0.3706;      // -
+Tb          366.82;      // K
+HvapTb      33402.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.439 0.47332 -0.000325 9.36e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-pent-2-enal" "2-pentenal" "3-ethylacrolein" "(e)-2-pentenal" "2-pentenal, (e)-" "3-ethyl-2-propenal" "gamma-methylcrotonaldehyde" "pent-2-enal" "(e)-pent-2-en-1-al" "2-(e)-pentenal" "2-penten-1-al" "2-ethylacrylic aldehyde" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114890.0;      // J/mol ideal-gas
+    s_298     362.83;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-28080.0"; }
+}

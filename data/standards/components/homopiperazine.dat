@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Diazacycloheptane  (C5H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        homopiperazine;
+formula     C5H12N2;
+CAS         505-66-8;
+InChIKey    FQUYSHZXSKYCSY-UHFFFAOYSA-N;
+MW          100.165;      // g/mol
+Tc          677.76;      // K
+Pc          52.132;      // bar
+omega       0.3563;      // -
+Tb          441.60;      // K
+HvapTb      44199.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2578382  1527.2341  -82.4319);
+    Trange        (320.0  461.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1271.6144 -1.1318694 0.00038901745);
+    Trange        (320.0  441.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9428557  0.00147804  0);
+    Trange        (320.0  441.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6749492;
+        D     -0.00059049;
+        E     0;
+        Tmin  320.0;
+        Tmax  441.6;
+    }
+}
+surfaceTension
+{
+    A     0.04543924;
+    B     0;
+    Tc    679.39;
+    n     0.431189;
+    Tmin  320.0;
+    Tmax  441.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   25836.5;      // J/mol ideal gas
+    s_298     342.962;      // J/(mol K) absolute
+    vaporisation { dH_298 53933.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.48 0.591 -0.000217 -9.6e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 2; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 5; } { group NH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-diazepane" "1,4-diazacycloheptane" "[1,4]diazepane" "1h-1,4-diazepine, hexahydro-" "perhydro-1,4-diazepine" "hexahydro-1,4-diazepine" "trimethyleneethylenediamine" "1,4-diazaperhydroepine" "2,3,4,5,6,7-hexahydro-1h-1,4-diazepine" "homopiperazine; 2,3,4,5,6,7-hexahydro-1h-1,4-diazepine" "1,4-diazacycloheptane;hexahydro-1,4-diazepine;hexahydro-1h-1,4-diazepine;perhydro-1,4-diazepine;trimethyleneethylenediamine;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

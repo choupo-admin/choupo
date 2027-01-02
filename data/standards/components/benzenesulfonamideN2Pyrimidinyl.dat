@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, N-(2-pyrimidinyl)-  (C10H9N3O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamideN2Pyrimidinyl;
+formula     C10H9N3O2S;
+InChIKey    HLBLNLYCFFWMFF-UHFFFAOYSA-N;
+MW          235.261;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1937.321 -2.264838 0.00096446803);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.12963691;
+    B     0;
+    Tc    1153.85;
+    n     3.03566;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

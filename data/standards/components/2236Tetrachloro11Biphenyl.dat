@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,3,6ʹ-Tetrachlorobiphenyl  (C12H6Cl4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2236Tetrachloro11Biphenyl;
+formula     C12H6Cl4;
+CAS         41464-47-5;
+InChIKey    CUGLICQCTXWQNF-UHFFFAOYSA-N;
+MW          291.980;      // g/mol
+Tc          895.57;      // K
+Pc          27.240;      // bar
+omega       0.6141;      // -
+Tb          647.92;      // K
+HvapTb      56261.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8523679  2113.7176  -98.4269);
+    Trange        (200.0  667.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.16687;
+        B     2297.6506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  647.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.190294;
+        D     -0.0001845;
+        E     0;
+        Tmin  200.0;
+        Tmax  647.9;
+    }
+}
+surfaceTension
+{
+    A     0.067692862;
+    B     0;
+    Tc    996.80;
+    n     1.47901;
+    Tmin  200.0;
+    Tmax  647.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-32.830591 1.1817718 -0.0010355788 3.6321446e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73210.0;      // J/mol ideal-gas
+    s_298     519.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-[2,6-bis(chloranyl)phenyl]-2,3-bis(chloranyl)benzene" "1,1'-biphenyl, 2,2',3,6'-tetrachloro-" "2,2',3,6'-tetrachlorobiphenyl" "2,2',3,6'-tetrachlorobiphenyl;pcb 46" "1,1'-biphenyl,2,2',3,6'-tetrachloro-" "1,2-dichloro-3-(2,6-dichlorophenyl)benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=188740.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

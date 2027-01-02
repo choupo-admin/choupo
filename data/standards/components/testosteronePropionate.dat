@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Testosterone propionate  (C22H32O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        testosteronePropionate;
+formula     C22H32O3;
+CAS         57-85-2;
+InChIKey    PDMMFKSKQVNJMI-BLQWBTBKSA-N;
+MW          344.495;      // g/mol
+Tc          931.00;      // K
+Pc          14.793;      // bar
+omega       0.8425;      // -
+Tb          728.55;      // K
+HvapTb      60034.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.4846959  2048.6315  -139.686);
+    Trange        (200.0  748.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1876405  0.00068494  0);
+    Trange        (200.0  728.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-247.869 2.84166 -0.00235784 8.471e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -655880.0;      // J/mol ideal-gas
+    s_298     734.8;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 4; } { group C; count 2; } { group CH=C; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group c-CH2; count 7; } { group c-CH; count 4; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 4; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[(8r,9s,10r,13s,14s,17s)-10,13-dimethyl-3-oxidanylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl] propanoate" "agovirin" "androlon" "androteston" "aquaviron" "hormoteston" "enarmon" "bio-testiculina" "androtest p" "androsteston" "andronate" "masenate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-122170.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -162,7 +162,7 @@ Solubility of gypsum at 25 °C, mol CaSO4 per kg water, `speciate` with
 
 A and B reproduce the table of Theory Guide `sec:pitzer-set-complexes`
 (`docs/theoryGuide.tex:10758-10768`: 0.0204 ... 0.1084 and 0.0165 ...
-0.0495); C is the 0.01505 of `docs/ai/capabilities/properties-models.md:24`.
+0.0495); C is the 0.01505 of `docs/ai/capabilities/properties-models.md:23`.
 The story has THREE states, not two: 0.0204 (double count) -> 0.0165
 (counted once, constant from another set) -> 0.01505 (the constant fitted
 with the coefficients).  Curve A never turns; B and C pass a maximum near
@@ -338,7 +338,7 @@ Sections.
 Interaction: NaCl molality cursor; switches for state A / B / C / Davies.
 
 Limits: 25 °C; the anhydrite and other sulfates still carry constants from
-the ion-pairing set (stated in `properties-models.md:24`); a sealed case
+the ion-pairing set (stated in `properties-models.md:23`); a sealed case
 keeps its old copies until re-imported; the engineering family on gypsum
 is not shown (R1).
 

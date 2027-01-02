@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiabendazole  (C10H7N3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiabendazole;
+formula     C10H7N3S;
+InChIKey    WJCNZQLZVWNLKY-UHFFFAOYSA-N;
+MW          201.247;      // g/mol
+Tc          1039.72;      // K
+Pc          51.981;      // bar
+omega       0.6957;      // -
+Tb          726.07;      // K
+HvapTb      64423.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8196829  2278.8473  -128.568);
+    Trange        (200.0  746.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.505003;
+        B     3872.1157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  726.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

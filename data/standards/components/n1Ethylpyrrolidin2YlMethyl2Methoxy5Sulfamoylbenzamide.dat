@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-((1-ethylpyrrolidin-2-yl)methyl)-2-methoxy-5-sulfamoylbenzamide  (C15H23N3O4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n1Ethylpyrrolidin2YlMethyl2Methoxy5Sulfamoylbenzamide;
+formula     C15H23N3O4S;
+InChIKey    BGRJTUBHPOOWDU-UHFFFAOYSA-N;
+MW          341.426;      // g/mol
+Tb          709.44;      // K
+HvapTb      30924.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.106927  1375.677  -54.73);
+    Trange        (430.0  729.4);
+}
+surfaceTension
+{
+    A     0.096485403;
+    B     0;
+    Tc    1091.44;
+    n     2.87852;
+    Tmin  430.0;
+    Tmax  709.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

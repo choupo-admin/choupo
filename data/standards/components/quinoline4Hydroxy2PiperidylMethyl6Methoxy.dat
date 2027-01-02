@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-(hydroxy-2-piperidyl)methyl-6-methoxy-  (C16H20N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Hydroxy2PiperidylMethyl6Methoxy;
+formula     C16H20N2O2;
+InChIKey    RHHKINQVBXEPLN-UHFFFAOYSA-N;
+MW          272.348;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1525.4737 -1.3884196 0.00048633133);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.163052  0.00049227  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.092768724;
+    B     0;
+    Tc    1153.85;
+    n     2.64266;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.946614 1.5089206 -0.0010194835 2.7050331e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

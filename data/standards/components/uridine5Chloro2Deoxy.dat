@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: uridine, 5-chloro-2'-deoxy-  (C9H11ClN2O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        uridine5Chloro2Deoxy;
+formula     C9H11ClN2O5;
+InChIKey    NJCXGFKPQSFZIB-RRKCRQDMSA-N;
+MW          262.646;      // g/mol
+surfaceTension
+{
+    A     0.19366424;
+    B     0;
+    Tc    1153.85;
+    n     3.89944;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

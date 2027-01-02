@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sorbitan monooleate  (C24H44O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sorbitanMonooleate;
+formula     C24H44O6;
+InChIKey    NWGKJDSIEKMTRX-AAZCQSIUSA-N;
+MW          428.610;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1472.4886 -1.4842614 0.0005635374);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8187343  0.00022134  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10941934;
+    B     0;
+    Tc    1153.85;
+    n     3.24812;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

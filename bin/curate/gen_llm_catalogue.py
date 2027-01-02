@@ -15,7 +15,7 @@ page is that listing, SERVED (/llm/catalogue.md, bin/curate/llm_site.py) and
 GENERATED from the tracked tree, so it cannot name a record that is not there
 nor miss one that is:
 
-    data/standards/components/*.dat      name (formula); `*` = no UNIFAC groups
+    data/standards/components/*.dat      the reviewed ones: name (formula); `*` = no UNIFAC groups
     data/standards/components/ALIASES    alias -> name
     data/standards/species/*.dat         aqueous species names
     data/standards/parameters/<model>/   one record per pair, `<a>-<b>.dat`
@@ -29,6 +29,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 from ai_links import GITHUB_AI  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,7 +63,7 @@ def key_of(text, key):
 
 def components():
     out, bare = [], 0
-    for p in sorted((STD / "components").glob("*.dat"), key=lambda q: q.stem.lower()):
+    for p in sorted(catalogue.reviewed(), key=lambda q: q.stem.lower()):
         text = p.read_text(encoding="utf-8", errors="replace")
         formula = key_of(text, "formula")
         has_groups = re.search(r"(?m)^\s*unifac\s*\(", text) is not None
@@ -110,7 +111,7 @@ def by_initial(names):
 #  bin/curate/check_ai_manual_sizes.py).  A family is a model's pairs, or the components.
 FAMILIES = [
     # (file stem, title, what it holds)
-    ("components", "Components and aliases", "every component name (case-sensitive), its formula, `*` when it has no UNIFAC groups, and the aliases"),
+    ("components", "Components and aliases", "every reviewed component name (case-sensitive), its formula, `*` when it has no UNIFAC groups, and the aliases"),
     ("nrtl", "NRTL pairs", "binary pairs of `model NRTL;`"),
     ("wilson", "Wilson pairs", "binary pairs of `model Wilson;` (one liquid phase only)"),
     ("uniquac", "UNIQUAC pairs", "binary pairs of `model UNIQUAC;`"),
@@ -202,7 +203,7 @@ def render():
         "free assistant can read it whole).  Open ONLY the file the question needs and search it.",
         "The engine finds a record by its name, and you never copy a parameter value.",
         "",
-        "* A component name that is not in `catalogue-components.md` is not in Choupo: say so and",
+        "* A component name that is not in `catalogue-components.md` is not a reviewed compound.  Search `data/standards/componentIndex.tsv`: it may have a record of predicted values (docs/ai/components.md).  If not, say so and",
         "  follow the brief's section 6.  Names are case-sensitive.",
         "* A pair `a-b` is ONE record, listed once, in the file of its model.  Search for BOTH",
         "  component names before saying a pair is missing.  In a case the entry is `a-b { }`.",
@@ -216,7 +217,7 @@ def render():
     for stem, title, what in FAMILIES:
         out.append("| %s | [`catalogue-%s.md`](%scatalogue-%s.md) | %s |" % (title, stem, GITHUB_AI, stem, what))
     out += ["",
-            "Counts: %d components (%d without UNIFAC groups), %d aqueous species." % (len(comps), bare, len(species)),
+            "Counts: %d reviewed components (%d without UNIFAC groups), %d aqueous species." % (len(comps), bare, len(species)),
             "Pairs: " + "; ".join("%s %d" % (h, sum(1 for n in stems(STD / "parameters" / f) if "-" in n))
                                   for f, h, _ in PAIR_MODELS if stems(STD / "parameters" / f)) + ".", ""]
     return "\n".join(out)

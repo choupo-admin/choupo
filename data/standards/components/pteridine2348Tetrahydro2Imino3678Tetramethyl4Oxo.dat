@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,3,4,8-tetrahydro-2-imino-3,6,7,8-tetramethyl-4-oxo-  (C10H13N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2348Tetrahydro2Imino3678Tetramethyl4Oxo;
+formula     C10H13N5O;
+InChIKey    AEONXUJKNRNMGB-UHFFFAOYSA-N;
+MW          219.248;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-22.158023 1.0656616 -0.00066367011 1.4299708e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

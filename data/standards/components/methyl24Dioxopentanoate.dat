@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl 2,4-dioxopentanoate  (C6H8O4, CAS 20577-61-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl24Dioxopentanoate;
+formula     C6H8O4;
+CAS         20577-61-1;
+InChIKey    OMHOEQINEXASKE-UHFFFAOYSA-N;
+MW          144.126;      // g/mol
+Tc          698.49;      // K
+Pc          36.159;      // bar
+omega       0.7217;      // -
+Tb          502.84;      // K
+HvapTb      49849.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (37.561 0.46304 -0.0001706 -1.498e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2,4-bis(oxidanylidene)pentanoate" "methyl acetopyruvate" "pentanoic acid, 2,4-dioxo-, methyl ester" "rd-04" "valericacid, 2,4-dioxo-, methyl ester (6ci,8ci);1-methoxy-1,2,4-pentanetrione;methyl2,4-dioxopentanoate;methyl 3-acetylpyruvate;methyl acetylpyruvate;methyl b-acetylpyruvate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -709610.0;      // J/mol ideal-gas
+    s_298     494.39;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-568570.0"; }
+}

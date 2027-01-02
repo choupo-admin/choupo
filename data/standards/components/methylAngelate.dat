@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl angelate  (C6H10O2, CAS 5953-76-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methylAngelate;
+formula     C6H10O2;
+CAS         5953-76-4;
+InChIKey    YYJWBYNQJLBIGS-UHFFFAOYSA-N;
+MW          114.144;      // g/mol
+Tc          585.46;      // K
+Pc          33.335;      // bar
+omega       0.3872;      // -
+Tb          399.14;      // K
+HvapTb      36395.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.97 0.53896 -0.0002941 5.23e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "methyl 2-methylbut-2-enoate" "angelic acid methyl ester" "methyl (e)-2-methylbut-2-enoate" "methyl (z)-2-methylbut-2-enoate" "2-butenoic acid,2-methyl-, methyl ester, (2z)-" "2-butenoicacid, 2-methyl-, methyl ester, (z)-;angelic acid, methyl ester (6ci,7ci);crotonic acid, 2-methyl-, methyl ester, (z)- (8ci);methyl(z)-2-methyl-2-butenoate;methyl angelate;methyl cis-2-methylcrotonate;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377020.0;      // J/mol ideal-gas
+    s_298     430.26;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-239060.0"; }
+}

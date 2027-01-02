@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-hexadienoic acid, 2-propenyl ester, (2e,4e)-  (C9H12O2, CAS 7493-75-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24HexadienoicAcid2PropenylEster2e4e;
+formula     C9H12O2;
+CAS         7493-75-6;
+InChIKey    CVNZYQJBZIJLCL-UHFFFAOYSA-N;
+MW          152.193;      // g/mol
+Tc          659.46;      // K
+Pc          26.819;      // bar
+omega       0.5028;      // -
+Tb          468.74;      // K
+HvapTb      42281.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-11.239 0.82402 -0.0005617 1.51e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH=CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enyl hexa-2,4-dienoate" "allyl 2,4-hexadienoate" "2,4-hexadienoic acid, 2-propen-1-yl ester, (2e,4e)-" "sorbic acid, allyl ester;2,4-hexadienoic acid, 2-propenyl ester, (e,e)-;allyl 2,4-hexadienoate;allyl hexa-2,4-dienoate;2-propenyl 2,4-hexadienoate, trans,trans-;prop-2-enyl (2e,4e)-hexa-2,4-dienoate;2-propenyl 2,4-hexadienoate, (e,e)-;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -186500.0;      // J/mol ideal-gas
+    s_298     540.09;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-37190.0"; }
+}

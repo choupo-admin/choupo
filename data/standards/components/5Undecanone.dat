@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-undecanone  (C11H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Undecanone;
+formula     C11H22O;
+CAS         33083-83-9;
+InChIKey    WENNKWXPAWNIOO-UHFFFAOYSA-N;
+MW          170.296;      // g/mol
+Tc          669.18;      // K
+Pc          20.456;      // bar
+omega       0.6702;      // -
+Tb          499.57;      // K
+HvapTb      50036.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4604001  1894.8943  -74.1942);
+    Trange        (290.0  519.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1109.6456 -1.0731764 0.00039077819);
+    Trange        (290.0  499.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.437332  0.00144679  0);
+    Trange        (290.0  499.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.586435;
+        B     1544.9014;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  499.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4548772;
+        D     -0.00168889;
+        E     0;
+        Tmin  290.0;
+        Tmax  499.6;
+    }
+}
+surfaceTension
+{
+    A     0.051644345;
+    B     0;
+    Tc    768.56;
+    n     1.4082;
+    Tmin  290.0;
+    Tmax  499.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-40.616554 1.2209774 -0.00075878632 1.894186e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -384951.5;      // J/mol ideal gas
+    s_298     607.693;      // J/(mol K) absolute
+    vaporisation { dH_298 63530.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "undecan-5-one" "butyl hexyl ketone" "di-n-pentyl ketone" "n-butyl n-hexyl ketone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

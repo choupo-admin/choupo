@@ -40,6 +40,13 @@ Two outputs:
                                  prose at the top is preserved between
                                  BEGIN-PROSE / END-PROSE markers).
 
+  docs/ai/records-reference.md   fully regenerated from
+                                 gui/schemas/records/*.schema.json and
+                                 the catalogue records (the key table of
+                                 each record kind, with a minimal and a
+                                 complete real record), by
+                                 bin/curate/records_reference.py.
+
   docs/ai/schemas-reference.md   NEW, fully regenerated from
                                  gui/schemas/operations/*.schema.json.
                                  Complementary to the hand-curated
@@ -59,8 +66,13 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "curate"))
+import catalogue  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
 from ai_links import GITHUB_AI  # noqa: E402
+import records_reference  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 COMP_DIR = REPO / "data" / "standards" / "components"
@@ -68,6 +80,7 @@ SCHEMA_DIR = REPO / "gui" / "schemas" / "operations"
 OUT_COMP = REPO / "docs" / "ai" / "components.md"
 OUT_SCHEMA = REPO / "docs" / "ai" / "schemas-reference.md"
 OUT_REF = REPO / "docs" / "ai" / "registry-reference.md"
+OUT_RECORDS = REPO / "docs" / "ai" / "records-reference.md"
 
 # ============================================================ Components
 
@@ -171,7 +184,7 @@ def _classify(c: dict) -> str:
 
 def render_components_md() -> str:
     comps = sorted(
-        (parse_component(p) for p in COMP_DIR.glob("*.dat")),
+        (parse_component(p) for p in catalogue.reviewed()),
         key=lambda c: c["name"].lower(),
     )
 
@@ -203,7 +216,10 @@ def render_components_md() -> str:
         "<!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->",
         "<!-- Edit the .dat files in data/standards/components/, then re-run. -->",
         "",
-        f"## Components ({len(comps)} entries)",
+        f"## Components ({len(comps)} reviewed entries)",
+        "",
+        "Only the reviewed records are listed.  The others hold predicted values;",
+        "find them in `data/standards/componentIndex.tsv`.",
         "",
     ]
 
@@ -1018,6 +1034,11 @@ def check_drift() -> int:
         drift.append(("components.md", old_comp, new_comp))
     if new_schema.strip() != old_schema.strip():
         drift.append(("schemas-reference.md", old_schema, new_schema))
+    new_records = records_reference.render()
+    old_records = (OUT_RECORDS.read_text(encoding="utf-8")
+                   if OUT_RECORDS.exists() else "")
+    if new_records.strip() != old_records.strip():
+        drift.append(("records-reference.md", old_records, new_records))
     for name in sorted(set(old_ref) | set(new_ref)):
         if new_ref.get(name, "").strip() != old_ref.get(name, "").strip():
             drift.append((name, old_ref.get(name, ""), new_ref.get(name, "")))
@@ -1060,6 +1081,7 @@ def main() -> int:
     new_comp, new_schema, new_ref = regenerate()
     OUT_COMP.write_text(new_comp, encoding="utf-8")
     OUT_SCHEMA.write_text(new_schema, encoding="utf-8")
+    OUT_RECORDS.write_text(records_reference.render(), encoding="utf-8")
     for stale in set(_ref_on_disk()) - set(new_ref):
         (OUT_REF.parent / stale).unlink()
     for name, text in new_ref.items():
@@ -1067,6 +1089,7 @@ def main() -> int:
         print(f"regen-llm-docs: wrote docs/ai/{name}")
     print(f"regen-llm-docs: wrote {OUT_COMP.relative_to(REPO)}")
     print(f"regen-llm-docs: wrote {OUT_SCHEMA.relative_to(REPO)}")
+    print(f"regen-llm-docs: wrote {OUT_RECORDS.relative_to(REPO)}")
     return 0
 
 

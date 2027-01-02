@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (r)-(+)-citronellol  (C10H20O, CAS 1117-61-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        rCitronellol;
+formula     C10H20O;
+CAS         1117-61-9;
+InChIKey    QMVPMAAFGQKVCJ-SNVBAGLBSA-N;
+MW          156.269;      // g/mol
+Tc          694.69;      // K
+Pc          24.483;      // bar
+omega       0.8573;      // -
+Tb          524.18;      // K
+HvapTb      54183.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-16.466 1.01366 -0.0006399 1.663e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group CH=C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3r)-3,7-dimethyloct-6-en-1-ol" "(+)-beta-citronellol" "(r)-(+)-beta-citronellol" "(r)-3,7-dimethyl-6-octen-1-ol" "6-octen-1-ol, 3,7-dimethyl-, (r)-" "d-citronellol" "(r)-citronellol" "6-octen-1-ol, 3,7-dimethyl-, (3r)-" "(r)-beta-citronellol" "(+)-" "a-citronellol" "beta-citronellol, (r)-" "(r)-(+)-" "a-citronellol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -299810.0;      // J/mol ideal-gas
+    s_298     576.14;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-34270.0"; }
+}

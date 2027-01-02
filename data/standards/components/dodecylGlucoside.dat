@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecyl beta.-D-glucopyranoside  (C18H36O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dodecylGlucoside;
+formula     C18H36O6;
+CAS         59122-55-3;
+InChIKey    PYIDGJJWBIBVIA-UYTYNIKBSA-N;
+MW          348.480;      // g/mol
+surfaceTension
+{
+    A     0.11877303;
+    B     0;
+    Tc    1153.85;
+    n     3.23611;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-7.7315679 1.9698281 -0.0010900633 2.1109525e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1315030.0;      // J/mol ideal-gas
+    s_298     820.7;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 4; } { group OH; count 4; } { group CH2O; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 12; } { group CH_ring; count 5; } { group OH; count 4; } { group O; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3r,4s,5s,6r)-2-dodecoxy-6-(hydroxymethyl)oxane-3,4,5-triol" "dodecyl beta-d-glucopyranoside" "dodecyl " "a-d-glucopyranoside" "n-dodecyl glucoside" "lauryl glucoside" "dodecyl d-glucoside" "dodecyl b-d-glucopyranoside" "dodecyl-beta-d-glucopyranoside" "n-dodecyl beta-d-glucopyranoside" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-644110.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

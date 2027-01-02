@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-benzylalanyl-  (C12H16N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNBenzylalanyl;
+formula     C12H16N2O3;
+InChIKey    IZAYIQNFNLKNQB-VIFPVBQESA-N;
+MW          236.271;      // g/mol
+Tc          874.40;      // K
+Pc          29.124;      // bar
+omega       1.3421;      // -
+Tb          685.00;      // K
+HvapTb      56736.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5433838  1981.5402  -124.874);
+    Trange        (200.0  705.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1825.2045 -2.1450192 0.00087920698);
+    Trange        (200.0  685.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -469448.5;      // J/mol ideal gas
+    s_298     635.742;      // J/(mol K) absolute
+    vaporisation { dH_298 132351.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

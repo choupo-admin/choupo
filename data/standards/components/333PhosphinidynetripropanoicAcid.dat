@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3',3"-Phosphinidynetripropanoic acid  (C9H15O6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        333PhosphinidynetripropanoicAcid;
+formula     C9H15O6P;
+InChIKey    PZBFGYYEXUXCOF-UHFFFAOYSA-N;
+MW          250.187;      // g/mol
+Tb          698.91;      // K
+HvapTb      90484.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8808662  2456.3793  -195.052);
+    Trange        (200.0  718.9);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: indan, 2-butyl-5-hexyl-  (C19H30, CAS 25446-32-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        indan2Butyl5Hexyl;
+formula     C19H30;
+CAS         25446-32-6;
+InChIKey    JAUZOZVMGVOYCU-UHFFFAOYSA-N;
+MW          258.449;      // g/mol
+Tc          873.96;      // K
+Pc          14.669;      // bar
+omega       0.7562;      // -
+Tb          677.70;      // K
+HvapTb      61401.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-69.932 1.76184 -0.00112712 2.899e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group ACH; count 3; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-butyl-5-hexyl-2,3-dihydro-1h-indene" "2-n-butyl-5-n-hexyl-(2,3-dihydroindene)" "2-n-butyl-5-n-hexyl-[2,3-dihydroindene]" "2-n-butyl-5-n-hexylindan" "1h-indene,2-butyl-5-hexyl-2,3-dihydro-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -149100.0;      // J/mol ideal-gas
+    s_298     687.07;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=263000.0"; }
+}

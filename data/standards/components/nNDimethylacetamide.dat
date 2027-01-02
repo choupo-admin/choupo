@@ -104,6 +104,7 @@ uniquac
 groups
 {
     unifac ( { group CH3; count 1; } { group CON_CH3_2; count 1; } );   // derived from structure CC(=O)N(C)C by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 1; } { group AM_CH3_2; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 //  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
@@ -116,6 +117,8 @@ hansen
     dH    10227.4;        // Pa^0.5   = 5.0
     Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
 }
+
+InChIKey    FXHOOIRPVKKKFG-UHFFFAOYSA-N;
 
 provenance
 {

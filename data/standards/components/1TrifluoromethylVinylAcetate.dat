@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(trifluoromethyl)vinyl acetate  (C5H5F3O2, CAS 2247-91-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1TrifluoromethylVinylAcetate;
+formula     C5H5F3O2;
+CAS         2247-91-8;
+InChIKey    VOKGSDIHTCTXDS-UHFFFAOYSA-N;
+MW          154.087;      // g/mol
+Tc          527.26;      // K
+Pc          32.210;      // bar
+omega       0.4236;      // -
+Tb          363.36;      // K
+HvapTb      29794.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.87 0.56512 -0.0003998 9.91e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2=C; count 1; } { group CH3COO; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CH3COO; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,3-tris(fluoranyl)prop-1-en-2-yl ethanoate" "a-trifluoromethylvinyl acetate" "1-propen-2-ol, 3,3,3-trifluoro-, acetate" "3,3,3-trifluoroprop-1-en-2-yl acetate" "1-propen-2-ol, 3,3,3-trifluoro-, 2-acetate" "trifluoroacetone enol acetate" "trifluoroacetone enolacetate" "alpha-trifluoromethylvinyl acetate" "1-(trifluoromethyl)ethenyl acetate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -945250.0;      // J/mol ideal-gas
+    s_298     449.51;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-821450.0"; }
+}

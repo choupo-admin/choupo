@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-gulono-1,4-lactone  (C6H10O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        lGulonolactone;
+formula     C6H10O6;
+CAS         1128-23-0;
+InChIKey    SXZYCXMUPBBULW-SKNVOMKLSA-N;
+MW          178.140;      // g/mol
+Tm          458.96;      // K
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (47.347036 0.56555025 -0.00025693182 1.6967702e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1066530.0;      // J/mol ideal-gas
+    s_298     460.03;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group COO; count 1; } { group c-CH; count 3; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 1; } { group CH_ring; count 3; } { group OH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,4r,5r)-5-[(1s)-1,2-bis(oxidanyl)ethyl]-3,4-bis(oxidanyl)oxolan-2-one" "l-gulono-1,4-lactone" "gamma-gulonolactone" "l-gulonic acid gamma-lactone" "l-gulono-gamma-lactone" "l-(+)-gulono-1,4-lactone" "(3s,4r,5r)-5-((s)-1,2-dihydroxyethyl)-3,4-dihydroxydihydrofuran-2(3h)-one" "reduced ascorbic acid" "gulonic acid-1,4-lactone" "reduced ascorbate" "l-gulonic gamma-lactone" "l-gulono-1-4-lactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2004.07.007"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-815120.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

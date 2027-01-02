@@ -169,7 +169,7 @@ function HydrogenCard(): JSX.Element {
   return (
     <Card id="hydrogen" title="Example 6. The hydrogen bill of a sugar and of a fat"
       marks={<>{runMark(`${HEATS}; the two ends of the control are runs`)}{pageMark("electron and carbon balance for the hydrogen bought between the two ends; CO₂ of the hydrogen from CH₄ + 2 H₂O → CO₂ + 4 H₂, then with methane burned for its heat")}</>}>
-      <Box w={320} maw="100%"><KnobSlider knob={H2_KNOB} value={raw} onChange={setN} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={H2_KNOB} value={raw} used={n} onChange={setN} showWhy /></Box>
       <HydrogenFigure n={n} />
       <Text size="sm">With {g(n)} mol of hydrogen, {f(b.h2Grams, 0)} g per kilogram of sugar, the electrons are 24 + {f(2 * n, 0)} = {f(24 + 2 * n, 0)}.  Hexane takes 38, so {f(24 + 2 * n, 0)}/38 = {f(b.hexane, 3)} mol of it form: {f(b.grams, 0)} g per kilogram, with {pct(b.carbon)} % of the carbon.  {n > 0 ? `${pct(b.bought)} % of its heating value was bought` : "Nothing of its heating value was bought"}, and {pct(b.energy)} % of what went in is in the hexane.  {f(b.co2, 0)} g of CO₂ leave.</Text>
       <Grid id="hydrogen" head={["route", "hydrogen, g per kg of feed", "product, g per kg of feed", "carbon kept, %", "share of the heating value that was bought, %", "heat released, kJ per mol of feed"]}
@@ -217,7 +217,7 @@ function DataCard(): JSX.Element {
         ["lactic and succinic acid", "measured, crystal", "heats at 25 °C by hand; no entropy, so no Gibbs energy"],
         ["ethanol, butanol, acetic acid, furfural, glycerol, alkanes", "gas value and heat of vaporization", "heats and Gibbs energies"],
         ["methyl oleate", "group estimate", "heats, with the error of the estimate"],
-        ["cellulose, xylose, HMF, levulinic acid, triolein, lignin", "none", "place on the map, electrons, carbon ceiling, hydrogen bill"]]} />
+        ["cellulose, xylose, HMF, levulinic acid, triolein, lignin", "no measured value", "place on the map, electrons, carbon ceiling, hydrogen bill"]]} />
     </Card>
   );
 }

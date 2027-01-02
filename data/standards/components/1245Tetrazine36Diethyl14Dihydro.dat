@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrazine, 3,6-diethyl-1,4-dihydro-  (C6H12N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrazine36Diethyl14Dihydro;
+formula     C6H12N4;
+InChIKey    VRBPMSYSMGCTSP-UHFFFAOYSA-N;
+MW          140.190;      // g/mol
+Tc          821.80;      // K
+Pc          46.785;      // bar
+omega       0.6463;      // -
+Tb          573.50;      // K
+HvapTb      58177.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4438392  2131.85  -93.1464);
+    Trange        (200.0  593.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

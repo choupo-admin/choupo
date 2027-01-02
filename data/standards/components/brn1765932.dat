@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 1765932  (C9H19NO2Si, CAS 1067-99-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1765932;
+formula     C9H19NO2Si;
+CAS         1067-99-8;
+InChIKey    PPDNYHIVHCJXAM-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          201.341;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2O; count 2; } { group CH2CN; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 5; } { group O; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[diethoxy(methyl)silyl]butanenitrile" "4-(diethoxymethylsilyl)butyronitrile" "(3-cyanopropyl)diethoxy(methyl) silane" "butyronitrile, 4-(diethoxymethylsilyl)-" "silane, (3-cyanopropyl)diethoxy(methyl)-" "diethoxy-3-kyanpropyl-methylsilan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

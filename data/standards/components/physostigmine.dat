@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Physostigmine  (C15H21N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        physostigmine;
+formula     C15H21N3O2;
+InChIKey    PIJVFDBKTWXHHD-HIFRSBDPSA-N;
+MW          275.352;      // g/mol
+Tc          799.70;      // K
+Pc          22.937;      // bar
+omega       1.0239;      // -
+Tb          617.66;      // K
+HvapTb      32175.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.4845044  1394.8003  -54.9682);
+    Trange        (380.0  637.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1502.3381 -1.3013715 0.00041299257);
+    Trange        (380.0  617.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0301502  0.00067189  0);
+    Trange        (380.0  617.7);
+}
+surfaceTension
+{
+    A     0.061408486;
+    B     0;
+    Tc    950.25;
+    n     1.45376;
+    Tmin  380.0;
+    Tmax  617.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

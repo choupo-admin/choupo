@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dimethyl-3-hydroxypyridin-4-one  (C7H9NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        12Dimethyl3Hydroxypyridin4One;
+formula     C7H9NO2;
+InChIKey    TZXKOCQBRNJULO-UHFFFAOYSA-N;
+MW          139.154;      // g/mol
+Tc          926.95;      // K
+Pc          48.360;      // bar
+omega       0.6892;      // -
+Tb          649.99;      // K
+HvapTb      66977.8;      // J/mol
+Tm          554.05;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3803414  2311.0504  -121.701);
+    Trange        (554.0  670.0);
+}
+surfaceTension
+{
+    A     0.053389711;
+    B     0;
+    Tc    999.98;
+    n     0.939462;
+    Tmin  554.0;
+    Tmax  650.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.9b00620"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

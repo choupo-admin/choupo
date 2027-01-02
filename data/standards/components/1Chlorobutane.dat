@@ -99,6 +99,7 @@ groups
 {
     unifac ( { group CH2; count 2; } { group CH2Cl; count 1; } { group CH3; count 1; } );   // derived from structure CCCCCl by bin/curate/unifac_groups.py
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Cl; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2Cl; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity
@@ -135,6 +136,8 @@ hansen
     dH    2045.5;        // Pa^0.5   = 1.0
     Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
 }
+
+InChIKey    VFWCMGCRMGJXDK-UHFFFAOYSA-N;
 
 provenance
 {

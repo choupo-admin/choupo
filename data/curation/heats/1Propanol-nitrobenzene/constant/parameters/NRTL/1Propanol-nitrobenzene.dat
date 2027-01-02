@@ -1,0 +1,137 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- 1Propanol(i) + nitrobenzene(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair 1Propanol nitrobenzene --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.256 -> 0.211 K
+  (95th percentile 0.437 -> 0.620, max 0.437 -> 0.632) over 13 bubble
+  points of 1 article(s); mean |dH| 2219 -> 35 J/mol (max 2819 -> 80)
+  over 10 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 1.
+
+  NOT ACCEPTED (splitsOneLiquid): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/1Propanol-nitrobenzene`, then run the case; it
+  writes 1Propanol-nitrobenzene.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i 1Propanol; j nitrobenzene; }
+
+components  ( 1Propanol  nitrobenzene );
+model       NRTL;
+
+parameters
+{
+    i           1Propanol;
+    j           nitrobenzene;
+    a_ij        -3.24469899;
+    b_ij        980.76114923;
+    a_ji        0.22169683;
+    b_ji        896.60267788;
+    alpha       0.47000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/1Propanol-nitrobenzene";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-nitrobenzene-bubble-j.jct.2005.08.011.dat";
+            doi       "10.1016/j.jct.2005.08.011";
+            sha256    "851cdb6ff7bdf3d7c26cd45d5747115356958c2a46697532260c787131a443cd";
+            provenance measured;
+            archiveFile "j.jct.2005.08.011.xml";
+            system    "1Propanol + nitrobenzene";
+            pressure  "94950.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Propanol-nitrobenzene-HE-j.jct.2014.09.001-b13.dat";
+            doi       "10.1016/j.jct.2014.09.001";
+            sha256    "8b5c218001d78d49b55321fa5f5140fe1fe4076a659d983060c0b4970b7712f6";
+            provenance measured;
+            archiveFile "j.jct.2014.09.001.xml";
+            system    "1Propanol + nitrobenzene";
+        }
+    );
+    fingerprint "153a8e912ec97aaa";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          3.76783385;
+    rms_K         0.29011540;
+    nDataPoints   23;
+    identifiable  false;
+    maxAbsCorr    0.99676354;
+
+    validity
+    {
+        temperature { min 298.00 K; max 429.75 K; }
+        pressure    { min 94950 Pa; max 94950 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        79.34 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   13;
+    meanAbsError                   0.2109 K;
+    meanAbsErrorBefore             0.2564 K;
+    p95AbsError                    0.6203 K;
+    p95AbsErrorBefore              0.4365 K;
+    maxAbsError                    0.6320 K;
+    maxAbsErrorBefore              0.4365 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     10;
+    heatMeanAbsError               34.7 J/mol;
+    heatMeanAbsErrorBefore         2218.7 J/mol;
+    heatMaxAbsError                79.8 J/mol;
+    oneLiquid                      false;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( splitsOneLiquid );
+    verdict                        notAccepted;
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[1-(2-furanyl)-3-oxobutyl]-4-hydroxy-2H -1-benzopyran-2-one  (C17H14O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        312Furanyl3Oxobutyl4Hydroxy2H1Benzopyran2One;
+formula     C17H14O5;
+InChIKey    JFIXKFSJCQNGEK-UHFFFAOYSA-N;
+MW          298.294;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1440463  0.0005612  0);
+    Trange        (400.0  550.0);
+}
+surfaceTension
+{
+    A     0.091132047;
+    B     0;
+    Tc    1153.85;
+    n     2.37196;
+    Tmin  400.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

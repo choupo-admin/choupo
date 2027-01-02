@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: brn 1760420  (C8H16O3, CAS 10143-53-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brn1760420;
+formula     C8H16O3;
+CAS         10143-53-0;
+InChIKey    AYMDJPGTQFHDSA-UHFFFAOYSA-N;
+MW          160.213;      // g/mol
+Tc          614.09;      // K
+Pc          25.125;      // bar
+omega       0.6059;      // -
+Tb          446.58;      // K
+HvapTb      39962.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (69.125 0.55422 -0.0001013 -6.3e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-ethenoxyethoxy)-2-ethoxy-ethane" "(2-(2-ethoxyethoxy)ethoxy)ethylene" "ethene, (2-(2-ethoxyethoxy)ethoxy)-" "ethene, [2-(2-ethoxyethoxy)ethoxy]-" "ether, 2-ethoxyethyl 2-(vinyloxy)ethyl" "[2-(2-ethoxyethoxy)ethoxy]ethene" "vinyl 2-(2-ethoxyethoxy)ethyl ether" "1-(2-ethenoxyethoxy)-2-ethoxyethane" "1-(2-ethoxyethoxy)-2-(vinyloxy)-ethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -479680.0;      // J/mol ideal-gas
+    s_298     496.84;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-210680.0"; }
+}

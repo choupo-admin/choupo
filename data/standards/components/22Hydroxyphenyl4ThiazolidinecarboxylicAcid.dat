@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-Hydroxyphenyl)-4-thiazolidinecarboxylic acid  (C10H11NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Hydroxyphenyl4ThiazolidinecarboxylicAcid;
+formula     C10H11NO3S;
+InChIKey    APAUAYLVDHNFBF-UHFFFAOYSA-N;
+MW          225.262;      // g/mol
+Tc          986.48;      // K
+Pc          48.025;      // bar
+omega       1.1344;      // -
+Tb          734.54;      // K
+HvapTb      75058.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1597654  2374.7901  -162.86);
+    Trange        (200.0  754.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2025.2633 -2.2323152 0.00085985184);
+    Trange        (200.0  734.5);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -370829.0;      // J/mol ideal gas
+    s_298     541.322;      // J/(mol K) absolute
+    vaporisation { dH_298 132271.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

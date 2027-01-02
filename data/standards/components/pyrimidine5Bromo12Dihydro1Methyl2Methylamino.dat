@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-1,2-dihydro-1-methyl-2-methylamino-  (C6H10BrN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo12Dihydro1Methyl2Methylamino;
+formula     C6H10BrN3;
+InChIKey    ILWCYZIFMFHILV-UHFFFAOYSA-N;
+MW          204.071;      // g/mol
+Tc          774.37;      // K
+Pc          45.902;      // bar
+omega       0.6479;      // -
+Tb          541.30;      // K
+HvapTb      53914.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.498939  2100.5514  -73.807);
+    Trange        (200.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.478552;
+        B     2126.2114;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.3;
+    }
+}
+surfaceTension
+{
+    A     0.074905554;
+    B     0;
+    Tc    832.77;
+    n     1.1837;
+    Tmin  200.0;
+    Tmax  541.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

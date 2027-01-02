@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4,4-tetramethylpentan-3-ol  (C9H20O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2244Tetramethylpentan3Ol;
+formula     C9H20O;
+CAS         14609-79-1;
+InChIKey    WFJSIIHYYLHRHB-UHFFFAOYSA-N;
+MW          144.258;      // g/mol
+Tc          598.78;      // K
+Pc          26.461;      // bar
+omega       0.6604;      // -
+Tb          437.33;      // K
+HvapTb      41926.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1139417  1473.9819  -78.5444);
+    Trange        (330.0  457.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1099.9158 -1.0258542 0.00036540693);
+    Trange        (330.0  437.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1456869  0.00255466  0);
+    Trange        (330.0  437.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8421394;
+        D     -0.00108808;
+        E     0;
+        Tmin  330.0;
+        Tmax  437.3;
+    }
+}
+surfaceTension
+{
+    A     0.038047759;
+    B     0;
+    Tc    672.82;
+    n     0.895895;
+    Tmin  330.0;
+    Tmax  437.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-29.938419 1.0388396 -0.00062485588 1.4907291e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -404100.0;      // J/mol ideal-gas
+    s_298     470.19;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH; count 1; } { group C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH; count 1; } { group C; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH; count 1; } { group C; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,4,4-tetramethyl-3-pentanol" "3-pentanol, 2,2,4,4-tetramethyl-" "di-t-butylcarbinol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-108680.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

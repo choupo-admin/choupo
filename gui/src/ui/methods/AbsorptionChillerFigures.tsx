@@ -33,7 +33,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  BASE, EXCHANGER, GENERATOR, LOSSES, P_HIGH, P_LOW, POINTS, RATIO_WITHOUT, REVERSIBLE_COLD, SOLUTION, STOPS, T_ABS, T_EVAP, T_FIRST_VAPOR, T_GEN, W_WEAK, atEff, atGen, boilsAt, carnotBound, exchangerEnds, f, g, heatRatio, stream,
+  BASE, EXCHANGER, GENERATOR, LOSSES, P_HIGH, P_LOW, POINTS, RATIO_WITHOUT, REVERSIBLE_COLD, SOLUTION, STOPS, T_ABS, T_EVAP, T_FIRST_VAPOR, T_GEN, W_WEAK, atEff, atGen, boilsAt, carnotBound, exchangerEnds, f, g, heatRatio, heatWithoutExchanger, stream,
 } from "./absorptionChillerFacts.js";
 import { Axes, Band, COLD, DIM, FLOW, Frame, HEAT, INK, LOSS, PAPER, Panels, REJECT, T, Thin, WORK, wide, type Pt } from "./figureMarks.js";
 
@@ -47,58 +47,105 @@ const L = ({ x, y, children, fill = INK, anchor = "start" as "start" | "middle" 
 
 export function VaporPressureFigure(): JSX.Element {
   const X = scale(0, 70, 46, 372), Y = scale(0, 3, 246, 28), cut = (c: readonly { t: number; p: number }[]): Pt[] => c.filter((q) => q.p <= 3.05 && q.t <= 70).map((q): Pt => [X(q.t), Y(q.p)]);
-  const pw = POINTS.weakIn.p, s = POINTS.strongOut;
+  const pw = POINTS.weakIn.p, s = POINTS.strongOut, meet = boilsAt("low", W_WEAK);
+  const ZX = scale(39.5, 40.5, 46, 372), ZY = scale(0.83, 0.9, 246, 28), near = [...SOLUTION.weak, { t: meet, p: P_LOW }].filter((q) => q.t > 36 && q.t < 44).sort((a, b) => a.t - b.t).map((q): Pt => [ZX(q.t), ZY(q.p)]);
   return (
-    <Frame id="vapor-pressure" caption={`Vapor pressure of water and of two lithium bromide solutions.  The dashed line is the pressure of the evaporator, ${f(P_LOW, 3)} kPa.  Water reaches it at 5 °C and the weak solution only at ${f(boilsAt("low", W_WEAK))} °C.  Each solution is drawn from the temperature at which it would crystallize.`}>
-      <svg viewBox="0 0 390 290" style={wide(560)} role="img" aria-label="Vapor pressure against temperature for water, the weak solution and the strong solution">
-        <Axes x0={46} x1={372} y0={246} y1={28} X={X} Y={Y} xt={[0, 10, 20, 30, 40, 50, 60, 70]} yt={[0, 0.5, 1, 1.5, 2, 2.5, 3]} xname="temperature, °C" yname="vapor pressure, kPa" />
-        <line x1={46} x2={372} y1={Y(P_LOW)} y2={Y(P_LOW)} stroke={INK} strokeDasharray="6 4" />
-        <path d={line(cut(SOLUTION.water))} fill="none" stroke={COLD} strokeWidth={2.4} /><path d={line(cut(SOLUTION.weak))} fill="none" stroke={FLOW} strokeWidth={2.4} /><path d={line(cut(SOLUTION.strong))} fill="none" stroke={HEAT} strokeWidth={2.4} />
-        <Thin from={[X(T_EVAP) + 9, Y(P_LOW) - 9]} to={[X(T_ABS) - 9, Y(P_LOW) - 9]} color={COLD} width={2} /><L x={X(13)} y={Y(P_LOW) - 15} fill={COLD}>vapor</L>
-        <circle cx={X(T_EVAP)} cy={Y(P_LOW)} r={5} fill={COLD} stroke={PAPER} /><circle cx={X(T_ABS)} cy={Y(pw)} r={5} fill={FLOW} stroke={PAPER} />
-        <L x={X(23.5)} y={Y(2.62)} anchor="end" fill={COLD}>water</L><L x={X(57)} y={Y(2.55)} anchor="end" fill={FLOW}>weak solution, w = {W_WEAK}</L><L x={372} y={Y(0.6)} anchor="end" fill={HEAT}>strong, w = {f(s.w, 3)}</L>
-        <L x={X(T_ABS) + 6} y={Y(pw) - 15} anchor="end" fill={FLOW}>absorber, 40 °C</L><L x={X(T_EVAP) - 4} y={Y(P_LOW) + 19} fill={COLD}>evaporator, 5 °C</L>
-      </svg>
+    <Frame id="vapor-pressure" caption={`First plot: vapor pressure of water and of two lithium bromide solutions, each drawn from the temperature at which it would crystallize.  The arrow runs at the pressure of the cold water and meets the weak solution at ${f(meet)} °C.  Second plot: that meeting point, enlarged.  At 40 °C the solution lies below the level of the water, and vapor flows down the step, from the water to the solution.`}>
+      <Panels>
+        <svg viewBox="0 0 390 290" style={wide(560)} role="img" aria-label="Vapor pressure against temperature for water, the weak solution and the strong solution">
+          <Axes x0={46} x1={372} y0={246} y1={28} X={X} Y={Y} xt={[0, 10, 20, 30, 40, 50, 60, 70]} yt={[0, 0.5, 1, 1.5, 2, 2.5, 3]} xname="temperature, °C" yname="vapor pressure, kPa" />
+          <path d={line(cut(SOLUTION.water))} fill="none" stroke={COLD} strokeWidth={2.4} /><path d={line(cut(SOLUTION.weak))} fill="none" stroke={FLOW} strokeWidth={2.4} /><path d={line(cut(SOLUTION.strong))} fill="none" stroke={HEAT} strokeWidth={2.4} />
+          <Thin from={[X(T_EVAP) + 6, Y(P_LOW)]} to={[X(T_ABS) - 6, Y(P_LOW)]} color={INK} width={2} /><L x={X(12)} y={Y(P_LOW) + 15}>vapor, {f(P_LOW, 3)} kPa</L>
+          <circle cx={X(T_EVAP)} cy={Y(P_LOW)} r={5} fill={COLD} stroke={PAPER} /><circle cx={X(T_ABS)} cy={Y(pw)} r={5} fill={FLOW} stroke={PAPER} />
+          <L x={X(23.5)} y={Y(2.62)} anchor="end" fill={COLD}>water</L><L x={X(57)} y={Y(2.55)} anchor="end" fill={FLOW}>weak solution, w = {W_WEAK}</L><L x={372} y={Y(0.6)} anchor="end" fill={HEAT}>strong, w = {f(s.w, 3)}</L>
+          <L x={X(T_ABS) + 6} y={Y(pw) - 15} anchor="end" fill={FLOW}>absorber, 40 °C</L><L x={X(T_EVAP) - 4} y={Y(P_LOW) + 32} fill={COLD}>evaporator, 5 °C</L>
+        </svg>
+        <svg viewBox="0 0 390 290" style={wide(560)} role="img" aria-label={`Enlarged near 40 °C: cold water at ${f(P_LOW, 3)} kPa, solution at 40 °C at ${f(pw, 3)} kPa, vapor flows from the water to the solution`} data-zoom="">
+          <clipPath id="ac-zoom"><rect x={46} y={28} width={326} height={218} /></clipPath>
+          <rect x={46} y={28} width={ZX(meet) - 46} height={218} fill={COLD} opacity={0.1} />
+          <Axes x0={46} x1={372} y0={246} y1={28} X={ZX} Y={ZY} xt={[39.6, 39.8, 40, 40.2, 40.4]} yt={[0.84, 0.86, 0.88, 0.9]} xname="temperature of the solution, °C" yname="vapor pressure, kPa" />
+          <path d={line(near)} fill="none" stroke={FLOW} strokeWidth={2.4} clipPath="url(#ac-zoom)" /><line x1={46} x2={372} y1={ZY(P_LOW)} y2={ZY(P_LOW)} stroke={COLD} strokeWidth={2} />
+          <Thin from={[ZX(T_ABS), ZY(P_LOW)]} to={[ZX(T_ABS), ZY(pw) - 4]} width={2} /><circle cx={ZX(T_ABS)} cy={ZY(pw)} r={4.5} fill={FLOW} stroke={PAPER} /><circle cx={ZX(meet)} cy={ZY(P_LOW)} r={4.5} fill={PAPER} stroke={INK} strokeWidth={1.6} />
+          <L x={52} y={ZY(P_LOW) - 8} fill={COLD}>water at 5 °C: {f(P_LOW, 3)} kPa</L><L x={ZX(T_ABS) + 9} y={ZY(pw) + 15} fill={FLOW}>solution at 40 °C: {f(pw, 3)} kPa</L><L x={ZX(T_ABS) - 8} y={ZY((P_LOW + pw) / 2) + 4} anchor="end">vapor</L><L x={ZX(meet) - 2} y={ZY(P_LOW) - 9} anchor="end">{f(meet)} °C</L>
+          <L x={(46 + ZX(meet)) / 2} y={48} anchor="middle">can absorb</L><L x={(372 + ZX(meet)) / 2} y={234} anchor="middle" fill={DIM}>cannot absorb</L>
+        </svg>
+      </Panels>
     </Frame>
   );
 }
 
 // ---- 2. the machine with its ten states ----------------------------------------------------------------------
 
-/** The ten states in the order of the text: number, stream of the case, name, place of the numbered mark. */
-export const STATES: readonly { n: number; id: string; name: string; at: Pt }[] = [
-  { n: 1, id: "weakLP", name: "weak solution, absorber exit", at: [262, 336] }, { n: 2, id: "weakHP", name: "weak solution, pump exit", at: [262, 236] },
-  { n: 3, id: "weakWarm", name: "weak solution, exchanger exit", at: [262, 138] }, { n: 4, id: "strongHot", name: "strong solution, generator exit", at: [352, 138] },
-  { n: 5, id: "strongCool", name: "strong solution, exchanger exit", at: [352, 236] }, { n: 6, id: "strongLP", name: "strong solution, valve exit", at: [352, 336] },
-  { n: 7, id: "vapourHP", name: "vapor from the generator", at: [194, 86] }, { n: 8, id: "liquidHP", name: "water, condenser exit", at: [88, 170] },
-  { n: 9, id: "twoPhaseLP", name: "water and vapor, valve exit", at: [88, 318] }, { n: 10, id: "vapourLP", name: "vapor from the evaporator", at: [194, 390] },
+/** The ten states in the order of the text: number, stream of the case, name, place of the numbered mark, and the step of the drawing that brings it in. */
+export const STATES: readonly { n: number; id: string; name: string; at: Pt; from: number }[] = [
+  { n: 1, id: "weakLP", name: "weak solution, absorber exit", at: [262, 336], from: 2 }, { n: 2, id: "weakHP", name: "weak solution, pump exit", at: [262, 236], from: 3 },
+  { n: 3, id: "weakWarm", name: "weak solution, exchanger exit", at: [262, 138], from: 4 }, { n: 4, id: "strongHot", name: "strong solution, generator exit", at: [352, 138], from: 2 },
+  { n: 5, id: "strongCool", name: "strong solution, exchanger exit", at: [352, 236], from: 4 }, { n: 6, id: "strongLP", name: "strong solution, valve exit", at: [352, 336], from: 4 },
+  { n: 7, id: "vapourHP", name: "vapor from the generator", at: [194, 86], from: 2 }, { n: 8, id: "liquidHP", name: "water, condenser exit", at: [88, 170], from: 2 },
+  { n: 9, id: "twoPhaseLP", name: "water and vapor, valve exit", at: [88, 318], from: 3 }, { n: 10, id: "vapourLP", name: "vapor from the evaporator", at: [194, 390], from: 1 },
+];
+export const LAST_STEP = 4;
+/** The four steps of the drawing: the label of the control, the parts that come in, and what was missing before. */
+export const MACHINE_STEPS: readonly { n: number; label: string; title: string; text: string }[] = [
+  { n: 1, label: "The cold", title: "Evaporator and absorber: where the cold is made",
+    text: "The solution swallows the vapor, so the water goes on boiling at 5 °C.  The heat it takes in is the cold.  Alone, the pair soon stops: the water runs out and the solution becomes dilute." },
+  { n: 2, label: "Strong again", title: "Generator and condenser: how the solution becomes strong again",
+    text: "Step 1 used up its water and its strong solution.  Now the generator boils the absorbed water out at 90 °C, and the condenser makes it liquid again at 40 °C.  Water and strong solution go back, and the cold can last." },
+  { n: 3, label: "Two pressures", title: "Pump and valves: two pressures",
+    text: `Step 2 had nothing to keep two pressures apart.  Water condenses at 40 °C only at ${f(P_HIGH, 2)} kPa and boils at 5 °C only at ${f(P_LOW, 2)} kPa.  The pump lifts the solution to the upper pressure, and the two valves let the liquids down.` },
+  { n: 4, label: "Heat used twice", title: "The solution exchanger: heat used twice",
+    text: `Step 3 sent hot solution to a vessel that is cooled and cool solution to a vessel that is heated.  The exchanger passes ${f(BASE.Qx)} kW from one to the other.  The generator pays ${f(BASE.Qg)} kW in place of ${f(heatWithoutExchanger(BASE))} kW, and the cold is the same.` },
 ];
 const Vessel = ({ x, y, w, h, name }: { x: number; y: number; w: number; h: number; name: string }): JSX.Element =>
-  <g><rect x={x} y={y} width={w} height={h} rx={7} fill={PAPER} stroke={INK} strokeWidth={1.6} /><T x={x + w / 2} y={y + h / 2 + 4} size={12} bold>{name}</T></g>;
+  <g><rect x={x} y={y} width={w} height={h} rx={7} fill={PAPER} stroke={INK} strokeWidth={1.6} /><T x={x + w / 2} y={y + h / 2 + 4} size={14} bold>{name}</T></g>;
 const Valve = ({ x, y }: { x: number; y: number }): JSX.Element => <path d={`M${x - 8},${y - 10}L${x + 8},${y - 10}L${x - 8},${y + 10}L${x + 8},${y + 10}Z`} fill={PAPER} stroke={INK} strokeWidth={1.6} />;
 
-export function MachineFigure(): JSX.Element {
-  const ws = 262, ss = 352, rw = 88, split = 284;
-  const pipe = (pts: readonly Pt[], color: string): JSX.Element => <Band pts={pts} w={2.4} color={color} head />;
+const WS = 262, SS = 352, RW = 88, SPLIT = 284;
+/** The pipes of the drawing: the state each one carries, the steps in which it is drawn so, its course.  A pipe is cut where a later step puts a part. */
+const PIPES: readonly { n: number; steps: readonly number[]; pts: readonly Pt[] }[] = [
+  { n: 10, steps: [1, 2, 3, 4], pts: [[142, 402], [232, 402]] }, { n: 7, steps: [2, 3, 4], pts: [[232, 74], [142, 74]] },
+  { n: 8, steps: [2], pts: [[RW, 96], [RW, 378]] }, { n: 8, steps: [3, 4], pts: [[RW, 96], [RW, SPLIT - 10]] }, { n: 9, steps: [3, 4], pts: [[RW, SPLIT + 10], [RW, 378]] },
+  { n: 1, steps: [2], pts: [[WS, 378], [WS, 96]] }, { n: 1, steps: [3, 4], pts: [[WS, 378], [WS, SPLIT + 11]] }, { n: 2, steps: [3], pts: [[WS, SPLIT - 11], [WS, 96]] },
+  { n: 2, steps: [4], pts: [[WS, SPLIT - 11], [WS, 204]] }, { n: 3, steps: [4], pts: [[WS, 172], [WS, 96]] },
+  { n: 4, steps: [2], pts: [[SS, 96], [SS, 378]] }, { n: 4, steps: [3], pts: [[SS, 96], [SS, SPLIT - 10]] }, { n: 4, steps: [4], pts: [[SS, 96], [SS, 172]] },
+  { n: 5, steps: [4], pts: [[SS, 204], [SS, SPLIT - 10]] }, { n: 6, steps: [3, 4], pts: [[SS, SPLIT + 10], [SS, 378]] },
+];
+const MACHINE_ARIA = ["", "Evaporator and absorber, joined by the vapor", "Condenser and generator above, evaporator and absorber below, joined by pipes", "Condenser and generator above, evaporator and absorber below, with a solution pump and two valves between the two pressures",
+  "Absorption chiller: condenser and generator above, evaporator and absorber below, solution pump, exchanger and valves between them, with ten numbered states"];
+
+/** One drawing in four steps, same places in all.  `active`: the number of the state that is lit; `onPick` makes the numbers controls. */
+export function MachineFigure({ step = LAST_STEP, active = null, onPick }: { step?: number; active?: number | null; onPick?: (n: number) => void }): JSX.Element {
+  const heatIn = step < 4 ? heatWithoutExchanger(BASE) : BASE.Qg, heatOut = step < 4 ? BASE.Qa + BASE.Qx : BASE.Qa;
+  const caption = ["", "", "The two heats of generator and absorber are those of the machine without exchanger.", `The two heats of generator and absorber are those of the machine without exchanger.  Above the dashed line the pressure is ${f(P_HIGH, 2)} kPa, below it ${f(P_LOW, 2)} kPa.`,
+    `Above the dashed line the pressure is ${f(P_HIGH, 2)} kPa, below it ${f(P_LOW, 2)} kPa.  Beside each number stand the temperature and, for solution, the mass fraction of salt.`][step]!;
   return (
-    <Frame id="machine" caption={`The machine, not to scale.  Above the dashed line the pressure is ${f(P_HIGH, 2)} kPa, below it ${f(P_LOW, 2)} kPa.  Green: solution.  Blue: water.  Beside each number stand the temperature and, for solution, the mass fraction of salt.`}>
-      <svg viewBox="0 0 430 462" style={wide(600)} role="img" aria-label="Absorption chiller: condenser and generator above, evaporator and absorber below, solution pump, exchanger and valves between them, with ten numbered states">
-        <rect x={4} y={30} width={422} height={split - 30} fill={REJECT} opacity={0.12} /><line x1={4} x2={426} y1={split} y2={split} stroke={DIM} strokeDasharray="6 4" />
-        <L x={10} y={split - 7} fill={DIM}>{f(P_HIGH, 2)} kPa</L><L x={10} y={split + 15} fill={DIM}>{f(P_LOW, 2)} kPa</L>
-        {pipe([[232, 74], [142, 74]], COLD)}{pipe([[rw, 96], [rw, split - 10]], COLD)}{pipe([[rw, split + 10], [rw, 378]], COLD)}{pipe([[142, 402], [232, 402]], COLD)}
-        {pipe([[ws, 378], [ws, split + 11]], FLOW)}{pipe([[ws, split - 11], [ws, 204]], FLOW)}{pipe([[ws, 172], [ws, 96]], FLOW)}
-        {pipe([[ss, 96], [ss, 172]], FLOW)}{pipe([[ss, 204], [ss, split - 10]], FLOW)}{pipe([[ss, split + 10], [ss, 378]], FLOW)}
-        <Vessel x={34} y={52} w={108} h={44} name="condenser" /><Vessel x={232} y={52} w={150} h={44} name="generator" /><Vessel x={34} y={378} w={108} h={44} name="evaporator" /><Vessel x={232} y={378} w={150} h={44} name="absorber" />
-        <Vessel x={236} y={172} w={142} h={32} name="exchanger" /><Valve x={rw} y={split} /><Valve x={ss} y={split} />
-        <circle cx={ws} cy={split} r={11} fill={PAPER} stroke={INK} strokeWidth={1.6} /><path d={`M${ws - 7},${split + 4}L${ws + 7},${split + 4}L${ws},${split - 9}Z`} fill={INK} />
-        <Band pts={[[307, 12], [307, 50]]} w={11} color={HEAT} head /><L x={322} y={25} fill={HEAT}>{f(BASE.Qg)} kW</L><Band pts={[[88, 50], [88, 12]]} w={8} color={REJECT} head /><L x={102} y={25} fill={DIM}>{f(BASE.Qc)} kW</L>
-        <Band pts={[[88, 458], [88, 424]]} w={8} color={COLD} head /><L x={102} y={450} fill={COLD}>{f(BASE.Qe)} kW of cold</L><Band pts={[[307, 424], [307, 460]]} w={10} color={REJECT} head /><L x={322} y={450} fill={DIM}>{f(BASE.Qa)} kW</L>
-        {STATES.map((s) => {
-          const q = stream(s.id), [x, y] = s.at, salt = q.w > 0, horizontal = s.n === 7 || s.n === 10, tx = horizontal ? x : x + 13;
+    <Frame id="machine" caption={`The machine, not to scale.  Green: solution.  Blue: water.  ${caption}`}>
+      <svg viewBox="0 0 430 462" style={wide(600)} role="group" aria-label={MACHINE_ARIA[step]} data-machine-step={step}>
+        {step >= 3 && <><rect x={4} y={30} width={422} height={SPLIT - 30} fill={REJECT} opacity={0.12} /><line x1={4} x2={426} y1={SPLIT} y2={SPLIT} stroke={DIM} strokeDasharray="6 4" />
+          <L x={10} y={SPLIT - 7} fill={DIM} size={13}>{f(P_HIGH, 2)} kPa</L><L x={10} y={SPLIT + 15} fill={DIM} size={13}>{f(P_LOW, 2)} kPa</L></>}
+        {PIPES.filter((p) => p.steps.includes(step)).map((p) => {
+          const color = stream(STATES[p.n - 1]!.id).w > 0 ? FLOW : COLD, lit = p.n === active;
+          return <g key={`${p.n}-${p.pts[0]![1]}`} data-pipe={p.n} data-lit={lit ? "" : undefined}>{lit && <Band pts={p.pts} w={13} color={color} opacity={0.35} />}<Band pts={p.pts} w={lit ? 5 : 2.4} color={color} head /></g>;
+        })}
+        {step === 1 ? <g data-later="" stroke={DIM} strokeDasharray="4 4" fill="none" opacity={0.45}><rect x={34} y={52} width={108} height={44} rx={7} /><rect x={232} y={52} width={150} height={44} rx={7} />
+            {[RW, WS, SS].map((x) => <line key={x} x1={x} x2={x} y1={96} y2={378} />)}</g>
+          : <><Vessel x={34} y={52} w={108} h={44} name="condenser" /><Vessel x={232} y={52} w={150} h={44} name="generator" /></>}
+        {step === 1 && <g data-runs-out=""><L x={RW + 10} y={SPLIT - 6} fill={DIM} size={13}>water</L><L x={RW + 10} y={SPLIT + 9} fill={DIM} size={13}>runs out</L><L x={WS - 10} y={SPLIT - 6} anchor="end" fill={DIM} size={13}>solution</L><L x={WS - 10} y={SPLIT + 9} anchor="end" fill={DIM} size={13}>gets dilute</L></g>}
+        <Vessel x={34} y={378} w={108} h={44} name="evaporator" /><Vessel x={232} y={378} w={150} h={44} name="absorber" />
+        {step >= 4 && <Vessel x={236} y={172} w={142} h={32} name="exchanger" />}
+        {step >= 3 && <><Valve x={RW} y={SPLIT} /><Valve x={SS} y={SPLIT} />
+          <circle cx={WS} cy={SPLIT} r={11} fill={PAPER} stroke={INK} strokeWidth={1.6} /><path d={`M${WS - 7},${SPLIT + 4}L${WS + 7},${SPLIT + 4}L${WS},${SPLIT - 9}Z`} fill={INK} /></>}
+        {step >= 2 && <><Band pts={[[307, 12], [307, 50]]} w={11} color={HEAT} head /><L x={322} y={25} fill={HEAT} size={13}>{f(heatIn)} kW</L><Band pts={[[88, 50], [88, 12]]} w={8} color={REJECT} head /><L x={102} y={25} fill={DIM} size={13}>{f(BASE.Qc)} kW</L></>}
+        <Band pts={[[88, 458], [88, 424]]} w={8} color={COLD} head /><L x={102} y={450} fill={COLD} size={13}>{f(BASE.Qe)} kW of cold</L><Band pts={[[307, 424], [307, 460]]} w={10} color={REJECT} head /><L x={322} y={450} fill={DIM} size={13}>{step === 1 ? "heat given away" : `${f(heatOut)} kW`}</L>
+        {STATES.filter((s) => s.from <= step).map((s) => {
+          const q = stream(s.id), [x, y] = s.at, salt = q.w > 0, horizontal = s.n === 7 || s.n === 10, tx = horizontal ? x : x + 13, lit = s.n === active;
+          const control = onPick ? { role: "button", tabIndex: 0, "aria-pressed": lit, "aria-label": `State ${s.n}: ${s.name}`, style: { cursor: "pointer" }, onClick: () => onPick(s.n), onFocus: () => onPick(s.n),
+            onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(s.n); } } } : {};
           return (
-            <g key={s.n} data-state={s.n}>
-              <circle cx={x} cy={y} r={9} fill={salt ? FLOW : COLD} stroke={PAPER} strokeWidth={1.4} /><T x={x} y={y + 4} fill={PAPER} bold>{s.n}</T>
-              <L x={tx} y={horizontal ? y + 27 : salt ? y - 1 : y + 4} anchor={horizontal ? "middle" : "start"}>{f(q.t, q.t % 1 > 0.05 && q.t % 1 < 0.95 ? 1 : 0)} °C</L>{salt && <L x={tx} y={y + 12} fill={DIM}>w {f(q.w, 3)}</L>}
+            <g key={s.n} data-state={s.n} {...control}>
+              {onPick && <circle cx={x} cy={y} r={26} fill="transparent" />}
+              <circle cx={x} cy={y} r={lit ? 13 : 10} fill={salt ? FLOW : COLD} stroke={lit ? INK : PAPER} strokeWidth={lit ? 2 : 1.4} /><T x={x} y={y + 4} fill={PAPER} size={12} bold>{s.n}</T>
+              <L x={lit && !horizontal ? tx + 3 : tx} y={horizontal ? y + 28 : salt ? y - 2 : y + 4} anchor={horizontal ? "middle" : "start"} size={13}>{f(q.t, q.t % 1 > 0.05 && q.t % 1 < 0.95 ? 1 : 0)} °C</L>{salt && <L x={lit ? tx + 3 : tx} y={y + 13} fill={DIM}>w {f(q.w, 3)}</L>}
             </g>
           );
         })}
@@ -129,23 +176,7 @@ export function SaltFigure(): JSX.Element {
   );
 }
 
-// ---- 4. the four heats -----------------------------------------------------------------------------------------
-
-export function HeatsFigure(): JSX.Element {
-  const total = BASE.Qg + BASE.Qe, X = scale(0, total, 12, 418), bar = (y: number, a: { v: number; c: string; n: string }, b: { v: number; c: string; n: string }): JSX.Element => (
-    <g>{[a, b].map((q, i) => { const x0 = i ? X(a.v) : X(0); return (
-      <g key={q.n} data-heat={q.n} data-kw={q.v}><rect x={x0} y={y} width={X(q.v) - X(0)} height={36} fill={q.c} stroke={PAPER} /><T x={x0 + (X(q.v) - X(0)) / 2} y={y + 16} fill={PAPER} bold>{q.n}</T><T x={x0 + (X(q.v) - X(0)) / 2} y={y + 30} fill={PAPER}>{f(q.v)} kW</T></g>); })}</g>);
-  return (
-    <Frame id="heats" caption={`The four heats of the machine on one scale.  What enters equals what leaves.  The pump adds ${f(BASE.W)} W, less than the thickness of a line here.`}>
-      <svg viewBox="0 0 430 140" style={wide(600)} role="img" aria-label="Two bars of equal length: heat taken in at generator and evaporator, heat given away at absorber and condenser">
-        <T x={12} y={16} anchor="start">heat taken in</T>{bar(22, { v: BASE.Qg, c: HEAT, n: "generator" }, { v: BASE.Qe, c: COLD, n: "evaporator: the cold" })}
-        <T x={12} y={86} anchor="start">heat given to the cooling water</T>{bar(92, { v: BASE.Qa, c: REJECT, n: "absorber" }, { v: BASE.Qc, c: REJECT, n: "condenser" })}
-      </svg>
-    </Frame>
-  );
-}
-
-// ---- 5. the exchanger ------------------------------------------------------------------------------------------------
+// ---- 4. the exchanger ------------------------------------------------------------------------------------------------
 
 export function ExchangerFigure({ eff }: { eff: number }): JSX.Element {
   const r = atEff(eff), X = scale(0, 1, 46, 286), Y = scale(0.5, 0.85, 226, 28), all: Pt[] = [[X(0), Y(RATIO_WITHOUT)], ...EXCHANGER.map((q): Pt => [X(q.eff), Y(heatRatio(q))])];
@@ -172,7 +203,7 @@ export function ExchangerFigure({ eff }: { eff: number }): JSX.Element {
   );
 }
 
-// ---- 6. the loop on the map of the solution ------------------------------------------------------------------------------
+// ---- 5. the loop on the map of the solution ------------------------------------------------------------------------------
 
 export function LoopFigure({ tGen }: { tGen: number }): JSX.Element {
   const r = atGen(tGen), X = scale(0.56, 0.68, 46, 414), Y = scale(0, 100, 296, 28), P = (w: number, t: number): Pt => [X(w), Y(t)], inside = <Q extends { w: number }>(p: readonly Q[]): Q[] => p.filter((q) => q.w >= 0.56 && q.w <= 0.68);
@@ -201,7 +232,7 @@ export function LoopFigure({ tGen }: { tGen: number }): JSX.Element {
   );
 }
 
-// ---- 7. cold and heat ratio against the generator temperature ------------------------------------------------------------------
+// ---- 6. cold and heat ratio against the generator temperature ------------------------------------------------------------------
 
 export function WallsFigure({ tGen }: { tGen: number }): JSX.Element {
   const r = atGen(tGen), X = scale(78, 101, 46, 286), hot = STOPS.hot.tGen, last = GENERATOR[GENERATOR.length - 1]!.tGen;
@@ -225,7 +256,7 @@ export function WallsFigure({ tGen }: { tGen: number }): JSX.Element {
   );
 }
 
-// ---- 8. the losses ------------------------------------------------------------------------------------------------------------
+// ---- 7. the losses ------------------------------------------------------------------------------------------------------------
 
 export function LossesFigure(): JSX.Element {
   const X = scale(0, 36, 126, 352), row = 24, kw = scale(0, REVERSIBLE_COLD, 12, 418), y0 = 58 + LOSSES.length * row;
@@ -247,4 +278,4 @@ export function LossesFigure(): JSX.Element {
   );
 }
 
-export const FIGURE_IDS = ["vapor-pressure", "machine", "salt", "heats", "exchanger", "loop", "walls", "losses"] as const;
+export const FIGURE_IDS = ["vapor-pressure", "machine", "salt", "exchanger", "loop", "walls", "losses"] as const;

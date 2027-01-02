@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-di-tert-butyl-1-methylpiperidine  (C14H29N, CAS 85237-78-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26DiTertButyl1Methylpiperidine;
+formula     C14H29N;
+CAS         85237-78-1;
+InChIKey    GWIVMGASCWOOFD-UHFFFAOYSA-N;
+MW          211.393;      // g/mol
+Tc          737.63;      // K
+Pc          17.669;      // bar
+omega       0.4276;      // -
+Tb          536.51;      // K
+HvapTb      46157.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-124.02 1.81464 -0.001266 3.479e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group CH3N; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group C; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-ditert-butyl-1-methyl-piperidine" "1-methyl-2,6-t-butylpiperidine" "2,6-ditert-butyl-1-methylpiperidine" "(2r,6s)-2,6-ditert-butyl-1-methylpiperidine" "piperidine,2,6-bis(1,1-dimethylethyl)-1-methyl-" "piperidine, 2,6-bis(1,1-dimethylethyl)-1-methyl-, cis-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242120.0;      // J/mol ideal-gas
+    s_298     546.89;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=212300.0"; }
+}

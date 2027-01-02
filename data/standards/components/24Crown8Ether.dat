@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7,10,13,16,19,22-octaoxacyclotetracosane  (C16H32O8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        24Crown8Ether;
+formula     C16H32O8;
+CAS         33089-37-1;
+InChIKey    BGYBONWLWSMGNV-UHFFFAOYSA-N;
+MW          352.424;      // g/mol
+Tc          980.07;      // K
+Pc          21.877;      // bar
+omega       0.8179;      // -
+Tb          742.13;      // K
+HvapTb      60835.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6178658  2261.4324  -116.068);
+    Trange        (300.0  762.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1547.8868 -1.2632533 0.0003784172);
+    Trange        (300.0  742.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1904619  0.00121624  0);
+    Trange        (300.0  742.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -18.052744;
+        B     5138.5044;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  742.1;
+    }
+}
+surfaceTension
+{
+    A     0.070776726;
+    B     0;
+    Tc    1141.74;
+    n     1.75915;
+    Tmin  300.0;
+    Tmax  742.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-36.81 1.4756 -3.66e-05 -3.908e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1465790.0;      // J/mol ideal-gas
+    s_298     739.22;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 8; } { group FCH2O; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 8; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 16; } { group O_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10,13,16,19,22-octaoxacyclotetracosane" "24-crown-8;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-790760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

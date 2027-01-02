@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-DL-leucinamide  (C9H18N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylDLLeucinamide;
+formula     C9H18N2O2;
+InChIKey    GFQFFCFJVLJXRY-UHFFFAOYSA-N;
+MW          186.255;      // g/mol
+Tc          814.32;      // K
+Pc          27.297;      // bar
+omega       0.9797;      // -
+Tb          618.47;      // K
+HvapTb      54409.1;      // J/mol
+Tm          432.10;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7391225  1875.9679  -115.988);
+    Trange        (432.1  638.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1497.2694 -1.4147485 0.00047412622);
+    Trange        (432.1  618.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6753616  0.00088979  0);
+    Trange        (432.1  618.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2194568;
+        D     -0.00136716;
+        E     0;
+        Tmin  432.1;
+        Tmax  618.5;
+    }
+}
+surfaceTension
+{
+    A     0.053063602;
+    B     0;
+    Tc    951.49;
+    n     1.24659;
+    Tmin  432.1;
+    Tmax  618.5;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.jct.2013.12.016"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

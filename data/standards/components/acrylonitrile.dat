@@ -121,7 +121,10 @@ uniquac
 groups
 {
     unifac ( { group ACRY; count 1; } );   // derived from structure C=CC#N by bin/curate/unifac_groups.py
+    unifacDortmund ( { group acrylonitrile; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    NLHHRLWOUZZQLW-UHFFFAOYSA-N;
 
 provenance
 {

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Ethyl-5-(2-methylallyl)-2-thiobarbituric acid  (C10H14N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl52Methylallyl2ThiobarbituricAcid;
+formula     C10H14N2O2S;
+InChIKey    XMQICEWOKPEQRG-UHFFFAOYSA-N;
+MW          226.294;      // g/mol
+Tb          717.99;      // K
+HvapTb      73371.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1924196  2357.7606  -154.833);
+    Trange        (440.0  738.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1656.618 -1.6455839 0.00055828206);
+    Trange        (440.0  718.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6127016  0.00132906  0);
+    Trange        (440.0  718.0);
+}
+surfaceTension
+{
+    A     0.06607153;
+    B     0;
+    Tc    1104.60;
+    n     1.72056;
+    Tmin  440.0;
+    Tmax  718.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

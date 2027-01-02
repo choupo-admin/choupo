@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene-d1  (C6H5D, CAS 1120-89-4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneD1;
+formula     C6H5D;
+CAS         1120-89-4;
+InChIKey    UHOVQNZJYSORNB-MICDWDOJSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          79.12;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group ACH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "deuteriobenzene" "(2h)benzene" "benzene-d" "deutero benzene" "benzene-d >98.0 atom % d" "de185" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

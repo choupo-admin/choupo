@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-chloro-8-ethyl-5,6,7,8-tetrahydro-4-methyl-  (C9H13ClN4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Chloro8Ethyl5678Tetrahydro4Methyl;
+formula     C9H13ClN4;
+InChIKey    PITFRAJPMICVRD-UHFFFAOYSA-N;
+MW          212.681;      // g/mol
+Tc          904.64;      // K
+Pc          36.955;      // bar
+omega       0.7935;      // -
+Tb          657.07;      // K
+HvapTb      57163.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.872682  2162.1732  -97.9263);
+    Trange        (200.0  677.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1551.316 -1.5132551 0.00054316798);
+    Trange        (200.0  657.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5492491  0.0013302  0);
+    Trange        (200.0  657.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6076018;
+        D     -0.00064171;
+        E     0;
+        Tmin  200.0;
+        Tmax  657.1;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indazole, 3-amino-  (C7H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndazole3Amino;
+formula     C7H7N3;
+InChIKey    YDTDKKULPWTHRV-UHFFFAOYSA-N;
+MW          133.154;      // g/mol
+Tb          681.26;      // K
+HvapTb      73904.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4387566  2362.6616  -148.29);
+    Trange        (200.0  701.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1614661  0.00130435  0);
+    Trange        (200.0  681.3);
+}
+surfaceTension
+{
+    A     0.092646135;
+    B     0;
+    Tc    1048.09;
+    n     1.685;
+    Tmin  200.0;
+    Tmax  681.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   218636.5;      // J/mol ideal gas
+    s_298     323.278;      // J/(mol K) absolute
+    vaporisation { dH_298 71264.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1-methyl-4-methylamino-  (C6H10N4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino1Methyl4Methylamino;
+formula     C6H10N4;
+InChIKey    HBEJQDFRPKGLPU-UHFFFAOYSA-N;
+MW          138.174;      // g/mol
+Tb          707.55;      // K
+HvapTb      69155.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1109629  2335.6718  -138.598);
+    Trange        (200.0  727.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1680149  0.00146783  0);
+    Trange        (200.0  707.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.342581;
+        B     4273.6768;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  707.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-14.190829 0.61193914 -0.00036896639 7.5644854e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

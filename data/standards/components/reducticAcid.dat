@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Dihydroxy-2-cyclopenten-1-one  (C5H6O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        reducticAcid;
+formula     C5H6O3;
+CAS         80-72-8;
+InChIKey    CRTGSPPMTACQBL-UHFFFAOYSA-N;
+MW          114.100;      // g/mol
+Tc          769.70;      // K
+Pc          62.988;      // bar
+omega       1.3691;      // -
+Tb          577.74;      // K
+HvapTb      68117.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9284414  2273.3162  -115.937);
+    Trange        (490.0  597.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (6.0932135 0.43288681 -0.00028191283 6.9906817e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -473030.0;      // J/mol ideal-gas
+    s_298     315.97;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 2; } { group CH2CO; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group C=C; count 1; } { group c-CH2; count 1; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group dC_ring; count 2; } { group OH; count 2; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(oxidanyl)cyclopent-2-en-1-one" "2,3-dihydroxycyclopent-2-en-1-one" "2,3-dihydroxy-2-cyclopenten-1-one" "2-cyclopenten-1-one, 2,3-dihydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-350050.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

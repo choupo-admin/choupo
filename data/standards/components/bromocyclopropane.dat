@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromocyclopropane  (C3H5Br)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromocyclopropane;
+formula     C3H5Br;
+CAS         4333-56-6;
+InChIKey    LKXYJYDRLBPHRS-UHFFFAOYSA-N;
+MW          120.977;      // g/mol
+Tc          564.89;      // K
+Pc          58.539;      // bar
+omega       0.2465;      // -
+Tb          353.53;      // K
+HvapTb      32061.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1044476  1253.7403  -47.6435);
+    Trange        (200.0  373.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.3752322  0.00099525  0);
+    Trange        (200.0  353.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.384768;
+        B     935.89471;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  353.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7184902;
+        D     -0.00189279;
+        E     0;
+        Tmin  200.0;
+        Tmax  353.5;
+    }
+}
+surfaceTension
+{
+    A     0.092032133;
+    B     0;
+    Tc    564.89;
+    n     1.40229;
+    Tmin  200.0;
+    Tmax  353.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-8.5496856 0.33341393 -0.00025812739 8.4673494e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   59988.5;      // J/mol ideal gas
+    s_298     295.613;      // J/(mol K) absolute
+    vaporisation { dH_298 32970.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanylcyclopropane" "cyclopropyl bromide" "cyclopropane, bromo-" "cyclopropylbromide" "bromo-cyclopropan" "bromo-cyclopropane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

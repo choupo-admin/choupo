@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2-dihydroxy-4-(1-hydroxy-2-phenylamino)ethyl-  (C14H15NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dihydroxy41Hydroxy2PhenylaminoEthyl;
+formula     C14H15NO3;
+InChIKey    WUBIFCZYZZWABL-UHFFFAOYSA-N;
+MW          245.278;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2027.4972 -2.7703345 0.0013273351);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.13471283;
+    B     0;
+    Tc    1153.85;
+    n     2.98465;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

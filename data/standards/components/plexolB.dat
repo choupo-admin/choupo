@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-tert-butyl-2-(dimethylaminomethyl)-  (C13H21NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        plexolB;
+formula     C13H21NO;
+CAS         97-43-8;
+InChIKey    AOLMGCHTFOOEDQ-UHFFFAOYSA-N;
+MW          207.317;      // g/mol
+Tc          738.52;      // K
+Pc          25.405;      // bar
+omega       0.7243;      // -
+Tb          546.15;      // K
+HvapTb      57458.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.701269  2191.2735  -79.4816);
+    Trange        (200.0  566.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1224.2893 -0.99009544 0.00031574207);
+    Trange        (200.0  546.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5926301  0.00143448  0);
+    Trange        (200.0  546.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -15.640948;
+        B     3452.0269;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  546.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7917128;
+        D     -0.00063316;
+        E     0;
+        Tmin  200.0;
+        Tmax  546.2;
+    }
+}
+surfaceTension
+{
+    A     0.049259255;
+    B     0;
+    Tc    840.23;
+    n     1.08153;
+    Tmin  200.0;
+    Tmax  546.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-72.619 1.5048 -0.00118832 3.865e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -205120.0;      // J/mol ideal-gas
+    s_298     553.46;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-tert-butyl-2-[(dimethylamino)methyl]phenol" "o-cresol, 4-tert-butyl-" "a-(dimethylamino)-" "2-((dimethylamino)methyl)-4-(1,1-dimethylethyl)phenol" "phenol, 2-((dimethylamino)methyl)-4-(1,1-dimethylethyl)-" "phenol, 2-[(dimethylamino)methyl]-4-(1,1-dimethylethyl)-" "2-[(dimethylamino)methyl]-4-(1,1-dimethylethyl)phenol" "4-tert-butyl-2-(dimethylaminomethyl)phenol" "o-cresol, 4-tert-butyl-.alpha.-(dimethylamino)-" "o-cresol, 4-tert-butyl-alpha-(dimethylamino)- (8ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=120360.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

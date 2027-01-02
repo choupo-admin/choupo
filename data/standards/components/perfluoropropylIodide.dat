@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,3,3,3-heptafluoro-1-iodopropane  (C3F7I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoropropylIodide;
+formula     C3F7I;
+CAS         754-34-7;
+InChIKey    XTGYEAXBNRVNQU-UHFFFAOYSA-N;
+MW          295.9263;      // g/mol
+Tc          467.20;      // K
+Pc          31.350;      // bar
+omega       0.3142;      // -
+Tb          314.89;      // K
+HvapTb      28306.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9912192  1065.2349  -47.6118);
+    Trange        (210.0  334.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8757352  0.00197909  0);
+    Trange        (210.0  314.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.028963;
+        B     1065.2498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  314.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.7423072;
+        D     -0.00381139;
+        E     0;
+        Tmin  210.0;
+        Tmax  314.9;
+    }
+}
+surfaceTension
+{
+    A     0.36004337;
+    B     0;
+    Tc    484.44;
+    n     3.56238;
+    Tmin  210.0;
+    Tmax  314.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (0.030902318 0.7185963 -0.00083060477 3.3772475e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1449243.0;      // J/mol ideal gas
+    s_298     446.638;      // J/(mol K) absolute
+    vaporisation { dH_298 30499.0; }
+}
+groups
+{
+    unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 3; } { group F; count 7; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3-heptakis(fluoranyl)-3-iodanyl-propane" "heptafluoro-1-iodopropane" "heptafluoropropyl iodide" "1-iodoperfluoropropane" "1-iodoheptafluoropropane" "1,1,1,2,2,3,3-heptafluoro-3-iodopropane" "propane, heptafluoro-1-iodo-" "iodoheptafluoropropane" "1-perfluoropropyl iodide" "propane, heptafluoroiodo-" "n-heptafluoropropyl iodide" "propane, 1,1,1,2,2,3,3-heptafluoro-3-iodo-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

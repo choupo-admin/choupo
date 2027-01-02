@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazaindene  (C6H5N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazaindene;
+formula     C6H5N3;
+InChIKey    KDOPAZIWBAHVJB-UHFFFAOYSA-N;
+MW          119.127;      // g/mol
+Tc          938.89;      // K
+Pc          63.796;      // bar
+omega       0.5061;      // -
+Tb          623.28;      // K
+HvapTb      61619.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3178291  2244.2774  -102.819);
+    Trange        (200.0  643.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9374065  0.00155802  0);
+    Trange        (200.0  623.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.477711;
+        B     3263.8286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.3;
+    }
+}
+surfaceTension
+{
+    A     0.085478452;
+    B     0;
+    Tc    958.89;
+    n     1.42572;
+    Tmin  200.0;
+    Tmax  623.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

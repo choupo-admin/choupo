@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-4-piperidinol  (C6H13NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl4Piperidinol;
+formula     C6H13NO;
+CAS         106-52-5;
+InChIKey    BAUWRHPMUVYFOD-UHFFFAOYSA-N;
+MW          115.176;      // g/mol
+Tc          638.04;      // K
+Pc          43.056;      // bar
+omega       0.7240;      // -
+Tb          453.68;      // K
+HvapTb      48308.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6649606  1770.7227  -73.6329);
+    Trange        (310.0  473.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1232.2589 -1.0007139 0.0003192763);
+    Trange        (310.0  453.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8010985  0.00230803  0);
+    Trange        (310.0  453.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5433598;
+        D     -0.00121226;
+        E     0;
+        Tmin  310.0;
+        Tmax  453.7;
+    }
+}
+surfaceTension
+{
+    A     0.05063449;
+    B     0;
+    Tc    697.97;
+    n     0.851613;
+    Tmin  310.0;
+    Tmax  453.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-13.460723 0.67648719 -0.00040031417 8.9397963e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191390.0;      // J/mol ideal-gas
+    s_298     406.26;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-methylpiperidin-4-ol" "4-hydroxy-n-methylpiperidine" "4-hydroxy-1-methylpiperidine" "n-methyl-4-piperidinol" "1-methyl-4-hydroxypiperidine" "n-methyl-4-hydroxypiperidine" "4-piperidinol, 1-methyl-" "n-methylpiperidol" "n-methyl-4-hydroxy piperidine" "1-methyl-4-hydroxy piperidine" "4-hydroxy-1-methyl piperidine" "4-hydroxy-1-methyl-piperidine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=10150.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-2,6-di-tert-pentylphenol  (C17H28O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26DiTertAmyl4Cresol;
+formula     C17H28O;
+CAS         56103-67-4;
+InChIKey    SOASHAVJCWKTKL-UHFFFAOYSA-N;
+MW          248.410;      // g/mol
+Tc          740.36;      // K
+Pc          17.924;      // bar
+omega       0.7404;      // -
+Tb          563.85;      // K
+HvapTb      57768.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.551602  2177.301  -84.8846);
+    Trange        (200.0  583.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1148.2056 -0.81163538 0.00023087552);
+    Trange        (200.0  563.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8642949  0.00112637  0);
+    Trange        (200.0  563.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9096484;
+        D     -0.00040318;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.8;
+    }
+}
+surfaceTension
+{
+    A     0.043047876;
+    B     0;
+    Tc    867.45;
+    n     0.98317;
+    Tmin  200.0;
+    Tmax  563.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -345702.0;      // J/mol ideal gas
+    s_298     703.525;      // J/(mol K) absolute
+    vaporisation { dH_298 84669.0; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-75.738 1.82724 -0.00139808 4.437e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group CH2; count 2; } { group C; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-2,6-bis(2-methylbutan-2-yl)phenol" "2,6-di-tert-amyl-p-cresol" "phenol, 2,6-bis(1,1-dimethylpropyl)-4-methyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

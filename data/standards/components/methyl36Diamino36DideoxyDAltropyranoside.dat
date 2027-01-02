@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3,6-diamino-3,6-dideoxy-α-D-altropyranoside  (C7H16N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        methyl36Diamino36DideoxyDAltropyranoside;
+formula     C7H16N2O4;
+InChIKey    KIBVVPMJDCDHMT-OVHBTUCOSA-N;
+MW          192.215;      // g/mol
+surfaceTension
+{
+    A     0.12937902;
+    B     0;
+    Tc    1153.85;
+    n     2.67912;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ecgonine  (C9H15NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ecgonine;
+formula     C9H15NO3;
+CAS         481-37-8;
+InChIKey    PHMBVCPLDPDESM-FKSUSPILSA-N;
+MW          185.223;      // g/mol
+Tc          800.89;      // K
+Pc          35.263;      // bar
+omega       1.2602;      // -
+Tb          615.58;      // K
+HvapTb      62354.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3210328  2166.6226  -113.506);
+    Trange        (200.0  635.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1494.4118 -1.1005662 0.00031977873);
+    Trange        (200.0  615.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5373568  0.00099627  0);
+    Trange        (200.0  615.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6021616;
+        D     -0.00063177;
+        E     0;
+        Tmin  200.0;
+        Tmax  615.6;
+    }
+}
+surfaceTension
+{
+    A     0.059964584;
+    B     0;
+    Tc    947.05;
+    n     1.11934;
+    Tmin  200.0;
+    Tmax  615.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-5.2671745 0.85470088 -0.00050862752 1.1012661e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -565300.0;      // J/mol ideal-gas
+    s_298     381.34;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 4; } { group OH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group COOH; count 1; } { group c-CH2; count 3; } { group c-CH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 4; } { group OH; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1s,3s,4r,5r)-8-methyl-3-oxidanyl-8-azabicyclo[3.2.1]octane-4-carboxylic acid" "(-)-ecgonine" "1-ecgonine" "3beta-hydroxy-2beta-tropanecarboxylic acid" "cocaine precusor in coca leaves" "ekgonin" "l-ecgonine" "1alphah,5alphah-tropane-2beta-carboxylic acid, 3-beta-hydroxy-" "8-azabicyclo[3.2.1]octane-2-carboxylic acid, 3-hydroxy-8-methyl-,(exo,exo)-" "(1s,3s,4r,5r)-3-hydroxy-8-methyl-8-azabicyclo[3.2.1]octane-4-carboxylic acid" "8-azabicyclo(3.2.1)octane-2-carboxylic acid, 3-hydroxy-8-methyl-, (1r,2r,3s,5s)-" "8-azabicyclo(3.2.1)octane-2-carboxylic acid, 3-hydroxy-8-methyl-, (1r-(exo,exo))-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-251070.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

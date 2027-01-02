@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[k]phenanthridine, 6-amino-  (C17H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzoKPhenanthridine6Amino;
+formula     C17H12N2;
+InChIKey    AHBAMRFFVNHHAS-UHFFFAOYSA-N;
+MW          244.297;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7999134  0.00075415  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.10471879;
+    B     0;
+    Tc    1153.85;
+    n     2.60892;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   351410.5;      // J/mol ideal gas
+    s_298     465.426;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

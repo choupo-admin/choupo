@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butanol, 4-(6-purinyl)amino-2-methyl-  (C10H15N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Butanol46PurinylAmino2Methyl;
+formula     C10H15N5O;
+InChIKey    BYBQVYKESCJUMW-UHFFFAOYSA-N;
+MW          221.264;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.631696 1.0944648 -0.00065589538 1.326913e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

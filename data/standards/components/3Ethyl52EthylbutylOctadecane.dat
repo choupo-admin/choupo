@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-ethyl-5-(2-ethylbutyl)octadecane  (C26H54)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Ethyl52EthylbutylOctadecane;
+formula     C26H54;
+CAS         55282-12-7;
+InChIKey    MFLJAIATZVGFPM-UHFFFAOYSA-N;
+MW          366.718;      // g/mol
+Tc          815.58;      // K
+Pc          7.344;      // bar
+omega       0.6812;      // -
+Tb          665.75;      // K
+HvapTb      68063.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0331026  2022.1167  -163.662);
+    Trange        (200.0  685.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1072.6979 -0.92733432 0.00030236707);
+    Trange        (200.0  665.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.3198767  0.00116406  0);
+    Trange        (200.0  665.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.029544;
+        B     2933.3259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  665.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6011378;
+        D     -0.00100341;
+        E     0;
+        Tmin  200.0;
+        Tmax  665.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-111.99582 2.8790124 -0.0017637541 4.3259912e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -590549.5;      // J/mol ideal gas
+    s_298     1138.658;      // J/(mol K) absolute
+    vaporisation { dH_298 115737.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 18; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 18; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 18; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethyl-5-(2'-ethylbutyl)octadecane" "octadecane, 3-ethyl-5-(2-ethylbutyl)-" "octadecane,3-ethyl-5-(2-ethylbutyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl ethyl sulfide  (C6H14S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butylEthylSulfide;
+formula     C6H14S;
+CAS         638-46-0;
+InChIKey    XJIRSLHMKBUGMR-UHFFFAOYSA-N;
+MW          118.238;      // g/mol
+Tc          609.06;      // K
+Pc          31.668;      // bar
+omega       0.3704;      // -
+Tb          415.54;      // K
+HvapTb      37566.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0622372  1448.0489  -58.5738);
+    Trange        (200.0  435.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1171.1614 -1.2729595 0.000535154);
+    Trange        (200.0  415.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0111441  0.00141881  0);
+    Trange        (200.0  415.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.0481;
+        B     1118.4207;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4790572;
+        D     -0.00184619;
+        E     0;
+        Tmin  200.0;
+        Tmax  415.5;
+    }
+}
+surfaceTension
+{
+    A     0.069478992;
+    B     0;
+    Tc    639.30;
+    n     1.52424;
+    Tmin  200.0;
+    Tmax  415.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (17.034 0.56823 -0.0002624 3.26e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -125300.0;      // J/mol ideal-gas
+    s_298     451.11;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethylsulfanylbutane" "butane, 1-(ethylthio)-" "sulfide, butyl ethyl" "ethylthiobutane" "ethyl butyl sulfide" "3-thiaheptane" "ethyl butyl sulphide" "2-(ethylthio)butane" "n-butyl ethyl sulfide" "ethyl butylsulfide" "ethyl isoamylsulfide" "xjirslhmkbugmr-uhfffaoysa-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=32760.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

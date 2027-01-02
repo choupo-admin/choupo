@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromochlorofluoromethane  (CHBrClF)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bromochlorofluoromethane;
+formula     CHBrClF;
+CAS         593-98-6;
+InChIKey    YNKZSBSRKWVMEZ-UHFFFAOYSA-N;
+MW          147.371;      // g/mol
+Tc          491.03;      // K
+Pc          57.479;      // bar
+omega       0.2680;      // -
+Tb          309.78;      // K
+HvapTb      27764.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1538334  1138.6034  -35.2928);
+    Trange        (200.0  329.8);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2791.1312 -3.5469185 0.0017557933);
+    Trange        (200.0  309.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.266423;
+        B     833.86243;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  309.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6282222;
+        D     -0.00243449;
+        E     0;
+        Tmin  200.0;
+        Tmax  309.8;
+    }
+}
+surfaceTension
+{
+    A     0.13599358;
+    B     0;
+    Tc    491.03;
+    n     1.91567;
+    Tmin  200.0;
+    Tmax  309.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (24.426756 0.18620532 -0.00021697683 9.213629e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254770.0;      // J/mol ideal-gas
+    s_298     301.59;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 1; } { group HCClF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group F; count 1; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bromanyl-chloranyl-fluoranyl-methane" "methane, bromochlorofluoro-" "methane, bromochlorofluoro-, (s)-" "bromo-chloro-fluoromethane" "agn-pc-03zyrm" "r 21b1" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-237320.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

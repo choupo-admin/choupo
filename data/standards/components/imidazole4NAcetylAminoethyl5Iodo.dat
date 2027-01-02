@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(N-acetyl)aminoethyl-5-iodo-  (C7H10IN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4NAcetylAminoethyl5Iodo;
+formula     C7H10IN3O;
+InChIKey    CFSQXBULUYYFHE-UHFFFAOYSA-N;
+MW          279.081;      // g/mol
+Tc          1011.69;      // K
+Pc          41.356;      // bar
+omega       0.8675;      // -
+Tb          736.51;      // K
+HvapTb      64874.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7317022  2222.3945  -140.057);
+    Trange        (200.0  756.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.1182657 0.76601608 -0.0004887889 1.1208634e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

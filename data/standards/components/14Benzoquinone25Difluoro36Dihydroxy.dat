@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2,5-difluoro-3,6-dihydroxy-  (C6H2F2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone25Difluoro36Dihydroxy;
+formula     C6H2F2O4;
+InChIKey    HSBQYDCVAYTMFR-UHFFFAOYSA-N;
+MW          176.074;      // g/mol
+Tc          741.52;      // K
+Pc          52.510;      // bar
+omega       1.6667;      // -
+Tb          576.58;      // K
+HvapTb      58574.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3170599  2019.6907  -108.121);
+    Trange        (200.0  596.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Glycolylneuraminic acid  (C11H19NO10)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nGlycolylneuraminicAcid;
+formula     C11H19NO10;
+InChIKey    FDJKUWYYUZCUJX-PGIATKPXSA-N;
+MW          325.270;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3556.7678 -6.6739832 0.0037246572);
+    Trange        (460.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (85.111373 1.0591982 -0.00044267534 3.8710974e-09);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

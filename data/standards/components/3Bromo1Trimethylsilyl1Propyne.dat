@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-1-(trimethylsilyl)-1-propyne  (C6H11BrSi, CAS 38002-45-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo1Trimethylsilyl1Propyne;
+formula     C6H11BrSi;
+CAS         38002-45-8;
+InChIKey    GAPRPFRDVCCCHR-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          191.143;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group Br; count 1; } { group C_C; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group tC; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-bromanylprop-1-ynyl(trimethyl)silane" "3-(trimethylsilyl)propargyl bromide" "3-bromoprop-1-ynyl(trimethyl)silane" "(3-bromoprop-1-yn-1-yl)trimethylsilane" "silane, (3-bromo-1-propynyl)trimethyl-" "(3-bromo-1-propynyl)trimethylsilane" "(3-bromoprop-1-yn-1-yl)(trimethyl)silane" "3-(trimethylsilyl)propargyl bromide; 3-bromo-1-(trimethylsilyl)-1-propyne" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

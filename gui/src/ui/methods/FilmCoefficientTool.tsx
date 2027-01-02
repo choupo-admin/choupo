@@ -43,20 +43,21 @@ import { Box, Group, SegmentedControl, Stack, Table, Text, Title } from "@mantin
 
 import {
   BOILING, BUNDLE, CEILING, CONDENSING, FIRST, GAS_ASKED, GAS_FLOWS, HALVED, LAST, LAWS, NITROGEN, ROOM, SHELL, TEXTBOOK, TUBE, WALLS, WALL_K, WATERS, WATER_ASKED, WATER_FLOWS, WIRE_PEAK,
-  analogy, at, big, celsius, coat, cooler, f, g, kIn, layerIn, power, ruleRadius, shares, sig, sublayer, type Run,
+  AREA_IN, AREA_OUT, GAS_PER_KELVIN, TEN_KW, TUBE_LENGTH, analogy, at, big, celsius, coat, cooler, f, falls, g, kIn, layerIn, power, ruleRadius, shares, sig, slope, sublayer, whole, type Run,
 } from "./filmCoefficientFacts.js";
-import { DoubtFigure, FilmsFigure, LayersFigure, LeverFigure, PhaseFigure, PriceFigure, RoomFigure, SharesFigure } from "./FilmCoefficientFigures.js";
+import { DoubtFigure, FilmsFigure, LayersFigure, LeverFigure, PhaseFigure, PriceFigure, RoomFigure, SharesFigure, TubeFigure } from "./FilmCoefficientFigures.js";
 import { DOUBT, FILM_LIMITS, FILM_OPENING, FILM_QUIZ, FILM_STEPS, FILM_TITLE, GAS_DOUBT } from "./filmCoefficientLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+const FINGER = { label: { minHeight: 40, display: "flex", alignItems: "center", justifyContent: "center" } } as const, FOLD = { cursor: "pointer", minHeight: 40, lineHeight: "40px" } as const;
 const COOLER = "steady/heat/heatExchanger06_gas_cooler_in_tubes", EXCHANGER = "steady/heat/heatExchanger02_geometry_U";
 const runMark = (note: string, c = COOLER): JSX.Element => <OriginMark of="engine" run={{ mode: "recorded", case: c, commit: "stored results" }} note={note} />;
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} />;
 const refMark = (note: string): JSX.Element => <OriginMark of="reference" note={note} />;
-const BOTH = "the two exchangers as shipped", micro = (m: number): string => sig(1e6 * m, 3), pct = (v: number, d = 1): string => `${v >= 0 ? "+" : "−"}${f(Math.abs(100 * v), d)} %`;
-const MM = 1000 * BUNDLE.Di, STEEL: Record<string, string> = { aluminium: "aluminum", carbonSteel: "carbon steel, as shipped", SS304: "stainless steel" };
+const BOTH = "the two exchangers in their original cases", micro = (m: number): string => sig(1e6 * m, 3), pct = (v: number, d = 1): string => `${v >= 0 ? "+" : "−"}${f(Math.abs(100 * v), d)} %`;
+const MM = 1000 * BUNDLE.Di, STEEL: Record<string, string> = { aluminium: "aluminum", carbonSteel: "carbon steel, original case", SS304: "stainless steel" };
 
 function Card({ id, title, marks, children }: { id: string; title: string; marks: React.ReactNode; children: React.ReactNode }): JSX.Element {
   return (
@@ -84,7 +85,7 @@ const FlowChoice = ({ gas, water, setGas, setWater }: Flows): JSX.Element => (
     {([["nitrogen in the tubes, kmol/h", gas, setGas, GAS_FLOWS], ["water outside, kmol/h", water, setWater, WATER_FLOWS]] as const).map(([name, v, set, data]) => (
       <Box key={name}>
         <Text size="xs" c="dimmed">{name}</Text>
-        <Box style={{ overflowX: "auto", maxWidth: "100%" }}><SegmentedControl size="xs" aria-label={name} value={v} data={[...data]} onChange={set} /></Box>
+        <Box style={{ overflowX: "auto", maxWidth: "100%" }}><SegmentedControl size="xs" styles={FINGER} aria-label={name} value={v} data={[...data]} onChange={set} /></Box>
       </Box>
     ))}
   </Group>
@@ -94,14 +95,18 @@ const FlowChoice = ({ gas, water, setGas, setWater }: Flows): JSX.Element => (
 
 function SharesCard(c: Flows): JSX.Element {
   const w = WATERS, n = NITROGEN, r = cooler(c.gas, c.water), s = shares(r), flooded = cooler(GAS_ASKED, "6000"), fast = cooler("200"), e4 = (v: number): string => sig(1e4 * v, 3);
+  const R = whole(n), sum = R[0] + R[1] + R[2], d = falls(n), k5 = (v: number): string => f(1e5 * v, 2);
   return (
-    <Card id="shares" title="Example 1. Three resistances in a row" marks={<>{runMark("sixteen pairs of flows of the gas cooler")}{runMark("water in the tubes and around them, as shipped", EXCHANGER)}{pageMark("shares of the sum")}</>}>
+    <Card id="shares" title="Example 1. Three resistances in a row" marks={<>{runMark("sixteen pairs of flows of the gas cooler")}{runMark("water in the tubes and around them, original case", EXCHANGER)}{pageMark("resistances over the outer surface of the tubes; heat times resistance; shares of the sum")}</>}>
+      <Text size="sm">The original case of the gas cooler has nitrogen at {GAS_ASKED} and water at {WATER_ASKED} kmol/h.  The controls change these two flows.</Text>
       <FlowChoice {...c} />
+      <TubeFigure gas={c.gas} water={c.water} />
+      <Text size="sm">At the chosen flows {f(r.Q, 1)} kW cross the tubes, U is {f(r.U, 0)} W/(m² K), and the gas film holds {f(100 * s[0], 1)} % of the resistance.</Text>
+      <Text size="sm">Now the original case by hand.  All the tubes together are {BUNDLE.tubes} × {BUNDLE.gasLength} = {f(TUBE_LENGTH, 0)} m long, with {f(AREA_IN, 2)} m² inside and {f(AREA_OUT, 2)} m² outside.  The gas film has 1/({f(n.hi, 1)} × {f(AREA_IN, 2)}) = {k5(R[0])}·10⁻⁵ K/W, the wall ln(19/16)/(2π × {f(WALL_K.carbonSteel!, 0)} × {f(TUBE_LENGTH, 0)}) = {k5(R[1])}·10⁻⁵, and the water film 1/({f(n.ho, 0)} × {f(AREA_OUT, 2)}) = {k5(R[2])}·10⁻⁵.  The sum is {k5(sum)}·10⁻⁵ K/W.</Text>
+      <Text size="sm">With {f(n.Q, 1)} kW the falls are {f(d[0], 1)} K in the gas, {f(d[1], 1)} K in the wall and {f(d[2], 1)} K in the water.  And U is 1/({f(AREA_OUT, 2)} × {k5(sum)}·10⁻⁵) = {f(1 / (AREA_OUT * sum), 0)} W/(m² K), the value of the run.</Text>
       <SharesFigure gas={c.gas} water={c.water} />
-      <Text size="sm">The chosen pair, nitrogen at {c.gas} and water at {c.water} kmol/h, gives {f(r.U, 0)} W/(m² K).  The gas film holds {f(100 * s[0], 1)} % of the resistance.</Text>
-      <Grid id="shares" head={["as shipped", "h inside, W/(m² K)", "h outside, W/(m² K)", "R inside, 10⁻⁴ m² K/W", "R wall, 10⁻⁴", "R outside, 10⁻⁴", "sum, 10⁻⁴", "U, W/(m² K)"]}
+      <Grid id="shares" head={["original case", "h inside, W/(m² K)", "h outside, W/(m² K)", "for 1 m² outside: inside film, 10⁻⁴ m² K/W", "wall, 10⁻⁴", "outside film, 10⁻⁴", "sum, 10⁻⁴", "U, W/(m² K)"]}
         rows={([["water with water", w], ["nitrogen with water", n]] as const).map(([name, q]) => [name, big(q.hi), big(q.ho), e4(q.Ri), e4(q.Rw), e4(q.Ro), e4(q.Ri + q.Rw + q.Ro), big(q.U)])} />
-      <Text size="sm">Follow the nitrogen row by hand.  Inside: 0.019/(0.016 × {f(n.hi, 1)}) = {g(n.Ri, 4)} m² K/W.  Outside: 1/{f(n.ho, 0)} = {g(n.Ro, 4)}.  The wall adds {g(n.Rw, 3)}.  The sum is {g(n.Ri + n.Ro + n.Rw, 4)}, and its reciprocal {f(1 / (n.Ri + n.Ro + n.Rw), 1)} W/(m² K).</Text>
       <Text size="sm">Now the two changes of the opening question.  Four times the water lifts the outside coefficient from {big(n.ho)} to {big(flooded.ho)} and the overall one from {f(n.U, 1)} to {f(flooded.U, 1)}, a gain of {f(100 * (flooded.U / n.U - 1), 1)} %.  Twice the nitrogen gives {f(fast.U, 1)}, a gain of {f(100 * (fast.U / n.U - 1), 0)} %.</Text>
     </Card>
   );
@@ -136,7 +141,7 @@ function PoorCard(): JSX.Element {
 
 function PriceCard(c: Flows): JSX.Element {
   const n = NITROGEN, n2 = cooler("200"), w = WATERS, turns = (r: Run, L: number): number => 1 / (1 + (r.fF * L) / BUNDLE.Di);
-  const rows = ([["nitrogen, as shipped", n], ["nitrogen, twice the flow", n2], ["water, as shipped", w], ["water, twice the flow", TUBE["2"]!]] as const);
+  const rows = ([["nitrogen, original case", n], ["nitrogen, twice the flow", n2], ["water, original case", w], ["water, twice the flow", TUBE["2"]!]] as const);
   const a = analogy(w), b = analogy(n);
   return (
     <Card id="price" title="Example 4. What twice the flow buys and costs" marks={<>{runMark("tube-side coefficient, pressure drop and heat")}{runMark("the water exchanger at four tube flows", EXCHANGER)}{pageMark("pressure drop × volume flow; slopes; f/8 and Nu/(Re Pr^(1/3))")}</>}>
@@ -154,7 +159,7 @@ function PriceCard(c: Flows): JSX.Element {
 function LeverCard(c: Flows): JSX.Element {
   const w = WALLS.water, n = WALLS.gas, steps = ["aluminium", "carbonSteel", "SS304"] as const;
   return (
-    <Card id="lever" title="Example 5. Which change is felt?" marks={<>{runMark("one flow changed, or the material of the tubes")}{runMark("one flow changed, or the material of the tubes", EXCHANGER)}{pageMark("ratios to the shipped case")}</>}>
+    <Card id="lever" title="Example 5. Which change is felt?" marks={<>{runMark("one flow changed, or the material of the tubes")}{runMark("one flow changed, or the material of the tubes", EXCHANGER)}{pageMark("ratios to the original case")}</>}>
       <FlowChoice {...c} />
       <LeverFigure gas={c.gas} water={c.water} />
       <Text size="sm">Twice the flow in the tubes brings {pct(TUBE["2"]!.U / WATERS.U - 1, 0)} in the water exchanger, and twice the flow around them {pct(SHELL["2"]!.U / WATERS.U - 1, 0)}.  In the gas cooler the same two changes bring {pct(cooler("200").U / NITROGEN.U - 1, 0)} and {pct(cooler(GAS_ASKED, "3000").U / NITROGEN.U - 1, 1)}.</Text>
@@ -241,13 +246,16 @@ function Problems(): JSX.Element {
       a: <>With warmer water the difference between steam and wall shrinks from {f(c0.dT, 1)} to {f(c1.dT, 2)} K.  Less steam condenses, the liquid film gets thinner and the coefficient rises.  The rule gives ({f(c0.dT, 1)}/{f(c1.dT, 2)})¹ᐟ⁴ = {f((c0.dT / c1.dT) ** 0.25, 2)} and the runs {f(c1.h / c0.h, 2)}.  The flux is the coefficient times the difference: {f((c0.h * c0.dT) / 1000, 0)} kW/m² before and {f((c1.h * c1.dT) / 1000, 0)} after.  The difference falls more than the coefficient rises, and the heat goes from {f(c0.Q, 0)} to {f(c1.Q, 0)} kW.</> },
     { id: "p4", q: `A heating wire of ${f(1000 * i.wireD, 0)} mm is held ${f(i.Tsurface - i.Troom, 0)} K above the room.  Bare, it has ${f(coat("wire", 0).hc + coat("wire", 0).hr, 1)} W/(m² K) outside, convection and radiation together.  A coat of 4 mm of rubber (k = ${i.kRubber} W/(m K)) brings this down to ${f(c4.hc + c4.hr, 1)}.  What does one meter lose before and after?  Why does the same coat save heat on the pipe of ${f(1000 * i.pipeD, 0)} mm?`,
       a: <>Bare, the resistance of one meter is 1/({f(coat("wire", 0).hc + coat("wire", 0).hr, 1)} × π × {i.wireD}) = {f(rBare, 2)} K m/W, and the loss {f(100 / rBare, 1)} W.  With the coat the wire is {f(1000 * D4, 0)} mm wide.  The rubber has ln(9)/(2π × {i.kRubber}) = {f(rCoat, 2)} and the outside 1/({f(c4.hc + c4.hr, 1)} × π × {f(D4, 3)}) = {f(rOut, 2)} K m/W.  Together they are {f(rCoat + rOut, 2)}, and the loss is {f(100 / (rCoat + rOut), 0)} W, about twice as much.  The critical radius {i.kRubber}/{f(c4.hc + c4.hr, 1)} is {f((1000 * i.kRubber) / (c4.hc + c4.hr), 0)} mm.  The wire begins far inside it.  The pipe begins at {f(500 * i.pipeD, 0)} mm, beyond it, and there a coat only adds resistance.</> },
+    { id: "p5", q: `At its original flows the gas cooler needs ${f(TEN_KW.before, 0)} kW to push its gas through the tubes.  Another 10 kW of pumping power can be had, for the water or for the gas.  Where should it go, what would it bring, and which data does a decision still need?`,
+      a: <><b>What the runs decide.</b>  To the gas.  Even a water film without any resistance would lift U only from {f(NITROGEN.U, 0)} to {f(TEN_KW.noWater, 0)} W/(m² K), by {f(100 * (TEN_KW.noWater / NITROGEN.U - 1), 0)} %, whatever its pump gets.<br /><b>What needs assumptions.</b>  Assume that all of the 10 kW reach the gas, that its flow may grow, and that the slopes between the original flow and twice that flow hold.  The power goes from {f(TEN_KW.before, 1)} to {f(TEN_KW.before + 10, 1)} kW with the slope {f(slope(1, 2, power(NITROGEN), power(cooler("200"))), 2)}, so the flow grows {f(TEN_KW.flow, 2)} times and the gas film {f(TEN_KW.film, 2)} times.  U becomes {f(TEN_KW.U, 0)} W/(m² K), a gain of {f(100 * (TEN_KW.U / NITROGEN.U - 1), 0)} %.  The heat rises by {f(NITROGEN.Q * (TEN_KW.heat - 1), 0)} kW, for 10 kW of power: a poor bargain.<br />If the process fixes the gas flow, the power can only buy velocity in another bundle, with more passes or narrower tubes.  The gas leaves at {f(NITROGEN.Tout, 0)} K now and the water enters at 300 K.  Two runs show that the gas gives up {f(GAS_PER_KELVIN, 2)} kW for each kelvin, so at most {f(GAS_PER_KELVIN, 2)} × {f(NITROGEN.Tout - 300, 0)} = {f(GAS_PER_KELVIN * (NITROGEN.Tout - 300), 0)} kW more can be had.<br /><b>What is still needed.</b>  The efficiency of the fan, the pressure drop that the process allows, whether the gas flow is free, and the price of power against the value of the heat.</> },
   ];
   return (
-    <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("the gas cooler at half flow with four changes, the water exchanger and the condenser")}{pageMark("each solution shows its working; the last one by hand calculation")}</>}>
+    <Card id="problems" title="Five problems, each with its solution" marks={<>{runMark("the gas cooler at half flow with four changes, the water exchanger and the condenser")}{pageMark("each solution shows its working; the fourth by hand calculation")}</>}>
       {list.map((p, k) => (
         <Box key={p.id} data-problem={p.id}>
+          {p.id === "p5" && <Title order={6} mt="xs">A last problem, with no formula given</Title>}
           <Text size="sm"><b>{k + 1}.</b> {p.q}</Text>
-          <details><summary style={{ cursor: "pointer" }}><Text span size="sm">Worked solution</Text></summary><Text size="sm" mt={4}>{p.a}</Text></details>
+          <details><summary style={FOLD}><Text span size="sm">Worked solution</Text></summary><Text size="sm" mt={4}>{p.a}</Text></details>
         </Box>
       ))}
     </Card>

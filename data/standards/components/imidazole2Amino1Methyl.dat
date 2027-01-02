@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-amino-1-methyl-  (C4H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Amino1Methyl;
+formula     C4H7N3;
+InChIKey    NQCJWEXYVVFKBT-UHFFFAOYSA-N;
+MW          97.121;      // g/mol
+Tb          669.83;      // K
+HvapTb      73940.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.5434681  2392.1178  -142.675);
+    Trange        (200.0  689.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7759789  0.00165147  0);
+    Trange        (200.0  669.8);
+}
+surfaceTension
+{
+    A     0.098744508;
+    B     0;
+    Tc    1030.51;
+    n     1.77531;
+    Tmin  200.0;
+    Tmax  669.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

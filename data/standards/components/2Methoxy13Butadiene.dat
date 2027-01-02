@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methoxy-1,3-butadiene  (C5H8O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy13Butadiene;
+formula     C5H8O;
+CAS         3588-30-5;
+InChIKey    LYGKSUOGJYYSOI-UHFFFAOYSA-N;
+MW          84.118;      // g/mol
+Tc          516.50;      // K
+Pc          37.823;      // bar
+omega       0.2595;      // -
+Tb          337.41;      // K
+HvapTb      31279.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1302538  1185.377  -50.0134);
+    Trange        (200.0  357.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1297.0362 -1.9519415 0.0010922734);
+    Trange        (200.0  337.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6812057  0.00148013  0);
+    Trange        (200.0  337.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.027313;
+        B     879.40369;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.187795;
+        D     -0.0028377;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.4;
+    }
+}
+surfaceTension
+{
+    A     0.10552067;
+    B     0;
+    Tc    519.09;
+    n     1.8364;
+    Tmin  200.0;
+    Tmax  337.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-19.006592 0.56579025 -0.00038909555 1.1071203e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -37680.0;      // J/mol ideal-gas
+    s_298     348.67;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methoxybuta-1,3-diene" "1,3-butadiene, 2-methoxy-" "1,3-butadiene,2-methoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=53350.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-2-carboxyethyl 2-aminoethyl hydrogen phosphate  (C5H13N2O6P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino2Carboxyethyl2AminoethylHydrogenPhosphate;
+formula     C5H13N2O6P;
+InChIKey    UQDJGEHQDNVPGU-UHFFFAOYSA-N;
+MW          228.141;      // g/mol
+Tb          740.50;      // K
+HvapTb      76057.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1690532  2392.4193  -165.857);
+    Trange        (200.0  760.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

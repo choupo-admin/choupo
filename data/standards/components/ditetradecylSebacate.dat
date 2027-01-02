@@ -1,0 +1,89 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ditetradecyl sebacate  (C38H74O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ditetradecylSebacate;
+formula     C38H74O4;
+CAS         26719-47-1;
+InChIKey    DVXXGJIEZNWCNE-UHFFFAOYSA-N;
+MW          595.006;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1126.3281 -0.89738721 0.00027409227);
+    Trange        (330.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.8217242  0.00104475  0);
+    Trange        (330.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.235386;
+        B     2596.9866;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5514594;
+        D     -0.00085058;
+        E     0;
+        Tmin  330.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.085614917;
+    B     0;
+    Tc    1153.85;
+    n     3.26969;
+    Tmin  330.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1455865.5;      // J/mol ideal gas
+    s_298     1736.902;      // J/(mol K) absolute
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (19.164 3.50424 -0.0018542 3.268e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 32; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 32; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 34; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ditetradecyl decanedioate" "di-n-tetradecylsebacate" "decanedioic acid, ditetradecyl ester" "decanedioic acid,1,10-ditetradecyl ester" "decanedioicacid, ditetradecyl ester (9ci); sebacic acid, ditetradecyl ester (8ci);1-tetradecanol, sebacate (2:1) (8ci); bis(tetradecyl) sebacate; ditetradecylsebacate" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

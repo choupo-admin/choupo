@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloroethyltrimethylsilane  (C5H13ClSi, CAS 7787-87-3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloroethyltrimethylsilane;
+formula     C5H13ClSi;
+CAS         7787-87-3;
+InChIKey    UWJVDEZZIPJQRF-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          136.694;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 4; } { group CHCl; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloroethyl(trimethyl)silane" "(1-chloroethyl)trimethylsilane" "(1-chloroethyl)(trimethyl)silane" ".alpha.-chloroethyltrimethylsilane" "silane, (1-chloroethyl)trimethyl-" "1-chloroethyl-trimethylsilane" "1-chloroethyl trimethylsilane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

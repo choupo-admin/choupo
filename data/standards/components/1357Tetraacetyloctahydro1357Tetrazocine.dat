@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5,7-tetraacetyloctahydro-1,3,5,7-tetrazocine  (C12H20N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1357Tetraacetyloctahydro1357Tetrazocine;
+formula     C12H20N4O4;
+InChIKey    YRXAGMCNKRPUKD-UHFFFAOYSA-N;
+MW          284.316;      // g/mol
+Tc          762.55;      // K
+Pc          26.625;      // bar
+omega       1.3630;      // -
+Tb          601.72;      // K
+HvapTb      38649.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.9064041  1508.9982  -81.495);
+    Trange        (380.0  621.7);
+}
+surfaceTension
+{
+    A     0.091455499;
+    B     0;
+    Tc    925.72;
+    n     1.83923;
+    Tmin  380.0;
+    Tmax  601.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

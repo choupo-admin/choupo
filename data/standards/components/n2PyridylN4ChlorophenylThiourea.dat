@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -2-pyridyl-N -(4-chlorophenyl) thiourea  (C12H10ClN3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2PyridylN4ChlorophenylThiourea;
+formula     C12H10ClN3S;
+InChIKey    YEQYKUOKSZTGFD-UHFFFAOYSA-N;
+MW          263.743;      // g/mol
+Tb          733.91;      // K
+HvapTb      65430.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8510163  2330.2948  -127.895);
+    Trange        (470.0  753.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.839231;
+        B     3219.3374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  733.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9610118;
+        D     -0.00012256;
+        E     0;
+        Tmin  470.0;
+        Tmax  733.9;
+    }
+}
+surfaceTension
+{
+    A     0.065095684;
+    B     0;
+    Tc    1129.09;
+    n     1.746;
+    Tmin  470.0;
+    Tmax  733.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

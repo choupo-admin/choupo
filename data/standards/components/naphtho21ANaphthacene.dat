@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphtho[2,1-a]naphthacene  (C26H16, CAS 220-82-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        naphtho21ANaphthacene;
+formula     C26H16;
+CAS         220-82-6;
+InChIKey    AFVMDRFUJONSCM-UHFFFAOYSA-N;
+MW          328.414;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-154.67 2.1384 -0.00183724 6.296e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphtho(2,1-a)naphthacene" "dibenzo(c,k)tetraphene" "naphtha(2,1-a)tetracene" "dibenzo[[c,k]tetraphene;naphtho[2,1-a]tetracene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   566030.0;      // J/mol ideal-gas
+    s_298     493.19;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=775180.0"; }
+}

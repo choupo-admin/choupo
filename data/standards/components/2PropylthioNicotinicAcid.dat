@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(propylthio)nicotinic acid  (C9H11NO2S, CAS 175135-22-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2PropylthioNicotinicAcid;
+formula     C9H11NO2S;
+CAS         175135-22-5;
+InChIKey    CSMDLVRDBYKTAH-UHFFFAOYSA-N;
+MW          197.252;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (9.362 0.79937 -0.00047162 9.87e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C5H3N; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 1; } { group Nd_ring; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-propylsulfanylpyridine-3-carboxylic acid" "2-propylthiopyridine-3-carboxylic acid" "2-(n-propylthio)nicotinic acid" "2-(prop-1-ylthio)nicotinic acid" "3-pyridinecarboxylicacid, 2-(propylthio)-" "2-(propylsulfanyl)pyridine-3-carboxylic acid" "2-(prop-1-ylsulphanyl)pyridine-3-carboxylic acid" "2-(propylsulfanyl)nicotinicacid;2-(propylthio)nicotinic acid;" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -279640.0;      // J/mol ideal-gas
+    s_298     521.2;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-106060.0"; }
+}

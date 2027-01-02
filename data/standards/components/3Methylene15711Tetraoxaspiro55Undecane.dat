@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylene-1,5,7,11-tetraoxaspiro[5.5]undecane  (C8H12O4, CAS 57516-73-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylene15711Tetraoxaspiro55Undecane;
+formula     C8H12O4;
+CAS         57516-73-1;
+InChIKey    OGWFRFMHFVZWTI-UHFFFAOYSA-N;
+MW          172.18;      // g/mol
+Tc          773.13;      // K
+Pc          42.166;      // bar
+omega       0.5003;      // -
+Tb          529.34;      // K
+HvapTb      51445.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.83 1.2065 -0.0010598 3.954e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group C; count 1; } { group CH2=C; count 1; } { group FCH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH2; count 1; } { group CH2_ring; count 5; } { group C_ring; count 1; } { group dC_ring; count 1; } { group O_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylidene-1,5,7,11-tetraoxaspiro[5.5]undecane" "1,5,7,11-tetraoxaspiro(5.5)undecane, 3-methylene-" "1,5,7,11-tetraoxaspiro[5.5]undecane, 3-methylene-" "3-methylene-1,5,7,11-tetraspiro(5.5)undecane" "9-methylidene-1,5,7,11-tetraoxaspiro[5.5]undecane" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

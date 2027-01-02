@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dihexadecyl 3,3'-sulfanediyldipropanoate  (C38H74O4S, CAS 3287-12-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dihexadecyl33Sulfanediyldipropanoate;
+formula     C38H74O4S;
+CAS         3287-12-5;
+InChIKey    IXDBUVCZCLQKJF-UHFFFAOYSA-N;
+MW          627.066;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (38.764 3.49863 -0.001814 2.992e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 31; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 31; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 34; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexadecyl 3-(3-hexadecoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "propanoic acid, 3,3'-thiobis-, dihexadecyl ester" "propanoic acid, 3,3'-thiobis-, 1,1'-dihexadecyl ester" "dicetyl thiodipropionate" "3,3'-thiobispropanoic acid, dihexadecyl ester" "dihexadecyl 3,3'-thiobispropionate" "hexadecyl 3-(3-hexadecoxy-3-oxopropyl)sulfanylpropanoate" "propanoic acid,3,3'-thiobis-, 1,1'-dihexadecyl ester" "propanoicacid, 3,3'-thiobis-, dihexadecyl ester (9ci); propionic acid, 3,3'-thiodi-,dihexadecyl ester (7ci,8ci); 1-hexadecanol, 3,3'-thiodipropionate (2:1) (8ci);1-hexadecanol diester with 3,3'-thiodipropionic acid; dicetyl thiodipropionate;dihexadecyl thiodipropionate; dipalmityl 3,3'-thiodipropionate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1420340.0;      // J/mol ideal-gas
+    s_298     1800.15;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-318540.0"; }
+}

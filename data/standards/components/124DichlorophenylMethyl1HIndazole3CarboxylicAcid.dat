@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(2,4-dichlorophenyl)methyl]-1H -indazole-3-carboxylic acid  (C15H10Cl2N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        124DichlorophenylMethyl1HIndazole3CarboxylicAcid;
+formula     C15H10Cl2N2O2;
+InChIKey    WDRYRZXSPDWGEB-UHFFFAOYSA-N;
+MW          321.157;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1771.0353 -1.6889081 0.00057166366);
+    Trange        (490.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.841572;
+        D     -0.00023115;
+        E     0;
+        Tmin  490.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.084858686;
+    B     0;
+    Tc    1153.85;
+    n     2.62396;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

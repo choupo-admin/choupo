@@ -1,0 +1,99 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methoxy-1-naphthaldehyde  (C12H10O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy1Naphthaldehyde;
+formula     C12H10O2;
+CAS         5392-12-1;
+InChIKey    YIQGLTKAOHRZOL-UHFFFAOYSA-N;
+MW          186.210;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          838.89;      // K
+Pc          32.028;      // bar
+omega       0.6847;      // -
+Tb          605.99;      // K
+HvapTb      60309.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3316557  2181.5163  -101.705);
+    Trange        (200.0  626.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1459.3933 -1.0007745 0.0002749696);
+    Trange        (200.0  606.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2976128  0.00135255  0);
+    Trange        (200.0  606.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.668804;
+        B     2556.0166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  606.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9763864;
+        D     0.00019107;
+        E     0;
+        Tmin  200.0;
+        Tmax  606.0;
+    }
+}
+surfaceTension
+{
+    A     0.063357735;
+    B     0;
+    Tc    932.30;
+    n     0.916316;
+    Tmin  200.0;
+    Tmax  606.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-52.719568 1.1158581 -0.00085925009 2.6827176e-07);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methoxynaphthalene-1-carbaldehyde" "2-methoxy-1-naphthaldehyd" "2-methoxy-1-naphthalenecarboxaldehyde" "1-naphthalenecarboxaldehyde, 2-methoxy-" "2-methoxynaphthalenecarbaldehyde" "2-methoxy-1-naphthylaldehyde" "2-methoxy-naphthalene-1-carbaldehyde" "s217" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

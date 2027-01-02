@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetradecanamine, N,N-dimethyl-  (C16H35N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyltetradecylamine;
+formula     C16H35N;
+CAS         112-75-4;
+InChIKey    SFBHPFQSSDCYSL-UHFFFAOYSA-N;
+MW          241.463;      // g/mol
+Tc          732.82;      // K
+Pc          13.166;      // bar
+omega       0.7896;      // -
+Tb          575.46;      // K
+HvapTb      55579.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0874853  1900.479  -109.859);
+    Trange        (280.0  595.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1063.8327 -0.99322215 0.00034551856);
+    Trange        (280.0  575.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8584714  0.00131018  0);
+    Trange        (280.0  575.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.271415;
+        B     1986.5962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  575.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5195408;
+        D     -0.00138481;
+        E     0;
+        Tmin  280.0;
+        Tmax  575.5;
+    }
+}
+surfaceTension
+{
+    A     0.049827822;
+    B     0;
+    Tc    885.32;
+    n     1.54758;
+    Tmin  280.0;
+    Tmax  575.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-65.659856 1.8447321 -0.001108414 2.6150021e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306040.0;      // J/mol ideal-gas
+    s_298     795.32;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 13; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dimethyltetradecan-1-amine" "n,n-dimethylmyristylamine" "dimethyltetradecylamine" "1-tetradecanamine, n,n-dimethyl-" "dimethyl myristamine" "1-(dimethylamino)tetradecane" "armeen dm 14d" "tetradecyldimethylamine" "myristyl dimethyl amine" "n,n-dimethyl-1-tetradecanamine" "tetradecylamine, n,n-dimethyl-" "dimethyl-n-tetradecylamine" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=194620.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

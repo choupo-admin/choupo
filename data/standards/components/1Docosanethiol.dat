@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-docosanethiol  (C22H46S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Docosanethiol;
+formula     C22H46S;
+CAS         7773-83-3;
+InChIKey    NNZMLOHQRXHPOZ-UHFFFAOYSA-N;
+MW          342.670;      // g/mol
+Tc          883.92;      // K
+Pc          9.375;      // bar
+omega       0.8466;      // -
+Tb          717.85;      // K
+HvapTb      64120.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6657928  2061.144  -154.712);
+    Trange        (200.0  737.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1100.3094 -0.96029863 0.0003112781);
+    Trange        (200.0  717.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.229147  0.00124343  0);
+    Trange        (200.0  717.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.523363;
+        B     2459.1965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  717.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5059074;
+        D     -0.00114883;
+        E     0;
+        Tmin  200.0;
+        Tmax  717.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-83.245096 2.4724112 -0.0014958292 3.5765265e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -457933.0;      // J/mol ideal gas
+    s_298     1077.634;      // J/(mol K) absolute
+    vaporisation { dH_298 126247.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 20; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 20; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 21; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "docosane-1-thiol" "docosyl mercaptan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence project; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

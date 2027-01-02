@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dichloro-2,5-cyclohexadi-ene-1,4-dione  (C6H2Cl2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        25Dichloro25CyclohexadiEne14Dione;
+formula     C6H2Cl2O2;
+InChIKey    LNXVNZRYYHFMEY-UHFFFAOYSA-N;
+MW          176.980;      // g/mol
+Tc          720.99;      // K
+Pc          43.397;      // bar
+omega       0.5323;      // -
+Tb          495.63;      // K
+HvapTb      46038.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1640115  1766.3102  -70.8576);
+    Trange        (440.0  515.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.11746;
+        B     1250.7812;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  495.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6749282;
+        D     -0.00077929;
+        E     0;
+        Tmin  440.0;
+        Tmax  495.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

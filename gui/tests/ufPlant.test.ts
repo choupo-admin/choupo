@@ -35,7 +35,7 @@ import { ENGINE_PLANT, engineTimes } from "../src/ui/methods/experiments/ufPlant
 import { RUN, cgOverE, declaredCg, declaredK, optimumTotalTime } from "../src/ui/methods/experiments/ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, timesAtArea, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea,
+  plantDiavolumes, plantPlan, timesAtArea, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea, carriedDiavolumes, carriedOptimum,
 } from "../src/ui/methods/experiments/ufPlantModel.js";
 
 const wrap = (n: JSX.Element): string =>
@@ -193,10 +193,10 @@ describe("the cost sheet is arithmetic on the student's factors", () => {
   });
 });
 
-describe("problems 5 to 11 and the mounted page", () => {
+describe("problems 5 to 12 and the mounted page", () => {
   const ps = ufPlantProblems();
-  it("seven open problems, numbered 5 to 11, each with a worked solution and a typical error", () => {
-    expect(ps.map((p) => p.n)).toEqual([5, 6, 7, 8, 9, 10, 11]);
+  it("eight open problems, numbered 5 to 12, each with a worked solution and a typical error", () => {
+    expect(ps.map((p) => p.n)).toEqual([5, 6, 7, 8, 9, 10, 11, 12]);
     for (const p of ps) { expect(p.statement.length).toBeGreaterThan(40); expect(p.lines.length).toBeGreaterThan(1); expect(p.error.length).toBeGreaterThan(20); }
   });
   it("P5 quotes the 3.91 and 4.89 diavolumes, P7 the total of the plan", () => {
@@ -218,7 +218,7 @@ describe("problems 5 to 11 and the mounted page", () => {
     const html = wrap(createElement(UfBenchTool));
     expect(html).toContain("data-uf-plant");
     expect(html).toContain("data-uf-cost");
-    expect(html).toContain("data-problem=\"11\"");
+    expect(html).toContain("data-problem=\"12\"");
     expect(html).toMatch(/not the engine/);
   });
   it("the sources of the page hold no k and no c_g literal for the plant", () => {
@@ -250,5 +250,19 @@ describe("engine run of the plant room against the hand check", () => {
     for (let i = 1; i < e.points.length; i++) expect(e.points[i]!.t_h).toBeGreaterThanOrEqual(e.points[i - 1]!.t_h);
     expect(e.points[0]!.stage).toBe("conc");
     expect(e.points[e.points.length - 1]!.stage).toBe("DF");
+  });
+});
+
+describe("the salt a membrane holds back during the concentration", () => {
+  it("starts the washing above the feed's salt and moves the optimum back (hand numbers at R_s = 0.6)", () => {
+    const j = { ...REPORT, Rs: 0.6 }, o = carriedOptimum(j);
+    expect(carriedDiavolumes(j, 98.5)).toBeCloseTo((Math.log(50) + 0.6 * Math.log(98.5 / 5)) / 0.4, 9);
+    expect(o.CD).toBeCloseTo(89.0, 0);
+    expect(o.A_m2).toBeCloseTo(9.83, 1);
+    expect(o.CD).toBeLessThan(sensitivityToRs(j, [0.6])[0]!.Cstar);
+  });
+  it("changes nothing when the salt passes freely", () => {
+    const j = { ...REPORT, Rs: 0 };
+    expect(carriedOptimum(j).A_m2).toBeCloseTo(sensitivityToRs(j, [0])[0]!.A_total_m2, 6);
   });
 });

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4,6-dipyrrolidino-  (C12H19N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino46Dipyrrolidino;
+formula     C12H19N5;
+InChIKey    SUZUKIDNBFSUCX-UHFFFAOYSA-N;
+MW          233.319;      // g/mol
+surfaceTension
+{
+    A     0.1315048;
+    B     0;
+    Tc    1153.85;
+    n     3.29996;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

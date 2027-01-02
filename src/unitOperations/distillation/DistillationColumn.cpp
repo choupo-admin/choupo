@@ -1205,6 +1205,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         return std::log(Ka298 * std::exp(-dHrxn / 8.314462 * (1.0/T - 1.0/298.15)));
     };
+    //  A species whose record states no s_298 is refused HERE, by name: the
+    //  start-up trials below swallow a throw as a failed trial.
+    if (reactive && kaForm == KaForm::records)
+        for (std::size_t i = 0; i < n; ++i)
+            if (nu[i] != 0.0 && thermo.comp(i).hasGibbsData()) (void)thermo.comp(i).S298();
     const std::size_t nRx = rxStages.size();
     std::vector<int> extentOf(N, -1);
     for (std::size_t k = 0; k < nRx; ++k) extentOf[rxStages[k]] = static_cast<int>(k);

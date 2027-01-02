@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Methylaminobenzenesulfonamide  (C7H10N2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pMethylaminobenzenesulfonamide;
+formula     C7H10N2O2S;
+InChIKey    FJVAYUUWTJKKNC-UHFFFAOYSA-N;
+MW          186.229;      // g/mol
+Tb          714.50;      // K
+HvapTb      65558.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8976587  2258.1769  -134.284);
+    Trange        (200.0  734.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

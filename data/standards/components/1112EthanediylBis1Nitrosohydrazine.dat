@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1, 1′-(1,2-ethanediyl)bis(1-nitrosohydrazine)  (C2H8N6O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1112EthanediylBis1Nitrosohydrazine;
+formula     C2H8N6O2;
+InChIKey    QOGXWAYNMYKAKX-UHFFFAOYSA-N;
+MW          148.126;      // g/mol
+Tc          847.15;      // K
+Pc          56.026;      // bar
+omega       1.1257;      // -
+Tb          624.25;      // K
+HvapTb      46489.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.3840264  1831.5246  -82.1101);
+    Trange        (200.0  644.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2440536  0.00160252  0);
+    Trange        (200.0  624.3);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

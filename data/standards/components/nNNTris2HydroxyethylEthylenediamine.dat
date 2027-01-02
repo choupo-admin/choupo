@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N, N ′-tris(2-hydroxyethyl)ethylenediamine  (C8H20N2O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNNTris2HydroxyethylEthylenediamine;
+formula     C8H20N2O3;
+InChIKey    AJTNPTIVLIQFSR-UHFFFAOYSA-N;
+MW          192.259;      // g/mol
+Tc          842.70;      // K
+Pc          34.643;      // bar
+omega       2.0133;      // -
+Tb          685.02;      // K
+HvapTb      48355.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.057919  1730.7813  -117.965);
+    Trange        (200.0  705.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1609.1125 -1.7606096 0.00068413611);
+    Trange        (200.0  685.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -23.769705;
+        B     7383.4551;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  685.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.005715;
+        D     -0.00124625;
+        E     0;
+        Tmin  200.0;
+        Tmax  685.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+}

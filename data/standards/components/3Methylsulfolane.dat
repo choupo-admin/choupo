@@ -1,0 +1,93 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylsulfolane  (C5H10O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylsulfolane;
+formula     C5H10O2S;
+CAS         872-93-5;
+InChIKey    CMJLMPKFQPJDKP-UHFFFAOYSA-N;
+MW          134.193;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tb          562.24;      // K
+HvapTb      54366.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3980663  2147.5888  -73.299);
+    Trange        (280.0  582.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1537.5488 -1.2290654 0.00037956265);
+    Trange        (280.0  562.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.843534  0.00182454  0);
+    Trange        (280.0  562.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.503242;
+        B     2275.5469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  562.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5527466;
+        D     -0.00088537;
+        E     0;
+        Tmin  280.0;
+        Tmax  562.2;
+    }
+}
+surfaceTension
+{
+    A     0.065544028;
+    B     0;
+    Tc    864.98;
+    n     1.00757;
+    Tmin  280.0;
+    Tmax  562.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.123637 0.47875306 -0.00026482637 4.9821938e-08);
+    Trange        (298.15  1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylthiolane 1,1-dioxide" "3-methyl sulfolane" "thiophene, tetrahydro-3-methyl-, 1,1-dioxide" "3-methyltetrahydrothiophene 1,1-dioxide" "3-methylthiolane-1,1-dione" "thiophene,tetrahydro-3-methyl-, 1,1-dioxide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

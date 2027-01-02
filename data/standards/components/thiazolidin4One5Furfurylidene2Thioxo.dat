@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 5-furfurylidene-2-thioxo-  (C8H5NO2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One5Furfurylidene2Thioxo;
+formula     C8H5NO2S2;
+InChIKey    ISSUVJNRFWFRIV-UHFFFAOYSA-N;
+MW          211.253;      // g/mol
+Tb          735.04;      // K
+HvapTb      61719.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6337384  2205.9335  -127.013);
+    Trange        (200.0  755.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1944.9562 -1.9988321 0.00073058769);
+    Trange        (200.0  735.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.296339  0.00170926  0);
+    Trange        (200.0  735.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.215139;
+        B     3127.6665;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

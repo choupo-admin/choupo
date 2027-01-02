@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminoethanesulfonic acid  (C2H7NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoethanesulfonicAcid;
+formula     C2H7NO3S;
+InChIKey    XOAAWQZATWQOTB-UHFFFAOYSA-N;
+MW          125.142;      // g/mol
+Tb          645.17;      // K
+HvapTb      72088.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6363254  2370.3254  -133.288);
+    Trange        (600.0  665.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

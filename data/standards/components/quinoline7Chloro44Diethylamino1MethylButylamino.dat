@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 7-chloro-4-(4-diethylamino-1-methyl)butylamino-  (C18H26ClN3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline7Chloro44Diethylamino1MethylButylamino;
+formula     C18H26ClN3;
+InChIKey    WHTVZRBIWZFKQO-UHFFFAOYSA-N;
+MW          319.877;      // g/mol
+Tc          949.39;      // K
+Pc          17.118;      // bar
+omega       1.0349;      // -
+Tb          749.40;      // K
+HvapTb      65177.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7527212  2316.0541  -131.292);
+    Trange        (200.0  769.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1374.9071 -1.179495 0.00037431641);
+    Trange        (200.0  749.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.0616165  0.00094719  0);
+    Trange        (200.0  749.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -17.28587;
+        B     4332.9722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  749.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8704626;
+        D     -0.00024317;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.4;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-epoxy-1,4-dihydronaphthalene  (C10H8O, CAS 573-57-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Epoxy14Dihydronaphthalene;
+formula     C10H8O;
+CAS         573-57-9;
+InChIKey    JWCGDNHAPBZVHD-UHFFFAOYSA-N;
+MW          144.173;      // g/mol
+Tc          729.00;      // K
+Pc          39.062;      // bar
+omega       0.4339;      // -
+Tb          495.38;      // K
+HvapTb      45248.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-96.07 1.0678 -0.00094454 3.324e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH_ring; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-dihydro-1,4-epoxynaphthalene" "1,4-epoxynaphthalene, 1,4-dihydro-" "1,4-dihydro-1,4-expoxynaphthalene" "1,4-epoxynaphthalene,1,4-dihydro-" "1,4-expoxynaphthalene, 1,4-dihydro-" "11-oxatricyclo[6.2.1.0<2,7>]undeca-2,4,6,9-tetraene" "1,4-dihydronaphthalene-1,4-endo-oxide;(1s)-1?,4?-epoxy-1,4-dihydronaphthalene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

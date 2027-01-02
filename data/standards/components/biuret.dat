@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Biuret  (C2H5N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        biuret;
+formula     C2H5N3O2;
+InChIKey    OHJMTUPIZMNBFR-UHFFFAOYSA-N;
+MW          103.081;      // g/mol
+Tc          918.01;      // K
+Pc          74.702;      // bar
+omega       0.9572;      // -
+Tb          650.83;      // K
+HvapTb      78955.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8705044  2430.6871  -151.18);
+    Trange        (470.0  670.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6801262  0.00194618  0);
+    Trange        (470.0  650.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (25.255907 0.26134688 -8.9001079e-05 -1.8068151e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

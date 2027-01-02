@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyltetradecanamide  (C16H33NO)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyltetradecanamide;
+formula     C16H33NO;
+CAS         3015-65-4;
+InChIKey    FQXSTGKJHBFSIQ-UHFFFAOYSA-N;
+MW          255.446;      // g/mol
+Tc          788.51;      // K
+Pc          13.789;      // bar
+omega       0.9012;      // -
+Tb          624.25;      // K
+HvapTb      65497.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3647316  2164.3104  -127.738);
+    Trange        (200.0  644.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1139.8893 -1.0043608 0.00033603432);
+    Trange        (200.0  624.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8707542  0.00131733  0);
+    Trange        (200.0  624.3);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.054182;
+        B     2490.5596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  624.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4935192;
+        D     -0.00124769;
+        E     0;
+        Tmin  200.0;
+        Tmax  624.3;
+    }
+}
+surfaceTension
+{
+    A     0.058179322;
+    B     0;
+    Tc    960.39;
+    n     1.76311;
+    Tmin  200.0;
+    Tmax  624.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-55.027788 1.7657933 -0.0010607174 2.4745078e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -418620.0;      // J/mol ideal-gas
+    s_298     822.01;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 12; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dimethyl myristamide" "n,n-dimethylmyristamide" "tetradecanamide, n,n-dimethyl-" "tetradecanamide,n-dimethyl-" "tetradecanamide,n,n-dimethyl-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=65700.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

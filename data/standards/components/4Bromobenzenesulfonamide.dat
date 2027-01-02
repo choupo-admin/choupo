@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Bromobenzenesulfonamide  (C6H6BrNO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromobenzenesulfonamide;
+formula     C6H6BrNO2S;
+InChIKey    STYQHICBPYRHQK-UHFFFAOYSA-N;
+MW          236.083;      // g/mol
+Tb          673.78;      // K
+HvapTb      65155.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1271846  2265.8784  -124.006);
+    Trange        (200.0  693.8);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

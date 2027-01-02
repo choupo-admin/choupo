@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-Dimethylthiazolidine-4-carboxylic acid  (C6H11NO2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Dimethylthiazolidine4CarboxylicAcid;
+formula     C6H11NO2S;
+InChIKey    OCQICQZUUHJWGZ-UHFFFAOYSA-N;
+MW          161.219;      // g/mol
+Tc          816.65;      // K
+Pc          44.802;      // bar
+omega       0.6911;      // -
+Tb          576.00;      // K
+HvapTb      66788.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.945071  2320.2327  -106.255);
+    Trange        (200.0  596.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.606199;
+        D     -0.0008683;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.0;
+    }
+}
+surfaceTension
+{
+    A     0.058076052;
+    B     0;
+    Tc    886.15;
+    n     0.951181;
+    Tmin  200.0;
+    Tmax  576.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

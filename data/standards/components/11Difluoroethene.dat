@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoroethene  (C2H2F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoroethene;
+formula     C2H2F2;
+InChIKey    BQCIDUSAKPWEOX-UHFFFAOYSA-N;
+MW          64.0348;      // g/mol
+Tc          310.44;      // K
+Pc          47.366;      // bar
+omega       0.1843;      // -
+Tb          194.20;      // K
+HvapTb      17517.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4344784  808.46664  -11.6547);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2307.0606 -6.9639114 0.0069619831);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.279768;
+        B     614.73962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

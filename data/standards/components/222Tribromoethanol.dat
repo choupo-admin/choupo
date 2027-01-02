@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-Tribromoethanol  (C2H3Br3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        222Tribromoethanol;
+formula     C2H3Br3O;
+CAS         75-80-9;
+InChIKey    YFDSDPIBEUFTMI-UHFFFAOYSA-N;
+MW          282.757;      // g/mol
+Tc          719.15;      // K
+Pc          83.860;      // bar
+omega       0.9102;      // -
+Tb          502.85;      // K
+HvapTb      50918.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6082413  2013.9334  -65.2768);
+    Trange        (360.0  522.8);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.673237;
+        B     2583.0515;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  502.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0283694;
+        D     -0.00073988;
+        E     0;
+        Tmin  360.0;
+        Tmax  502.8;
+    }
+}
+surfaceTension
+{
+    A     0.066117314;
+    B     0;
+    Tc    773.61;
+    n     0.692632;
+    Tmin  360.0;
+    Tmax  502.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (52.116899 0.25421498 -0.00021021622 6.798114e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112369.5;      // J/mol ideal gas
+    s_298     405.431;      // J/(mol K) absolute
+    vaporisation { dH_298 74204.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group C; count 1; } { group OH_p; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group C; count 1; } { group Br; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,2-tris(bromanyl)ethanol" "tribromoethanol" "tribromethanol" "bromethol" "ethobrome" "avertin" "tribromoethyl alcohol" "basibrol" "ethobrom" "narcolan" "narcotyl" "narkolan" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

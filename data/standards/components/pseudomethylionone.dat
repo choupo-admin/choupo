@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pseudomethylionone  (C14H22O, CAS 26651-96-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pseudomethylionone;
+formula     C14H22O;
+CAS         26651-96-7;
+InChIKey    SPHLZZZXIWUZNM-UHFFFAOYSA-N;
+MW          206.329;      // g/mol
+Tc          780.27;      // K
+Pc          18.373;      // bar
+omega       0.6510;      // -
+Tb          586.03;      // K
+HvapTb      53538.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-44.407 1.36568 -0.0009751 2.9216e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH=C; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH; count 4; } { group dC; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "7,11-dimethyldodeca-4,6,10-trien-3-one" "pseudo methyl ionones" "4,6,10-dodecatrien-3-one, 7,11-dimethyl-" "2,6-dimethyldodeca-2,6,8-trien-10-one" "7,11-dimethyl-4,6,10-dodecatrien-3-one" "4,6,10-dodecatrien-3-one,7,11-dimethyl-" "7,11-dimethyl-4,6,10-dodecatrien-3-one;methylpseudoionone; pseudoionone, n-methyl-; pseudomethylionone" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112790.0;      // J/mol ideal-gas
+    s_298     699.97;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=161640.0"; }
+}

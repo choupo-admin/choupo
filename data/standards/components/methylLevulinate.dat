@@ -93,6 +93,7 @@ groups
 {
     unifac ( { group CH3CO; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3; count 1; } );
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group ketone; count 1; } { group ester; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity
@@ -118,6 +119,8 @@ surfaceTension
     Tmin  278.15;
     Tmax  338.15;
 }
+
+InChIKey    UAGJVSRUFNSIHR-UHFFFAOYSA-N;
 
 provenance
 {

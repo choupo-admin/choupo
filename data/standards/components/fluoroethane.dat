@@ -18,6 +18,7 @@
 
 name        fluoroethane;
 CAS         353-36-6;
+InChIKey    UHCBBWUQDAVSMS-UHFFFAOYSA-N;
 formula     C2H5F;
 reviewStatus autoPromoted;
 review      { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
@@ -107,8 +108,19 @@ uniquac
     q   1.8979;
 }
 
+surfaceTension
+{
+    A     0.008865121;
+    B     0;
+    Tc    377.29;
+    n     -0.673691;
+    Tmin  200.0;
+    Tmax  235.7;
+}
+
 provenance
 {
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2011.12.015 doi:10.1016/j.fluid.2015.07.010"; }
     uniquac
     {
         origin        predicted;

@@ -27,11 +27,12 @@ import { Box, Button, Group, NumberInput, SegmentedControl, Stack, Switch, Table
 import type { LessonBlock, Piece } from "../lessonDocument.js";
 import { OriginMark } from "../origin.js";
 import { UF_STEPS } from "../ufBenchLesson.js";
+import { useNarrowViewport } from "../methodsChrome.js";
 import { useUfBenchRun } from "./useUfBenchRun.js";
 import {
   RUN, cgOverE, isOnPlateau, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
   fluxLMH, gelFlux, measuredPoints, optimumTotalTime, parabolaOptimum, parabolaThrough, permeanceThroughOrigin,
-  permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type UfRun,
+  permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type Table3Row, type Table5Row, type UfRun,
 } from "./ufBenchModel.js";
 
 const UfBench3D = lazy(() => import("./ufBench3d/UfBench3D.js"));
@@ -53,7 +54,9 @@ const num = (s: string | undefined): number => (s === undefined || s.trim() === 
 
 export interface Series {
   key: string; label: string; color: string; pts: { x: number; y: number }[];
-  line?: boolean; dash?: boolean; marker?: "circle" | "square" | "triangle"; open?: boolean;
+  line?: boolean; dash?: boolean; marker?: "circle" | "square" | "triangle" | "diamond"; open?: boolean;
+  /** drawn but not named in the legend: another entry speaks for it */
+  quiet?: boolean;
 }
 export interface VLine { x: number; label: string; color: string; dash?: boolean }
 
@@ -68,19 +71,22 @@ function ticks(lo: number, hi: number): number[] {
 /** The mark of a series beside its name in the legend, as it is drawn in the figure. */
 const swatch = (s: Series): string =>
   s.marker === "square" ? (s.open ? "□" : "■") : s.marker === "triangle" ? (s.open ? "△" : "▲")
-    : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
+    : s.marker === "diamond" ? (s.open ? "◇" : "◆") : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
 
 export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
   id: string; xlabel: string; ylabel: string; xr: [number, number]; yr: [number, number];
   series: Series[]; vlines?: VLine[]; xtickFmt?: (v: number) => string;
 }): JSX.Element {
-  const W = 520, H = 320, L = 58, R = 14, T = 14, B = 46;
+  // on a phone the figure keeps its letters: a narrower drawing, not a smaller one
+  const narrow = useNarrowViewport();
+  const W = narrow ? 370 : 520, H = narrow ? 290 : 320, L = narrow ? 50 : 58, R = 14, T = 14, B = 46;
   const X = (x: number) => L + ((x - xr[0]) / (xr[1] - xr[0])) * (W - L - R);
   const Y = (y: number) => H - B - ((y - yr[0]) / (yr[1] - yr[0])) * (H - T - B);
   const mk = (s: Series, x: number, y: number, i: number): JSX.Element => {
     const fill = s.open ? "none" : s.color, common = { stroke: s.color, strokeWidth: 1.6, fill };
     if (s.marker === "square") return <rect key={i} x={x - 4} y={y - 4} width={8} height={8} {...common} />;
     if (s.marker === "triangle") return <polygon key={i} points={`${x},${y - 5} ${x - 5},${y + 4} ${x + 5},${y + 4}`} {...common} />;
+    if (s.marker === "diamond") return <polygon key={i} points={`${x},${y - 6} ${x + 6},${y} ${x},${y + 6} ${x - 6},${y}`} {...common} />;
     return <circle key={i} cx={x} cy={y} r={4} {...common} />;
   };
   return (
@@ -125,7 +131,7 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} fontSize={12} textAnchor="middle" fill={INK}>{ylabel}</text>
       </svg>
       <Stack gap={0} mt={2}>
-        {[...series, ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
+        {[...series.filter((s) => !s.quiet), ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
           <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>{swatch(s)}</Text> {s.label}</Text>
         ))}
       </Stack>
@@ -135,11 +141,14 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
 
 // ---- the page's data ---------------------------------------------------------------
 
+/** Every concentration of the chapter, run or measured; a concentration keeps one color in all the figures. */
+const concentrationsOf = (run: UfRun): number[] =>
+  [...new Set([...run.solutions.map((s) => s.c_PEG_gL), ...[...run.groups.A.rows, ...run.groups.B.rows].map((r) => r[0] as number)])].sort((a, b) => a - b);
+export const concentrationColour = (c: number, run: UfRun = RUN): string => PALETTE[Math.max(concentrationsOf(run).indexOf(c), 0) % PALETTE.length]!;
+
 function useBenchData(run: UfRun) {
   return useMemo(() => {
-    const concs = [...new Set([...run.solutions.map((s) => s.c_PEG_gL), ...run.groups.A.rows.map((r) => r[0] as number),
-      ...run.groups.B.rows.map((r) => r[0] as number)])].sort((a, b) => a - b);
-    const colourOf = (c: number): string => PALETTE[concs.indexOf(c) % PALETTE.length]!;
+    const concs = concentrationsOf(run), colourOf = (c: number): string => concentrationColour(c, run);
     const top = Math.max(...run.tmp_bar);
     const plateau = plateauPoints(run);
     const measured = measuredPoints(run);
@@ -272,7 +281,7 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
             <Table.Tr><Table.Th>Permeate flow</Table.Th><Table.Td>{g3(permeateMLs(id, T, run.run))} mL/s</Table.Td>
               <Table.Td>area {g3(run.run.area_m2)} m²</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of NaCl</Table.Th><Table.Td data-uf-rs="">{Rs === null ? "—" : `${g3(Rs)} %`}</Table.Td>
-              <Table.Td>{Rs === null ? "no salt in the tank" : "from the declared sieving of the case: the same sign at every point, the size differing slightly with the wall and bulk concentrations"}</Table.Td></Table.Tr>
+              <Table.Td>{Rs === null ? "no salt in the tank" : "observed: one minus the permeate concentration over that of the tank, with the sieving that the case declares"}</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of PEG</Table.Th>
               <Table.Td>{sol.c_PEG_gL > 0 ? `${g3((1 - run.run.sieving.PEG20000) * 100)} %` : "—"}</Table.Td>
               <Table.Td>{sol.c_PEG_gL > 0 ? "declared (the protocol assumes it); the engine does not compute it" : "no PEG in the tank"}</Table.Td></Table.Tr>
@@ -297,6 +306,7 @@ const T5F = ["Pf", "Pr", "rate", "cT", "cP", "Rs"] as const;
 
 function VerdictLine({ v }: { v: RowVerdict | null }): JSX.Element | null {
   if (!v) return null;
+  if (v.blanks > 0) return <Text size="xs" c="dimmed" data-uf-verdict="incomplete">{`not complete: ${v.blanks} ${v.blanks === 1 ? "number" : "numbers"} to type`}</Text>;
   return v.ok
     ? <Text size="xs" c="teal" data-uf-verdict="ok">consistent with the bench</Text>
     : <Stack gap={0} data-uf-verdict="wrong">{v.messages.map((m) => <Text key={m} size="xs" c="red">{m}</Text>)}</Stack>;
@@ -313,17 +323,37 @@ function TablesSection({ run }: { run: UfRun }): JSX.Element {
       style={{ width: 62, font: "inherit", padding: "1px 3px", background: "transparent", color: "inherit",
         border: "1px solid var(--mantine-color-default-border)", borderRadius: 3 }} />
   );
-  const v3 = (t: number): RowVerdict | null => !checked ? null : checkTable3Row(t, {
-    Pf: num(f3[`${t}|Pf`]), Pr: num(f3[`${t}|Pr`]), dV_mL: num(f3[`${t}|dV`]), dt_s: num(f3[`${t}|dt`]), J: num(f3[`${t}|J`]) }, run);
-  const v5 = (id: string, t: number): RowVerdict | null => !checked ? null : checkTable5Row(id, t, {
+  const row3 = (t: number): Table3Row => ({
+    Pf: num(f3[`${t}|Pf`]), Pr: num(f3[`${t}|Pr`]), dV_mL: num(f3[`${t}|dV`]), dt_s: num(f3[`${t}|dt`]), J: num(f3[`${t}|J`]) });
+  const v3 = (t: number): RowVerdict | null => !checked ? null : checkTable3Row(t, row3(t), run);
+  const row5 = (id: string, t: number): Table5Row => ({
     Pf: num(f5[`${id}|${t}|Pf`]), Pr: num(f5[`${id}|${t}|Pr`]), rate_mLs: num(f5[`${id}|${t}|rate`]),
-    cTank: num(f5[`${id}|${t}|cT`]), cPerm: num(f5[`${id}|${t}|cP`]), Rs_pct: num(f5[`${id}|${t}|Rs`]) }, run);
+    cTank: num(f5[`${id}|${t}|cT`]), cPerm: num(f5[`${id}|${t}|cP`]), Rs_pct: num(f5[`${id}|${t}|Rs`]) });
+  const v5 = (id: string, t: number): RowVerdict | null => !checked ? null : checkTable5Row(id, t, row5(id, t), run);
+  //  The first row of each table is read by hand.  Once it is right the instruments may fill the readings of the
+  //  others; the flux and the rejection stay for the student to compute.
+  const t0 = tmps[0]!, s0 = peg[0]!, first = checkTable3Row(t0, row3(t0), run).ok && checkTable5Row(s0.id, t0, row5(s0.id, t0), run).ok;
+  const record = (): void => {
+    const a = { ...f3 }, b = { ...f5 }, put = (o: Fields, key: string, v: string): void => { if ((o[key] ?? "").trim() === "") o[key] = v; };
+    for (const t of tmps) {
+      const r = readings("water", t, run);
+      put(a, `${t}|Pf`, String(r.Pf_bar)); put(a, `${t}|Pr`, String(r.Pr_bar)); put(a, `${t}|dV`, String(r.dV_mL)); put(a, `${t}|dt`, String(r.dt_s));
+      for (const s of peg) {
+        const k = `${s.id}|${t}`, R = (rejectionNaClPct(s.id, t, run) ?? 0) / 100;
+        put(b, `${k}|Pf`, String(t)); put(b, `${k}|Pr`, String(t)); put(b, `${k}|rate`, permeateMLs(s.id, t, run).toPrecision(4));
+        put(b, `${k}|cT`, String(run.c_NaCl_gL)); put(b, `${k}|cP`, (run.c_NaCl_gL * (1 - R)).toFixed(4));
+      }
+    }
+    setF3(a); setF5(b);
+  };
+  const verdicts = [...tmps.map((t) => v3(t)), ...peg.flatMap((s) => tmps.map((t) => v5(s.id, t)))].filter((v): v is RowVerdict => v !== null);
   return (
     <Stack gap="sm" data-uf-tables="">
       <Text size="sm">
         Set the bench to each state of the protocol, read the gauges, the cylinder, the stopwatch and the two salt meters, and type
         what is read into the tables as the protocol prints them.  J_v and R_s are computed by the student: the page checks the numbers against the
-        bench within the protocol's 5 % and says where they go wrong.
+        bench within the protocol's 5 % and says where they go wrong.  Read the first row of each table by hand.  Once both are right, the
+        button below records the instruments for the other rows, and only J_v and R_s are left to compute.
       </Text>
       <Title order={5}>Table 3: clean membrane, distilled water</Title>
       <Box style={SCROLL}>
@@ -362,9 +392,11 @@ function TablesSection({ run }: { run: UfRun }): JSX.Element {
       </Box>
       <Group gap="sm">
         <Button size="xs" onClick={() => setChecked(true)} data-uf-check="">Check my tables</Button>
+        <Button size="xs" variant="light" disabled={!first} onClick={record} data-uf-record="">Record the readings of the other rows</Button>
         <Button size="xs" variant="default" onClick={() => { setChecked(false); setF3({}); setF5({}); }}>Clear</Button>
         <OriginMark of="page" arithmetic="the checks compare the typed numbers with the engine's recorded point, within 5 % for fluxes and the gauge division for pressures" />
       </Group>
+      {verdicts.length > 0 ? <Text size="sm" data-uf-count="">{`${verdicts.filter((v) => v.ok).length} of ${verdicts.length} rows agree with the bench, ${verdicts.filter((v) => !v.ok && v.blanks === 0).length} need another look, ${verdicts.filter((v) => v.blanks > 0).length} are not complete.`}</Text> : null}
     </Stack>
   );
 }
@@ -515,7 +547,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
       </Text>
       {valid && (
         <Plot id="total-time" xlabel="C_D, concentration at which the washing begins, g/L"
-          ylabel="total time, in units of m/(A k)" xr={[0, Math.ceil(d.cg)]} yr={[0, Number(ymax.toPrecision(2))]}
+          ylabel="total time as t A k/m, L/g" xr={[0, Math.ceil(d.cg)]} yr={[0, Number(ymax.toPrecision(2))]}
           series={[{ key: "T", label: `total time T(C_D) for N = ${g3(N)}`, color: PALETTE[0]!, line: true, pts: curve.filter((p) => p.y <= ymax) }]}
           vlines={[{ x: cTot, label: `minimum of the total time ${g3(cTot)} g/L`, color: PALETTE[4]!, dash: true },
             { x: cgE, label: `c_g/e ${g3(cgE)} g/L`, color: PALETTE[5]! }]} />
@@ -546,7 +578,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
         The rows use the gel law with the case's declared k and c_g at each set of concentrations, to show how the vertex moves with the points chosen;
         the three-point parabola of the engine's own fluxes is the first reading above.  The total time of this page is the sum of the two stages
         at the gel flux with total retention of the PEG; the washing time alone is N/(C_D ln(c_g/C_D)) = {g3(diafiltrationTimeFactor(d.cg, 3.9, cgE))} at c_g/e for N = 3.9
-        (units of m/(A k)).
+        L/g, to be multiplied by m/(A k) for hours.
       </Text>
       <OriginMark of={["page", "assumption"]} run={undefined}
         assumed="total retention of the PEG, constant salt rejection, the gel law at every concentration, k and c_g of the case"
@@ -675,12 +707,13 @@ function Problems({ run }: { run: UfRun }): JSX.Element {
 
 export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNode; figures: React.ReactNode;
   optimum: React.ReactNode; measured: React.ReactNode; problems: React.ReactNode;
-  plant?: React.ReactNode; cost?: React.ReactNode; plantProblems?: React.ReactNode }): LessonBlock[] {
+  explore?: React.ReactNode; walls?: React.ReactNode; plant?: React.ReactNode; decision?: React.ReactNode; cost?: React.ReactNode; plantProblems?: React.ReactNode }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const step = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: UF_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
   return [
-    step("bench", 1, bench(parts.bench)),
+    ...(parts.explore ? [{ id: "explore", title: "Flux against pressure, one point at a time", pieces: [bench(parts.explore)] }] : []),
+    step("bench", 1, ...(parts.walls ? [bench(parts.walls)] : []), bench(parts.bench)),
     { id: "tables", title: "The record tables of the protocol", pieces: [bench(parts.tables)] },
     step("rejection", 2),
     { id: "figures", title: "The three figures of the report", pieces: [bench(parts.figures)] },
@@ -689,8 +722,9 @@ export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNod
     { id: "measured", title: "Two student groups' measured data", pieces: [bench(parts.measured)] },
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
     ...(parts.plant ? [step("plant", 5, bench(parts.plant))] : []),
+    ...(parts.decision ? [{ id: "plant-decision", title: "The decision: less area or less water", pieces: [bench(parts.decision)] }] : []),
     ...(parts.cost ? [{ id: "plant-cost", title: "The cost sheet", pieces: [bench(parts.cost)] }] : []),
-    ...(parts.plantProblems ? [{ id: "plant-problems", title: "Problems 5 to 11: the plant room", pieces: [bench(parts.plantProblems)] }] : []),
+    ...(parts.plantProblems ? [{ id: "plant-problems", title: "Problems 5 to 12: the plant room", pieces: [bench(parts.plantProblems)] }] : []),
   ];
 }
 

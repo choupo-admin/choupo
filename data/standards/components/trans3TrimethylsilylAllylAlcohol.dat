@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-3-(trimethylsilyl)allyl alcohol  (C6H14OSi, CAS 59376-64-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trans3TrimethylsilylAllylAlcohol;
+formula     C6H14OSi;
+CAS         59376-64-6;
+InChIKey    BRTBTJVSPJZQIT-GQCTYLIASA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          130.262;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH=CH; count 1; } { group OH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(e)-3-trimethylsilylprop-2-en-1-ol" "trimethylsilyl-2-propen-1-ol" "(e)-3-(trimethylsilyl)prop-2-en-1-ol" "2-propen-1-ol, 3-(trimethylsilyl)-" "(e)-3-trimethylsilyl-2-propen-1-ol" "(2e)-3-(trimethylsilyl)-2-propen-1-ol" "trans-(3-hydroxy-2-propen-1-yl)trimethylsilane; trans-3-(trimethylsilyl)-2-propen-1-ol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .gamma.-valerolactone  (C5H8O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        gammaValerolactone;
+formula     C5H8O2;
+CAS         108-29-2;
+InChIKey    GAEKPEKOJKCEMS-UHFFFAOYSA-N;
+MW          100.117;      // g/mol
+Tc          717.37;      // K
+Pc          40.934;      // bar
+omega       0.3635;      // -
+Tb          477.90;      // K
+HvapTb      47886.9;      // J/mol
+Tm          238.34;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6367654  1958.2374  -55.0502);
+    Trange        (238.3  497.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1296.1682 -0.74105239 -0.00029728934);
+    Trange        (238.3  477.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7876382  0.001172794  3.104e-07);
+    Trange        (238.3  477.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.417325;
+        B     1522.739;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  238.3;
+        Tmax  477.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.441069;
+        D     -0.0013025;
+        E     0;
+        Tmin  238.3;
+        Tmax  477.9;
+    }
+}
+surfaceTension
+{
+    A     0.062587339;
+    B     0;
+    Tc    735.23;
+    n     1.02265;
+    Tmin  238.3;
+    Tmax  477.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.0676579 0.41946331 -0.00027023496 6.9001292e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -391010.0;      // J/mol ideal-gas
+    s_298     311.78;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-methyloxolan-2-one" "4-valerolactone" "4-pentanolide" "4-hydroxypentanoic acid lactone" "2(3h)-furanone, dihydro-5-methyl-" "gamma-pentalactone" "5-methyldihydrofuran-2(3h)-one" "4-hydroxyvaleric acid lactone" "valerolactone" "pentanolide-1,4" "4-methyl-gamma-butyrolactone" "gamma-valeryllactone" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1021/acs.jced.7b00578"; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1016/j.jct.2008.02.002 doi:10.1021/acs.jced.5b00849 doi:10.1021/acs.jced.8b00451"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.fluid.2018.11.012 doi:10.1016/j.jct.2015.09.017 doi:10.1016/j.jct.2016.12.032 doi:10.1021/acs.jced.5b00724 doi:10.1021/acs.jced.8b01025 doi:10.1021/acs.jced.8b01146 doi:10.1021/je501074b"; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.7b00578"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.jct.2016.12.032"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-258400.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

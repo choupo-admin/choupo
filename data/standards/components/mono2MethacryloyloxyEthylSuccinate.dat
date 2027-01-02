@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: mono-2-(methacryloyloxy)ethyl succinate  (C10H14O6, CAS 20882-04-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        mono2MethacryloyloxyEthylSuccinate;
+formula     C10H14O6;
+CAS         20882-04-6;
+InChIKey    ZEWLHMQYEZXSBH-UHFFFAOYSA-N;
+MW          230.216;      // g/mol
+Tc          881.81;      // K
+Pc          24.219;      // bar
+omega       1.1475;      // -
+Tb          686.91;      // K
+HvapTb      69242.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (46.534 0.87492 -0.0004288 4.08e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=C; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 1; } { group dC; count 1; } { group COOH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxidanylidene-butanoic acid" "4-[2-(methacryloyloxy)ethoxy]-4-oxobutanoic acid" "butanedioic acid, 1-(2-((2-methyl-1-oxo-2-propen-1-yl)oxy)ethyl) ester" "butanedioic acid, 1-[2-[(2-methyl-1-oxo-2-propen-1-yl)oxy]ethyl] ester" "butanedioic acid, mono(2-((2-methyl-1-oxo-2-propenyl)oxy)ethyl) ester" "butanedioic acid, mono[2-[(2-methyl-1-oxo-2-propenyl)oxy]ethyl] ester" "(2-((2-methyl-1-oxoallyl)oxy)ethyl) hydrogen succinate" "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxobutanoic acid" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1118920.0;      // J/mol ideal-gas
+    s_298     692.46;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-852040.0"; }
+}

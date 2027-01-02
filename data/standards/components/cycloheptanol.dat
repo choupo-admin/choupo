@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cycloheptanol  (C7H14O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheptanol;
+formula     C7H14O;
+CAS         502-41-0;
+InChIKey    QCRFMSUKWRQZEM-UHFFFAOYSA-N;
+MW          114.188;      // g/mol
+Tc          645.89;      // K
+Pc          40.673;      // bar
+omega       0.6348;      // -
+Tb          454.56;      // K
+HvapTb      50373.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6516621  1695.043  -89.7189);
+    Trange        (290.0  474.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1171.92 -0.87325894 0.00026091694);
+    Trange        (290.0  454.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  2.509285  0.015552436  -1.82619e-05);
+    Trange        (290.0  454.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.203075;
+        B     3803.4612;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  454.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5818068;
+        D     -0.00129146;
+        E     0;
+        Tmin  290.0;
+        Tmax  454.6;
+    }
+}
+surfaceTension
+{
+    A     0.092231984;
+    B     0;
+    Tc    699.33;
+    n     2.15564;
+    Tmin  290.0;
+    Tmax  454.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -295423.5;      // J/mol ideal gas
+    s_298     377.049;      // J/(mol K) absolute
+    vaporisation { dH_298 66401.1; }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-68.91 0.8153 -0.000422 6.16e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "suberol" "hydroxycycloheptane" "suberyl alcohol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2014.10.002"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je050055m"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

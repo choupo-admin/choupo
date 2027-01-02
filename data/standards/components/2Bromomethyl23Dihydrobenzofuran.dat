@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromomethyl-2,3-dihydrobenzofuran  (C9H9BrO, CAS 19997-53-6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromomethyl23Dihydrobenzofuran;
+formula     C9H9BrO;
+CAS         19997-53-6;
+InChIKey    QYFBYHXEEODTMX-UHFFFAOYSA-N;
+MW          213.074;      // g/mol
+Tc          778.95;      // K
+Pc          40.261;      // bar
+omega       0.5168;      // -
+Tb          537.03;      // K
+HvapTb      49424.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.629 0.9065 -0.00070766 2.212e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH-O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(bromomethyl)-2,3-dihydro-1-benzofuran" "2-(bromomethyl)-2,3-dihydrobenzofuran" "benzofuran,2-(bromomethyl)-2,3-dihydro-" "2-bromomethyl-2,3-dihydrobenzo[b]furan;2-bromomethyl-2,3-dihydrobenzofuran;" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

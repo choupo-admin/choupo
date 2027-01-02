@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,5-diamino-3,6-dihydro-3-methyl-6-oxo-  (C5H8N4O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine45Diamino36Dihydro3Methyl6Oxo;
+formula     C5H8N4O;
+InChIKey    HRAAOQLDXBMDJS-UHFFFAOYSA-N;
+MW          140.146;      // g/mol
+Tc          1046.25;      // K
+Pc          59.629;      // bar
+omega       0.8490;      // -
+Tb          741.20;      // K
+HvapTb      64854.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7702154  2298.2397  -130.697);
+    Trange        (200.0  761.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2513109  0.00144173  0);
+    Trange        (200.0  741.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

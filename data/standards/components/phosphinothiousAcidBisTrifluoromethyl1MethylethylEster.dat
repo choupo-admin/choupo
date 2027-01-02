@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phosphinothious acid, bis(trifluoromethyl)-, 1-methylethyl ester  (C5H7F6PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phosphinothiousAcidBisTrifluoromethyl1MethylethylEster;
+formula     C5H7F6PS;
+InChIKey    VUFCAXSYJQFAFR-UHFFFAOYSA-N;
+MW          244.133;      // g/mol
+Tb          393.70;      // K
+HvapTb      35848.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1242575  1404.1122  -52.7761);
+    Trange        (200.0  413.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2321.2386 -3.6430844 0.0020565099);
+    Trange        (200.0  393.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.1553429  0.0015818  0);
+    Trange        (200.0  393.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.286551;
+        B     1209.2312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.867429;
+        D     -0.00242;
+        E     0;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+surfaceTension
+{
+    A     0.13291844;
+    B     0;
+    Tc    605.69;
+    n     2.8466;
+    Tmin  200.0;
+    Tmax  393.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (11.625251 0.74872628 -0.00057684312 1.7476866e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

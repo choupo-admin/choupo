@@ -35,6 +35,8 @@ data/local, case-local parameter directories.
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STD = ROOT / "data" / "standards"
@@ -59,7 +61,7 @@ def collisions(names):
 
 def main() -> int:
     errs = []
-    stems = sorted(p.stem for p in COMP.glob("*.dat"))
+    stems = sorted(p.stem for p in catalogue.paths())
     for s in stems:
         if not re.fullmatch(r"[A-Za-z0-9]+", s) and s not in NAME_DEBT:
             errs.append(f"component stem not [A-Za-z0-9]+: {s}")

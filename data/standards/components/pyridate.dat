@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyridate  (C19H23ClN2O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyridate;
+formula     C19H23ClN2O2S;
+InChIKey    JTZCTMAVMHRNTR-UHFFFAOYSA-N;
+MW          378.915;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1475.9645 -1.2975007 0.0004303343);
+    Trange        (310.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1128726  0.00104895  0);
+    Trange        (310.0  550.0);
+}
+surfaceTension
+{
+    A     0.076451305;
+    B     0;
+    Tc    1153.85;
+    n     2.61449;
+    Tmin  310.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.604725 1.9121561 -0.0012839292 3.3532212e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

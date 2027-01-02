@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dicyclomine  (C19H35NO2, CAS 77-19-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclomine;
+formula     C19H35NO2;
+CAS         77-19-0;
+InChIKey    CURUTKGFNZGFSE-UHFFFAOYSA-N;
+MW          309.494;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-180.866 2.41404 -0.0017224 5.124e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group C; count 1; } { group CH2N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2N; count 1; } { group COO; count 1; } { group c-CH2; count 10; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH2_ring; count 10; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(diethylamino)ethyl 1-cyclohexylcyclohexane-1-carboxylate" "dicycloverin" "dicycloverine" "bentylol" "merbentyl" "dicicloverina" "di-syntramine" "dicycloverinum" "diocyl" "dyspas" "wyovin" "bentyl" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -561360.0;      // J/mol ideal-gas
+    s_298     972.0;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-47080.0"; }
+}

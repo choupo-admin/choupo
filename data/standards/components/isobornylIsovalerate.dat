@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bornyl isovalerate  (C15H26O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        isobornylIsovalerate;
+formula     C15H26O2;
+CAS         7779-73-9;
+InChIKey    MPYYVGIJHREDBO-UHFFFAOYSA-N;
+MW          238.371;      // g/mol
+Tc          735.11;      // K
+Pc          18.325;      // bar
+omega       0.6039;      // -
+Tb          548.51;      // K
+HvapTb      52159.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1442624  1891.3779  -91.494);
+    Trange        (200.0  568.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1194.2574 -0.88339967 0.00026180413);
+    Trange        (200.0  548.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.624859  0.00132075  0);
+    Trange        (200.0  548.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -13.213415;
+        B     2501.7942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8850006;
+        D     -0.00075372;
+        E     0;
+        Tmin  200.0;
+        Tmax  548.5;
+    }
+}
+surfaceTension
+{
+    A     0.04966287;
+    B     0;
+    Tc    843.86;
+    n     1.29891;
+    Tmin  200.0;
+    Tmax  548.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-45.199536 1.4245624 -0.00090276078 2.2848809e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -578841.0;      // J/mol ideal gas
+    s_298     631.586;      // J/(mol K) absolute
+    vaporisation { dH_298 72499.0; }
+}
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 3; } { group C; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 1; } { group CH2COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) 3-methylbutanoate" "(-)-bornyl isovalerate" "bornyl isovalerate" "1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 3-methylbutanoate" "isobornyl 3-methylbutanoate" "agn-pc-02mpcp" "butanoic acid, 3-methyl-, (1r,2r,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, rel-" "butanoic acid, 3-methyl-, 1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, endo-" "butanoic acid, 3-methyl-, 1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, exo-" "(1,7,7-trimethyl-6-bicyclo[2.2.1]heptanyl) 3-methylbutanoate" "(1s,2r,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 3-methylbutanoate" "3-methylbutanoic acid (4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) ester" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

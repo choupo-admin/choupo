@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decane, 1-(bis-2-hydroxybutyl)amino-  (C18H39NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        decane1Bis2HydroxybutylAmino;
+formula     C18H39NO2;
+InChIKey    RRFWZFGPIGGJGQ-UHFFFAOYSA-N;
+MW          301.515;      // g/mol
+Tc          774.39;      // K
+Pc          13.242;      // bar
+omega       1.2238;      // -
+Tb          632.52;      // K
+HvapTb      63062.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0902292  2026.3124  -136.421);
+    Trange        (200.0  652.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1225.3983 -1.2006628 0.000435418);
+    Trange        (200.0  632.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.1685263  0.00137616  0);
+    Trange        (200.0  632.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -19.462154;
+        B     5119.3696;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  632.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3896878;
+        D     -0.00117566;
+        E     0;
+        Tmin  200.0;
+        Tmax  632.5;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

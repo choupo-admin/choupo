@@ -71,7 +71,11 @@ namespace Choupo {
 class UNIFAC : public ActivityModel
 {
 public:
-    UNIFAC(const DictPtr& dict, const std::vector<std::string>& componentNames);
+    //  `table` is the folder of data/standards/parameters/ with the group
+    //  tables, and the model's name: "UNIFAC" (Hansen 1991) or "UNIFAC2" (the
+    //  completed matrix of Hayer et al. 2025).  Same equations, one table per run.
+    UNIFAC(const DictPtr& dict, const std::vector<std::string>& componentNames,
+           const std::string& table = "UNIFAC");
 
     std::size_t n() const override { return names_.size(); }
     sVector gamma(scalar T_K, const sVector& x) const override;

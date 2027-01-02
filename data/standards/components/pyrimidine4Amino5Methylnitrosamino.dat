@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-methylnitrosamino-  (C5H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Methylnitrosamino;
+formula     C5H7N5O;
+InChIKey    LFNLLDUMALGRID-UHFFFAOYSA-N;
+MW          153.145;      // g/mol
+Tb          739.68;      // K
+HvapTb      64244.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7196479  2248.9011  -134.149);
+    Trange        (200.0  759.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2316345  0.00153942  0);
+    Trange        (200.0  739.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanesulfinic acid, 2-phenyl-  (C8H10O2S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanesulfinicAcid2Phenyl;
+formula     C8H10O2S;
+InChIKey    KITFTNNLESTGSF-UHFFFAOYSA-N;
+MW          170.226;      // g/mol
+Tb          600.16;      // K
+HvapTb      67676.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7467218  2290.2738  -117.08);
+    Trange        (200.0  620.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1638.2384 -1.5617564 0.00055948724);
+    Trange        (200.0  600.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

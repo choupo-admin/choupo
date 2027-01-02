@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2,6-di-tert-butyl-4-methoxy-  (C15H24O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        26DiTertButyl4Methoxyphenol;
+formula     C15H24O2;
+CAS         489-01-0;
+InChIKey    SLUKQUGVTITNSY-UHFFFAOYSA-N;
+MW          236.355;      // g/mol
+Tc          743.14;      // K
+Pc          20.908;      // bar
+omega       0.7291;      // -
+Tb          558.30;      // K
+HvapTb      58983.8;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6914535  2221.2666  -84.2468);
+    Trange        (200.0  578.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1212.4258 -0.87739296 0.00025478211);
+    Trange        (200.0  558.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7602074  0.00123716  0);
+    Trange        (200.0  558.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8803846;
+        D     -0.00038957;
+        E     0;
+        Tmin  200.0;
+        Tmax  558.3;
+    }
+}
+surfaceTension
+{
+    A     0.046586434;
+    B     0;
+    Tc    858.92;
+    n     0.998426;
+    Tmin  200.0;
+    Tmax  558.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-48.42 1.57404 -0.00117828 3.651e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466370.0;      // J/mol ideal-gas
+    s_298     581.52;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 7; } { group C; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-ditert-butyl-4-methoxy-phenol" "3,5-di-tert-butyl-4-hydroxyanisole" "3,5-di-t-butyl-4-hydroxyanisole" "phenol, 2,6-bis(1,1-dimethylethyl)-4-methoxy-" "2,6-bis(tert-butyl)-4-methoxyphenol" "phenol, 2,6-di-tert-butyl-4-methoxy-" "2,6-bis(1,1-dimethylethyl)-4-methoxyphenol" "2,6-ditert-butyl-4-methoxyphenol" "2,1-dimethylethyl)-4-methoxyphenol" "phenol,6-di-tert-butyl-4-methoxy-" "2,6-di-(tert-butyl)-4-methoxyphenol" "phenol,6-bis(1,1-dimethylethyl)-4-methoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-85370.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

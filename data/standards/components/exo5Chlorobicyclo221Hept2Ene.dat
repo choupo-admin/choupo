@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: exo-5-chlorobicyclo(2.2.1)hept-2-ene  (C7H9Cl, CAS 3721-19-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        exo5Chlorobicyclo221Hept2Ene;
+formula     C7H9Cl;
+CAS         3721-19-5;
+InChIKey    PSCJIEZOAFAQRM-UHFFFAOYSA-N;
+MW          128.599;      // g/mol
+Tc          622.61;      // K
+Pc          37.226;      // bar
+omega       0.2786;      // -
+Tb          409.43;      // K
+HvapTb      35542.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-82.47 0.8853 -0.00070328 2.258e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } { group CH=CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CHCl; count 1; } { group c-CH2; count 2; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-chloranylbicyclo[2.2.1]hept-2-ene" "exo-5-chlorobicyclo[2.2.1]hept-2-ene" "endo-5-chlorobicyclo(2.2.1)hept-2-ene" "endo-5-chlorobicyclo[2.2.1]hept-2-ene" "5-chlorobicyclo[2.2.1]hept-2-ene" "6-chlorobicyclo[2.2.1]hept-2-ene" "bicyclo[2.2.1]hept-2-ene, 5-chloro-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

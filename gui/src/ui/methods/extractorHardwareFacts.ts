@@ -88,3 +88,12 @@ export const TOTAL_M3 = STREAMS.extract.m3 + STREAMS.feed.m3;
 export const settler = (d: number): { minutes: number; volume: number; floor: number } => { const s = drop(d).seconds, volume = (TOTAL_M3 * s) / 3600; return { minutes: s / 60, volume, floor: volume / RISE }; };
 export const time = (s: number): string => (s < 100 ? `${g(s, 2)} s` : `${g(s / 60, 2)} min`);
 export const DECLARED_HETS: readonly number[] = [0.2, 0.5, 1];
+
+/** The design of the chapter, solvent as drops at half of flooding: ideal stages, declared HETS, m, and the characteristic velocity of its middle, mm/s. */
+export const BASE = { N: 5, HETS: 0.5, VK: 50, part: 0.5 } as const;
+/** page: its height, m; the allowed velocity of the drops, mm/s; and the diameter, m; the last two at the three declared characteristic velocities, slowest drops first. */
+export const HEIGHT = BASE.N * BASE.HETS;
+const byDrops = [...VKS].reverse().map((v) => design("solvent", v, BASE.part));
+export const ALLOWED = byDrops.map((r) => r.part * r.Vdf), DIAMETERS = byDrops.map((r) => r.D);
+/** page: the design with both flows doubled at the same ratio, drop speed and part of flooding: section, m2, and diameter, m. */
+export const DOUBLED = ((): { area: number; D: number } => { const area = 2 * design("solvent", BASE.VK, BASE.part).area; return { area, D: Math.sqrt((4 * area) / Math.PI) }; })();

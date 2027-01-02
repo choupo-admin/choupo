@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N'-(2-hydroxybenzylidene)isonicotinohydrazide  (C13H11N3O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2HydroxybenzylideneIsonicotinohydrazide;
+formula     C13H11N3O2;
+InChIKey    VBIZUNYMJSPHBH-OQLLNIDSSA-N;
+MW          241.250;      // g/mol
+Tc          952.12;      // K
+Pc          35.305;      // bar
+omega       1.1624;      // -
+Tb          724.84;      // K
+HvapTb      70550.0;      // J/mol
+Tm          521.35;      // K
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0811512  2368.0464  -143.791);
+    Trange        (521.4  744.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6380215  0.00131125  0);
+    Trange        (521.4  724.8);
+}
+surfaceTension
+{
+    A     0.0636434;
+    B     0;
+    Tc    1115.15;
+    n     1.54593;
+    Tmin  521.4;
+    Tmax  724.8;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    Tm { origin measured; source "doi:10.1016/j.tca.2016.07.008"; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,5,6,7,8-hexahydro-2,6-dioxo-4-Pteridinecarboxylic acid  (C7H6N4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        125678Hexahydro26Dioxo4PteridinecarboxylicAcid;
+formula     C7H6N4O4;
+InChIKey    MARHTFBYDSAMMF-UHFFFAOYSA-N;
+MW          210.149;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2812.4602 -4.718507 0.0026288261);
+    Trange        (200.0  550.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

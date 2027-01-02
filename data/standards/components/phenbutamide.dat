@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenbutamide  (C11H16N2O3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        phenbutamide;
+formula     C11H16N2O3S;
+InChIKey    AFOGBLYPWJJVAL-UHFFFAOYSA-N;
+MW          256.320;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1796.0655 -2.0079439 0.00082622927);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.11257463;
+    B     0;
+    Tc    1153.85;
+    n     2.91987;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

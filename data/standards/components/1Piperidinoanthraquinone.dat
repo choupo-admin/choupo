@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-piperidinoanthraquinone  (C19H17NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Piperidinoanthraquinone;
+formula     C19H17NO2;
+InChIKey    KKECLMYNUGARQZ-UHFFFAOYSA-N;
+MW          291.350;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8820402  0.00093359  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.096508711;
+    B     0;
+    Tc    1153.85;
+    n     2.72772;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

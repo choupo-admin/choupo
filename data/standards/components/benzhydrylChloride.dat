@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorodiphenylmethane  (C13H11Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzhydrylChloride;
+formula     C13H11Cl;
+CAS         90-99-3;
+InChIKey    ZDVDCDLBOLSVGM-UHFFFAOYSA-N;
+MW          202.681;      // g/mol
+Tc          816.85;      // K
+Pc          29.763;      // bar
+omega       0.4518;      // -
+Tb          569.98;      // K
+HvapTb      56242.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3850578  2120.9278  -85.6798);
+    Trange        (300.0  590.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1445.3772 -1.0974995 0.00032322515);
+    Trange        (300.0  570.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3009932  0.00128614  0);
+    Trange        (300.0  570.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.137998;
+        B     2087.78;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  570.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.103605;
+        D     4.48e-05;
+        E     0;
+        Tmin  300.0;
+        Tmax  570.0;
+    }
+}
+surfaceTension
+{
+    A     0.054882447;
+    B     0;
+    Tc    876.90;
+    n     0.873912;
+    Tmin  300.0;
+    Tmax  570.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-66.256407 1.1392028 -0.00091168636 2.9969584e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   140390.0;      // J/mol ideal-gas
+    s_298     473.44;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 2; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[chloranyl(phenyl)methyl]benzene" "chlorodiphenylmethane" "diphenylchloromethane" "diphenylmethyl chloride" "methane, chlorodiphenyl-" "benzene, 1,1'-(chloromethylene)bis-" "1,1'-(chloromethylene)bisbenzene" "benzhydryl chloride, polymer-bound" "(chlorophenylmethyl)benzene" "alpha-chloroditan" "diphenylchloromethane;" "(chloromethylene)dibenzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=269030.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

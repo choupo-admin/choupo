@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 2-(5,6,6,7-tetrahydro-5-oxo-1H-1,2,3-triazolo[4,5-d]pyrimidin-7-yl)propanedioate  (C11H15N5O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl25667Tetrahydro5Oxo1H123Triazolo45DPyrimidin7YlPropan;
+formula     C11H15N5O5;
+InChIKey    BEMVGYAANKDHAS-UHFFFAOYSA-N;
+MW          297.271;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (27.407567 1.0646403 -0.00056251416 7.1753885e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

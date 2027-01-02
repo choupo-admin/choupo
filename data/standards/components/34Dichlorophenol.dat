@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dichlorophenol  (C6H4Cl2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        34Dichlorophenol;
+formula     C6H4Cl2O;
+CAS         95-77-2;
+InChIKey    WDNBURPWRNALGP-UHFFFAOYSA-N;
+MW          162.997;      // g/mol
+Tc          782.40;      // K
+Pc          50.802;      // bar
+omega       0.5383;      // -
+Tb          531.96;      // K
+HvapTb      55398.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6703763  2127.8763  -75.7875);
+    Trange        (350.0  552.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1745.158 -1.1252949 0.00028967227);
+    Trange        (350.0  532.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9311339  0.00157418  0);
+    Trange        (350.0  532.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.555378;
+        B     2541.8325;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  532.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9072742;
+        D     -0.00029624;
+        E     0;
+        Tmin  350.0;
+        Tmax  532.0;
+    }
+}
+surfaceTension
+{
+    A     0.056207289;
+    B     0;
+    Tc    818.40;
+    n     0.59553;
+    Tmin  350.0;
+    Tmax  532.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-2.1467447 0.60592256 -0.00050489562 1.697067e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -158423.5;      // J/mol ideal gas
+    s_298     369.574;      // J/(mol K) absolute
+    vaporisation { dH_298 73239.0; }
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,4-bis(chloranyl)phenol" "phenol, 3,4-dichloro-" "4,5-dichlorophenol" "3,3-dichloro-hydroxybenzene" "3,4-dcp" "s993" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

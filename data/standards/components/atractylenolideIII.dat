@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: atractylenolide III  (C15H20O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        atractylenolideIII;
+formula     C15H20O3;
+InChIKey    FBMORZZOJSDNRQ-UHFFFAOYSA-N;
+MW          248.322;      // g/mol
+Tc          867.95;      // K
+Pc          24.851;      // bar
+omega       1.0967;      // -
+Tb          671.65;      // K
+HvapTb      58841.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8820506  2205.4615  -102.696);
+    Trange        (400.0  691.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.6655896  0.00118517  0);
+    Trange        (400.0  671.7);
+}
+surfaceTension
+{
+    A     0.050816729;
+    B     0;
+    Tc    1033.31;
+    n     1.28024;
+    Tmin  400.0;
+    Tmax  671.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

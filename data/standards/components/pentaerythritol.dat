@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(hydroxymethyl)-1,3-propanediol  (C5H12O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritol;
+formula     C5H12O4;
+CAS         115-77-5;
+InChIKey    WXZMFSXDPGVJKK-UHFFFAOYSA-N;
+MW          136.147;      // g/mol
+Tc          807.72;      // K
+Pc          58.183;      // bar
+omega       2.3082;      // -
+Tb          651.05;      // K
+HvapTb      61173.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9817377  2097.0704  -123.622);
+    Trange        (540.0  671.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-4.966 0.7406 -0.0005416 1.594e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -764200.0;      // J/mol ideal-gas
+    s_298     515.43;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group C; count 1; } { group OH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group C; count 1; } { group OH_p; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 4; } { group C; count 1; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-bis(hydroxymethyl)propane-1,3-diol" "pentek" "pentaerythrite" "auxinutril" "maxinutril" "monopentek" "penetek" "metab-auxil" "hercules p6" "1,3-propanediol, 2,2-bis(hydroxymethyl)-" "tetramethylolmethane" "methane tetramethylol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-553220.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

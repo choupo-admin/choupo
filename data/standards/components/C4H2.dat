@@ -19,6 +19,7 @@
 
 name           C4H2;
 formula        C4H2;
+InChIKey    LLCSWKVOHICRDD-UHFFFAOYSA-N;
 CAS            460-12-8;
 
 MW             50.06;       // kg/kmol
@@ -73,4 +74,9 @@ provenance
     }
     source   "McBride, Zehe & Gordon, NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species, NASA/TP-2002-211556 (2002)";
     licence  publicDomain;    // US government work (NASA), 17 U.S.C. 105
+}
+
+groups
+{
+    unifacDortmund ( { group CHtripleC; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }

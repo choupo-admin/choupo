@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2,2,6,6-tetramethyl-4-piperidinyl) maleate  (C22H38N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bis2266Tetramethyl4PiperidinylMaleate;
+formula     C22H38N2O4;
+InChIKey    SNOYIYKTIUXTEF-UHFFFAOYSA-N;
+MW          394.556;      // g/mol
+Tc          882.53;      // K
+Pc          13.127;      // bar
+omega       0.9314;      // -
+Tb          703.44;      // K
+HvapTb      56260.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.5142483  2072.7474  -112.662);
+    Trange        (420.0  723.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1316.5308 -0.97162259 0.00026516407);
+    Trange        (420.0  703.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.421161  0.00051499  0);
+    Trange        (420.0  703.4);
+}
+surfaceTension
+{
+    A     0.043918281;
+    B     0;
+    Tc    1082.21;
+    n     1.52018;
+    Tmin  420.0;
+    Tmax  703.4;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

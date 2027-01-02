@@ -1,0 +1,131 @@
+/*---------------------------------------------------------------------------*\
+  UNIFAC 2.0: subgroups (R_k, Q_k) and their main group.
+
+  SOURCE: Hayer, N.; Wendel, T.; Mandt, S.; Hasse, H.; Jirasek, F., Chem. Eng. J. 504 (2025)
+  158667, doi:10.1016/j.cej.2024.158667.
+  Read from the authors' own files, the ancillary data of arXiv:2408.05220v1.
+  LICENCE of those files: Creative Commons Attribution 4.0 (CC BY 4.0).
+  CHANGES: group names only (tokenizer-safe, those of the component records);
+  every number is copied as published.  Written by bin/curate/unifac2_tables.py.
+
+  EVERY interaction value here is a PREDICTION of a matrix-completion model
+  trained on measurements, also where the older table holds a fitted value.  Do
+  not mix rows of the two tables: each set was obtained as a whole.
+\*---------------------------------------------------------------------------*/
+
+subgroups
+(
+    { name CH3; number 1; mainGroup CH2; R 0.9011; Q 0.848; }
+    { name CH2; number 2; mainGroup CH2; R 0.6744; Q 0.54; }
+    { name CH; number 3; mainGroup CH2; R 0.4469; Q 0.228; }
+    { name C; number 4; mainGroup CH2; R 0.2195; Q 0; }
+    { name CH2=CH; number 5; mainGroup C=C; R 1.3454; Q 1.176; }
+    { name CH=CH; number 6; mainGroup C=C; R 1.1167; Q 0.867; }
+    { name CH2=C; number 7; mainGroup C=C; R 1.1173; Q 0.988; }
+    { name CH=C; number 8; mainGroup C=C; R 0.8886; Q 0.676; }
+    { name ACH; number 9; mainGroup ACH; R 0.5313; Q 0.4; }
+    { name AC; number 10; mainGroup ACH; R 0.3652; Q 0.12; }
+    { name ACCH3; number 11; mainGroup ACCH2; R 1.2663; Q 0.968; }
+    { name ACCH2; number 12; mainGroup ACCH2; R 1.0396; Q 0.66; }
+    { name ACCH; number 13; mainGroup ACCH2; R 0.8121; Q 0.348; }
+    { name OH; number 14; mainGroup OH; R 1; Q 1.2; }
+    { name CH3OH; number 15; mainGroup CH3OH; R 1.4311; Q 1.432; }
+    { name H2O; number 16; mainGroup H2O; R 0.92; Q 1.4; }
+    { name ACOH; number 17; mainGroup ACOH; R 0.8952; Q 0.68; }
+    { name CH3CO; number 18; mainGroup CH2CO; R 1.6724; Q 1.488; }
+    { name CH2CO; number 19; mainGroup CH2CO; R 1.4457; Q 1.18; }
+    { name CHO; number 20; mainGroup CHO; R 0.998; Q 0.948; }
+    { name CH3COO; number 21; mainGroup CCOO; R 1.9031; Q 1.728; }
+    { name CH2COO; number 22; mainGroup CCOO; R 1.6764; Q 1.42; }
+    { name HCOO; number 23; mainGroup HCOO; R 1.242; Q 1.188; }
+    { name CH3O; number 24; mainGroup CH2O; R 1.145; Q 1.088; }
+    { name CH2O; number 25; mainGroup CH2O; R 0.9183; Q 0.78; }
+    { name CH-O; number 26; mainGroup CH2O; R 0.6908; Q 0.468; }
+    { name FCH2O; number 27; mainGroup CH2O; R 0.9183; Q 1.1; }
+    { name CH3NH2; number 28; mainGroup CNH2; R 1.5959; Q 1.544; }
+    { name CH2NH2; number 29; mainGroup CNH2; R 1.3692; Q 1.236; }
+    { name CHNH2; number 30; mainGroup CNH2; R 1.1417; Q 0.924; }
+    { name CH3NH; number 31; mainGroup CNH; R 1.4337; Q 1.244; }
+    { name CH2NH; number 32; mainGroup CNH; R 1.207; Q 0.936; }
+    { name CHNH; number 33; mainGroup CNH; R 0.9795; Q 0.624; }
+    { name CH3N; number 34; mainGroup _C_3N; R 1.1865; Q 0.94; }
+    { name CH2N; number 35; mainGroup _C_3N; R 0.9597; Q 0.632; }
+    { name ACNH2; number 36; mainGroup ACNH2; R 1.06; Q 0.816; }
+    { name C5H5N; number 37; mainGroup Pyridine; R 2.9993; Q 2.113; }
+    { name C5H4N; number 38; mainGroup Pyridine; R 2.8332; Q 1.833; }
+    { name C5H3N; number 39; mainGroup Pyridine; R 2.667; Q 1.553; }
+    { name CH3CN; number 40; mainGroup CCN; R 1.8701; Q 1.724; }
+    { name CH2CN; number 41; mainGroup CCN; R 1.6434; Q 1.416; }
+    { name COOH; number 42; mainGroup COOH; R 1.3013; Q 1.224; }
+    { name HCOOH; number 43; mainGroup COOH; R 1.528; Q 1.532; }
+    { name CH2Cl; number 44; mainGroup CCl; R 1.4654; Q 1.264; }
+    { name CHCl; number 45; mainGroup CCl; R 1.238; Q 0.952; }
+    { name CCl; number 46; mainGroup CCl; R 1.0106; Q 0.724; }
+    { name CH2Cl2; number 47; mainGroup CCl2; R 2.2564; Q 1.988; }
+    { name CHCl2; number 48; mainGroup CCl2; R 2.0606; Q 1.684; }
+    { name CCl2; number 49; mainGroup CCl2; R 1.8016; Q 1.448; }
+    { name CHCl3; number 50; mainGroup CCl3; R 2.87; Q 2.41; }
+    { name CCl3; number 51; mainGroup CCl3; R 2.6401; Q 2.184; }
+    { name CCl4; number 52; mainGroup CCl4; R 3.39; Q 2.91; }
+    { name ACCl; number 53; mainGroup ACCl; R 1.1562; Q 0.844; }
+    { name CH3NO2; number 54; mainGroup CNO2; R 2.0086; Q 1.868; }
+    { name CH2NO2; number 55; mainGroup CNO2; R 1.7818; Q 1.56; }
+    { name CHNO2; number 56; mainGroup CNO2; R 1.5544; Q 1.248; }
+    { name ACNO2; number 57; mainGroup ACNO2; R 1.4199; Q 1.104; }
+    { name CS2; number 58; mainGroup CS2; R 2.057; Q 1.65; }
+    { name CH3SH; number 59; mainGroup CH3SH; R 1.877; Q 1.676; }
+    { name CH2SH; number 60; mainGroup CH3SH; R 1.651; Q 1.368; }
+    { name Furfural; number 61; mainGroup Furfural; R 3.168; Q 2.484; }
+    { name _CH2OH_2; number 62; mainGroup DOH; R 2.4088; Q 2.248; }
+    { name I; number 63; mainGroup I; R 1.264; Q 0.992; }
+    { name Br; number 64; mainGroup Br; R 0.9492; Q 0.832; }
+    { name CH_C; number 65; mainGroup C_C; R 1.292; Q 1.088; }
+    { name C_C; number 66; mainGroup C_C; R 1.0613; Q 0.784; }
+    { name Me2SO; number 67; mainGroup Me2SO; R 2.8266; Q 2.472; }
+    { name ACRY; number 68; mainGroup ACRY; R 2.3144; Q 2.052; }
+    { name Cl_C=C_; number 69; mainGroup ClCC; R 0.791; Q 0.724; }
+    { name C=C; number 70; mainGroup C=C; R 0.6605; Q 0.485; }
+    { name ACF; number 71; mainGroup ACF; R 0.6948; Q 0.524; }
+    { name DMF-1; number 72; mainGroup DMF; R 3.0856; Q 2.736; }
+    { name DMF-2; number 73; mainGroup DMF; R 2.6322; Q 2.12; }
+    { name CF3; number 74; mainGroup CF2; R 1.406; Q 1.38; }
+    { name CF2; number 75; mainGroup CF2; R 1.0105; Q 0.92; }
+    { name CF; number 76; mainGroup CF2; R 0.615; Q 0.46; }
+    { name COO; number 77; mainGroup COO; R 1.38; Q 1.2; }
+    { name SiH3; number 78; mainGroup SiH2; R 1.6035; Q 1.2632; }
+    { name SiH2; number 79; mainGroup SiH2; R 1.4443; Q 1.0063; }
+    { name SiH; number 80; mainGroup SiH2; R 1.2853; Q 0.7494; }
+    { name Si; number 81; mainGroup SiH2; R 1.047; Q 0.4099; }
+    { name SiH2O; number 82; mainGroup SiO; R 1.4838; Q 1.0621; }
+    { name SiHO; number 83; mainGroup SiO; R 1.303; Q 0.7639; }
+    { name SiO; number 84; mainGroup SiO; R 1.1044; Q 0.4657; }
+    { name NMP; number 85; mainGroup NMP; R 3.981; Q 3.2; }
+    { name CCl3F; number 86; mainGroup CClF; R 3.0356; Q 2.644; }
+    { name CCl2F; number 87; mainGroup CClF; R 2.2287; Q 1.916; }
+    { name HCCl2F; number 88; mainGroup CClF; R 2.406; Q 2.116; }
+    { name HCClF; number 89; mainGroup CClF; R 1.6493; Q 1.416; }
+    { name CClF2; number 90; mainGroup CClF; R 1.8174; Q 1.648; }
+    { name HCClF2; number 91; mainGroup CClF; R 1.967; Q 1.828; }
+    { name CClF3; number 92; mainGroup CClF; R 2.1721; Q 2.1; }
+    { name CCl2F2; number 93; mainGroup CClF; R 2.6243; Q 2.376; }
+    { name CONH2; number 94; mainGroup CON; R 1.4515; Q 1.248; }
+    { name CONHCH3; number 95; mainGroup CON; R 2.1905; Q 1.796; }
+    { name CONHCH2; number 96; mainGroup CON; R 1.9637; Q 1.488; }
+    { name CON_CH3_2; number 97; mainGroup CON; R 2.8589; Q 2.428; }
+    { name CONCH3CH2; number 98; mainGroup CON; R 2.6322; Q 2.12; }
+    { name CON_CH2_2; number 99; mainGroup CON; R 2.4054; Q 1.812; }
+    { name C2H5O2; number 100; mainGroup OCCOH; R 2.1226; Q 1.904; }
+    { name C2H4O2; number 101; mainGroup OCCOH; R 1.8952; Q 1.592; }
+    { name CH3S; number 102; mainGroup CH2S; R 1.613; Q 1.368; }
+    { name CH2S; number 103; mainGroup CH2S; R 1.3863; Q 1.06; }
+    { name CHS; number 104; mainGroup CH2S; R 1.1589; Q 0.748; }
+    { name Morpholine; number 105; mainGroup Morpholine; R 3.474; Q 2.796; }
+    { name C4H4S; number 106; mainGroup Thiophene; R 2.8569; Q 2.14; }
+    { name C4H3S; number 107; mainGroup Thiophene; R 2.6908; Q 1.86; }
+    { name C4H2S; number 108; mainGroup Thiophene; R 2.5247; Q 1.58; }
+    { name NCO; number 109; mainGroup NCO; R 1.0567; Q 0.732; }
+    { name CH2SuCH2; number 118; mainGroup Sulfones; R 2.6869; Q 2.12; }
+    { name CH2SuCH; number 119; mainGroup Sulfones; R 2.4595; Q 1.808; }
+    { name Imidazolium; number 178; mainGroup Imidazolium; R 2.026; Q 0.868; }
+    { name BTI; number 179; mainGroup BTI; R 5.774; Q 4.932; }
+);

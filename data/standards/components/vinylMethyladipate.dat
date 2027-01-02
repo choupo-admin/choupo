@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinyl methyladipate  (C9H14O4, CAS 2969-87-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        vinylMethyladipate;
+formula     C9H14O4;
+CAS         2969-87-1;
+InChIKey    ABUZDQCQXDZFRG-UHFFFAOYSA-N;
+MW          186.207;      // g/mol
+Tc          698.41;      // K
+Pc          24.267;      // bar
+omega       0.7289;      // -
+Tb          518.64;      // K
+HvapTb      49772.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.534 0.72922 -0.0002995 -9e-10);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "o6-ethenyl o1-methyl hexanedioate" "methyl vinyl adipate" "adipic acid, methyl vinyl ester" "6-o-ethenyl 1-o-methyl hexanedioate" "hexanedioic acid, ethenyl methyl ester" "hexanedioic acid, ethenyl methyl ester (9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -738220.0;      // J/mol ideal-gas
+    s_298     604.54;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-508000.0"; }
+}

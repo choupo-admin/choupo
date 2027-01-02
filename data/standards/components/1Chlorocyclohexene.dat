@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Chlorocyclohexene  (C6H9Cl)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Chlorocyclohexene;
+formula     C6H9Cl;
+CAS         930-66-5;
+InChIKey    BUAKPITZELZWNI-UHFFFAOYSA-N;
+MW          116.588;      // g/mol
+Tc          635.47;      // K
+Pc          40.466;      // bar
+omega       0.2587;      // -
+Tb          412.49;      // K
+HvapTb      38020.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.127324  1455.4472  -59.3662);
+    Trange        (200.0  432.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1334.4345 -1.2127924 0.00044148114);
+    Trange        (200.0  412.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.7092847  0.00148127  0);
+    Trange        (200.0  412.5);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.659904;
+        B     1123.9797;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  412.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.5857382;
+        D     -0.00177154;
+        E     0;
+        Tmin  200.0;
+        Tmax  412.5;
+    }
+}
+surfaceTension
+{
+    A     0.071044417;
+    B     0;
+    Tc    635.47;
+    n     1.24714;
+    Tmin  200.0;
+    Tmax  412.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-21.443032 0.58601327 -0.00042365127 1.2888777e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -42313.5;      // J/mol ideal gas
+    s_298     340.342;      // J/(mol K) absolute
+    vaporisation { dH_298 37784.0; }
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH=C; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group Cl_C=C_; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 4; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-chloranylcyclohexene" "cyclohexene, 1-chloro-" "1-chloro-cyclohexene" "1-chlorocyclohex-1-ene" "i-chlorocyclohexane" "cyclohexene, 1-chloro- (8ci)(9ci)" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

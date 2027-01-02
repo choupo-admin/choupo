@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(4-hydroxyphenyl)-  (C10H11NO3S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid24Hydroxyphenyl;
+formula     C10H11NO3S;
+InChIKey    TWPYJYQNZHPNGQ-UHFFFAOYSA-N;
+MW          225.262;      // g/mol
+Tc          962.53;      // K
+Pc          48.025;      // bar
+omega       1.1344;      // -
+Tb          716.70;      // K
+HvapTb      77547.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.357726  2401.8408  -164.813);
+    Trange        (200.0  736.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

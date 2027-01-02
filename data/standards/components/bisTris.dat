@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-hydroxyethyl)iminotris(hydroxymethyl)methane  (C8H19NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bisTris;
+formula     C8H19NO5;
+CAS         6976-37-0;
+InChIKey    OWMVSZAMULFTJU-UHFFFAOYSA-N;
+MW          209.242;      // g/mol
+surfaceTension
+{
+    A     0.18517075;
+    B     0;
+    Tc    1153.85;
+    n     3.62118;
+    Tmin  430.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (32.9209 0.95506101 -0.0004384966 3.9999292e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -910820.0;      // J/mol ideal-gas
+    s_298     699.25;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group C; count 1; } { group OH; count 5; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group C; count 1; } { group OH_p; count 5; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 7; } { group C; count 1; } { group OH; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[bis(2-hydroxyethyl)amino]-2-(hydroxymethyl)propane-1,3-diol" "bistris" "bis-tris buffer" "2,2-bis(hydroxymethyl)-2,2',2''-nitrilotriethanol" "bis(2-hydroxyethyl)aminotris(hydroxymethyl)methane" "bis(2-hydroxyethyl)iminotris(hydroxymethyl)methane" "2-[bis-(2-hydroxy-ethyl)-amino]-2-hydroxymethyl-propane-1,3-diol" "2,2-bis(hydroxymethyl)-2,2',2-nitrilotriethanol" "2,2-bis(hydroxymethyl)-2,2,2-nitrilotriethanol" "bis(2-hydroxyethyl)amino-tris(hydroxymethyl)methane" "2-bis(2-hydroxyethyl)amino-2-(hydroxymethyl)-1,3-propanediol" "2-(bis(2-hydroxyethyl)amino)-2-(hydroxymethyl)propane-1,3-diol" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-554000.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

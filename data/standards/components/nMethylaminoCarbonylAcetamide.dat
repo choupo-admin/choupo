@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(Methylamino) carbonyl]-acetamide  (C4H8N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylaminoCarbonylAcetamide;
+formula     C4H8N2O2;
+InChIKey    XRVHSOXXNQTWAW-UHFFFAOYSA-N;
+MW          116.120;      // g/mol
+Tc          838.37;      // K
+Pc          47.562;      // bar
+omega       0.8060;      // -
+Tb          599.32;      // K
+HvapTb      67286.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.6404638  2195.2691  -125.661);
+    Trange        (460.0  619.3);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1649.1851 -1.6543115 0.00057889058);
+    Trange        (460.0  599.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8794323  0.00177818  0);
+    Trange        (460.0  599.3);
+}
+surfaceTension
+{
+    A     0.06012515;
+    B     0;
+    Tc    922.02;
+    n     1.02298;
+    Tmin  460.0;
+    Tmax  599.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

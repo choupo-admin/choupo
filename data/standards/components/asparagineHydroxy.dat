@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: asparagine, α-hydroxy-  (C4H8N2O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        asparagineHydroxy;
+formula     C4H8N2O4;
+InChIKey    FRIKVISYRMWLOW-SCSAIBSYSA-N;
+MW          148.118;      // g/mol
+Tc          874.34;      // K
+Pc          66.639;      // bar
+omega       1.6955;      // -
+Tb          672.95;      // K
+HvapTb      81160.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.7642273  2418.896  -164.624);
+    Trange        (200.0  693.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2346.8744 -3.1745687 0.0014483304);
+    Trange        (200.0  673.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (39.328984 0.42905444 -0.00016585488 -1.0721494e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

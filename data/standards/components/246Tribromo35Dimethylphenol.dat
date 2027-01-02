@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-tribromo-3,5-dimethylphenol  (C8H7Br3O, CAS 56759-60-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        246Tribromo35Dimethylphenol;
+formula     C8H7Br3O;
+CAS         56759-60-5;
+InChIKey    OXUOISZCFYHEAT-UHFFFAOYSA-N;
+MW          358.855;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (34.56 0.71614 -0.000645 2.453e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group AC; count 3; } { group ACCH3; count 2; } { group ACOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 3; } { group ACCH3; count 2; } { group ACOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group dC_ring; count 6; } { group Br; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,4,6-tris(bromanyl)-3,5-dimethyl-phenol" "tribromodimethylphenol" "phenol, tribromodimethyl-" "2,4,6-tribromo-3,5-dimethyl-phenol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -116120.0;      // J/mol ideal-gas
+    s_298     516.11;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-21290.0"; }
+}

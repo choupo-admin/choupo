@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2-dihydroxy-4-(1-hydroxy-2-isopropylamino)ethyl-  (C11H17NO3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dihydroxy41Hydroxy2IsopropylaminoEthyl;
+formula     C11H17NO3;
+InChIKey    XOQIKMQBHDHNPF-UHFFFAOYSA-N;
+MW          211.261;      // g/mol
+Tc          866.97;      // K
+Pc          42.607;      // bar
+omega       1.6575;      // -
+Tb          681.23;      // K
+HvapTb      73897.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4014746  2323.1349  -152.735);
+    Trange        (200.0  701.2);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+}

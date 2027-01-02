@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2-chloroethylthio)ethyl ethyl ether  (C6H13ClOS, CAS 114811-33-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroethylthioEthylEthylEther;
+formula     C6H13ClOS;
+CAS         114811-33-5;
+InChIKey    UXYAOPOYEMOOHI-UHFFFAOYSA-N;
+MW          168.679;      // g/mol
+Tc          660.50;      // K
+Pc          29.828;      // bar
+omega       0.5048;      // -
+Tb          465.51;      // K
+HvapTb      42562.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (55.425 0.51181 -0.0001718 -1.32e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 5; } { group Cl; count 1; } { group O; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-chloroethylsulfanyl)-2-ethoxy-ethane" "ethane, 1-chloro-2-[(2-ethoxyethyl)thio]-" "1-chloro-2-(2-ethoxyethylsulfanyl)ethane" "1-(2-chloroethylsulfanyl)-2-ethoxyethane" "1-chloro-2-[(2-ethoxyethyl)sulfanyl]ethane" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273260.0;      // J/mol ideal-gas
+    s_298     495.81;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-84170.0"; }
+}

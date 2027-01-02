@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Propyl hydrogen thylphosphonothioate  (C5H13O2PS)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        sPropylHydrogenThylphosphonothioate;
+formula     C5H13O2PS;
+InChIKey    GAUZNBVNWHOFPT-UHFFFAOYSA-N;
+MW          168.191;      // g/mol
+Tb          585.52;      // K
+HvapTb      66151.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8132605  2293.2445  -108.515);
+    Trange        (200.0  605.5);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1505.7097 -1.335925 0.00045410753);
+    Trange        (200.0  585.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

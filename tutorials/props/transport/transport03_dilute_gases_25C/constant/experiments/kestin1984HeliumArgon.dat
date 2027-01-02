@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Viscosity and thermal conductivity of helium, argon and three mixtures of the
+  two at low density, 300 to 973.15 K: reference values.
+
+  WHAT THE VALUES ARE.  The authors' correlation of measurements of several
+  properties by an extended law of corresponding states, tabulated at round
+  temperatures.  They are not raw measurements.  Estimated accuracy of the fit
+  from 50 to 1000 K (their Table a, page 237): viscosity 0.3 % for each pure
+  gas and 0.4 % for the mixtures, conductivity 0.7 % for all.
+
+  Tables 1 (helium), 3 (argon), 9, 10 and 11 (helium mole fraction 0.25, 0.50
+  and 0.75), pages 238 to 241.  Only tabulated temperatures, none interpolated:
+  300 K, and 100, 300, 500 and 700 C, written here in kelvin.  The copy served
+  by NIST (srd.nist.gov/jpcrdreprint/1.555703.pdf) is a scan; every digit was
+  read on the page image, and rows with a damaged line were left out.
+
+  NOT READ BY THE ENGINE; bin/curate/c1088_kinetic_rows.py reads this file.
+\*---------------------------------------------------------------------------*/
+
+provenance
+{
+    //  sha256 is of the `data ( );` block of THIS file as transcribed.
+    sha256       "69e0e856ad5af7cf41cffafdb0602a3dfee33c4ac091e5dca9d07d4e563eab94";
+    origin       literature;
+    kind         adopted;
+    basis        "evaluated: correlation of measured properties of the noble gases and their mixtures at low density";
+    citation     "Kestin, J.; Knierim, K.; Mason, E. A.; Najafi, B.; Ro, S. T.; Waldman, M. (1984). Equilibrium and Transport Properties of the Noble Gases and Their Mixtures at Low Density. J. Phys. Chem. Ref. Data 13, 229, Tables 1, 3, 9, 10 and 11. doi:10.1063/1.555703";
+}
+
+property    gasViscosityAndConductivity;
+system      ( He Ar );
+
+columns
+(
+    { name T; unit K; }  { name x[He]; unit -; }  { name mu; unit uPa.s; }  { name lambda; unit mW/(m.K); }
+);
+data
+(
+    300     1     20.04  156.66
+    373.15  1     23.25  181.75
+    573.15  1     31.28  244.39
+    773.15  1     38.58  301.39
+    973.15  1     45.41  354.70
+    300     0     22.83  17.83
+    373.15  0     27.29  21.33
+    573.15  0     37.78  29.56
+    773.15  0     46.70  36.56
+    973.15  0     54.65  42.80
+    300     0.25  23.33  32.71
+    300     0.5   23.67  54.36
+    300     0.75  23.30  89.28
+    973.15  0.25  54.88  75.05
+    973.15  0.5   54.58  122.73
+    973.15  0.75  52.70  200.93
+);

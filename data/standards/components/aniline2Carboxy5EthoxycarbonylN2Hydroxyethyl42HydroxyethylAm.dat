@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-carboxy-5-ethoxycarbonyl-N-(2-hydroxyethyl)-4-(2-hydroxyethyl)amino-  (C14H20N2O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2Carboxy5EthoxycarbonylN2Hydroxyethyl42HydroxyethylAm;
+formula     C14H20N2O6;
+InChIKey    XUTKOWDDAPBQID-UHFFFAOYSA-N;
+MW          312.322;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2396.6357 -3.7862286 0.002019235);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.28747597;
+    B     0;
+    Tc    1153.85;
+    n     4.98423;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

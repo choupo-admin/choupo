@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4′-methoxybenzylidene)-2-phenazinoylhydrazine  (C21H16N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        14Methoxybenzylidene2Phenazinoylhydrazine;
+formula     C21H16N4O2;
+InChIKey    SKYPICGUAIZFFW-UHFFFAOYSA-N;
+MW          356.385;      // g/mol
+surfaceTension
+{
+    A     0.093421333;
+    B     0;
+    Tc    1153.85;
+    n     2.94497;
+    Tmin  540.0;
+    Tmax  570.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

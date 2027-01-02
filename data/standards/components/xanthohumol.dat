@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: xanthohumol  (C21H22O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        xanthohumol;
+formula     C21H22O5;
+InChIKey    ORXQGKIUCDPEAJ-YRNVUSSQSA-N;
+MW          354.402;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2031.2155 -2.6508199 0.0011378857);
+    Trange        (470.0  550.0);
+}
+surfaceTension
+{
+    A     0.11745156;
+    B     0;
+    Tc    1153.85;
+    n     3.20373;
+    Tmin  470.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Difluorobiphenyl  (C12H8F2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        22Difluorobiphenyl;
+formula     C12H8F2;
+CAS         388-82-9;
+InChIKey    PXFIPIAXFGAEMJ-UHFFFAOYSA-N;
+MW          190.192;      // g/mol
+Tc          762.11;      // K
+Pc          29.926;      // bar
+omega       0.4920;      // -
+Tb          535.68;      // K
+HvapTb      51225.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2221449  1906.6603  -83.4861);
+    Trange        (300.0  555.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1515.4375 -1.0581818 0.0002935152);
+    Trange        (300.0  535.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.2260114  0.00125822  0);
+    Trange        (300.0  535.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.01857;
+        B     2031.3933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  535.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.1154954;
+        D     5.312e-05;
+        E     0;
+        Tmin  300.0;
+        Tmax  535.7;
+    }
+}
+surfaceTension
+{
+    A     0.052694475;
+    B     0;
+    Tc    824.13;
+    n     0.80065;
+    Tmin  300.0;
+    Tmax  535.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-80.065774 1.1960212 -0.001024659 3.5412176e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -233110.0;      // J/mol ideal-gas
+    s_298     461.65;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group F; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-fluoranyl-2-(2-fluorophenyl)benzene" "1,1'-biphenyl, 2,2'-difluoro-" "1-fluoro-2-(2-fluorophenyl)benzene" "2,2'-difluoro-1,1'-biphenyl" "1,1'-biphenyl,2,2'-difluoro-" "2-fluoro-1-(2-fluorophenyl)benzene" "1-fluoro-2-(2-fluorophenyl)-benzene" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-133900.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

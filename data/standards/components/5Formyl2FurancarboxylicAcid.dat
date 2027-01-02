@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-formyl-2-furancarboxylic acid  (C6H4O4)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5Formyl2FurancarboxylicAcid;
+formula     C6H4O4;
+InChIKey    SHNRXUWGUKDPMA-UHFFFAOYSA-N;
+MW          140.094;      // g/mol
+Tc          858.87;      // K
+Pc          52.132;      // bar
+omega       0.9039;      // -
+Tb          618.62;      // K
+HvapTb      68456.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.515572  2176.7348  -135.955);
+    Trange        (470.0  638.6);
+}
+surfaceTension
+{
+    A     0.06818224;
+    B     0;
+    Tc    951.72;
+    n     0.862188;
+    Tmin  470.0;
+    Tmax  618.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (14.128052 0.55843294 -0.0003969364 1.0591784e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

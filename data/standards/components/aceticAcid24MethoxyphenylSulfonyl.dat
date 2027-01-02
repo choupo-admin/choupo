@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-methoxyphenyl)sulfonyl-  (C9H10O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24MethoxyphenylSulfonyl;
+formula     C9H10O5S;
+InChIKey    ULPRUSMQMAGYSC-UHFFFAOYSA-N;
+MW          230.234;      // g/mol
+Tb          731.25;      // K
+HvapTb      69755.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9861284  2325.1919  -147.089);
+    Trange        (200.0  751.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2029.9187 -2.3741432 0.00095637741);
+    Trange        (200.0  731.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.126081 0.82614941 -0.00049753599 1.0191643e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -739560.0;      // J/mol ideal gas
+    s_298     565.246;      // J/(mol K) absolute
+    vaporisation { dH_298 134683.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

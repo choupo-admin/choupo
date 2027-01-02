@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2,4(5)-diphenyl-  (C15H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole245Diphenyl;
+formula     C15H12N2;
+InChIKey    FHHCKYIBYRNHOZ-UHFFFAOYSA-N;
+MW          220.275;      // g/mol
+Tc          1039.17;      // K
+Pc          33.999;      // bar
+omega       0.6788;      // -
+Tb          746.60;      // K
+HvapTb      60306.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.519555  2184.8972  -124.807);
+    Trange        (200.0  766.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5354895  0.0011971  0);
+    Trange        (200.0  746.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.422148;
+        B     3417.418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  746.6;
+    }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

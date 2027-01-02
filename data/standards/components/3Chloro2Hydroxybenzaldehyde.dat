@@ -1,0 +1,85 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzaldehyde, 3-chloro-2-hydroxy-  (C7H5ClO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro2Hydroxybenzaldehyde;
+formula     C7H5ClO2;
+CAS         1927-94-2;
+InChIKey    DOHOPUBZLWVZMZ-UHFFFAOYSA-N;
+MW          156.565;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+Tc          725.85;      // K
+Pc          51.906;      // bar
+omega       0.7046;      // -
+Tb          507.68;      // K
+HvapTb      49631.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4240032  1940.7997  -68.4171);
+    Trange        (200.0  527.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.9335432  0.00145039  0);
+    Trange        (200.0  507.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.352353;
+        B     1720.9177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  507.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.8052312;
+        D     -0.00047674;
+        E     0;
+        Tmin  200.0;
+        Tmax  507.7;
+    }
+}
+surfaceTension
+{
+    A     0.065571678;
+    B     0;
+    Tc    781.05;
+    n     0.82683;
+    Tmin  200.0;
+    Tmax  507.7;
+}
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group CHO; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-chloranyl-2-oxidanyl-benzaldehyde" "3-chlorosalicylaldehyde" "3-chloro-2-hydroxy-benzaldehyde" "benzaldehyde, 3-chloro-2-hydroxy-" "benzaldehyde,3-chloro-2-hydroxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

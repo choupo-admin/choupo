@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl methanephosphonate  (C3H9O3P)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylMethanephosphonate;
+formula     C3H9O3P;
+InChIKey    VONWDASPFIQPDY-UHFFFAOYSA-N;
+MW          124.076;      // g/mol
+Tb          451.91;      // K
+HvapTb      47231.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.8443342  1938.0328  -51.3715);
+    Trange        (200.0  471.9);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1485.0366 -1.2235642 0.00040627311);
+    Trange        (200.0  451.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.014382  0.00132625  0);
+    Trange        (200.0  451.9);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.015755;
+        B     1660.377;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  451.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.3925806;
+        D     -0.00161752;
+        E     0;
+        Tmin  200.0;
+        Tmax  451.9;
+    }
+}
+surfaceTension
+{
+    A     0.068687396;
+    B     0;
+    Tc    695.24;
+    n     1.30515;
+    Tmin  200.0;
+    Tmax  451.9;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je8010024 doi:10.1021/je900258f"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-0989-8"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1007/s10765-011-0989-8"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+}

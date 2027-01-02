@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7,8-Benzoflavone  (C19H12O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        78Benzoflavone;
+formula     C19H12O2;
+InChIKey    VFMMPHCGEFXGIP-UHFFFAOYSA-N;
+MW          272.303;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.7713735  0.00095628  0);
+    Trange        (440.0  550.0);
+}
+surfaceTension
+{
+    A     0.070949995;
+    B     0;
+    Tc    1153.85;
+    n     1.70717;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-94.11407 1.5739063 -0.0012781424 4.1833406e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

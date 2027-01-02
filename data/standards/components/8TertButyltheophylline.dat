@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-tert-butyltheophylline  (C11H16N4O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        8TertButyltheophylline;
+formula     C11H16N4O2;
+InChIKey    XYJHSFMKSQCVGW-UHFFFAOYSA-N;
+MW          236.275;      // g/mol
+Tc          969.72;      // K
+Pc          31.385;      // bar
+omega       1.0018;      // -
+Tb          731.32;      // K
+HvapTb      73775.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.1502261  2383.9892  -156.107);
+    Trange        (410.0  751.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8673939  0.00086721  0);
+    Trange        (410.0  731.3);
+}
+surfaceTension
+{
+    A     0.064433331;
+    B     0;
+    Tc    1125.11;
+    n     1.9947;
+    Tmin  410.0;
+    Tmax  731.3;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

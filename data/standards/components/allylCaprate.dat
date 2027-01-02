@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: allyl caprate  (C13H24O2, CAS 57856-81-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        allylCaprate;
+formula     C13H24O2;
+CAS         57856-81-2;
+InChIKey    DQVOTEHORLHPRW-UHFFFAOYSA-N;
+MW          212.333;      // g/mol
+Tc          720.80;      // K
+Pc          17.089;      // bar
+omega       0.7535;      // -
+Tb          551.94;      // K
+HvapTb      51269.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (13.489 1.16402 -0.0006117 1.038e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "prop-2-enyl decanoate" "allyl decanoate" "decanoic acid, 2-propenyl ester" "decanoic acid, 2-propen-1-yl ester" "allyl n-caprate" "alloconon" "prop-2-en-1-yl decanoate" "decanoic acid,2-propen-1-yl ester" "decanoicacid, 2-propenyl ester (9ci); allyl caprate; allyl decanoate" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -503500.0;      // J/mol ideal-gas
+    s_298     709.06;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-163950.0"; }
+}

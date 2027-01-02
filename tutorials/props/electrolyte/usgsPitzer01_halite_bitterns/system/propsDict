@@ -1,0 +1,157 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  usgsPitzer01_halite_bitterns --- halite in two magnesium-calcium chloride
+  bitterns from 0 to 100 C, on the closed Pitzer set UsgsPitzer2025 (the USGS
+  Pitzer database with temperature), against the measured solubilities of
+  Clynne & Potter (1984), USGS Open-File Report 84-217, Table 2.
+
+  Each operation is the starting bittern (Table 1) plus 2.5 mol/kg of NaCl more
+  than dissolves; halite comes to equilibrium (`equilibrate`) and the sodium
+  left in solution is the solubility.  NBT-6 is NaCl 5, KCl 5, MgCl2 10,
+  CaCl2 10 g per 100 g (I about 11 mol/kg at saturation); WIPP-A is NaCl 8.43,
+  KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g (I about 8.5).
+  The totals are mol per kg of water of the starting solution.  The numbers,
+  good and bad, are in README.md.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        halite_NBT6_25p66C;
+        type        speciate;
+        temperature 298.81;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_25p66C.csv; }
+    }
+    {
+        name        halite_NBT6_38p42C;
+        type        speciate;
+        temperature 311.57;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_38p42C.csv; }
+    }
+    {
+        name        halite_NBT6_52p31C;
+        type        speciate;
+        temperature 325.46;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_52p31C.csv; }
+    }
+    {
+        name        halite_NBT6_70p85C;
+        type        speciate;
+        temperature 344.00;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_70p85C.csv; }
+    }
+    {
+        name        halite_NBT6_88p62C;
+        type        speciate;
+        temperature 361.77;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_88p62C.csv; }
+    }
+    {
+        name        halite_NBT6_99p36C;
+        type        speciate;
+        temperature 372.51;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 3.7222 mol/kg; K 0.9581 mol/kg; Mg 1.5004 mol/kg; Ca 1.2872 mol/kg; Cl 10.2555 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_NBT6_99p36C.csv; }
+    }
+    {
+        name        halite_WIPPA_0p37C;
+        type        speciate;
+        temperature 273.52;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 4.5072 mol/kg; K 0.8509 mol/kg; Mg 1.5948 mol/kg; Ca 0.0168 mol/kg; Cl 8.5005 mol/kg; SO4 0.0404 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_WIPPA_0p37C.csv; }
+    }
+    {
+        name        halite_WIPPA_21p07C;
+        type        speciate;
+        temperature 294.22;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 4.5072 mol/kg; K 0.8509 mol/kg; Mg 1.5948 mol/kg; Ca 0.0168 mol/kg; Cl 8.5005 mol/kg; SO4 0.0404 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_WIPPA_21p07C.csv; }
+    }
+    {
+        name        halite_WIPPA_47p71C;
+        type        speciate;
+        temperature 320.86;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 4.5072 mol/kg; K 0.8509 mol/kg; Mg 1.5948 mol/kg; Ca 0.0168 mol/kg; Cl 8.5005 mol/kg; SO4 0.0404 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_WIPPA_47p71C.csv; }
+    }
+    {
+        name        halite_WIPPA_74p26C;
+        type        speciate;
+        temperature 347.41;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 4.5072 mol/kg; K 0.8509 mol/kg; Mg 1.5948 mol/kg; Ca 0.0168 mol/kg; Cl 8.5005 mol/kg; SO4 0.0404 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_WIPPA_74p26C.csv; }
+    }
+    {
+        name        halite_WIPPA_98p86C;
+        type        speciate;
+        temperature 372.01;
+        activitySet UsgsPitzer2025;
+        activitySetReason "the measured solubilities are compared with the USGS Pitzer set as one fit: its pairs, mixing terms and halite constant together";
+        totals      { Na 4.5072 mol/kg; K 0.8509 mol/kg; Mg 1.5948 mol/kg; Ca 0.0168 mol/kg; Cl 8.5005 mol/kg; SO4 0.0404 mol/kg; }
+        pH          7;
+        diagSpecies ( Na Cl );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_WIPPA_98p86C.csv; }
+    }
+);

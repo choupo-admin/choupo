@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',5,5'-tetramethyl-1,1'-bipyrrole  (C12H16N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        2255Tetramethyl11Bipyrrole;
+formula     C12H16N2;
+InChIKey    PANKTSHEKUXUFL-UHFFFAOYSA-N;
+MW          188.274;      // g/mol
+Tc          843.97;      // K
+Pc          27.297;      // bar
+omega       0.6321;      // -
+Tb          612.23;      // K
+HvapTb      59120.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2685171  2205.6375  -94.816);
+    Trange        (380.0  632.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1317.5519 -1.0772522 0.00032732558);
+    Trange        (380.0  612.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4356309  0.00128841  0);
+    Trange        (380.0  612.2);
+}
+surfaceTension
+{
+    A     0.049544109;
+    B     0;
+    Tc    941.89;
+    n     1.11563;
+    Tmin  380.0;
+    Tmax  612.2;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

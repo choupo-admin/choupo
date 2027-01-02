@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-(2-mercaptoethyl)-  (C6H11NO4S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid32Mercaptoethyl;
+formula     C6H11NO4S;
+InChIKey    KVXNVGOPYHGVQT-UHFFFAOYSA-N;
+MW          193.217;      // g/mol
+Tc          849.14;      // K
+Pc          41.409;      // bar
+omega       1.3067;      // -
+Tb          649.17;      // K
+HvapTb      80267.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.9021093  2409.8097  -157.011);
+    Trange        (200.0  669.2);
+}
+surfaceTension
+{
+    A     0.081206372;
+    B     0;
+    Tc    998.72;
+    n     1.62206;
+    Tmin  200.0;
+    Tmax  649.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (42.613105 0.64130327 -0.00029618386 2.1020621e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oroxylin A  (C16H12O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oroxylinA;
+formula     C16H12O5;
+InChIKey    LKOJGSWUMISDOF-UHFFFAOYSA-N;
+MW          284.267;      // g/mol
+surfaceTension
+{
+    A     0.088780098;
+    B     0;
+    Tc    1153.85;
+    n     2.2086;
+    Tmin  510.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

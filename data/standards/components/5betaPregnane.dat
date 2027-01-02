@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5β-Pregnane  (C21H36)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        5betaPregnane;
+formula     C21H36;
+CAS         481-26-5;
+InChIKey    JWMFYGXQPXQEEM-NUNROCCHSA-N;
+MW          288.519;      // g/mol
+Tc          871.08;      // K
+Pc          14.816;      // bar
+omega       0.5447;      // -
+Tb          656.23;      // K
+HvapTb      58527.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7645757  1990.3033  -126.735);
+    Trange        (360.0  676.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1151.2478 -0.7391792 0.00018455036);
+    Trange        (360.0  656.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.9208471  0.00100413  0);
+    Trange        (360.0  656.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.472441;
+        B     4057.6794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  656.2;
+    }
+}
+surfaceTension
+{
+    A     0.043143154;
+    B     0;
+    Tc    1009.59;
+    n     1.28638;
+    Tmin  360.0;
+    Tmax  656.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-324.939 3.05876 -0.0026664 9.978e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -246910.0;      // J/mol ideal-gas
+    s_298     724.53;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 5; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group c-CH2; count 10; } { group c-CH; count 5; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH2_ring; count 10; } { group CH_ring; count 5; } { group C_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(5s,8s,9s,10s,13r,14s,17s)-17-ethyl-10,13-dimethyl-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthrene" "pregnane" "pregnane, (5b)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=274330.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

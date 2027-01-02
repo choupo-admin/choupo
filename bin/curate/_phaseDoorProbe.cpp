@@ -212,7 +212,7 @@ int census(const std::string& home, const std::vector<std::string>& names,
         f.push_back(key("anchors", "{\"gas\": \"" + std::string(gas.anchor())
             + "\", \"liquid\": \"" + liq.anchor() + "\", \"solid\": \""
             + sol.anchor() + "\"}"));
-        f.push_back(key("role", c.hasVaporPressure() ? "\"volatile\"" : "\"nonvolatile\""));
+        f.push_back(key("role", c.recordsVaporPressure() ? "\"volatile\"" : "\"nonvolatile\""));
         f.push_back(key("Tb", num(c.Tb())));
         f.push_back(key("Tc", num(c.Tc())));
         f.push_back(key("hasSublimation", c.hasSublimation() ? "true" : "false"));
@@ -222,7 +222,7 @@ int census(const std::string& home, const std::vector<std::string>& names,
 
         //  ARM (a) V-L: G_l(T) - [G_ig(T) + R T ln(Psat/Pref)] at Tb and at
         //  both ends of the vapour-pressure law's window.
-        if (c.hasVaporPressure())
+        if (c.recordsVaporPressure())
         {
             const auto& vp = c.vp();
             const auto rg = vp.range();
@@ -295,7 +295,7 @@ int census(const std::string& home, const std::vector<std::string>& names,
             }
             f.push_back(key("cpLiquidWindowTmax", tr));
         }
-        const double Tlo = (c.hasVaporPressure() && c.Tb() > 0) ? std::max(0.5 * c.Tb(), 100.0) : 250.0;
+        const double Tlo = (c.recordsVaporPressure() && c.Tb() > 0) ? std::max(0.5 * c.Tb(), 100.0) : 250.0;
         const double Thi = (c.Tc() > 0) ? std::max(c.Tc(), 400.0) : 600.0;
         addCp("gas", gas, c.hasCpIdealGas(), Tlo, Thi);
         addCp("liquid", liq, c.hasCpLiquid(), Tlo, std::max(c.Tb(), 300.0));

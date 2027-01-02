@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: baicalein  (C15H10O5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        baicalein;
+formula     C15H10O5;
+InChIKey    FXNFHKRTJBSTCS-UHFFFAOYSA-N;
+MW          270.240;      // g/mol
+Tm          537.00;      // K
+surfaceTension
+{
+    A     0.10486768;
+    B     0;
+    Tc    1153.85;
+    n     2.63326;
+    Tmin  537.0;
+    Tmax  567.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tm { origin measured; source "doi:10.1007/s10765-014-1740-z"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

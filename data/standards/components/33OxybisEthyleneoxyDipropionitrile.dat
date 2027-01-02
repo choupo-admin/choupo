@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3'-(oxybis(ethyleneoxy))dipropionitrile  (C10H16N2O3, CAS 22397-31-5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        33OxybisEthyleneoxyDipropionitrile;
+formula     C10H16N2O3;
+CAS         22397-31-5;
+InChIKey    XEICSQLBXZSODE-UHFFFAOYSA-N;
+MW          212.249;      // g/mol
+Tc          892.87;      // K
+Pc          19.254;      // bar
+omega       1.0482;      // -
+Tb          699.82;      // K
+HvapTb      66040.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (104.298 0.6338 -0.0001252 -6.92e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2O; count 3; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2O; count 3; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 8; } { group O; count 3; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-[2-[2-(2-cyanoethoxy)ethoxy]ethoxy]propanenitrile" "3,3'-((oxybis(ethane-2,1-diyl))bis(oxy))dipropanenitrile" "3-{2-[2-(2-cyanoethoxy)ethoxy]ethoxy}propanenitrile" "propanenitrile, 3,3'-(oxybis(2,1-ethanediyloxy))bis-" "propanenitrile, 3,3'-[oxybis(2,1-ethanediyloxy)]bis-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -316630.0;      // J/mol ideal-gas
+    s_298     591.55;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence indicative; notes "Joback runs 40-60 K high here"; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-15320.0"; }
+}

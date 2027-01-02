@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanenitrile  (C4H7N)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        butyronitrile;
+formula     C4H7N;
+CAS         109-74-0;
+InChIKey    KVNRLNFWIYMESJ-UHFFFAOYSA-N;
+MW          69.107;      // g/mol
+Tc          581.48;      // K
+Pc          37.777;      // bar
+omega       0.3689;      // -
+Tb          390.55;      // K
+HvapTb      36873.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.333501  1483.2802  -47.8157);
+    Trange        (200.0  410.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1140.5447 -1.3754563 0.00063356416);
+    Trange        (200.0  390.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5244805  0.00155646  0);
+    Trange        (200.0  390.6);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.996371;
+        B     1044.4155;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.2566604;
+        D     -0.00207083;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.6;
+    }
+}
+surfaceTension
+{
+    A     0.064841305;
+    B     0;
+    Tc    600.85;
+    n     1.25586;
+    Tmin  200.0;
+    Tmax  390.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (16.252 0.31862 -0.0001628 3.01e-08);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   38990.0;      // J/mol ideal-gas
+    s_298     317.91;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 1; } { group CH2; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanenitrile" "propyl cyanide" "1-cyanopropane" "n-butyronitrile" "n-propyl cyanide" "butyrylonitrile" "butyric acid nitrile" "butane nitrile" "n-butanenitrile" "propylkyanid" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin measured; source "doi:10.1021/je050527x"; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin fitted; method "GRAPPA anchored to published measurements"; source "doi:10.1021/je050527x"; }
+    liquidDensity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2009.10.001 doi:10.1021/acs.jced.5b00009 doi:10.1021/acs.jced.6b00718 doi:10.1021/je050527x doi:10.1021/je100489z"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2009.10.001"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/acs.jced.5b00009"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=115980.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

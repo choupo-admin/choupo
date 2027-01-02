@@ -21,13 +21,13 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/ethanol.dat"  "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
-        "components/ethyleneGlycol.dat"  "efc100a4c6de53077571baf09f219b0ca2adcb7127f32e89ddd10872c9c1a595";
-        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "components/ethanol.dat"  "aa4b5a997d812c522da6afe24a3467246ae4c632b98ac8d58a7c8c32e98a9dd9";
+        "components/ethyleneGlycol.dat"  "6c676b7a86bea6cb4d65163b3b4987b0ed39a7227687b66ea78e66138973d509";
+        "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:551d791c6b7f3fb7e33d7b9da3a9477d5f21867c7d48e860de04e321c7e62d02";
         "parameters/Henry/ethanol-water.dat"  "8d6c542980e2dd37de73fd7fcc8d4e3b6538ccdaf208ec21180ba6dcbc7cf8d8";
-        "parameters/NRTL/ethanol-ethyleneGlycol.dat"  "80cf6d751cc0dca0e4ae6f3370ec471dad0615e1c94e373454fac337aed96830";
+        "parameters/NRTL/ethanol-ethyleneGlycol.dat"  "bbbda4527cffab89e45cb012bd96800f00ecc8e94eb94d193d7338fb2e874e95";
         "parameters/NRTL/ethanol-water.dat"  "2fdbed17b503b8536583a6af7ea9d0fc87dad3944ec735fd696ea169de48f4c5";
         "parameters/NRTL/ethyleneGlycol-water.dat"  "a79d75b15626730e7bd528f5278e3e745de81bb789de03d9205de012dc6a2d6d";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

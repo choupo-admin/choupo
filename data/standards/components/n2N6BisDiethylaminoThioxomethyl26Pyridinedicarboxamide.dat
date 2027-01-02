@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N2,N6-bis[(diethylamino)thioxomethyl]-2,6-pyridinedicarboxamide  (C17H25N5O2S2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        n2N6BisDiethylaminoThioxomethyl26Pyridinedicarboxamide;
+formula     C17H25N5O2S2;
+InChIKey    WICNAZQAIGNDSX-UHFFFAOYSA-N;
+MW          395.540;      // g/mol
+surfaceTension
+{
+    A     0.1969199;
+    B     0;
+    Tc    1153.85;
+    n     4.91383;
+    Tmin  490.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

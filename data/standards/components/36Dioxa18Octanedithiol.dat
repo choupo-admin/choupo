@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-dioxa-1,8-octanedithiol  (C6H14O2S2, CAS 14970-87-7)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        36Dioxa18Octanedithiol;
+formula     C6H14O2S2;
+CAS         14970-87-7;
+InChIKey    HCZMHWVFVZAHCR-UHFFFAOYSA-N;
+MW          182.296;      // g/mol
+Tc          716.35;      // K
+Pc          34.602;      // bar
+omega       0.6004;      // -
+Tb          507.44;      // K
+HvapTb      47244.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (78.216 0.502 -0.0001254 -3.82e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2O; count 2; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2O; count 2; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 6; } { group O; count 2; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(2-sulfanylethoxy)ethoxy]ethanethiol" "triglycol dimercaptan" "1,2-bis(2-mercaptoethoxy)ethane" "2,2'-(ethylenedioxy)diethanethiol" "3,6-dioxa-1,8-octane-dithiol" "triethyleneglycol dimercaptan" "2-[2-(2-sulfanylethoxy)ethoxy]ethane-1-thiol" "ethanethiol, 2,2'-(1,2-ethanediylbis(oxy))bis-" "ethanethiol, 2,2'-[1,2-ethanediylbis(oxy)]bis-" "1,8-dimercapto-3,6-dioxaoctane" "ethanethiol,2'-(ethylenedioxy)di-" "ethanethiol, 2,2'-(ethylenedioxy)di-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -354650.0;      // J/mol ideal-gas
+    s_298     537.34;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-151580.0"; }
+}

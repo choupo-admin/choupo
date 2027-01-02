@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-anthracenedione, 1-amino-2-methyl-  (C15H11NO2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        910Anthracenedione1Amino2Methyl;
+formula     C15H11NO2;
+InChIKey    ZLCUIOWQYBYEBG-UHFFFAOYSA-N;
+MW          237.258;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.5963335  0.00115457  0);
+    Trange        (480.0  550.0);
+}
+surfaceTension
+{
+    A     0.077641801;
+    B     0;
+    Tc    1153.85;
+    n     1.95977;
+    Tmin  480.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

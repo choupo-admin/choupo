@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-5-oxo-1,3,6-Cycloheptatrienesulfonic acid  (C7H6O5S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy5Oxo136CycloheptatrienesulfonicAcid;
+formula     C7H6O5S;
+InChIKey    NTQQJXFTWSMOEC-UHFFFAOYSA-N;
+MW          202.180;      // g/mol
+Tb          661.58;      // K
+HvapTb      71717.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4810508  2340.1445  -138.684);
+    Trange        (200.0  681.6);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2225.5255 -2.5155686 0.0010086227);
+    Trange        (200.0  661.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+}

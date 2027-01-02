@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-arabinopyranose  (C5H10O5, CAS 28697-53-2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dArabinopyranose;
+formula     C5H10O5;
+CAS         28697-53-2;
+InChIKey    SRBFZHDQGSBBOR-ZRMNMSDTSA-N;
+MW          150.13;      // g/mol 
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-10.96 0.6544 -0.0002707 3.8e-09);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH; count 4; } { group OH; count 4; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 4; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(3s,4r,5r)-oxane-2,3,4,5-tetrol" "beta-d-(-)-arabinose" "(3s,4r,5r)-tetrahydro-2h-pyran-2,3,4,5-tetraol" "ara" "o_full_00000100000000_gs_790" "03cc4623-88d1-42c5-8561-3e19735c47d4" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -894150.0;      // J/mol ideal-gas
+    s_298     345.41;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-640860.0"; }
+}

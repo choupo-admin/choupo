@@ -96,7 +96,10 @@ groups
 {
     unifac ( { group CHCl2; count 2; } );
     joback ( { group CH; count 2; } { group Cl; count 4; } );
+    unifacDortmund ( { group CHCl2; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    QPFMBZIOSGYJDE-UHFFFAOYSA-N;
 
 provenance
 {

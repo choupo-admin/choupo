@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl hexyl ether  (C10H22O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Butoxyhexane;
+formula     C10H22O;
+CAS         54459-71-1;
+InChIKey    QCYFOZWGXKXDJA-UHFFFAOYSA-N;
+MW          158.285;      // g/mol
+Tc          626.98;      // K
+Pc          20.755;      // bar
+omega       0.5723;      // -
+Tb          460.73;      // K
+HvapTb      43210.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0275644  1521.2888  -82.4752);
+    Trange        (200.0  480.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1110.7405 -1.2323082 0.00051875147);
+    Trange        (200.0  460.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.3557405  0.00152817  0);
+    Trange        (200.0  460.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.422911;
+        B     1354.3684;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  460.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4498092;
+        D     -0.00192684;
+        E     0;
+        Tmin  200.0;
+        Tmax  460.7;
+    }
+}
+surfaceTension
+{
+    A     0.063750847;
+    B     0;
+    Tc    708.82;
+    n     1.72275;
+    Tmin  200.0;
+    Tmax  460.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.81318 1.1375103 -0.00068473871 1.6342105e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -373134.0;      // J/mol ideal gas
+    s_298     579.750;      // J/(mol K) absolute
+    vaporisation { dH_298 55658.6; }
+}
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "hexane, 1-butoxy-" "butyl hexylether" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence project; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

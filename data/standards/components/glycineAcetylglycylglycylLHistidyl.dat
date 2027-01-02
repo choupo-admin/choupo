@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, acetylglycylglycyl-L-histidyl-  (C14H20N6O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineAcetylglycylglycylLHistidyl;
+formula     C14H20N6O6;
+InChIKey    INABZAYLAXZVLI-JTQLQIEISA-N;
+MW          368.350;      // g/mol
+Tc          690.46;      // K
+Pc          28.750;      // bar
+omega       1.9166;      // -
+Tb          563.54;      // K
+HvapTb      15705.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.3890661  740.81801  -28.0162);
+    Trange        (200.0  583.5);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

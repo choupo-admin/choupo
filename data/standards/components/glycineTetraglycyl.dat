@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, tetraglycyl-  (C10H17N5O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        glycineTetraglycyl;
+formula     C10H17N5O6;
+InChIKey    OBNAIMRAHOJMHA-UHFFFAOYSA-N;
+MW          303.275;      // g/mol
+Tc          654.57;      // K
+Pc          39.456;      // bar
+omega       2.1485;      // -
+Tb          532.68;      // K
+HvapTb      27914.1;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (2.5223467  1232.5337  -42.9248);
+    Trange        (200.0  552.7);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

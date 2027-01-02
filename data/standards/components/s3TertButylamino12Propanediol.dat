@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (s)-3-tert-butylamino-1,2-propanediol  (C7H17NO2, CAS 30315-46-9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        s3TertButylamino12Propanediol;
+formula     C7H17NO2;
+CAS         30315-46-9;
+InChIKey    JWBMVCAZXJMSOX-LURJTMIESA-N;
+MW          147.218;      // g/mol
+Tc          760.95;      // K
+Pc          36.029;      // bar
+omega       1.3835;      // -
+Tb          590.62;      // K
+HvapTb      69286.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-20.258 0.94476 -0.0006414 1.736e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2s)-3-(tert-butylamino)propane-1,2-diol" "(s)-(-)-3-tert-butylamino-1,2-propanediol" "s-(-)-3-(3-tert-butylamino)-1,2-propanediol" "(s)-( pound inverted question mark)-3-tert-butylamino-1,2-propanediol" "(s)-3-(tert-butylamino)propane-1,2-diol" "jwbmvcazxjmsox-lurjtmiesa-" "r770" "(s)-3-tert-butylamino-propane-1,2-diol" "(s)-(&#8722;)-3-tert-butylamino-1,2-propanediol" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -452830.0;      // J/mol ideal-gas
+    s_298     522.7;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-175790.0"; }
+}

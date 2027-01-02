@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazoline, 2-(2-hydroxyphenyl)-  (C9H10N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        imidazoline22Hydroxyphenyl;
+formula     C9H10N2O;
+InChIKey    CSFVISOIQMHABM-UHFFFAOYSA-N;
+MW          162.192;      // g/mol
+Tc          905.89;      // K
+Pc          55.526;      // bar
+omega       0.7417;      // -
+Tb          634.41;      // K
+HvapTb      63609.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2985551  2232.3315  -114.401);
+    Trange        (200.0  654.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   112708.5;      // J/mol ideal gas
+    s_298     427.174;      // J/(mol K) absolute
+    vaporisation { dH_298 85702.0; }
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

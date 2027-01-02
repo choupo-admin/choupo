@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(p-tolyl)-  (C11H11N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino5PTolyl;
+formula     C11H11N3;
+InChIKey    MROOHWCFDJDKDP-UHFFFAOYSA-N;
+MW          185.230;      // g/mol
+Tb          729.09;      // K
+HvapTb      67988.0;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.9309969  2306.3189  -141.533);
+    Trange        (200.0  749.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4715348  0.00116661  0);
+    Trange        (200.0  729.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-49.960664 1.004807 -0.00072874784 2.075704e-07);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

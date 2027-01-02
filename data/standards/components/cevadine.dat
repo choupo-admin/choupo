@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cevadine  (C32H49NO9)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        cevadine;
+formula     C32H49NO9;
+InChIKey    DBUCFOVFALNEOO-HWBIYQLFSA-N;
+MW          591.742;      // g/mol
+Tc          697.78;      // K
+Pc          14.873;      // bar
+omega       0.1474;      // -
+Tb          486.03;      // K
+HvapTb      12908.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (1.3923155  673.59657  -0.238739);
+    Trange        (200.0  506.0);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

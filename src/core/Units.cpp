@@ -381,6 +381,9 @@ const std::map<std::string, UnitSpec>& table()
         //  a wind rose, and a reader that left the unit off would otherwise be
         //  read in radians -- which is why the layout REQUIRES the unit.
         { "deg",     UnitSpec{ 3.14159265358979323846 / 180.0, Dims::dimensionless } },
+        //  THE RADIAN, the canonical form itself: a sizing sheet that publishes an
+        //  angle in radians names the unit, and the sheet reader must accept the word.
+        { "rad",     UnitSpec{ 1.0,         Dims::dimensionless } },
     };
     return t;
 }

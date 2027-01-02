@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Brompyrazone  (C10H8BrN3O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        brompyrazone;
+formula     C10H8BrN3O;
+InChIKey    ODNZLRLWXRXPOH-UHFFFAOYSA-N;
+MW          266.098;      // g/mol
+surfaceTension
+{
+    A     0.11457827;
+    B     0;
+    Tc    1153.85;
+    n     2.57107;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

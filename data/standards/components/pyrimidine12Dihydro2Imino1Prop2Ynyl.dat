@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1-(prop-2-ynyl)-  (C7H7N3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino1Prop2Ynyl;
+formula     C7H7N3;
+InChIKey    VAYNELPXGBTUQB-UHFFFAOYSA-N;
+MW          133.154;      // g/mol
+Tb          654.05;      // K
+HvapTb      66015.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3249997  2314.4355  -118.208);
+    Trange        (200.0  674.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.0169729  0.00162281  0);
+    Trange        (200.0  654.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.386074;
+        B     3190.637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.0;
+    }
+}
+surfaceTension
+{
+    A     0.086841641;
+    B     0;
+    Tc    1006.22;
+    n     1.64148;
+    Tmin  200.0;
+    Tmax  654.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

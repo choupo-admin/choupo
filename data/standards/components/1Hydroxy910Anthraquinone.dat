@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxy-9,10-anthraquinone  (C14H8O3)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy910Anthraquinone;
+formula     C14H8O3;
+InChIKey    BTLXPCBPYBNQNR-UHFFFAOYSA-N;
+MW          224.215;      // g/mol
+Tc          986.90;      // K
+Pc          40.415;      // bar
+omega       1.0112;      // -
+Tb          732.66;      // K
+HvapTb      66016.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.8634576  2316.7138  -132.127);
+    Trange        (470.0  752.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4981693  0.00121224  0);
+    Trange        (470.0  732.7);
+}
+surfaceTension
+{
+    A     0.062950676;
+    B     0;
+    Tc    1127.18;
+    n     1.37719;
+    Tmin  470.0;
+    Tmax  732.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

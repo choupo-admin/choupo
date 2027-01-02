@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Methylenebicyclo{2,2,1]heptane  (C8H12)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        norbornane2Methylene;
+formula     C8H12;
+CAS         497-35-8;
+InChIKey    AJQVASAUQUTVJK-UHFFFAOYSA-N;
+MW          108.184;      // g/mol
+Tc          610.19;      // K
+Pc          35.347;      // bar
+omega       0.2905;      // -
+Tb          404.40;      // K
+HvapTb      35577.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.913398  1343.7919  -60.5162);
+    Trange        (270.0  424.4);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1227.7659 -1.3853285 0.00058918041);
+    Trange        (270.0  404.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.6648068  0.00183927  0);
+    Trange        (270.0  404.4);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.109665;
+        B     1187.9054;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  404.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4437222;
+        D     -0.00221469;
+        E     0;
+        Tmin  270.0;
+        Tmax  404.4;
+    }
+}
+surfaceTension
+{
+    A     0.070440814;
+    B     0;
+    Tc    622.16;
+    n     1.43529;
+    Tmin  270.0;
+    Tmax  404.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-87.7 0.9385 -0.000713 2.236e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylidenebicyclo[2.2.1]heptane" "2-methylenebicyclo[2.2.1]-heptane" "bicyclo[2.2.1]heptane,2-methylene-" "2-methylenebicyclo(2.2.1)heptane" "2-methylenebicyclo[2.2.1]heptane" "2-methylenenorbornane" "2-methylene-bicyclo[2.2.1]heptane" "2-methylidenebicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2-methylene-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

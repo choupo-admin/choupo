@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanenitrile, 2-(4-amino-1,6-dihydro-6-oxo-5-pyrimidinyl)amino-  (C6H7N5O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        ethanenitrile24Amino16Dihydro6Oxo5PyrimidinylAmino;
+formula     C6H7N5O;
+InChIKey    YFXWNOQDWJZACS-UHFFFAOYSA-N;
+MW          165.156;      // g/mol
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.9709837 0.69449698 -0.00041253243 7.1881996e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2,5-dicarboxy-N-(2-hydroxy)ethyl-  (C10H11NO5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        aniline25DicarboxyN2HydroxyEthyl;
+formula     C10H11NO5;
+InChIKey    HOHFMARVCHDSKK-UHFFFAOYSA-N;
+MW          225.200;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2407.6336 -3.5483797 0.0017983417);
+    Trange        (200.0  550.0);
+}
+surfaceTension
+{
+    A     0.19899575;
+    B     0;
+    Tc    1153.85;
+    n     3.79524;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -830350.5;      // J/mol ideal gas
+    s_298     563.774;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+    dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
+    s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-t-butyl-3,4-dihydro-4-hydroxy-  (C12H16N2O)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2TButyl34Dihydro4Hydroxy;
+formula     C12H16N2O;
+InChIKey    IZHXWYKZTCRXTA-UHFFFAOYSA-N;
+MW          204.273;      // g/mol
+Tc          806.90;      // K
+Pc          32.992;      // bar
+omega       1.0335;      // -
+Tb          608.65;      // K
+HvapTb      62097.7;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.4035058  2208.8951  -106.374);
+    Trange        (200.0  628.6);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+}

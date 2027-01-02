@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-terphenyl  (C18H14)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        oTerphenyl;
+formula     C18H14;
+CAS         84-15-1;
+InChIKey    OIAQMFOKAXHPNH-UHFFFAOYSA-N;
+MW          230.310;      // g/mol
+Tc          903.82;      // K
+Pc          25.820;      // bar
+omega       0.5616;      // -
+Tb          651.10;      // K
+HvapTb      55395.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.7522786  2056.5659  -102.184);
+    Trange        (330.0  671.1);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1357.4477 -0.8948589 0.000229739);
+    Trange        (330.0  651.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.195956  0.002917276  -1.7514e-06);
+    Trange        (330.0  651.1);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -12.643662;
+        B     2632.4304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  651.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2797478;
+        D     0.00079784;
+        E     0;
+        Tmin  330.0;
+        Tmax  651.1;
+    }
+}
+surfaceTension
+{
+    A     0.052929657;
+    B     0;
+    Tc    1001.70;
+    n     0.825547;
+    Tmin  330.0;
+    Tmax  651.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-105.46075 1.5142561 -0.0012217853 4.0337801e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   283270.0;      // J/mol ideal-gas
+    s_298     531.71;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-diphenylbenzene" "1,1':2',1''-terphenyl" "terphenyl, chlorinated" "polychlorinated terphenyls" "polychlorinated terphenyl" "1,1'-biphenyl, 2-phenyl-" "o-diphenylbenzene" "oiaqmfokaxhpnh-uhfffaoysa-" "u015" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin fitted; method "law fitted to published measurements"; source "doi:10.1016/j.tca.2018.08.015"; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=428280.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

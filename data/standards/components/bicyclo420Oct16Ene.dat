@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo(4.2.0)oct-1(6)-ene  (C8H12, CAS 10563-11-8)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo420Oct16Ene;
+formula     C8H12;
+CAS         10563-11-8;
+InChIKey    RIWYQZIUWADFNH-UHFFFAOYSA-N;
+MW          108.184;      // g/mol
+Tc          639.49;      // K
+Pc          38.868;      // bar
+omega       0.3173;      // -
+Tb          423.12;      // K
+HvapTb      35806.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-90.61 0.9244 -0.000723 2.336e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 6; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C=C; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 6; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[4.2.0]oct-1(6)-ene" "bicyclo[4.2.0]octyl" "bicyclo[4.2.0]oct-1(6)-ene(7ci,8ci,9ci)" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   350.0;      // J/mol ideal-gas
+    s_298     361.95;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=139900.0"; }
+}

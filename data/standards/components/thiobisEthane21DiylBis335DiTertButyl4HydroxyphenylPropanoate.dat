@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiobis(ethane-2,1-diyl) bis(3-(3,5-di-tert-butyl-4-hydroxyphenyl)propanoate)  (C38H58O6S)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        thiobisEthane21DiylBis335DiTertButyl4HydroxyphenylPropanoate;
+formula     C38H58O6S;
+InChIKey    VFBJXXJYHWLXRM-UHFFFAOYSA-N;
+MW          642.936;      // g/mol
+surfaceTension
+{
+    A     0.11122242;
+    B     0;
+    Tc    1153.85;
+    n     3.9042;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

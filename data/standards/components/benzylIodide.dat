@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzyl iodide  (C7H7I)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzylIodide;
+formula     C7H7I;
+CAS         620-05-3;
+InChIKey    XJTQJERLRPWUGL-UHFFFAOYSA-N;
+MW          218.037;      // g/mol
+Tc          767.61;      // K
+Pc          40.007;      // bar
+omega       0.2916;      // -
+Tb          503.24;      // K
+HvapTb      47948.4;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3896318  1943.3864  -59.9457);
+    Trange        (300.0  523.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2186.2697 -1.8792701 0.00062119876);
+    Trange        (300.0  503.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.8626869  0.00136853  0);
+    Trange        (300.0  503.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -11.093931;
+        B     1476.4919;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  503.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.0789512;
+        D     -0.00073459;
+        E     0;
+        Tmin  300.0;
+        Tmax  503.2;
+    }
+}
+surfaceTension
+{
+    A     0.06930901;
+    B     0;
+    Tc    774.22;
+    n     1.11717;
+    Tmin  300.0;
+    Tmax  503.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-33.171166 0.66916934 -0.00054585707 1.8368961e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   125590.0;      // J/mol ideal-gas
+    s_298     377.87;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "iodanylmethylbenzene" "(iodomethyl)benzene" "benzene, (iodomethyl)-" "iodomethylbenzene" "alpha-iodotoluene" "toluene, .alpha.-iodo-" "benzyl-iodide" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=178590.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

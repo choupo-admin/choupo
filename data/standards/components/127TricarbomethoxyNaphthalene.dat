@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,7-tricarbomethoxy naphthalene  (C16H14O6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        127TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+InChIKey    KZKKABSSABGZEZ-UHFFFAOYSA-N;
+MW          302.282;      // g/mol
+Tc          864.52;      // K
+Pc          20.512;      // bar
+omega       1.0858;      // -
+Tb          677.07;      // K
+HvapTb      72609.9;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.472206  2411.3162  -137.202);
+    Trange        (430.0  697.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.8502751  0.0012215  0);
+    Trange        (430.0  677.1);
+}
+surfaceTension
+{
+    A     0.062567287;
+    B     0;
+    Tc    1041.65;
+    n     1.5163;
+    Tmin  430.0;
+    Tmax  677.1;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 10 molecules kept out of the training"; }
+}

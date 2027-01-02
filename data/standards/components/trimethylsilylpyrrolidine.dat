@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethylsilylpyrrolidine  (C7H17NSi, CAS 15097-49-1)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylsilylpyrrolidine;
+formula     C7H17NSi;
+CAS         15097-49-1;
+InChIKey    NQLVIKZJXFGUET-UHFFFAOYSA-N;
+jobackIncomplete   true;   // group atoms do not close the formula
+MW          143.305;      // g/mol 
+// no Joback value: the groups below do not cover the whole molecule
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2N; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 4; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "trimethyl(pyrrolidin-1-yl)silane" "1-(trimethylsilyl)pyrrolidine" "pyrrolidine, 1-(trimethylsilyl)-" "pyrrolidinotrimethylsilane" "n-trimethylsilylpyrrolidine" "1-trimethylsilylmethylpyrrolidine" "pyrrolidine,1-(trimethylsilyl)-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,Nʹ,Nʹ-Tetramethylisophthalamide  (C12H16N2O2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNNNTetramethylisophthalamide;
+formula     C12H16N2O2;
+InChIKey    SVWDHNLFFDIWHM-UHFFFAOYSA-N;
+MW          220.272;      // g/mol
+Tc          896.42;      // K
+Pc          26.791;      // bar
+omega       0.8812;      // -
+Tb          673.95;      // K
+HvapTb      67422.5;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.2345066  2306.4201  -128.546);
+    Trange        (200.0  694.0);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1505.2935 -1.3093814 0.00042810336);
+    Trange        (200.0  674.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4679117  0.00141731  0);
+    Trange        (200.0  674.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.684649;
+        B     3407.1699;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.6810738;
+        D     -0.00060331;
+        E     0;
+        Tmin  200.0;
+        Tmax  674.0;
+    }
+}
+surfaceTension
+{
+    A     0.074603321;
+    B     0;
+    Tc    1036.85;
+    n     1.78798;
+    Tmin  200.0;
+    Tmax  674.0;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

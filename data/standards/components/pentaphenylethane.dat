@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaphenylethane  (C32H26)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pentaphenylethane;
+formula     C32H26;
+CAS         19112-42-6;
+InChIKey    ZUDLIFVTNPYZJH-UHFFFAOYSA-N;
+MW          410.560;      // g/mol
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  6.377025  0.00052674  0);
+    Trange        (450.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -16.265923;
+        B     4456.2144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -2.2491126;
+        D     0.00084913;
+        E     0;
+        Tmin  450.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension
+{
+    A     0.068178911;
+    B     0;
+    Tc    1153.85;
+    n     2.1788;
+    Tmin  450.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-221.88 2.781 -0.002048 5.685e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   464810.0;      // J/mol ideal-gas
+    s_298     821.98;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group C; count 1; } { group ACH; count 25; } { group AC; count 4; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 25; } { group AC; count 4; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 25; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2-tetraphenylethylbenzene" "1,1',1'',1''',1''''-ethane-1,1,1,2,2-pentaylpentabenzene" "benzene, 1,1',1'',1''',1''''-(1-ethanylidene-2-ylidyne)pentakis-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; notes "the five networks disagree more than usual here; checked on 26 molecules kept out of the training"; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=781010.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

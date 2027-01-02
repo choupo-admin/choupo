@@ -33,7 +33,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  AT_180, BY_SPEED, CASCADE, CURVES, CURVE_VK, DROPS, DROP_CURVE, MEAN_VK, READ_HETS, RUNS, STOP, TEST_D_HIGH, TEST_D_LOW, VKS, design, diameterAt, drop, f, g, time, type CurveId,
+  ALLOWED, AT_180, BASE, BY_SPEED, CASCADE, CURVES, CURVE_VK, DIAMETERS, DROPS, DROP_CURVE, HEIGHT, MEAN_VK, READ_HETS, RUNS, STOP, TEST_D_HIGH, TEST_D_LOW, VKS, cascade, design, diameterAt, drop, f, g, pct, time, type CurveId,
 } from "./extractorHardwareFacts.js";
 import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, REJECT, T, Thin, WORK, wide, type Pt } from "./figureMarks.js";
 
@@ -52,6 +52,69 @@ const Ticks = ({ at, x, y }: { at: readonly (readonly [number, string])[]; x?: {
 );
 const Box2 = ({ x0, x1, y0, y1 }: { x0: number; x1: number; y0: number; y1: number }): JSX.Element =>
   <g><line x1={x0} x2={x1} y1={y0} y2={y0} stroke={INK} /><line x1={x0} x2={x0} y1={y0} y2={y1} stroke={INK} /></g>;
+
+// ---- 0. one ideal stage, and the design that fills up --------------------------------------------------------------------
+
+export function IdealStageFigure(): JSX.Element {
+  const speck: readonly Pt[] = [[104, 66], [122, 58], [170, 62], [186, 74], [110, 92], [130, 82], [166, 90], [182, 104], [106, 118], [124, 110], [170, 122], [186, 130], [118, 134], [160, 138]];
+  return (
+    <Frame id="ideal-stage" caption="One ideal stage: a stirred part that mixes two liquids, and a quiet part where they separate.  Orange: the light solvent phase.  Blue: water.  A drawing, not to scale.">
+      <svg viewBox="0 0 430 196" style={wide(560)} role="img" aria-label="A mixer and a settler: solvent and water with acid enter, extract and raffinate leave in equilibrium">
+        <rect x={92} y={48} width={106} height={98} fill={COLD} fillOpacity={0.22} stroke={INK} strokeWidth={2} />{speck.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={4.4} fill={HEAT} />)}
+        <line x1={145} x2={145} y1={28} y2={118} stroke={INK} strokeWidth={2.4} /><line x1={129} x2={161} y1={118} y2={118} stroke={INK} strokeWidth={4} />
+        <rect x={216} y={48} width={104} height={42} fill={HEAT} fillOpacity={0.6} /><rect x={216} y={90} width={104} height={56} fill={COLD} fillOpacity={0.5} /><rect x={216} y={48} width={104} height={98} fill="none" stroke={INK} strokeWidth={2} />
+        <Thin from={[199, 97]} to={[215, 97]} width={2.2} />
+        <Thin from={[12, 72]} to={[90, 72]} color={HEAT} width={2.4} /><T x={12} y={64} anchor="start" fill={HEAT}>solvent</T><Thin from={[12, 126]} to={[90, 126]} color={COLD} width={2.4} /><T x={12} y={118} anchor="start" fill={COLD}>water, acid</T>
+        <Thin from={[322, 68]} to={[416, 68]} color={HEAT} width={2.4} /><T x={418} y={60} anchor="end" fill={HEAT}>extract</T><Thin from={[322, 130]} to={[416, 130]} color={COLD} width={2.4} /><T x={418} y={146} anchor="end" fill={COLD}>raffinate</T>
+        <Thin from={[344, 74]} to={[344, 124]} both /><T x={352} y={96} anchor="start">in equi-</T><T x={352} y={109} anchor="start">librium</T>
+        <T x={145} y={164} fill={DIM}>stirred:</T><T x={145} y={178} fill={DIM}>the acid crosses</T><T x={268} y={164} fill={DIM}>quiet:</T><T x={268} y={178} fill={DIM}>the liquids part</T>
+      </svg>
+    </Frame>
+  );
+}
+
+/** What the chapter knows of the column: 1 the stages, 2 the liquid in drops, 3 the velocities, 4 the diameter, 5 the height. */
+export type Known = 1 | 2 | 3 | 4 | 5;
+const ends = (v: readonly number[]): string => `${f(Math.min(...v), 1)} to ${f(Math.max(...v), 1)}`, MIDDLE = VKS.length - 1 - VKS.indexOf(BASE.VK);
+export const DESIGN_ROWS: readonly { name: string; from: Known; value: string }[] = [
+  { name: "acid recovered", from: 1, value: `${pct(cascade(BASE.N).recovery, 1)} %` },
+  { name: "ideal stages", from: 1, value: String(BASE.N) },
+  { name: "liquid in drops", from: 2, value: "the solvent" },
+  { name: "drops, velocity allowed", from: 3, value: `${ends(ALLOWED)} mm/s; ${f(ALLOWED[MIDDLE]!, 1)} in the middle case` },
+  { name: "diameter", from: 4, value: `${ends(DIAMETERS)} m; ${f(DIAMETERS[MIDDLE]!, 2)} in the middle case` },
+  { name: "height for the stages", from: 5, value: `${BASE.N} × ${f(BASE.HETS, 1)} = ${f(HEIGHT, 1)} m, with a declared HETS` },
+  { name: "settling zones", from: 5, value: "not sized: how fast drops join has to be measured" },
+];
+/** One column, drawn again with what is known so far.  From the diameter on, the solid outline is the middle case; diameter and height have one scale. */
+export function DesignFigure({ known, mark }: { known: Known; mark?: React.ReactNode }): JSX.Element {
+  const m = 62, cx = 126, half = (D: number): number => (D * m) / 2, w = half(DIAMETERS[MIDDLE]!), narrow = half(Math.min(...DIAMETERS)), broad = half(Math.max(...DIAMETERS)), top = 58, bottom = top + HEIGHT * m, zone = 30, dash = (from: Known): string | undefined => (known >= from ? undefined : "5 4");
+  const drops: readonly Pt[] = [[-30, 16], [-8, 8], [16, 20], [32, 10], [-20, 42], [4, 48], [26, 40], [-32, 70], [-6, 78], [18, 72], [34, 86], [-22, 104], [6, 108], [28, 116], [-32, 132], [-4, 140], [20, 142]];
+  return (
+    <Frame id={`design-${known}`} mark={mark} caption={known === 5 ? `Diameter and height to one scale.  Solid: the middle case, a characteristic velocity of ${BASE.VK} mm/s.  Dotted: the narrowest and the widest column of the range.  The settling zones at the ends are drawn without a size.` : `Dashed lines are not yet known.${known >= 3 ? `  Middle case: a characteristic velocity of ${BASE.VK} mm/s.` : ""}${known === 4 ? "  Dotted: the narrowest and the widest column of the range." : ""}`}>
+      <Panels min={270}>
+        <svg viewBox="0 0 284 262" style={wide(360)} role="img" aria-label={`The column with ${DESIGN_ROWS.filter((r) => r.from <= known).length} of ${DESIGN_ROWS.length} entries of its design known`} data-known={known}>
+          <rect x={cx - w} y={top} width={2 * w} height={bottom - top} fill={known >= 2 ? COLD : REJECT} fillOpacity={known >= 2 ? 0.2 : 0.08} />
+          {known >= 2 && <><rect x={cx - w} y={top - zone} width={2 * w} height={zone} fill={HEAT} fillOpacity={0.5} /><rect x={cx - w} y={bottom} width={2 * w} height={zone} fill={COLD} fillOpacity={0.35} />{drops.map(([x, y]) => <circle key={`${x},${y}`} cx={cx + x} cy={top + y} r={3.8} fill={HEAT} />)}</>}
+          {known < 5 && Array.from({ length: BASE.N - 1 }, (_, i) => <line key={i} x1={cx - w} x2={cx + w} y1={top + ((i + 1) * (bottom - top)) / BASE.N} y2={top + ((i + 1) * (bottom - top)) / BASE.N} stroke={DIM} strokeDasharray="2 4" />)}
+          {[-1, 1].map((q) => <line key={q} x1={cx + q * w} x2={cx + q * w} y1={top} y2={bottom} stroke={INK} strokeWidth={known >= 4 ? 2.4 : 1.4} strokeDasharray={dash(4)} />)}
+          {[top, bottom].map((y) => <line key={y} x1={cx - w} x2={cx + w} y1={y} y2={y} stroke={INK} strokeWidth={known >= 5 ? 2.4 : 1.4} strokeDasharray={dash(5)} />)}
+          {[[top - zone, top], [bottom, bottom + zone]].map(([a, b]) => <rect key={a} x={cx - w} y={a} width={2 * w} height={b! - a!} fill="none" stroke={INK} strokeDasharray="5 4" />)}
+          {known >= 4 && [narrow, broad].map((q) => [-1, 1].map((e) => <line key={`${q}${e}`} x1={cx + e * q} x2={cx + e * q} y1={top} y2={bottom} stroke={HEAT} strokeWidth={1.6} strokeDasharray="1.5 3.5" data-half={q / m} />))}
+          <L x={cx} y={14} anchor="middle" fill={DIM}>{known >= 2 ? "drops join here" : "a column, or boxes"}</L>
+          {known === 1 && <L x={cx} y={top + (bottom - top) / 2 + 4} anchor="middle">{BASE.N} ideal stages</L>}
+          {known === 3 && <><Thin from={[cx + w + 14, bottom - 20]} to={[cx + w + 14, top + 60]} color={HEAT} width={2.4} /><L x={cx + w + 24} y={top + 90} fill={HEAT}>drops</L><L x={cx + w + 24} y={top + 104} fill={HEAT}>{f(ALLOWED[MIDDLE]!, 1)} mm/s</L></>}
+          {known >= 4 && <><Thin from={[cx - w, bottom + zone + 12]} to={[cx + w, bottom + zone + 12]} both /><L x={cx + w + 8} y={bottom + zone + 16}>{f(DIAMETERS[MIDDLE]!, 2)} m</L></>}
+          {known >= 5 && <><Thin from={[cx + broad + 12, top]} to={[cx + broad + 12, bottom]} both /><L x={cx + broad + 20} y={(top + bottom) / 2 + 4}>{f(HEIGHT, 1)} m</L><L x={cx + w + 8} y={top - 11} fill={DIM}>settling, not sized</L></>}
+        </svg>
+        <table style={{ borderCollapse: "collapse", alignSelf: "center", fontSize: 13, width: "100%" }} data-design={known}>
+          <tbody>{DESIGN_ROWS.map((r) => { const on = r.from <= known, now = r.from === known; return (
+            <tr key={r.name} data-on={on ? "" : undefined} style={{ borderBottom: `1px solid ${DIM}`, color: on ? INK : DIM, fontWeight: now ? 700 : 400, fontStyle: on ? undefined : "italic" }}><td style={{ padding: "5px 8px 5px 0", width: "44%" }}>{r.name}</td><td style={{ padding: "5px 0" }}>{on ? r.value : "not yet"}</td></tr>
+          ); })}</tbody>
+        </table>
+      </Panels>
+    </Frame>
+  );
+}
 
 // ---- 1. recovery against stages ------------------------------------------------------------------------------------
 
@@ -192,15 +255,15 @@ export function TradeFigure(): JSX.Element {
 
 // ---- 8. the read HETS ----------------------------------------------------------------------------------------------------------------
 
-export function HetsFigure(): JSX.Element {
-  const x0 = 24, x1 = 408, y1 = 30, row = 38, y0 = y1 + READ_HETS.length * row, X = log(0.03, 6, x0, x1);
+export function HetsFigure({ own }: { own: boolean }): JSX.Element {
+  const list = READ_HETS.filter((h) => h.own === own), x0 = 24, x1 = 408, y1 = 30, row = 38, y0 = y1 + list.length * row, X = log(0.03, 6, x0, x1);
   return (
-    <Frame id="hets" caption="Height of one ideal stage in test columns, as one review of 1977 reports them, on a logarithmic axis.  Orange: MIBK, water and acetic acid, best results.  Gray: separations of metals in pulsed columns.  A bar is a range, a diamond a single value.">
-      <svg viewBox={`0 0 430 ${y0 + 44}`} style={wide(640)} role="img" aria-label="Seven heights of a stage from 0.05 to 3.8 meters">
+    <Frame id={own ? "hets" : "hets-other"} caption={own ? "Height of one ideal stage in test columns with MIBK, water and acetic acid, best results, as one review of 1977 reports them.  Logarithmic axis.  A bar is a range, a diamond a single value." : "The same height for three separations of metals in pulsed columns, from the same review."}>
+      <svg viewBox={`0 0 430 ${y0 + 44}`} style={wide(640)} role="img" aria-label={own ? "Four heights of a stage from 0.06 to 0.25 meters" : "Three heights of a stage from 0.05 to 3.8 meters"}>
         <Ticks x={{ of: X, y0, y1 }} at={[[0.05, "0.05"], [0.1, "0.1"], [0.2, "0.2"], [0.5, "0.5"], [1, "1"], [2, "2"], [5, "5"]]} /><line x1={x0} x2={x1} y1={y0} y2={y0} stroke={INK} />
-        {READ_HETS.map((h, i) => { const y = y1 + i * row + 24, one = h.high === h.low, a = X(h.low), b = X(h.high), left = a > 250, c = h.own ? HEAT : REJECT; return (
-          <g key={h.name} data-hets={h.own ? "own" : "other"}>{one ? <polygon points={`${a},${y - 7} ${a + 7},${y} ${a},${y + 7} ${a - 7},${y}`} fill={c} /> : <rect x={a} y={y - 6} width={b - a} height={12} rx={2} fill={c} />}
-            <L x={left ? a - 13 : b + 13} y={y + 4} anchor={left ? "end" : "start"} size={10.5}>{h.name}</L><L x={(a + b) / 2} y={y - 11} anchor="middle" size={10.5} fill={h.own ? HEAT : DIM}>{one ? g(h.low, 2) : `${g(h.low, 2)} to ${g(h.high, 2)}`}</L></g>
+        {list.map((h, i) => { const y = y1 + i * row + 24, one = h.high === h.low, a = X(h.low), b = X(h.high), left = a > 250, c = own ? HEAT : REJECT; return (
+          <g key={h.name} data-hets={own ? "own" : "other"}>{one ? <polygon points={`${a},${y - 7} ${a + 7},${y} ${a},${y + 7} ${a - 7},${y}`} fill={c} /> : <rect x={a} y={y - 6} width={b - a} height={12} rx={2} fill={c} />}
+            <L x={left ? a - 13 : b + 13} y={y + 4} anchor={left ? "end" : "start"} size={10.5}>{h.name}</L><L x={(a + b) / 2} y={y - 11} anchor="middle" size={10.5} fill={own ? HEAT : DIM}>{one ? g(h.low, 2) : `${g(h.low, 2)} to ${g(h.high, 2)}`}</L></g>
         ); })}
         <T x={x1} y={y0 + 34} anchor="end" fill={DIM}>height of one ideal stage, m</T>
       </svg>

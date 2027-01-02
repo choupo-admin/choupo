@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: gluconic acid, 2-amino-2-deoxy-  (C6H13NO6)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucosaminicAcid;
+formula     C6H13NO6;
+CAS         3646-68-2;
+InChIKey    UFYKDFXCZBTLOO-TXICZTDVSA-N;
+MW          195.171;      // g/mol
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (2662.08 -4.3106101 0.0023405865);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (59.992525 0.70264703 -0.00026976187 -1.10431e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1113690.0;      // J/mol ideal-gas
+    s_298     659.88;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 4; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(2r,3r,4s,5r)-2-azanyl-3,4,5,6-tetrakis(oxidanyl)hexanoic acid" "glucosaminate" "2-amino-2-deoxy-d-gluconic acid" "d-glucosamic acid" "d-glucosaminate" "(3r,4s,5r)-3,4,5,6-tetrahydroxy-d-norleucin" "2-amino-2-deoxygluconic acid" "2-amino-2-deoxy-d-gluconate" "glucosaminic acid" "(2r,3r,4s,5r)-2-amino-3,4,5,6-tetrahydroxyhexanoic acid" "gluconic acid, 2-amino-2-deoxy-" "d-gluconic acid, 2-amino-2-deoxy-" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-834860.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

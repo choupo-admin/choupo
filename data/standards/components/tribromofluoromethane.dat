@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tribromofluoromethane  (CBr3F)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        tribromofluoromethane;
+formula     CBr3F;
+CAS         353-54-8;
+InChIKey    IHZAEIHJPNTART-UHFFFAOYSA-N;
+MW          270.721;      // g/mol
+Tc          584.84;      // K
+Pc          77.900;      // bar
+omega       0.3908;      // -
+Tb          372.16;      // K
+HvapTb      32878.2;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0782996  1337.6785  -43.7052);
+    Trange        (200.0  392.2);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (3812.6535 -3.8099666 0.0015179113);
+    Trange        (200.0  372.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  4.5163485  0.00118865  0);
+    Trange        (200.0  372.2);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -10.289257;
+        B     1118.614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.2;
+    }
+}
+surfaceTension
+{
+    A     0.15055313;
+    B     0;
+    Tc    584.84;
+    n     2.07408;
+    Tmin  200.0;
+    Tmax  372.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (8.17 0.351 -0.000433 1.805e-07);
+    Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -189840.0;      // J/mol ideal-gas
+    s_298     340.91;      // J/(mol K) absolute
+}
+groups
+{
+    unifac ( { group Br; count 3; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 3; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group C; count 1; } { group F; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tris(bromanyl)-fluoranyl-methane" "fluorotribromomethane" "methane, tribromofluoro-" "tribromo(fluoro)methane" "tribromo-fluoro-methane" "tribrom(fluor)methan" "fluorotribromomethane;tribromofluoromethane;" "halon 1103, fc-11b3, r 11b3" );
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence screening; notes "boiling point within 4 K for half of the compounds, 24 K for 95 %"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence project; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=-191470.0"; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+}

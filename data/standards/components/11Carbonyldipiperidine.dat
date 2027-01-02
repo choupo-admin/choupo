@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1'-carbonyldipiperidine  (C11H20N2O, CAS 5395-04-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        11Carbonyldipiperidine;
+formula     C11H20N2O;
+CAS         5395-04-0;
+InChIKey    SNOJOKOVTYPHMC-UHFFFAOYSA-N;
+MW          196.294;      // g/mol
+Tc          791.27;      // K
+Pc          31.245;      // bar
+omega       0.6538;      // -
+Tb          569.93;      // K
+HvapTb      52044.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-153.98 1.585 -0.0011467 3.2086e-07);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group CH2; count 7; } { group CH2N; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 7; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH2_ring; count 10; } { group CdO; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "di(piperidin-1-yl)methanone" "bis(pentamethylene)urea" "n,n'-carbonylbis(piperidine)" "piperidine, 1,1'-carbonylbis-" "dipiperidyl ketone" "n,n,n',n'-bispentamethyleneurea" "n,n,n',n'-bispentamethylene urea" "piperidine, 1,1'-carbonyldi-" "n,n,n',n'-bis(cyclopentamethylene)urea" "bis(1-piperidyl) ketone" "di-1-piperidinyl-methanone" "piperidine,1'-carbonyldi-" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -86250.0;      // J/mol ideal-gas
+    s_298     627.22;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=222900.0"; }
+}

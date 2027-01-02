@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, methoxymethyl-pentamethyl-  (C13H20O, CAS 20145-50-0)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneMethoxymethylPentamethyl;
+formula     C13H20O;
+CAS         20145-50-0;
+InChIKey    QQFRJMBCRUNMHT-UHFFFAOYSA-N;
+MW          192.302;      // g/mol
+Tc          771.25;      // K
+Pc          20.163;      // bar
+omega       0.6056;      // -
+Tb          571.04;      // K
+HvapTb      52528.0;      // J/mol
+vaporPressure
+{
+    model AmbroseWalton;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (54.161 0.79932 -0.0002684 -1.03e-08);
+    Trange        (200 1000);
+}
+groups
+{
+    unifac ( { group ACCH3; count 5; } { group ACCH2; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 5; } { group ACCH2; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
+    joback ( { group CH3; count 6; } { group CH2; count 1; } { group dC_ring; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(methoxymethyl)-2,3,4,5,6-pentamethyl-benzene" "benzene, methoxymethyl-pentamethyl-," "1-(methoxymethyl)-2,3,4,5,6-pentamethylbenzene" );
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -264690.0;      // J/mol ideal-gas
+    s_298     536.38;      // J/(mol K) absolute
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin predictive; method "lee-kesler"; confidence screening; }
+    Tb { origin predictive; method "joback"; confidence screening; }
+    HvapTb { origin predictive; method "joback"; confidence screening; }
+    vaporPressure { origin predictive; method "corresponding states from Tc, Pc and omega"; confidence screening; }
+    idealGasHeatCapacity { origin predictive; method "joback"; confidence screening; }
+    groups { origin definition; method "groups cut from the molecular structure"; }
+    dHf_298 { origin predictive; method "joback"; confidence screening; }
+    s_298 { origin derived; method "joback+element-entropies"; confidence screening; notes "reproduces Joback dGf=17840.0"; }
+}

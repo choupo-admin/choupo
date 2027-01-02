@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N’-Diphenyl-formamidine  (C13H12N2)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylFormamidine;
+formula     C13H12N2;
+InChIKey    ZQUVDXMUKIVNOW-UHFFFAOYSA-N;
+MW          196.253;      // g/mol
+Tc          959.05;      // K
+Pc          27.818;      // bar
+omega       0.6325;      // -
+Tb          694.73;      // K
+HvapTb      58768.6;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (3.6629338  2102.9642  -119.708);
+    Trange        (420.0  714.7);
+}
+liquidDensity
+{
+    model         polynomial;
+    coefficients  (1495.5106 -1.3178104 0.00041270168);
+    Trange        (420.0  694.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    coefficients  (0  0  5.4572098  0.00130013  0);
+    Trange        (420.0  694.7);
+}
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -14.296827;
+        B     3278.9507;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  694.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.9216638;
+        D     0.00022334;
+        E     0;
+        Tmin  420.0;
+        Tmax  694.7;
+    }
+}
+surfaceTension
+{
+    A     0.060447493;
+    B     0;
+    Tc    1068.81;
+    n     1.15912;
+    Tmin  420.0;
+    Tmax  694.7;
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tc { origin predictive; method "joback, from the Tb below"; confidence screening; }
+    Pc { origin predictive; method "joback"; confidence screening; }
+    omega { origin derived; method "lee-kesler"; confidence screening; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    liquidDensity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidHeatCapacity { origin predictive; method "Choupo property networks"; confidence project; }
+    liquidViscosity { origin predictive; method "Choupo property networks"; confidence screening; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
+}

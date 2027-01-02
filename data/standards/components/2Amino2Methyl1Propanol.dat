@@ -17,6 +17,7 @@
 
 name        2Amino2Methyl1Propanol;
 CAS         124-68-5;
+InChIKey    CBTVGIZVANVGBH-UHFFFAOYSA-N;
 formula     C4H11NO;
 reviewStatus autoPromoted;
 review      { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
@@ -80,8 +81,49 @@ uniquac
     q   3.3566;
 }
 
+Tm          295.75;      // K
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -22.285183;
+        B     6018.9836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  295.8;
+        Tmax  436.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0;
+        B     0;
+        C     -1.4221154;
+        D     -0.00097163;
+        E     0;
+        Tmin  295.8;
+        Tmax  436.9;
+    }
+}
+surfaceTension
+{
+    A     0.052782171;
+    B     0;
+    Tc    672.20;
+    n     0.765997;
+    Tmin  295.8;
+    Tmax  436.9;
+}
+
 provenance
 {
+    Tm { origin measured; source "doi:10.1021/acs.jced.8b01220"; }
+    liquidViscosity { origin fitted; method "law fitted to published measurements"; source "doi:10.1021/je0201119"; }
+    liquidThermalConductivity { origin predictive; method "Choupo property networks"; confidence screening; }
+    surfaceTension { origin predictive; method "Choupo property networks"; confidence project; }
     uniquac
     {
         origin        predicted;

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,5-triamino-  (C4H7N5)
+  Each property states its origin and confidence in provenance{} below.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine245Triamino;
+formula     C4H7N5;
+InChIKey    CSNFMBGHUOSBFU-UHFFFAOYSA-N;
+MW          125.135;      // g/mol
+Tb          740.80;      // K
+HvapTb      81679.3;      // J/mol
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.3687601  2448.6013  -179.585);
+    Trange        (200.0  760.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (-1.5369698 0.40654711 -0.000221056 2.9444111e-08);
+    Trange        (298.15  1000);
+}
+provenance
+{
+    MW { origin calculated; method "formula-sum"; }
+    Tb { origin derived; method "vapour-pressure law"; confidence screening; }
+    HvapTb { origin derived; method "Clapeyron"; confidence screening; }
+    vaporPressure { origin predictive; method "GRAPPA"; confidence indicative; notes "predicted above 650 K, where it runs 24 K high or more"; }
+    idealGasHeatCapacity { origin predictive; method "Choupo property networks; group-contribution shape"; confidence screening; }
+}
